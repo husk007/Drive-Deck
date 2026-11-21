@@ -64,6 +64,20 @@ def apply(upstream: Path) -> None:
     )
 
     replace_once(
+        upstream / "app/src/main/AndroidManifest.xml",
+        '                <category android:name="android.intent.category.DEFAULT" />\n'
+        '            </intent-filter>\n'
+        '        </activity>',
+        '                <category android:name="android.intent.category.DEFAULT" />\n'
+        '            </intent-filter>\n'
+        '            <!-- Show DriveDeck in app pickers such as AA Anything. -->\n'
+        '            <intent-filter>\n'
+        '                <action android:name="android.intent.action.MAIN" />\n'
+        '                <category android:name="android.intent.category.LAUNCHER" />\n'
+        '            </intent-filter>\n'
+        '        </activity>',
+    )
+    replace_once(
         upstream / "app/build.gradle.kts",
         'applicationId = "org.opencarproject.launcher"',
         'applicationId = "pl.drivedeck.launcher"',
