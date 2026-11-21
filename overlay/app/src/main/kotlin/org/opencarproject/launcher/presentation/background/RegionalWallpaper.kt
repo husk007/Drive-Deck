@@ -114,10 +114,10 @@ fun RegionalWallpaper() {
             size.width.toInt(), size.height.toInt(), (density.density * 160f).toInt()
         )
         val palette = seasonalColors(colors(phase), environment.season)
-        if (phase == DayPhase.NIGHT && environment.phase != LunarPhase.NEW) {
-            drawMoon(environment, palette)
-        }
         drawRect(brush = Brush.verticalGradient(listOf(palette.skyTop, palette.skyBottom)))
+        if (phase == DayPhase.NIGHT && environment.phase != LunarPhase.NEW) {
+            drawMoon(environment)
+        }
         val horizon = size.height * viewportSpec.horizonFraction
         when (scene.kind) {
             LandscapeKind.SEA -> drawSea(horizon, palette)
@@ -237,7 +237,7 @@ private fun seasonalColors(base: SceneryColors, season: Season): SceneryColors =
 }
 
 /** Approximate illuminated disk, clipped to the circular Moon silhouette. */
-private fun DrawScope.drawMoon(env: WallpaperEnvironment, palette: SceneryColors) {
+private fun DrawScope.drawMoon(env: WallpaperEnvironment) {
     val radius = minOf(size.width, size.height) * 0.045f
     val center = Offset(size.width * 0.83f, size.height * 0.17f)
     drawCircle(Color(0xFF36445B), radius, center)
