@@ -16,6 +16,7 @@ object RegionResolver {
 
     private data class City(val id: String, val latitude: Double, val longitude: Double, val radiusKm: Double)
     private val cities = listOf(
+        City("ZYRARDOW", 52.0488, 20.4459, 10.0),
         City("WARSAW", 52.2297, 21.0122, 28.0),
         City("KRAKOW", 50.0647, 19.9450, 24.0),
         City("GDANSK", 54.3520, 18.6466, 22.0),
@@ -27,7 +28,22 @@ object RegionResolver {
         City("KATOWICE", 50.2649, 19.0238, 19.0),
         City("LUBLIN", 51.2465, 22.5684, 18.0),
         City("TORUN", 53.0138, 18.5984, 15.0),
-        City("OLSZTYN", 53.7784, 20.4801, 15.0)
+        City("OLSZTYN", 53.7784, 20.4801, 15.0),
+        City("BYDGOSZCZ", 53.1235, 18.0084, 18.0),
+        City("BIALYSTOK", 53.1325, 23.1688, 17.0),
+        City("RZESZOW", 50.0412, 21.9991, 17.0),
+        City("KIELCE", 50.8661, 20.6286, 15.0),
+        City("OPOLE", 50.6751, 17.9213, 14.0),
+        City("RADOM", 51.4027, 21.1471, 16.0),
+        City("CZESTOCHOWA", 50.8118, 19.1203, 15.0),
+        City("BIELSKO_BIALA", 49.8224, 19.0440, 15.0),
+        City("GLIWICE", 50.2945, 18.6714, 12.0),
+        City("ZABRZE", 50.3249, 18.7857, 10.0),
+        City("SOPOT", 54.4416, 18.5601, 8.0),
+        City("ELBLAG", 54.1522, 19.4088, 12.0),
+        City("KALISZ", 51.7611, 18.0910, 12.0),
+        City("GORZOW", 52.7368, 15.2288, 12.0),
+        City("ZIELONA_GORA", 51.9356, 15.5062, 12.0)
     )
 
     fun resolve(latitude: Double?, longitude: Double?): RegionalScene {
