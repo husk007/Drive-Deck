@@ -1,0 +1,335 @@
+# AA Launcher — mapa wykonania biblioteki tapet warstwowych
+
+**Wersja zakresu: `assets-v1` · data: 22 listopada 2026 · strefa harmonogramu: Europe/Warsaw**
+
+## 1. Wynik, który ma powstać
+
+Przygotowujemy zamkniętą bibliotekę **49 scen**: **34 miasta przedstawione na 35 scenach** oraz **14 regionów**. Żyrardów ma dwa osobne, zaakceptowane motywy: ulicę Hiellego i kościół Matki Bożej Pocieszenia. Nie wolno ich łączyć w jeden wymyślony widok.
+
+Każda scena będzie zestawem dopasowanych warstw, z których później da się składać różne pory dnia, sezony, stany pogody i oświetlenia. Oprócz nich powstaną współdzielone materiały nieba, ciał niebieskich, chmur, mgły i opadów. Gotowe, płaskie podglądy posłużą kontroli jakości; nie zastąpią warstw źródłowych.
+
+Ta mapa dotyczy **materiałów graficznych, referencji, masek, podglądów i pakietów**. Nie oznacza wykonania silnika tapet, działającej animacji, integracji Android Auto, pobierania pogody, obliczeń astronomicznych ani przełączania scen według GPS. Te mechanizmy pozostają następnym etapem projektu.
+
+Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **604 TODO, 3 REVIEW, 3 REWORK, 0 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
+
+## 2. Zakres zamknięty i kolejność
+
+| Część | Sceny | Zadania scen | Zadania wspólne |
+|---|---:|---:|---:|
+| Pilot: dwie sceny Żyrardowa | 2 | 24 | — |
+| Pozostałe miasta P0 | 9 | 108 | — |
+| Miasta P1 | 24 | 288 | — |
+| Regiony | 14 | 168 | — |
+| Materiały współdzielone | — | — | 22 |
+| **Razem** | **49** | **588** | **22** |
+
+**Łącznie: 610 zadań.** Każde zadanie może wymagać kilku plików i kilku wywołań generatora. Liczba zadań nie jest liczbą obrazów ani obietnicą wykonania jednego kompletnego zadania w godzinę.
+
+Kolejność wyboru pracy: **Hiellego → kościół → materiały wspólne → P0 → P1 → regiony**. Zależności mają pierwszeństwo: podglądy pilotów czekają na materiały wspólne. Harmonogram wybiera pierwsze zadanie, którego zależności są gotowe, więc nie zatrzymuje się na takim oczekiwaniu. Poprawka zadania z wcześniejszej części kolejki zachowuje jego priorytet.
+
+`assets-v1` nie rozszerza się samoczynnie o kolejne miasta, nowe ujęcia P2, dodatkowe kombinacje sezonów ani kolejne efekty. Nowy zakres wymaga osobnej, świadomie zaakceptowanej wersji. Dzięki temu istnieje jednoznaczny moment zakończenia automatycznej produkcji.
+
+### Pełna lista scen
+
+| Kolejność | Grupa | Miasto / region | Motyw |
+|---:|---|---|---|
+| 1 | PILOT | Żyrardów — Hiellego | Ceglana ulica i jasny przeszklony łącznik nad ulicą, według zdjęć użytkownika |
+| 2 | PILOT | Żyrardów — kościół | Kościół Matki Bożej Pocieszenia, rzeczywista dwuwieżowa fasada |
+| 3 | P0 | Warszawa | PKiN z Parku Świętokrzyskiego |
+| 4 | P0 | Kraków | Sukiennice z płyty Rynku Głównego |
+| 5 | P0 | Gdańsk | Żuraw oglądany przez Motławę |
+| 6 | P0 | Wrocław | Stary Ratusz od południowego wschodu |
+| 7 | P0 | Poznań | Wschodnia fasada ratusza z loggią |
+| 8 | P0 | Łódź | Rynek Manufaktury i ceglane elewacje |
+| 9 | P0 | Katowice | Spodek z placu |
+| 10 | P0 | Gdynia | Dar Pomorza przy Nabrzeżu Pomorskim |
+| 11 | P0 | Szczecin | Centralna część Wałów Chrobrego |
+| 12 | P1 | Bydgoszcz | Trzy spichrze przy Grodzkiej przez Brdę |
+| 13 | P1 | Toruń | Ratusz Staromiejski |
+| 14 | P1 | Lublin | Brama Krakowska od placu Łokietka |
+| 15 | P1 | Rzeszów | Ratusz od strony rynku |
+| 16 | P1 | Białystok | Pałac Branickich od ogrodu |
+| 17 | P1 | Olsztyn | Zamek Kapituły Warmińskiej od Łyny |
+| 18 | P1 | Opole | Ratusz z rynku |
+| 19 | P1 | Kielce | Dawny Pałac Biskupów Krakowskich |
+| 20 | P1 | Radom | Dawny ratusz w pierzei rynku |
+| 21 | P1 | Częstochowa | Zespół Jasnej Góry |
+| 22 | P1 | Bielsko-Biała | Ratusz od placu Ratuszowego |
+| 23 | P1 | Gliwice | Drewniana wieża Radiostacji |
+| 24 | P1 | Zabrze | Wieża ciśnień przy ul. Zamoyskiego 2 |
+| 25 | P1 | Sopot | Molo w kierunku morza |
+| 26 | P1 | Elbląg | Brama Targowa od Starego Rynku |
+| 27 | P1 | Kalisz | Ratusz na Głównym Rynku |
+| 28 | P1 | Gorzów Wielkopolski | Katedra od Starego Rynku |
+| 29 | P1 | Zielona Góra | Ratusz ze Starego Rynku |
+| 30 | P1 | Płock | Wzgórze Tumskie znad Wisły |
+| 31 | P1 | Legnica | Kramy śledziowe |
+| 32 | P1 | Tarnów | Ceglany ratusz z attyką |
+| 33 | P1 | Koszalin | Katedra Niepokalanego Poczęcia NMP |
+| 34 | P1 | Słupsk | Ratusz od placu Zwycięstwa |
+| 35 | P1 | Wałbrzych | Zamek Książ z przeciwległego zbocza |
+| 36 | REGION | Tatry | Morskie Oko ku Mięguszowieckim Szczytom |
+| 37 | REGION | Beskidy | Masyw Babiej Góry |
+| 38 | REGION | Bieszczady | Połonina Caryńska |
+| 39 | REGION | Karkonosze / Sudety | Śnieżne Kotły |
+| 40 | REGION | Bałtyk | Plaża przy słowińskich wydmach |
+| 41 | REGION | Mazury | Śniardwy od Łuknajna |
+| 42 | REGION | Kaszuby | Jezioro Ostrzyckie z Jastrzębiej Góry |
+| 43 | REGION | Jura Krakowsko-Częstochowska | Ruiny Ogrodzieńca na ostańcach |
+| 44 | REGION | Puszcza Białowieska | Stary las, potężne pnie i martwe drewno |
+| 45 | REGION | Roztocze | Stawy Echo i pomosty |
+| 46 | REGION | Pojezierze Pomorskie | Jezioro Drawsko z punktu Warniłęg–Uraz |
+| 47 | REGION | Żuławy | Wiatrak holenderski w Palczewie |
+| 48 | REGION | Dolina Wisły | Środkowa Wisła, łachy i wyspy |
+| 49 | REGION | Mazowsze | Pola, droga i głowiaste wierzby na obrzeżach Kampinosu |
+
+Katalog źródeł i ograniczeń geograficznych: [`REFERENCES.md`](wallpapers/REFERENCES.md). To materiał do wyboru referencji. Na etapie `REF` trzeba obejrzeć zdjęcie konkretnego kadru, nie opierać geometrii wyłącznie na nazwie zabytku.
+
+## 3. Dwanaście etapów każdej sceny
+
+| Etap | Co powstaje | Warunek odbioru |
+|---|---|---|
+| `REF` | `reference.json` i `camera.json`: źródła, prawa użycia, wybrany kadr, rozpoznawalne detale, wymiary i punkty kontrolne | Zdjęcie obejrzane; jeden rzeczywisty widok; zapisane ograniczenia i kotwice geometrii |
+| `BASE` | Neutralna architektura, daleki i bliski teren, manifest bazowy | Bez nieba, Księżyca, Słońca, świecących okien, opadów i sezonowych liści; poprawny kanał alfa |
+| `DEPTH` | Maski przesłaniania tyłu, głównego planu i przodu oraz opis głębi | Prześwity, arkady, kratownice i kolejność zasłaniania zgodne z kadrem |
+| `TRUNKS` | Stałe pnie i główne konary oraz kotwice koron | Zgodne położenie pni we wszystkich sezonach, podział przód/tył |
+| `SPRING` | Wiosenne korony i roślinność gruntu | Pasują do pni; geometria sceny nie zmienia się |
+| `SUMMER` | Letnie korony i roślinność gruntu | Ten sam kadr i gatunki; bez przemieszczania budynków i gałęzi |
+| `AUTUMN` | Jesienne korony, roślinność gruntu i ewentualne nieruchome liście | Złote/pomarańczowe kolory tylko tam, gdzie roślinność występuje i ma to sens |
+| `WINTER` | Zimowy stan roślinności i podłoża | Liściaste bez letnich koron, iglaste zachowują swój charakter; zalegający śnieg pozostaje osobno |
+| `LIGHT` | Maski okien i lamp, iluminacja powierzchni oraz poświata | Wyłączenie warstw usuwa emisję; maski odpowiadają rzeczywistym oknom i oprawom |
+| `SURFACE` | Maski mokrości, wody i oddzielne warstwy zalegającego śniegu | Mokrość niezależna od opadu; śnieg na właściwych powierzchniach i we właściwej głębi |
+| `PREVIEW` | Siedem statycznych kontroli: cztery pory roku, deszcz/mokrość, głębia mgły i alfa | Podglądy powstają z istniejących warstw; zapisany skład i ustawienia |
+| `QA` | Manifest z hashami, raport kontroli i pakiet sceny | Wszystkie wymagane trwałe pliki odczytane; usterki rozwiązane; pakiet zgodny z manifestem |
+
+Wymagane ścieżki plików są jawnie rozpisane dla każdego zadania w tablicy `expected_outputs` w JSON. Opisy materiałów zapisano raz w [`OUTPUT-CONTRACTS.json`](wallpapers/OUTPUT-CONTRACTS.json), żeby nie powtarzać ich setki razy w kolejce. Nazwy w specyfikacji oznaczają oczekiwane wyniki, dopóki nie istnieje odpowiadający im wpis `artifacts`.
+
+### Zależności
+
+`REF` poprzedza `BASE`, a `BASE` poprzedza `DEPTH`. `TRUNKS` wymaga bazy i głębi. Cztery sezony wymagają bazy, głębi i ukończonego lub poprawnie wyłączonego etapu pni. `LIGHT` wymaga bazy i głębi. `SURFACE` wymaga także wszystkich sezonów, aby śnieg i mokrość pasowały do rzeczywistych powierzchni. `PREVIEW` czeka na komplet lokalnych warstw oraz `shared:QA`. `QA` zamyka scenę po podglądach. Zadania wspólne nie zależą od podglądów scen, więc nie tworzą cyklu.
+
+### Uzasadnione pominięcia
+
+`N_A` jest wynikiem sprawdzenia konkretnego kadru. Nie jest sposobem na ominięcie brakującego materiału. Każde pominięcie musi podać przyczynę, referencję oraz wynik kontroli wpływu na pozostałe warstwy.
+
+Przykłady: scena naturalnego lasu bez opraw może mieć `LIGHT = N_A`; molo bez drzew może mieć `TRUNKS = N_A`; zimowa korona drzewa liściastego może być świadomie pusta. Nie dodajemy lamp, okien, drzew ani budynków tylko po to, aby wypełnić tabelę plików.
+
+Gdy tylko jeden plik nie ma zastosowania, pozostawiamy wymagany etap, a wyłączenie zapisujemy w `qa.output_waivers` i manifeście. Na przykład naturalny region nadal wymaga `BASE`, mimo że `architecture.png` może nie występować. Brak wody może wyłączyć `water_mask.png`, ale nie całe sprawdzenie mokrości terenu. `REF`, `BASE`, `DEPTH`, `PREVIEW` oraz końcowe `QA` scen są obowiązkowe.
+
+## 4. Materiały współdzielone — 22 zadania
+
+| ID po prefiksie `shared:` | Materiał |
+|---|---|
+| `SKY_DAWN` | Czyste niebo świtu |
+| `SKY_DAY` | Czyste niebo dzienne |
+| `SKY_DUSK` | Czyste niebo zmierzchu |
+| `SKY_NIGHT` | Czyste niebo nocne bez gwiazd |
+| `STARS` | Oddzielne subtelne gwiazdy |
+| `MOON_DISC` | Pełna neutralna tekstura tarczy Księżyca |
+| `MOON_HALO` | Oddzielna poświata Księżyca |
+| `SUN_DISC` | Tarcza Słońca |
+| `SUN_HALO` | Poświata Słońca |
+| `CLOUD_CUMULUS` | Chmury kłębiaste |
+| `CLOUD_CIRRUS` | Chmury pierzaste |
+| `CLOUD_OVERCAST` | Pełne zachmurzenie |
+| `FOG_FAR` | Mgła dalekiego planu |
+| `FOG_NEAR` | Mgła pierwszego planu |
+| `RAIN_FINE` | Drobny deszcz |
+| `RAIN_HEAVY` | Grubsze krople i intensywniejszy deszcz |
+| `SNOW_FALL` | Atlas padających płatków |
+| `HAIL` | Atlas drobin gradu |
+| `SPLASH` | Atlas rozbryzgów |
+| `LEAF_PARTICLES` | Atlas pojedynczych jesiennych liści |
+| `PREVIEW` | Kontrola alfa, atlasów i szwów materiałów powtarzalnych |
+| `QA` | Manifest, raport i pakiet wspólny |
+
+Faza Księżyca nie jest wmalowana w teksturę tarczy. Przygotowujemy materiał, który przyszły mechanizm będzie mógł oświetlać odpowiednią maską. Podobnie materiały opadów mogą służyć późniejszemu ruchowi, ale sam atlas PNG nie jest działającą animacją. Warstwy zalegającego śniegu i mokrości są lokalne, ponieważ muszą pasować do konkretnego dachu, ulicy lub gałęzi.
+
+## 5. Standard plików i kontroli
+
+Preferowany format sceny to **2048 × 1152 px, 16:9, PNG RGBA, sRGB, 8 bitów na kanał, alfa bez premultiplikacji**. Rozmiar 2048 × 1152 jest preferencją, nie twardą bramką odbioru. Narzędzie może zwrócić inny rozmiar natywny; należy odczytać go z pliku, zapisać w `camera.json` i zamrozić dla tej sceny. **Wszystkie warstwy jednej sceny muszą mieć ten sam rzeczywisty rozmiar i kadr.** Nie zwiększamy sztucznie rozdzielczości ani nie opisujemy powiększonego obrazu jako natywnego 4K.
+
+Zachowujemy pełne przezroczyste marginesy. Nie przycinamy poszczególnych warstw do obrysu obiektu. Tekstury współdzielone mogą mieć własne wymiary, jawnie podane w ich metadanych. Zapis w promptcie nie stanowi dowodu rzeczywistego rozmiaru pliku. Przykładowy natywny obraz 1672 × 941 lub samodzielny sprite 1254 × 1254 nie jest odrzucany wyłącznie z powodu rozmiaru; dalej podlega kontroli kadru, alfa i zgodności z przeznaczeniem.
+
+To format roboczy materiałów. **Nie potwierdza rozdzielczości ekranu Toyoty.** Końcowe kadrowanie pulpitu sprawdzimy po odczytaniu rzeczywistego obszaru wyświetlania. Na etapie grafiki zostawiamy spokojniejsze obszary dla planowanych widżetów i menu, zachowując rozpoznawalny obiekt.
+
+Po zatwierdzeniu bazy zamrażamy perspektywę, horyzont, obrysy budynków, układ okien i kotwice drzew. Kolejne warstwy opracowujemy względem tej samej bazy. Każdorazowe wymyślanie sceny od nowa prowadzi do przesunięć, dlatego niezależna ładna ilustracja nie wystarcza do zaliczenia kolejnego sezonu.
+
+Kontrola obejmuje:
+
+1. **Miejsce:** prawidłowa bryła i kadr; brak kolażu odległych zabytków.
+2. **Format:** rzeczywisty rozmiar, profil, kanały i sposób interpretacji alfa.
+3. **Przezroczystość:** wygląd na białym, czarnym i kolorowym tle; brak wmalowanej szachownicy i obwódek.
+4. **Dopasowanie:** obrysy masek, okien, pni i koron nakładają się na bazę w skali 100%.
+5. **Głębia:** mgła i opad nie przechodzą przez obiekty, które powinny je zasłaniać.
+6. **Rozdzielenie efektów:** wyłączenie świateł usuwa poświaty; wyłączenie pogody usuwa opad; mokrość oraz zalegający śnieg można pozostawić osobno.
+7. **Sezony:** roślinność pozostaje zakotwiczona, gatunki i sezonowy wygląd są spójne.
+8. **Materiały wspólne:** brak szwów tam, gdzie zadeklarowano powtarzalność; atlas ma opisane obszary bez nakładających się elementów.
+9. **Trwałość:** plik można ponownie odczytać z jego docelowego adresu; rozmiar i hash odpowiadają manifestowi.
+
+Maski techniczne opisują zakres działania, a nie gotowy kolor scenerii. Prześwit pod łącznikiem lub pomiędzy belkami Radiostacji musi przepuszczać tło. Ciemne okno nie oznacza automatycznie dziury w budynku.
+
+## 6. Statusy i dowody wykonania
+
+| Status | Znaczenie |
+|---|---|
+| `TODO` | Zadanie nie rozpoczęło pracy; nie oznacza istnienia pliku |
+| `IN_PROGRESS` | Aktywna praca z zapisaną dzierżawą wykonania; może istnieć niekompletny zestaw |
+| `REVIEW` | Są rzeczywiste kandydaty z adresami; wymagają sprawdzenia |
+| `REWORK` | Kontrola wykazała konkretną usterkę do poprawienia |
+| `BLOCKED` | Brak dostępu, możliwości narzędzia lub koniecznej informacji; przyczyna zapisana |
+| `DONE` | Wszystkie obowiązujące wyniki istnieją trwale i przeszły właściwą kontrolę |
+| `N_A` | Etap nie dotyczy tej sceny, co uzasadniono i sprawdzono |
+
+Typowy przebieg: `TODO → IN_PROGRESS → REVIEW → DONE`. Wykryta usterka kieruje do `REWORK`; po poprawce zadanie wraca do `REVIEW`. Błąd narzędzia nie daje `DONE` ani automatycznego `N_A`. Zniknięcie lub uszkodzenie zatwierdzonego pliku unieważnia jego gotowość i blokuje zależne odbiory.
+
+Każdy rekord ma `id`, `scene_id`, `stage`, `status`, `dependencies`, `expected_outputs`, `artifacts`, `qa` i `notes`. Dodatkowo ma kolejność; liczba prób, dzierżawa i przyczyna blokady są zapisywane po rozpoczęciu pracy, a ich wartości początkowe określa `execution_defaults`. Dla zadania wspólnego `scene_id = null`.
+
+Wpis gotowego pliku w `artifacts` musi zawierać co najmniej ścieżkę, trwały adres/identyfikator, SHA-256, liczbę bajtów, typ mediów i czas weryfikacji. Dla obrazu zapisujemy także rzeczywiste wymiary i właściwości kanału alfa. Wygenerowany kandydat może mieć status `REVIEW` przed końcową weryfikacją, ale nie może otrzymać `DONE` na podstawie samej obietnicy generatora.
+
+`qa.checks` zawiera nazwę kontroli, wynik i dowód wykonania. `qa.output_waivers` przechowuje uzasadnione wyłączenia pojedynczych wyników. Puste `qa` nie jest pozytywnym raportem. Końcowe zadanie `QA` każdej sceny i materiałów wspólnych musi mieć `DONE`; nie wolno oznaczyć go `N_A`.
+
+## 7. Zlecenie wykonywane co godzinę
+
+Wymagany rytm to **raz na godzinę**, w strefie Europe/Warsaw. To częstotliwość uruchamiania pracy, a nie deklaracja, że generator działa bez przerwy pomiędzy uruchomieniami. Faktyczne uruchomienie harmonogramu potwierdza dopiero istniejący identyfikator automatyzacji zapisany w `scheduler.automation_id` i `configured = true`. Sam ten dokument nie konfiguruje usługi.
+
+### Przebieg pojedynczego uruchomienia
+
+1. Odczytaj kanoniczny, trwały `BACKLOG.json`, tę roadmapę i dziennik ostatnich uruchomień. Nie korzystaj z domyślnego pustego pliku, gdy odczyt stanu się nie powiedzie.
+2. Sprawdź wersję `assets-v1` i warunek zakończenia. Jeżeli biblioteka jest zamknięta, nie twórz nowych obrazów.
+3. Uzyskaj pojedynczą dzierżawę pracy. Jeżeli poprzednie wykonanie nadal pracuje, zakończ bieżące uruchomienie bez dublowania generowania.
+4. Ustal pierwsze zadanie według `queue_order`, którego zależności mają `DONE` albo uzasadnione `N_A`. W pierwszej kolejności obsłuż kandydatów `REVIEW` i poprawki `REWORK` w ramach ich pozycji kolejki. Pomiń blokady, zachowując ich przyczynę.
+5. Wykonaj konkretny postęp: sprawdź referencję, wygeneruj brakującą warstwę, popraw wskazaną usterkę, przeprowadź QA lub przygotuj pakiet. Każda odrębna grafika otrzymuje własny jednoznaczny prompt i powiązanie z zadaniem.
+6. Zapisz wynik do trwałego miejsca, odczytaj go ponownie i dopisz rzeczywisty artefakt. Potem zapisz nowy stan backlogu. Nie odwracaj tej kolejności przez oznaczanie `DONE` przed zapisem pliku.
+7. Zapisz dziennik: identyfikator uruchomienia, czas, obsłużone zadania, dodane pliki, wyniki kontroli, błędy i aktualne liczniki. Zwolnij dzierżawę.
+8. Sprawdź warunek zakończenia całej biblioteki. Jeżeli nie został spełniony, następne wywołanie kontynuuje od zapisanego stanu.
+
+Jedno uruchomienie może wykonać kilka krótkich czynności albo jedynie część wieloplikowego etapu. Zapis po każdym trwałym wyniku umożliwia kontynuację bez ponownego generowania zakończonego materiału. Długiego wywołania generatora nie wolno uruchamiać ponownie tylko dlatego, że nadeszła kolejna godzina.
+
+### Błędy i blokady
+
+Przed pracą automatyczną trzeba potwierdzić, że środowisko harmonogramu ma dostęp do generatora obrazów, wejściowych referencji i docelowego zapisu. Jeżeli konkretnego uprawnienia lub narzędzia brakuje, zadanie otrzymuje `BLOCKED` z dokładną przyczyną. Nie zastępujemy brakującego obrazu opisem ani miniaturą i nie deklarujemy wykonania bez pliku.
+
+Po błędzie przejściowym zachowujemy wpis próby i istniejące pliki. Po trzech kolejnych nieudanych próbach tego samego działania w tych samych warunkach ustawiamy blokadę, zamiast bez końca odtwarzać identyczny błąd. Przejście do dalszej gotowej pracy jest dozwolone. Pusta kolejka gotowych zadań przy istniejących brakach oznacza blokadę, nie zakończenie projektu.
+
+Wygasłą dzierżawę można odzyskać dopiero po sprawdzeniu, że poprzednie wykonanie nie jest nadal aktywne. Aktualizacje stanu muszą zachowywać cudze ukończone wpisy; odczyt wersji i zapis powinny wykrywać konflikt równoczesnych zmian.
+
+## 8. Trwałe materiały i struktura katalogów
+
+Kanonicznym miejscem jest repozytorium `husk007/AA-launcher-`, gałąź `main`; zapisano je w `persistence.canonical_location`. Lokalny katalog roboczy nie jest sam w sobie dowodem trwałości. Instrukcja wykonania jest w [`RUNBOOK.md`](wallpapers/RUNBOOK.md), konfiguracja harmonogramu w [`AUTOMATION.json`](wallpapers/AUTOMATION.json), a dziennik w [`RUNS.md`](wallpapers/RUNS.md).
+
+| Lokalizacja względna | Zawartość |
+|---|---|
+| `docs/WALLPAPER-ROADMAP.md` | Zakres, kolejność, warunki odbioru i zamknięcia |
+| `docs/wallpapers/BACKLOG.json` | Aktualny stan 610 zadań |
+| `docs/LAYERED-WALLPAPERS.md` | Standard warstw i materiałów |
+| `assets/wallpapers/scenes/<scene_id>/` | Referencje opisowe, warstwy i manifesty jednej sceny |
+| `assets/wallpapers/scenes/<scene_id>/previews/` | Kontrolne złożenia z istniejących warstw |
+| `assets/wallpapers/shared/` | Materiały wspólne, ich metadane i pakiet |
+| `assets/wallpapers/logs/` | Dzienniki wykonania i błędów |
+| `assets/wallpapers/FINAL-REPORT.md` | Faktyczny raport zamknięcia |
+| `assets/wallpapers/catalog.json` | Końcowy katalog wszystkich zatwierdzonych scen i materiałów wspólnych |
+
+Zdjęcia referencyjne są materiałem wejściowym, a nie automatycznie dołączonym składnikiem rozpowszechnianej paczki. Zapisujemy źródło i zasady użycia; kopiujemy tylko wtedy, gdy mamy odpowiednią zgodę lub licencję. Zdjęcia użytkownika dla Żyrardowa wykorzystujemy zgodnie z jego zleceniem do wiernego odtworzenia motywów.
+
+## 9. Zakończenie i raport postępu
+
+Raport okresowy wylicza stan z JSON: liczby `DONE`, `N_A`, `REVIEW`, `REWORK`, `BLOCKED`, `IN_PROGRESS` i `TODO`; liczbę scen z końcowym `QA = DONE`; rzeczywiste nowe pliki i następne gotowe zadanie. `DONE` oraz `N_A` podajemy oddzielnie. Zadanie w ocenie nie liczy się jako gotowa warstwa.
+
+Biblioteka `assets-v1` jest zakończona dopiero, gdy:
+
+1. Wszystkie **610** rekordów mają stan końcowy `DONE` albo uzasadnione `N_A`.
+2. Wszystkie **49** końcowych zadań `QA` scen oraz `shared:QA` mają `DONE`.
+3. Istnieją trwałe, ponownie odczytane pliki i pakiety, a ich hashe zgadzają się z manifestami.
+4. Nie pozostały nierozwiązane usterki, kandydaty w ocenie ani brakujące zależności.
+5. Zapisano końcowy katalog i raport z rozróżnieniem ukończonych oraz świadomie pominiętych materiałów.
+
+Po spełnieniu tych warunków aktualizujemy `completion`, wyłączamy godzinną automatyzację za pomocą jej istniejącego identyfikatora i przekazujemy użytkownikowi raport końcowy oraz dostęp do paczek. Jeżeli środowisko nie potrafi wyłączyć harmonogramu, każde kolejne uruchomienie sprawdza `completion` i kończy bez generowania; brak możliwości wyłączenia trzeba jawnie odnotować.
+
+Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji, zgodności z Toyota Android Auto ani potwierdzenia działania przyszłego systemu animacji i pogody.
+
+## 10. Bieżący postęp
+
+<!-- PROGRESS:START -->
+
+Stan aktualizacji: 22 listopada 2026. `DONE: 0`, `REVIEW: 3`, `REWORK: 3`, `TODO: 604`. Pełne sceny po QA: **0/49**.
+
+| Scena | Etapy DONE | Otwarta praca |
+|---|---:|---|
+| Żyrardów — Hiellego | 0/12 | BASE REVIEW |
+| Żyrardów — kościół | 0/12 | Wszystkie etapy TODO |
+| Warszawa | 0/12 | BASE REWORK |
+| Kraków | 0/12 | Wszystkie etapy TODO |
+| Gdańsk | 0/12 | Wszystkie etapy TODO |
+| Wrocław | 0/12 | Wszystkie etapy TODO |
+| Poznań | 0/12 | Wszystkie etapy TODO |
+| Łódź | 0/12 | Wszystkie etapy TODO |
+| Katowice | 0/12 | Wszystkie etapy TODO |
+| Gdynia | 0/12 | Wszystkie etapy TODO |
+| Szczecin | 0/12 | Wszystkie etapy TODO |
+| Bydgoszcz | 0/12 | Wszystkie etapy TODO |
+| Toruń | 0/12 | Wszystkie etapy TODO |
+| Lublin | 0/12 | Wszystkie etapy TODO |
+| Rzeszów | 0/12 | Wszystkie etapy TODO |
+| Białystok | 0/12 | Wszystkie etapy TODO |
+| Olsztyn | 0/12 | Wszystkie etapy TODO |
+| Opole | 0/12 | Wszystkie etapy TODO |
+| Kielce | 0/12 | Wszystkie etapy TODO |
+| Radom | 0/12 | Wszystkie etapy TODO |
+| Częstochowa | 0/12 | Wszystkie etapy TODO |
+| Bielsko-Biała | 0/12 | Wszystkie etapy TODO |
+| Gliwice | 0/12 | Wszystkie etapy TODO |
+| Zabrze | 0/12 | Wszystkie etapy TODO |
+| Sopot | 0/12 | Wszystkie etapy TODO |
+| Elbląg | 0/12 | Wszystkie etapy TODO |
+| Kalisz | 0/12 | Wszystkie etapy TODO |
+| Gorzów Wielkopolski | 0/12 | Wszystkie etapy TODO |
+| Zielona Góra | 0/12 | Wszystkie etapy TODO |
+| Płock | 0/12 | Wszystkie etapy TODO |
+| Legnica | 0/12 | Wszystkie etapy TODO |
+| Tarnów | 0/12 | Wszystkie etapy TODO |
+| Koszalin | 0/12 | Wszystkie etapy TODO |
+| Słupsk | 0/12 | Wszystkie etapy TODO |
+| Wałbrzych | 0/12 | Wszystkie etapy TODO |
+| Tatry | 0/12 | Wszystkie etapy TODO |
+| Beskidy | 0/12 | Wszystkie etapy TODO |
+| Bieszczady | 0/12 | Wszystkie etapy TODO |
+| Karkonosze / Sudety | 0/12 | Wszystkie etapy TODO |
+| Bałtyk | 0/12 | Wszystkie etapy TODO |
+| Mazury | 0/12 | Wszystkie etapy TODO |
+| Kaszuby | 0/12 | Wszystkie etapy TODO |
+| Jura Krakowsko-Częstochowska | 0/12 | Wszystkie etapy TODO |
+| Puszcza Białowieska | 0/12 | Wszystkie etapy TODO |
+| Roztocze | 0/12 | Wszystkie etapy TODO |
+| Pojezierze Pomorskie | 0/12 | Wszystkie etapy TODO |
+| Żuławy | 0/12 | Wszystkie etapy TODO |
+| Dolina Wisły | 0/12 | Wszystkie etapy TODO |
+| Mazowsze | 0/12 | Wszystkie etapy TODO |
+
+| Materiał wspólny | Status |
+|---|---|
+| shared:SKY_DAWN | TODO |
+| shared:SKY_DAY | TODO |
+| shared:SKY_DUSK | TODO |
+| shared:SKY_NIGHT | TODO |
+| shared:STARS | TODO |
+| shared:MOON_DISC | REVIEW |
+| shared:MOON_HALO | TODO |
+| shared:SUN_DISC | TODO |
+| shared:SUN_HALO | REWORK |
+| shared:CLOUD_CUMULUS | REVIEW |
+| shared:CLOUD_CIRRUS | TODO |
+| shared:CLOUD_OVERCAST | TODO |
+| shared:FOG_FAR | TODO |
+| shared:FOG_NEAR | REWORK |
+| shared:RAIN_FINE | TODO |
+| shared:RAIN_HEAVY | TODO |
+| shared:SNOW_FALL | TODO |
+| shared:HAIL | TODO |
+| shared:SPLASH | TODO |
+| shared:LEAF_PARTICLES | TODO |
+| shared:PREVIEW | TODO |
+| shared:QA | TODO |
+
+Nieprzypisany kandydat: `vegetation_tree_bare_01` — wymaga osadzenia w scenie i dopasowania; nie zalicza TRUNKS.
+<!-- PROGRESS:END -->

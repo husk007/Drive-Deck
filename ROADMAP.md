@@ -1,4 +1,13 @@
 # AA Launcher / DriveDeck — szczegółowa ROADMAP
+
+## Aktualny priorytet — materiały graficzne (22 listopada 2026)
+
+Na polecenie użytkownika najpierw powstaje pełna biblioteka **warstwowych tapet**, a mechanizmy aplikacji wrócą po niej. Aktualny plan wykonawczy to [WALLPAPER-ROADMAP.md](docs/WALLPAPER-ROADMAP.md), z kolejką [BACKLOG.json](docs/wallpapers/BACKLOG.json) i [specyfikacją warstw](docs/LAYERED-WALLPAPERS.md).
+
+Zakres assets-v1: **34 miasta, 14 regionów, 49 scen (w tym dwie osobne sceny Żyrardowa)**. Osobno powstają niebo, ciała niebieskie i materiały do animacji chmur, deszczu, mgły, gradu i śniegu. Status DONE wymaga zapisanych plików i kontroli jakości. Konfigurację zadania godzinnego zapisuje [AUTOMATION.json](docs/wallpapers/AUTOMATION.json); postęp i ograniczenia opisuje [dziennik](docs/wallpapers/RUNS.md).
+
+Poniższe etapy aplikacji zachowują kontekst projektu, ale nie blokują przygotowania grafiki. Istniejące ilustracje koncepcyjne i kandydaci do warstw nie są jeszcze kompletną biblioteką ani wdrożonym silnikiem.
+
 Wersja 1.0 • 21.11.2026 • status: plan produktu i backlog wdrożenia
 
 ## 1. Wizja i granice
@@ -65,7 +74,7 @@ Każdy pakiet lokalizacji ma: ID, współrzędne/obszar, nazwę, źródła refer
 - Prywatność: brak analityki domyślnie, lokalizacja nie trafia do logów, klucze API poza repo.
 
 ## 6. Etapy i kryteria odbioru
-### M0 — audyt i uruchomienie CI (blokujące)
+### M0 — audyt i uruchomienie CI (po etapie materiałów)
 [ ] Kompilacja APK w GitHub Actions, testy jednostkowe zielone.
 [ ] Audyt istniejącego kodu Open Car Project oraz AnyAuto, licencji i wykonalności integracji.
 [ ] APK uruchamia się na Xiaomi 13T Pro bez crashy.
@@ -115,9 +124,10 @@ R5 Średnie: prawa do materiałów graficznych; mitigacja: licencje i własne il
 R6 Średnie: bateria/temperatura telefonu; mitigacja: redukcja FPS, pauzowanie, profilowanie.
 
 ## 10. Najbliższa kolejność prac
-1. Naprawić i potwierdzić CI/APK.
-2. Wykonać audyt AnyAuto oraz dostępności jego kodu.
-3. Zaimplementować shell z lewym menu i działającą nawigacją wewnętrzną.
-4. Zintegrować API pogody i rozróżnić brak danych od pogodnego nieba.
-5. Przygotować bibliotekę warstw dla Żyrardowa i testować na różnych ekranach.
-6. Rozszerzać pakiety miast po akceptacji pierwszego stylu i wydajności.
+
+1. Realizować assets-v1 zgodnie z docs/WALLPAPER-ROADMAP.md i aktualnym BACKLOG.json.
+2. Dokończyć osobne warstwy obu zatwierdzonych kadrów Żyrardowa oraz wspólny zestaw nieba i pogody.
+3. Uzupełnić wszystkie pozostałe miasta P0, P1 i 14 regionów; zapisywać statusy i wyniki kontroli po każdym przebiegu.
+4. Po odbiorze 49 scen i materiałów wspólnych zamknąć bibliotekę i wyłączyć zadanie generujące.
+5. Następnie wrócić do CI/APK, audytu AnyAuto, powłoki pulpitu, menu i renderowania warstw.
+6. W kolejnym etapie dodać pogodę, astronomię, GPS i animacje oraz sprawdzić rzeczywisty ekran Toyoty.

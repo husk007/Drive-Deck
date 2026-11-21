@@ -1,0 +1,740 @@
+{
+  "REF": [
+    {
+      "purpose": "Źródła zdjęć, prawa użycia, wybrany rzeczywisty kadr, opis bryły i ograniczenia",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "reference.json"
+    },
+    {
+      "purpose": "Wymiary, perspektywa, horyzont, punkty kontrolne i plan warstw",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "camera.json"
+    }
+  ],
+  "BASE": [
+    {
+      "purpose": "Stałe odległe ukształtowanie terenu bez nieba i zmiennej roślinności",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "terrain_far.png"
+    },
+    {
+      "purpose": "Suchy neutralny grunt, bruk, skały lub brzegi",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "terrain_near.png"
+    },
+    {
+      "purpose": "Rzeczywiste stałe obiekty, tylko jeśli występują w kadrze",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "architecture.png"
+    },
+    {
+      "purpose": "Istniejące pliki, wyłączenia uzasadnione per output, punkty kontrolne i kolejność",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "base_manifest.json"
+    }
+  ],
+  "DEPTH": [
+    {
+      "purpose": "Przesłony dalekiego planu",
+      "media_type": "image/png",
+      "kind": "mask",
+      "required": true,
+      "name": "occlusion_back.png"
+    },
+    {
+      "purpose": "Przesłony głównych obiektów z poprawnymi prześwitami",
+      "media_type": "image/png",
+      "kind": "mask",
+      "required": true,
+      "name": "occlusion_main.png"
+    },
+    {
+      "purpose": "Przesłony pierwszego planu",
+      "media_type": "image/png",
+      "kind": "mask",
+      "required": true,
+      "name": "occlusion_front.png"
+    },
+    {
+      "purpose": "Porządek głębokości i przypisanie warstw/masek",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "depth.json"
+    }
+  ],
+  "TRUNKS": [
+    {
+      "purpose": "Stałe pnie i konary za głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "trunks_back.png"
+    },
+    {
+      "purpose": "Stałe pnie i konary przed głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "trunks_front.png"
+    },
+    {
+      "purpose": "Pozycje pni, rozgałęzień i nasad koron",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "vegetation_anchors.json"
+    }
+  ],
+  "SPRING": [
+    {
+      "purpose": "Korony spring za głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "crowns_spring_back.png"
+    },
+    {
+      "purpose": "Korony spring przed głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "crowns_spring_front.png"
+    },
+    {
+      "purpose": "Sezonowa roślinność gruntu spring",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "ground_spring.png"
+    },
+    {
+      "purpose": "Zastosowane gatunki, przypisanie do pni i uzasadnione wyłączenia warstw",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "season_spring.json"
+    }
+  ],
+  "SUMMER": [
+    {
+      "purpose": "Korony summer za głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "crowns_summer_back.png"
+    },
+    {
+      "purpose": "Korony summer przed głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "crowns_summer_front.png"
+    },
+    {
+      "purpose": "Sezonowa roślinność gruntu summer",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "ground_summer.png"
+    },
+    {
+      "purpose": "Zastosowane gatunki, przypisanie do pni i uzasadnione wyłączenia warstw",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "season_summer.json"
+    }
+  ],
+  "AUTUMN": [
+    {
+      "purpose": "Korony autumn za głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "crowns_autumn_back.png"
+    },
+    {
+      "purpose": "Korony autumn przed głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "crowns_autumn_front.png"
+    },
+    {
+      "purpose": "Sezonowa roślinność gruntu autumn",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "ground_autumn.png"
+    },
+    {
+      "purpose": "Zastosowane gatunki, przypisanie do pni i uzasadnione wyłączenia warstw",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "season_autumn.json"
+    }
+  ],
+  "WINTER": [
+    {
+      "purpose": "Korony winter za głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "crowns_winter_back.png"
+    },
+    {
+      "purpose": "Korony winter przed głównym obiektem",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "crowns_winter_front.png"
+    },
+    {
+      "purpose": "Sezonowa roślinność gruntu winter",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "ground_winter.png"
+    },
+    {
+      "purpose": "Zastosowane gatunki, przypisanie do pni i uzasadnione wyłączenia warstw",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "season_winter.json"
+    }
+  ],
+  "LIGHT": [
+    {
+      "purpose": "Okna zdolne do emisji, dokładne obrysy",
+      "media_type": "image/png",
+      "kind": "mask",
+      "required": true,
+      "name": "windows_mask.png"
+    },
+    {
+      "purpose": "Źródła w istniejących oprawach",
+      "media_type": "image/png",
+      "kind": "mask",
+      "required": true,
+      "name": "lamps_mask.png"
+    },
+    {
+      "purpose": "Iluminacja dopasowana do ścian i gruntu",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "light_on_surfaces.png"
+    },
+    {
+      "purpose": "Oddzielna miękka poświata",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "light_glow.png"
+    },
+    {
+      "purpose": "Źródła, przypisanie powierzchni i uzasadnione wyłączenia",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "lighting.json"
+    }
+  ],
+  "SURFACE": [
+    {
+      "purpose": "Powierzchnie podatne na zamoczenie, z rozróżnieniem typów",
+      "media_type": "image/png",
+      "kind": "mask",
+      "required": true,
+      "name": "wetness_mask.png"
+    },
+    {
+      "purpose": "Śnieg zalegający na tylnych powierzchniach",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "snow_cover_back.png"
+    },
+    {
+      "purpose": "Śnieg zalegający na przednich powierzchniach",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "name": "snow_cover_front.png"
+    },
+    {
+      "purpose": "Woda występująca w wybranym kadrze, jeżeli dotyczy",
+      "media_type": "image/png",
+      "kind": "mask",
+      "required": true,
+      "name": "water_mask.png"
+    },
+    {
+      "purpose": "Typy powierzchni, akumulacja śniegu, odbicia i wyłączenia",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "surfaces.json"
+    }
+  ],
+  "PREVIEW": [
+    {
+      "purpose": "Złożenie kontrolne wiosna/dzień",
+      "media_type": "image/png",
+      "kind": "preview",
+      "required": true,
+      "name": "previews/spring_day.png"
+    },
+    {
+      "purpose": "Złożenie kontrolne lato/dzień",
+      "media_type": "image/png",
+      "kind": "preview",
+      "required": true,
+      "name": "previews/summer_day.png"
+    },
+    {
+      "purpose": "Jesienna pogodna noc z oddzielnym Księżycem",
+      "media_type": "image/png",
+      "kind": "preview",
+      "required": true,
+      "name": "previews/autumn_clear_night.png"
+    },
+    {
+      "purpose": "Jesień/deszcz/mokra nawierzchnia",
+      "media_type": "image/png",
+      "kind": "preview",
+      "required": true,
+      "name": "previews/autumn_rain_wet.png"
+    },
+    {
+      "purpose": "Zima/bez opadu/śnieg zalegający",
+      "media_type": "image/png",
+      "kind": "preview",
+      "required": true,
+      "name": "previews/winter_clear_snow.png"
+    },
+    {
+      "purpose": "Kontrola oddzielnej mgły w głębi",
+      "media_type": "image/png",
+      "kind": "preview",
+      "required": true,
+      "name": "previews/fog_depth.png"
+    },
+    {
+      "purpose": "Kontrola alfa na jasnym, ciemnym i kolorowym tle",
+      "media_type": "image/png",
+      "kind": "preview",
+      "required": true,
+      "name": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "purpose": "Wykaz użytych warstw i ustawień statycznych złożeń",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "previews/compositions.json"
+    },
+    {
+      "purpose": "Kontrola wszystkich materiałów na kontrastowych tłach",
+      "media_type": "image/png",
+      "kind": "preview",
+      "required": true,
+      "name": "previews/contact_sheet.png"
+    },
+    {
+      "purpose": "Kontrola szwów tekstur deklarowanych jako powtarzalne",
+      "media_type": "image/png",
+      "kind": "preview",
+      "required": true,
+      "name": "previews/tile_edges.png"
+    },
+    {
+      "purpose": "Wymiary, alfa, krawędzie atlasów i wynik prób powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "previews/preview_report.json"
+    }
+  ],
+  "QA": [
+    {
+      "purpose": "Zamknięty spis trwałych plików, rozmiarów, hashy i powiązań",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "scene_manifest.json"
+    },
+    {
+      "purpose": "Wyniki rzeczywiście wykonanych kontroli i rozwiązane usterki",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "qa_report.json"
+    },
+    {
+      "purpose": "Pakiet zatwierdzonych plików sceny",
+      "media_type": "application/zip",
+      "kind": "package",
+      "required": true,
+      "name": "scene.zip"
+    },
+    {
+      "purpose": "Spis istniejących trwałych materiałów i hashy",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "shared_manifest.json"
+    },
+    {
+      "purpose": "Wyniki sprawdzeń shared i zamknięte usterki",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "qa_report.json"
+    },
+    {
+      "purpose": "Pakiet zatwierdzonych materiałów wspólnych",
+      "media_type": "application/zip",
+      "kind": "package",
+      "required": true,
+      "name": "shared.zip"
+    }
+  ],
+  "SHARED": [
+    {
+      "purpose": "Czyste spokojne niebo świtu bez ciał niebieskich i chmur",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": false,
+      "name": "sky_dawn.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "sky_dawn.json"
+    },
+    {
+      "purpose": "Czyste dzienne niebo bez Słońca i chmur",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": false,
+      "name": "sky_day.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "sky_day.json"
+    },
+    {
+      "purpose": "Czyste niebo zmierzchu bez Słońca i chmur",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": false,
+      "name": "sky_dusk.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "sky_dusk.json"
+    },
+    {
+      "purpose": "Czyste nocne niebo bez gwiazd i Księżyca",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": false,
+      "name": "sky_night.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "sky_night.json"
+    },
+    {
+      "purpose": "Oddzielne subtelne pole gwiazd",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": true,
+      "name": "stars.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "stars.json"
+    },
+    {
+      "purpose": "Pełna neutralna tekstura tarczy Księżyca bez maski fazy",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "1024x1024",
+      "alpha_required": true,
+      "name": "moon_disc.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "moon_disc.json"
+    },
+    {
+      "purpose": "Oddzielna miękka poświata Księżyca",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "1024x1024",
+      "alpha_required": true,
+      "name": "moon_halo.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "moon_halo.json"
+    },
+    {
+      "purpose": "Oddzielna tarcza Słońca",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "512x512",
+      "alpha_required": true,
+      "name": "sun_disc.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "sun_disc.json"
+    },
+    {
+      "purpose": "Oddzielna miękka poświata Słońca",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "1024x1024",
+      "alpha_required": true,
+      "name": "sun_halo.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "sun_halo.json"
+    },
+    {
+      "purpose": "Oddzielne chmury kłębiaste o miękkich brzegach",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": true,
+      "name": "cloud_cumulus.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "cloud_cumulus.json"
+    },
+    {
+      "purpose": "Oddzielne wysokie chmury pierzaste",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": true,
+      "name": "cloud_cirrus.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "cloud_cirrus.json"
+    },
+    {
+      "purpose": "Warstwa pełnego zachmurzenia bez gotowej architektury",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": true,
+      "name": "cloud_overcast.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "cloud_overcast.json"
+    },
+    {
+      "purpose": "Odległa delikatna mgła z miękkimi brzegami, powtarzalna poziomo",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": true,
+      "name": "fog_far.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "fog_far.json"
+    },
+    {
+      "purpose": "Bliska mgła z miękkimi brzegami, powtarzalna poziomo",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "2048x1152",
+      "alpha_required": true,
+      "name": "fog_near.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "fog_near.json"
+    },
+    {
+      "purpose": "Tekstura drobnego deszczu, neutralna przezroczysta powtarzalna",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "1024x1024",
+      "alpha_required": true,
+      "name": "rain_fine.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "rain_fine.json"
+    },
+    {
+      "purpose": "Tekstura większych kropel/deszczu, przezroczysta powtarzalna",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "1024x1024",
+      "alpha_required": true,
+      "name": "rain_heavy.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "rain_heavy.json"
+    },
+    {
+      "purpose": "Atlas padających płatków bez zalegającego śniegu",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "1024x1024",
+      "alpha_required": true,
+      "name": "snow_particles.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "snow_particles.json"
+    },
+    {
+      "purpose": "Atlas drobin gradu odmiennych od płatków i kropli",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "1024x1024",
+      "alpha_required": true,
+      "name": "hail_particles.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "hail_particles.json"
+    },
+    {
+      "purpose": "Atlas drobnych rozbryzgów na powierzchni",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "1024x1024",
+      "alpha_required": true,
+      "name": "splash_particles.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "splash_particles.json"
+    },
+    {
+      "purpose": "Atlas pojedynczych jesiennych liści do późniejszego ruchu",
+      "media_type": "image/png",
+      "kind": "layer",
+      "required": true,
+      "preferred_size": "1024x1024",
+      "alpha_required": true,
+      "name": "leaf_particles.png"
+    },
+    {
+      "purpose": "Format, kadrowanie, obszary atlasu lub deklaracja powtarzalności",
+      "media_type": "application/json",
+      "kind": "metadata",
+      "required": true,
+      "name": "leaf_particles.json"
+    }
+  ]
+}
