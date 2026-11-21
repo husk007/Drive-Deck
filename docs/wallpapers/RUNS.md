@@ -11,3 +11,11 @@
 - Pozostałe kandydaty wymagają pełnej kontroli. Nie wykonano dopasowania całego zestawu warstw ani złożeń kontrolnych. Żaden etap grafiki nie ma DONE.
 - Osobny sprite drzewa nie jest przypisany do konkretnej sceny i nie zalicza etapu TRUNKS.
 - Konfiguracja harmonogramu jest zapisywana po utworzeniu usługi w AUTOMATION.json i scheduler w BACKLOG.json. Brak pierwszego wykonanego przebiegu automatycznego.
+
+## 2026-11-22 — harmonogram skonfigurowany
+
+- Zadanie „Generuj tapety DriveDeck” utworzono i potwierdzono jako włączone.
+- Częstotliwość: co godzinę o pełnej godzinie, Europe/Warsaw.
+- Pierwszy zaplanowany przebieg: 2026-11-22 01:00 CET; nie nastąpił jeszcze w chwili konfiguracji.
+- Stan wykonania automatycznego: nieweryfikowany; konfiguracja nie jest dowodem zakończenia generowania w tle.
+- Zapisano identyfikator do automatycznego wyłączenia po faktycznym zamknięciu wszystkich zadań i końcowych QA.

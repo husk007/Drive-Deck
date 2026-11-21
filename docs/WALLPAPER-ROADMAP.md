@@ -191,7 +191,7 @@ Wpis gotowego pliku w `artifacts` musi zawierać co najmniej ścieżkę, trwały
 
 ## 7. Zlecenie wykonywane co godzinę
 
-Wymagany rytm to **raz na godzinę**, w strefie Europe/Warsaw. To częstotliwość uruchamiania pracy, a nie deklaracja, że generator działa bez przerwy pomiędzy uruchomieniami. Faktyczne uruchomienie harmonogramu potwierdza dopiero istniejący identyfikator automatyzacji zapisany w `scheduler.automation_id` i `configured = true`. Sam ten dokument nie konfiguruje usługi.
+**Harmonogram został utworzony i włączony: co godzinę o pełnej godzinie, strefa Europe/Warsaw. Pierwszy zaplanowany przebieg: 22 listopada 2026 o 01:00 CET.** Potwierdzone ID zapisano w `scheduler.automation_id` oraz `AUTOMATION.json`; `configured = true`. Pierwszy przebieg wykonawczy jeszcze nie nastąpił (`execution_verified = false`). Harmonogram jest częstotliwością uruchamiania pracy, a nie deklaracją nieprzerwanego działania generatora.
 
 ### Przebieg pojedynczego uruchomienia
 
