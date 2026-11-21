@@ -34,6 +34,12 @@ import org.opencarproject.launcher.core.pure.RegionResolver
 import org.opencarproject.launcher.core.pure.RegionalScene
 import org.opencarproject.launcher.core.pure.ViewportRules
 import java.util.Calendar
+import java.time.Instant
+import java.time.ZoneId
+import org.opencarproject.launcher.core.pure.WallpaperEnvironmentResolver
+import org.opencarproject.launcher.core.pure.Season
+import org.opencarproject.launcher.core.pure.LunarPhase
+import org.opencarproject.launcher.core.pure.WallpaperEnvironment
 
 private enum class DayPhase { DAWN, DAY, DUSK, NIGHT }
 
@@ -58,6 +64,7 @@ fun RegionalWallpaper() {
     var scene by remember { mutableStateOf(RegionResolver.DEFAULT) }
     var phase by remember { mutableStateOf(dayPhase()) }
     var viewport by remember { mutableStateOf(IntSize.Zero) }
+    var environment by remember { mutableStateOf(WallpaperEnvironmentResolver.resolve(Instant.now(), ZoneId.systemDefault(), null)) }
 
     LaunchedEffect(context) {
         var firstFix = true
@@ -65,6 +72,7 @@ fun RegionalWallpaper() {
         var consecutive = 0
         while (isActive) {
             phase = dayPhase()
+            environment = WallpaperEnvironmentResolver.resolve(Instant.now(), ZoneId.systemDefault(), null)
             val location = withContext(Dispatchers.IO) { recentLocation(context) }
             if (location != null) {
                 val next = RegionResolver.resolve(location.latitude, location.longitude)
@@ -105,7 +113,10 @@ fun RegionalWallpaper() {
         val viewportSpec = ViewportRules.fromPixels(
             size.width.toInt(), size.height.toInt(), (density.density * 160f).toInt()
         )
-        val palette = colors(phase)
+        val palette = seasonalColors(colors(phase), environment.season)
+        if (phase == DayPhase.NIGHT && environment.phase != LunarPhase.NEW) {
+            drawMoon(environment, palette)
+        }
         drawRect(brush = Brush.verticalGradient(listOf(palette.skyTop, palette.skyBottom)))
         val horizon = size.height * viewportSpec.horizonFraction
         when (scene.kind) {
@@ -216,4 +227,34 @@ private fun DrawScope.drawFields(horizon: Float, c: SceneryColors) {
         close()
     }
     drawPath(hills, c.land)
+}
+
+private fun seasonalColors(base: SceneryColors, season: Season): SceneryColors = when (season) {
+    Season.SPRING -> base.copy(land = Color(0xFF315247), accent = Color(0xFF9EBF9B))
+    Season.SUMMER -> base.copy(land = Color(0xFF274A39), accent = Color(0xFF80AB83))
+    Season.AUTUMN -> base.copy(land = Color(0xFF5A3B2C), accent = Color(0xFFC78A4B))
+    Season.WINTER -> base.copy(land = Color(0xFF4A5B68), accent = Color(0xFFB5CAD5))
+}
+
+/** Approximate illuminated disk, clipped to the circular Moon silhouette. */
+private fun DrawScope.drawMoon(env: WallpaperEnvironment, palette: SceneryColors) {
+    val radius = minOf(size.width, size.height) * 0.045f
+    val center = Offset(size.width * 0.83f, size.height * 0.17f)
+    drawCircle(Color(0xFF36445B), radius, center)
+    val waxing = env.phase == LunarPhase.WAXING_CRESCENT ||
+        env.phase == LunarPhase.FIRST_QUARTER || env.phase == LunarPhase.WAXING_GIBBOUS
+    val illumination = env.illuminatedFraction.toFloat().coerceIn(0f, 1f)
+    val lit = Color(0xFFE2DCC9)
+    // Simple clipped vertical strips produce a recognisable phase without bitmap assets.
+    val slices = 48
+    for (i in 0 until slices) {
+        val x = -radius + 2f * radius * (i + 0.5f) / slices
+        val norm = x / radius
+        val edge = kotlin.math.sqrt((1f - norm * norm).coerceAtLeast(0f)) * radius
+        val litSide = if (waxing) norm > 1f - 2f * illumination else norm < 2f * illumination - 1f
+        if (litSide) {
+            drawLine(lit, Offset(center.x + x, center.y - edge),
+                Offset(center.x + x, center.y + edge), strokeWidth = radius * 2f / slices)
+        }
+    }
 }
