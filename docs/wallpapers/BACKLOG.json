@@ -87,9 +87,9 @@
   "active_run": null,
   "updated_on": "2026-11-22",
   "status_counts": {
-    "DONE": 15,
+    "DONE": 16,
     "REWORK": 2,
-    "TODO": 592,
+    "TODO": 591,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -2287,19 +2287,73 @@
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
         "assets/wallpapers/shared/snow_particles.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/snow_particles.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/snow_particles.png",
+          "bytes": 923506,
+          "sha256": "40502f5cf831ced3e2d71ad44ba6434f64c8e7f66f4bfb1a9ad7b0c869bec9d6",
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 140,
+          "nontransparent_pixels": 50397,
+          "git_blob_sha": "5ac5309e326b349d77f60ba3298824d058f41f03",
+          "verified_at": "2026-11-22T08:06:00Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/snow_particles.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/snow_particles.json",
+          "bytes": 1236,
+          "sha256": "1526f134fc0ae8a0b01477f1656467dfffe768b88792c27201dd9257231c1d3c",
+          "media_type": "application/json",
+          "git_blob_sha": "763147c69f7d2f05613fa6aab84659506bbba2be",
+          "verified_at": "2026-11-22T08:06:00Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T08:06:00Z",
+        "reviewed_by": "actual PNG preview, transparency analysis and GitHub binary readback",
+        "checks": [
+          {
+            "name": "PNG + JSON persist with SHA-256",
+            "result": "PASS",
+            "evidence": "PNG 40502f5cf831ced3e2d71ad44ba6434f64c8e7f66f4bfb1a9ad7b0c869bec9d6; JSON 1526f134fc0ae8a0b01477f1656467dfffe768b88792c27201dd9257231c1d3c"
+          },
+          {
+            "name": "PNG dimensions and transparency",
+            "result": "PASS",
+            "evidence": "1280x720 PNG indexed+tRNS, alpha 0..140, 50397 visible alpha pixels; checked after GitHub readback"
+          },
+          {
+            "name": "Appearance",
+            "result": "PASS",
+            "evidence": "Reviewed actual generated image on dark navy sky: discrete flakes in three depth groups, soft blur, slight short trails, no opaque background"
+          },
+          {
+            "name": "Separation of phenomena",
+            "result": "PASS",
+            "evidence": "No accumulated snow on buildings or terrain; no claim of animated behavior"
+          }
+        ],
+        "notes": "The asset is a procedural static sprite, not an animated effect. Native 1280x720, no artificial upscaling."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
-      "queue_order": 41
+      "queue_order": 41,
+      "attempts": 1,
+      "updated_at": "2026-11-22T08:06:00Z"
     },
     {
       "id": "shared:HAIL",

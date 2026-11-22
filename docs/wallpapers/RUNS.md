@@ -104,3 +104,11 @@
 - Wytworzono nowy rzeczywisty plik `assets/wallpapers/candidates/weather_cloud_cirrus_v2_procedural.png` z osobnej sesji ilustracji image_gen i proceduralnego renderowania: natywny PNG 1280×720, kanał tRNS, 207820 pikseli z alfa>0, alfa 0–130, brzegi 0, Git blob `b63d947ffdfc0f320772d1164857d2a265193a97`, SHA256 `32f88aaf3d8b94522c717cebfec34da3ff41a39b471fa1a92fc547518e9f6bda`, 923506 bajtów.
 - Po zapisie ponownie odczytano bazowe64 z GitHub i sprawdzono SHA-256 implementacją testowaną na znanym wektorze. Rzeczywisty PNG obejrzano na granatowym tle; sylwetki są bardziej różnorodne niż V1, ale drobne pasma nadal mają widoczny powtarzalny splot, więc status pozostaje **REVIEW**, nie DONE.
 - Poprzedni kandydat V1 oznaczony SUPERSEDED w indeksie. Skrypt animacji, API pogody i astronomia nie były zmieniane. Kolejny krok: usunąć geometryczne prążki z cirrusów albo poprawić kadrowanie/segmentację Hiellego. Pełne QA scen 0/49.
+
+
+## 2026-11-22T08:06:00Z — przebieg 09B: śnieg padający, osobny atlas
+
+- Wytworzono proceduralnie i zapisano faktyczny plik `assets/wallpapers/shared/snow_particles.png`, 1280×720 PNG indexed8+tRNS, 923506 B, 1046 płatków/drobinek (690 małych, 260 średnich, 96 bliskich), 50397 pikseli z alfa > 0, alfa 0..140. SHA256 `40502f5cf831ced3e2d71ad44ba6434f64c8e7f66f4bfb1a9ad7b0c869bec9d6`, blob `5ac5309e326b349d77f60ba3298824d058f41f03`.
+- Zapisano `assets/wallpapers/shared/snow_particles.json` z SHA-256 `1526f134fc0ae8a0b01477f1656467dfffe768b88792c27201dd9257231c1d3c`. Wykonano niezależny od lokalnego generatora GitHub readback PNG w base64 i sprawdzono identyczną sumę oraz nagłówek PNG, wymiary i kolor typu indexed; podgląd źródłowych pikseli złożony na granatowym tle obejrzany.
+- Materiał jest samodzielnym rastrem proceduralnym, nie kopią pikseli z image_gen; nie zawiera śniegu zalegającego ani gotowej animacji. `shared:SNOW_FALL` oznaczono DONE po weryfikacji obu wymaganych plików.
+- `shared:CLOUD_CIRRUS` nadal REVIEW (V2 z regularną teksturą). `zyrardow-hiellego:BASE` i `warszawa-pkin:BASE` pozostają REWORK. Liczniki 16 DONE, 1 REVIEW, 2 REWORK, 591 TODO, 0 BLOCKED, QA scen 0/49.

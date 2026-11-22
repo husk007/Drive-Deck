@@ -391,3 +391,10 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - [ ] `shared:CLOUD_CIRRUS`: nowy kandydat [PNG V2](../assets/wallpapers/candidates/weather_cloud_cirrus_v2_procedural.png), 1280×720, prawdziwe przezroczyste tło, SHA-256 `32f88aaf3d8b94522c717cebfec34da3ff41a39b471fa1a92fc547518e9f6bda`; wzór jest mniej sinusoidalny niż V1, ale podgląd na ciemnym niebie nadal ujawnia powtarzalną teksturę. Wymaga poprawy wizualnej, więc pozostaje **REVIEW**.
 - `zyrardow-hiellego:BASE` i `warszawa-pkin:BASE` pozostają **REWORK**; nie wygenerowano fikcyjnych masterów architektury. Odnotowano niezależną koncepcję image_gen i proceduralny PNG w repo.
 - Stan: **15 DONE · 1 REVIEW · 2 REWORK · 592 TODO · 0 BLOCKED**, 0/49 pełnych QA scen. Kolejny etap: finalna korekta cirrusów lub zgodny geometrycznie podział Hiellego.
+
+
+### Przebieg 09B — 22.11.2026: osobna warstwa padającego śniegu
+
+- [x] `shared:SNOW_FALL` — [PNG](../assets/wallpapers/shared/snow_particles.png) i [metadane](../assets/wallpapers/shared/snow_particles.json). Natywny atlas 1280×720: 1046 drobinek, trzy wielkości, przezroczystość alfa 0–140. Zapisany i ponownie zweryfikowany SHA-256 `40502f5cf831ced3e2d71ad44ba6434f64c8e7f66f4bfb1a9ad7b0c869bec9d6`.
+- To statyczne źródło graficzne, niezależne od śniegu zalegającego na dachach lub ziemi, bez udawania gotowej animacji. Podgląd na nocnym niebie zaakceptowany.
+- Stan po: **16 DONE · 1 REVIEW · 2 REWORK · 591 TODO · 0 BLOCKED**, pełne QA scen 0/49. Następne: Hiellego BASE, poprawka CLOUD_CIRRUS lub grad.
