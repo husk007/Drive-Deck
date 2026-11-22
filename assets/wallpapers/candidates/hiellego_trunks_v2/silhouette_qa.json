@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "run_id": "hourly-trunks-qa-20261122T180604Z",
+  "task_id": "zyrardow-hiellego:TRUNKS",
+  "result": "REWORK",
+  "generated_on": "2026-11-22T18:14:03.730Z",
+  "master_sha256": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
+  "tool": "image_gen",
+  "artifacts": [
+    {
+      "file": "assets/wallpapers/candidates/hiellego_trunks_v2/trunks_back_silhouette_v2.png",
+      "bytes": 1060,
+      "sha256": "df71e7574afd793fa632df52e51256669a8c1b76cbb24b62d5a61e4fc866c1f5",
+      "git_sha": "aed62cc0af449078fb18fa25aaef9ad66c7c7121",
+      "canvas": [
+        1672,
+        941
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        380,
+        707,
+        464,
+        834
+      ],
+      "gen_id": "08bf4fcb-13f4-4c2d-a07f-902f59d5191c",
+      "visually_inspected_local": true
+    },
+    {
+      "file": "assets/wallpapers/candidates/hiellego_trunks_v2/trunks_front_silhouette_v2.png",
+      "bytes": 3097,
+      "sha256": "3e83816c4d3e2161f6729806ba418aad95d52cc583e18100e4ed9290228ddf4f",
+      "git_sha": "bb23c064afa93c9c76b1d4229759c1b25fe4247a",
+      "canvas": [
+        1672,
+        941
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "alpha_bbox": [
+        176,
+        681,
+        425,
+        864
+      ],
+      "gen_id": "9ab3db42-3d78-47ed-b00f-ae4dc1deb2d5",
+      "visually_inspected_local": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Independent image_gen source for each silhouette",
+      "result": "PASS"
+    },
+    {
+      "name": "Source RGBA genuine alpha",
+      "result": "PASS"
+    },
+    {
+      "name": "Silhouette placement on 1672x941 native scene canvas",
+      "result": "PASS; approximate anchor"
+    },
+    {
+      "name": "PNG signature/IHDR/true transparent pixels local",
+      "result": "PASS"
+    },
+    {
+      "name": "Local Git blob SHA-1 equals remote GitHub blob SHA",
+      "result": "PASS"
+    },
+    {
+      "name": "After-commit remote file re-read",
+      "result": "PENDING"
+    },
+    {
+      "name": "Full-fidelity RGB texture",
+      "result": "FAIL; geometry-only silhouettes"
+    },
+    {
+      "name": "BASE overlay, occlusion and antialiased edges",
+      "result": "PENDING"
+    }
+  ],
+  "github_actions": {
+    "workflow_run_url": "https://github.com/husk007/AA-launcher-/actions/runs/45053699115",
+    "conclusion": "failure",
+    "steps_received": 0,
+    "uploaded_output": false,
+    "note": "Workflow ended before any reported steps. Do not assert generated composites."
+  },
+  "qa_decision": "Not DONE. Source masks saved for registration, original trunk stage still needs production full-fidelity RGBA and BASE compositing."
+}

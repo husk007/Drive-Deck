@@ -84,21 +84,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "hourly-trunks-qa-20261122T180604Z",
-    "task_ids": [
-      "zyrardow-hiellego:TRUNKS"
-    ],
-    "claimed_at": "2026-11-22T18:06:08.465Z",
-    "expires_at": "2026-11-22T18:51:08.465Z",
-    "heartbeat_at": "2026-11-22T18:06:08.465Z"
-  },
-  "updated_on": "2026-11-22T18:06:08.465Z",
+  "active_run": null,
+  "updated_on": "2026-11-22T18:14:03.730Z",
   "status_counts": {
     "TODO": 584,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "REVIEW": 0,
-    "REWORK": 1,
+    "REWORK": 2,
     "BLOCKED": 0,
     "DONE": 24,
     "N_A": 0
@@ -1278,7 +1270,7 @@
       "id": "zyrardow-hiellego:TRUNKS",
       "scene_id": "zyrardow-hiellego",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:BASE",
         "zyrardow-hiellego:DEPTH"
@@ -1338,53 +1330,105 @@
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_trunks_v1/trunks_front_candidate.png",
           "generated_from_image_gen": true,
           "run_id": "hourly-trunks-candidates-20261122T170959918Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_trunks_v2/trunks_back_silhouette_v2.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_trunks_v2/trunks_back_silhouette_v2.png",
+          "bytes": 1060,
+          "sha256": "df71e7574afd793fa632df52e51256669a8c1b76cbb24b62d5a61e4fc866c1f5",
+          "git_blob_sha": "aed62cc0af449078fb18fa25aaef9ad66c7c7121",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "P indexed 1-bit + PNG tRNS",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "alpha_bbox": [
+            380,
+            707,
+            464,
+            834
+          ],
+          "candidate": true,
+          "source_generator": "image_gen",
+          "generation_id": "08bf4fcb-13f4-4c2d-a07f-902f59d5191c",
+          "verified_at": null,
+          "notes": "Geometry-only binary alpha silhouette. NOT a production TRUNKS texture; visual composite/registration pending."
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_trunks_v2/trunks_front_silhouette_v2.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_trunks_v2/trunks_front_silhouette_v2.png",
+          "bytes": 3097,
+          "sha256": "3e83816c4d3e2161f6729806ba418aad95d52cc583e18100e4ed9290228ddf4f",
+          "git_blob_sha": "bb23c064afa93c9c76b1d4229759c1b25fe4247a",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "P indexed 1-bit + PNG tRNS",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "alpha_bbox": [
+            176,
+            681,
+            425,
+            864
+          ],
+          "candidate": true,
+          "source_generator": "image_gen",
+          "generation_id": "9ab3db42-3d78-47ed-b00f-ae4dc1deb2d5",
+          "verified_at": null,
+          "notes": "Geometry-only binary alpha silhouette. NOT a production TRUNKS texture; visual composite/registration pending."
         }
       ],
       "qa": {
-        "status": "PARTIAL",
-        "reviewed_at": "2026-11-22T17:09:59.918Z",
-        "reviewed_by": "visual source and exported PNG inspection; local pixel statistics, verified Git blob identity",
+        "status": "FAIL",
+        "reviewed_at": "2026-11-22T18:14:03.730Z",
+        "reviewed_by": "local source-image visual review and PNG pixel checks; full BASE overlay still unavailable",
         "checks": [
           {
-            "name": "ImageGen source created per asset",
+            "name": "Independent image_gen source for each silhouette",
             "result": "PASS"
           },
           {
-            "name": "Native canvas 1672x941 and real PNG tRNS alpha",
+            "name": "Source RGBA genuine alpha",
             "result": "PASS"
           },
           {
-            "name": "Source-derived pixels in 2 separate small perspective tree cutouts",
+            "name": "Silhouette placement on 1672x941 native scene canvas",
+            "result": "PASS; approximate anchor"
+          },
+          {
+            "name": "PNG signature/IHDR/true transparent pixels local",
             "result": "PASS"
           },
           {
-            "name": "Verify registered geometry on frozen BASE scene",
+            "name": "Local Git blob SHA-1 equals remote GitHub blob SHA",
+            "result": "PASS"
+          },
+          {
+            "name": "After-commit remote file re-read",
             "result": "PENDING"
           },
           {
-            "name": "Inspect contrast and antialiasing over original building, street and sky",
-            "result": "PENDING"
+            "name": "Full-fidelity RGB texture",
+            "result": "FAIL; geometry-only silhouettes"
           },
           {
-            "name": "Promote to full-quality 8-bit RGBA production layers and anchor metadata",
+            "name": "BASE overlay, occlusion and antialiased edges",
             "result": "PENDING"
           }
         ],
-        "notes": "Both PNGs are color-quantized candidate studies, not accepted high-quality production trunk layers. Alpha max <255, small scaled tree; source BASE bytes unavailable in current authoring container, so visual composite/anchor alignment is NOT verified."
+        "notes": "Not DONE. Source masks saved for registration, original trunk stage still needs production full-fidelity RGBA and BASE compositing."
       },
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
-        "2026-11-22T17:09:59.918Z: Two genuine image_gen tree cutouts, individually generated and exported onto 1672x941 canvas, recorded as Git-hosted candidate previews, not production. Needs proper source master overlay and full-resolution RGBA before DONE."
+        "2026-11-22T17:09:59.918Z: Two genuine image_gen tree cutouts, individually generated and exported onto 1672x941 canvas, recorded as Git-hosted candidate previews, not production. Needs proper source master overlay and full-resolution RGBA before DONE.",
+        "2026-11-22T18:14:03.730Z: Two new image_gen-derived true-transparent registration silhouettes saved for Hiellego back/front, but these have flat geometry-only 1-bit alpha. Full production RGBA texture and actual BASE overlay remain incomplete; GH Actions review run failed before steps. Marked REWORK, never DONE."
       ],
       "queue_order": 4,
       "attempts": 2,
-      "updated_at": "2026-11-22T18:06:08.465Z",
-      "lease": {
-        "run_id": "hourly-trunks-qa-20261122T180604Z",
-        "claimed_at": "2026-11-22T18:06:08.465Z",
-        "expires_at": "2026-11-22T18:51:08.465Z",
-        "heartbeat_at": "2026-11-22T18:06:08.465Z"
-      },
+      "updated_at": "2026-11-22T18:14:03.730Z",
+      "lease": null,
       "blocked_reason": null
     },
     {

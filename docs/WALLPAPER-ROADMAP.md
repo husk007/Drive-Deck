@@ -1,5 +1,13 @@
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
+## Przebieg 22.11.2026 — Hiellego TRUNKS, nowe maski sylwetek do dopasowania
+
+- **REWORK `zyrardow-hiellego:TRUNKS`**: dwa nowe, osobno wygenerowane obrazy image_gen przetworzono na rzeczywiste przezroczyste maski sylwetek 1672×941: [tylna](../assets/wallpapers/candidates/hiellego_trunks_v2/trunks_back_silhouette_v2.png) i [przednia](../assets/wallpapers/candidates/hiellego_trunks_v2/trunks_front_silhouette_v2.png). To pomocnicze materiały do rejestracji, **nie gotowe kolorowe pnie**; zachowano wcześniejsze źródła i kandydatów.
+- Sumy SHA-256, natywne wymiary i kotwice (427,834) oraz (300,864) podano w [QA](../assets/wallpapers/candidates/hiellego_trunks_v2/silhouette_qa.json) i [roboczych kotwicach](../assets/wallpapers/candidates/hiellego_trunks_v2/vegetation_anchors_review.json). Sprawdzono lokalnie rzeczywiste PNG z przezroczystością, sylwetki oraz identyczność Git blob SHA-1, ale brak wizualnego złożenia na zatwierdzonym BASE v7 i sprawdzonych krawędzi.
+- Próba wykonania pełnej kontroli w istniejącym workflow GitHub Actions [zakończyła się niepowodzeniem](https://github.com/husk007/AA-launcher-/actions/runs/45053699115) bez udokumentowanych kroków; **nie** zaliczono niewytworzonych plików. Brak przymusowego ponawiania i brak płatnych zewnętrznych API.
+- Stan **24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO**. Następny krok: odzyskać QA kompozytowe z BASE i pełną jakość drzew, następnie wymagane `trunks_back.png`, `trunks_front.png`, `vegetation_anchors.json`. Harmonogram pozostaje aktywny.
+
+
 ## Przebieg 22.11.2026 — Hiellego TRUNKS, dwa rzeczywiste kandydaty
 
 - **REVIEW `zyrardow-hiellego:TRUNKS`**: dwa niezależnie wygenerowane przez image_gen drzewa bez liści, zapisane w GitHub jako [trunks_back_candidate.png](../assets/wallpapers/candidates/hiellego_trunks_v1/trunks_back_candidate.png) oraz [trunks_front_candidate.png](../assets/wallpapers/candidates/hiellego_trunks_v1/trunks_front_candidate.png). Materiały mają natywne płótno 1672×941 i prawdziwą przezroczystość PNG tRNS (nie wmalowaną szachownicę).
