@@ -735,12 +735,13 @@
         "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona.",
         "Review 2026-11-22: flattened street pavement and furniture baked into architecture; must separate layers before BASE DONE.",
         "2026-11-22: techniczna wersja SVG suchego bruku (17+ rzędów, transparentne tło, wspólne 1672x941) zapisana i odczytana z repo; nie zastępuje obowiązkowego terrain_near.png. Binarny zapis PNG nadal zablokowany, etap BLOCKED.",
-        "2026-11-22 next step: wrote reproducible Pillow split script and Actions workflow; three native 1672x941 candidate PNGs tested locally with identical full-image reassembly. Upload of PNGs via Actions awaits verification; keep task BLOCKED/REWORK, do not mark DONE."
+        "2026-11-22 next step: wrote reproducible Pillow split script and Actions workflow; three native 1672x941 candidate PNGs tested locally with identical full-image reassembly. Upload of PNGs via Actions awaits verification; keep task BLOCKED/REWORK, do not mark DONE.",
+        "Przebieg 2026-11-22: GitHub Actions Hiellego workflow run 45031912667 completed failure (job 137237139775 had no recorded steps; logs unavailable 404), so PNG generated locally were NOT written into repo. Workflow and source Python saved, but transfer remains BLOCKED."
       ],
       "attempts": 2,
       "updated_at": "2026-11-22",
       "queue_order": 2,
-      "blocked_reason": "2026-11-22: image_gen succeeded locally, but current runtime cannot transfer generated binary PNG into GitHub connector; container network cannot resolve github.com. Recheck binary upload access on next run; not a permanent scene block. Missing color architecture master and terrain_far/terrain_near."
+      "blocked_reason": "Generated image PNG cannot be uploaded directly from current container to private GitHub via connector. Newly added GitHub Actions pipeline failed immediately (run 45031912667), no artifact persisted; log API returned 404. Check GitHub Actions repository settings/runners/policy before next retry."
     },
     {
       "id": "zyrardow-hiellego:DEPTH",

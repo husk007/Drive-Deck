@@ -177,3 +177,10 @@
 - Utworzono rzeczywistą grafikę image_gen: oddzielna architektura Hiellego na przezroczystości (1672x941) oraz 3 kandydackie warstwy PNG ze sprawdzonego materiału bazowego. Wszystkie pliki lokalne, wymagają trwałego transferu do repo.
 - Lokalny test odtworzenia wcześniejszego mastera przez sumowanie 3 warstw: PASS, różnica 0. Dokładność separacji architektura/bruk: PENDING; nie uznawać za DONE.
 - Dodano skrypt i GitHub Actions do generowania tych trzech PNG w prywatnym repozytorium bez transferu przez model. Workflow może wymagać uprawnień Actions i potwierdzenia wyniku. Harmonogram nie został wyłączony.
+
+
+### Weryfikacja po commicie: workflow eksportu nie wykonał zadania
+
+- https://github.com/husk007/AA-launcher-/actions/runs/45031912667 — conclusion=failure, job 137237139775, brak kroków w API; próba pobrania logów zwróciła 404 BlobNotFound.
+- Nie przeniesiono lokalnych kandydatów PNG do repo. Zachowano status Hiellego BASE=BLOCKED. Żaden etap nie dostał fałszywego DONE.
+- Commit ze skryptem i maską SVG jest trwały. Kolejny przebieg musi sprawdzić politykę GitHub Actions/runnery i możliwość zapisu, dopiero potem QA PNG i status.

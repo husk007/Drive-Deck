@@ -453,3 +453,6 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 ### 2026-11-22 — Hiellego: powtarzalny podział BASE (w trakcie)
 
 W bieżącym przebiegu powstała nowa neutralna ilustracja architektury image_gen (lokalny kandydat) i 3 rzeczywiste PNG 1672×941 rozdzielające w przybliżeniu wcześniejszą scenę na daleki bruk, bliski bruk i zabudowę. Lokalnie sprawdzono odtworzenie identycznych pikseli po złożeniu. Do repo dodano skrypt Pillow i workflow Actions, który ma utrwalić kandydatów. Nie potwierdzono jeszcze jego wykonania ani poprawności granic warstw, więc Hiellego BASE nadal nie jest DONE. Licznik statusów bez zmian.
+
+
+**Wynik próby automatycznego eksportu:** workflow Hiellego [run 45031912667](https://github.com/husk007/AA-launcher-/actions/runs/45031912667) zakończył się błędem przed odnotowaniem kroków. Brak potwierdzonego transferu binarnych PNG do GitHub. Trzy zweryfikowane lokalnie pliki są dostępne w paczce rozmowy, ale nadal nie mogą otrzymać statusu DONE. Blokada zapisu pozostaje do usunięcia.
