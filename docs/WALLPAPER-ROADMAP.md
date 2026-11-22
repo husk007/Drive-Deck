@@ -1,5 +1,13 @@
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
+## Postęp 22.11.2026 — REF kościoła zatwierdzony, Hiellego kandydat brukowania
+
+- **DONE** `zyrardow-kosciol:REF`: obejrzano dokładnie [fotografię 869.jpg](https://commons.wikimedia.org/wiki/File:%C5%BByrard%C3%B3w%2C_Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_869.jpg) (podgląd 500×667, oryginał 2448×3264), potwierdzono dwie wieże, rozetę i trzy wejścia. Zapisano współrzędne na fotografii w [camera.json](../assets/wallpapers/scenes/zyrardow-kosciol/camera.json) oraz SHA-256; przyszły kadr 16:9 pozostaje do zamrożenia podczas `BASE`.
+- **Kandydat, nie DONE:** [techniczny wektor suchego bruku i chodników Hiellego](../assets/wallpapers/candidates/zyrardow_hiellego_terrain_near_vector_v1.svg), natywne płótno 1672×941, alfa poza obszarem nawierzchni, SHA-256 `94547f163e4a84760628ec61b9b34b04dc8bb7954bf551d2e15874b657ffcb53`. Rzeczywista grafika SVG jest trwała i odczytana ponownie z GitHuba. Nie zastępuje wymaganego PNG, nie potwierdzono kompozycji z architekturą.
+- `zyrardow-hiellego:BASE` nadal **BLOCKED** z powodu niedostępnego transportu produkcyjnego obrazu PNG do repo; próba `image_gen` wyprodukowała lokalny kolorowy kadr 1672×941 (RGBA, alfa 0–255), ale nie zapisano go na GitHubie i nie wolno go uznać za wykonany master. Zapis blokady pochodzi z poprzedniego przebiegu, nie wyłącza harmonogramu.
+- **Stan kanoniczny:** 22 DONE / 0 REVIEW / 1 REWORK / 1 BLOCKED / 586 TODO (610 etapów); QA 0/49. Następny: `zyrardow-kosciol:BASE` po sprawdzeniu sposobu trwałego zapisu PNG, a w razie braku dostępu inny możliwy etap/metadane bez fałszywego DONE.
+
+
 ## Aktualizacja przebiegu 2026-11-22 (blokada transportu PNG)
 
 - `zyrardow-hiellego:BASE` — **BLOCKED**: nowy kandydat 1672×941 wygenerowany lokalnie, ale brak możliwości publikacji binarnego PNG przez aktualne połączenie GitHub. Ponowić test dostępu przy następnym przebiegu. Nie jest to brak generatora ani zatwierdzona warstwa.
