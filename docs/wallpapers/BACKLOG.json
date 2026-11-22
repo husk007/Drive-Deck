@@ -85,14 +85,14 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T12:12:49.197Z",
+  "updated_on": "2026-11-22",
   "status_counts": {
     "DONE": 21,
-    "REVIEW": 0,
+    "REVIEW": 1,
     "REWORK": 2,
     "BLOCKED": 0,
     "IN_PROGRESS": 0,
-    "TODO": 587,
+    "TODO": 586,
     "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -680,6 +680,21 @@
           "candidate": true,
           "verified_at": null,
           "observed_at": "2026-11-21T23:22:00Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_silhouette_v3.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/zyrardow_hiellego_architecture_silhouette_v3.png",
+          "bytes": 197725,
+          "sha256": "9b3a39d2df58f92e3b1ddcd2606e9d9f0aaa68e986c26e5f15fb33364d544621",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "P 1-bit + tRNS",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "candidate": true,
+          "git_blob_sha": "ba12c00bfe583163675e39a79856cf6b81b2f037",
+          "verified_at": "2026-11-22"
         }
       ],
       "qa": {
@@ -693,7 +708,7 @@
         ],
         "reviewed_at": "2026-11-22T03:05:23.085Z",
         "reviewed_by": null,
-        "notes": "Po obejrzeniu kandydata i rzeczywistych zdjec Hiellego: jeden PNG łączy budynki z nawierzchnią i donicami. BASE wymaga osobnych terrain_far / terrain_near / architecture oraz zgodnosci punktow kadru. Obecny plik nie jest pelnym masterem."
+        "notes": "Silhouette v3 (1672x941) from image_gen contour; byte-exact GitHub readback and visual alpha check. Not architecture texture; terrain_far / terrain_near / architecture master missing, no geometry lock. BASE remains REWORK."
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -702,8 +717,8 @@
         "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona.",
         "Review 2026-11-22: flattened street pavement and furniture baked into architecture; must separate layers before BASE DONE."
       ],
-      "attempts": 1,
-      "updated_at": "2026-11-22T03:05:23.085Z",
+      "attempts": 2,
+      "updated_at": "2026-11-22",
       "queue_order": 2
     },
     {
@@ -959,19 +974,57 @@
       "id": "zyrardow-kosciol:REF",
       "scene_id": "zyrardow-kosciol",
       "stage": "REF",
-      "status": "TODO",
+      "status": "REVIEW",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/zyrardow-kosciol/reference.json",
         "assets/wallpapers/scenes/zyrardow-kosciol/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-kosciol/reference.json",
+          "bytes": 2057,
+          "sha256": "1bb0b9c8cf289c70a5ef44949de8617004a2d25f1460d9dbd11534cf971a7778",
+          "media_type": "application/json",
+          "verified_at": "2026-11-22"
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-kosciol/camera.json",
+          "bytes": 1504,
+          "sha256": "2180b05c789df5f2a9689815f5a498943777e17741112cd28e81bb07255cf52c",
+          "media_type": "application/json",
+          "verified_at": "2026-11-22"
+        }
+      ],
+      "qa": {
+        "status": "REVIEW",
+        "reviewed_at": "2026-11-22",
+        "checks": [
+          {
+            "name": "Sources and license metadata",
+            "result": "PASS"
+          },
+          {
+            "name": "General church facade observed in a separate frontal image",
+            "result": "PASS"
+          },
+          {
+            "name": "Specific selected Wikimedia source image viewed and exact camera anchors validated",
+            "result": "PENDING"
+          }
+        ],
+        "notes": "REF artifacts are durable and verified; exact chosen reference photo geometry has not been inspected, so do not mark DONE."
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "Sporządzono dwa wymagane JSON. Przed DONE sprawdzić wizualnie dokładnie wskazane zdjęcie z Wikimedia i skalibrować kotwice kadru."
       ],
-      "queue_order": 13
+      "queue_order": 13,
+      "attempts": 1,
+      "updated_at": "2026-11-22"
     },
     {
       "id": "zyrardow-kosciol:BASE",

@@ -252,12 +252,12 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po kolejnym przebiegu (22.11.2026): **21 DONE · 0 REVIEW · 2 REWORK · 587 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po kolejnym przebiegu (22.11.2026): **21 DONE · 1 REVIEW · 2 REWORK · 586 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
-| Żyrardów — Hiellego | 1/12 | BASE REWORK, DEPTH TODO |
-| Żyrardów — kościół | 0/12 | REF TODO, BASE TODO |
+| Żyrardów — Hiellego | 1/12 | BASE REWORK (nowy kandydat maski 1672×941), DEPTH TODO |
+| Żyrardów — kościół | 0/12 | REF REVIEW (dwa trwałe JSON), BASE TODO |
 | Warszawa | 0/12 | REF TODO, BASE REWORK |
 | Kraków | 0/12 | REF TODO, BASE TODO |
 | Gdańsk | 0/12 | REF TODO, BASE TODO |
@@ -427,3 +427,10 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 
 - [x] `shared:CLOUD_OVERCAST`: [PNG](../assets/wallpapers/shared/cloud_overcast.png) i [manifest](../assets/wallpapers/shared/cloud_overcast.json). Natywny raster 1280×720, PNG indexed8+tRNS, rzeczywista przezroczystość alfa 0–194, SHA-256 `b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce`. Obraz proceduralny po odrębnej próbie `image_gen`, nie jej bezpośredni eksport. Dokładnie ten sam plik obejrzano po złożeniu na granatowym tle, sprawdzono krawędzie i odczyt Pillow.
 - Hiellego BASE i Warszawa BASE pozostają REWORK. Aktualnie **21 DONE · 0 REVIEW · 2 REWORK · 587 TODO · 0 BLOCKED**, QA 0/49. Dalej: poprawka `zyrardow-hiellego:BASE` oraz `shared:PREVIEW` po weryfikacji całości materiałów wspólnych.
+
+
+### 22.11.2026 — geometria Hiellego / referencje kościoła
+
+- **Rzeczywisty plik PNG** [`architecture_silhouette_v3.png`](../assets/wallpapers/candidates/zyrardow_hiellego_architecture_silhouette_v3.png), natywne 1672×941, indeksowany 1 bit i autentyczna alfa tRNS 0/255. Kontur wyznaczono z realnej generacji `image_gen` z widokiem ceglanej ul. Hiellego i łącznika. Plik wizualnie obejrzany, odczytany ponownie z GitHub, SHA-256 `9b3a39d2df58f92e3b1ddcd2606e9d9f0aaa68e986c26e5f15fb33364d544621`. **To wyłącznie kandydat maski sylwety, nie pełny kolorowy master; Hiellego BASE pozostaje REWORK**. Nie zamrożono perspektywy ani nie dopisano brakujących warstw.
+- Zapisano [`reference.json`](../assets/wallpapers/scenes/zyrardow-kosciol/reference.json) i [`camera.json`](../assets/wallpapers/scenes/zyrardow-kosciol/camera.json) dla kościoła Matki Bożej Pocieszenia, z prawami CC BY-SA, opisem autentycznej fasady i szacowanymi punktami kadru. **`REF=REVIEW`**, dopóki nie zostanie bezpośrednio obejrzane dokładnie wybrane zdjęcie z Wikimedia i porównana geometria.
+- Stan: **21 DONE · 1 REVIEW · 2 REWORK · 586 TODO · 0 BLOCKED**; pełne QA scen 0/49. Następny krok: poprawa maskowania/kadru Hiellego i pełny BASE lub zamknięcie `zyrardow-kosciol:REF` po wizualnej kontroli źródła.

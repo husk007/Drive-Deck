@@ -144,3 +144,11 @@
 - Osobne wywołanie `image_gen` przyniosło referencję realistycznego zachmurzenia; zapisany produkcyjny PNG jest niezależną proceduralną grafiką (nie przeniesiono bezpośrednio pikseli generatora). Utworzono `assets/wallpapers/shared/cloud_overcast.png`, 1280×720, 923506 B, PNG indeksowany 8 bitów z tRNS (prawdziwa alfa 0..194); 609486 niezerowych pikseli, wszystkie zewnętrzne brzegi przezroczyste.
 - SHA256 `b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce`, blob 35e2c15f8d284878721da4a42cfb54bf1a13c735. Lokalny renderer Node/Python i niezależny implementacyjnie SHA256 potwierdziły identyczne bajty; obejrzano kompozycję na granatowym tle. Bez wmalowanego nieba, deszczu, śniegu, księżyca i słońca. Sprawdzenie wielowarstwowego użycia w konkretnych scenach odłożone do PREVIEW.
 - Status `shared:CLOUD_OVERCAST` DONE; 21 DONE / 0 REVIEW / 2 REWORK / 587 TODO / 0 BLOCKED. QA 0/49. Nie wyłączano harmonogramu.
+
+
+## 2026-11-22 — geometria Hiellego oraz źródła Żyrardów-kościół
+
+- Odczytano kanoniczne 610 rekordów, active_run=null i dokumenty procesu; GitHub write potwierdzony.
+- `zyrardow-hiellego:BASE` — wykonano rzeczywistą generację `image_gen` przedstawiającą zgodny widok ulicy i łącznika. Z jej alfa wyznaczono przybliżenie konturu 38 punktów i zapisano rzeczywisty kandydat PNG `assets/wallpapers/candidates/zyrardow_hiellego_architecture_silhouette_v3.png` 1672×941, 197725 B, 1-bit indexed+tRNS, SHA-256 `9b3a39d2df58f92e3b1ddcd2606e9d9f0aaa68e986c26e5f15fb33364d544621`, blob `ba12c00bfe583163675e39a79856cf6b81b2f037`. PNG obejrzany i pobrany z GitHub. Maskę oznaczono tylko jako **kandydat**, bo nie zawiera kolorów elewacji ani osobnych podłóg i nie przeszła geometrii pełnego BASE.
+- `zyrardow-kosciol:REF` — zapisano dwa rzeczywiste JSON z opisem neogotyckiej fasady i źródłami Commons CC BY-SA; po odczycie z GitHuba SHA-256 `1bb0b9c8cf289c70a5ef44949de8617004a2d25f1460d9dbd11534cf971a7778` i `2180b05c789df5f2a9689815f5a498943777e17741112cd28e81bb07255cf52c`. Status REVIEW: dokładny kadr źródłowy niezweryfikowany wizualnie.
+- Przed zapisem QA żadna dodatkowa scena nie otrzymała fałszywego DONE. Liczniki: 21 DONE, 1 REVIEW, 2 REWORK, 586 TODO, 0 BLOCKED. QA scen: 0/49.
