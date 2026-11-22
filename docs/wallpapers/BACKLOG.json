@@ -89,8 +89,8 @@
   "status_counts": {
     "DONE": 21,
     "REVIEW": 1,
-    "REWORK": 2,
-    "BLOCKED": 0,
+    "REWORK": 1,
+    "BLOCKED": 1,
     "IN_PROGRESS": 0,
     "TODO": 586,
     "N_A": 0
@@ -655,7 +655,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "BLOCKED",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -708,7 +708,7 @@
         ],
         "reviewed_at": "2026-11-22T03:05:23.085Z",
         "reviewed_by": null,
-        "notes": "Silhouette v3 (1672x941) from image_gen contour; byte-exact GitHub readback and visual alpha check. Not architecture texture; terrain_far / terrain_near / architecture master missing, no geometry lock. BASE remains REWORK."
+        "notes": "Silhouette v3 (1672x941) from image_gen contour; byte-exact GitHub readback and visual alpha check. Not architecture texture; terrain_far / terrain_near / architecture master missing, no geometry lock. BASE remains REWORK. | Local image_gen candidate 1672x941 /mnt/data/wide_clean_cutout_architectural_scene_on_a_transp.png (sha256 e9abbff735fda4639c51bc501d164b5ca5f62edb28759f973bf99d42c7765c65) is not durable on GitHub and requires review, native geometry match, separate terrain. No DONE."
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -719,7 +719,8 @@
       ],
       "attempts": 2,
       "updated_at": "2026-11-22",
-      "queue_order": 2
+      "queue_order": 2,
+      "blocked_reason": "2026-11-22: image_gen succeeded locally, but current runtime cannot transfer generated binary PNG into GitHub connector; container network cannot resolve github.com. Recheck binary upload access on next run; not a permanent scene block. Missing color architecture master and terrain_far/terrain_near."
     },
     {
       "id": "zyrardow-hiellego:DEPTH",
