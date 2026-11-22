@@ -85,14 +85,14 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T16:12:10.421Z",
+  "updated_on": "2026-11-22T17:09:59.918Z",
   "status_counts": {
-    "DONE": 24,
-    "REVIEW": 0,
+    "TODO": 584,
+    "IN_PROGRESS": 0,
+    "REVIEW": 1,
     "REWORK": 1,
     "BLOCKED": 0,
-    "IN_PROGRESS": 0,
-    "TODO": 585,
+    "DONE": 24,
     "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -1270,7 +1270,7 @@
       "id": "zyrardow-hiellego:TRUNKS",
       "scene_id": "zyrardow-hiellego",
       "stage": "TRUNKS",
-      "status": "TODO",
+      "status": "REVIEW",
       "dependencies": [
         "zyrardow-hiellego:BASE",
         "zyrardow-hiellego:DEPTH"
@@ -1280,12 +1280,99 @@
         "assets/wallpapers/scenes/zyrardow-hiellego/trunks_front.png",
         "assets/wallpapers/scenes/zyrardow-hiellego/vegetation_anchors.json"
       ],
-      "artifacts": [],
-      "qa": {},
-      "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/hiellego_trunks_v1/trunks_back_candidate.png",
+          "bytes": 3514,
+          "sha256": "c2ddacc43e1ad4b44d79ee6e6a7187c25e2b3e12a422b3e611dc780b45469bdc",
+          "git_blob_sha": "be394bb94d0c77661770d44e49e062d6bcd85d23",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "P indexed + PNG tRNS alpha (decoded RGBA)",
+          "alpha_min": 0,
+          "alpha_max": 243,
+          "transparent_pixels": 1569801,
+          "partial_alpha_pixels": 3551,
+          "opaque_pixels": 0,
+          "alpha_bbox": [
+            374,
+            714,
+            465,
+            833
+          ],
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_trunks_v1/trunks_back_candidate.png",
+          "generated_from_image_gen": true,
+          "run_id": "hourly-trunks-candidates-20261122T170959918Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_trunks_v1/trunks_front_candidate.png",
+          "bytes": 3797,
+          "sha256": "2f1eefccb2944cb660440a4e786801a19c37477075e1e1553add8a20acb54c06",
+          "git_blob_sha": "756e84e8ae2dbf21f1ee9c4f68ceb4866a5ce260",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "P indexed + PNG tRNS alpha (decoded RGBA)",
+          "alpha_min": 0,
+          "alpha_max": 241,
+          "transparent_pixels": 1568865,
+          "partial_alpha_pixels": 4487,
+          "opaque_pixels": 0,
+          "alpha_bbox": [
+            225,
+            685,
+            373,
+            863
+          ],
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_trunks_v1/trunks_front_candidate.png",
+          "generated_from_image_gen": true,
+          "run_id": "hourly-trunks-candidates-20261122T170959918Z"
+        }
       ],
-      "queue_order": 4
+      "qa": {
+        "status": "PARTIAL",
+        "reviewed_at": "2026-11-22T17:09:59.918Z",
+        "reviewed_by": "visual source and exported PNG inspection; local pixel statistics, verified Git blob identity",
+        "checks": [
+          {
+            "name": "ImageGen source created per asset",
+            "result": "PASS"
+          },
+          {
+            "name": "Native canvas 1672x941 and real PNG tRNS alpha",
+            "result": "PASS"
+          },
+          {
+            "name": "Source-derived pixels in 2 separate small perspective tree cutouts",
+            "result": "PASS"
+          },
+          {
+            "name": "Verify registered geometry on frozen BASE scene",
+            "result": "PENDING"
+          },
+          {
+            "name": "Inspect contrast and antialiasing over original building, street and sky",
+            "result": "PENDING"
+          },
+          {
+            "name": "Promote to full-quality 8-bit RGBA production layers and anchor metadata",
+            "result": "PENDING"
+          }
+        ],
+        "notes": "Both PNGs are color-quantized candidate studies, not accepted high-quality production trunk layers. Alpha max <255, small scaled tree; source BASE bytes unavailable in current authoring container, so visual composite/anchor alignment is NOT verified."
+      },
+      "notes": [
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-11-22T17:09:59.918Z: Two genuine image_gen tree cutouts, individually generated and exported onto 1672x941 canvas, recorded as Git-hosted candidate previews, not production. Needs proper source master overlay and full-resolution RGBA before DONE."
+      ],
+      "queue_order": 4,
+      "attempts": 1,
+      "updated_at": "2026-11-22T17:09:59.918Z",
+      "lease": null,
+      "blocked_reason": null
     },
     {
       "id": "zyrardow-hiellego:SPRING",

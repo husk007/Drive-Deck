@@ -1,5 +1,12 @@
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
+## Przebieg 22.11.2026 — Hiellego TRUNKS, dwa rzeczywiste kandydaty
+
+- **REVIEW `zyrardow-hiellego:TRUNKS`**: dwa niezależnie wygenerowane przez image_gen drzewa bez liści, zapisane w GitHub jako [trunks_back_candidate.png](../assets/wallpapers/candidates/hiellego_trunks_v1/trunks_back_candidate.png) oraz [trunks_front_candidate.png](../assets/wallpapers/candidates/hiellego_trunks_v1/trunks_front_candidate.png). Materiały mają natywne płótno 1672×941 i prawdziwą przezroczystość PNG tRNS (nie wmalowaną szachownicę).
+- Po odczycie rzeczywistych plików wymiary i alfa sprawdzone lokalnie; Git blob SHA zgodne z przeliczonymi bajtami obu plików. **Nie zatwierdzono jako DONE**: w trybie kandydackim obrazy są redukowane kolorystycznie (8 i 4 kolory), brak kontroli złożenia na BASE v7 oraz potwierdzenia położenia na planterach. [Szczegóły i hipotezy kotwic](../assets/wallpapers/candidates/hiellego_trunks_v1/candidate_qa.json).
+- Stan: **24 DONE / 1 REVIEW / 1 REWORK / 0 BLOCKED / 584 TODO**, Hiellego 3/12; QA scen 0/49. Następnie poprawić wierność i dopasowanie TRUNKS, wygenerować/potwierdzić pełne produkcyjne RGBA oraz vegetation_anchors.json. Harmonogram aktywny.
+
+
 ## Przebieg 22.11.2026 — zatwierdzone maski DEPTH Hiellego
 
 - **DONE `zyrardow-hiellego:DEPTH`**: zapisano trzy rzeczywiste, odrębne pliki **PNG RGBA 1672×941** o prawdziwej przezroczystości: [back](../assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png), [main](../assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png), [front](../assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png). [Mapa i raport QA](../assets/wallpapers/scenes/zyrardow-hiellego/depth.json).
@@ -296,11 +303,11 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 2026-11-22T16:12:10.421Z: **24 DONE · 0 REVIEW · 1 REWORK · 585 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 2026-11-22T17:09:59.918Z: **24 DONE · 1 REVIEW · 1 REWORK · 584 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
-| Żyrardów — Hiellego | 3/12 | REF, BASE i DEPTH DONE; TRUNKS TODO |
+| Żyrardów — Hiellego | 3/12 | REF, BASE i DEPTH DONE; TRUNKS REVIEW (2 graficzne kandydatury) |
 | Żyrardów — kościół | 1/12 | REF DONE, BASE TODO |
 | Warszawa | 0/12 | REF TODO, BASE REWORK |
 | Kraków | 0/12 | REF TODO, BASE TODO |
@@ -375,7 +382,7 @@ Stan po przebiegu 2026-11-22T16:12:10.421Z: **24 DONE · 0 REVIEW · 1 REWORK ·
 | shared:PREVIEW | TODO |
 | shared:QA | TODO |
 
-Następny etap w kolejce: **`zyrardow-hiellego:DEPTH`**. Zatwierdzenie BASE nie oznacza ukończenia pełnej sceny ani jej animacji.
+Następny krok: **`zyrardow-hiellego:TRUNKS` REVIEW** — ocena dopasowania do zamrożonego BASE, poprawa jakości i przygotowanie plików produkcyjnych.
 <!-- PROGRESS:END -->
 
 ### Postęp — 22.11.2026: gotowe pierwsze warstwy nieba
