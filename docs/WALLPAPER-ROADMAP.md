@@ -10,7 +10,7 @@ Każda scena będzie zestawem dopasowanych warstw, z których później da się 
 
 Ta mapa dotyczy **materiałów graficznych, referencji, masek, podglądów i pakietów**. Nie oznacza wykonania silnika tapet, działającej animacji, integracji Android Auto, pobierania pogody, obliczeń astronomicznych ani przełączania scen według GPS. Te mechanizmy pozostają następnym etapem projektu.
 
-Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **604 TODO, 3 REVIEW, 3 REWORK, 0 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
+Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **603 TODO, 2 REVIEW, 2 REWORK, 0 BLOCKED, 3 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
 
 ## 2. Zakres zamknięty i kolejność
 
@@ -333,3 +333,7 @@ Stan aktualizacji: 22 listopada 2026. `DONE: 0`, `REVIEW: 3`, `REWORK: 3`, `TODO
 
 Nieprzypisany kandydat: `vegetation_tree_bare_01` — wymaga osadzenia w scenie i dopasowania; nie zalicza TRUNKS.
 <!-- PROGRESS:END -->
+
+### Postęp — 22.11.2026: gotowe pierwsze warstwy nieba
+
+Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared:SUN_HALO` (512×512) jako niezależne, prawdziwe PNG RGBA wraz z manifestami JSON i sumami SHA-256. Grafiki nadają się do późniejszego maskowania faz i animacji; nie ma jeszcze działającego silnika tapet.
