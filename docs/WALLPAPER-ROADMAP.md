@@ -252,7 +252,7 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 11 (22.11.2026): **19 DONE · 1 REVIEW · 2 REWORK · 588 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 12 (22.11.2026): **20 DONE · 0 REVIEW · 2 REWORK · 588 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
@@ -318,7 +318,7 @@ Stan po przebiegu 11 (22.11.2026): **19 DONE · 1 REVIEW · 2 REWORK · 588 TODO
 | shared:SUN_DISC | DONE |
 | shared:SUN_HALO | DONE |
 | shared:CLOUD_CUMULUS | DONE |
-| shared:CLOUD_CIRRUS | REVIEW |
+| shared:CLOUD_CIRRUS | DONE |
 | shared:CLOUD_OVERCAST | TODO |
 | shared:FOG_FAR | DONE |
 | shared:FOG_NEAR | DONE |
@@ -414,3 +414,10 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - Pierwsze QA wykryło piksel na brzegu atlasu, dlatego poprawiono przesłanianie/marginesy przed statusem DONE; po zapisie ponownie sprawdzono prawdziwe bajty z GitHuba, CRC32/Adler32, 32 komórki i SHA-256. Materiał to proceduralna ilustracja, nie kopia pikseli image_gen. Pozostaje do późniejszej animacji.
 - `zyrardow-hiellego:BASE` oraz `warszawa-pkin:BASE` nadal REWORK; brak bezpiecznie rozdzielonej geometrii, a `shared:CLOUD_CIRRUS` pozostaje REVIEW z widoczną regularnością włókien. Nie zaliczono ich bez QA.
 - Stan: **19 DONE · 1 REVIEW · 2 REWORK · 588 TODO · 0 BLOCKED**; pełne QA scen nadal 0/49.
+
+
+### Przebieg 12 — 22.11.2026: cirrusy z rzeczywistego obrazu image_gen
+
+- [x] `shared:CLOUD_CIRRUS` — [PNG](../assets/wallpapers/shared/cloud_cirrus.png) i [JSON](../assets/wallpapers/shared/cloud_cirrus.json). Podstawa graficzna powstała w rzeczywistym `image_gen`; jej geometrię przezroczystości pobrano do kontrolowanej 128×72 siatki i odtworzono jako 1280×720 PNG indexed8+tRNS bez kolorowych obwódek. To przeróbka wygenerowanego obrazu, nie niezależnie wymyślony kadr. SHA-256 `4b1abe152efc7db7da3dfd795be164c0ba2fdcbf2a39751057de27e0bb40abb7`, alfa 0–242, 175984 pikseli z alfa >0, wszystkie brzegi przezroczyste.
+- Obejrzano **kompozycję z rzeczywistych pikseli zapisanych w GitHubie** na granatowym niebie. Kontrole CRC32 wszystkich bloków PNG, pełnego dekodowania, rozmiaru i SHA256 zaliczone. Nie ma układu geometrycznych krzyżujących się kresek, który dyskwalifikował V1/V2. Poprzednich kandydatów nie usunięto; oznaczono jako SUPERSEDED.
+- Hiellego BASE i Warszawa BASE nadal REWORK, brak kompletnych warstw rozdzielonego podłoża i budynków. **20 DONE · 0 REVIEW · 2 REWORK · 588 TODO · 0 BLOCKED**; sceny QA: **0/49**. Następny: `zyrardow-hiellego:BASE`, potem `shared:CLOUD_OVERCAST` jeśli podział architektury nadal niewykonalny.

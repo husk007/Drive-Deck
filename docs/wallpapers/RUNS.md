@@ -129,3 +129,10 @@
 - Wygenerowano prawdziwy proceduralny atlas 32 liści, 8×4 po 160×180, PNG 1280×720, indexed8+tRNS, 923506 bajtów. Nie wmalowano nieba ani efektów pogody. Koncepcje image_gen wykonane oddzielnie, lecz plik w repo to niezależny raster proceduralny.
 - SHA256 PNG: `ced458f90c9ddf09b41f7e10afd446c4d7474c419e9940559cf24f861e6097eb`, blob `31e4be6e2494f97b0a73276bc9b9e0cf5279256d`; rzeczywista alfa 0..242, piksele niezerowe 71425. Kontrola wizualna na nocnym tle. Pierwsze QA ujawniło jeden piksel na brzegu — poprawiono przezroczyste marginesy wszystkich 32 komórek przed zatwierdzeniem. Testy CRC32/Adler32, 32/32 komórek, brzegów i GitHub base64 readback zaliczone.
 - Zapisano `assets/wallpapers/shared/leaf_particles.png` i `leaf_particles.json` i ich sumy. `shared:LEAF_PARTICLES` DONE. Hiellego BASE i Warszawa BASE nadal REWORK; CLOUD_CIRRUS REVIEW. Liczniki: 19 DONE, 1 REVIEW, 2 REWORK, 588 TODO, 0 BLOCKED, pełne QA scen 0/49. Harmonogram pozostawiono aktywny.
+
+
+## 2026-11-22T11:08:00Z — przebieg 12: image_gen CLOUD_CIRRUS
+
+- Sprawdzono kanoniczne 610 zadań, active_run=null; po próbie poprawy Hiellego bez ryzyka duplikacji domknięto zaległe shared:CLOUD_CIRRUS. Aktualny generowany obraz image_gen ma 1672x941, a zapisana wersja po izolacji alfa i neutralizacji kolorowych obwódek 1280x720 PNG+tRNS, 923506 B. Zapis do main w commit f74a99fb842789db91cbf680b2c58a449fb9b403.
+- Kontrola rzeczywistych bajtów przez GitHub: 1280x720, alpha 0..242, nonzero 175984, przezroczyste brzegi, CRC32 wszystkich 5 bloków PNG; pełny odczyt deflate i SHA256 4b1abe152efc7db7da3dfd795be164c0ba2fdcbf2a39751057de27e0bb40abb7. Własny podgląd z pobranego PNG na ciemnym niebie oceniony; usunięto crosshatch z poprzednich wersji. JSON i backlog zaktualizowano po odczycie.
+- Hiellego BASE i Warszawa BASE REWORK; 20 DONE/0 REVIEW/2 REWORK/588 TODO/0 BLOCKED, QA 0/49. Harmonogram pozostawiony aktywny.

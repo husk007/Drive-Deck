@@ -85,12 +85,15 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T10:11:38.922Z",
+  "updated_on": "2026-11-22T11:08:00Z",
   "status_counts": {
-    "DONE": 19,
+    "DONE": 20,
+    "REVIEW": 0,
     "REWORK": 2,
+    "BLOCKED": 0,
+    "IN_PROGRESS": 0,
     "TODO": 588,
-    "REVIEW": 1
+    "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -1895,7 +1898,7 @@
       "id": "shared:CLOUD_CIRRUS",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REVIEW",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/cloud_cirrus.png",
@@ -1940,45 +1943,80 @@
           "candidate": true,
           "git_blob_sha": "b63d947ffdfc0f320772d1164857d2a265193a97",
           "verified_at": "2026-11-22T07:59:16Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/cloud_cirrus.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/cloud_cirrus.png",
+          "sha256": "4b1abe152efc7db7da3dfd795be164c0ba2fdcbf2a39751057de27e0bb40abb7",
+          "git_blob_sha": "f86d3d44d8c6cbbd0cf6e9f2e8cc9dd1fcf19ba9",
+          "bytes": 923506,
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 242,
+          "nontransparent_pixels": 175984,
+          "candidate": false,
+          "verified_at": "2026-11-22T11:08:00Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/cloud_cirrus.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/cloud_cirrus.json",
+          "sha256": "d33b96c2888f7f76e3a3556f4dafc6ad855597bb6a7226a1f075a9cf5bb9d7c5",
+          "bytes": 1824,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T11:08:00Z"
         }
       ],
       "qa": {
-        "status": "PARTIAL",
-        "reviewed_at": "2026-11-22T07:59:16Z",
-        "reviewed_by": "procedural PNG alpha checks + dark composite preview + GitHub base64 readback",
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T11:08:00Z",
+        "reviewed_by": "ImageGen-derived alpha edit; GitHub binary readback; native dark-sky composite inspection",
         "checks": [
           {
-            "name": "Native 1280×720 PNG with valid transparent pixels and no visible border",
+            "name": "Both expected outputs exist, PNG and JSON",
             "result": "PASS",
-            "evidence": "PNG indexed8+tRNS; 207820 nonzero alpha pixels; border alpha 0; alpha maximum 130; SHA-256 verified after GitHub binary readback: 32f88aaf3d8b94522c717cebfec34da3ff41a39b471fa1a92fc547518e9f6bda"
+            "evidence": "PNG commit f74a99fb842789db91cbf680b2c58a449fb9b403; this metadata staged in follow-on atomic commit"
           },
           {
-            "name": "Artifact saved and Git blob checked",
+            "name": "PNG decoded and dimensions / palette alpha read from durable source",
             "result": "PASS",
-            "evidence": "Git blob b63d947ffdfc0f320772d1164857d2a265193a97; 923506 bytes; dark preview assembled from actual stored PNG palette"
+            "evidence": "1280x720, palette8+tRNS, alpha 0..242, 175984 nontransparent pixels"
           },
           {
-            "name": "Organic cloud appearance",
-            "result": "REWORK",
-            "evidence": "On dark navy composite, horizontal feathery forms are visible but fine strands have repeated crosshatched texture. Needs organic refinement; not accepted as DONE."
+            "name": "Four borders and blank sky are really transparent",
+            "result": "PASS",
+            "evidence": "Maximum alpha on each outside image edge is 0"
           },
           {
-            "name": "Photographic / scene composite acceptance",
-            "result": "PENDING",
-            "evidence": "No full city scene composite or manual final polish"
+            "name": "Actual PNG chunks CRC32 and complete store stream",
+            "result": "PASS",
+            "evidence": "IHDR, PLTE, tRNS, IDAT, IEND CRC32 check passed"
+          },
+          {
+            "name": "Exact SHA-256 / Git blob",
+            "result": "PASS",
+            "evidence": "SHA256 4b1abe152efc7db7da3dfd795be164c0ba2fdcbf2a39751057de27e0bb40abb7; Git blob f86d3d44d8c6cbbd0cf6e9f2e8cc9dd1fcf19ba9; 923506 bytes"
+          },
+          {
+            "name": "Visual composition over night sky and shape",
+            "result": "PASS",
+            "evidence": "Reviewed dark-navy composite from exact committed PNG; differentiated wisps and no repeated crosshatch; no scene/master geometric dependencies"
           }
         ],
-        "notes": "V2 reduces the earlier pure sinusoidal motion but adds visible patterned filaments; preserve as REVIEW. Generated PNG is procedural, not the native image_gen output."
+        "notes": "Independent, freely positioned shared weather overlay; scene-specific fit is deferred to shared PREVIEW and the per-scene QA tasks."
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "2026-11-22 run 08: candidate saved with authentic transparency; cloud filaments look synthetic, do not promote before improving organic texture.",
-        "2026-11-22 run09: v2 candidate saved with verified PNG and SHA-256; visible crosshatching still requires rework. Shared stage remains REVIEW; no DONE."
+        "2026-11-22 run09: v2 candidate saved with verified PNG and SHA-256; visible crosshatching still requires rework. Shared stage remains REVIEW; no DONE.",
+        "Run 12: final shared cirrus cloud uses actual image_gen-derived alpha silhouette, neutral gray palette and organic smoothing. On GitHub readback checked decoded 1280x720 PNG, alpha 0..242, 175984 nonzero pixels, all border pixels transparent, all PNG CRC32 checks and SHA-256. Dark composite inspected. V1/V2 superseded."
       ],
       "queue_order": 35,
-      "attempts": 2,
-      "updated_at": "2026-11-22T07:59:16Z"
+      "attempts": 3,
+      "updated_at": "2026-11-22T11:08:00Z"
     },
     {
       "id": "shared:CLOUD_OVERCAST",
