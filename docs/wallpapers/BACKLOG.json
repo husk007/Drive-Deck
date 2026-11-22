@@ -66,7 +66,7 @@
     "timezone": "Europe/Warsaw",
     "configured": true,
     "automation_id": "Automation_90e191e7cf1c819184858b9fe5de6197",
-    "selection": "Pierwszy nieukończony gotowy rekord według queue_order; zależności DONE lub uzasadnione N_A. REVIEW wymaga QA, REWORK poprawki. Pomijać BLOCKED i niegotowe zależności.",
+    "selection": "Select the active phase in PRODUCTION-PLAN.md, then ready tasks with DONE or justified N_A dependencies. queue_order breaks ties within that phase. Stop repeated unchanged-condition retries and continue independent ready work.",
     "max_concurrent_runs": 1,
     "stop_when": "Wszystkie zadania DONE lub uzasadnione N_A, wszystkie QA scen i shared DONE, trwały raport zamknięcia zweryfikowany.",
     "empty_ready_queue": "Jeżeli są nieukończone zadania, zapisać i zgłosić blokadę; nie ogłaszać zakończenia.",
@@ -76,7 +76,10 @@
     "execution_verified": true,
     "schedule": "BEGIN:VEVENT\nDTSTART;TZID=Europe/Warsaw:20261122T010000\nRRULE:FREQ=HOURLY;INTERVAL=1;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
     "runbook": "docs/wallpapers/RUNBOOK.md",
-    "task_config": "docs/wallpapers/AUTOMATION.json"
+    "task_config": "docs/wallpapers/AUTOMATION.json",
+    "production_plan": "docs/wallpapers/PRODUCTION-PLAN.md",
+    "current_phase": "P0: evidence, pilot repair, shared previews; parallel M0 code work",
+    "batch_policy": "Target 2-4 independent scene work packages when ready, or finish one pilot gate; deterministic exports may create more files. Not a guaranteed per-run throughput."
   },
   "completion": {
     "status": "IN_PROGRESS",
@@ -85,14 +88,14 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T22:05:23.260Z",
+  "updated_on": "2026-11-22T22:29:49.935088+00:00",
   "status_counts": {
     "TODO": 584,
     "IN_PROGRESS": 0,
-    "REVIEW": 0,
-    "REWORK": 2,
+    "REVIEW": 1,
+    "REWORK": 3,
     "BLOCKED": 0,
-    "DONE": 24,
+    "DONE": 22,
     "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -609,19 +612,21 @@
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/reference.json",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/reference.json",
-          "bytes": 1765,
-          "sha256": "1db044372aaf0c067955208ed8f31056adff9ed9e0ad3d4cb7a00886905b316e",
+          "bytes": 2523,
+          "sha256": "3c576f88788019dfdcac405cfb3c8f9272262cc692944e9d8226b983c96cd1e0",
+          "git_blob_sha": "0dae7509b644d51b38a08af31a3fcf576650f222",
           "media_type": "application/json",
-          "verified_at": "2026-11-22T00:12:44.505Z"
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
+          "candidate": false
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/camera.json",
-          "bytes": 5072,
-          "sha256": "326a39e73edb2d6666eb87b4b4d28b35419fc0e7d8ea05542a06d41629713cab",
-          "git_blob_sha": "d7478fbce9af31b8362644e16e35ac94bf0d5397",
-          "media_type": "application/json",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/camera.json",
-          "verified_at": "2026-11-22T15:56:51.577Z",
+          "bytes": 6559,
+          "sha256": "929eab6661cde210a601efc289a1451e5c453a7d14f84091381b10fd24f3bcaf",
+          "git_blob_sha": "5bb36747c780be52b28fd33cc72dbd0a8c27c535",
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "candidate": false
         }
       ],
@@ -643,22 +648,23 @@
             "result": "PASS"
           }
         ],
-        "notes": "Photographic reference anchors remain approximate and explicitly labeled. The approved BASE v7 master now defines frozen native pixel geometry; camera.json links its QA report and pixel anchors.",
-        "base_geometry_frozen": true
+        "notes": "Two photographic directions reviewed; selected Onet view orientation confirmed. BASE equipment/planting acceptance is separately REVIEW; QA contact points must not be used as root anchors.",
+        "base_geometry_frozen": true,
+        "base_geometry_approved": false
       },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 1,
-      "updated_at": "2026-11-22T15:56:51.577Z",
+      "updated_at": "2026-11-22T22:29:49.935088+00:00",
       "attempts": 1
     },
     {
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "DONE",
+      "status": "REVIEW",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -692,11 +698,12 @@
           ],
           "disk_pixels_verified": true,
           "git_blob_sha": "5b1f9873e48f68f6a895f446039900f2720bc080",
-          "candidate": false,
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
-          "verified_at": "2026-11-22T15:56:11.170107+00:00",
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
-          "remote_bytes_sha256_verified": true
+          "remote_bytes_sha256_verified": true,
+          "approval_scope": "technical fixture; BASE REVIEW"
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -721,11 +728,12 @@
           ],
           "disk_pixels_verified": true,
           "git_blob_sha": "901de64ca3b9dace85ade5c3fa223feca9d8f8b2",
-          "candidate": false,
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
-          "verified_at": "2026-11-22T15:56:11.040484+00:00",
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
-          "remote_bytes_sha256_verified": true
+          "remote_bytes_sha256_verified": true,
+          "approval_scope": "technical fixture; BASE REVIEW"
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
@@ -750,11 +758,12 @@
           ],
           "disk_pixels_verified": true,
           "git_blob_sha": "43db218f6f770bddfe468ff0ba16a810ec612cb4",
-          "candidate": false,
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
-          "verified_at": "2026-11-22T15:56:11.004965+00:00",
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
-          "remote_bytes_sha256_verified": true
+          "remote_bytes_sha256_verified": true,
+          "approval_scope": "technical fixture; BASE REVIEW"
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
@@ -779,11 +788,12 @@
           ],
           "disk_pixels_verified": true,
           "git_blob_sha": "0de4a515bd4a7fc221f724c661bb29886dfffe9a",
-          "candidate": false,
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
-          "verified_at": "2026-11-22T15:56:11.190732+00:00",
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
-          "remote_bytes_sha256_verified": true
+          "remote_bytes_sha256_verified": true,
+          "approval_scope": "technical fixture; BASE REVIEW"
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
@@ -808,36 +818,39 @@
           ],
           "disk_pixels_verified": true,
           "git_blob_sha": "b8cc708926f3ae77ce7ad4ec339c2ec1f8868c62",
-          "candidate": false,
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
-          "verified_at": "2026-11-22T15:56:10.980776+00:00",
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
-          "remote_bytes_sha256_verified": true
+          "remote_bytes_sha256_verified": true,
+          "approval_scope": "technical fixture; BASE REVIEW"
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json",
-          "bytes": 20494,
-          "sha256": "4a12fbb0f0352def208c8b4e8eea31cd33969203093c2c4961e0eac55c0b628d",
-          "git_blob_sha": "0970993f0440c1ad695ff4c9647c313984a9d25f",
+          "bytes": 22244,
+          "sha256": "9a37eb9059fb28d179e5163d49131443e234a22fa64ad3f38add2bd129a0b428",
+          "git_blob_sha": "173339b82613179f4821aae2ff922da5386c4f7a",
           "media_type": "application/json",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json",
-          "verified_at": "2026-11-22T15:56:51.577Z",
-          "candidate": false
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
+          "candidate": true,
+          "approval_scope": "technical fixture; BASE REVIEW"
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
-          "bytes": 11191,
-          "sha256": "8c68a2e2acc768344ff2119103e90e44285ff37692a31788af8a775d313085cf",
-          "git_blob_sha": "7fe060a21e41c66524421347e4dc91ef51c54ea0",
+          "bytes": 13071,
+          "sha256": "25f5c8c4963bc6a53e298365f5aac356538e493cb8cff438e65fcd3d350bdc03",
+          "git_blob_sha": "58c204163cf3b98c4f694170c627a1226d5cb526",
           "media_type": "application/json",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
-          "verified_at": "2026-11-22T15:56:51.577Z",
-          "candidate": false
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
+          "candidate": true,
+          "approval_scope": "technical fixture; BASE REVIEW"
         }
       ],
       "qa": {
-        "status": "PASS",
-        "reviewed_at": "2026-11-22T15:56:51.577Z",
+        "status": "REVIEW",
+        "reviewed_at": "2026-11-22T22:29:49.935088+00:00",
         "reviewed_by": "Native PNG measurements, primary visual inspection, independent visual audit and complete repository byte readback",
         "report_path": "assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json",
         "checks": [
@@ -866,9 +879,39 @@
             "result": "PASS",
             "evidence": "All five published PNG files downloaded completely; byte counts and SHA-256 agree with local exports.",
             "commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7"
+          },
+          {
+            "name": "Reference equipment and planting inventory",
+            "result": "REVIEW",
+            "evidence": "Master left planter row and proposed planting positions differ from documented reference inventory; establish appropriate source or justified stylization before production acceptance."
           }
         ],
-        "notes": "Approval covers neutral fixed-camera BASE only. Original source alpha was deliberately corrected; original RGBA identity is not claimed. Subsequent stage and full-scene QA remain pending."
+        "notes": "Technical RGB split and alpha reconstruction PASS. Production acceptance reopened for reference equipment/planting review. Existing BASE is reusable as a labeled M0 fixture.",
+        "reference_review": {
+          "status": "REVIEW",
+          "reviewed_at": "2026-11-22T22:29:49.935088+00:00",
+          "orientation": "CONFIRMED by Onet gallery photograph 1; MWFC photograph shows opposite direction",
+          "confirmed": [
+            "tall pale-and-brick left facade",
+            "lower red-brick right facade",
+            "narrow left opening and broad main skybridge arch"
+          ],
+          "open_issue": "Master left planter row and proposed planting positions differ from documented reference inventory; establish appropriate source or justified stylization before production acceptance.",
+          "documented_vegetation": "Onet gallery photograph 1 shows small trees in pavement openings on the right, with a railing on the left.",
+          "references": [
+            {
+              "page": "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+              "gallery_item": 1
+            },
+            {
+              "page": "https://mwfc.pl/en/location/red-buildings-in-zyrardow/",
+              "image_url": "https://mwfc.pl/wp-content/uploads/812.jpg",
+              "view": "opposite direction"
+            }
+          ],
+          "evidence_report": "docs/wallpapers/AUDIT-2026-11-22.md",
+          "source_photo_is_not_current_inventory_proof": true
+        }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -877,10 +920,11 @@
         "2026-11-22: BASE v7 zatwierdzone. Trzy natywne PNG RGBA 1672x941 wyodrębniono z nieprzeskalowanych pikseli RGB źródła v2. Alfa została jawnie znormalizowana; base_reference.png dokumentuje master po tej poprawce.",
         "Maskę semantyczną v5 dopasowano do płótna bez resamplingu RGB; sprawdzono 14 punktów styku, poprawiono 207 pikseli murku i zachowano 83 piksele chodnika. Pełny raport i źródło SVG są w repo.",
         "Rekonstrukcja z ponownie otwartych trzech PNG: 0 różnic RGBA względem base_reference i 0 różnic na czarnym, białym oraz niebieskim tle. Brak nakładania i nieprzydzielonych widocznych pikseli.",
-        "Pięć PNG odczytano w całości z opublikowanego commitu f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7; rozmiary i SHA-256 zgodne. Geometria BASE zamrożona. Następny etap: DEPTH; pełne QA sceny nadal TODO."
+        "Pięć PNG odczytano w całości z opublikowanego commitu f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7; rozmiary i SHA-256 zgodne. Geometria BASE zamrożona. Następny etap: DEPTH; pełne QA sceny nadal TODO.",
+        "2026-11-22T22:29:49.935088+00:00: Audit reopened production acceptance; orientation confirmed, equipment and planting inventory under review. See docs/wallpapers/AUDIT-2026-11-22.md"
       ],
       "attempts": 4,
-      "updated_at": "2026-11-22T15:56:51.577Z",
+      "updated_at": "2026-11-22T22:29:49.935088+00:00",
       "queue_order": 2,
       "blocked_reason": null,
       "lease": null,
@@ -1134,13 +1178,57 @@
         "Przebieg 2026-11-22: GitHub Actions Hiellego workflow run 45031912667 completed failure (job 137237139775 had no recorded steps; logs unavailable 404), so PNG generated locally were NOT written into repo. Workflow and source Python saved, but transfer remains BLOCKED.",
         "2026-11-22 manual continuation: exact neutral v2 source recovered from libfile_852093843bc081918d47774e4568b508; SHA-256 verified. Two selected native image_gen candidates and a partial base_manifest saved. See hiellego_base_v5/qa_report.json. Previous temporary upload blocker is resolved; remaining problems are image geometry/alpha, not access."
       ],
-      "completed_at": "2026-11-22T15:56:51.577Z"
+      "audit_history": [
+        {
+          "at": "2026-11-22T22:29:49.935088+00:00",
+          "from_status": "DONE",
+          "to_status": "REVIEW",
+          "snapshot": "de85134105dca462fd1c101f1c2c0da50976008f",
+          "previous_qa": {
+            "status": "PASS",
+            "reviewed_at": "2026-11-22T15:56:51.577Z",
+            "reviewed_by": "Native PNG measurements, primary visual inspection, independent visual audit and complete repository byte readback",
+            "report_path": "assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json",
+            "checks": [
+              {
+                "name": "Native canvas and source RGB registration",
+                "result": "PASS",
+                "evidence": "All five PNGs 1672x941; visible source RGB changed pixels=0; no RGB scaling, translation or repainting."
+              },
+              {
+                "name": "Alpha and semantic layer ownership",
+                "result": "PASS",
+                "evidence": "Alpha normalization documented; no missing or overlapping visible pixels. Architecture/ground contact audit passed."
+              },
+              {
+                "name": "Independent visual review",
+                "result": "PASS",
+                "evidence": "14 contact points; 207-pixel wall override; preserved 83-pixel sidewalk; far/near seam at y785."
+              },
+              {
+                "name": "Reconstruction against normalized reference",
+                "result": "PASS",
+                "evidence": "0 RGBA differences; 0 differences on black, white and blue backgrounds."
+              },
+              {
+                "name": "Durable production PNG readback",
+                "result": "PASS",
+                "evidence": "All five published PNG files downloaded completely; byte counts and SHA-256 agree with local exports.",
+                "commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7"
+              }
+            ],
+            "notes": "Approval covers neutral fixed-camera BASE only. Original source alpha was deliberately corrected; original RGBA identity is not claimed. Subsequent stage and full-scene QA remain pending."
+          },
+          "report": "docs/wallpapers/AUDIT-2026-11-22.md"
+        }
+      ],
+      "previous_completed_at": "2026-11-22T15:56:51.577Z"
     },
     {
       "id": "zyrardow-hiellego:DEPTH",
       "scene_id": "zyrardow-hiellego",
       "stage": "DEPTH",
-      "status": "DONE",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:BASE"
       ],
@@ -1154,7 +1242,7 @@
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png",
-          "sha256": "f6ff24efa066944d9a8088225e33e858ea5a02142a3a1fe9ab28a69fc2a7744e",
+          "sha256": "eab338a249e3573d8bc5b93bcd230c8537332a417caba296f8f798f395eb3379",
           "bytes": 58937,
           "media_type": "image/png",
           "width": 1672,
@@ -1171,14 +1259,14 @@
             785
           ],
           "git_blob_sha": "fd9db419aca7d895daf4cb5a191bbe8833d3ee48",
-          "verified_at": "2026-11-22T16:12:10.421Z",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "remote_bytes_sha256_verified": true,
-          "candidate": false
+          "candidate": true
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png",
-          "sha256": "2bb84b8622521af25fa2c2e3b8082575c87478e7106f62b26f49fcbcd3754eba",
+          "sha256": "df6fa3df1d6f5a56480426678c3b6c2679356c522859ac047cab1b3f4077a337",
           "bytes": 67698,
           "media_type": "image/png",
           "width": 1672,
@@ -1195,14 +1283,14 @@
             941
           ],
           "git_blob_sha": "fbd38adc28ca5167618291f107d6ea37fa6e8e24",
-          "verified_at": "2026-11-22T16:12:10.421Z",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "remote_bytes_sha256_verified": true,
-          "candidate": false
+          "candidate": true
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png",
-          "sha256": "2d98b76632625053b9fd2971bc73688bd318a01935da20fcaefa9f915d2a97ac",
+          "sha256": "b28d9533a97281d51d849566969b361a8e808f7e56ec027cd3515a19071df95d",
           "bytes": 57633,
           "media_type": "image/png",
           "width": 1672,
@@ -1219,52 +1307,134 @@
             941
           ],
           "git_blob_sha": "af0f6f8fd44c0d7d66cfc4aae357bc0931ebee17",
-          "verified_at": "2026-11-22T16:12:10.421Z",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "remote_bytes_sha256_verified": true,
-          "candidate": false
+          "candidate": true
         },
         {
           "path": "assets/wallpapers/scenes/zyrardow-hiellego/depth.json",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/depth.json",
-          "bytes": 5897,
-          "sha256": "577f77a7cff5bcfc6225c6803fd0fcdc02290f360e25b19f75c834091558a7aa",
+          "bytes": 8059,
+          "sha256": "8e2a47d5de20c224958799c82184fec69ab76e9335499ad0bfa03cac9ee854c2",
           "media_type": "application/json",
-          "verified_at": "2026-11-22T16:12:10.421Z",
-          "candidate": false
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
+          "candidate": true,
+          "git_blob_sha": "43c496b7746c96dca8fde04ef26d5fa1d70bd4f5"
         }
       ],
       "qa": {
-        "status": "PASS",
-        "reviewed_at": "2026-11-22T16:12:10.421Z",
-        "reviewed_by": "pixel-exact role-map segmentation, visual inspection after GitHub re-read, SHA-256 and geometry/integrity checks",
-        "checks": [
+        "status": "REWORK",
+        "reviewed_at": "2026-11-22T22:29:49.935088+00:00",
+        "technical_role_export": "PASS: all three masks reproduce corresponding base_roles classes exactly",
+        "corrected_binary_readback": "PASS: actual downloaded bytes match Git SHA-1; SHA-256 independently calculated with hashlib and sha256sum",
+        "previous_sha256_claims_valid": false,
+        "checksum_corrections": [
           {
-            "name": "All three layer mattes actual RGBA8 native 1672x941, true alpha, GitHub readback and SHA-256",
-            "result": "PASS"
+            "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png",
+            "previous_sha256": "f6ff24efa066944d9a8088225e33e858ea5a02142a3a1fe9ab28a69fc2a7744e",
+            "actual_sha256": "eab338a249e3573d8bc5b93bcd230c8537332a417caba296f8f798f395eb3379",
+            "bytes": 58937,
+            "git_blob_sha": "fd9db419aca7d895daf4cb5a191bbe8833d3ee48"
           },
           {
-            "name": "One-to-one exclusive pixels against approved BASE role map; no overlap/gaps",
-            "result": "PASS",
-            "error_pixels": 0
+            "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png",
+            "previous_sha256": "2bb84b8622521af25fa2c2e3b8082575c87478e7106f62b26f49fcbcd3754eba",
+            "actual_sha256": "df6fa3df1d6f5a56480426678c3b6c2679356c522859ac047cab1b3f4077a337",
+            "bytes": 67698,
+            "git_blob_sha": "fbd38adc28ca5167618291f107d6ea37fa6e8e24"
           },
           {
-            "name": "Sky opening, upper passage, road split and foreground contacts; visual inspection",
-            "result": "PASS"
-          },
-          {
-            "name": "Composition of three masks recovers classified source ownership",
-            "result": "PASS",
-            "error_pixels": 0
+            "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png",
+            "previous_sha256": "2d98b76632625053b9fd2971bc73688bd318a01935da20fcaefa9f915d2a97ac",
+            "actual_sha256": "b28d9533a97281d51d849566969b361a8e808f7e56ec027cd3515a19071df95d",
+            "bytes": 57633,
+            "git_blob_sha": "af0f6f8fd44c0d7d66cfc4aae357bc0931ebee17"
           }
         ],
-        "details_path": "assets/wallpapers/scenes/zyrardow-hiellego/depth.json",
-        "notes": "Hard semantic mattes; original anti-aliased BASE texture alphas remain authoritative in later compositor. Does not claim entire scene QA."
+        "semantic_occlusion": "FAIL: near planters and distant facades share architecture/main; local trunk-planter relationship is not represented",
+        "required_checks": [
+          "local planting surface and rim masks",
+          "explicit draw order with actual PNGs",
+          "fog/particle pass through near and far objects",
+          "edge-alpha multiplication and sky holes"
+        ],
+        "evidence_report": "docs/wallpapers/AUDIT-2026-11-22.md",
+        "previous_acceptance": {
+          "status": "PASS",
+          "manual_visual": "PASS: all three actual saved masks viewed separately after remote readback; silhouettes, sky gaps, passage and street contacts visually matched frozen ownership map",
+          "expected_canvas": [
+            1672,
+            941
+          ],
+          "actual_canvas_each": [
+            1672,
+            941
+          ],
+          "alpha_type": "RGBA8, 0 or 255 with true transparency",
+          "role_pixel_counts": {
+            "terrain_far": 66340,
+            "architecture": 1088653,
+            "terrain_near": 198572,
+            "transparent_sky": 219787
+          },
+          "union_opaque": 1353565,
+          "overlapping_opaque_pixels": 0,
+          "unassigned_visible_role_pixels": 0,
+          "missing_or_extra_role_pixels": 0,
+          "reconstruction": "PASS: per-pixel union and exclusive classes exactly reproduce approved 4-color base_roles.png semantic map",
+          "remote_sha256_readback": "PASS: all 3 GitHub files fetched, binary SHA-256 matched authoring bytes, PNG signature/IHDR 1672x941 RGBA8 verified",
+          "warnings": [
+            "This validates DEPTH semantic masks only; full artwork QA remains pending until vegetation/light/weather compositing.",
+            "Rejected unregistered image_gen visual experiments in this run have no production artifact and were not substituted for these precise masks."
+          ]
+        },
+        "details_path": "assets/wallpapers/scenes/zyrardow-hiellego/depth.json"
       },
-      "notes": [],
+      "notes": [
+        "2026-11-22T22:29:49.935088+00:00: Audit found incorrect recorded SHA-256 and insufficient material-class masks for local occlusion. Hashes corrected from actual bytes; DEPTH remains REWORK pending semantic effect tests."
+      ],
       "queue_order": 3,
-      "updated_at": "2026-11-22T16:12:10.421Z",
+      "updated_at": "2026-11-22T22:29:49.935088+00:00",
       "attempts": 1,
-      "completed_at": "2026-11-22T16:12:10.421Z"
+      "audit_history": [
+        {
+          "at": "2026-11-22T22:29:49.935088+00:00",
+          "from_status": "DONE",
+          "to_status": "REWORK",
+          "snapshot": "de85134105dca462fd1c101f1c2c0da50976008f",
+          "previous_qa": {
+            "status": "PASS",
+            "reviewed_at": "2026-11-22T16:12:10.421Z",
+            "reviewed_by": "pixel-exact role-map segmentation, visual inspection after GitHub re-read, SHA-256 and geometry/integrity checks",
+            "checks": [
+              {
+                "name": "All three layer mattes actual RGBA8 native 1672x941, true alpha, GitHub readback and SHA-256",
+                "result": "PASS"
+              },
+              {
+                "name": "One-to-one exclusive pixels against approved BASE role map; no overlap/gaps",
+                "result": "PASS",
+                "error_pixels": 0
+              },
+              {
+                "name": "Sky opening, upper passage, road split and foreground contacts; visual inspection",
+                "result": "PASS"
+              },
+              {
+                "name": "Composition of three masks recovers classified source ownership",
+                "result": "PASS",
+                "error_pixels": 0
+              }
+            ],
+            "details_path": "assets/wallpapers/scenes/zyrardow-hiellego/depth.json",
+            "notes": "Hard semantic mattes; original anti-aliased BASE texture alphas remain authoritative in later compositor. Does not claim entire scene QA."
+          },
+          "report": "docs/wallpapers/AUDIT-2026-11-22.md"
+        }
+      ],
+      "previous_completed_at": "2026-11-22T16:12:10.421Z",
+      "lease": null,
+      "blocked_reason": null
     },
     {
       "id": "zyrardow-hiellego:TRUNKS",
@@ -1293,9 +1463,9 @@
           "alpha_min": 0,
           "alpha_max": 255,
           "git_blob_sha": "2e78bd7e94b494af37cfed35102e3867a4f2d758",
-          "verified_at": "2026-11-22T22:05:23.260Z",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "candidate": true,
-          "approval": "PENDING_GEOMETRY_AND_COMPOSITE_QA",
+          "approval": "REJECTED_GEOMETRY_REWORK",
           "source_candidate": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_back_rgba8_v5.png"
         },
         {
@@ -1310,78 +1480,51 @@
           "alpha_min": 0,
           "alpha_max": 255,
           "git_blob_sha": "4120032399859fbbce9eb5c7176501cad22bc1af",
-          "verified_at": "2026-11-22T22:05:23.260Z",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
           "candidate": true,
-          "approval": "PENDING_GEOMETRY_AND_COMPOSITE_QA",
+          "approval": "REJECTED_GEOMETRY_REWORK",
           "source_candidate": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_front_rgba8_v5.png"
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/vegetation_anchors.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/vegetation_anchors.json",
+          "bytes": 2688,
+          "sha256": "2d1cc1f2ebc40e572b3aea9f7d8f5ee729a5291ecc07e81bbf36f045528410f8",
+          "git_blob_sha": "8dd7117d50c6cedbdfd863caed62189163a30d08",
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T22:29:49.935088+00:00",
+          "candidate": true
         }
       ],
       "qa": {
         "status": "REWORK",
-        "reviewed_at": "2026-11-22T22:05:23.260Z",
-        "reviewed_by": "local color/alpha QA and visual background contrast, excluding BASE scene overlay",
+        "reviewed_at": "2026-11-22T22:29:49.935088+00:00",
+        "report_path": "docs/wallpapers/AUDIT-2026-11-22.md",
+        "geometry_registered": false,
+        "composite_verified": true,
+        "composite_pass": false,
+        "production_approved": false,
         "checks": [
           {
-            "name": "Independent original image generation",
-            "result": "PASS",
-            "evidence": [
-              "71f63cb1-49d5-4bab-9b52-c3354452efb7",
-              "d4ad7a32-912c-49ed-9fb0-c5a378e56647"
-            ]
-          },
-          {
-            "name": "PNG native 1672x941 real transparency and no baked sky/moon",
+            "name": "Native PNG/alpha/source bytes",
             "result": "PASS"
           },
           {
-            "name": "Color and texture as opposed to v2 binary-only silhouettes",
-            "result": "PASS, but restricted to 16-color indexed palette"
+            "name": "Root locations",
+            "result": "FAIL",
+            "evidence": "Both roots are on pavement at exterior planter corners, not planting surfaces."
           },
           {
-            "name": "True production RGBA8 and full RGB detail",
-            "result": "FAIL: PNG indexed+tRNS, no production approval"
+            "name": "Back trunk occlusion",
+            "result": "FAIL",
+            "evidence": "895/1216 core pixels (73.6%) covered by opaque architecture in the documented back-before-main order."
           },
           {
-            "name": "Registered contact points",
-            "result": "PROVISIONAL: planter_middle (427,834), planter_front (300,864); BASE master overlay unavailable"
-          },
-          {
-            "name": "Overlap/occlusion, anti-aliased edges and final composite",
-            "result": "PENDING: no BASE-v7 pixel-composition review"
-          },
-          {
-            "name": "v4 two genuine image-derived PNG RGBA8, 1672x941, measured true alpha",
-            "result": "PASS: programmatic PNG encode/decode byte-for-byte RGBA parity against v3"
-          },
-          {
-            "name": "Lossless visual detail restore",
-            "result": "FAIL: source v3 remains 16-color; no new pixels created"
-          },
-          {
-            "name": "Final scene master contact and composite",
-            "result": "PENDING: no BASE v7 visual overlay or occlusion confirmation"
-          },
-          {
-            "name": "v4 remote bytes, full PNG IHDR RGBA8, SHA-256 and visual raster readback",
-            "result": "PASS: both exact remote SHA-256 match; both 1672x941 8-bit RGBA PNGs opened"
-          },
-          {
-            "name": "v5 full-color native 1672x941 RGBA8 and actual tree sources",
-            "result": "PASS",
-            "evidence": "two independent image_gen sources, 2329/6288 actual visible RGB colors, SHA-256 in qa_v5.json"
-          },
-          {
-            "name": "v5 BASE v7 exact composite",
-            "result": "PENDING",
-            "evidence": "requires actual BASE pixel comparison, not just documented coordinates"
+            "name": "Reference vegetation inventory",
+            "result": "REVIEW",
+            "evidence": "Reviewed reference shows right-side pavement trees, not these two left planter contacts."
           }
-        ],
-        "notes": "Two true-color RGBA8 candidates uploaded; still REWORK until exact BASE overlap/edge QA and all three production outputs.",
-        "report_path": "assets/wallpapers/candidates/hiellego_trunks_v6/qa_staging.json",
-        "geometry_registered": false,
-        "composite_verified": false,
-        "alpha_and_native_canvas_source_verified": true,
-        "production_approved": false
+        ]
       },
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
@@ -1390,13 +1533,93 @@
         "2026-11-22T19:05:00Z: Two independently generated genuine trees color version v3, native 1672x941 PNG palette+tRNS; compositing and production RGBA8 pending; remains REWORK.",
         "2026-11-22T20:26:12Z: Dwa rzeczywiste pliki kandydujace v4 zapisane w natywnym 1672x941, PNG RGBA8 (z paletowych obrazow image_gen v3); konwersja bezstratna 0 zmienionych kanalow po dekodowaniu. UWAGA: 16 kolorow zrodla nie da sie odzyskac przez samo przepisanie formatu, a kotwice/kompozycja BASE v7 nadal niezatwierdzone. Status REWORK.",
         "2026-11-22T21:06:58.475Z: V5 fresh image_gen color RGBA8 candidates with real alpha, but BASE-v7 composite pending; REWORK retained.",
-        "2026-11-22T22:05:23.260Z: Utrwalono dwa istniejące, rzeczywiste obrazy image_gen v5 w docelowych ścieżkach TRUNKS przez wskazanie identycznych istniejących Git blobów; to kopiowanie sprawdzonych bajtów, NIE nowe grafiki ani ukończone QA. Dodano vegetation_anchors.json z jawnie wstępnymi kotwicami 427,834 i 300,864. Brak zgodnego z BASE v7 nałożenia, kontroli krawędzi i przesłaniania; REWORK utrzymany. Dwa lokalnie wygenerowane eksperymenty v6 nie zostały włączone do repo jako lepsze źródło."
+        "2026-11-22T22:05:23.260Z: Utrwalono dwa istniejące, rzeczywiste obrazy image_gen v5 w docelowych ścieżkach TRUNKS przez wskazanie identycznych istniejących Git blobów; to kopiowanie sprawdzonych bajtów, NIE nowe grafiki ani ukończone QA. Dodano vegetation_anchors.json z jawnie wstępnymi kotwicami 427,834 i 300,864. Brak zgodnego z BASE v7 nałożenia, kontroli krawędzi i przesłaniania; REWORK utrzymany. Dwa lokalnie wygenerowane eksperymenty v6 nie zostały włączone do repo jako lepsze źródło.",
+        "2026-11-22T22:29:49.935088+00:00: Actual BASE composite now performed; roots at exterior corners and global occlusion are wrong. Do not regenerate more tree variants against the rejected anchors. Reuse suitable source only after planting inventory and local occlusion are established."
       ],
       "queue_order": 4,
       "attempts": 5,
-      "updated_at": "2026-11-22T22:05:23.260Z",
+      "updated_at": "2026-11-22T22:29:49.935088+00:00",
       "lease": null,
-      "blocked_reason": null
+      "blocked_reason": null,
+      "audit_history": [
+        {
+          "at": "2026-11-22T22:29:49.935088+00:00",
+          "snapshot": "de85134105dca462fd1c101f1c2c0da50976008f",
+          "previous_qa": {
+            "status": "REWORK",
+            "reviewed_at": "2026-11-22T22:05:23.260Z",
+            "reviewed_by": "local color/alpha QA and visual background contrast, excluding BASE scene overlay",
+            "checks": [
+              {
+                "name": "Independent original image generation",
+                "result": "PASS",
+                "evidence": [
+                  "71f63cb1-49d5-4bab-9b52-c3354452efb7",
+                  "d4ad7a32-912c-49ed-9fb0-c5a378e56647"
+                ]
+              },
+              {
+                "name": "PNG native 1672x941 real transparency and no baked sky/moon",
+                "result": "PASS"
+              },
+              {
+                "name": "Color and texture as opposed to v2 binary-only silhouettes",
+                "result": "PASS, but restricted to 16-color indexed palette"
+              },
+              {
+                "name": "True production RGBA8 and full RGB detail",
+                "result": "FAIL: PNG indexed+tRNS, no production approval"
+              },
+              {
+                "name": "Registered contact points",
+                "result": "PROVISIONAL: planter_middle (427,834), planter_front (300,864); BASE master overlay unavailable"
+              },
+              {
+                "name": "Overlap/occlusion, anti-aliased edges and final composite",
+                "result": "PENDING: no BASE-v7 pixel-composition review"
+              },
+              {
+                "name": "v4 two genuine image-derived PNG RGBA8, 1672x941, measured true alpha",
+                "result": "PASS: programmatic PNG encode/decode byte-for-byte RGBA parity against v3"
+              },
+              {
+                "name": "Lossless visual detail restore",
+                "result": "FAIL: source v3 remains 16-color; no new pixels created"
+              },
+              {
+                "name": "Final scene master contact and composite",
+                "result": "PENDING: no BASE v7 visual overlay or occlusion confirmation"
+              },
+              {
+                "name": "v4 remote bytes, full PNG IHDR RGBA8, SHA-256 and visual raster readback",
+                "result": "PASS: both exact remote SHA-256 match; both 1672x941 8-bit RGBA PNGs opened"
+              },
+              {
+                "name": "v5 full-color native 1672x941 RGBA8 and actual tree sources",
+                "result": "PASS",
+                "evidence": "two independent image_gen sources, 2329/6288 actual visible RGB colors, SHA-256 in qa_v5.json"
+              },
+              {
+                "name": "v5 BASE v7 exact composite",
+                "result": "PENDING",
+                "evidence": "requires actual BASE pixel comparison, not just documented coordinates"
+              }
+            ],
+            "notes": "Two true-color RGBA8 candidates uploaded; still REWORK until exact BASE overlap/edge QA and all three production outputs.",
+            "report_path": "assets/wallpapers/candidates/hiellego_trunks_v6/qa_staging.json",
+            "geometry_registered": false,
+            "composite_verified": false,
+            "alpha_and_native_canvas_source_verified": true,
+            "production_approved": false
+          },
+          "report": "docs/wallpapers/AUDIT-2026-11-22.md"
+        }
+      ],
+      "retry_control": {
+        "failure_key": "unverified_planter_roots_and_missing_local_occlusion",
+        "same_condition_retry_allowed": false,
+        "resume_condition": "Reference inventory reviewed; actual planting coordinates and local occluder plan available; source can be composited with BASE."
+      }
     },
     {
       "id": "zyrardow-hiellego:SPRING",
@@ -17093,5 +17316,13 @@
       ],
       "queue_order": 610
     }
-  ]
+  ],
+  "last_quality_audit": {
+    "at": "2026-11-22T22:29:49.935088+00:00",
+    "snapshot_commit": "de85134105dca462fd1c101f1c2c0da50976008f",
+    "report": "docs/wallpapers/AUDIT-2026-11-22.md",
+    "initial_done": 24,
+    "done_after_review": 22,
+    "complete_scene_qa": 0
+  }
 }

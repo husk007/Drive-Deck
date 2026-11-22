@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "task_id": "zyrardow-hiellego:TRUNKS",
-  "status": "PROVISIONAL_REWORK",
+  "status": "REWORK",
   "production_ready": false,
   "geometry_master": {
     "version": "hiellego-base-v7",
@@ -12,7 +12,17 @@
       941
     ]
   },
-  "roots": [
+  "checks": {
+    "native_dimensions": "PASS",
+    "true_alpha": "PASS",
+    "source_sha256_provenance": "PASS",
+    "absolute_root_contacts": "FAIL",
+    "pixel_to_base_geometry": "FAIL",
+    "alpha_edge_over_base": "REVIEW after geometry repair",
+    "final_composition": "FAIL"
+  },
+  "notes": "No root locations are approved. Former contacts are retained under rejected_roots for traceability. Select planting locations from the reviewed reference inventory, then verify source placement, scale and local occlusion in a real composite before generating seasonal crowns.",
+  "rejected_roots": [
     {
       "id": "hiellego_planter_middle",
       "depth": "back",
@@ -33,7 +43,8 @@
       "layer_path": "assets/wallpapers/scenes/zyrardow-hiellego/trunks_back.png",
       "source_candidate": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_back_rgba8_v5.png",
       "source_imagegen_id": "65398a7a-bf2a-417e-ad96-fd18a7acfca6",
-      "registration": "PENDING_EXACT_BASE_COMPOSITE"
+      "registration": "REJECTED: QA point on exterior planter edge/road, not planting soil",
+      "approved": false
     },
     {
       "id": "hiellego_planter_front",
@@ -55,17 +66,19 @@
       "layer_path": "assets/wallpapers/scenes/zyrardow-hiellego/trunks_front.png",
       "source_candidate": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_front_rgba8_v5.png",
       "source_imagegen_id": "3c347e45-7dd4-440c-80da-75bde9b3d518",
-      "registration": "PENDING_EXACT_BASE_COMPOSITE"
+      "registration": "REJECTED: QA point on exterior planter edge/road, not planting soil",
+      "approved": false
     }
   ],
-  "checks": {
-    "native_dimensions": "PASS",
-    "true_alpha": "PASS",
-    "source_sha256_provenance": "PASS",
-    "absolute_root_contacts": "PROVISIONAL",
-    "pixel_to_base_geometry": "NOT_VERIFIED",
-    "alpha_edge_over_base": "NOT_VERIFIED",
-    "final_composition": "NOT_RUN"
-  },
-  "notes": "PROVISIONAL paths only. Do not mark TRUNKS DONE: exact visual composite against immutable BASE v7 has not passed. Source bytes are identical to vetted v5 candidate assets; no new texture detail is claimed."
+  "roots": [],
+  "audited_at": "2026-11-22T22:29:49.935088+00:00",
+  "evidence_report": "docs/wallpapers/AUDIT-2026-11-22.md",
+  "evidence_image": "docs/wallpapers/audit/2026-11-22/trunks-evidence.jpg",
+  "back_core_occluded": {
+    "visible_core_pixels": 1216,
+    "covered_by_opaque_architecture": 895,
+    "percent": 73.6,
+    "core_alpha_threshold": 128,
+    "occluder_alpha_threshold": 250
+  }
 }

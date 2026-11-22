@@ -1,50 +1,110 @@
-# Generowanie biblioteki tapet — instrukcja zadania
+# Produkcja biblioteki tapet — instrukcja wykonania
 
 ## Cel i granice
-Realizuj zamknięty zakres `assets-v1` z `docs/WALLPAPER-ROADMAP.md` oraz `docs/wallpapers/BACKLOG.json`. Przygotowuj rzeczywiste pliki graficzne i niezbędne maski, metadane oraz podglądy dla 49 scen i materiałów wspólnych. Użytkownik zlecił generowanie, zachowywanie plików, aktualizowanie statusów oraz wykonanie cykliczne aż do zakończenia.
 
-Nie implementuj teraz aplikacji, API pogody, geofencingu, astronomii ani silnika animacji. Aktualne zadania dotyczą materiałów do późniejszej animacji; nieruchomy PNG nie oznacza działającej animacji. P2 i kolejne lokalizacje pozostają poza zamkniętym zakresem.
+Realizuj zamknięty zakres `assets-v1`: **49 scen, 12 etapów na scenę i 22 zadania wspólne, łącznie 610 rekordów**. Przygotowuj rzeczywiste materiały, maski, metadane, podglądy i paczki zgodnie z [WALLPAPER-ROADMAP.md](../WALLPAPER-ROADMAP.md), [PRODUCTION-PLAN.md](PRODUCTION-PLAN.md) oraz [BACKLOG.json](BACKLOG.json). P2 i nowe warianty nie dochodzą do zakresu automatycznie.
 
-## Źródło stanu
+**M0 CI/APK i prosty odtwarzacz PNG/manifestu rozpoczynają się równolegle z poprawą pilota.** Kod ma osobny plan i odbiór w [ROADMAP.md](../../ROADMAP.md); nie zwiększa 610 rekordów grafiki i nie wymaga ukończenia całej biblioteki. Późniejsze GPS, pogoda, astronomia i animacje mają własne etapy. Ten runbook określa produkcję i odbiór materiałów; plik PNG nie jest działającą animacją, a podgląd techniczny nie potwierdza uruchomienia aplikacji.
+
+Ustalenia [AUDIT-2026-11-22.md](AUDIT-2026-11-22.md) muszą zostać uwzględnione przed ponownym odbiorem Hiellego. Fotografia Onet nr 1 potwierdziła orientację BASE; REVIEW dotyczy otwartej oceny wyposażenia/nasadzeń i kompletności porównania z referencją. DEPTH wymaga REWORK czterech niespójnych SHA-256 i niewystarczającej semantyki przesłon, w tym donic przed pniami. Dotychczasowe pliki wolno użyć w M0 tylko jako jawne materiały testowe (`fixtures`), ze wskazaniem źródła, wersji i ograniczeń. Nie nadaje to tym plikom produkcyjnego DONE.
+
+## Źródła stanu
+
 - Repozytorium: `husk007/AA-launcher-`, gałąź `main`.
-- `docs/wallpapers/BACKLOG.json`: nadrzędna kolejka, zależności, wyniki i statusy.
-- `docs/WALLPAPER-ROADMAP.md`: czytelny dla użytkownika postęp, aktualizowany wraz z kolejką.
-- `docs/LAYERED-WALLPAPERS.md`: wymagania graficzne i kontrola jakości.
-- `docs/wallpapers/REFERENCES.md`: wybrane rzeczywiste kadry i źródła.
-- `docs/wallpapers/CANDIDATES.json`: początkowe wygenerowane materiały do oceny, z promptami i sumami kontrolnymi.
-- `docs/wallpapers/RUNS.md`: dopisywany dziennik wykonań.
-- `docs/wallpapers/AUTOMATION.json`: identyfikator harmonogramu i stan jego konfiguracji.
+- `BACKLOG.json`: zadania, zależności, oczekiwane wyniki, artefakty i statusy.
+- `../WALLPAPER-ROADMAP.md`: aktualny zakres, kolejność i czytelny postęp.
+- `PRODUCTION-PLAN.md` i `AUDIT-2026-11-22.md`: strategia oraz udokumentowane ustalenia kontroli.
+- `../LAYERED-WALLPAPERS.md` i `OUTPUT-CONTRACTS.json`: wymagania formatów, warstw i wyników.
+- `REFERENCES.md`, pliki `reference.json` i `camera.json`: rzeczywiste źródła, wybrany kadr i punkty kontrolne.
+- `CANDIDATES.json`: wybrane kandydatury, pochodzenie i stan oceny; warianty zastąpione muszą być rozpoznawalne jako historyczne.
+- `RUNS.md`: historia wykonania, prób, błędów i dowodów.
+- `AUTOMATION.json`: identyfikator harmonogramu i jego zapisana konfiguracja.
 
-Zawsze pobierz aktualne pliki z repozytorium. Kolejkę JSON przetwarzaj programowo i pokazuj tylko wybrany pakiet; nie wypisuj całej kolejki do kontekstu. `expected_outputs` jest tablicą wymaganych ścieżek, a ich szczegóły znajdują się w `docs/wallpapers/OUTPUT-CONTRACTS.json`. Nie opieraj postępu na pamięci rozmowy, nazwie pliku, obietnicy poprzedniego przebiegu ani nietrwałym katalogu lokalnym.
+Zawsze pobierz aktualny stan. Przetwarzaj JSON programowo i pokazuj wyłącznie wybrany pakiet, jego zależności oraz potrzebne dowody. Nie wypisuj całych 610 rekordów. Oczekiwana ścieżka nie oznacza istniejącego pliku; wcześniejszy wpis PASS nie zastępuje kontroli zakwestionowanej audytem. Starsze stwierdzenie specyfikacji o odłożeniu kodu dotyczy poprzedniej kolejności — aktualny plan dopuszcza równoległe M0, zachowując wymagania materiałów.
+
+## Wybór pracy i wielkość pakietu
+
+Najpierw potwierdź źródło, rzeczywisty kadr i docelowy styl pilota, zanim uruchomisz seryjną produkcję pozostałych **48 scen**. Dopuszczalne są wcześniejsze niezależne referencje i inwentaryzacja, kontrola materiałów wspólnych oraz M0 z fixtures.
+
+Po dowodzie działania pilota i kontraktu uruchom falę **REF+BASE wszystkich 49 scen** jako katalog podstawowych tapet. Kościół w Żyrardowie oraz `region-mazury` mogą wcześniej sprawdzić dwa inne typy scen w istniejącym zakresie. Brakujące sezony i efekty pozostają jawne; ukończone REF/BASE nie oznaczają pełnego QA/DONE sceny. Kolejne warstwy rozwijaj partiami według cech oraz gotowości. Nie kończ automatycznie wszystkich 12 etapów każdego miasta, zanim pokażesz następne.
+
+Celem przebiegu jest **domknięcie pilota albo pakiet użytecznej pracy nad 2–4 niezależnymi scenami**, jeżeli zależności, dostęp i czas na ocenę na to pozwalają. To cel organizacji pracy, nie gwarancja ukończenia tych scen w jednym wywołaniu. Dobieraj konkretne wyjścia możliwe do zapisania i sprawdzenia. Nie wymuszaj czterech generacji; przebieg techniczny może nie wymagać żadnej.
+
+Wybieraj zadania według **aktualnej fazy PRODUCTION-PLAN i gotowych zależności**, a `queue_order` traktuj jako rozstrzygnięcie remisu. W fazie dowodu pilota priorytet mają wskazane korekty i potrzebne materiały wspólne; w fazie katalogu podstawowego wybieraj niezależne REF/BASE, potem właściwe pakiety kolejnych warstw. Respektuj zależności DONE lub uzasadnione N_A. Zakwestionowane dane wejściowe nie uzasadniają produkcyjnego odbioru zadania zależnego. Nie blokuj pozostałych wykonalnych prac przez nieskuteczne wracanie do tej samej przeszkody.
+
+Niezależne analizy, generacje oraz kod można wykonywać równolegle, jeżeli nie zapisują tych samych plików. Kanoniczny stan i publikacja mają jednego właściciela dzierżawy; równoległość nie oznacza równoczesnego nadpisywania BACKLOG.
+
+## Wczesna inwentaryzacja i wyłączenia
+
+W REF obejrzyj wybrane źródło. Zapisz obecność budynków, drzew liściastych/iglastych, roślinności gruntu, wody, okien i lamp oraz ich położenie względem kamery. Potwierdź punkty rozpoznawcze i granice planowanego kadru. Sam temat promptu lub nazwa zabytku nie potwierdzają geometrii.
+
+N_A wymaga powodu wynikającego z konkretnego kadru, wskazania źródła i kontroli wpływu na pozostałe warstwy. Gdy nie dotyczy tylko jeden wynik, zapisz `qa.output_waivers` i uzasadnienie w manifeście, pozostawiając wymagany etap. Nie dodawaj drzew, lamp, wody ani architektury na siłę. Brak wody nie wyłącza całego SURFACE; brak budynków nie wyłącza BASE. Pusta zimowa korona drzewa liściastego może być zamierzonym wynikiem, a nie potrzebą nowej generacji.
+
+REF, BASE, DEPTH, PREVIEW i końcowe QA scen pozostają obowiązkowe. Końcowe QA scen i shared muszą mieć DONE; nie dopuszczają N_A. Wyłączenie nie jest wygenerowaną grafiką ani sposobem ukrycia brakującej pracy.
+
+## Dobór narzędzia
+
+| Rodzaj pracy | Sposób wykonania i dowód |
+|---|---|
+| Nowy realistyczny materiał lub edycja artystyczna | Imagegen zgodnie z aktualną instrukcją narzędzia, potwierdzonym stylem i referencją; odrębny prompt oraz pochodzenie danego materiału |
+| Maska, rejestracja, rozdzielenie warstw według geometrii | Deterministyczny kod lub edytowalna maska wektorowa ze wskazanego źródła; zapis reguł, transformacji i wersji mastera |
+| Podgląd, kontrolny kadr i porównanie | Złożenie faktycznych warstw; zapis kolejności, ustawień i użytych hashów; bez generowania nowej ilustracji udającej kompozyt |
+| Kompresja i formatowanie wyników | Odtwarzalny eksport z oryginalnych bajtów; dla masterów bezstratny, z kontrolą alfy i porównaniem dekodowanych pikseli |
+| Metadane, hashe, raporty i paczki | Programowo z rzeczywistych plików i wyników kontroli |
+
+Oddzielny plik nie oznacza obowiązkowego wywołania imagegen. Nie wywołuj generatora tylko dla potwierdzenia jego dostępności przy eksporcie technicznym. Jeśli potrzebna jest rzeczywista nowa ilustracja, wykonaj osobne wywołanie dla materiału/wersji, zachowując przeznaczenie i wspólny kadr. Nie używaj miniaturek ani kontaktówki zamiast warstw produkcyjnych.
+
+Nie zastępuj pełnego RGB/antyaliasingu małą paletą dla obejścia problemu transferu. Zachowaj źródło i rozwiąż odczyt/zapis binarny. Rejestracja musi ujawniać transformację; nie powiększaj materiału dla pozornej zgodności z rozdzielczością. Deterministyczny podział istniejącej grafiki nie naprawia błędnej architektury — taka wada wymaga właściwej korekty artystycznej i ponownej oceny referencji.
+
+Nie przechodź samodzielnie na dodatkowo płatne zewnętrzne API ani nie oczekuj klucza od użytkownika. Brak narzędzia blokuje pracę, która go rzeczywiście wymaga; nie blokuje automatycznie wszystkich etapów technicznych.
 
 ## Jeden przebieg
-1. Odczytaj kolejkę, specyfikację, dziennik i stan poprzedniej pracy. Sprawdź dostęp do repozytorium, narzędzia generowania obrazów oraz trwałego zapisu wyników.
-2. Jeżeli poprzedni przebieg pozostawił `IN_PROGRESS`, sprawdź zapisane pliki i odzyskaj jego wynik przed ponownym generowaniem. Jeżeli aktywna dzierżawa innego przebiegu nie wygasła, nie uruchamiaj duplikatu. Dzierżawa ma `run_id`, czas UTC, `expires_at` i odnawiany heartbeat; sam upływ czasu wymaga sprawdzenia ostatniego zapisu przed przejęciem.
-3. Wybierz pierwszy wykonalny etap, respektując zależności. Priorytet: domknięcie rozpoczętej pracy/potrzebne poprawki, pilotaże Żyrardowa, materiały wspólne, pozostałe P0, P1, regiony. Pomijaj blokadę pojedynczego zadania, jeśli inne zadania mogą być wykonane. Nie utknij na PREVIEW czekającym na wspólne materiały.
-4. Utrwal `IN_PROGRESS`, identyfikator przebiegu i wybrane zadania przed kosztownym generowaniem. Celem jest spójny pakiet, zwykle 1–4 grafiki, z kontrolą jakości. Po samym zebraniu referencji przejdź w tym samym przebiegu do pierwszego możliwego materiału. Nie kończ pracy samą listą promptów, planem albo raportem o zamiarze generowania.
-5. Generuj oddzielne pliki przez dostępne narzędzie obrazów, zgodnie z aktualną instrukcją imagegen. Jedno wywołanie na materiał/wersję. Nie zastępuj tapet miniaturami w kontakcie zbiorczym. Nie przechodź samodzielnie na dodatkowo płatne zewnętrzne API ani nie oczekuj klucza od użytkownika. Brak narzędzia to `BLOCKED`, nie fikcyjny rezultat.
-6. Oceniaj rezultat wizualnie i technicznie. W razie konkretnej wady wykonaj celowaną korektę, najwyżej dwie kolejne próby w jednym przebiegu; zachowaj `REWORK`, jeśli wada pozostała. Nie generuj od nowa wszystkich poprzednich wariantów.
-7. Zapisz wybrany wynik pod stałą nazwą w `assets/wallpapers/`. Kandydaci pozostają w `candidates/`, zatwierdzone materiały trafiają do `scenes/<scene_id>/` lub `shared/`. Nie nadpisuj zatwierdzonego mastera bez zachowania wersji. W repo przechowuj wybraną wersję, unikaj kumulowania odrzuconych kopii.
-8. Zapisz ścieżkę, SHA-256, wielkość pliku, rzeczywiste wymiary, kanały, prompt, źródła, wersję mastera i wynik kontroli. Wszystkie powiązane maski muszą wskazywać mastera, do którego faktycznie pasują.
-9. Zatwierdź w repo pliki, kolejkę, czytelną roadmapę i dziennik. Używaj aktualnego HEAD i bezpiecznego zapisu bez force; przy konflikcie pobierz aktualny stan i scal tylko własne zmiany. Nie odtwarzaj starych statusów innych przebiegów. Status DONE zapisuj w tym samym zatwierdzeniu co plik albo po potwierdzeniu wcześniejszego trwałego zapisu.
-10. Zwróć krótki raport po polsku: identyfikatory zadań, pliki i link do commita, ile ma DONE/REVIEW/REWORK/BLOCKED, co pozostało i następny krok. Nie wysyłaj wiadomości poza wynikiem tego zadania.
+
+1. **Odczytaj aktualny stan i dowody.** Sprawdź audyt, zależności wybranego pakietu, ostatnie próby i warunek zakończenia. Przed kosztowną generacją potwierdź dostęp do wymaganych referencji, pełnego mastera, kompozytora i sposobu trwałego zapisu. Zapisana konfiguracja harmonogramu nie jest dowodem powodzenia bieżącego przebiegu.
+2. **Odzyskaj trwającą pracę.** Jeżeli poprzedni przebieg pozostawił IN_PROGRESS, sprawdź istniejące pliki. Dzierżawa ma `run_id`, czas UTC, `expires_at` i odnawiany heartbeat. Nie przejmuj jej tylko na podstawie zegara; sprawdź, czy poprzednia praca rzeczywiście ustała. Nie duplikuj długiego wywołania generatora.
+3. **Wybierz i zapisz pakiet.** Ustal konkretne wyjścia, rodzaj narzędzia, kryterium oceny i następne działanie. Utrwal IN_PROGRESS oraz właściciela dzierżawy przed kosztowną pracą. Gdy odbiór pilota wymaga korekty, pakiet może dotyczyć tylko niego.
+4. **Wykonaj brakującą pracę.** Zachowaj pełne źródła, natywny kadr i pochodzenie. Użyj istniejącej kandydatury, jeśli można ją ocenić lub poprawić; nowa wersja wymaga konkretnego powodu. Nie generuj od nowa poprzednich materiałów tylko z powodu nowego przebiegu.
+5. **Złóż podgląd po każdej warstwie.** Po każdym nowym lub zmienionym wyniku pokaż kompozycję z właściwym masterem i sąsiadami. Skontroluj skale, styki, prześwity, obwódki, właściwe zasłanianie oraz stan po wyłączeniu efektu. Dla pnia test obejmuje donicę/podłoże i odpowiednią przesłonę. Zapisz wskazaną wadę lub dowód PASS. Podgląd roboczy nie zalicza całego PREVIEW.
+6. **Ogranicz poprawki.** Dla konkretnej wady wykonaj najwyżej dwie celowane próby korekty w przebiegu. Jeśli wada zostaje, zachowaj REWORK i zapisz, czego wymaga następna próba. Brak wejścia albo możliwości oceny jest przeszkodą do usunięcia, a nie powodem generowania kolejnych wariantów.
+7. **Wykonaj kontrolę etapu.** Sprawdź wszystkie obowiązujące wyjścia i uzasadnione wyłączenia. Obejrzyj wynik oraz porównaj referencję, rejestrację i semantykę; kontrola techniczna nie zastępuje tych ocen. Nie odbieraj etapu, którego dowód wejściowy został zakwestionowany.
+8. **Zapisz wybrany wynik i potwierdź bajty.** Kandydaci pozostają w `assets/wallpapers/candidates/`, przyjęte materiały w `scenes/<scene_id>/` albo `shared/`. Zachowaj wersję mastera i oznacz historyczne kandydatury. Wylicz SHA-256 z plików lokalnych, opublikuj, pobierz całe pliki z zapisanej rewizji i ponownie oblicz SHA-256 oraz rozmiar. Dopiero zgodny odczyt i komplet ocen pozwalają na DONE.
+9. **Zaktualizuj stan i dziennik.** Używaj aktualnego HEAD, zapisu bez force i jednej dzierżawy publikacji. Przy konflikcie scal tylko własne zmiany, zachowując cudze ukończone wpisy. Zaktualizuj BACKLOG, CANDIDATES i sekcję PROGRESS w ROADMAP; szczegółową historię dopisz do RUNS, nie na początek roadmapy. Zapisz przyczyny blokad i zwolnij dzierżawę.
+10. **Sprawdź integrację i zakończenie.** Przyjęty pakiet BASE lub kolejne warstwy kieruj do oddzielnego testu odtwarzacza, z jawnymi brakami sceny. Jeżeli w tym przebiegu nie uruchomiono aplikacji, zapisz „integracja niewykonana”, bez zaliczania M0/M1. Sprawdź warunek zamknięcia biblioteki i przekaż krótki wynik po polsku z dowodami, liczbami statusów oraz następną wykonalną pracą.
+
+## Hash i zdalny odczyt
+
+SHA-256 liczymy z rzeczywistych bajtów, np. `hashlib.sha256(Path(path).read_bytes()).hexdigest()`. Zapisz ścieżkę, trwały adres, rewizję, liczbę bajtów, media type, wymiary/kanały, czas weryfikacji, źródło, wersję mastera oraz prompt albo przepis eksportu.
+
+Po publikacji pobierz pełny plik z docelowej rewizji, sprawdź jego rozmiar i ponownie oblicz hash przez hashlib. Zapisz wynik odczytu i porównania. Nie kopiuj oczekiwanego hasha jako wyniku pomiaru. Sam Git blob SHA-1, nazwa pliku, podgląd przeglądarkowy ani metadane złącza nie zastępują pełnego odczytu i SHA-256. Jeżeli pełnego readback nie można wykonać, nie deklaruj jego powodzenia i nie nadawaj DONE; zapisz konkretną przeszkodę.
+
+Zerowa różnica złożenia warstw z masterem potwierdza tylko odtworzenie tego mastera. Nie dowodzi zgodności budynku z referencją, właściwych przesłon, stylu ani integracji w aplikacji. W raporcie podaj, co faktycznie porównano, i nie rozszerzaj wniosku na niesprawdzone własności.
 
 ## Kryteria DONE
+
 Wszystkie muszą być spełnione:
-- każdy wymagany plik etapu istnieje w trwałym miejscu wskazanym w kolejce;
-- format, wymiary i alfa zostały sprawdzone, niebo nie jest białym prostokątem ani szachownicą;
-- rezultat obejrzano; prześwity, maszty, krawędzie i istotne punkty kadru są poprawne;
-- warstwy zależne pasują do tego samego mastera; brak przesunięcia okien, pni i obrysów;
-- grafika spełnia konkretny opis sceny i nie łączy odległych zabytków;
-- wykonano kontrole odpowiednie dla etapu i zapisano dowód wyniku, nie samą deklarację;
-- etapy PREVIEW/QA mają podglądy złożone z faktycznych warstw, a nie nową ilustrację udającą złożenie.
 
-`REVIEW` oznacza istniejący kandydat czekający na ocenę. `REWORK` — znana wada. `BLOCKED` — brak narzędzia, referencji, uprawnienia lub inna rzeczywista przeszkoda z opisem. `N_A` dopuszczalne tylko z konkretnym uzasadnieniem dla danego kadru; np. brak sztucznych świateł na naturalnej połoninie. Nie zastępuj N_A braku wykonania wymaganej warstwy. N_A nie liczy się jako wygenerowana grafika.
+- Każdy wymagany wynik istnieje trwale; wyłączenia są konkretne, uzasadnione i zapisane.
+- Pełny zdalny odczyt, SHA-256 z bajtów i liczba bajtów są zgodne z manifestem; format, natywny kadr, kanały i profil zostały sprawdzone.
+- Alfa została obejrzana na jasnym, ciemnym i kolorowym tle. Nie ma wmalowanego tła, szachownicy ani niezamierzonych obwódek.
+- Źródło, kadr i rozpoznawalna geometria odpowiadają referencji, a styl ma potwierdzenie dla danej produkcji. Nie połączono odległych motywów.
+- Warstwy pasują do właściwej wersji mastera. Okna, pnie, korony, prześwity i przesłony zostały sprawdzone w złożeniu; podział klasy pikseli nie jest wystarczającym testem głębi.
+- Etap ma właściwe kontrole i dowody. Końcowe PREVIEW/QA zawierają rzeczywiste wymagane kompozycje, a nie nową ilustrację.
+- Nie pozostała znana wada istotna dla kontraktu etapu ani zakwestionowany dowód zależności.
 
-## Powtarzające się blokady
-Zapisz dokładną przyczynę. Sprawdź, czy są inne wykonalne zadania; kontynuuj je. Gdy blokada obejmuje całe generowanie, nie oznaczaj niczego DONE. Powiadom raz o nowej przyczynie, a w następnych przebiegach sprawdzaj odzyskanie możliwości pracy bez powielania identycznych powiadomień. Nie obchodź żądania połączenia, autoryzacji ani odrzucenia zatwierdzenia. Nie wyłączaj harmonogramu tylko z powodu chwilowego błędu.
+Odbiór pliku/etapu, końcowe QA sceny i odbiór integracji są rozdzielone. Brak testu w aplikacji nie może zostać opisany jako działający renderer. Test na fixtures nie zatwierdza ich do produkcji.
 
-## Zakończenie
-Zakończ zakres dopiero, gdy wszystkie wymagane etapy mają DONE, wszystkie N_A są uzasadnione i wszystkie 49 scen przeszły końcowe QA. Brak zadań wykonalnych przy istniejących BLOCKED nie oznacza zakończenia.
+## Powtarzające się przeszkody
 
-Po kontroli końcowej zapisz `overall_status: COMPLETE`, datę i raport zbiorczy. Następnie wyłącz wyłącznie ten harmonogram przez `automations.update(is_enabled=false)`, używając ID z `AUTOMATION.json` lub własnego kontekstu uruchomienia. Zgłoś zakończenie i potwierdzony wynik wyłączenia. Jeśli wyłączenie się nie powiedzie, zapisz tę informację; kolejne uruchomienie ma tylko ponowić wyłączenie, bez generowania nowych plików.
+Nadaj przeszkodzie stabilny opis: konkretne brakujące wejście, odczyt, publikacja, metoda lub niezaliczona ocena. Licz powroty do tej samej przyczyny między przebiegami; zmiana nazwy wersji, formatu lub nowa generacja nie zeruje historii, jeśli przyczyna pozostała.
+
+**Po trzech powrotach do tej samej przeszkody w tych samych warunkach przejdź do innego wykonalnego zadania.** Zapisz próby, przyczynę, warunek wznowienia i potrzebną zmianę. Brak dostępu/narzędzia oznacz BLOCKED; znaną wadę obrazu pozostaw REWORK z informacją, dlaczego kolejna próba jest wstrzymana. Następny powrót wymaga nowego wejścia, poprawionej metody albo odzyskanego dostępu, nie samego upływu godziny.
+
+Nie myl limitu dwóch korekt w przebiegu z prawem do nieskończonego powtarzania tej samej pracy co godzinę. Jeśli inne zadanie jest wykonalne, kontynuuj je. Pusta kolejka przy istniejących brakach oznacza blokadę, nie zakończenie. O nowej przyczynie powiadom raz i nie powielaj identycznych komunikatów. Nie obchodź żądań połączenia, autoryzacji ani odrzuconych zatwierdzeń; chwilowy błąd nie jest powodem wyłączenia całej produkcji.
+
+## Raportowanie i zakończenie
+
+W RUNS zapisuj identyfikator, start/koniec, obsłużone zadania, rzeczywiste nowe i ponownie użyte pliki, generacje wykorzystane/odrzucone, wyniki kontroli, potwierdzenia readback, przyrost odebranych etapów, przeszkody i następne działanie. Liczniki statusów i QA scen wyliczaj z JSON. DONE i N_A pokazuj oddzielnie. Raportuj faktyczne wyniki; nie obiecuj tempa na podstawie częstotliwości harmonogramu. Nie wysyłaj wiadomości poza wynikiem zadania.
+
+Zakres kończy się, gdy wszystkie 610 rekordów ma DONE albo uzasadnione N_A, wszystkie 49 scen i shared mają końcowe QA=DONE, a trwały katalog, raport i paczki zostały ponownie odczytane i sprawdzone. Nie może zostać nierozwiązana wymagana praca, niespójność hashów ani brak dowodu odbioru.
+
+Wtedy zapisz `overall_status: COMPLETE`, datę i raport zbiorczy. Wyłącz wyłącznie właściwy harmonogram przez `automations.update(is_enabled=false)`, używając istniejącego ID z AUTOMATION lub kontekstu uruchomienia. Zgłoś potwierdzony wynik. Jeśli wyłączenie nie powiedzie się, zapisz to; następne uruchomienie ponawia wyłączenie bez nowych generacji. Zamknięcie materiałów nie zalicza automatycznie kamieni milowych aplikacji.

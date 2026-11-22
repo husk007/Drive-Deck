@@ -4,7 +4,7 @@
 
 Każda lokalizacja ma być sceną złożoną z osobnych materiałów. Ten sam kadr pozwoli później pokazać różne pory dnia, sezony, pogodę i fazę Księżyca bez generowania całej tapety dla każdej kombinacji.
 
-**Na tym etapie przygotowujemy wyłącznie materiały graficzne i opis ich złożenia.** Silnik, animacje, pobieranie pogody, obliczenia astronomiczne i automatyczna zmiana lokalizacji pozostają na później. Ten dokument nie potwierdza istnienia plików ani wykonania testów. Wygenerowany obraz jest materiałem koncepcyjnym, dopóki nie przejdzie kontroli geometrii, przezroczystości i dopasowania warstw.
+**Ten dokument określa wymagania toru materiałów graficznych.** Zgodnie z [planem produkcji](wallpapers/PRODUCTION-PLAN.md) prosty odtwarzacz PNG/manifestu i CI/APK powstają równolegle z pilotem. Nie czekają na 49 scen. Pobieranie pogody, obliczenia astronomiczne, GPS i pełne animacje następują po dowodzie poprawności kontraktu. Ten dokument nie potwierdza istnienia plików ani wykonania testów. Wygenerowany obraz jest materiałem koncepcyjnym, dopóki nie przejdzie kontroli geometrii, przezroczystości i dopasowania warstw.
 
 ## 1. Wspólny kadr i format
 
@@ -36,8 +36,8 @@ Opis sceny podaje te punkty w pikselach wspólnego płótna, licząc od lewego g
 | `light_on_surfaces.png` | Dopasowana warstwa iluminacji padającej na mury i podłoże. Bez księżycowej poświaty i pogody. |
 | `light_glow.png` | Miękkie poświaty źródeł światła, odrębne od masek okien i oświetlenia powierzchni. |
 | `wetness_mask.png` | Maska powierzchni, które mogą ciemnieć lub nabierać połysku po zamoczeniu. Nie zawiera deszczu. |
-| `snow_cover.png` | Zalegający śnieg na podłożu, parapetach, dachach i gałęziach. Nie zawiera spadających płatków. |
-| `occlusion_mask.png` | Pomocnicze obrysy obiektów zasłaniających inne warstwy. Prześwity w arkadach i kratownicach zachowują właściwy kształt. |
+| `snow_cover_back.png`, `snow_cover_front.png` | Zalegający śnieg na podłożu, parapetach, dachach i gałęziach. Nie zawiera spadających płatków. |
+| `occlusion_back.png`, `occlusion_main.png`, `occlusion_front.png` | Pomocnicze obrysy obiektów zasłaniających inne warstwy. Prześwity w arkadach i kratownicach zachowują właściwy kształt. |
 
 Nazwy z `<season>` i `<depth>` opisują wzór nazewnictwa, nie gotowe pliki. Zestaw można uprościć tam, gdzie scena nie zawiera danego elementu. Jeśli jedne rośliny lub powierzchnie leżą za obiektem, a inne przed nim, materiały trzeba rozdzielić; jedna płaska maska nie zastępuje informacji o głębokości.
 
@@ -90,3 +90,12 @@ Element z pozycji 12 może potrzebować własnej porcji opadu przed nim; należy
 - **Status:** zaakceptowana wizualnie koncepcja nadal nie jest materiałem produkcyjnym, dopóki powyższe punkty nie zostaną rzeczywiście zweryfikowane.
 
 Do każdej sceny należy dołączyć krótki spis istniejących materiałów, opis kadru, źródło referencji i informację, które kontrole wykonano. Brakującą warstwę oznaczamy jako brakującą; nie zastępujemy jej deklaracją, że zostanie kiedyś wygenerowana.
+
+
+## 6. Doprecyzowanie po audycie 22.11.2026
+
+- PNG paletowe 8-bit z tRNS są dopuszczalne dla shared, gdy rzeczywiste dekodowanie daje prawidłową alfę i zaakceptowany obraz. Nieprzezroczyste niebo jest poprawnym tłem. Przepisanie ubogiej palety na RGBA nie odtwarza utraconej faktury.
+- Materiałową maskę architektury należy odróżnić od przesłony w określonej relacji głębi; bliska donica i odległa fasada mogą wymagać osobnych masek.
+- Punkty kontroli krawędzi nie są automatycznie kotwicami korzeni. Korzeń wymaga dowodu miejsca nasadzenia i testu lokalnego przesłaniania.
+- Kompozyt kontrolny powstaje po każdej nowej warstwie. Etap PREVIEW zachowuje kompletną macierz podglądów odbiorowych, ale nie jest pierwszym momentem sprawdzania złożenia.
+- Automatyczny walidator formatu/hashów nie ocenia miejsca, stylu ani semantyki. Techniczny PASS, odbiór etapu i integracja w aplikacji są rozdzielone.

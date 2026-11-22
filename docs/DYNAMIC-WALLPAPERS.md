@@ -15,12 +15,15 @@
 - Dynamic autumn trees and animated foliage.
 - A verified APK build and an Android Auto integration test.
 
-## Implementation plan
-1. Connect the existing Open Car Project WeatherSource to wallpaper environment; distinguish missing observations from clear skies, cache with timestamp, and limit API calls.
-2. Add lightweight low-contrast animation layers, throttled while driving and disabled in reduced-motion mode.
-3. Replace generic CITY rectangles with landmark-specific vector/image assets, starting with Zyrardow's red-brick industrial architecture; validate landmark accuracy.
-4. Build test APK through GitHub Actions; inspect compilation logs and fix failures.
-5. Test in a parked Toyota Corolla, measure actual Android Auto viewport and touch targets.
+## Implementation plan — revised after 2026-11-22 audit
+1. Diagnose CI/APK failure and implement a versioned render manifest plus loader for three existing BASE layers and one sky. Use reviewed assets, or explicitly labeled non-production fixtures during M0; do not wait for all 49 scenes.
+2. Use one common canvas transform, manual layer/state controls and reference-composite comparison. Verify viewport, alpha handling and memory before scaling content production.
+3. Accept one complete pilot while asset work continues. Exercise local occlusion, day/night lighting, one fog/rain pass and vegetation placement.
+4. Verify church and an existing water-region scene; publish a basic REF+BASE catalog for all 49 locations with explicit unsupported states. Add seasons/effects in batches.
+5. Then connect real weather with a distinct missing-data state, astronomy, location switching and reduced-motion animation. Preserve provenance and timestamps.
+6. Test on the phone and in a parked Toyota Corolla; measure the real viewport rather than assuming a head-unit resolution.
+
+The current code has no PNG/manifest loader or verified integration of assets/wallpapers. The listed existing helper functions are not proof of a successful APK build. See [production plan](wallpapers/PRODUCTION-PLAN.md) and [audit](wallpapers/AUDIT-2026-11-22.md).
 
 ## Design constraint
 Wallpaper changes must never obscure navigation, media controls, or warnings. No flashing, rapid motion, or interaction with the scenery while driving.
