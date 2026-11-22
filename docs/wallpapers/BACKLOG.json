@@ -87,8 +87,8 @@
   "active_run": null,
   "updated_on": "2026-11-22",
   "status_counts": {
-    "DONE": 21,
-    "REVIEW": 1,
+    "DONE": 22,
+    "REVIEW": 0,
     "REWORK": 1,
     "BLOCKED": 1,
     "IN_PROGRESS": 0,
@@ -695,6 +695,19 @@
           "candidate": true,
           "git_blob_sha": "ba12c00bfe583163675e39a79856cf6b81b2f037",
           "verified_at": "2026-11-22"
+        },
+        {
+          "path": "assets/wallpapers/candidates/zyrardow_hiellego_terrain_near_vector_v1.svg",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/zyrardow_hiellego_terrain_near_vector_v1.svg",
+          "bytes": 83875,
+          "sha256": "94547f163e4a84760628ec61b9b34b04dc8bb7954bf551d2e15874b657ffcb53",
+          "git_blob_sha": "9b87333721fc7a615ba5d95ceb3daa4771394496",
+          "media_type": "image/svg+xml",
+          "width": 1672,
+          "height": 941,
+          "mode": "SVG alpha transparent",
+          "candidate": true,
+          "verified_at": "2026-11-22"
         }
       ],
       "qa": {
@@ -715,7 +728,8 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona.",
-        "Review 2026-11-22: flattened street pavement and furniture baked into architecture; must separate layers before BASE DONE."
+        "Review 2026-11-22: flattened street pavement and furniture baked into architecture; must separate layers before BASE DONE.",
+        "2026-11-22: techniczna wersja SVG suchego bruku (17+ rzędów, transparentne tło, wspólne 1672x941) zapisana i odczytana z repo; nie zastępuje obowiązkowego terrain_near.png. Binarny zapis PNG nadal zablokowany, etap BLOCKED."
       ],
       "attempts": 2,
       "updated_at": "2026-11-22",
@@ -975,7 +989,7 @@
       "id": "zyrardow-kosciol:REF",
       "scene_id": "zyrardow-kosciol",
       "stage": "REF",
-      "status": "REVIEW",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/zyrardow-kosciol/reference.json",
@@ -993,14 +1007,15 @@
         {
           "path": "assets/wallpapers/scenes/zyrardow-kosciol/camera.json",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-kosciol/camera.json",
-          "bytes": 1504,
-          "sha256": "2180b05c789df5f2a9689815f5a498943777e17741112cd28e81bb07255cf52c",
+          "bytes": 2776,
+          "sha256": "416e2138d8281c3b20ba8aaa7bcb2681b6e7f5e328e941b59590f1baf6e56ea9",
           "media_type": "application/json",
-          "verified_at": "2026-11-22"
+          "verified_at": "2026-11-22",
+          "git_blob_sha": "d4234e33cba190236b7d7464bd1e5365e0b33c21"
         }
       ],
       "qa": {
-        "status": "REVIEW",
+        "status": "PASS",
         "reviewed_at": "2026-11-22",
         "checks": [
           {
@@ -1013,15 +1028,18 @@
           },
           {
             "name": "Specific selected Wikimedia source image viewed and exact camera anchors validated",
-            "result": "PENDING"
+            "result": "PASS",
+            "evidence": "Original Wikimedia file 869.jpg, actual 500×667 visual inspection, anchored camera.json source_photo_inspection"
           }
         ],
-        "notes": "REF artifacts are durable and verified; exact chosen reference photo geometry has not been inspected, so do not mark DONE."
+        "notes": "Exact chosen Wikimedia photo 869.jpg inspected as a 500x667 preview (original 2448x3264), two complete spires, center rose and three portals verified. Anchors measured in source photo and persisted to camera.json. Target 16:9 BASE master remains unfrozen and must not reuse portrait coordinates.",
+        "reviewed_by": "source_photo_visual_and_geometric_reference_check"
       },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
-        "Sporządzono dwa wymagane JSON. Przed DONE sprawdzić wizualnie dokładnie wskazane zdjęcie z Wikimedia i skalibrować kotwice kadru."
+        "Sporządzono dwa wymagane JSON. Przed DONE sprawdzić wizualnie dokładnie wskazane zdjęcie z Wikimedia i skalibrować kotwice kadru.",
+        "2026-11-22: dokładna fotografia Wikimedia 869 obejrzana; kotwice zapisane w camera.json (oryginalne 500x667). REF DONE, docelowa geometria 16:9 czeka na BASE."
       ],
       "queue_order": 13,
       "attempts": 1,
