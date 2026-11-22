@@ -10,7 +10,7 @@ Każda scena będzie zestawem dopasowanych warstw, z których później da się 
 
 Ta mapa dotyczy **materiałów graficznych, referencji, masek, podglądów i pakietów**. Nie oznacza wykonania silnika tapet, działającej animacji, integracji Android Auto, pobierania pogody, obliczeń astronomicznych ani przełączania scen według GPS. Te mechanizmy pozostają następnym etapem projektu.
 
-Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **598 TODO, 1 REVIEW, 2 REWORK, 0 BLOCKED, 9 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
+Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan kanoniczny widoczny w sekcji 10 i BACKLOG.json. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
 
 ## 2. Zakres zamknięty i kolejność
 
@@ -252,76 +252,76 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan aktualizacji: 22 listopada 2026. `DONE: 0`, `REVIEW: 3`, `REWORK: 3`, `TODO: 604`. Pełne sceny po QA: **0/49**.
+Stan po przebiegu 04 (22.11.2026): **11 DONE · 1 REVIEW · 2 REWORK · 596 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
-| Scena | Etapy DONE | Otwarta praca |
+| Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
-| Żyrardów — Hiellego | 0/12 | BASE REVIEW |
-| Żyrardów — kościół | 0/12 | Wszystkie etapy TODO |
-| Warszawa | 0/12 | BASE REWORK |
-| Kraków | 0/12 | Wszystkie etapy TODO |
-| Gdańsk | 0/12 | Wszystkie etapy TODO |
-| Wrocław | 0/12 | Wszystkie etapy TODO |
-| Poznań | 0/12 | Wszystkie etapy TODO |
-| Łódź | 0/12 | Wszystkie etapy TODO |
-| Katowice | 0/12 | Wszystkie etapy TODO |
-| Gdynia | 0/12 | Wszystkie etapy TODO |
-| Szczecin | 0/12 | Wszystkie etapy TODO |
-| Bydgoszcz | 0/12 | Wszystkie etapy TODO |
-| Toruń | 0/12 | Wszystkie etapy TODO |
-| Lublin | 0/12 | Wszystkie etapy TODO |
-| Rzeszów | 0/12 | Wszystkie etapy TODO |
-| Białystok | 0/12 | Wszystkie etapy TODO |
-| Olsztyn | 0/12 | Wszystkie etapy TODO |
-| Opole | 0/12 | Wszystkie etapy TODO |
-| Kielce | 0/12 | Wszystkie etapy TODO |
-| Radom | 0/12 | Wszystkie etapy TODO |
-| Częstochowa | 0/12 | Wszystkie etapy TODO |
-| Bielsko-Biała | 0/12 | Wszystkie etapy TODO |
-| Gliwice | 0/12 | Wszystkie etapy TODO |
-| Zabrze | 0/12 | Wszystkie etapy TODO |
-| Sopot | 0/12 | Wszystkie etapy TODO |
-| Elbląg | 0/12 | Wszystkie etapy TODO |
-| Kalisz | 0/12 | Wszystkie etapy TODO |
-| Gorzów Wielkopolski | 0/12 | Wszystkie etapy TODO |
-| Zielona Góra | 0/12 | Wszystkie etapy TODO |
-| Płock | 0/12 | Wszystkie etapy TODO |
-| Legnica | 0/12 | Wszystkie etapy TODO |
-| Tarnów | 0/12 | Wszystkie etapy TODO |
-| Koszalin | 0/12 | Wszystkie etapy TODO |
-| Słupsk | 0/12 | Wszystkie etapy TODO |
-| Wałbrzych | 0/12 | Wszystkie etapy TODO |
-| Tatry | 0/12 | Wszystkie etapy TODO |
-| Beskidy | 0/12 | Wszystkie etapy TODO |
-| Bieszczady | 0/12 | Wszystkie etapy TODO |
-| Karkonosze / Sudety | 0/12 | Wszystkie etapy TODO |
-| Bałtyk | 0/12 | Wszystkie etapy TODO |
-| Mazury | 0/12 | Wszystkie etapy TODO |
-| Kaszuby | 0/12 | Wszystkie etapy TODO |
-| Jura Krakowsko-Częstochowska | 0/12 | Wszystkie etapy TODO |
-| Puszcza Białowieska | 0/12 | Wszystkie etapy TODO |
-| Roztocze | 0/12 | Wszystkie etapy TODO |
-| Pojezierze Pomorskie | 0/12 | Wszystkie etapy TODO |
-| Żuławy | 0/12 | Wszystkie etapy TODO |
-| Dolina Wisły | 0/12 | Wszystkie etapy TODO |
-| Mazowsze | 0/12 | Wszystkie etapy TODO |
+| Żyrardów — Hiellego | 1/12 | BASE REWORK, DEPTH TODO |
+| Żyrardów — kościół | 0/12 | REF TODO, BASE TODO |
+| Warszawa | 0/12 | REF TODO, BASE REWORK |
+| Kraków | 0/12 | REF TODO, BASE TODO |
+| Gdańsk | 0/12 | REF TODO, BASE TODO |
+| Wrocław | 0/12 | REF TODO, BASE TODO |
+| Poznań | 0/12 | REF TODO, BASE TODO |
+| Łódź | 0/12 | REF TODO, BASE TODO |
+| Katowice | 0/12 | REF TODO, BASE TODO |
+| Gdynia | 0/12 | REF TODO, BASE TODO |
+| Szczecin | 0/12 | REF TODO, BASE TODO |
+| Bydgoszcz | 0/12 | REF TODO, BASE TODO |
+| Toruń | 0/12 | REF TODO, BASE TODO |
+| Lublin | 0/12 | REF TODO, BASE TODO |
+| Rzeszów | 0/12 | REF TODO, BASE TODO |
+| Białystok | 0/12 | REF TODO, BASE TODO |
+| Olsztyn | 0/12 | REF TODO, BASE TODO |
+| Opole | 0/12 | REF TODO, BASE TODO |
+| Kielce | 0/12 | REF TODO, BASE TODO |
+| Radom | 0/12 | REF TODO, BASE TODO |
+| Częstochowa | 0/12 | REF TODO, BASE TODO |
+| Bielsko-Biała | 0/12 | REF TODO, BASE TODO |
+| Gliwice | 0/12 | REF TODO, BASE TODO |
+| Zabrze | 0/12 | REF TODO, BASE TODO |
+| Sopot | 0/12 | REF TODO, BASE TODO |
+| Elbląg | 0/12 | REF TODO, BASE TODO |
+| Kalisz | 0/12 | REF TODO, BASE TODO |
+| Gorzów Wielkopolski | 0/12 | REF TODO, BASE TODO |
+| Zielona Góra | 0/12 | REF TODO, BASE TODO |
+| Płock | 0/12 | REF TODO, BASE TODO |
+| Legnica | 0/12 | REF TODO, BASE TODO |
+| Tarnów | 0/12 | REF TODO, BASE TODO |
+| Koszalin | 0/12 | REF TODO, BASE TODO |
+| Słupsk | 0/12 | REF TODO, BASE TODO |
+| Wałbrzych | 0/12 | REF TODO, BASE TODO |
+| Tatry | 0/12 | REF TODO, BASE TODO |
+| Beskidy | 0/12 | REF TODO, BASE TODO |
+| Bieszczady | 0/12 | REF TODO, BASE TODO |
+| Karkonosze / Sudety | 0/12 | REF TODO, BASE TODO |
+| Bałtyk | 0/12 | REF TODO, BASE TODO |
+| Mazury | 0/12 | REF TODO, BASE TODO |
+| Kaszuby | 0/12 | REF TODO, BASE TODO |
+| Jura Krakowsko-Częstochowska | 0/12 | REF TODO, BASE TODO |
+| Puszcza Białowieska | 0/12 | REF TODO, BASE TODO |
+| Roztocze | 0/12 | REF TODO, BASE TODO |
+| Pojezierze Pomorskie | 0/12 | REF TODO, BASE TODO |
+| Żuławy | 0/12 | REF TODO, BASE TODO |
+| Dolina Wisły | 0/12 | REF TODO, BASE TODO |
+| Mazowsze | 0/12 | REF TODO, BASE TODO |
 
 | Materiał wspólny | Status |
 |---|---|
-| shared:SKY_DAWN | TODO |
-| shared:SKY_DAY | TODO |
+| shared:SKY_DAWN | DONE |
+| shared:SKY_DAY | DONE |
 | shared:SKY_DUSK | DONE |
 | shared:SKY_NIGHT | DONE |
-| shared:STARS | TODO |
-| shared:MOON_DISC | REVIEW |
-| shared:MOON_HALO | TODO |
-| shared:SUN_DISC | TODO |
-| shared:SUN_HALO | REWORK |
-| shared:CLOUD_CUMULUS | REVIEW |
+| shared:STARS | DONE |
+| shared:MOON_DISC | DONE |
+| shared:MOON_HALO | DONE |
+| shared:SUN_DISC | DONE |
+| shared:SUN_HALO | DONE |
+| shared:CLOUD_CUMULUS | DONE |
 | shared:CLOUD_CIRRUS | TODO |
 | shared:CLOUD_OVERCAST | TODO |
 | shared:FOG_FAR | TODO |
-| shared:FOG_NEAR | REWORK |
+| shared:FOG_NEAR | REVIEW |
 | shared:RAIN_FINE | TODO |
 | shared:RAIN_HEAVY | TODO |
 | shared:SNOW_FALL | TODO |
@@ -331,7 +331,7 @@ Stan aktualizacji: 22 listopada 2026. `DONE: 0`, `REVIEW: 3`, `REWORK: 3`, `TODO
 | shared:PREVIEW | TODO |
 | shared:QA | TODO |
 
-Nieprzypisany kandydat: `vegetation_tree_bare_01` — wymaga osadzenia w scenie i dopasowania; nie zalicza TRUNKS.
+Wszystkie grafiki z oczekującą kontrolą w REVIEW/REWORK pozostają nieukończone.
 <!-- PROGRESS:END -->
 
 ### Postęp — 22.11.2026: gotowe pierwsze warstwy nieba
@@ -354,3 +354,12 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - Dwa niezależne enkodery (Python/JS) wygenerowały identyczne bajty; dekodowanie Pillow, wizualny podgląd i kontrola braku wmalowanych obiektów zakończone poprawnie. Zapisane jako warstwy tła wraz z manifestami; nie jako kopia pikseli z generatora obrazu.
 - `zyrardow-hiellego:BASE` pozostaje REVIEW — architektura istnieje jako kandydat, a podział na grunt i łącznik wymaga rejestracji. `shared:FOG_NEAR` nadal REWORK; nowy niezapisany obraz koncepcyjny nie zalicza tego zadania.
 - Stan: **598 TODO · 1 REVIEW · 2 REWORK · 0 BLOCKED · 9 DONE**.
+
+
+### Przebieg 04 — 22.11.2026: warstwy gwiazd i poświaty, poprawka mgły
+
+- [x] `shared:STARS`: rzeczywisty PNG 2048×1152, indeksowana alfa tRNS, 1250 deterministycznie rozmieszczonych punktów o różnej jasności. SHA-256 `6388783afadf1b31f4d74e353a9f0f86f9b33dafb5bcc15edec0e4f29932c24a`.
+- [x] `shared:MOON_HALO`: niezależna miękka poświata, PNG 1024×1024, bez tarczy i fazy, SHA-256 `0c52ef39e3dad5400c88328f2909443c9ff8cf6b950670eba1b65c20f11d1c65`.
+- `shared:FOG_NEAR`: nowy kandydat 1024×576, krawędzie alfa=0 (bez szwu), ale widoczna powtarzalność smug wymaga dalszej korekty; status REVIEW, nie DONE.
+- `zyrardow-hiellego:BASE`: przegląd wizualny wykazał złączoną architekturę, bruk i donice. Brak wydzielonych warstw terenu; status REWORK, nie DONE.
+- PNG z tego przebiegu są reprodukowalnymi ilustracjami proceduralnymi. Osobny obraz imagegen to inspiracja do gwiazd, a nie identyczna bitowo zawartość repozytorium. Kontrolne kompozycje wykonano na granatowym tle, bez silnika animacji.

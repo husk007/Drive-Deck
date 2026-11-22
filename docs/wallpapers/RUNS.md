@@ -60,3 +60,12 @@
 - Obrazy utworzono proceduralnie jako czyste tła, na podstawie zaakceptowanego kierunku. Nie są bezpośrednimi kopiami image_gen. Weryfikacja: Python/Pillow, podglądy, sumy identyczne z implementacją JS i GitHub blobs. Pliki pomocnicze manifestów zawierają sumy, natywną rozdzielczość i parametry alfa.
 - Obrazy konceptowe mgły i deszczu wygenerowano osobno w tej sesji, lecz nie udało się przenieść ich pikseli do repo: pozostają lokalne i nie zmieniają statusów w BACKLOG. Brak sztucznego DONE.
 - Stan po wykonaniu: 598 TODO, 1 REVIEW, 2 REWORK, 9 DONE, 0 BLOCKED. Następny priorytet: zarejestrować master architektury Hiellego oraz poprawić shared:FOG_NEAR, wykorzystując bezstratny transfer pikseli.
+
+## 2026-11-22T03:05:23.085Z — przebieg 04: warstwy wspólne i QA pilota
+
+- Potwierdzono stan HEAD 59638accbd2634c5b73f1699be02d0b5668ee9a8; brak aktywnej dzierżawy, zakres 610 bez zmian.
+- Wytworzono 3 niezalezne PNG: shared:STARS (2048x1152), shared:MOON_HALO (1024x1024), nowa mgla shared:FOG_NEAR jako REVIEW (1024x576). Każdy PNG jest paletowy indeksowany z prawdziwa przezroczystoscia tRNS, SHA-256 i osobnym blobem Git.
+- Stars i Moon halo: PASS dla geometrii, alfa, ciemnego podgladu; pliki i JSON zapisane w shared/. Gwiazdy sa ilustracyjne, nie mapa astronomiczna.
+- Fog Near v2: zero alfa na wszystkich granicach; na podgladzie widoczny nienaturalny powtarzalny wzor, dlatego nie uznano jej za gotowa (REVIEW); poprzedni kandydat zachowany jako SUPERSEDED.
+- Hiellego BASE: porownano kandydata z rzeczywistymi zdjeciami. Potrzebna segmentacja geometrii gruntu i budynkow oraz walidacja kadru. Status REWORK.
+- Wynik przed finalnym potwierdzeniem referencji git: {"DONE":11,"REWORK":2,"TODO":596,"REVIEW":1}. Nastepny krok: Hiellego BASE (odrebne terrain_far/terrain_near/architecture) i poprawa FOG_NEAR.

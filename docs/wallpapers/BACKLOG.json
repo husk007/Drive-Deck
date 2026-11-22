@@ -86,10 +86,10 @@
   "active_run": null,
   "updated_on": "2026-11-22",
   "status_counts": {
-    "DONE": 9,
-    "REVIEW": 1,
-    "TODO": 598,
-    "REWORK": 2
+    "DONE": 11,
+    "REWORK": 2,
+    "TODO": 596,
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -651,7 +651,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REVIEW",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -687,18 +687,19 @@
             "evidence": "CANDIDATES.json and initial RUNS.md; full visual acceptance pending"
           }
         ],
-        "reviewed_at": null,
+        "reviewed_at": "2026-11-22T03:05:23.085Z",
         "reviewed_by": null,
-        "notes": "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona."
+        "notes": "Po obejrzeniu kandydata i rzeczywistych zdjec Hiellego: jeden PNG łączy budynki z nawierzchnią i donicami. BASE wymaga osobnych terrain_far / terrain_near / architecture oraz zgodnosci punktow kadru. Obecny plik nie jest pelnym masterem."
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona."
+        "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona.",
+        "Review 2026-11-22: flattened street pavement and furniture baked into architecture; must separate layers before BASE DONE."
       ],
       "attempts": 1,
-      "updated_at": "2026-11-21T23:22:00Z",
+      "updated_at": "2026-11-22T03:05:23.085Z",
       "queue_order": 2
     },
     {
@@ -1508,19 +1509,66 @@
       "id": "shared:STARS",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/stars.png",
         "assets/wallpapers/shared/stars.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/stars.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/stars.png",
+          "sha256": "6388783afadf1b31f4d74e353a9f0f86f9b33dafb5bcc15edec0e4f29932c24a",
+          "bytes": 2361744,
+          "media_type": "image/png",
+          "width": 2048,
+          "height": 1152,
+          "mode": "indexed8 + tRNS (straight transparency)",
+          "alpha_min": 0,
+          "alpha_max": 223,
+          "candidate": false,
+          "observed_at": "2026-11-22T03:05:23.085Z",
+          "verified_at": "2026-11-22T03:05:23.085Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/stars.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/stars.json",
+          "sha256": "fcd0847d47c3ab204c56fcafb88dd7120dc732c3ba99dbf2d0db3b216f195418",
+          "bytes": 1254,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T03:05:23.085Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T03:05:23.085Z",
+        "reviewed_by": "deterministic generator + manual dark-background preview",
+        "checks": [
+          {
+            "name": "Image source pixels and PNG format created in memory; alpha from tRNS",
+            "result": "PASS",
+            "evidence": "2048x1152, alpha 0..223, 2361744 B"
+          },
+          {
+            "name": "Preview on dark background (star field or halo)",
+            "result": "PASS"
+          },
+          {
+            "name": "Git blob and metadata stored",
+            "result": "PASS",
+            "evidence": "470454f1d0c50d3a6181c41a0fc326123e54aa6f"
+          }
+        ],
+        "notes": "Future renderer must control placement/brightness; static PNG does not implement astronomy."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
-      "queue_order": 29
+      "queue_order": 29,
+      "attempts": 1,
+      "updated_at": "2026-11-22T03:05:23.085Z"
     },
     {
       "id": "shared:MOON_DISC",
@@ -1588,19 +1636,66 @@
       "id": "shared:MOON_HALO",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/moon_halo.png",
         "assets/wallpapers/shared/moon_halo.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/moon_halo.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/moon_halo.png",
+          "sha256": "0c52ef39e3dad5400c88328f2909443c9ff8cf6b950670eba1b65c20f11d1c65",
+          "bytes": 1050796,
+          "media_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "indexed8 + tRNS (straight transparency)",
+          "alpha_min": 0,
+          "alpha_max": 110,
+          "candidate": false,
+          "observed_at": "2026-11-22T03:05:23.085Z",
+          "verified_at": "2026-11-22T03:05:23.085Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/moon_halo.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/moon_halo.json",
+          "sha256": "d62aecb7de89732b19c3db8e0bc2b943e8dae0a74145b2fcf7fc7791ad4c8ebc",
+          "bytes": 1190,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T03:05:23.085Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T03:05:23.085Z",
+        "reviewed_by": "deterministic generator + manual dark-background preview",
+        "checks": [
+          {
+            "name": "Image source pixels and PNG format created in memory; alpha from tRNS",
+            "result": "PASS",
+            "evidence": "1024x1024, alpha 0..110, 1050796 B"
+          },
+          {
+            "name": "Preview on dark background (star field or halo)",
+            "result": "PASS"
+          },
+          {
+            "name": "Git blob and metadata stored",
+            "result": "PASS",
+            "evidence": "47dd3a734d20da22c40a54db200985feb47daa18"
+          }
+        ],
+        "notes": "Future renderer must control placement/brightness; static PNG does not implement astronomy."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
-      "queue_order": 31
+      "queue_order": 31,
+      "attempts": 1,
+      "updated_at": "2026-11-22T03:05:23.085Z"
     },
     {
       "id": "shared:SUN_DISC",
@@ -1853,7 +1948,7 @@
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "REVIEW",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
@@ -1874,28 +1969,46 @@
           "candidate": true,
           "verified_at": null,
           "observed_at": "2026-11-21T23:22:00Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/weather_fog_near_v2_procedural.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/weather_fog_near_v2_procedural.png",
+          "sha256": "5bebdb67df34aad470a40e24276752473ce5a07a5a0549463933b8552cde9750",
+          "bytes": 591561,
+          "media_type": "image/png",
+          "width": 1024,
+          "height": 576,
+          "mode": "indexed8 + tRNS (straight transparency)",
+          "alpha_min": 0,
+          "alpha_max": 79,
+          "candidate": true,
+          "observed_at": "2026-11-22T03:05:23.085Z",
+          "verified_at": null
         }
       ],
       "qa": {
         "status": "PARTIAL",
+        "reviewed_at": "2026-11-22T03:05:23.085Z",
+        "notes": "V2 weryfikuje prawdziwa alfe i brak szwu na brzegach, ale podglad ciemny ujawnia powtarzalne pasma/diagonalny wzor. Nie zatwierdzono finalnej mgly; dalsze wygładzenie i porównanie z imagegen.",
         "checks": [
           {
-            "name": "PNG decodes; RGBA; actual dimensions; nonempty transparent pixels",
-            "result": "PASS",
-            "evidence": "CANDIDATES.json and initial RUNS.md; full visual acceptance pending"
+            "name": "PNG generated; alpha indexed tRNS; 1024x576; edges fully transparent",
+            "result": "PASS"
+          },
+          {
+            "name": "Dark composite visual",
+            "result": "REVIEW",
+            "evidence": "Dark QA preview shows artificial periodic striations"
           }
-        ],
-        "reviewed_at": null,
-        "reviewed_by": null,
-        "notes": "Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność."
+        ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność."
       ],
-      "attempts": 1,
-      "updated_at": "2026-11-21T23:22:00Z",
+      "attempts": 2,
+      "updated_at": "2026-11-22T03:05:23.085Z",
       "queue_order": 38
     },
     {
