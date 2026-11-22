@@ -247,3 +247,9 @@ Both 1672×941 PNG candidate files were re-read directly from `main` after commi
 - QA: rzeczywisty format/wymiary/alfa i oględziny na jasnym tle PASS; prawidłowe kontakty z planterami oraz bezpośredni composite BASE v7 nieprzeprowadzone; kompresja paletowa ogranicza fakturę. Nie zaliczono wymaganych produkcyjnych 3 plików i nie nadano DONE, status pozostaje REWORK. Nowe maski nie nadpisują innych prac.
 - Stan: 24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO, bez wyłączenia harmonogramu.
 
+## 2026-11-22T20:26:12Z — Hiellego TRUNKS RGBA8 v4 (wymaga dalszej poprawy)
+
+- Przebieg hourly-hiellego-v4-native-rgba-20261122T202612Z, HEAD c78eaa61dc412691735dc17706acb04ff969cc05; ponownie odczytano 9 plikow stanu, 610 rekordow backlogu, brak aktywnej dzierzawy.
+- Przeliczono na natywne PNG RGBA8 dwa poprzednie obrazy pochodzace z image_gen v3, bez zmiany ich rzeczywistych pikseli. Back: 46110 B, SHA-256 009db619f8d41428f7ae109da6a740e4057886ab21f20512ee7a24dec32c8a6a, blob b896f233c228275f872ad16848f00a6bd1d0cd04; front: 50441 B, SHA-256 6ebf6525e3170121165b347b0ea50e25623e763d876611d6d2afcf2397703b77, blob f1bb3ba5c063fba79da9631a23f9deda1e8fa97e. W obu przypadkach weryfikacja odkodowania nowego pliku i porownania RGBA z oryginalem: 0 roznic.
+- Niezalezne wywolania image_gen w tym przebiegu sprawdzily dostepnosc generatora, ale wynikowe pelnej jakosci zrodla nie byly uzyte jako zatwierdzone materialy: brak bezpiecznego transferu binarnego/obowiazkowej rejestracji do zamrozonego BASE. Nie nalezy mylic konwersji 16-kolorowych kandydatow z odzyskaniem pelnej tekstury.
+- Produkcyjne trunks_back/front.png i vegetation_anchors.json nadal nie istnieja. Brak potwierdzenia kompozycji, REWORK zachowany. 24 DONE, 0 REVIEW, 2 REWORK, 0 BLOCKED, 584 TODO. Harmonogram pozostaje wlaczony.

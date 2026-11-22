@@ -1,3 +1,9 @@
+## Przebieg 22.11.2026 — Hiellego TRUNKS: natywne RGBA8 v4 (kandydaci)
+
+- Utworzono dwie rzeczywiste grafiki PNG RGBA8 z materiałów image_gen v3: [back](../assets/wallpapers/candidates/hiellego_trunks_v4/trunks_back_rgba8_v4.png) i [front](../assets/wallpapers/candidates/hiellego_trunks_v4/trunks_front_rgba8_v4.png), oba 1672×941. Kodowanie i dekodowanie daje zero różnic pikselowych RGBA w stosunku do kandydatów v3. [Wyniki i sumy SHA-256](../assets/wallpapers/candidates/hiellego_trunks_v4/qa_v4.json).
+- To **konwersja formatu, a nie nowe szczegóły obrazu** — oryginalne 16 kolorów pozostaje. Wciąż brak dokładnej rejestracji z BASE v7, prawidłowej oceny krawędzi i kompozycji oraz trzech gotowych wyjść TRUNKS. Dlatego **REWORK**, bez DONE.
+- Stan kolejki: **24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO**; zakres 610 bez zmian. Następny krok: pełnokolorowe źródła i wizualna rejestracja kotwic, następnie produkcyjne PNG i vegetation_anchors.json.
+
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
 ## Przebieg 22.11.2026 — Żyrardów Hiellego TRUNKS: prawdziwe drzewa w kolorze (v3)
