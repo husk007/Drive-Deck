@@ -284,3 +284,9 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - Added audit_assets.py and optimize_png_idat.py. IDAT-only compression experiment: 20 shared PNG 27010582→3594494 bytes (-86.69%), exact decoded RGBA and non-IDAT chunks preserved. Production PNG have not been migrated; each future publication must update final hashes atomically.
 - Existing hourly automation prompt updated and verified at 2026-11-22T22:32:02.481918+00:00; cadence, title, enablement and completion stop condition preserved. New rules require immediate composite checks, real source hashes, no unused imagegen demonstrations for technical masks, bounded retries and independent ready work.
 - Audit did not call imagegen, run APK or test the car. Next graphic work: resolve BASE inventory and shared PREVIEW/QA; next code milestone: diagnose CI and render a minimal four-layer fixture. Full details: docs/wallpapers/AUDIT-2026-11-22.md and PRODUCTION-PLAN.md.
+
+## 2026-11-22T22:41:32Z — 38 warstw scen P0 i demonstratora Hiellego
+
+- Wyeksportowano 30 warstw bazowych z 10 kadrów: architektura, dalszy teren i bliższy teren. Dla motywów portowych bliższa warstwa jest wodą. Kontrola RGBA8 w 1672×941 oraz dokładne złożenie z plików PNG dały zero luk i zero nakładania pikseli. W Warszawie użyto strony Parku Świętokrzyskiego, a w Łodzi rynku Manufaktury. Pliki i podglądy pozostają w REVIEW ze względu na odbiór fotograficzny.
+- Dla Hiellego odtworzono BASE v7 z istniejącego archiwum i potwierdzono zgodność SHA-256 z plikiem w repo. Dwa pnie przeniesiono z bruku do wnętrza donic demonstracyjnego kadru. Dodano sześć koron oraz kompozyty z tych warstw. Statusy produkcyjne z audytu zachowano. Lokalizacja rzeczywistych nasadzeń i przesłanianie rantów nadal wymagają odbioru.
+- [Kandydaci i manifesty](../../assets/wallpapers/candidates/field-batch-v1). Bieżąca liczba etapów 22 DONE / 11 REVIEW / 2 REWORK / 0 BLOCKED / 575 TODO.

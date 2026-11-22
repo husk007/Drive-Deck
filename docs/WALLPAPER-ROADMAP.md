@@ -218,21 +218,21 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 <!-- PROGRESS:START -->
 
-Stan po audycie 22.11.2026: **22 DONE · 1 REVIEW · 3 REWORK · 0 BLOCKED · 584 TODO**, QA pełnych scen **0/49**, zaakceptowane BASE **0/49** (techniczny BASE Hiellego pozostaje dostępny jako fixture).
+Stan po partii 22.11.2026 · **22 DONE · 11 REVIEW · 2 REWORK · 0 BLOCKED · 575 TODO**. QA pełnych scen **0/49**. [Grafiki partii](../assets/wallpapers/candidates/field-batch-v1).
 
 | Scena | Etapy DONE | Bieżący stan |
 |---|---:|---|
-| Żyrardów — Hiellego | 1/12 | BASE REVIEW; DEPTH REWORK; TRUNKS REWORK |
-| Żyrardów — kościół | 1/12 | REF DONE; BASE TODO |
-| Warszawa | 0/12 | BASE REWORK |
-| Kraków | 0/12 | REF TODO; BASE TODO |
-| Gdańsk | 0/12 | REF TODO; BASE TODO |
-| Wrocław | 0/12 | REF TODO; BASE TODO |
-| Poznań | 0/12 | REF TODO; BASE TODO |
-| Łódź | 0/12 | REF TODO; BASE TODO |
-| Katowice | 0/12 | REF TODO; BASE TODO |
-| Gdynia | 0/12 | REF TODO; BASE TODO |
-| Szczecin | 0/12 | REF TODO; BASE TODO |
+| Żyrardów — Hiellego | 1/12 | BASE REVIEW i DEPTH REWORK. Pnie i korony mają nowe złożenie demonstracyjne. |
+| Żyrardów — kościół | 1/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol). |
+| Warszawa | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/warszawa-pkin). |
+| Kraków | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice). |
+| Gdańsk | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw). |
+| Wrocław | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/wroclaw-ratusz). |
+| Poznań | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/poznan-ratusz). |
+| Łódź | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/lodz-manufaktura). |
+| Katowice | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/katowice-spodek). |
+| Gdynia | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza). |
+| Szczecin | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego). |
 | Bydgoszcz | 0/12 | REF TODO; BASE TODO |
 | Toruń | 0/12 | REF TODO; BASE TODO |
 | Lublin | 0/12 | REF TODO; BASE TODO |
