@@ -1,0 +1,36 @@
+name: Generate layered wallpaper assets batch 01
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/wallpaper-assets-batch01.yml'
+      - 'tools/wallpaper/build_shared_batch01.py'
+permissions:
+  contents: write
+concurrency:
+  group: drivedeck-wallpaper-assets-batch01
+  cancel-in-progress: false
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Install image libraries
+        run: python3 -m pip install --disable-pip-version-check numpy Pillow
+      - name: Generate and verify four shared RGBA sprites
+        run: python3 tools/wallpaper/build_shared_batch01.py
+      - name: Commit verified assets and progress
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/wallpapers/shared/ docs/wallpapers/BACKLOG.json docs/wallpapers/AUTOMATION.json docs/wallpapers/RUNS.md docs/WALLPAPER-ROADMAP.md
+          if git diff --cached --quiet; then
+            echo "Already up to date"
+            exit 0
+          fi
+          git commit -m "assets: complete four shared wallpaper sprites"
+          git push origin HEAD:main
