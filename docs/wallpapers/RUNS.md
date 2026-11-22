@@ -235,3 +235,6 @@
 - Maski są technicznymi studiami geometrycznymi: nie zawierają pełnej tekstury RGB, krawędzie są progowane, kotwice 427,834 i 300,864 są hipotezami. Nie przeniesiono ich do produkcyjnych `trunks_back/front.png` i nie przypisano DONE.
 - Eksperymentalny workflow [run 45053699115](https://github.com/husk007/AA-launcher-/actions/runs/45053699115) zakończył się `failure` z pustą listą kroków; nie ma kompozytów i nie można uznać automatycznego QA. Lokalnie wygenerowane obrazy źródłowe pełnej jakości nie zostały przesłane do repo i nie są zaliczane jako trwałe artefakty.
 - Przesunięto TRUNKS `IN_PROGRESS → REWORK`, zwolniono dzierżawę, kolejka: 24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO. Harmonogram aktywny, kolejny przebieg sprawdza odzyskanie QA i dopasowanie do BASE; bez force.
+
+### 2026-11-22T18:14:49.585Z — after-commit binary verification (silhouette v2)
+Both 1672×941 PNG candidate files were re-read directly from `main` after commit `4f09a45`: lengths 1060/3097 bytes, Git blob SHAs equal exactly the locally calculated Git hashes; PNG signature, IHDR (1-bit indexed), transparent tRNS and remote visual previews checked. Original local SHA-256 matches the exact bytes referenced by their Git blob identities. No full-fidelity RGBA production assets or BASE composite; `zyrardow-hiellego:TRUNKS` stays REWORK; other 609 records unchanged.
