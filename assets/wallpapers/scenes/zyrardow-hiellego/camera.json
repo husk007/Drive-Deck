@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "scene_id": "zyrardow-hiellego",
-  "projection": "street level, approximately symmetric one-point perspective",
+  "projection": "fixed street-level single-point perspective; road convergence left of center",
   "reference_normalized_points": [
     {
       "id": "skybridge_left",
@@ -33,16 +33,168 @@
     "native_width": 1672,
     "native_height": 941,
     "geometry_verified": false,
-    "style": "neutral architecture RGBA"
+    "style": "neutral architecture RGBA",
+    "superseded_by": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+    "used_as_immutable_rgb_source": true
   },
   "canvas": {
     "width": 1672,
     "height": 941,
-    "source": "candidate",
-    "frozen": false,
-    "freeze_when": "BASE passes architecture silhouette/georegistration QA"
+    "source": "approved BASE v7; original native source geometry",
+    "frozen": true,
+    "frozen_at": "2026-11-22T15:56:51.577Z"
   },
-  "layer_order": [
+  "constraints": [
+    "All layers from one frozen geometry, no independent recropping",
+    "Sky and weather separate, architecture with alpha",
+    "No permanent leaf, moon, glow or wet reflection on architecture"
+  ],
+  "reviewed_on": "2026-11-22T15:56:51.577Z",
+  "qa": {
+    "reference_alignment": "PASS: original reviewed single-view source retained",
+    "final_geometry_registration": "PASS",
+    "report_path": "assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json",
+    "source_visible_rgb_changed_pixels": 0,
+    "canvas_matches_all_layers": true,
+    "scope": "Approved fixed-camera BASE geometry only; full scene QA remains TODO."
+  },
+  "reference_points_basis": "Legacy approximate photograph anchors; frozen pixel geometry is defined by base_master and pixel_anchors below.",
+  "base_master": {
+    "version": "hiellego-base-v7",
+    "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+    "sha256": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
+    "width": 1672,
+    "height": 941,
+    "geometry_verified": true,
+    "rgb_source": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+    "rgb_source_sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+    "rgb_transform": "identity"
+  },
+  "pixel_anchors": [
+    {
+      "id": "bridge_foot",
+      "center_px": [
+        805,
+        692
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "far_ground",
+      "center_px": [
+        478,
+        665
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "right_facade",
+      "center_px": [
+        1167,
+        739
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "cabinet_base",
+      "center_px": [
+        1551,
+        782
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "planter_middle",
+      "center_px": [
+        427,
+        834
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "planter_front",
+      "center_px": [
+        300,
+        864
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "rack_rear",
+      "center_px": [
+        1086,
+        752
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "rack_front",
+      "center_px": [
+        1392,
+        805
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "bollard_front",
+      "center_px": [
+        1337,
+        833
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "bollard_right",
+      "center_px": [
+        1620,
+        899
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "arch_left",
+      "center_px": [
+        416,
+        534
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "arch_top",
+      "center_px": [
+        601,
+        495
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "arch_right",
+      "center_px": [
+        788,
+        519
+      ],
+      "result": "PASS"
+    },
+    {
+      "id": "roof_detail",
+      "center_px": [
+        646,
+        382
+      ],
+      "result": "PASS"
+    }
+  ],
+  "base_layer_order": [
+    "terrain_far.png",
+    "terrain_near.png",
+    "architecture.png"
+  ],
+  "terrain_depth_split": {
+    "far_rows": "0..784",
+    "near_rows": "785..940",
+    "row_boundary": 785
+  },
+  "legacy_conceptual_layer_order": [
     "sky",
     "distant_atmosphere",
     "moon_sun",
@@ -58,14 +210,5 @@
     "precipitation_near",
     "dashboard_veil"
   ],
-  "constraints": [
-    "All layers from one frozen geometry, no independent recropping",
-    "Sky and weather separate, architecture with alpha",
-    "No permanent leaf, moon, glow or wet reflection on architecture"
-  ],
-  "reviewed_on": "2026-11-22",
-  "qa": {
-    "reference_alignment": "CONCEPT_ONLY",
-    "final_geometry_registration": "PENDING_BASE"
-  }
+  "legacy_conceptual_layer_order_note": "Historical non-executable concept retained for provenance; it omits terrain_near and does not define final occlusion. Use base_layer_order for the approved BASE. DEPTH will define the complete ordered composition."
 }

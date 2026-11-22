@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-22T15:39:25.319Z",
+  "updated_on": "2026-11-22T15:56:51.577Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -22,8 +22,8 @@
     {
       "id": "zyrardow_hiellego_architecture_v2",
       "repo_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
-      "status": "REWORK",
-      "notes": "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona. | Flattened ground/architecture and scene anchors not yet split; requires pixel-registered terrain extraction.",
+      "status": "SUPERSEDED",
+      "notes": "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona. | Flattened ground/architecture and scene anchors not yet split; requires pixel-registered terrain extraction. | 2026-11-22: zastąpiony zatwierdzonym pakietem BASE v7; historyczny wynik kontroli dotyczy tego kandydata.",
       "width": 1672,
       "height": 941,
       "mode": "RGBA",
@@ -43,7 +43,10 @@
         "geometry_registered": false,
         "composite_verified": false
       },
-      "task_id": "zyrardow-hiellego:BASE"
+      "task_id": "zyrardow-hiellego:BASE",
+      "superseded_at": "2026-11-22T15:56:51.577Z",
+      "superseded_by": "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
+      "retained_role": "immutable source RGB for BASE v7; not an approved architecture-only output"
     },
     {
       "id": "warszawa_pkin_architecture_v1",
@@ -306,14 +309,14 @@
       "id": "zyrardow_hiellego_architecture_silhouette_v3",
       "task_id": "zyrardow-hiellego:BASE",
       "repo_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_silhouette_v3.png",
-      "status": "REWORK",
+      "status": "SUPERSEDED",
       "width": 1672,
       "height": 941,
       "mode": "P 1-bit indexed + tRNS",
       "bytes": 197725,
       "sha256": "9b3a39d2df58f92e3b1ddcd2606e9d9f0aaa68e986c26e5f15fb33364d544621",
       "generation_tool": "image_gen + 38-vertex alpha-mask tracing",
-      "notes": "Native silhouette candidate only; lacks texture and matching terrain layers. Do not promote to BASE master.",
+      "notes": "Native silhouette candidate only; lacks texture and matching terrain layers. Do not promote to BASE master. | 2026-11-22: zastąpiony zatwierdzonym pakietem BASE v7; historyczny wynik kontroli dotyczy tego kandydata.",
       "qa": {
         "file_readable": true,
         "alpha_present": true,
@@ -321,14 +324,16 @@
         "geometry_registered": false,
         "composite_verified": false,
         "durable_sha_verified": true
-      }
+      },
+      "superseded_at": "2026-11-22T15:56:51.577Z",
+      "superseded_by": "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json"
     },
     {
       "id": "zyrardow_hiellego_terrain_near_vector_v1",
       "task_id": "zyrardow-hiellego:BASE",
       "repo_path": "assets/wallpapers/candidates/zyrardow_hiellego_terrain_near_vector_v1.svg",
-      "status": "REVIEW",
-      "notes": "Rzeczywista, trwała ilustracja techniczna SVG: neutralny suchy bruk i chodniki ze zbiegiem (778,687), płótno 1672x941, alfa poza podłożem. Nie jest produkcyjnym PNG wymaganym przez BASE. Geometria potrzebuje nałożenia na kolorową architekturę; nie zaliczono mastera ani pełnego QA.",
+      "status": "SUPERSEDED",
+      "notes": "Rzeczywista, trwała ilustracja techniczna SVG: neutralny suchy bruk i chodniki ze zbiegiem (778,687), płótno 1672x941, alfa poza podłożem. Nie jest produkcyjnym PNG wymaganym przez BASE. Geometria potrzebuje nałożenia na kolorową architekturę; nie zaliczono mastera ani pełnego QA. | 2026-11-22: zastąpiony zatwierdzonym pakietem BASE v7; historyczny wynik kontroli dotyczy tego kandydata.",
       "width": 1672,
       "height": 941,
       "media_type": "image/svg+xml",
@@ -346,19 +351,26 @@
         "rendered_overlay_approved": false,
         "geometry_registered": false,
         "composite_verified": false,
-        "png_production_exists": true,
-        "github_tree_entry_verified": true
+        "png_production_exists": false,
+        "github_tree_entry_verified": true,
+        "historical_candidate_raster_exists": true,
+        "raster_verification_applies_to_commit": "729f8d6350986df4199d180270a92c02076a388a"
       },
       "raster_png_path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
       "raster_png_sha256": "912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297",
       "raster_png_blob_sha": "b6fc3e6676e9a63e6d23dae49f7234b46aa013d2",
-      "raster_png_bytes": 1574569
+      "raster_png_bytes": 1574569,
+      "superseded_at": "2026-11-22T15:56:51.577Z",
+      "superseded_by": "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
+      "raster_png_ref": "729f8d6350986df4199d180270a92c02076a388a",
+      "raster_png_durable_uri": "https://github.com/husk007/AA-launcher-/blob/729f8d6350986df4199d180270a92c02076a388a/assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+      "raster_png_is_historical": true
     },
     {
       "id": "zyrardow_hiellego_architecture_native_v5",
       "task_id": "zyrardow-hiellego:BASE",
       "repo_path": "assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png",
-      "status": "REWORK",
+      "status": "SUPERSEDED",
       "bytes": 2456243,
       "sha256": "c489c350dea958cefe8f0a80d22e0b44d0660501f76ad6b085a8f5821f485ac5",
       "git_blob_sha": "1afea4ec2e302de596af559ca9c83c103ae3b01b",
@@ -381,7 +393,7 @@
       "generated_on": "2026-11-22T15:39:25.319Z",
       "generation_tool": "image_gen",
       "prompt": "Use case: background-extraction. Asset: architecture-only production layer for the existing Hiellego street scene. Edit the provided NEUTRAL RGBA street master, preserving the original exact 1672 by 941 canvas and every existing building pixel position: do not change perspective, lens, street vanishing point, scale, building silhouettes, window grid or the overhead pale concrete glazed bridge. The reference is already the intended architecture and palette. Extract ONLY all permanent vertical architecture and urban fixtures: brick facades, all roofs, the pale enclosed skybridge with its columns, unlit lamps, wall and empty rectangular stone planters on the left, all stone bollards, empty tree grates/guards and bicycle racks, red street cabinet. Keep their colors neutral and their exact placement. Remove ALL horizontal paved street, cobblestones and sidewalks, setting those pixels to alpha 0; beneath and between isolated bollards/racks/planters there must be transparent ground, not a continuous pavement wedge. Keep already-transparent sky and the open sky above the far street under the bridge fully transparent. The ground converges near (490,666); do not move that convergence. Keep all disconnected small fixtures in place, without cropping the image to their bounds. Reconstruct no new buildings and add no new objects. No foliage, trunks, sky, moon, sun, weather, fog, glow, lit windows, lighting gradients or cast sun shadows. PNG RGBA with real transparency, no white/gray/black backdrop and no checkerboard painted into pixels. Preserve the entire canvas including all transparent margins. Output one full-width architecture cutout image only.",
-      "notes": "Actual image_gen architecture-only output. Preserved native 1671x941; width differs from source1672 and right anchors shift1px. Surface alpha253 and trace empty-pixel alpha1 require correction. Do not promote.",
+      "notes": "Actual image_gen architecture-only output. Preserved native 1671x941; width differs from source1672 and right anchors shift1px. Surface alpha253 and trace empty-pixel alpha1 require correction. Do not promote. | 2026-11-22: zastąpiony zatwierdzonym pakietem BASE v7; historyczny wynik kontroli dotyczy tego kandydata.",
       "qa_report": "assets/wallpapers/candidates/hiellego_base_v5/qa_report.json",
       "qa": {
         "file_readable": true,
@@ -390,13 +402,16 @@
         "geometry_registered": false,
         "composite_verified": false,
         "durable_git_blob_verified": true
-      }
+      },
+      "superseded_at": "2026-11-22T15:56:51.577Z",
+      "superseded_by": "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
+      "retained_role": "semantic alpha guide only; registered and locally corrected in v7; candidate RGB not used"
     },
     {
       "id": "zyrardow_hiellego_terrain_clean_native_v6",
       "task_id": "zyrardow-hiellego:BASE",
       "repo_path": "assets/wallpapers/candidates/hiellego_base_v5/terrain_clean_native_v6.png",
-      "status": "REWORK",
+      "status": "SUPERSEDED",
       "bytes": 559912,
       "sha256": "5da8015cf4b456c47113e1a7929340438799b288adc5e74c19b243b57e37be89",
       "git_blob_sha": "334495baad8d8d489374693bb2192121894bc655",
@@ -420,7 +435,7 @@
       "generated_on": "2026-11-22T15:39:25.319Z",
       "generation_tool": "image_gen",
       "prompt": "Use case: precise-object-edit. Edit this extracted paving layer only. It still incorrectly contains stone planters, stone bollards, bicycle racks and metal grates; REMOVE EVERY ONE OF THESE FIXTURES and reconstruct only plain dry pavement beneath them. Keep the original image canvas EXACTLY 1672 pixels wide and 941 pixels high, no reframing, no resizing. Keep the top ground convergence at (490,666). This image must become ONLY A THIN DISTANT TERRAIN BAND: all rows 786 through 940 inclusive are completely empty with alpha 0. The hard bottom edge of the retained paving is the horizontal line y=785, about 83.4% down the canvas. Keep only the existing far road and sidewalks between their original upper outline around y666 and that y785 cutoff. All buildings, fixtures, sky and near paving are absent. Do not move the retained patch toward the center; it stays at the same coordinates in the lower part of a mostly transparent frame. Preserve neutral stone colors and perspective, no cast shadows, no weather, no snow, no vegetation, no glows, no text. True transparent PNG RGBA, solid paving fully opaque, completely transparent elsewhere.",
-      "notes": "Actual image_gen paving-only output. Furniture removed, but 1602x981 canvas and y785 cutoff do not match source. Candidate study, not terrain_far master.",
+      "notes": "Actual image_gen paving-only output. Furniture removed, but 1602x981 canvas and y785 cutoff do not match source. Candidate study, not terrain_far master. | 2026-11-22: zastąpiony zatwierdzonym pakietem BASE v7; historyczny wynik kontroli dotyczy tego kandydata.",
       "qa_report": "assets/wallpapers/candidates/hiellego_base_v5/qa_report.json",
       "qa": {
         "file_readable": true,
@@ -429,6 +444,184 @@
         "geometry_registered": false,
         "composite_verified": false,
         "durable_git_blob_verified": true
+      },
+      "superseded_at": "2026-11-22T15:56:51.577Z",
+      "superseded_by": "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json"
+    },
+    {
+      "id": "zyrardow_hiellego_registered_base_v7",
+      "task_id": "zyrardow-hiellego:BASE",
+      "repo_path": "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
+      "status": "PROMOTED",
+      "promoted_path": "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
+      "promotion_sha256": "8c68a2e2acc768344ff2119103e90e44285ff37692a31788af8a775d313085cf",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA 8-bit sRGB straight alpha",
+      "generated_on": "2026-11-22T15:56:51.577Z",
+      "generation_tool": "Technical mask/export correction of existing image_gen source; no new image_gen call in this run",
+      "source_rgb_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+      "source_rgb_sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+      "exporter_path": "scripts/wallpapers/export_hiellego_registered_layers.py",
+      "editable_mask_path": "assets/wallpapers/candidates/hiellego_registered_v7/terrain_envelope.svg",
+      "qa_report": "assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json",
+      "outputs": [
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
+          "bytes": 2267246,
+          "sha256": "fcafd97aeb3969880b8dc5dec48cdd22af937f691c8db6fb47f00d7699552c29",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "color_space": "sRGB (tagged, no color conversion)",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 484699,
+          "partial_alpha_pixels": 9903,
+          "opaque_pixels": 1078750,
+          "alpha_bbox": [
+            0,
+            0,
+            1672,
+            941
+          ],
+          "disk_pixels_verified": true,
+          "git_blob_sha": "5b1f9873e48f68f6a895f446039900f2720bc080",
+          "candidate": false,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
+          "verified_at": "2026-11-22T15:56:11.170107+00:00",
+          "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+          "remote_bytes_sha256_verified": true
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
+          "bytes": 155226,
+          "sha256": "4e3b9ff586e67d6809d6f7d4aa5463439106d756c375e5f51ff473045eab2f56",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "color_space": "sRGB (tagged, no color conversion)",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1507012,
+          "partial_alpha_pixels": 114,
+          "opaque_pixels": 66226,
+          "alpha_bbox": [
+            200,
+            651,
+            1631,
+            785
+          ],
+          "disk_pixels_verified": true,
+          "git_blob_sha": "901de64ca3b9dace85ade5c3fa223feca9d8f8b2",
+          "candidate": false,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
+          "verified_at": "2026-11-22T15:56:11.040484+00:00",
+          "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+          "remote_bytes_sha256_verified": true
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+          "bytes": 414205,
+          "sha256": "8639ac2dcd34af99836f3ead6a1d80494d14301f9d731e3e94827608eb011504",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "color_space": "sRGB (tagged, no color conversion)",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1374780,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 198572,
+          "alpha_bbox": [
+            82,
+            785,
+            1672,
+            941
+          ],
+          "disk_pixels_verified": true,
+          "git_blob_sha": "43db218f6f770bddfe468ff0ba16a810ec612cb4",
+          "candidate": false,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+          "verified_at": "2026-11-22T15:56:11.004965+00:00",
+          "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+          "remote_bytes_sha256_verified": true
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+          "bytes": 2770298,
+          "sha256": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "color_space": "sRGB (tagged, no color conversion)",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 219787,
+          "partial_alpha_pixels": 10017,
+          "opaque_pixels": 1343548,
+          "alpha_bbox": [
+            0,
+            0,
+            1672,
+            941
+          ],
+          "disk_pixels_verified": true,
+          "git_blob_sha": "0de4a515bd4a7fc221f724c661bb29886dfffe9a",
+          "candidate": false,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+          "verified_at": "2026-11-22T15:56:11.190732+00:00",
+          "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+          "remote_bytes_sha256_verified": true
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
+          "bytes": 15177,
+          "sha256": "aeb83e2d1b0a4f954a9526dbce747760ea0113babb7f896333879305741637ee",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "color_space": "sRGB (tagged, no color conversion)",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 219787,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 1353565,
+          "alpha_bbox": [
+            0,
+            0,
+            1672,
+            941
+          ],
+          "disk_pixels_verified": true,
+          "git_blob_sha": "b8cc708926f3ae77ce7ad4ec339c2ec1f8868c62",
+          "candidate": false,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
+          "verified_at": "2026-11-22T15:56:10.980776+00:00",
+          "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+          "remote_bytes_sha256_verified": true
+        }
+      ],
+      "notes": "Three approved production BASE layers. Source visible RGB and coordinates preserved; alpha normalized explicitly. Former architecture/ground candidates are retained for provenance. Full-scene QA remains TODO.",
+      "qa": {
+        "file_readable": true,
+        "alpha_present": true,
+        "visual_edges_verified": true,
+        "geometry_registered": true,
+        "composite_verified": true,
+        "remote_bytes_sha256_verified": true,
+        "durable_asset_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+        "reviewed_at": "2026-11-22T15:56:51.577Z"
       }
     }
   ]

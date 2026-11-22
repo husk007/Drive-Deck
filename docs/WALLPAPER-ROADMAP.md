@@ -1,15 +1,24 @@
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
+## Przebieg 22.11.2026 — BASE Hiellego zatwierdzone
+
+- **DONE `zyrardow-hiellego:BASE`**. Zapisano trzy dopasowane warstwy PNG RGBA: [architektura](../assets/wallpapers/scenes/zyrardow-hiellego/architecture.png), [daleki teren](../assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png) i [bliski teren](../assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png), wszystkie w natywnym płótnie **1672×941**. Szczegóły: [manifest](../assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json), [raport QA](../assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json).
+- Kolory i położenie widocznych pikseli RGB pochodzą bez zmian z istniejącego źródła v2. Naprawiono alfę i eksport z edytowalnej maski; w tym przebiegu nie generowano nowego obrazu. [Master po korekcie alfa](../assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png) i [mapa ról](../assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png) dokumentują zamrożony kadr.
+- Kontrola: **0 różnic RGBA** względem jawnie znormalizowanego mastera oraz **0 różnic na trzech tłach**. Brak luk i nakładania warstw. Niezależny audyt 14 punktów styku; poprawiono 207 pikseli murku i zachowano 83 piksele chodnika. Wszystkie 5 PNG pobrano ponownie z commitu [f367c26](https://github.com/husk007/AA-launcher-/commit/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7); rozmiary i SHA-256 są zgodne.
+- Stan: **23 DONE / 0 REVIEW / 1 REWORK / 0 BLOCKED / 586 TODO**, Hiellego **2/12**, kościół **1/12**, QA pełnych scen **0/49**. Następny etap: **DEPTH**, czyli maski przesłaniania dla mgły i opadów. Harmonogram pozostaje aktywny.
+
+*Wcześniejsze wpisy przebiegów dokumentują stan z chwili ich wykonania. Bieżące liczniki i kolejka znajdują się w sekcji 10 oraz BACKLOG.json.*
+
 ## Przebieg 22.11.2026 — wydzielona architektura i podłoże Hiellego
 
 - Zapisano dwa **rzeczywiste obrazy image_gen**: [architekturę V5](../assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png) i [oczyszczone podłoże V6](../assets/wallpapers/candidates/hiellego_base_v5/terrain_clean_native_v6.png), bez zastępowania ich proceduralną grafiką. Pełne pomiary, prompty i wady: [raport QA](../assets/wallpapers/candidates/hiellego_base_v5/qa_report.json).
-- `zyrardow-hiellego:BASE` pozostaje **REWORK**. Architektura ma 1671×941 zamiast 1672×941 i lekko przepuszcza tło; podłoże ma 1602×981 i nieprawidłowy podział głębi. Zapisano [manifest z bieżącymi brakami](../assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json); geometria nie jest zamrożona.
+- `zyrardow-hiellego:BASE` pozostaje **REWORK**. Architektura ma 1671×941 zamiast 1672×941 i lekko przepuszcza tło; podłoże ma 1602×981 i nieprawidłowy podział głębi. Zapisano [ówczesny manifest braków](https://github.com/husk007/AA-launcher-/blob/729f8d6350986df4199d180270a92c02076a388a/assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json); geometria nie jest zamrożona.
 - Naprawiono kontrolę rekonstrukcji, która mogła ukryć różnicę RGB przy zerowej różnicy alfa; **5 testów regresji PASS**. Wcześniejsza deklaracja „różnica 0” z wadliwego testu nie potwierdza złożenia.
 - Stan: **22 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 586 TODO**, QA scen **0/49**. Następny: dopasowanie płótna, alfa i podłoża do jednego mastera oraz rzeczywiste złożenie. Harmonogram aktywny.
 
 ## Przebieg 22.11.2026 — binarny PNG Hiellego zapisany
 
-- Przywrócono zapis plików PNG do `main` za pomocą GitHub Git Data API (blob + drzewo + commit bez force). Nowy plik: [`terrain_near.png`](../assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png), 1672×941, 1 574 569 B, indexed 8-bit PNG z prawdziwą przezroczystością (1 335 910 przezroczystych pikseli), SHA-256 `912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297`. Odtworzono i rasteryzowano istniejący wektorowy kandydat suchego bruku. Repo potwierdza blob `b6fc3e6676e9a63e6d23dae49f7234b46aa013d2` o zgodnym rozmiarze.
+- Przywrócono zapis plików PNG do `main` za pomocą GitHub Git Data API (blob + drzewo + commit bez force). Nowy plik: [ówczesny kandydat `terrain_near.png`](https://github.com/husk007/AA-launcher-/blob/729f8d6350986df4199d180270a92c02076a388a/assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png), 1672×941, 1 574 569 B, indexed 8-bit PNG z prawdziwą przezroczystością (1 335 910 przezroczystych pikseli), SHA-256 `912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297`. Odtworzono i rasteryzowano istniejący wektorowy kandydat suchego bruku. Repo potwierdza blob `b6fc3e6676e9a63e6d23dae49f7234b46aa013d2` o zgodnym rozmiarze.
 - `zyrardow-hiellego:BASE` przywrócono z BLOCKED do **REWORK**. Nadal brakuje kompletnego `architecture.png`, `terrain_far.png`, `base_manifest.json`, oraz kontroli geometrycznego złożenia. Nowe badanie image_gen nawierzchni wykonano osobno, lecz nie przeniesiono jego pikseli do opublikowanego PNG; nie oznaczono DONE.
 - Postęp: **22 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 586 TODO**. Pełne QA scen 0/49; harmonogram nadal aktywny.
 
@@ -61,8 +70,8 @@ Kolejność wyboru pracy: **Hiellego → kościół → materiały wspólne → 
 
 | Kolejność | Grupa | Miasto / region | Motyw |
 |---:|---|---|---|
-| 1 | PILOT | Żyrardów — Hiellego | 1/12 | BASE REWORK: nowe PNG architektury/podłoża i manifest braków; dopasowanie płótna/alfa oczekuje |
-| 2 | PILOT | Żyrardów — kościół | 1/12 | REF DONE; BASE TODO |
+| 1 | PILOT | Żyrardów — Hiellego | Ulica Hiellego, ceglana zabudowa i jasny przeszklony łącznik |
+| 2 | PILOT | Żyrardów — kościół | Kościół Matki Bożej Pocieszenia |
 | 3 | P0 | Warszawa | PKiN z Parku Świętokrzyskiego |
 | 4 | P0 | Kraków | Sukiennice z płyty Rynku Głównego |
 | 5 | P0 | Gdańsk | Żuraw oglądany przez Motławę |
@@ -280,12 +289,12 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 2026-11-22T15:39:25.319Z: **22 DONE · 0 REVIEW · 2 REWORK · 586 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 2026-11-22T15:56:51.577Z: **23 DONE · 0 REVIEW · 1 REWORK · 586 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
-| Żyrardów — Hiellego | 1/12 | BASE REWORK (nowy kandydat maski 1672×941), DEPTH TODO |
-| Żyrardów — kościół | 0/12 | REF REVIEW (dwa trwałe JSON), BASE TODO |
+| Żyrardów — Hiellego | 2/12 | REF i BASE DONE; DEPTH TODO |
+| Żyrardów — kościół | 1/12 | REF DONE, BASE TODO |
 | Warszawa | 0/12 | REF TODO, BASE REWORK |
 | Kraków | 0/12 | REF TODO, BASE TODO |
 | Gdańsk | 0/12 | REF TODO, BASE TODO |
@@ -359,7 +368,7 @@ Stan po przebiegu 2026-11-22T15:39:25.319Z: **22 DONE · 0 REVIEW · 2 REWORK ·
 | shared:PREVIEW | TODO |
 | shared:QA | TODO |
 
-Wszystkie grafiki z oczekującą kontrolą w REVIEW/REWORK pozostają nieukończone.
+Następny etap w kolejce: **`zyrardow-hiellego:DEPTH`**. Zatwierdzenie BASE nie oznacza ukończenia pełnej sceny ani jej animacji.
 <!-- PROGRESS:END -->
 
 ### Postęp — 22.11.2026: gotowe pierwsze warstwy nieba

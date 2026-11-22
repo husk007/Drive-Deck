@@ -1,0 +1,731 @@
+{
+  "schema_version": 1,
+  "scene_id": "zyrardow-hiellego",
+  "stage": "BASE",
+  "status": "PASS",
+  "production_ready": true,
+  "generated_at": "2026-11-22T15:51:05.488521+00:00",
+  "operation": "registered technical decomposition of existing source RGB",
+  "inputs": {
+    "source_v2": {
+      "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+      "bytes": 2955266,
+      "sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65"
+    },
+    "semantic_alpha_v5": {
+      "path": "assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png",
+      "bytes": 2456243,
+      "sha256": "c489c350dea958cefe8f0a80d22e0b44d0660501f76ad6b085a8f5821f485ac5"
+    },
+    "terrain_envelope_svg": {
+      "path": "assets/wallpapers/candidates/hiellego_registered_v7/terrain_envelope.svg",
+      "bytes": 1208,
+      "sha256": "0b7350f6173f76b4103fb640d5b50de6538faafaf8b14a0b5c5568c54851d4e8"
+    },
+    "export_script": {
+      "path": "scripts/wallpapers/export_hiellego_registered_layers.py",
+      "bytes": 21144,
+      "sha256": "03002bbb4da722eb547cc4992ee1cc3d6f217abb604c160c84daf156bd2859ab"
+    },
+    "reconstruction_checker": {
+      "path": "scripts/wallpapers/generate_hiellego_base.py",
+      "bytes": 4834,
+      "sha256": "bf94677252264c5e390c987109d1d9f03816f2dbc632d395c97b38a2b16ae2d5"
+    }
+  },
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "geometry_frozen": true
+  },
+  "source_rgb": {
+    "resampled": false,
+    "translated": false,
+    "repainted": false,
+    "color_converted": false,
+    "source_profile": "untagged; interpreted and tagged as sRGB",
+    "visible_rgb_changed_pixels": 0,
+    "visible_definition": "normalized alpha > 0"
+  },
+  "alpha_cleanup": {
+    "lut": {
+      "0..2": 0,
+      "3..249": "unchanged",
+      "250..255": 255
+    },
+    "lut_changed_pixels": 1344947,
+    "morphology": {
+      "reference_core": "original source alpha >= 128",
+      "structuring_element": "5x5 square; Chebyshev radius 2 pixels",
+      "exterior_rule": "Outside dilated core, weak alpha 3..15 becomes 0; contour antialiasing within the two-pixel band is retained",
+      "weak_exterior_pixels_cleared": 1117,
+      "weak_exterior_original_alpha_range": [
+        3,
+        15
+      ],
+      "interior_rule": "The 5x5 erosion of the original core becomes fully opaque (alpha 255)",
+      "interior_core_pixels": 1342138,
+      "additional_interior_pixels_forced_opaque_after_lut": 2689,
+      "original_core_pixels": 1348901,
+      "normalized_core_pixels": 1348901,
+      "core_changed_pixels": 0
+    },
+    "zero_hidden_rgb_where_normalized_alpha_is_zero": true,
+    "alpha_changed_pixels": 1348753,
+    "original_nonzero_alpha_pixels_cleared": 5591,
+    "original_transparent_pixels_with_nonzero_hidden_rgb": 252,
+    "reference_for_reconstruction": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+    "rgba_identity_with_original_source_claimed": false
+  },
+  "mask_registration": {
+    "source": "v5 alpha channel only",
+    "input_size": [
+      1671,
+      941
+    ],
+    "output_size": [
+      1672,
+      941
+    ],
+    "sampling": "Pillow NEAREST",
+    "scale_xy": [
+      1.0005984440454818,
+      1
+    ],
+    "translation_xy": [
+      0,
+      0
+    ],
+    "threshold": "alpha >= 128",
+    "source_v2_rgb_transform": "identity",
+    "semantic_alignment_visual_review": "PASS: native fixture boundaries, 14 contact points and two local ownership regions inspected"
+  },
+  "terrain_envelope": {
+    "source": "assets/wallpapers/candidates/hiellego_registered_v7/terrain_envelope.svg",
+    "points_xy": [
+      [
+        0,
+        941
+      ],
+      [
+        1672,
+        941
+      ],
+      [
+        1672,
+        790
+      ],
+      [
+        1510,
+        767
+      ],
+      [
+        1300,
+        740
+      ],
+      [
+        1100,
+        717
+      ],
+      [
+        950,
+        704
+      ],
+      [
+        800,
+        678
+      ],
+      [
+        650,
+        666
+      ],
+      [
+        530,
+        651
+      ],
+      [
+        450,
+        651
+      ],
+      [
+        0,
+        836
+      ]
+    ],
+    "rasterization": "native binary PIL polygon; no antialiasing or transforms",
+    "role": "loose ground envelope; v5 mask excludes permanent fixtures; explicit architecture overrides correct reviewed local classification"
+  },
+  "ownership": {
+    "architecture": "registered_v5_alpha >= 128 OR outside terrain envelope OR inside SVG architecture_override",
+    "terrain": "inside envelope AND registered_v5_alpha < 128 AND outside all SVG architecture_override polygons",
+    "semantic_overrides": [
+      {
+        "id": "wall-lip-at-431-680",
+        "role": "architecture_override",
+        "reference": "Vertical wall face below the pale cap near source pixel (431,680); independently reviewed component bbox [420,671,445,685], max-exclusive",
+        "points_xy": [
+          [
+            420,
+            671
+          ],
+          [
+            444,
+            671
+          ],
+          [
+            444,
+            684
+          ],
+          [
+            420,
+            684
+          ]
+        ],
+        "bbox_max_exclusive": [
+          420,
+          671,
+          445,
+          685
+        ],
+        "expected_visible_pixels": 207,
+        "actual_reassigned_visible_pixels": 207,
+        "reassigned_from_terrain_far": 207,
+        "reassigned_from_terrain_near": 0,
+        "target_owner": "architecture",
+        "expected_count_pass": true
+      }
+    ],
+    "preservation_checks": [
+      {
+        "id": "sidewalk-at-307-737",
+        "role": "preserve_terrain_far",
+        "reference": "Legitimate sidewalk near source pixel (307,737); keep all 83 terrain pixels in bbox [301,734,317,742], max-exclusive",
+        "points_xy": [
+          [
+            301,
+            734
+          ],
+          [
+            316,
+            734
+          ],
+          [
+            316,
+            741
+          ],
+          [
+            301,
+            741
+          ]
+        ],
+        "bbox_max_exclusive": [
+          301,
+          734,
+          317,
+          742
+        ],
+        "expected_visible_pixels": 83,
+        "before_visible_terrain_far_pixels": 83,
+        "after_visible_terrain_far_pixels": 83,
+        "changed_ownership_pixels": 0,
+        "pass": true
+      }
+    ],
+    "terrain_far": "terrain AND row y < 785",
+    "terrain_near": "terrain AND row y >= 785",
+    "depth_split_row": 785,
+    "feathering": false,
+    "visible_unassigned_pixels": 0,
+    "visible_overlap_pixels": 0,
+    "visible_pixel_counts": {
+      "terrain_far.png": 66340,
+      "terrain_near.png": 198572,
+      "architecture.png": 1088653
+    }
+  },
+  "composite_order": [
+    "terrain_far.png",
+    "terrain_near.png",
+    "architecture.png"
+  ],
+  "diagnostic_palette_rgb": {
+    "architecture": [
+      174,
+      104,
+      221
+    ],
+    "terrain_far": [
+      33,
+      196,
+      226
+    ],
+    "terrain_near": [
+      255,
+      166,
+      64
+    ]
+  },
+  "reconstruction": {
+    "method": "exact per-channel RGBA plus RGB composites on three backgrounds",
+    "rgba": {
+      "equal": true,
+      "different_pixels": 0,
+      "difference_bbox": null,
+      "channels": {
+        "R": {
+          "max_absolute_error": 0,
+          "different_pixels": 0
+        },
+        "G": {
+          "max_absolute_error": 0,
+          "different_pixels": 0
+        },
+        "B": {
+          "max_absolute_error": 0,
+          "different_pixels": 0
+        },
+        "A": {
+          "max_absolute_error": 0,
+          "different_pixels": 0
+        }
+      }
+    },
+    "composites": {
+      "black": {
+        "background_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "equal": true,
+        "different_pixels": 0,
+        "difference_bbox": null,
+        "channels": {
+          "R": {
+            "max_absolute_error": 0,
+            "different_pixels": 0
+          },
+          "G": {
+            "max_absolute_error": 0,
+            "different_pixels": 0
+          },
+          "B": {
+            "max_absolute_error": 0,
+            "different_pixels": 0
+          }
+        }
+      },
+      "white": {
+        "background_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "equal": true,
+        "different_pixels": 0,
+        "difference_bbox": null,
+        "channels": {
+          "R": {
+            "max_absolute_error": 0,
+            "different_pixels": 0
+          },
+          "G": {
+            "max_absolute_error": 0,
+            "different_pixels": 0
+          },
+          "B": {
+            "max_absolute_error": 0,
+            "different_pixels": 0
+          }
+        }
+      },
+      "color": {
+        "background_rgba": [
+          37,
+          117,
+          193,
+          255
+        ],
+        "equal": true,
+        "different_pixels": 0,
+        "difference_bbox": null,
+        "channels": {
+          "R": {
+            "max_absolute_error": 0,
+            "different_pixels": 0
+          },
+          "G": {
+            "max_absolute_error": 0,
+            "different_pixels": 0
+          },
+          "B": {
+            "max_absolute_error": 0,
+            "different_pixels": 0
+          }
+        }
+      }
+    },
+    "pass": true
+  },
+  "technical_export_pass": true,
+  "geometric_classification_pass": true,
+  "final_scene_qa_pass": false,
+  "visual_review": {
+    "status": "PASS",
+    "reviewed_at": "2026-11-22T15:53:38.674Z",
+    "reviewers": "Primary visual inspection and independent visual audit",
+    "backgrounds": [
+      "black",
+      "white",
+      "blue"
+    ],
+    "points": [
+      {
+        "id": "bridge_foot",
+        "center_px": [
+          805,
+          692
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "far_ground",
+        "center_px": [
+          478,
+          665
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "right_facade",
+        "center_px": [
+          1167,
+          739
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "cabinet_base",
+        "center_px": [
+          1551,
+          782
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "planter_middle",
+        "center_px": [
+          427,
+          834
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "planter_front",
+        "center_px": [
+          300,
+          864
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "rack_rear",
+        "center_px": [
+          1086,
+          752
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "rack_front",
+        "center_px": [
+          1392,
+          805
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "bollard_front",
+        "center_px": [
+          1337,
+          833
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "bollard_right",
+        "center_px": [
+          1620,
+          899
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "arch_left",
+        "center_px": [
+          416,
+          534
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "arch_top",
+        "center_px": [
+          601,
+          495
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "arch_right",
+        "center_px": [
+          788,
+          519
+        ],
+        "result": "PASS"
+      },
+      {
+        "id": "roof_detail",
+        "center_px": [
+          646,
+          382
+        ],
+        "result": "PASS"
+      }
+    ],
+    "local_correction": {
+      "center_px": [
+        431,
+        680
+      ],
+      "corrected_pixels": 207,
+      "result": "PASS",
+      "description": "Vertical wall below its cap reassigned from terrain_far to architecture through the SVG override."
+    },
+    "preserved_sidewalk": {
+      "center_px": [
+        307,
+        737
+      ],
+      "pixels": 83,
+      "changed_ownership_pixels": 0,
+      "result": "PASS"
+    },
+    "far_near_seam": {
+      "row": 785,
+      "result": "PASS"
+    },
+    "scope": "BASE with a fixed camera and permanent furniture"
+  },
+  "limitations": [
+    "Only surfaces visible from this fixed camera are represented; hidden ground behind permanent fixtures is not reconstructed.",
+    "BASE approval does not approve the later depth/vegetation/lighting/weather composition or whole-scene QA."
+  ],
+  "outputs": [
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
+      "bytes": 2267246,
+      "sha256": "fcafd97aeb3969880b8dc5dec48cdd22af937f691c8db6fb47f00d7699552c29",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "color_space": "sRGB (tagged, no color conversion)",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 484699,
+      "partial_alpha_pixels": 9903,
+      "opaque_pixels": 1078750,
+      "alpha_bbox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "disk_pixels_verified": true,
+      "git_blob_sha": "5b1f9873e48f68f6a895f446039900f2720bc080",
+      "candidate": false,
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
+      "verified_at": "2026-11-22T15:56:11.170107+00:00",
+      "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+      "remote_bytes_sha256_verified": true
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
+      "bytes": 155226,
+      "sha256": "4e3b9ff586e67d6809d6f7d4aa5463439106d756c375e5f51ff473045eab2f56",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "color_space": "sRGB (tagged, no color conversion)",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1507012,
+      "partial_alpha_pixels": 114,
+      "opaque_pixels": 66226,
+      "alpha_bbox": [
+        200,
+        651,
+        1631,
+        785
+      ],
+      "disk_pixels_verified": true,
+      "git_blob_sha": "901de64ca3b9dace85ade5c3fa223feca9d8f8b2",
+      "candidate": false,
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
+      "verified_at": "2026-11-22T15:56:11.040484+00:00",
+      "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+      "remote_bytes_sha256_verified": true
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+      "bytes": 414205,
+      "sha256": "8639ac2dcd34af99836f3ead6a1d80494d14301f9d731e3e94827608eb011504",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "color_space": "sRGB (tagged, no color conversion)",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1374780,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 198572,
+      "alpha_bbox": [
+        82,
+        785,
+        1672,
+        941
+      ],
+      "disk_pixels_verified": true,
+      "git_blob_sha": "43db218f6f770bddfe468ff0ba16a810ec612cb4",
+      "candidate": false,
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+      "verified_at": "2026-11-22T15:56:11.004965+00:00",
+      "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+      "remote_bytes_sha256_verified": true
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+      "bytes": 2770298,
+      "sha256": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "color_space": "sRGB (tagged, no color conversion)",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 219787,
+      "partial_alpha_pixels": 10017,
+      "opaque_pixels": 1343548,
+      "alpha_bbox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "disk_pixels_verified": true,
+      "git_blob_sha": "0de4a515bd4a7fc221f724c661bb29886dfffe9a",
+      "candidate": false,
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+      "verified_at": "2026-11-22T15:56:11.190732+00:00",
+      "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+      "remote_bytes_sha256_verified": true
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
+      "bytes": 15177,
+      "sha256": "aeb83e2d1b0a4f954a9526dbce747760ea0113babb7f896333879305741637ee",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "color_space": "sRGB (tagged, no color conversion)",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 219787,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 1353565,
+      "alpha_bbox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "disk_pixels_verified": true,
+      "git_blob_sha": "b8cc708926f3ae77ce7ad4ec339c2ec1f8868c62",
+      "candidate": false,
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7/assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
+      "verified_at": "2026-11-22T15:56:10.980776+00:00",
+      "verified_commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+      "remote_bytes_sha256_verified": true
+    }
+  ],
+  "integrity": {
+    "hash_algorithm": "SHA-256",
+    "file_hashes": "base_manifest.json",
+    "git_blob_verification": "Each uploaded Git blob SHA-1 matches a locally computed blob hash.",
+    "verification_gate": "PASSED: native PNG checks, independent visual acceptance, matching Git blob hashes and complete downloaded PNG bytes.",
+    "remote_readback": {
+      "status": "PASS",
+      "commit": "f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7",
+      "method": "Full authorized download, exact byte count and SHA-256 comparison for all five PNG files",
+      "files": [
+        {
+          "name": "architecture.png",
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
+          "bytes": 2267246,
+          "sha256": "fcafd97aeb3969880b8dc5dec48cdd22af937f691c8db6fb47f00d7699552c29",
+          "verified_at": "2026-11-22T15:56:11.170107+00:00",
+          "result": "PASS"
+        },
+        {
+          "name": "terrain_far.png",
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
+          "bytes": 155226,
+          "sha256": "4e3b9ff586e67d6809d6f7d4aa5463439106d756c375e5f51ff473045eab2f56",
+          "verified_at": "2026-11-22T15:56:11.040484+00:00",
+          "result": "PASS"
+        },
+        {
+          "name": "terrain_near.png",
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+          "bytes": 414205,
+          "sha256": "8639ac2dcd34af99836f3ead6a1d80494d14301f9d731e3e94827608eb011504",
+          "verified_at": "2026-11-22T15:56:11.004965+00:00",
+          "result": "PASS"
+        },
+        {
+          "name": "base_reference.png",
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+          "bytes": 2770298,
+          "sha256": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
+          "verified_at": "2026-11-22T15:56:11.190732+00:00",
+          "result": "PASS"
+        },
+        {
+          "name": "base_roles.png",
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
+          "bytes": 15177,
+          "sha256": "aeb83e2d1b0a4f954a9526dbce747760ea0113babb7f896333879305741637ee",
+          "verified_at": "2026-11-22T15:56:10.980776+00:00",
+          "result": "PASS"
+        }
+      ]
+    },
+    "exporter_and_svg_readback": "PASS: source text read from the asset commit exactly matches the local exporter and editable SVG."
+  },
+  "approved_at": "2026-11-22T15:56:51.577Z",
+  "run_id": "manual-hiellego-registered-export-20261122T154517956Z",
+  "final_scene_qa_status": "TODO: later vegetation, lighting, surfaces, previews and full-scene QA remain"
+}
