@@ -40,3 +40,8 @@
 - Wygenerowane źródło graficzne nie jest bitowo tożsame z proceduralnym plikiem opublikowanym w repo. Renderowana grafika master jest gradientem, a nie przeniesionymi pikselami z image_gen.
 - Z istniejącego kandydata cloud bank promowano pełny RGBA sprite bez zmiany pikseli, z osobnymi metadanymi.
 - Wszystkie trzy zapisane początkowo jako REVIEW do ponownego odczytu, kontroli formatu i podglądu po publikacji; nie przypisywano DONE bez zatwierdzenia.
+
+## 2026-11-22 — przebieg 02: odbior Cumulus
+
+- shared:CLOUD_CUMULUS DONE — plik 1672x941 RGBA, SHA256 0b994611f553b51266f6d8a74bd95ce6f17cc3c50d9a6356fb416fa2c7a5e983, 950332 B. Ponowny odczyt z GitHub, zgodny hash i ocena alfa i bialego/granatowego tla.
+- shared:SKY_DAWN i shared:SKY_DAY pozostaja REVIEW; zapisane przez Git Data API wysokorozdzielcze panele PNG >1MB wymagaja niezaleznego odczytu i sprawdzenia renderingu przed DONE.

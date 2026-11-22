@@ -10,7 +10,7 @@ Każda scena będzie zestawem dopasowanych warstw, z których później da się 
 
 Ta mapa dotyczy **materiałów graficznych, referencji, masek, podglądów i pakietów**. Nie oznacza wykonania silnika tapet, działającej animacji, integracji Android Auto, pobierania pogody, obliczeń astronomicznych ani przełączania scen według GPS. Te mechanizmy pozostają następnym etapem projektu.
 
-Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **600 TODO, 4 REVIEW, 2 REWORK, 0 BLOCKED, 4 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
+Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **600 TODO, 3 REVIEW, 2 REWORK, 0 BLOCKED, 5 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
 
 ## 2. Zakres zamknięty i kolejność
 
@@ -342,3 +342,5 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 
 ### Przebieg 02 — 22.11.2026
 - W repo zapisano warstwy `cloud_cumulus.png`, `sky_dawn.png` i `sky_day.png`, każdą z osobnymi metadanymi. `cloud_cumulus` powstała przez promocję istniejącego wygenerowanego sprite'u; niebo świtu i dzienne to bezchmurne płyty gradientowe 2048x1152 (proceduralna rekonstrukcja wizualna, 8-bitowe PNG z paletą sRGB, nie zwiększano rozdzielczości). Potrzebna kontrola po publikacji. Status REVIEW.
+
+- [x] `shared:CLOUD_CUMULUS`: obraz przeniesiony z kandydata i zweryfikowany po zapisie w GitHub, alfa/krawedzie/kontrast. Nie jest tekstura powtarzalna.

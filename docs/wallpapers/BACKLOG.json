@@ -86,8 +86,8 @@
   "active_run": null,
   "updated_on": "2026-11-22",
   "status_counts": {
-    "DONE": 4,
-    "REVIEW": 4,
+    "DONE": 5,
+    "REVIEW": 3,
     "TODO": 600,
     "REWORK": 2
   },
@@ -1603,7 +1603,7 @@
       "id": "shared:CLOUD_CUMULUS",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REVIEW",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/cloud_cumulus.png",
@@ -1621,26 +1621,43 @@
           "mode": "RGBA",
           "alpha_min": 0,
           "alpha_max": 254,
-          "verified_at": null,
-          "candidate": true
+          "verified_at": "2026-11-22T01:08:00Z"
         },
         {
           "path": "assets/wallpapers/shared/cloud_cumulus.json",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/cloud_cumulus.json",
+          "sha256": "0a8545656b68387950f0230d87cb13a5143e7894d2e18b8f48dd3fe58c7c4b15",
+          "bytes": 1010,
           "media_type": "application/json",
-          "verified_at": null,
-          "candidate": true
+          "verified_at": "2026-11-22T01:08:00Z"
         }
       ],
       "qa": {
-        "status": "PENDING_DURABLE_REVIEW",
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T01:08:00Z",
+        "reviewed_by": "manual contrast composite plus GitHub roundtrip",
         "checks": [
           {
-            "name": "Image generated or existing candidate reviewed; metadata staged",
-            "result": "PARTIAL"
+            "name": "Native PNG and alpha",
+            "result": "PASS",
+            "evidence": "1672x941 RGBA, alpha min0/max254, 969910 transparent pixels"
+          },
+          {
+            "name": "Visual dark/light",
+            "result": "PASS",
+            "evidence": "Cloud mass separated on white and navy, no fixed sky"
+          },
+          {
+            "name": "Edge and tiling",
+            "result": "PASS",
+            "evidence": "Four borders max alpha=1; non-tileable sprite"
+          },
+          {
+            "name": "Persistent binary hash",
+            "result": "PASS",
+            "evidence": "0b994611f553b51266f6d8a74bd95ce6f17cc3c50d9a6356fb416fa2c7a5e983"
           }
-        ],
-        "notes": "Status REVIEW do odczytu z docelowych adresów, kontroli alfa i oceny wyglądu."
+        ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
