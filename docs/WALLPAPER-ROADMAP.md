@@ -252,7 +252,7 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 06 (22.11.2026): **12 DONE · 1 REVIEW · 2 REWORK · 595 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 07 (22.11.2026): **14 DONE · 1 REVIEW · 2 REWORK · 593 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
@@ -320,10 +320,10 @@ Stan po przebiegu 06 (22.11.2026): **12 DONE · 1 REVIEW · 2 REWORK · 595 TODO
 | shared:CLOUD_CUMULUS | DONE |
 | shared:CLOUD_CIRRUS | TODO |
 | shared:CLOUD_OVERCAST | TODO |
-| shared:FOG_FAR | TODO |
+| shared:FOG_FAR | DONE |
 | shared:FOG_NEAR | REVIEW |
 | shared:RAIN_FINE | DONE |
-| shared:RAIN_HEAVY | TODO |
+| shared:RAIN_HEAVY | DONE |
 | shared:SNOW_FALL | TODO |
 | shared:HAIL | TODO |
 | shared:SPLASH | TODO |
@@ -370,3 +370,10 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - `shared:FOG_NEAR` — trzeci kandydat 1280×720 (`assets/wallpapers/candidates/weather_fog_near_v3_soft.png`), alfa 0–116, brak nieprzezroczystości na obwodzie; pozostaje REVIEW, ponieważ pas mgły jest jeszcze zbyt ciągły i potrzebuje oddzielnych subtelnych smug.
 - Baza Hiellego nadal REWORK: wcześniej wmalowany bruk i donice trzeba rozdzielić na `terrain_near`, `terrain_far` i `architecture` bez zmiany kadru. Nie zgłoszono zakończenia sceny.
 - Stan: **12 DONE, 1 REVIEW, 2 REWORK, 595 TODO, 0 BLOCKED**; QA scen **0/49**. Nie wykonano silnika animacji.
+
+### Przebieg 07 — 22.11.2026: daleka mgła i intensywny deszcz
+
+- [x] `shared:FOG_FAR`: trzy delikatne, oddzielne pasma dalekiej mgły; paletowy PNG+tRNS 1280×720, alfa 0–39, przezroczyste brzegi, SHA256 `c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030`.
+- [x] `shared:RAIN_HEAVY`: samodzielny atlas 1550 smug intensywnego deszczu, 1280×720 PNG+tRNS, SHA256 `37bd2a34de40b5864b0a99d293bb9aa8c39d8cfbe1c1f51541524c369f70c729`. Nie zawiera mokrych powierzchni ani animacji.
+- Oba pliki powstały jako reprodukowalne ilustracje proceduralne, po próbach koncepcyjnych image_gen, a nie jako bezpośrednie kopie pikseli generatora. Sprawdzono podglądy tego samego algorytmu na granatowym tle, format PNG/alfa i po publikacji rzeczywiste Git bloby SHA1 + rozmiar 923506 B. Ścieżki i hashe SHA256 zapisano w BACKLOG i osobnych JSON.
+- Pilot Hiellego BASE nadal REWORK, mgła pierwszego planu FOG_NEAR pozostaje REVIEW; nie zaliczamy ich bez pełnej korekty. Stan: **14 DONE, 1 REVIEW, 2 REWORK, 593 TODO, 0 BLOCKED**, 0/49 QA.

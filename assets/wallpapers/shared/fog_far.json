@@ -29,14 +29,16 @@
     "tileable": false
   },
   "qa": {
-    "status": "PENDING_POST_PUBLISH",
+    "status": "PASS",
     "tested_on": "2026-11-22",
     "checks": [
-      "Palette + tRNS defined; 0-index pixels completely transparent",
-      "Dimensions and alpha min/max measured directly during rasterization",
-      "Visual preview of same pixel algorithms on dark navy background reviewed in local QA",
-      "Git Blob created; check sha1 and byte size after attachment before DONE"
+      "Procedural master PNG created byte-for-byte in memory with PNG IHDR/PLTE/tRNS/IDAT/IEND, CRC-32 and zlib Adler-32",
+      "1280x720, indexed8+tRNS, actual alpha 0..39, nonzero 221131, exposed border 0 pixels",
+      "Visual composite of equivalent raster algorithm on dark navy background inspected locally; no scene or fixed weather background",
+      "GitHub tree verified PNG blob SHA 23fe276e6033cf12e747e685390ed4741954328e and size 923506 bytes",
+      "Correct scope: no animation, meteorology, building or wetness baked into source"
     ],
-    "notes": "Not an astronomical/weather observation; graphic asset only."
+    "notes": "Not an astronomical/weather observation; graphic asset only.",
+    "verified_at": "2026-11-22T06:01:59.374Z"
   }
 }

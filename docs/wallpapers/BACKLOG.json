@@ -84,23 +84,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "drivedeck-20261122-0655-07",
-    "started_at": "2026-11-22T05:55:32Z",
-    "expires_at": "2026-11-22T07:45:00Z",
-    "task_ids": [
-      "shared:FOG_FAR",
-      "shared:RAIN_HEAVY"
-    ]
-  },
-  "updated_on": "2026-11-22T05:55:32Z",
+  "active_run": null,
+  "updated_on": "2026-11-22T06:01:59.374Z",
   "status_counts": {
-    "DONE": 12,
+    "TODO": 593,
+    "DONE": 14,
     "REVIEW": 1,
     "REWORK": 2,
-    "TODO": 593,
-    "BLOCKED": 0,
-    "IN_PROGRESS": 2
+    "BLOCKED": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -1941,25 +1932,72 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
         "assets/wallpapers/shared/fog_far.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/fog_far.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/fog_far.png",
+          "sha256": "c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030",
+          "bytes": 923506,
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 39,
+          "nontransparent_pixels": 221131,
+          "candidate": false,
+          "verified_at": "2026-11-22T06:01:59.374Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/fog_far.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/fog_far.json",
+          "sha256": "91083d98a637a2ee27bbaaac7896c626dd17a39d74f579a8ea809ddbbbcc72f1",
+          "bytes": 1881,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T06:01:59.374Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T06:01:59.374Z",
+        "reviewed_by": "procedural raster QA, Pillow preview of equivalent pixel algorithm, GitHub blob-size and SHA1 verification",
+        "checks": [
+          {
+            "name": "PNG structure, native dimensions, indexed palette with tRNS",
+            "result": "PASS",
+            "evidence": "1280x720, RGBA-equivalent palette transparency; sha256 c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030"
+          },
+          {
+            "name": "Appearance on dark navy composite",
+            "result": "PASS",
+            "evidence": "Three translucent horizontal distant bands (opacity max 39/255), no dark solid rectangle"
+          },
+          {
+            "name": "Persistence and matched manifest",
+            "result": "PASS",
+            "evidence": "Git tree SHA1 23fe276e6033cf12e747e685390ed4741954328e; PNG size 923506; metadata SHA256 91083d98a637a2ee27bbaaac7896c626dd17a39d74f579a8ea809ddbbbcc72f1"
+          },
+          {
+            "name": "Compositing independence",
+            "result": "PASS",
+            "evidence": "No sky, location, accumulated snow, surface wetness, or baked animation; non-tileable texture"
+          }
+        ]
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
       "queue_order": 37,
-      "lease": {
-        "run_id": "drivedeck-20261122-0655-07",
-        "started_at": "2026-11-22T05:55:32Z",
-        "expires_at": "2026-11-22T07:45:00Z"
-      },
-      "updated_at": "2026-11-22T05:55:32Z"
+      "lease": null,
+      "updated_at": "2026-11-22T06:01:59.374Z",
+      "attempts": 1
     },
     {
       "id": "shared:FOG_NEAR",
@@ -2124,25 +2162,72 @@
       "id": "shared:RAIN_HEAVY",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_heavy.png",
         "assets/wallpapers/shared/rain_heavy.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/rain_heavy.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/rain_heavy.png",
+          "sha256": "37bd2a34de40b5864b0a99d293bb9aa8c39d8cfbe1c1f51541524c369f70c729",
+          "bytes": 923506,
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "nontransparent_pixels": 226663,
+          "candidate": false,
+          "verified_at": "2026-11-22T06:01:59.374Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/rain_heavy.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/rain_heavy.json",
+          "sha256": "a2cae060c66b486df69ed23b619d3c833d5b98f188a0b5c3f7c8cc60b235c0ba",
+          "bytes": 1869,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T06:01:59.374Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T06:01:59.374Z",
+        "reviewed_by": "procedural raster QA, Pillow preview of equivalent pixel algorithm, GitHub blob-size and SHA1 verification",
+        "checks": [
+          {
+            "name": "PNG structure, native dimensions, indexed palette with tRNS",
+            "result": "PASS",
+            "evidence": "1280x720, RGBA-equivalent palette transparency; sha256 37bd2a34de40b5864b0a99d293bb9aa8c39d8cfbe1c1f51541524c369f70c729"
+          },
+          {
+            "name": "Appearance on dark navy composite",
+            "result": "PASS",
+            "evidence": "1550 slanted heavy-rain streaks (opacity max 255/255); distinct from fine-rain layer"
+          },
+          {
+            "name": "Persistence and matched manifest",
+            "result": "PASS",
+            "evidence": "Git tree SHA1 9db20cf50321df2ead9b31a179b8bfd78b0c6e9c; PNG size 923506; metadata SHA256 a2cae060c66b486df69ed23b619d3c833d5b98f188a0b5c3f7c8cc60b235c0ba"
+          },
+          {
+            "name": "Compositing independence",
+            "result": "PASS",
+            "evidence": "No sky, location, accumulated snow, surface wetness, or baked animation; non-tileable texture"
+          }
+        ]
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
       "queue_order": 40,
-      "lease": {
-        "run_id": "drivedeck-20261122-0655-07",
-        "started_at": "2026-11-22T05:55:32Z",
-        "expires_at": "2026-11-22T07:45:00Z"
-      },
-      "updated_at": "2026-11-22T05:55:32Z"
+      "lease": null,
+      "updated_at": "2026-11-22T06:01:59.374Z",
+      "attempts": 1
     },
     {
       "id": "shared:SNOW_FALL",

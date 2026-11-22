@@ -77,3 +77,12 @@
 - Źródła koncepcyjne wykonane oddzielnie przez image_gen, a pliki docelowe są deterministycznymi ilustracjami proceduralnymi, **nie kopiami pikseli image_gen**.
 - Żyrardów Hiellego BASE nadal REWORK, nie zamrażamy geometrii bez wydzielenia podłoża.
 - Status po przebiegu: 12 DONE, 1 REVIEW, 2 REWORK, 595 TODO, 0 BLOCKED; QA scen 0/49. Harmonogram pozostaje aktywny.
+
+## 2026-11-22T06:01:59.374Z — przebieg 07: fog_far i rain_heavy
+
+- Pierwszy check: MAIN c865160, brak dzierżawy; kolejka 610 i priorytety odczytane. Zarezerwowano dwie możliwe warstwy współdzielone; Hiellego BASE (REWORK) wymaga wciąż rozdzielenia istniejącego pliku zgodnie z referencjami.
+- Grafiki: `shared:FOG_FAR` oraz `shared:RAIN_HEAVY`. Dwie rzeczywiste warstwy PNG 1280x720 + dwa JSON w `assets/wallpapers/shared/`. Niezależne oddzielne wywołania image_gen przygotowały koncepcje, lecz grafiki repo są własnymi proceduralnymi renderami bez transferu pikseli z tych wywołań.
+- Fog: 221131 pikseli z alfa>0, alfa 0..39, pełne bezszwowe przezroczyste brzegi, SHA256 c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030. Rain: 1550 różniących się smug, 226663 piksele z alfa>0, alfa 0..255, non-tileable, SHA256 37bd2a34de40b5864b0a99d293bb9aa8c39d8cfbe1c1f51541524c369f70c729.
+- Kontrola wizualna: podglądy wytworzone lokalnie ze spójnego algorytmu rastrowania na granatowym tle; nie wykonano złożenia z konkretną sceną (nie jest wymagana dla pojedynczego shared). PNG zbudowany z poprawnych chunków i checksum; po pierwszym commicie sprawdzono GitHub tree: bloby 23fe276e6033cf12e747e685390ed4741954328e oraz 9db20cf50321df2ead9b31a179b8bfd78b0c6e9c, obydwa 923506 B. Pełny binarny readback Git API nie był możliwy, sha256 dotyczy bajtów wygenerowanych w pamięci przy publikacji.
+- Zadania: FOG_FAR i RAIN_HEAVY DONE; FOG_NEAR nadal REVIEW, zyrardow-hiellego:BASE i warszawa-pkin:BASE nadal REWORK. Komplet QA scen 0/49. Liczniki 14 DONE / 1 REVIEW / 2 REWORK / 593 TODO / 0 BLOCKED.
+- Pierwszy commit masterów: e322fcf6de658b45668ad82b8ab00c9c2a3cd184. Ten commit aktualizuje metadane i backlog. Kolejny priorytet: ulica Hiellego rozdzielenie gruntu/architektury, potem shared:FOG_NEAR i shared:CLOUD_CIRRUS.
