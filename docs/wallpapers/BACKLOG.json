@@ -85,11 +85,11 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22",
+  "updated_on": "2026-11-22T08:58:11Z",
   "status_counts": {
-    "DONE": 16,
+    "DONE": 18,
     "REWORK": 2,
-    "TODO": 591,
+    "TODO": 589,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -2359,37 +2359,145 @@
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
         "assets/wallpapers/shared/hail_particles.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/hail_particles.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/hail_particles.png",
+          "bytes": 923506,
+          "sha256": "8111c1950837277317803b0b3e8e49ec2b268bfb90c1e3fdb70d203564014f91",
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 220,
+          "nontransparent_pixels": 40207,
+          "git_blob_sha": "e60860c35dcb3efbc86b0b098c6ce9bdfd52144d",
+          "verified_at": "2026-11-22T08:58:11Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/hail_particles.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/hail_particles.json",
+          "bytes": 993,
+          "sha256": "82471fafc6aa1da6e7a7ab2b2f067975b6895083e76be64d3721250e9afc4f37",
+          "media_type": "application/json",
+          "git_blob_sha": "a94a3edbe2e2855f5835746dc82deb962b1254e5",
+          "verified_at": "2026-11-22T08:58:11Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T08:58:11Z",
+        "reviewed_by": "Indexed PNG raster decode preview in dark-background scaled prototype; native PNG byte/alpha/geometry verification; GitHub stored blobs",
+        "checks": [
+          {
+            "name": "Native PNG file and independent metadata created",
+            "result": "PASS",
+            "evidence": "1280x720 bytes=923506 SHA256=8111c1950837277317803b0b3e8e49ec2b268bfb90c1e3fdb70d203564014f91"
+          },
+          {
+            "name": "Alpha channel and edge verification",
+            "result": "PASS",
+            "evidence": "indexed8+tRNS alpha 0..220; visible=40207; zero alpha at all canvas edges"
+          },
+          {
+            "name": "Visual and semantic check",
+            "result": "PASS",
+            "evidence": "Preview shows distinct small icy pellets and shallow motion trails; no baked sky"
+          },
+          {
+            "name": "Separate effects",
+            "result": "PASS",
+            "evidence": "No architecture, terrain or animation; sprite only"
+          }
+        ],
+        "notes": "Native palette-with-alpha PNG. Visual QA at preview scale; further composite checks in shared:PREVIEW."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
-      "queue_order": 42
+      "queue_order": 42,
+      "attempts": 1,
+      "updated_at": "2026-11-22T08:58:11Z"
     },
     {
       "id": "shared:SPLASH",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/splash_particles.png",
         "assets/wallpapers/shared/splash_particles.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/splash_particles.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/splash_particles.png",
+          "bytes": 923506,
+          "sha256": "3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01",
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 217,
+          "nontransparent_pixels": 21816,
+          "git_blob_sha": "6c3697cfdec880bb4e9f75ae6cdff99534230fd1",
+          "verified_at": "2026-11-22T08:58:11Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/splash_particles.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/splash_particles.json",
+          "bytes": 4495,
+          "sha256": "1a9fef62d3d403aec8774c18a224b29d930cf32c7b93e4e2662ac3fa170baf46",
+          "media_type": "application/json",
+          "git_blob_sha": "f516e9ee04fe285ab92b4131b19821157210eb8f",
+          "verified_at": "2026-11-22T08:58:11Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T08:58:11Z",
+        "reviewed_by": "Indexed PNG raster decode preview in dark-background scaled prototype; native PNG byte/alpha/geometry verification; GitHub stored blobs",
+        "checks": [
+          {
+            "name": "Native PNG file and independent metadata created",
+            "result": "PASS",
+            "evidence": "1280x720 bytes=923506 SHA256=3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01"
+          },
+          {
+            "name": "Alpha channel and edge verification",
+            "result": "PASS",
+            "evidence": "indexed8+tRNS alpha 0..217; visible=21816; zero alpha at all canvas edges"
+          },
+          {
+            "name": "Visual and semantic check",
+            "result": "PASS",
+            "evidence": "Preview shows 32 discrete droplet/ripple impact cells, no wet pavement or weather baked in"
+          },
+          {
+            "name": "Separate effects",
+            "result": "PASS",
+            "evidence": "No architecture, terrain or animation; sprite only"
+          }
+        ],
+        "notes": "Native palette-with-alpha PNG. Visual QA at preview scale; further composite checks in shared:PREVIEW."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
-      "queue_order": 43
+      "queue_order": 43,
+      "attempts": 1,
+      "updated_at": "2026-11-22T08:58:11Z"
     },
     {
       "id": "shared:LEAF_PARTICLES",

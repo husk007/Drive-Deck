@@ -112,3 +112,12 @@
 - Zapisano `assets/wallpapers/shared/snow_particles.json` z SHA-256 `1526f134fc0ae8a0b01477f1656467dfffe768b88792c27201dd9257231c1d3c`. Wykonano niezależny od lokalnego generatora GitHub readback PNG w base64 i sprawdzono identyczną sumę oraz nagłówek PNG, wymiary i kolor typu indexed; podgląd źródłowych pikseli złożony na granatowym tle obejrzany.
 - Materiał jest samodzielnym rastrem proceduralnym, nie kopią pikseli z image_gen; nie zawiera śniegu zalegającego ani gotowej animacji. `shared:SNOW_FALL` oznaczono DONE po weryfikacji obu wymaganych plików.
 - `shared:CLOUD_CIRRUS` nadal REVIEW (V2 z regularną teksturą). `zyrardow-hiellego:BASE` i `warszawa-pkin:BASE` pozostają REWORK. Liczniki 16 DONE, 1 REVIEW, 2 REWORK, 591 TODO, 0 BLOCKED, QA scen 0/49.
+
+
+## 2026-11-22T08:58:11Z — przebieg 10: HAIL i SPLASH
+
+- Odczytano HEAD 473a898b74cc5e67638fcb8aa4d1b9bec7730eec i kolejke 610 zadan. Nie bylo aktywnej dzierzawy. Wygenerowano i zapisano do GitHub dwa niezalezne proceduralne pliki PNG i dwa metadane JSON.
+- shared:HAIL: assets/wallpapers/shared/hail_particles.png, 1280x720, 750 drobin, alpha 0..220, nonzero 40207, PNG SHA256 8111c1950837277317803b0b3e8e49ec2b268bfb90c1e3fdb70d203564014f91, blob e60860c35dcb3efbc86b0b098c6ce9bdfd52144d.
+- shared:SPLASH: assets/wallpapers/shared/splash_particles.png, 1280x720, 32 niezalezne komorki atlasu 160x180, alpha 0..217, nonzero 21816, PNG SHA256 3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01, blob 6c3697cfdec880bb4e9f75ae6cdff99534230fd1.
+- Dwa osobne wywolania narzedzia generowania obrazow wykonano jako referencje; pliki w repo sa niezaleznymi rasterami proceduralnymi. Wizualnie oceniono prototypy PNG na granatowym tle. Dla materialow natywnych sprawdzono PNG/CRC, wymiary, kanal alfa, zerowe brzegi, dane atlasu i SHA256; finalne ponowne odczytanie GitHub po zapisie pozostaje do sprawdzenia.
+- Pozostaja zyrardow-hiellego:BASE i warszawa-pkin:BASE REWORK; shared:CLOUD_CIRRUS REVIEW, pozniej LEAF_PARTICLES. Stan 18 DONE/1 REVIEW/2 REWORK/589 TODO/0 BLOCKED; pelne QA scen 0/49.

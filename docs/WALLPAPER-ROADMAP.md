@@ -252,7 +252,7 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 08 (22.11.2026): **15 DONE · 1 REVIEW · 2 REWORK · 592 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 10 (22.11.2026): **18 DONE · 1 REVIEW · 2 REWORK · 589 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
@@ -324,9 +324,9 @@ Stan po przebiegu 08 (22.11.2026): **15 DONE · 1 REVIEW · 2 REWORK · 592 TODO
 | shared:FOG_NEAR | DONE |
 | shared:RAIN_FINE | DONE |
 | shared:RAIN_HEAVY | DONE |
-| shared:SNOW_FALL | TODO |
-| shared:HAIL | TODO |
-| shared:SPLASH | TODO |
+| shared:SNOW_FALL | DONE |
+| shared:HAIL | DONE |
+| shared:SPLASH | DONE |
 | shared:LEAF_PARTICLES | TODO |
 | shared:PREVIEW | TODO |
 | shared:QA | TODO |
@@ -398,3 +398,11 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - [x] `shared:SNOW_FALL` — [PNG](../assets/wallpapers/shared/snow_particles.png) i [metadane](../assets/wallpapers/shared/snow_particles.json). Natywny atlas 1280×720: 1046 drobinek, trzy wielkości, przezroczystość alfa 0–140. Zapisany i ponownie zweryfikowany SHA-256 `40502f5cf831ced3e2d71ad44ba6434f64c8e7f66f4bfb1a9ad7b0c869bec9d6`.
 - To statyczne źródło graficzne, niezależne od śniegu zalegającego na dachach lub ziemi, bez udawania gotowej animacji. Podgląd na nocnym niebie zaakceptowany.
 - Stan po: **16 DONE · 1 REVIEW · 2 REWORK · 591 TODO · 0 BLOCKED**, pełne QA scen 0/49. Następne: Hiellego BASE, poprawka CLOUD_CIRRUS lub grad.
+
+
+### Przebieg 10 — 22.11.2026: oddzielne atlasy gradu i rozbryzgów
+
+- [x] `shared:HAIL`: rzeczywisty PNG z kanałem alfa (1280×720), 750 niezależnych gradzin, z drobnymi ogonami ruchu, bez tła i śniegu zalegającego. SHA-256 `8111c1950837277317803b0b3e8e49ec2b268bfb90c1e3fdb70d203564014f91`.
+- [x] `shared:SPLASH`: rzeczywisty atlas PNG (1280×720), 32 niezależne komórki 160×180 z drobnymi rozbryzgami i pierścieniami wody. SHA-256 `3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01`.
+- Wygenerowano również osobne koncepcje w narzędziu image_gen; pliki w repo są niezależnymi proceduralnymi rasterami, nie kopiami jego pikseli. Kontrola prototypów 640×360 na granatowym tle, rzeczywiste wymiary i alfa oraz skontrolowany format plików. Szczegółowe sumy i ścieżki zapisane w BACKLOG i manifestach.
+- Hiellego BASE i Warszawa BASE pozostają REWORK, CLOUD_CIRRUS REVIEW. Stan: **18 DONE · 1 REVIEW · 2 REWORK · 589 TODO · 0 BLOCKED**, QA scen 0/49. Następny krok: korekta BASE Hiellego albo CLOUD_CIRRUS; `shared:LEAF_PARTICLES` pozostaje gotowe do wykonania.
