@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "stage_id": "shared:PREVIEW",
+  "run_id": "hourly-20261123T000107-shared-preview",
+  "status": "PARTIAL_REVIEW",
+  "created_at": "2026-11-22T23:10:06.789Z",
+  "assets_version": "assets-v1",
+  "rendered_from": {
+    "path": "assets/wallpapers/shared/cloud_overcast.png",
+    "git_blob_sha": "35e2c15f8d284878721da4a42cfb54bf1a13c735",
+    "sha256": "b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce",
+    "bytes": 923506,
+    "width": 1280,
+    "height": 720,
+    "format": "indexed8+PLTE+tRNS alpha",
+    "metadata": "assets/wallpapers/shared/cloud_overcast.json",
+    "tileable": false
+  },
+  "render_method": "Decode real PNG IDAT (15 stored DEFLATE blocks) to palette+alpha, alpha-compose original pixels on backgrounds, resize solely for QA diagnostics, PNG RGBA8; no image_gen and no new artistic content",
+  "outputs": [
+    {
+      "role": "overcast_dark_light",
+      "path": "assets/wallpapers/shared/previews/qa_overcast_dark_light.png",
+      "git_blob_sha": "257135bb0a5d017c46e66671ee45ebb4350eac54",
+      "sha256": "db631d404aa4b00de015ee4999f3564afbe8bf36536018b0b463129c01c426b7",
+      "bytes": 590225,
+      "width": 512,
+      "height": 288,
+      "format": "PNG RGBA8",
+      "alpha": "opaque composite",
+      "readback_verified_at": "2026-11-22T23:10:06.789Z"
+    },
+    {
+      "role": "overcast_repeat_2x2",
+      "path": "assets/wallpapers/shared/previews/qa_overcast_repeat_2x2.png",
+      "git_blob_sha": "44296084c5e385aa0f0b6f384153fdca80a4372e",
+      "sha256": "cc24312d06789a782857c3c99620c19131caf5e106eca717cc8fba2d30123b70",
+      "bytes": 590225,
+      "width": 512,
+      "height": 288,
+      "format": "PNG RGBA8",
+      "alpha": "opaque composite",
+      "readback_verified_at": "2026-11-22T23:10:06.789Z"
+    }
+  ],
+  "visual_review": {
+    "dark_light": "VIEWED; authentic source alpha-composited on navy and off-white; bright fringe may need full-scene review",
+    "repeat_2x2": "VIEWED; large visible gaps across repeated cells; source declares tileable=false, so repetition must not be required by renderer"
+  },
+  "checks": {
+    "readback_source_bytes": "PASS",
+    "readback_preview_bytes": "PASS",
+    "git_blob_identity": "PASS",
+    "sha256_software_reference_abc": "PASS",
+    "sha256_source_crosschecked_with_existing_manifest": "PASS",
+    "rgba8_native_dimensions": "PASS",
+    "visual_two_composites": "PASS",
+    "full_20_asset_contact_sheet": "NOT_DONE",
+    "full_tile_edge_matrix": "NOT_DONE",
+    "official_python_audit_assets": "NOT_RUN",
+    "scene_integration": "NOT_RUN"
+  },
+  "incomplete_required_paths": [
+    "assets/wallpapers/shared/previews/contact_sheet.png",
+    "assets/wallpapers/shared/previews/tile_edges.png"
+  ],
+  "source_binary_limitation": {
+    "detail": "GitHub file connector returns empty base64 on 9 larger shared PNGs (sky dawn/day/dusk/night, stars, moon disc/halo, sun disc/halo); batch attempt for the remaining material set hit a connection error. This does not mean files are absent.",
+    "affected_source_count": 9,
+    "unaffected_png_count": 11,
+    "action": "Regenerate entire required contact_sheet and tile_edges from real assets in a local checkout with Pillow, then run official audit and visually inspect; retain these two diagnostic images."
+  },
+  "done": false,
+  "full_scene_qa": 0,
+  "notes": "PREVIEW QA images are derived from a real existing shared layer; they are not wallpaper source assets and should not ship as runtime visuals."
+}

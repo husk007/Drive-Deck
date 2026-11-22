@@ -218,7 +218,7 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 <!-- PROGRESS:START -->
 
-Stan po partii 22.11.2026 · **22 DONE · 11 REVIEW · 2 REWORK · 0 BLOCKED · 575 TODO**. QA pełnych scen **0/49**. [Grafiki partii](../assets/wallpapers/candidates/field-batch-v1).
+Stan po kontroli 23.11.2026 · **22 DONE · 12 REVIEW · 2 REWORK · 0 BLOCKED · 574 TODO**. QA pełnych scen **0/49**. [Grafiki partii](../assets/wallpapers/candidates/field-batch-v1).
 
 | Scena | Etapy DONE | Bieżący stan |
 |---|---:|---|
@@ -272,6 +272,6 @@ Stan po partii 22.11.2026 · **22 DONE · 11 REVIEW · 2 REWORK · 0 BLOCKED · 
 | Dolina Wisły | 0/12 | REF TODO; BASE TODO |
 | Mazowsze | 0/12 | REF TODO; BASE TODO |
 
-Materiały wspólne: **20/22 etapów DONE**; shared PREVIEW i QA pozostają TODO. Następny pakiet graficzny: przegląd BASE Hiellego i niezależne podglądy shared; następny krok kodu: M0 CI/APK oraz odczyt warstw z jawnego fixture.
+Materiały wspólne: **20/22 etapów DONE**; shared:PREVIEW jest w REVIEW (dwa rzeczywiste [kompozyty QA overcast](../assets/wallpapers/shared/previews/preview_report.json), pełna plansza 20 materiałów nadal niegotowa), shared:QA TODO. Następny pakiet graficzny: uzupełnienie shared PREVIEW z pełnego lokalnego odczytu 20 PNG oraz przegląd BASE Hiellego; następny krok kodu: M0 CI/APK oraz odczyt warstw z jawnego fixture.
 
 <!-- PROGRESS:END -->

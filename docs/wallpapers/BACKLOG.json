@@ -87,18 +87,12 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "hourly-20261123T000107-shared-preview",
-    "acquired_at": "2026-11-22T23:01:07Z",
-    "heartbeat_at": "2026-11-22T23:01:07Z",
-    "expires_at": "2026-11-23T00:01:07Z",
-    "purpose": "shared:PREVIEW deterministic contact sheet and seam tests"
-  },
-  "updated_on": "2026-11-22T23:01:07Z",
+  "active_run": null,
+  "updated_on": "2026-11-22T23:10:06.789Z",
   "status_counts": {
     "TODO": 574,
-    "IN_PROGRESS": 1,
-    "REVIEW": 11,
+    "IN_PROGRESS": 0,
+    "REVIEW": 12,
     "REWORK": 2,
     "BLOCKED": 0,
     "DONE": 22,
@@ -3875,7 +3869,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -3903,19 +3897,56 @@
         "assets/wallpapers/shared/previews/tile_edges.png",
         "assets/wallpapers/shared/previews/preview_report.json"
       ],
-      "artifacts": [],
-      "qa": {},
-      "notes": [],
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/previews/qa_overcast_dark_light.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/previews/qa_overcast_dark_light.png",
+          "sha256": "db631d404aa4b00de015ee4999f3564afbe8bf36536018b0b463129c01c426b7",
+          "bytes": 590225,
+          "media_type": "image/png",
+          "verified_at": "2026-11-22T23:10:06.789Z",
+          "git_blob_sha": "257135bb0a5d017c46e66671ee45ebb4350eac54",
+          "width": 512,
+          "height": 288,
+          "alpha": "fully opaque diagnostic composite",
+          "source": "assets/wallpapers/shared/cloud_overcast.png",
+          "review_status": "REVIEW"
+        },
+        {
+          "path": "assets/wallpapers/shared/previews/qa_overcast_repeat_2x2.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/previews/qa_overcast_repeat_2x2.png",
+          "sha256": "cc24312d06789a782857c3c99620c19131caf5e106eca717cc8fba2d30123b70",
+          "bytes": 590225,
+          "media_type": "image/png",
+          "verified_at": "2026-11-22T23:10:06.789Z",
+          "git_blob_sha": "44296084c5e385aa0f0b6f384153fdca80a4372e",
+          "width": 512,
+          "height": 288,
+          "alpha": "fully opaque diagnostic composite",
+          "source": "assets/wallpapers/shared/cloud_overcast.png",
+          "review_status": "REVIEW"
+        }
+      ],
+      "qa": {
+        "status": "PARTIAL_REVIEW",
+        "report_path": "assets/wallpapers/shared/previews/preview_report.json",
+        "source_verified": "shared/CLOUD_OVERCAST PNG native palette 8+tRNS",
+        "visual_review": "two real composites viewed on dark/light backgrounds, 2x2 repeat shows disjoint edges; source explicitly non-tileable",
+        "production_acceptance": false,
+        "remaining_contract_outputs": [
+          "assets/wallpapers/shared/previews/contact_sheet.png",
+          "assets/wallpapers/shared/previews/tile_edges.png"
+        ],
+        "failure_key": "shared-preview-large-source-binary-access",
+        "resumption_condition": "read all 20 full original PNGs in a local raster runtime or provide a supported optimized transfer; do not fabricate missing tiles"
+      },
+      "notes": [
+        "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE."
+      ],
       "queue_order": 45,
       "attempts": 1,
-      "lease": {
-        "run_id": "hourly-20261123T000107-shared-preview",
-        "acquired_at": "2026-11-22T23:01:07Z",
-        "heartbeat_at": "2026-11-22T23:01:07Z",
-        "expires_at": "2026-11-23T00:01:07Z",
-        "purpose": "shared:PREVIEW deterministic contact sheet and seam tests"
-      },
-      "updated_at": "2026-11-22T23:01:07Z"
+      "lease": null,
+      "updated_at": "2026-11-22T23:10:06.789Z"
     },
     {
       "id": "shared:QA",
