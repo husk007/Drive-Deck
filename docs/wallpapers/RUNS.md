@@ -27,3 +27,9 @@
 - Wygenerowany nowy wariant cirrus pozostaje tylko lokalnym kandydatem, bo nie został opublikowany w GitHub; shared:CLOUD_CIRRUS nadal TODO.
 - GitHub Actions workflow #44965083058 zakończył się błędem zanim rozpoczął jakiekolwiek kroki. Prace utrwalono bezpośrednio przez Git Data API bez force.
 - Stan: 603 TODO, 2 REVIEW, 2 REWORK, 3 DONE, 0 BLOCKED.
+
+## 2026-11-22T00:12:58.582Z — fotografia i kadr pilota Hiellego
+
+- Obejrzano dwa fotograficzne kadry rzeczywistej ulicy Hiellego z widocznym betonowym lacznikiem nad ulica. Potwierdzono, ze ten motyw architektoniczny istnieje w Zyrardowie.
+- Zapisano w repo `assets/wallpapers/scenes/zyrardow-hiellego/reference.json` i `camera.json`, z adresami zrodel, ograniczeniami praw do fotografii oraz przyblizonymi punktami kontrolnymi. Status `zyrardow-hiellego:REF` = DONE; geometria kandydata BASE pozostaje do walidacji.
+- Stany po wykonaniu: 602 TODO, 2 REVIEW, 2 REWORK, 4 DONE, 0 BLOCKED. Kolejny priorytet: `zyrardow-hiellego:BASE`, dodatkowo `shared:CLOUD_CUMULUS` REVIEW i `shared:FOG_NEAR` REWORK.
