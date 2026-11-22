@@ -83,12 +83,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261122T005823Z-02",
+    "started_at": "2026-11-22T00:58:23Z",
+    "heartbeat_at": "2026-11-22T00:58:23Z",
+    "expires_at": "2026-11-22T01:58:23Z",
+    "task_ids": [
+      "shared:CLOUD_CUMULUS",
+      "shared:SKY_DAWN",
+      "shared:SKY_DAY"
+    ]
+  },
   "updated_on": "2026-11-22",
   "status_counts": {
     "DONE": 4,
-    "REVIEW": 2,
-    "TODO": 602,
+    "REVIEW": 1,
+    "TODO": 600,
+    "IN_PROGRESS": 3,
     "REWORK": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -1244,7 +1255,7 @@
       "id": "shared:SKY_DAWN",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/sky_dawn.png",
@@ -1256,13 +1267,19 @@
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
-      "queue_order": 25
+      "queue_order": 25,
+      "lease": {
+        "run_id": "wallpapers-20261122T005823Z-02",
+        "started_at": "2026-11-22T00:58:23Z",
+        "expires_at": "2026-11-22T01:58:23Z"
+      },
+      "attempts": 1
     },
     {
       "id": "shared:SKY_DAY",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/sky_day.png",
@@ -1274,7 +1291,13 @@
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
-      "queue_order": 26
+      "queue_order": 26,
+      "lease": {
+        "run_id": "wallpapers-20261122T005823Z-02",
+        "started_at": "2026-11-22T00:58:23Z",
+        "expires_at": "2026-11-22T01:58:23Z"
+      },
+      "attempts": 1
     },
     {
       "id": "shared:SKY_DUSK",
@@ -1537,7 +1560,7 @@
       "id": "shared:CLOUD_CUMULUS",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/cloud_cumulus.png",
@@ -1578,9 +1601,14 @@
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona."
       ],
-      "attempts": 1,
+      "attempts": 2,
       "updated_at": "2026-11-21T23:22:00Z",
-      "queue_order": 34
+      "queue_order": 34,
+      "lease": {
+        "run_id": "wallpapers-20261122T005823Z-02",
+        "started_at": "2026-11-22T00:58:23Z",
+        "expires_at": "2026-11-22T01:58:23Z"
+      }
     },
     {
       "id": "shared:CLOUD_CIRRUS",
