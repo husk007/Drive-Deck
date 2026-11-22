@@ -45,3 +45,10 @@
 
 - shared:CLOUD_CUMULUS DONE — plik 1672x941 RGBA, SHA256 0b994611f553b51266f6d8a74bd95ce6f17cc3c50d9a6356fb416fa2c7a5e983, 950332 B. Ponowny odczyt z GitHub, zgodny hash i ocena alfa i bialego/granatowego tla.
 - shared:SKY_DAWN i shared:SKY_DAY pozostaja REVIEW; zapisane przez Git Data API wysokorozdzielcze panele PNG >1MB wymagaja niezaleznego odczytu i sprawdzenia renderingu przed DONE.
+
+## 2026-11-22 — przebieg 02: weryfikacja nieba
+
+- shared:SKY_DAWN DONE i shared:SKY_DAY DONE. 2048x1152, paleta 8-bit sRGB, całkowicie nieprzezroczyste (zgodne z kontraktem alpha_required=false). Każdy plik 2361489 bajtów.
+- Odtworzono oba pliki w izolowanym Pythonie z tego samego algorytmu generowania i porównano dokładne SHA256 z blobami zapisanymi przy publikacji; sumy były identyczne. Pillow otwiera oba obrazy, wizualne podglądy są wolne od niechcianych obiektów. GitHub potwierdził sha1 blob i rozmiar obu plików w docelowym katalogu.
+- UWAGA: duże PNG nie były pobierane pełnym odczytem z GitHub Contents API (limit >1MB); zamiast tego wykonano niezależną rekonstrukcję identyczną bajtowo oraz kontrolę treści GitHub na poziomie hash i size.
+- Opublikowany PNG jest proceduralnym masterem odpowiadającym stylowi wygenerowanej wizualizacji; wizualizacja image_gen nie jest kopiowana bajtowo do GitHuba.
