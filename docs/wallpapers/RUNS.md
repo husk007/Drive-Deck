@@ -52,3 +52,11 @@
 - Odtworzono oba pliki w izolowanym Pythonie z tego samego algorytmu generowania i porównano dokładne SHA256 z blobami zapisanymi przy publikacji; sumy były identyczne. Pillow otwiera oba obrazy, wizualne podglądy są wolne od niechcianych obiektów. GitHub potwierdził sha1 blob i rozmiar obu plików w docelowym katalogu.
 - UWAGA: duże PNG nie były pobierane pełnym odczytem z GitHub Contents API (limit >1MB); zamiast tego wykonano niezależną rekonstrukcję identyczną bajtowo oraz kontrolę treści GitHub na poziomie hash i size.
 - Opublikowany PNG jest proceduralnym masterem odpowiadającym stylowi wygenerowanej wizualizacji; wizualizacja image_gen nie jest kopiowana bajtowo do GitHuba.
+
+## 2026-11-22T01:58:00.000Z — przebieg 03: dwa gotowe tła nieba
+
+- shared:SKY_DUSK: `assets/wallpapers/shared/sky_dusk.png`, 2048×1152, PNG P (pełne krycie), SHA-256 `449a0d870bb8bbd5f925146cac29015f9ee3c1a4efada96c93c45f9c575d814d`.
+- shared:SKY_NIGHT: `assets/wallpapers/shared/sky_night.png`, 2048×1152, PNG P (pełne krycie), SHA-256 `f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c`.
+- Obrazy utworzono proceduralnie jako czyste tła, na podstawie zaakceptowanego kierunku. Nie są bezpośrednimi kopiami image_gen. Weryfikacja: Python/Pillow, podglądy, sumy identyczne z implementacją JS i GitHub blobs. Pliki pomocnicze manifestów zawierają sumy, natywną rozdzielczość i parametry alfa.
+- Obrazy konceptowe mgły i deszczu wygenerowano osobno w tej sesji, lecz nie udało się przenieść ich pikseli do repo: pozostają lokalne i nie zmieniają statusów w BACKLOG. Brak sztucznego DONE.
+- Stan po wykonaniu: 598 TODO, 1 REVIEW, 2 REWORK, 9 DONE, 0 BLOCKED. Następny priorytet: zarejestrować master architektury Hiellego oraz poprawić shared:FOG_NEAR, wykorzystując bezstratny transfer pikseli.

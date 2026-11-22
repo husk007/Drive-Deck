@@ -10,7 +10,7 @@ Każda scena będzie zestawem dopasowanych warstw, z których później da się 
 
 Ta mapa dotyczy **materiałów graficznych, referencji, masek, podglądów i pakietów**. Nie oznacza wykonania silnika tapet, działającej animacji, integracji Android Auto, pobierania pogody, obliczeń astronomicznych ani przełączania scen według GPS. Te mechanizmy pozostają następnym etapem projektu.
 
-Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **600 TODO, 1 REVIEW, 2 REWORK, 0 BLOCKED, 7 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
+Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **598 TODO, 1 REVIEW, 2 REWORK, 0 BLOCKED, 9 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
 
 ## 2. Zakres zamknięty i kolejność
 
@@ -310,8 +310,8 @@ Stan aktualizacji: 22 listopada 2026. `DONE: 0`, `REVIEW: 3`, `REWORK: 3`, `TODO
 |---|---|
 | shared:SKY_DAWN | TODO |
 | shared:SKY_DAY | TODO |
-| shared:SKY_DUSK | TODO |
-| shared:SKY_NIGHT | TODO |
+| shared:SKY_DUSK | DONE |
+| shared:SKY_NIGHT | DONE |
 | shared:STARS | TODO |
 | shared:MOON_DISC | REVIEW |
 | shared:MOON_HALO | TODO |
@@ -346,3 +346,11 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - [x] `shared:CLOUD_CUMULUS`: obraz przeniesiony z kandydata i zweryfikowany po zapisie w GitHub, alfa/krawedzie/kontrast. Nie jest tekstura powtarzalna.
 
 - [x] `shared:SKY_DAWN` i `shared:SKY_DAY`: 2048x1152, czyste przezroczystości nie wymagają (pełna plansza); Python odtworzył dokładnie bajty o tych samych SHA256 co w zapisanych Git blobach, Pillow potwierdził dekodowanie, podgląd oceniono wizualnie. Kolor indeksowany PNG P 8 bitów; nie RGBA, bo tło ma być całkowicie kryjące.
+
+### Przebieg 03 — 22.11.2026: niebo zmierzchu i nocy
+
+- [x] `shared:SKY_DUSK` — 2048x1152, indeksowany PNG, nieprzezroczysty gradient, SHA-256 `449a0d870bb8bbd5f925146cac29015f9ee3c1a4efada96c93c45f9c575d814d`.
+- [x] `shared:SKY_NIGHT` — 2048x1152, indeksowany PNG, nieprzezroczysty gradient bez gwiazd i Księżyca, SHA-256 `f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c`.
+- Dwa niezależne enkodery (Python/JS) wygenerowały identyczne bajty; dekodowanie Pillow, wizualny podgląd i kontrola braku wmalowanych obiektów zakończone poprawnie. Zapisane jako warstwy tła wraz z manifestami; nie jako kopia pikseli z generatora obrazu.
+- `zyrardow-hiellego:BASE` pozostaje REVIEW — architektura istnieje jako kandydat, a podział na grunt i łącznik wymaga rejestracji. `shared:FOG_NEAR` nadal REWORK; nowy niezapisany obraz koncepcyjny nie zalicza tego zadania.
+- Stan: **598 TODO · 1 REVIEW · 2 REWORK · 0 BLOCKED · 9 DONE**.

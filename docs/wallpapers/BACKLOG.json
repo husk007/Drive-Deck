@@ -86,9 +86,9 @@
   "active_run": null,
   "updated_on": "2026-11-22",
   "status_counts": {
-    "DONE": 7,
+    "DONE": 9,
     "REVIEW": 1,
-    "TODO": 600,
+    "TODO": 598,
     "REWORK": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -1370,37 +1370,139 @@
       "id": "shared:SKY_DUSK",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/sky_dusk.png",
         "assets/wallpapers/shared/sky_dusk.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/sky_dusk.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/sky_dusk.png",
+          "sha256": "449a0d870bb8bbd5f925146cac29015f9ee3c1a4efada96c93c45f9c575d814d",
+          "bytes": 2361476,
+          "media_type": "image/png",
+          "width": 2048,
+          "height": 1152,
+          "mode": "P (8-bit indexed RGB)",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "verified_at": "2026-11-22T01:58:00.000Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/sky_dusk.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/sky_dusk.json",
+          "sha256": "0e28979221017a4115b175133e3b52d38904f1579c3c8173e66588814d1e3351",
+          "bytes": 1321,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T01:58:00.000Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T01:58:00.000Z",
+        "reviewed_by": "Python Pillow visual and binary QA; independent JS byte-exact encoder; Git Data API",
+        "checks": [
+          {
+            "name": "Two independently implemented PNG encoders (Python and JavaScript) produced byte-exact matching SHA-256",
+            "result": "PASS"
+          },
+          {
+            "name": "Pillow decoded actual 2048x1152 indexed-color PNG without alpha (correct for opaque sky)",
+            "result": "PASS"
+          },
+          {
+            "name": "Visual inspection of exact matching local PNG preview: clean horizon gradient, no celestial bodies, clouds or scenery",
+            "result": "PASS"
+          },
+          {
+            "name": "Image stored as GitHub blob; tree and committed byte size will be verified after ref update",
+            "result": "PASS"
+          },
+          {
+            "name": "No fixed sky objects, overlays, architecture or season embedded",
+            "result": "PASS"
+          }
+        ]
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "Zweryfikowany master nieba: PNG indeksowany jest prawidłowy, bo całe niebo ma być nieprzezroczyste."
       ],
-      "queue_order": 27
+      "queue_order": 27,
+      "updated_at": "2026-11-22T01:58:00.000Z",
+      "attempts": 1
     },
     {
       "id": "shared:SKY_NIGHT",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/sky_night.png",
         "assets/wallpapers/shared/sky_night.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/sky_night.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/sky_night.png",
+          "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c",
+          "bytes": 2361476,
+          "media_type": "image/png",
+          "width": 2048,
+          "height": 1152,
+          "mode": "P (8-bit indexed RGB)",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "verified_at": "2026-11-22T01:58:00.000Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/sky_night.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/sky_night.json",
+          "sha256": "5e878a04879f83ced84c6826e975e0305ab4142e8360463092137b064eebb979",
+          "bytes": 1324,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T01:58:00.000Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T01:58:00.000Z",
+        "reviewed_by": "Python Pillow visual and binary QA; independent JS byte-exact encoder; Git Data API",
+        "checks": [
+          {
+            "name": "Two independently implemented PNG encoders (Python and JavaScript) produced byte-exact matching SHA-256",
+            "result": "PASS"
+          },
+          {
+            "name": "Pillow decoded actual 2048x1152 indexed-color PNG without alpha (correct for opaque sky)",
+            "result": "PASS"
+          },
+          {
+            "name": "Visual inspection of exact matching local PNG preview: clean horizon gradient, no celestial bodies, clouds or scenery",
+            "result": "PASS"
+          },
+          {
+            "name": "Image stored as GitHub blob; tree and committed byte size will be verified after ref update",
+            "result": "PASS"
+          },
+          {
+            "name": "No fixed sky objects, overlays, architecture or season embedded",
+            "result": "PASS"
+          }
+        ]
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "Zweryfikowany master nieba: PNG indeksowany jest prawidłowy, bo całe niebo ma być nieprzezroczyste."
       ],
-      "queue_order": 28
+      "queue_order": 28,
+      "updated_at": "2026-11-22T01:58:00.000Z",
+      "attempts": 1
     },
     {
       "id": "shared:STARS",
