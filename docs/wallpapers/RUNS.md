@@ -86,3 +86,12 @@
 - Kontrola wizualna: podglądy wytworzone lokalnie ze spójnego algorytmu rastrowania na granatowym tle; nie wykonano złożenia z konkretną sceną (nie jest wymagana dla pojedynczego shared). PNG zbudowany z poprawnych chunków i checksum; po pierwszym commicie sprawdzono GitHub tree: bloby 23fe276e6033cf12e747e685390ed4741954328e oraz 9db20cf50321df2ead9b31a179b8bfd78b0c6e9c, obydwa 923506 B. Pełny binarny readback Git API nie był możliwy, sha256 dotyczy bajtów wygenerowanych w pamięci przy publikacji.
 - Zadania: FOG_FAR i RAIN_HEAVY DONE; FOG_NEAR nadal REVIEW, zyrardow-hiellego:BASE i warszawa-pkin:BASE nadal REWORK. Komplet QA scen 0/49. Liczniki 14 DONE / 1 REVIEW / 2 REWORK / 593 TODO / 0 BLOCKED.
 - Pierwszy commit masterów: e322fcf6de658b45668ad82b8ab00c9c2a3cd184. Ten commit aktualizuje metadane i backlog. Kolejny priorytet: ulica Hiellego rozdzielenie gruntu/architektury, potem shared:FOG_NEAR i shared:CLOUD_CIRRUS.
+
+## 2026-11-22T07:10:45.457Z — przebieg 08: FOG_NEAR promoted, CLOUD_CIRRUS candidate
+
+- Stan wejściowy: HEAD `782dbb5101a370abd5140fe4a6f4c96dcc277b6c`, 14 DONE, 1 REVIEW, 2 REWORK, 593 TODO, 0 BLOCKED; active_run=null. Bez zmiany zakresu 610.
+- Sprawdzono dwie oddzielne wizualizacje image_gen: mgła pierwszego planu i chmury. Bezpośrednich pikseli generatora nie przenoszono do repo. Materiały repo przygotowano jako proceduralne natywne PNG 1280×720, sprawdzone w lokalnym Pillow i na podglądach ciemnego tła.
+- `shared:FOG_NEAR`: `assets/wallpapers/shared/fog_near.png` z SHA-256 `45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98`, Git blob e25cd8cce054416dda3064a9cb35b7fbe763757f, 923506 bajtów, alfa 0..37, niezerowe 316292, wszystkie krawędzie zerowe. QA PASS/DONE; osobny JSON mastera.
+- `shared:CLOUD_CIRRUS`: kandydat `assets/wallpapers/candidates/weather_cloud_cirrus_v1_procedural.png`, SHA-256 `fe2a31ccab9227aff53963bf9e47cf953b809b835a4935d5af1697caf6370f33`, Git blob 805b6bfbf6e32042f7229580527ccf0a65814df7, 923506 bajtów, alfa 0..45, niezerowe 206436, krawędzie zerowe. QA częściowo PASS, regularne sinusoidalne smugi wymagają poprawy, dlatego REVIEW, nie DONE.
+- Oczekiwane wyjścia zgadzają się z umowami dla FOG_NEAR. Nie zamykano BASE Hiellego ani Warszawy, bo pliki tych scen nadal nie spełniają wymogu podziału/widoku.
+- Nowy stan: DONE 15, REVIEW 1, REWORK 2, TODO 592, BLOCKED 0. Następny priorytet: zyrardow-hiellego:BASE (terrain/architecture), następnie organiczna korekta CLOUD_CIRRUS oraz REF kościoła.

@@ -85,10 +85,10 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T06:01:59.374Z",
+  "updated_on": "2026-11-22T07:10:45.457Z",
   "status_counts": {
-    "TODO": 593,
-    "DONE": 14,
+    "TODO": 592,
+    "DONE": 15,
     "REVIEW": 1,
     "REWORK": 2,
     "BLOCKED": 0
@@ -1896,19 +1896,62 @@
       "id": "shared:CLOUD_CIRRUS",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "REVIEW",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/cloud_cirrus.png",
         "assets/wallpapers/shared/cloud_cirrus.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/weather_cloud_cirrus_v1_procedural.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/weather_cloud_cirrus_v1_procedural.png",
+          "sha256": "fe2a31ccab9227aff53963bf9e47cf953b809b835a4935d5af1697caf6370f33",
+          "bytes": 923506,
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 45,
+          "nontransparent_pixels": 206436,
+          "candidate": true,
+          "verified_at": "2026-11-22T07:10:45.457Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/weather_cloud_cirrus_v1_procedural.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/weather_cloud_cirrus_v1_procedural.json",
+          "sha256": "844abbfade39872a5bbd87ca51d03ccf6b8a8ae182258c861e4dd93682c782eb",
+          "bytes": 1125,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T07:10:45.457Z"
+        }
+      ],
+      "qa": {
+        "status": "PARTIAL",
+        "reviewed_at": "2026-11-22T07:10:45.457Z",
+        "reviewed_by": "PNG Pillow and dark composite preview",
+        "checks": [
+          {
+            "name": "PNG validity and transparency",
+            "result": "PASS",
+            "evidence": "1280x720, indexed+tRNS, border alpha 0, alpha max 45, Git blob 805b6bfbf6e32042f7229580527ccf0a65814df7"
+          },
+          {
+            "name": "High-altitude cloud photographic naturalness",
+            "result": "REWORK",
+            "evidence": "Bands too smoothly sinusoidal; keep candidate as REVIEW until visual enhancement"
+          }
+        ]
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "2026-11-22 run 08: candidate saved with authentic transparency; cloud filaments look synthetic, do not promote before improving organic texture."
       ],
-      "queue_order": 35
+      "queue_order": 35,
+      "attempts": 1,
+      "updated_at": "2026-11-22T07:10:45.457Z"
     },
     {
       "id": "shared:CLOUD_OVERCAST",
@@ -2003,7 +2046,7 @@
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REVIEW",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
@@ -2011,70 +2054,53 @@
       ],
       "artifacts": [
         {
-          "path": "assets/wallpapers/candidates/weather_fog_wisps_01.png",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/weather_fog_wisps_01.png",
-          "sha256": "bbbd31e67d481559f8ecdb4ba15a2ddb81bf3fe857e2a4c72e97111c61d20dfe",
-          "bytes": 791485,
-          "media_type": "image/png",
-          "width": 1672,
-          "height": 941,
-          "mode": "RGBA",
-          "alpha_min": 0,
-          "alpha_max": 241,
-          "candidate": true,
-          "verified_at": null,
-          "observed_at": "2026-11-21T23:22:00Z"
-        },
-        {
-          "path": "assets/wallpapers/candidates/weather_fog_near_v2_procedural.png",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/weather_fog_near_v2_procedural.png",
-          "sha256": "5bebdb67df34aad470a40e24276752473ce5a07a5a0549463933b8552cde9750",
-          "bytes": 591561,
-          "media_type": "image/png",
-          "width": 1024,
-          "height": 576,
-          "mode": "indexed8 + tRNS (straight transparency)",
-          "alpha_min": 0,
-          "alpha_max": 79,
-          "candidate": true,
-          "observed_at": "2026-11-22T03:05:23.085Z",
-          "verified_at": null
-        },
-        {
-          "path": "assets/wallpapers/candidates/weather_fog_near_v3_soft.png",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/weather_fog_near_v3_soft.png",
-          "sha256": "46380c9c4c109110081d371f1a5190c16ed689f92a8d2a54b8e79234838297f7",
+          "path": "assets/wallpapers/shared/fog_near.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/fog_near.png",
+          "sha256": "45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98",
           "bytes": 923506,
           "media_type": "image/png",
           "width": 1280,
           "height": 720,
-          "mode": "indexed8+tRNS (straight transparency)",
+          "mode": "indexed8+tRNS",
           "alpha_min": 0,
-          "alpha_max": 116,
-          "candidate": true,
-          "observed_at": "2026-11-22T05:05:48.474Z",
-          "verified_at": null
+          "alpha_max": 37,
+          "nontransparent_pixels": 316292,
+          "candidate": false,
+          "verified_at": "2026-11-22T07:10:45.457Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/fog_near.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/fog_near.json",
+          "sha256": "9ebd7ab3a75baeb58713c512fc6b1a44ca328d5f28f947a224247183c10a1d5f",
+          "bytes": 1431,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T07:10:45.457Z"
         }
       ],
       "qa": {
-        "status": "PARTIAL",
-        "reviewed_at": "2026-11-22T05:05:48.474Z",
-        "reviewed_by": "dark-background preview + PNG format inspection",
-        "notes": "V3 removes strong diagonal repetition and has fully transparent borders, but a continuous broad band remains too cloud-like for three distinct wisps. Keep REVIEW, not DONE.",
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T07:10:45.457Z",
+        "reviewed_by": "native PNG palette expansion via Pillow, local rendered dark-background composites, Git blob SHA1 verification",
         "checks": [
           {
-            "name": "PNG indexed tRNS, dimensions and alpha",
+            "name": "Visual split into multiple weak wisps",
             "result": "PASS",
-            "evidence": "1280x720, alpha 0..116, 407553 nonzero pixels, all four borders zero"
+            "evidence": "Four independent overlapping low-opacity irregular bands viewed on navy; alpha max 37"
           },
           {
-            "name": "Appearance as light layered ground mist",
-            "result": "REVIEW",
-            "evidence": "broad patch of pale fog; need more fragmented irregular horizontal wisps and ground-level test"
+            "name": "PNG transparency and borders",
+            "result": "PASS",
+            "evidence": "1280x720, indexed+tRNS; 316292 nonzero pixels, all four borders zero"
           },
           {
-            "name": "Composite registration",
-            "result": "NOT_TESTED"
+            "name": "Registered durable master and metadata",
+            "result": "PASS",
+            "evidence": "SHA256 45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98; Git blob e25cd8cce054416dda3064a9cb35b7fbe763757f; metadata SHA256 9ebd7ab3a75baeb58713c512fc6b1a44ca328d5f28f947a224247183c10a1d5f"
+          },
+          {
+            "name": "Layering independence",
+            "result": "PASS",
+            "evidence": "No sky, buildings, raindrops, wetness, snow or runtime animation"
           }
         ]
       },
@@ -2084,9 +2110,10 @@
         "Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.",
         "2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank."
       ],
-      "attempts": 3,
-      "updated_at": "2026-11-22T05:05:48.474Z",
-      "queue_order": 38
+      "attempts": 4,
+      "updated_at": "2026-11-22T07:10:45.457Z",
+      "queue_order": 38,
+      "lease": null
     },
     {
       "id": "shared:RAIN_FINE",

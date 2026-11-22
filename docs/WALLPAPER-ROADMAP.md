@@ -252,7 +252,7 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 07 (22.11.2026): **14 DONE · 1 REVIEW · 2 REWORK · 593 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 08 (22.11.2026): **15 DONE · 1 REVIEW · 2 REWORK · 592 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
@@ -318,10 +318,10 @@ Stan po przebiegu 07 (22.11.2026): **14 DONE · 1 REVIEW · 2 REWORK · 593 TODO
 | shared:SUN_DISC | DONE |
 | shared:SUN_HALO | DONE |
 | shared:CLOUD_CUMULUS | DONE |
-| shared:CLOUD_CIRRUS | TODO |
+| shared:CLOUD_CIRRUS | REVIEW |
 | shared:CLOUD_OVERCAST | TODO |
 | shared:FOG_FAR | DONE |
-| shared:FOG_NEAR | REVIEW |
+| shared:FOG_NEAR | DONE |
 | shared:RAIN_FINE | DONE |
 | shared:RAIN_HEAVY | DONE |
 | shared:SNOW_FALL | TODO |
@@ -377,3 +377,10 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - [x] `shared:RAIN_HEAVY`: samodzielny atlas 1550 smug intensywnego deszczu, 1280×720 PNG+tRNS, SHA256 `37bd2a34de40b5864b0a99d293bb9aa8c39d8cfbe1c1f51541524c369f70c729`. Nie zawiera mokrych powierzchni ani animacji.
 - Oba pliki powstały jako reprodukowalne ilustracje proceduralne, po próbach koncepcyjnych image_gen, a nie jako bezpośrednie kopie pikseli generatora. Sprawdzono podglądy tego samego algorytmu na granatowym tle, format PNG/alfa i po publikacji rzeczywiste Git bloby SHA1 + rozmiar 923506 B. Ścieżki i hashe SHA256 zapisano w BACKLOG i osobnych JSON.
 - Pilot Hiellego BASE nadal REWORK, mgła pierwszego planu FOG_NEAR pozostaje REVIEW; nie zaliczamy ich bez pełnej korekty. Stan: **14 DONE, 1 REVIEW, 2 REWORK, 593 TODO, 0 BLOCKED**, 0/49 QA.
+
+### Przebieg 08 — 22.11.2026: mgła pierwszego planu i chmury pierzaste
+
+- [x] `shared:FOG_NEAR` — po ocenie poprzednich 3 prób przygotowano nową, oddzielną warstwę mgły. PNG 1280×720 z tRNS, 4 lekkie smugi, alfa 0–37, 316292 nieprzezroczystych (alfa > 0) pikseli, przezroczyste wszystkie brzegi, SHA-256 `45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98`. Obejrzano podgląd na granatowym tle i potwierdzono poprawność dekodowania.
+- [ ] `shared:CLOUD_CIRRUS` — nowa kandydacka warstwa 1280×720, alfa 0–45 i brzegi bez szwu, ale fale chmur są zbyt regularne. Zapisana do REVIEW, bez fałszywego DONE. SHA-256 `fe2a31ccab9227aff53963bf9e47cf953b809b835a4935d5af1697caf6370f33`.
+- Grafiki rzeczywiście wyprodukowane i utrwalone są **proceduralnymi renderami PNG** po oddzielnych wywołaniach image_gen do koncepcji; nie są kopiami pikseli z obrazów image_gen. Zachowane rozdzielczości natywne, bez sztucznego skalowania. Geometria Hiellego nadal wymaga rozdzielenia.
+- Stan po: **15 DONE · 1 REVIEW · 2 REWORK · 592 TODO · 0 BLOCKED**; pełne QA scen: **0/49**.
