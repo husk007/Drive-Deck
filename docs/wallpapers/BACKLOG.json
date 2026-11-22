@@ -717,6 +717,11 @@
             "name": "PNG decodes; RGBA; actual dimensions; nonempty transparent pixels",
             "result": "PASS",
             "evidence": "CANDIDATES.json and initial RUNS.md; full visual acceptance pending"
+          },
+          {
+            "name": "Pixel-preserving preliminary road/facade split",
+            "result": "PASS_LOCAL_NOT_DURABLE",
+            "evidence": "sha256 of source 0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65; local 1672x941 PNG triplet; opaque pixel diff bbox=null"
           }
         ],
         "reviewed_at": "2026-11-22T03:05:23.085Z",
@@ -729,7 +734,8 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona.",
         "Review 2026-11-22: flattened street pavement and furniture baked into architecture; must separate layers before BASE DONE.",
-        "2026-11-22: techniczna wersja SVG suchego bruku (17+ rzędów, transparentne tło, wspólne 1672x941) zapisana i odczytana z repo; nie zastępuje obowiązkowego terrain_near.png. Binarny zapis PNG nadal zablokowany, etap BLOCKED."
+        "2026-11-22: techniczna wersja SVG suchego bruku (17+ rzędów, transparentne tło, wspólne 1672x941) zapisana i odczytana z repo; nie zastępuje obowiązkowego terrain_near.png. Binarny zapis PNG nadal zablokowany, etap BLOCKED.",
+        "2026-11-22 next step: wrote reproducible Pillow split script and Actions workflow; three native 1672x941 candidate PNGs tested locally with identical full-image reassembly. Upload of PNGs via Actions awaits verification; keep task BLOCKED/REWORK, do not mark DONE."
       ],
       "attempts": 2,
       "updated_at": "2026-11-22",

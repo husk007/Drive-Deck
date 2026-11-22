@@ -169,3 +169,11 @@
 - Wykonano rzeczywistą generację `image_gen` kolorowej architektury Hiellego; plik lokalny `a_crisp_detailed_architectural_png_cutout_with_tr.png`, natywne 1672×941, RGBA alfa 0–255, 2504763 B, SHA-256 `e942f766d8c33a521190ae449bdb797e7b364498b693d311bb47a4d355672d15`. Przykładowe prześwity między budynkami mają alfa 0. **Nie zapisano tego obrazu w repo**, dlatego brak produkcyjnego BASE i żaden status DONE nie został za to przyznany.
 - Utrwalono w repo rzeczywisty edytowalny techniczny asset: `assets/wallpapers/candidates/zyrardow_hiellego_terrain_near_vector_v1.svg`, 1672×941, przezroczyste tło, suchy bruk z perspektywą i oddzielnymi chodnikami, 83875 B, SHA-256 `94547f163e4a84760628ec61b9b34b04dc8bb7954bf551d2e15874b657ffcb53`, Git blob `9b87333721fc7a615ba5d95ceb3daa4771394496`. Zweryfikowano zgodność tekstu po odczycie z GitHuba. Kandydat techniczny REVIEW w CANDIDATES, lecz `zyrardow-hiellego:BASE` w BACKLOG nadal BLOCKED. SVG nie zastępuje PNG i nie ma pełnego QA złożenia.
 - Zaktualizowano `BACKLOG.json`, `CANDIDATES.json`, `WALLPAPER-ROADMAP.md` po rzeczywistych zapisach. Stany: **22 DONE / 0 REVIEW / 1 REWORK / 1 BLOCKED / 586 TODO**, 610 rekordów, QA 0/49. GitHub jest dostępny do odczytu i zapisów tekstowych, lecz publikacja binarnego PNG przez aktualny zestaw narzędzi nadal nie jest potwierdzona. Harmonogram pozostaje włączony i ponowi test możliwości w następnym przebiegu.
+
+
+## 2026-11-22 — Candidate split Hiellego, next manual step
+
+- Przeczytano bieżące dokumenty i stan 610 zadań. Wybrano Hiellego BASE, już zgłoszone jako BLOCKED z powodu ograniczenia transferu binariów.
+- Utworzono rzeczywistą grafikę image_gen: oddzielna architektura Hiellego na przezroczystości (1672x941) oraz 3 kandydackie warstwy PNG ze sprawdzonego materiału bazowego. Wszystkie pliki lokalne, wymagają trwałego transferu do repo.
+- Lokalny test odtworzenia wcześniejszego mastera przez sumowanie 3 warstw: PASS, różnica 0. Dokładność separacji architektura/bruk: PENDING; nie uznawać za DONE.
+- Dodano skrypt i GitHub Actions do generowania tych trzech PNG w prywatnym repozytorium bez transferu przez model. Workflow może wymagać uprawnień Actions i potwierdzenia wyniku. Harmonogram nie został wyłączony.
