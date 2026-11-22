@@ -252,7 +252,7 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 10 (22.11.2026): **18 DONE · 1 REVIEW · 2 REWORK · 589 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 11 (22.11.2026): **19 DONE · 1 REVIEW · 2 REWORK · 588 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
@@ -327,7 +327,7 @@ Stan po przebiegu 10 (22.11.2026): **18 DONE · 1 REVIEW · 2 REWORK · 589 TODO
 | shared:SNOW_FALL | DONE |
 | shared:HAIL | DONE |
 | shared:SPLASH | DONE |
-| shared:LEAF_PARTICLES | TODO |
+| shared:LEAF_PARTICLES | DONE |
 | shared:PREVIEW | TODO |
 | shared:QA | TODO |
 
@@ -406,3 +406,11 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - [x] `shared:SPLASH`: rzeczywisty atlas PNG (1280×720), 32 niezależne komórki 160×180 z drobnymi rozbryzgami i pierścieniami wody. SHA-256 `3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01`.
 - Wygenerowano również osobne koncepcje w narzędziu image_gen; pliki w repo są niezależnymi proceduralnymi rasterami, nie kopiami jego pikseli. Kontrola prototypów 640×360 na granatowym tle, rzeczywiste wymiary i alfa oraz skontrolowany format plików. Szczegółowe sumy i ścieżki zapisane w BACKLOG i manifestach.
 - Hiellego BASE i Warszawa BASE pozostają REWORK, CLOUD_CIRRUS REVIEW. Stan: **18 DONE · 1 REVIEW · 2 REWORK · 589 TODO · 0 BLOCKED**, QA scen 0/49. Następny krok: korekta BASE Hiellego albo CLOUD_CIRRUS; `shared:LEAF_PARTICLES` pozostaje gotowe do wykonania.
+
+
+### Przebieg 11 — 22.11.2026: jesienne liście — osobny atlas
+
+- [x] `shared:LEAF_PARTICLES`: 32 oddzielne graficzne liście (8×4), z zapisem natywnego PNG 1280×720 z tRNS i metadanych komórek. PNG SHA-256 `ced458f90c9ddf09b41f7e10afd446c4d7474c419e9940559cf24f861e6097eb`; wszystkie komórki niepuste, kanał alfa 0–242, osobne przezroczyste marginesy 7 px i miękkie wygaszenie 11 px.
+- Pierwsze QA wykryło piksel na brzegu atlasu, dlatego poprawiono przesłanianie/marginesy przed statusem DONE; po zapisie ponownie sprawdzono prawdziwe bajty z GitHuba, CRC32/Adler32, 32 komórki i SHA-256. Materiał to proceduralna ilustracja, nie kopia pikseli image_gen. Pozostaje do późniejszej animacji.
+- `zyrardow-hiellego:BASE` oraz `warszawa-pkin:BASE` nadal REWORK; brak bezpiecznie rozdzielonej geometrii, a `shared:CLOUD_CIRRUS` pozostaje REVIEW z widoczną regularnością włókien. Nie zaliczono ich bez QA.
+- Stan: **19 DONE · 1 REVIEW · 2 REWORK · 588 TODO · 0 BLOCKED**; pełne QA scen nadal 0/49.

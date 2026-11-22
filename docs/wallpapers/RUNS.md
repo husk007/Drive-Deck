@@ -121,3 +121,11 @@
 - shared:SPLASH: assets/wallpapers/shared/splash_particles.png, 1280x720, 32 niezalezne komorki atlasu 160x180, alpha 0..217, nonzero 21816, PNG SHA256 3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01, blob 6c3697cfdec880bb4e9f75ae6cdff99534230fd1.
 - Dwa osobne wywolania narzedzia generowania obrazow wykonano jako referencje; pliki w repo sa niezaleznymi rasterami proceduralnymi. Wizualnie oceniono prototypy PNG na granatowym tle. Dla materialow natywnych sprawdzono PNG/CRC, wymiary, kanal alfa, zerowe brzegi, dane atlasu i SHA256; po publikacji ponownie odczytano oba pliki przez GitHub i zweryfikowano SHA-256 bajt po bajcie, wszystkie PNG CRC, Adler-32, natywny rozmiar 1280x720, alfa i zerowe krawedzie; atlas SPLASH ma zawartosc we wszystkich 32 komorkach.
 - Pozostaja zyrardow-hiellego:BASE i warszawa-pkin:BASE REWORK; shared:CLOUD_CIRRUS REVIEW, pozniej LEAF_PARTICLES. Stan 18 DONE/1 REVIEW/2 REWORK/589 TODO/0 BLOCKED; pelne QA scen 0/49.
+
+
+## 2026-11-22T10:11:38.922Z — przebieg 11: shared:LEAF_PARTICLES
+
+- Odczytano kanoniczny BACKLOG, RUNBOOK, roadmapę, specyfikacje, kandydatów i ostatni RUNS. 610 rekordów, active_run=null, bez aktywnej dzierżawy, HEAD przed zapisami 3dff2508845b7420bcaab4fcf11ae282ebdcaac8.
+- Wygenerowano prawdziwy proceduralny atlas 32 liści, 8×4 po 160×180, PNG 1280×720, indexed8+tRNS, 923506 bajtów. Nie wmalowano nieba ani efektów pogody. Koncepcje image_gen wykonane oddzielnie, lecz plik w repo to niezależny raster proceduralny.
+- SHA256 PNG: `ced458f90c9ddf09b41f7e10afd446c4d7474c419e9940559cf24f861e6097eb`, blob `31e4be6e2494f97b0a73276bc9b9e0cf5279256d`; rzeczywista alfa 0..242, piksele niezerowe 71425. Kontrola wizualna na nocnym tle. Pierwsze QA ujawniło jeden piksel na brzegu — poprawiono przezroczyste marginesy wszystkich 32 komórek przed zatwierdzeniem. Testy CRC32/Adler32, 32/32 komórek, brzegów i GitHub base64 readback zaliczone.
+- Zapisano `assets/wallpapers/shared/leaf_particles.png` i `leaf_particles.json` i ich sumy. `shared:LEAF_PARTICLES` DONE. Hiellego BASE i Warszawa BASE nadal REWORK; CLOUD_CIRRUS REVIEW. Liczniki: 19 DONE, 1 REVIEW, 2 REWORK, 588 TODO, 0 BLOCKED, pełne QA scen 0/49. Harmonogram pozostawiono aktywny.

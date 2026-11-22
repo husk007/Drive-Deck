@@ -85,11 +85,11 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T08:58:11Z",
+  "updated_on": "2026-11-22T10:11:38.922Z",
   "status_counts": {
-    "DONE": 18,
+    "DONE": 19,
     "REWORK": 2,
-    "TODO": 589,
+    "TODO": 588,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -2513,19 +2513,73 @@
       "id": "shared:LEAF_PARTICLES",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/leaf_particles.png",
         "assets/wallpapers/shared/leaf_particles.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/leaf_particles.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/leaf_particles.png",
+          "sha256": "ced458f90c9ddf09b41f7e10afd446c4d7474c419e9940559cf24f861e6097eb",
+          "git_blob_sha": "31e4be6e2494f97b0a73276bc9b9e0cf5279256d",
+          "bytes": 923506,
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 242,
+          "nontransparent_pixels": 71425,
+          "verified_at": "2026-11-22T10:11:38.922Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/leaf_particles.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/leaf_particles.json",
+          "sha256": "ebcb4d9481679ccbdedbd3cf746aeba1e4ef02229c28b0a73662c7d23a8a50ea",
+          "bytes": 9915,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T10:11:38.922Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T10:11:38.922Z",
+        "reviewed_by": "Visual inspection of actual procedural dark-sky composite and independent GitHub readback",
+        "checks": [
+          {
+            "name": "32/32 leaf sprite tiles exist and do not overlap adjacent tiles",
+            "result": "PASS"
+          },
+          {
+            "name": "Native 1280x720 PNG indexed8+tRNS, alpha 0..242 and transparent 7px cell gutters",
+            "result": "PASS"
+          },
+          {
+            "name": "PNG CRC32, Adler32, deflate, 8-bit indexed color and alpha validated from committed GitHub bytes",
+            "result": "PASS"
+          },
+          {
+            "name": "SHA-256 and physical byte count match readback; JSON metadata SHA-256 recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Dark navy composite visually inspected; individual silhouettes and colors readable, no baked sky or UI",
+            "result": "PASS"
+          }
+        ],
+        "notes": "Illustrated leaf particle atlas, not a photorealistic photograph. All 32 tiles share one 1280x720 atlas master. Animations/GPS/season-engine not included; separate real image_gen trials supplied concept reference, committed pixel art is procedural."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "2026-11-22: 32 leaf sprites committed, alpha-gutter edges repaired after failed QA; final re-read and sha256 verified. No separate imagegen pixels are claimed for the stored file."
       ],
-      "queue_order": 44
+      "queue_order": 44,
+      "updated_at": "2026-11-22T10:11:38.922Z",
+      "attempts": 1
     },
     {
       "id": "shared:PREVIEW",
