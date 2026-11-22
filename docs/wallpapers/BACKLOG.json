@@ -85,13 +85,12 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T07:10:45.457Z",
+  "updated_on": "2026-11-22",
   "status_counts": {
-    "TODO": 592,
     "DONE": 15,
-    "REVIEW": 1,
     "REWORK": 2,
-    "BLOCKED": 0
+    "TODO": 592,
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -1925,33 +1924,61 @@
           "bytes": 1125,
           "media_type": "application/json",
           "verified_at": "2026-11-22T07:10:45.457Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/weather_cloud_cirrus_v2_procedural.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/weather_cloud_cirrus_v2_procedural.png",
+          "sha256": "32f88aaf3d8b94522c717cebfec34da3ff41a39b471fa1a92fc547518e9f6bda",
+          "bytes": 923506,
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 130,
+          "nontransparent_pixels": 207820,
+          "candidate": true,
+          "git_blob_sha": "b63d947ffdfc0f320772d1164857d2a265193a97",
+          "verified_at": "2026-11-22T07:59:16Z"
         }
       ],
       "qa": {
         "status": "PARTIAL",
-        "reviewed_at": "2026-11-22T07:10:45.457Z",
-        "reviewed_by": "PNG Pillow and dark composite preview",
+        "reviewed_at": "2026-11-22T07:59:16Z",
+        "reviewed_by": "procedural PNG alpha checks + dark composite preview + GitHub base64 readback",
         "checks": [
           {
-            "name": "PNG validity and transparency",
+            "name": "Native 1280×720 PNG with valid transparent pixels and no visible border",
             "result": "PASS",
-            "evidence": "1280x720, indexed+tRNS, border alpha 0, alpha max 45, Git blob 805b6bfbf6e32042f7229580527ccf0a65814df7"
+            "evidence": "PNG indexed8+tRNS; 207820 nonzero alpha pixels; border alpha 0; alpha maximum 130; SHA-256 verified after GitHub binary readback: 32f88aaf3d8b94522c717cebfec34da3ff41a39b471fa1a92fc547518e9f6bda"
           },
           {
-            "name": "High-altitude cloud photographic naturalness",
+            "name": "Artifact saved and Git blob checked",
+            "result": "PASS",
+            "evidence": "Git blob b63d947ffdfc0f320772d1164857d2a265193a97; 923506 bytes; dark preview assembled from actual stored PNG palette"
+          },
+          {
+            "name": "Organic cloud appearance",
             "result": "REWORK",
-            "evidence": "Bands too smoothly sinusoidal; keep candidate as REVIEW until visual enhancement"
+            "evidence": "On dark navy composite, horizontal feathery forms are visible but fine strands have repeated crosshatched texture. Needs organic refinement; not accepted as DONE."
+          },
+          {
+            "name": "Photographic / scene composite acceptance",
+            "result": "PENDING",
+            "evidence": "No full city scene composite or manual final polish"
           }
-        ]
+        ],
+        "notes": "V2 reduces the earlier pure sinusoidal motion but adds visible patterned filaments; preserve as REVIEW. Generated PNG is procedural, not the native image_gen output."
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
-        "2026-11-22 run 08: candidate saved with authentic transparency; cloud filaments look synthetic, do not promote before improving organic texture."
+        "2026-11-22 run 08: candidate saved with authentic transparency; cloud filaments look synthetic, do not promote before improving organic texture.",
+        "2026-11-22 run09: v2 candidate saved with verified PNG and SHA-256; visible crosshatching still requires rework. Shared stage remains REVIEW; no DONE."
       ],
       "queue_order": 35,
-      "attempts": 1,
-      "updated_at": "2026-11-22T07:10:45.457Z"
+      "attempts": 2,
+      "updated_at": "2026-11-22T07:59:16Z"
     },
     {
       "id": "shared:CLOUD_OVERCAST",

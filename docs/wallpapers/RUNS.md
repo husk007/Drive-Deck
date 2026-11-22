@@ -95,3 +95,12 @@
 - `shared:CLOUD_CIRRUS`: kandydat `assets/wallpapers/candidates/weather_cloud_cirrus_v1_procedural.png`, SHA-256 `fe2a31ccab9227aff53963bf9e47cf953b809b835a4935d5af1697caf6370f33`, Git blob 805b6bfbf6e32042f7229580527ccf0a65814df7, 923506 bajtów, alfa 0..45, niezerowe 206436, krawędzie zerowe. QA częściowo PASS, regularne sinusoidalne smugi wymagają poprawy, dlatego REVIEW, nie DONE.
 - Oczekiwane wyjścia zgadzają się z umowami dla FOG_NEAR. Nie zamykano BASE Hiellego ani Warszawy, bo pliki tych scen nadal nie spełniają wymogu podziału/widoku.
 - Nowy stan: DONE 15, REVIEW 1, REWORK 2, TODO 592, BLOCKED 0. Następny priorytet: zyrardow-hiellego:BASE (terrain/architecture), następnie organiczna korekta CLOUD_CIRRUS oraz REF kościoła.
+
+
+## 2026-11-22T07:59:16Z — przebieg 09: chmury pierzaste V2 (kandydat)
+
+- Odczytano aktualną kolejkę i dokumenty z GitHuba, 610 rekordów, active_run=null, brak aktywnej dzierżawy. Stan początkowy i końcowy: 15 DONE, 1 REVIEW, 2 REWORK, 592 TODO, 0 BLOCKED.
+- Trwający REWORK `zyrardow-hiellego:BASE` wymaga rozdzielenia zgodnych geometrycznie budynków, bruku i terenu; nie zaliczono bez gotowych trzech niezależnych plików. Zamiast fikcyjnego BASE zaktualizowano wykonalne `shared:CLOUD_CIRRUS`.
+- Wytworzono nowy rzeczywisty plik `assets/wallpapers/candidates/weather_cloud_cirrus_v2_procedural.png` z osobnej sesji ilustracji image_gen i proceduralnego renderowania: natywny PNG 1280×720, kanał tRNS, 207820 pikseli z alfa>0, alfa 0–130, brzegi 0, Git blob `b63d947ffdfc0f320772d1164857d2a265193a97`, SHA256 `32f88aaf3d8b94522c717cebfec34da3ff41a39b471fa1a92fc547518e9f6bda`, 923506 bajtów.
+- Po zapisie ponownie odczytano bazowe64 z GitHub i sprawdzono SHA-256 implementacją testowaną na znanym wektorze. Rzeczywisty PNG obejrzano na granatowym tle; sylwetki są bardziej różnorodne niż V1, ale drobne pasma nadal mają widoczny powtarzalny splot, więc status pozostaje **REVIEW**, nie DONE.
+- Poprzedni kandydat V1 oznaczony SUPERSEDED w indeksie. Skrypt animacji, API pogody i astronomia nie były zmieniane. Kolejny krok: usunąć geometryczne prążki z cirrusów albo poprawić kadrowanie/segmentację Hiellego. Pełne QA scen 0/49.

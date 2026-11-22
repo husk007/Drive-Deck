@@ -384,3 +384,10 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - [ ] `shared:CLOUD_CIRRUS` — nowa kandydacka warstwa 1280×720, alfa 0–45 i brzegi bez szwu, ale fale chmur są zbyt regularne. Zapisana do REVIEW, bez fałszywego DONE. SHA-256 `fe2a31ccab9227aff53963bf9e47cf953b809b835a4935d5af1697caf6370f33`.
 - Grafiki rzeczywiście wyprodukowane i utrwalone są **proceduralnymi renderami PNG** po oddzielnych wywołaniach image_gen do koncepcji; nie są kopiami pikseli z obrazów image_gen. Zachowane rozdzielczości natywne, bez sztucznego skalowania. Geometria Hiellego nadal wymaga rozdzielenia.
 - Stan po: **15 DONE · 1 REVIEW · 2 REWORK · 592 TODO · 0 BLOCKED**; pełne QA scen: **0/49**.
+
+
+### Przebieg 09 — 22.11.2026: weryfikacja chmur pierzastych
+
+- [ ] `shared:CLOUD_CIRRUS`: nowy kandydat [PNG V2](../assets/wallpapers/candidates/weather_cloud_cirrus_v2_procedural.png), 1280×720, prawdziwe przezroczyste tło, SHA-256 `32f88aaf3d8b94522c717cebfec34da3ff41a39b471fa1a92fc547518e9f6bda`; wzór jest mniej sinusoidalny niż V1, ale podgląd na ciemnym niebie nadal ujawnia powtarzalną teksturę. Wymaga poprawy wizualnej, więc pozostaje **REVIEW**.
+- `zyrardow-hiellego:BASE` i `warszawa-pkin:BASE` pozostają **REWORK**; nie wygenerowano fikcyjnych masterów architektury. Odnotowano niezależną koncepcję image_gen i proceduralny PNG w repo.
+- Stan: **15 DONE · 1 REVIEW · 2 REWORK · 592 TODO · 0 BLOCKED**, 0/49 pełnych QA scen. Kolejny etap: finalna korekta cirrusów lub zgodny geometrycznie podział Hiellego.
