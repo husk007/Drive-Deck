@@ -33,3 +33,10 @@
 - Obejrzano dwa fotograficzne kadry rzeczywistej ulicy Hiellego z widocznym betonowym lacznikiem nad ulica. Potwierdzono, ze ten motyw architektoniczny istnieje w Zyrardowie.
 - Zapisano w repo `assets/wallpapers/scenes/zyrardow-hiellego/reference.json` i `camera.json`, z adresami zrodel, ograniczeniami praw do fotografii oraz przyblizonymi punktami kontrolnymi. Status `zyrardow-hiellego:REF` = DONE; geometria kandydata BASE pozostaje do walidacji.
 - Stany po wykonaniu: 602 TODO, 2 REVIEW, 2 REWORK, 4 DONE, 0 BLOCKED. Kolejny priorytet: `zyrardow-hiellego:BASE`, dodatkowo `shared:CLOUD_CUMULUS` REVIEW i `shared:FOG_NEAR` REWORK.
+
+## 2026-11-22 — przebieg 02: zapis warstw w GitHub
+
+- Wykonano osobne wizualizacje sky dawn i sky day. Na ich podstawie przygotowano dwie czyste, reprodukowalne płyty gradientowe PNG, bez chmur i Słońca (świadomy podział warstw).
+- Wygenerowane źródło graficzne nie jest bitowo tożsame z proceduralnym plikiem opublikowanym w repo. Renderowana grafika master jest gradientem, a nie przeniesionymi pikselami z image_gen.
+- Z istniejącego kandydata cloud bank promowano pełny RGBA sprite bez zmiany pikseli, z osobnymi metadanymi.
+- Wszystkie trzy zapisane początkowo jako REVIEW do ponownego odczytu, kontroli formatu i podglądu po publikacji; nie przypisywano DONE bez zatwierdzenia.

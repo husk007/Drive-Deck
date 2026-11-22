@@ -83,23 +83,12 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261122T005823Z-02",
-    "started_at": "2026-11-22T00:58:23Z",
-    "heartbeat_at": "2026-11-22T00:58:23Z",
-    "expires_at": "2026-11-22T01:58:23Z",
-    "task_ids": [
-      "shared:CLOUD_CUMULUS",
-      "shared:SKY_DAWN",
-      "shared:SKY_DAY"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-11-22",
   "status_counts": {
     "DONE": 4,
-    "REVIEW": 1,
+    "REVIEW": 4,
     "TODO": 600,
-    "IN_PROGRESS": 3,
     "REWORK": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -1255,48 +1244,102 @@
       "id": "shared:SKY_DAWN",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/sky_dawn.png",
         "assets/wallpapers/shared/sky_dawn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/sky_dawn.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/sky_dawn.png",
+          "sha256": "c3de2c95449ccc5481e97de47a12ec4536187b610fbb988bc5d4c14f1d532e69",
+          "bytes": 2361489,
+          "media_type": "image/png",
+          "width": 2048,
+          "height": 1152,
+          "mode": "P",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "verified_at": null,
+          "candidate": true
+        },
+        {
+          "path": "assets/wallpapers/shared/sky_dawn.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/sky_dawn.json",
+          "media_type": "application/json",
+          "verified_at": null,
+          "candidate": true
+        }
+      ],
+      "qa": {
+        "status": "PENDING_DURABLE_REVIEW",
+        "checks": [
+          {
+            "name": "Image generated or existing candidate reviewed; metadata staged",
+            "result": "PARTIAL"
+          }
+        ],
+        "notes": "Status REVIEW do odczytu z docelowych adresów, kontroli alfa i oceny wyglądu."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
       "queue_order": 25,
-      "lease": {
-        "run_id": "wallpapers-20261122T005823Z-02",
-        "started_at": "2026-11-22T00:58:23Z",
-        "expires_at": "2026-11-22T01:58:23Z"
-      },
+      "lease": null,
       "attempts": 1
     },
     {
       "id": "shared:SKY_DAY",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/sky_day.png",
         "assets/wallpapers/shared/sky_day.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/sky_day.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/sky_day.png",
+          "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+          "bytes": 2361489,
+          "media_type": "image/png",
+          "width": 2048,
+          "height": 1152,
+          "mode": "P",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "verified_at": null,
+          "candidate": true
+        },
+        {
+          "path": "assets/wallpapers/shared/sky_day.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/sky_day.json",
+          "media_type": "application/json",
+          "verified_at": null,
+          "candidate": true
+        }
+      ],
+      "qa": {
+        "status": "PENDING_DURABLE_REVIEW",
+        "checks": [
+          {
+            "name": "Image generated or existing candidate reviewed; metadata staged",
+            "result": "PARTIAL"
+          }
+        ],
+        "notes": "Status REVIEW do odczytu z docelowych adresów, kontroli alfa i oceny wyglądu."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
       "queue_order": 26,
-      "lease": {
-        "run_id": "wallpapers-20261122T005823Z-02",
-        "started_at": "2026-11-22T00:58:23Z",
-        "expires_at": "2026-11-22T01:58:23Z"
-      },
+      "lease": null,
       "attempts": 1
     },
     {
@@ -1560,7 +1603,7 @@
       "id": "shared:CLOUD_CUMULUS",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/cloud_cumulus.png",
@@ -1568,8 +1611,8 @@
       ],
       "artifacts": [
         {
-          "path": "assets/wallpapers/candidates/weather_cloud_bank_01.png",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/weather_cloud_bank_01.png",
+          "path": "assets/wallpapers/shared/cloud_cumulus.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/cloud_cumulus.png",
           "sha256": "0b994611f553b51266f6d8a74bd95ce6f17cc3c50d9a6356fb416fa2c7a5e983",
           "bytes": 950332,
           "media_type": "image/png",
@@ -1578,23 +1621,26 @@
           "mode": "RGBA",
           "alpha_min": 0,
           "alpha_max": 254,
-          "candidate": true,
           "verified_at": null,
-          "observed_at": "2026-11-21T23:22:00Z"
+          "candidate": true
+        },
+        {
+          "path": "assets/wallpapers/shared/cloud_cumulus.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/cloud_cumulus.json",
+          "media_type": "application/json",
+          "verified_at": null,
+          "candidate": true
         }
       ],
       "qa": {
-        "status": "PARTIAL",
+        "status": "PENDING_DURABLE_REVIEW",
         "checks": [
           {
-            "name": "PNG decodes; RGBA; actual dimensions; nonempty transparent pixels",
-            "result": "PASS",
-            "evidence": "CANDIDATES.json and initial RUNS.md; full visual acceptance pending"
+            "name": "Image generated or existing candidate reviewed; metadata staged",
+            "result": "PARTIAL"
           }
         ],
-        "reviewed_at": null,
-        "reviewed_by": null,
-        "notes": "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona."
+        "notes": "Status REVIEW do odczytu z docelowych adresów, kontroli alfa i oceny wyglądu."
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
@@ -1604,11 +1650,7 @@
       "attempts": 2,
       "updated_at": "2026-11-21T23:22:00Z",
       "queue_order": 34,
-      "lease": {
-        "run_id": "wallpapers-20261122T005823Z-02",
-        "started_at": "2026-11-22T00:58:23Z",
-        "expires_at": "2026-11-22T01:58:23Z"
-      }
+      "lease": null
     },
     {
       "id": "shared:CLOUD_CIRRUS",

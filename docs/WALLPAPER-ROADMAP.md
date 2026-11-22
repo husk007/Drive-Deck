@@ -10,7 +10,7 @@ Każda scena będzie zestawem dopasowanych warstw, z których później da się 
 
 Ta mapa dotyczy **materiałów graficznych, referencji, masek, podglądów i pakietów**. Nie oznacza wykonania silnika tapet, działającej animacji, integracji Android Auto, pobierania pogody, obliczeń astronomicznych ani przełączania scen według GPS. Te mechanizmy pozostają następnym etapem projektu.
 
-Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **602 TODO, 2 REVIEW, 2 REWORK, 0 BLOCKED, 4 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
+Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan to **600 TODO, 4 REVIEW, 2 REWORK, 0 BLOCKED, 4 DONE**. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
 
 ## 2. Zakres zamknięty i kolejność
 
@@ -191,7 +191,7 @@ Wpis gotowego pliku w `artifacts` musi zawierać co najmniej ścieżkę, trwały
 
 ## 7. Zlecenie wykonywane co godzinę
 
-**Harmonogram został utworzony i włączony: co godzinę o pełnej godzinie, strefa Europe/Warsaw. Pierwszy zaplanowany przebieg: 22 listopada 2026 o 01:00 CET.** Potwierdzone ID zapisano w `scheduler.automation_id` oraz `AUTOMATION.json`; `configured = true`. Pierwszy przebieg wykonawczy jeszcze nie nastąpił (`execution_verified = false`). Harmonogram jest częstotliwością uruchamiania pracy, a nie deklaracją nieprzerwanego działania generatora.
+**Harmonogram został utworzony i włączony: co godzinę o pełnej godzinie, strefa Europe/Warsaw. Pierwszy zaplanowany przebieg: 22 listopada 2026 o 01:00 CET.** Potwierdzone ID zapisano w `scheduler.automation_id` oraz `AUTOMATION.json`; `configured = true`. Wykonywanie zostało potwierdzone poprzednim przebiegiem (`execution_verified = true`). Harmonogram jest częstotliwością uruchamiania pracy, a nie deklaracją nieprzerwanego działania generatora.
 
 ### Przebieg pojedynczego uruchomienia
 
@@ -339,3 +339,6 @@ Nieprzypisany kandydat: `vegetation_tree_bare_01` — wymaga osadzenia w scenie 
 Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared:SUN_HALO` (512×512) jako niezależne, prawdziwe PNG RGBA wraz z manifestami JSON i sumami SHA-256. Grafiki nadają się do późniejszego maskowania faz i animacji; nie ma jeszcze działającego silnika tapet.
 
 - Po ogladzie rzeczywistych zdjec ulicy Hiellego ze zrodla Mazovia Warsaw Film Commission i Onet udokumentowano kadr, materialy i punkty kontrolne. `zyrardow-hiellego:REF` = DONE; kadr warstwy BASE wymaga jeszcze potwierdzenia przed zamrozeniem perspektywy. Nie pobierano ani nie publikowano zdjec na niezweryfikowanej licencji.
+
+### Przebieg 02 — 22.11.2026
+- W repo zapisano warstwy `cloud_cumulus.png`, `sky_dawn.png` i `sky_day.png`, każdą z osobnymi metadanymi. `cloud_cumulus` powstała przez promocję istniejącego wygenerowanego sprite'u; niebo świtu i dzienne to bezchmurne płyty gradientowe 2048x1152 (proceduralna rekonstrukcja wizualna, 8-bitowe PNG z paletą sRGB, nie zwiększano rozdzielczości). Potrzebna kontrola po publikacji. Status REVIEW.
