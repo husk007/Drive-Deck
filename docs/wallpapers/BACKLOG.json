@@ -86,9 +86,9 @@
   "active_run": null,
   "updated_on": "2026-11-22",
   "status_counts": {
-    "TODO": 603,
+    "DONE": 4,
     "REVIEW": 2,
-    "DONE": 3,
+    "TODO": 602,
     "REWORK": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -595,19 +595,57 @@
       "id": "zyrardow-hiellego:REF",
       "scene_id": "zyrardow-hiellego",
       "stage": "REF",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/zyrardow-hiellego/reference.json",
         "assets/wallpapers/scenes/zyrardow-hiellego/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/reference.json",
+          "bytes": 1765,
+          "sha256": "1db044372aaf0c067955208ed8f31056adff9ed9e0ad3d4cb7a00886905b316e",
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T00:12:44.505Z"
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/camera.json",
+          "bytes": 1809,
+          "sha256": "61ae4e54acd3f266eb8f28161b10caf30609c62b84d4806098d2fae3964b267c",
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T00:12:44.505Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T00:12:44.505Z",
+        "reviewed_by": "visual inspection of two externally documented photographic views",
+        "checks": [
+          {
+            "name": "Actual Hiellego street and bridge photo visually inspected",
+            "result": "PASS"
+          },
+          {
+            "name": "Geometry anchor points and source rights/reuse limits documented",
+            "result": "PASS"
+          },
+          {
+            "name": "JSON sources committed, re-read, SHA256 validated",
+            "result": "PASS"
+          }
+        ],
+        "notes": "Base master not yet approved; reference anchors are approximate until BASE."
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
-      "queue_order": 1
+      "queue_order": 1,
+      "updated_at": "2026-11-22T00:12:44.505Z",
+      "attempts": 1
     },
     {
       "id": "zyrardow-hiellego:BASE",
