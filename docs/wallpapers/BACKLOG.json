@@ -34,7 +34,8 @@
     "scenes": 49,
     "scene_tasks": 588,
     "shared_tasks": 22,
-    "tasks": 610
+    "tasks": 610,
+    "total_tasks": 610
   },
   "format": {
     "preferred_scene_canvas": {
@@ -84,12 +85,13 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22",
+  "updated_on": "2026-11-22T05:05:48.474Z",
   "status_counts": {
-    "DONE": 11,
+    "DONE": 12,
+    "REVIEW": 1,
     "REWORK": 2,
-    "TODO": 596,
-    "REVIEW": 1
+    "TODO": 595,
+    "BLOCKED": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -1984,50 +1986,124 @@
           "candidate": true,
           "observed_at": "2026-11-22T03:05:23.085Z",
           "verified_at": null
+        },
+        {
+          "path": "assets/wallpapers/candidates/weather_fog_near_v3_soft.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/weather_fog_near_v3_soft.png",
+          "sha256": "46380c9c4c109110081d371f1a5190c16ed689f92a8d2a54b8e79234838297f7",
+          "bytes": 923506,
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS (straight transparency)",
+          "alpha_min": 0,
+          "alpha_max": 116,
+          "candidate": true,
+          "observed_at": "2026-11-22T05:05:48.474Z",
+          "verified_at": null
         }
       ],
       "qa": {
         "status": "PARTIAL",
-        "reviewed_at": "2026-11-22T03:05:23.085Z",
-        "notes": "V2 weryfikuje prawdziwa alfe i brak szwu na brzegach, ale podglad ciemny ujawnia powtarzalne pasma/diagonalny wzor. Nie zatwierdzono finalnej mgly; dalsze wygładzenie i porównanie z imagegen.",
+        "reviewed_at": "2026-11-22T05:05:48.474Z",
+        "reviewed_by": "dark-background preview + PNG format inspection",
+        "notes": "V3 removes strong diagonal repetition and has fully transparent borders, but a continuous broad band remains too cloud-like for three distinct wisps. Keep REVIEW, not DONE.",
         "checks": [
           {
-            "name": "PNG generated; alpha indexed tRNS; 1024x576; edges fully transparent",
-            "result": "PASS"
+            "name": "PNG indexed tRNS, dimensions and alpha",
+            "result": "PASS",
+            "evidence": "1280x720, alpha 0..116, 407553 nonzero pixels, all four borders zero"
           },
           {
-            "name": "Dark composite visual",
+            "name": "Appearance as light layered ground mist",
             "result": "REVIEW",
-            "evidence": "Dark QA preview shows artificial periodic striations"
+            "evidence": "broad patch of pale fog; need more fragmented irregular horizontal wisps and ground-level test"
+          },
+          {
+            "name": "Composite registration",
+            "result": "NOT_TESTED"
           }
         ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
-        "Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność."
+        "Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.",
+        "2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank."
       ],
-      "attempts": 2,
-      "updated_at": "2026-11-22T03:05:23.085Z",
+      "attempts": 3,
+      "updated_at": "2026-11-22T05:05:48.474Z",
       "queue_order": 38
     },
     {
       "id": "shared:RAIN_FINE",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_fine.png",
         "assets/wallpapers/shared/rain_fine.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/rain_fine.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/rain_fine.png",
+          "sha256": "613161339e2507705adce90c73d9c59dac478ce4ed8f15ec4c9c95cb647b5bde",
+          "bytes": 923506,
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS (straight transparency)",
+          "alpha_min": 0,
+          "alpha_max": 86,
+          "candidate": false,
+          "verified_at": "2026-11-22T05:05:48.474Z"
+        },
+        {
+          "path": "assets/wallpapers/shared/rain_fine.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/rain_fine.json",
+          "sha256": "0f4b78b8f8efffbe98621e84294e590d99c32d6cc5a18e932b485dbd86fff499",
+          "bytes": 1689,
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T05:05:48.474Z"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T05:05:48.474Z",
+        "reviewed_by": "manual preview + independent equivalent PNG encoding verification in Pillow",
+        "checks": [
+          {
+            "name": "True transparency and readable PNG, pixel dimensions and alpha",
+            "result": "PASS",
+            "evidence": "1280x720; alpha 0..86; 57439 nonzero pixels"
+          },
+          {
+            "name": "Actual binary sha256 crosschecked against independent Python PNG encoder",
+            "result": "PASS",
+            "evidence": "613161339e2507705adce90c73d9c59dac478ce4ed8f15ec4c9c95cb647b5bde"
+          },
+          {
+            "name": "Visual dark background composite",
+            "result": "PASS",
+            "evidence": "preview tested 1280x720; fine drops visible without full-frame color noise"
+          },
+          {
+            "name": "Independent weather layer",
+            "result": "PASS",
+            "evidence": "no embedded scene/wetness/snow; no animation claimed"
+          }
+        ],
+        "notes": "Illustrative static fine-rain sprite. Not meteorological observation or gameplay-ready animated effect."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
       ],
-      "queue_order": 39
+      "queue_order": 39,
+      "attempts": 1,
+      "updated_at": "2026-11-22T05:05:48.474Z"
     },
     {
       "id": "shared:RAIN_HEAVY",

@@ -252,7 +252,7 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 04 (22.11.2026): **11 DONE · 1 REVIEW · 2 REWORK · 596 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 06 (22.11.2026): **12 DONE · 1 REVIEW · 2 REWORK · 595 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
@@ -322,7 +322,7 @@ Stan po przebiegu 04 (22.11.2026): **11 DONE · 1 REVIEW · 2 REWORK · 596 TODO
 | shared:CLOUD_OVERCAST | TODO |
 | shared:FOG_FAR | TODO |
 | shared:FOG_NEAR | REVIEW |
-| shared:RAIN_FINE | TODO |
+| shared:RAIN_FINE | DONE |
 | shared:RAIN_HEAVY | TODO |
 | shared:SNOW_FALL | TODO |
 | shared:HAIL | TODO |
@@ -363,3 +363,10 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - `shared:FOG_NEAR`: nowy kandydat 1024×576, krawędzie alfa=0 (bez szwu), ale widoczna powtarzalność smug wymaga dalszej korekty; status REVIEW, nie DONE.
 - `zyrardow-hiellego:BASE`: przegląd wizualny wykazał złączoną architekturę, bruk i donice. Brak wydzielonych warstw terenu; status REWORK, nie DONE.
 - PNG z tego przebiegu są reprodukowalnymi ilustracjami proceduralnymi. Osobny obraz imagegen to inspiracja do gwiazd, a nie identyczna bitowo zawartość repozytorium. Kontrolne kompozycje wykonano na granatowym tle, bez silnika animacji.
+
+### Przebieg 06 — 22.11.2026: drobny deszcz i kolejna próba mgły
+
+- [x] `shared:RAIN_FINE` — niezależna przezroczysta warstwa 1280×720, indeksowany PNG+tRNS, 750 cienkich smug, alfa 0–86, SHA-256 `613161339e2507705adce90c73d9c59dac478ce4ed8f15ec4c9c95cb647b5bde`. Obraz wygenerowany proceduralnie po odrębnych próbach image_gen, bez wmalowanej ulicy, nieba, mokrości ani śniegu. Niezależny encoder Python odtworzył bajty i potwierdził SHA, wykonano podgląd na granatowym tle.
+- `shared:FOG_NEAR` — trzeci kandydat 1280×720 (`assets/wallpapers/candidates/weather_fog_near_v3_soft.png`), alfa 0–116, brak nieprzezroczystości na obwodzie; pozostaje REVIEW, ponieważ pas mgły jest jeszcze zbyt ciągły i potrzebuje oddzielnych subtelnych smug.
+- Baza Hiellego nadal REWORK: wcześniej wmalowany bruk i donice trzeba rozdzielić na `terrain_near`, `terrain_far` i `architecture` bez zmiany kadru. Nie zgłoszono zakończenia sceny.
+- Stan: **12 DONE, 1 REVIEW, 2 REWORK, 595 TODO, 0 BLOCKED**; QA scen **0/49**. Nie wykonano silnika animacji.

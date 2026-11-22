@@ -1,0 +1,52 @@
+{
+  "id": "shared:RAIN_FINE",
+  "path": "assets/wallpapers/shared/rain_fine.png",
+  "asset_version": "assets-v1",
+  "width": 1280,
+  "height": 720,
+  "png": {
+    "bit_depth": 8,
+    "color_type": "indexed8",
+    "palette_rgb": [
+      207,
+      221,
+      234
+    ],
+    "alpha": "tRNS straight",
+    "alpha_min": 0,
+    "alpha_max": 86,
+    "nontransparent_pixels": 57439,
+    "bytes": 923506,
+    "sha256": "613161339e2507705adce90c73d9c59dac478ce4ed8f15ec4c9c95cb647b5bde"
+  },
+  "art": {
+    "style": "delicate long motion-blurred streaks at different lengths and angles",
+    "sources": "image_gen reference tests + custom deterministic production procedural redraw; PNG is NOT a pixel-copy of image_gen",
+    "seed": 90471,
+    "particle_count": 750,
+    "streak_length_pixels": [
+      8,
+      46
+    ],
+    "opacity": "0..86 of 255",
+    "background": "fully transparent"
+  },
+  "compositing": {
+    "independent_from_wet_surfaces": true,
+    "independent_from_snow": true,
+    "animated": false,
+    "repeatable": false,
+    "brightness_should_be_low": true
+  },
+  "qa": {
+    "status": "PASS",
+    "verified_at": "2026-11-22T05:05:48.474Z",
+    "checks": [
+      "Reconstructed exact PNG bytes with independent Python implementation; SHA-256 matches Git binary upload",
+      "Decoded locally with Pillow; PNG indexed+tRNS yields actual transparent pixels",
+      "Visual 1280x720 preview composited onto dark navy background; individual rain streaks distinguishable without large dark rectangles",
+      "Native 1280x720 canvas; no synthetic upscaling or baked sky",
+      "Top/bottom and side wrap in source-generation formula, not declared as seamless texture"
+    ]
+  }
+}

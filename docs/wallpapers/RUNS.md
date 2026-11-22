@@ -69,3 +69,11 @@
 - Fog Near v2: zero alfa na wszystkich granicach; na podgladzie widoczny nienaturalny powtarzalny wzor, dlatego nie uznano jej za gotowa (REVIEW); poprzedni kandydat zachowany jako SUPERSEDED.
 - Hiellego BASE: porownano kandydata z rzeczywistymi zdjeciami. Potrzebna segmentacja geometrii gruntu i budynkow oraz walidacja kadru. Status REWORK.
 - Wynik przed finalnym potwierdzeniem referencji git: {"DONE":11,"REWORK":2,"TODO":596,"REVIEW":1}. Nastepny krok: Hiellego BASE (odrebne terrain_far/terrain_near/architecture) i poprawa FOG_NEAR.
+
+## 2026-11-22T05:05:48.474Z — przebieg 06: nowy zasób deszczu i kandydat mgły
+
+- Opublikowano `assets/wallpapers/shared/rain_fine.png` (blob `cab48deeacdb76fe48e3d72e83f8139bbe4202cf`) z metadanymi; PNG 1280×720, 923506 B, SHA256 `613161339e2507705adce90c73d9c59dac478ce4ed8f15ec4c9c95cb647b5bde`, alfa 0..86. Zreprodukowany w dwóch niezależnych implementacjach JS/Python z identycznym SHA256. Wizualny podgląd ciemnego tła przeszedł ocenę. `shared:RAIN_FINE` DONE.
+- Opublikowano `assets/wallpapers/candidates/weather_fog_near_v3_soft.png` (blob `60b57bd5abec4fae91263e751391f8b0422e5e1a`), 1280×720, 923506 B, SHA256 `46380c9c4c109110081d371f1a5190c16ed689f92a8d2a54b8e79234838297f7`, alfa 0..116, zerowa alfa wzdłuż krawędzi. Widoczne szerokie połączone pasmo, więc `shared:FOG_NEAR` nadal REVIEW.
+- Źródła koncepcyjne wykonane oddzielnie przez image_gen, a pliki docelowe są deterministycznymi ilustracjami proceduralnymi, **nie kopiami pikseli image_gen**.
+- Żyrardów Hiellego BASE nadal REWORK, nie zamrażamy geometrii bez wydzielenia podłoża.
+- Status po przebiegu: 12 DONE, 1 REVIEW, 2 REWORK, 595 TODO, 0 BLOCKED; QA scen 0/49. Harmonogram pozostaje aktywny.
