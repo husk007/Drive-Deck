@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "scene_id": "zyrardow-hiellego",
+  "stage": "BASE",
+  "run_id": "manual-hiellego-base-20261122T153046770Z",
+  "created_at": "2026-11-22T15:39:25.319Z",
+  "status": "REWORK",
+  "production_ready": false,
+  "source": {
+    "repo_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+    "sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+    "bytes": 2955266,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "library_recovery": {
+      "library_file_id": "libfile_852093843bc081918d47774e4568b508",
+      "file_name": "Architektura uliczna z przezroczystym niebem.png",
+      "sha256_verified": true
+    },
+    "vanishing_point_observed_px": [
+      490,
+      666
+    ],
+    "geometry_frozen": false
+  },
+  "generation": {
+    "tool": "image_gen",
+    "separate_calls": 4,
+    "selected_outputs": [
+      "assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png",
+      "assets/wallpapers/candidates/hiellego_base_v5/terrain_clean_native_v6.png"
+    ],
+    "native_pixels_preserved": true,
+    "resized_after_generation": false,
+    "procedural_replacement": false
+  },
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png",
+      "bytes": 2456243,
+      "sha256": "c489c350dea958cefe8f0a80d22e0b44d0660501f76ad6b085a8f5821f485ac5",
+      "git_blob_sha": "1afea4ec2e302de596af559ca9c83c103ae3b01b",
+      "width": 1671,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 446178,
+      "opaque_pixels": 609,
+      "partial_alpha_pixels": 1125624,
+      "dominant_alpha": 253,
+      "alpha_bbox": [
+        0,
+        0,
+        1671,
+        941
+      ],
+      "canvas_matches_source": false,
+      "media_type": "image/png",
+      "candidate": true,
+      "status": "REWORK",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png",
+      "git_blob_matches_local_bytes": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/hiellego_base_v5/terrain_clean_native_v6.png",
+      "bytes": 559912,
+      "sha256": "5da8015cf4b456c47113e1a7929340438799b288adc5e74c19b243b57e37be89",
+      "git_blob_sha": "334495baad8d8d489374693bb2192121894bc655",
+      "width": 1602,
+      "height": 981,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1340874,
+      "opaque_pixels": 414,
+      "partial_alpha_pixels": 230274,
+      "dominant_alpha": 0,
+      "alpha_bbox": [
+        0,
+        37,
+        1602,
+        888
+      ],
+      "canvas_matches_source": false,
+      "visible_pixels_below_requested_y785": 143562,
+      "media_type": "image/png",
+      "candidate": true,
+      "status": "REWORK",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_base_v5/terrain_clean_native_v6.png",
+      "git_blob_matches_local_bytes": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "Source recovered byte-exactly",
+      "result": "PASS",
+      "evidence": "Local SHA-256 and byte count match the pinned v2 repository source."
+    },
+    {
+      "name": "Architecture ground separation",
+      "result": "PASS_WITH_REWORK",
+      "evidence": "Cobblestone street and sidewalks removed; permanent bridge, facades, empty planters, bollards and racks retained. White, black and blue QA composites visually inspected."
+    },
+    {
+      "name": "Open bridge sky transparency",
+      "result": "PASS",
+      "evidence": "Inspected 90x50 interior opening sample has alpha 0 throughout."
+    },
+    {
+      "name": "Architecture canvas",
+      "result": "FAIL",
+      "expected": [
+        1672,
+        941
+      ],
+      "actual": [
+        1671,
+        941
+      ]
+    },
+    {
+      "name": "Architecture pixel registration",
+      "result": "FAIL",
+      "evidence": "Six local normalized-correlation anchor comparisons: left facade/bridge/planter dx=0,dy=0; right bridge/window/cabinet dx=-1,dy=0; correlations 0.899–0.991. Pattern is consistent with width rescaling, not just missing transparent padding."
+    },
+    {
+      "name": "Architecture opacity",
+      "result": "FAIL",
+      "evidence": "Dominant surface alpha=253; only 609 pixels are fully opaque. A 65,000-pixel empty street sample contains 1,044 residual alpha=1 pixels; a 91,200-pixel sky sample contains 507."
+    },
+    {
+      "name": "Terrain fixture removal",
+      "result": "PASS",
+      "evidence": "Selected second terrain output visually contains paving only, with planters, bollards and racks removed."
+    },
+    {
+      "name": "Terrain canvas and depth cutoff",
+      "result": "FAIL",
+      "expected_canvas": [
+        1672,
+        941
+      ],
+      "actual_canvas": [
+        1602,
+        981
+      ],
+      "expected_clear_rows_from": 786,
+      "visible_pixels_below_requested_cutoff": 143562,
+      "evidence": "Generator changed frame size and retained paving past y785; cannot treat as registered terrain_far."
+    },
+    {
+      "name": "Cross-layer composition",
+      "result": "NOT_RUN_SIZE_MISMATCH",
+      "evidence": "New native layers have different dimensions; no resizing or false zero-difference acceptance performed."
+    },
+    {
+      "name": "Local binary versus uploaded Git blob",
+      "result": "PASS",
+      "evidence": "Both create_blob SHA-1 values exactly match locally computed Git blob hashes; branch publication verified separately."
+    },
+    {
+      "name": "Reconstruction regression tests",
+      "result": "PASS",
+      "tests_passed": 5,
+      "evidence": "Each RGBA channel and composites on black, white and blue are compared; tests catch the old RGBA getbbox false negative."
+    }
+  ],
+  "discarded_attempts": [
+    {
+      "role": "architecture correction",
+      "sha256": "ca4b0ca5e4da556d0c63c47625629b101fc654f2fee2e797024a2c155d9d1c45",
+      "width": 1602,
+      "height": 981,
+      "reason": "Changed proportions and framing; not published to the repository."
+    },
+    {
+      "role": "initial far terrain extraction",
+      "sha256": "c38cde6de607a7fde3f824915c857cac9e333f2f6b20ee269443dea8776f88e3",
+      "width": 1672,
+      "height": 941,
+      "reason": "Still contained planters, bollards and racks and exceeded requested depth cutoff; superseded by the cleaner terrain study."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "architecture_v5",
+      "text": "Use case: background-extraction. Asset: architecture-only production layer for the existing Hiellego street scene. Edit the provided NEUTRAL RGBA street master, preserving the original exact 1672 by 941 canvas and every existing building pixel position: do not change perspective, lens, street vanishing point, scale, building silhouettes, window grid or the overhead pale concrete glazed bridge. The reference is already the intended architecture and palette. Extract ONLY all permanent vertical architecture and urban fixtures: brick facades, all roofs, the pale enclosed skybridge with its columns, unlit lamps, wall and empty rectangular stone planters on the left, all stone bollards, empty tree grates/guards and bicycle racks, red street cabinet. Keep their colors neutral and their exact placement. Remove ALL horizontal paved street, cobblestones and sidewalks, setting those pixels to alpha 0; beneath and between isolated bollards/racks/planters there must be transparent ground, not a continuous pavement wedge. Keep already-transparent sky and the open sky above the far street under the bridge fully transparent. The ground converges near (490,666); do not move that convergence. Keep all disconnected small fixtures in place, without cropping the image to their bounds. Reconstruct no new buildings and add no new objects. No foliage, trunks, sky, moon, sun, weather, fog, glow, lit windows, lighting gradients or cast sun shadows. PNG RGBA with real transparency, no white/gray/black backdrop and no checkerboard painted into pixels. Preserve the entire canvas including all transparent margins. Output one full-width architecture cutout image only."
+    },
+    {
+      "role": "rejected_architecture_correction",
+      "text": "Use case: precise-object-edit. Input 1 is the original 1672×941 neutral Hiellego street master and is the absolute camera and canvas reference. Input 2 is the extracted architecture layer and is the edit target. Deliver a corrected ARCHITECTURE-ONLY cutout on an EXACT 1672×941 pixel canvas, matching input 1 edge to edge with no cropping, scaling or reframing. The previous export was one pixel too narrow. Keep all geometry and objects from input 2 where they are; preserve transparent sky and transparent street. Correct ONLY the alpha matte and edge artifacts: every solid interior wall, window, bridge, planter, bollard and cabinet pixel must have alpha 255; only the narrow contour antialiasing may have partial alpha, and removed sky/ground must have alpha 0. No colored red/yellow fringing, ghost pixels, halos, disconnected curb pavement pieces or transparency leaking through solid building surfaces. Retain the metal tree grates and bicycle rack bases as permanent fixtures, retain all empty planters and bollards. No new objects, no ground texture, no sky, no foliage, no moon, no lit windows or glow. Preserve original neutral brick and stone colors. One PNG RGBA 1672×941 with true alpha and full transparent margins. Do not reimagine or relight the architecture."
+    },
+    {
+      "role": "initial_terrain",
+      "text": "Use case: background-extraction. From this exact neutral Hiellego street reference, extract ONLY THE DISTANT GROUND into a separate transparent PNG layer. Preserve the complete original 1672×941 canvas, camera, scale, perspective and exact pixel positions; no zooming, centering, trimming or changing the street. The street vanishing point is around x490,y666. Keep dry neutral gray cobblestones and sidewalks from this point toward the viewer only down to a horizontal boundary at y785. Everything below y785 is fully transparent because the near ground will be another layer. Everything above the ground silhouettes, including every building, bridge, wall, planter, bollard, bicycle rack, tree grate and street cabinet, is fully transparent. Preserve the existing paved surface pattern and color as closely as possible. This is a narrow band of middle-distance paving in the lower part of a mostly transparent full-frame image. No new objects, no foliage, no wetness, reflections, snow, weather, sky, lighting effects or text. True RGBA alpha 0 outside the distant ground, alpha255 inside the solid ground, crisp narrow antialias only at silhouettes. Transparent pixels must be transparent, not black, white, or a checkerboard. Output one full 1672×941 image."
+    },
+    {
+      "role": "selected_terrain_clean_v6",
+      "text": "Use case: precise-object-edit. Edit this extracted paving layer only. It still incorrectly contains stone planters, stone bollards, bicycle racks and metal grates; REMOVE EVERY ONE OF THESE FIXTURES and reconstruct only plain dry pavement beneath them. Keep the original image canvas EXACTLY 1672 pixels wide and 941 pixels high, no reframing, no resizing. Keep the top ground convergence at (490,666). This image must become ONLY A THIN DISTANT TERRAIN BAND: all rows 786 through 940 inclusive are completely empty with alpha 0. The hard bottom edge of the retained paving is the horizontal line y=785, about 83.4% down the canvas. Keep only the existing far road and sidewalks between their original upper outline around y666 and that y785 cutoff. All buildings, fixtures, sky and near paving are absent. Do not move the retained patch toward the center; it stays at the same coordinates in the lower part of a mostly transparent frame. Preserve neutral stone colors and perspective, no cast shadows, no weather, no snow, no vegetation, no glows, no text. True transparent PNG RGBA, solid paving fully opaque, completely transparent elsewhere."
+    }
+  ],
+  "remaining": [
+    "Register all production layers to a single native canvas and verify architectural anchors; adding one transparent column is not sufficient evidence.",
+    "Ensure solid architecture is fully opaque and empty sky/ground is fully clear while preserving contour antialiasing.",
+    "Prepare matching terrain_far.png and terrain_near.png with the correct perspective; the older SVG-derived near terrain remains unapproved.",
+    "Verify all boundaries, fixture coverage and composite at 100 percent, then freeze camera geometry.",
+    "Do not promote these candidates or BASE to DONE before all checks pass."
+  ],
+  "registration_measurements": {
+    "method": "Local zero-mean normalized cross-correlation of arithmetic-mean RGB intensity",
+    "rectangle_format": [
+      "x",
+      "y",
+      "width",
+      "height"
+    ],
+    "candidate_offset_definition": "Candidate patch top-left = source rectangle top-left + (dx,dy)",
+    "search_dx": [
+      -5,
+      5
+    ],
+    "search_dy": [
+      -5,
+      5
+    ],
+    "correlation_decimal_places": 4,
+    "anchors": [
+      {
+        "id": "left_bridge",
+        "source_rectangle": [
+          274,
+          404,
+          33,
+          33
+        ],
+        "best_dx": 0,
+        "best_dy": 0,
+        "correlation": 0.981
+      },
+      {
+        "id": "right_bridge",
+        "source_rectangle": [
+          819,
+          424,
+          33,
+          33
+        ],
+        "best_dx": -1,
+        "best_dy": 0,
+        "correlation": 0.899
+      },
+      {
+        "id": "front_right_window",
+        "source_rectangle": [
+          1384,
+          354,
+          33,
+          33
+        ],
+        "best_dx": -1,
+        "best_dy": 0,
+        "correlation": 0.9558
+      },
+      {
+        "id": "left_upper_windows",
+        "source_rectangle": [
+          204,
+          184,
+          33,
+          33
+        ],
+        "best_dx": 0,
+        "best_dy": 0,
+        "correlation": 0.9907
+      },
+      {
+        "id": "red_mailbox",
+        "source_rectangle": [
+          1524,
+          694,
+          33,
+          33
+        ],
+        "best_dx": -1,
+        "best_dy": 0,
+        "correlation": 0.9389
+      },
+      {
+        "id": "near_planter",
+        "source_rectangle": [
+          134,
+          864,
+          33,
+          33
+        ],
+        "best_dx": 0,
+        "best_dy": 0,
+        "correlation": 0.9849
+      }
+    ]
+  }
+}

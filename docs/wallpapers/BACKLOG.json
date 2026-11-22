@@ -84,22 +84,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "manual-hiellego-base-20261122T153046770Z",
-    "started_at": "2026-11-22T15:30:46.770Z",
-    "heartbeat_at": "2026-11-22T15:30:46.770Z",
-    "expires_at": "2026-11-22T16:15:46.770Z",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ]
-  },
-  "updated_on": "2026-11-22T15:30:46.770Z",
+  "active_run": null,
+  "updated_on": "2026-11-22T15:39:25.319Z",
   "status_counts": {
     "DONE": 22,
     "REVIEW": 0,
-    "REWORK": 1,
+    "REWORK": 2,
     "BLOCKED": 0,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "TODO": 586,
     "N_A": 0
   },
@@ -663,7 +655,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -734,30 +726,166 @@
           "git_blob_sha": "b6fc3e6676e9a63e6d23dae49f7234b46aa013d2",
           "verified_at": "2026-11-22",
           "source": "rasterized from SVG candidate (not direct image_gen output)"
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png",
+          "bytes": 2456243,
+          "sha256": "c489c350dea958cefe8f0a80d22e0b44d0660501f76ad6b085a8f5821f485ac5",
+          "git_blob_sha": "1afea4ec2e302de596af559ca9c83c103ae3b01b",
+          "width": 1671,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 446178,
+          "opaque_pixels": 609,
+          "partial_alpha_pixels": 1125624,
+          "dominant_alpha": 253,
+          "alpha_bbox": [
+            0,
+            0,
+            1671,
+            941
+          ],
+          "canvas_matches_source": false,
+          "media_type": "image/png",
+          "candidate": true,
+          "status": "REWORK",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png",
+          "git_blob_matches_local_bytes": true,
+          "verified_at": "2026-11-22T15:39:25.319Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_base_v5/terrain_clean_native_v6.png",
+          "bytes": 559912,
+          "sha256": "5da8015cf4b456c47113e1a7929340438799b288adc5e74c19b243b57e37be89",
+          "git_blob_sha": "334495baad8d8d489374693bb2192121894bc655",
+          "width": 1602,
+          "height": 981,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1340874,
+          "opaque_pixels": 414,
+          "partial_alpha_pixels": 230274,
+          "dominant_alpha": 0,
+          "alpha_bbox": [
+            0,
+            37,
+            1602,
+            888
+          ],
+          "canvas_matches_source": false,
+          "visible_pixels_below_requested_y785": 143562,
+          "media_type": "image/png",
+          "candidate": true,
+          "status": "REWORK",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_base_v5/terrain_clean_native_v6.png",
+          "git_blob_matches_local_bytes": true,
+          "verified_at": "2026-11-22T15:39:25.319Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_base_v5/qa_report.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_base_v5/qa_report.json",
+          "bytes": 14540,
+          "sha256": "6288fd66d91bc04982c0331374cfbb9b1589bfd1abde2c48588d108da7346ea3",
+          "git_blob_sha": "0806c1579fea2b6b053b4bdfaca14cfb124131be",
+          "media_type": "application/json",
+          "candidate": true,
+          "verified_at": "2026-11-22T15:39:53.294Z"
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
+          "bytes": 4189,
+          "sha256": "b3714673df3a138ccbe7cd6df1798135bdc7226f831efbbf26708728f53ab49a",
+          "git_blob_sha": "b2e9ad4e29ae57eea74d279a0a87f1831ca8b76b",
+          "media_type": "application/json",
+          "candidate": true,
+          "verified_at": "2026-11-22T15:39:53.294Z"
         }
       ],
       "qa": {
-        "status": "PARTIAL",
+        "status": "REWORK",
+        "reviewed_at": "2026-11-22T15:39:25.319Z",
+        "reviewed_by": "visual inspection, native PNG/alpha measurements, independent registration audit and reconstruction regression tests",
+        "report_path": "assets/wallpapers/candidates/hiellego_base_v5/qa_report.json",
         "checks": [
           {
-            "name": "PNG decodes; RGBA; actual dimensions; nonempty transparent pixels",
+            "name": "Source recovered byte-exactly",
             "result": "PASS",
-            "evidence": "CANDIDATES.json and initial RUNS.md; full visual acceptance pending"
+            "evidence": "Local SHA-256 and byte count match the pinned v2 repository source."
           },
           {
-            "name": "Pixel-preserving preliminary road/facade split",
-            "result": "PASS_LOCAL_NOT_DURABLE",
-            "evidence": "sha256 of source 0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65; local 1672x941 PNG triplet; opaque pixel diff bbox=null"
+            "name": "Architecture ground separation",
+            "result": "PASS_WITH_REWORK",
+            "evidence": "Cobblestone street and sidewalks removed; permanent bridge, facades, empty planters, bollards and racks retained. White, black and blue QA composites visually inspected."
           },
           {
-            "name": "Native transparent near-terrain PNG persisted in main, Git tree SHA and size checked",
+            "name": "Open bridge sky transparency",
             "result": "PASS",
-            "evidence": "commit f5f53616a0f6d6ef482476d60c5688e7b786bd5d, 1672x941, 1574569 bytes, blob b6fc3e6676e9a63e6d23dae49f7234b46aa013d2; SHA256 912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297; PNG indexed+tRNS, 1335910 fully transparent pixels"
+            "evidence": "Inspected 90x50 interior opening sample has alpha 0 throughout."
+          },
+          {
+            "name": "Architecture canvas",
+            "result": "FAIL",
+            "expected": [
+              1672,
+              941
+            ],
+            "actual": [
+              1671,
+              941
+            ]
+          },
+          {
+            "name": "Architecture pixel registration",
+            "result": "FAIL",
+            "evidence": "Six local normalized-correlation anchor comparisons: left facade/bridge/planter dx=0,dy=0; right bridge/window/cabinet dx=-1,dy=0; correlations 0.899–0.991. Pattern is consistent with width rescaling, not just missing transparent padding."
+          },
+          {
+            "name": "Architecture opacity",
+            "result": "FAIL",
+            "evidence": "Dominant surface alpha=253; only 609 pixels are fully opaque. A 65,000-pixel empty street sample contains 1,044 residual alpha=1 pixels; a 91,200-pixel sky sample contains 507."
+          },
+          {
+            "name": "Terrain fixture removal",
+            "result": "PASS",
+            "evidence": "Selected second terrain output visually contains paving only, with planters, bollards and racks removed."
+          },
+          {
+            "name": "Terrain canvas and depth cutoff",
+            "result": "FAIL",
+            "expected_canvas": [
+              1672,
+              941
+            ],
+            "actual_canvas": [
+              1602,
+              981
+            ],
+            "expected_clear_rows_from": 786,
+            "visible_pixels_below_requested_cutoff": 143562,
+            "evidence": "Generator changed frame size and retained paving past y785; cannot treat as registered terrain_far."
+          },
+          {
+            "name": "Cross-layer composition",
+            "result": "NOT_RUN_SIZE_MISMATCH",
+            "evidence": "New native layers have different dimensions; no resizing or false zero-difference acceptance performed."
+          },
+          {
+            "name": "Local binary versus uploaded Git blob",
+            "result": "PASS",
+            "evidence": "Both create_blob SHA-1 values exactly match locally computed Git blob hashes; branch publication verified separately."
+          },
+          {
+            "name": "Reconstruction regression tests",
+            "result": "PASS",
+            "tests_passed": 5,
+            "evidence": "Each RGBA channel and composites on black, white and blue are compared; tests catch the old RGBA getbbox false negative."
           }
         ],
-        "reviewed_at": "2026-11-22T03:05:23.085Z",
-        "reviewed_by": null,
-        "notes": "Silhouette v3 (1672x941) from image_gen contour; byte-exact GitHub readback and visual alpha check. Not architecture texture; terrain_far / terrain_near / architecture master missing, no geometry lock. BASE remains REWORK. | Local image_gen candidate 1672x941 /mnt/data/wide_clean_cutout_architectural_scene_on_a_transp.png (sha256 e9abbff735fda4639c51bc501d164b5ca5f62edb28759f973bf99d42c7765c65) is not durable on GitHub and requires review, native geometry match, separate terrain. No DONE. | 2026-11-22: near terrain raster persisted. Architecture.png, terrain_far.png, base_manifest.json and cross-layer registered visual QA still missing. Previously attempted GitHub Actions failed. New image_gen ground study produced separately but published PNG derives from existing SVG."
+        "notes": "The earlier preliminary split zero-difference check is invalidated by its RGBA getbbox bug. Five regression tests now pass. New image_gen candidates are durable but fail canvas/alpha/registration gates; do not mark DONE."
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -767,21 +895,14 @@
         "Review 2026-11-22: flattened street pavement and furniture baked into architecture; must separate layers before BASE DONE.",
         "2026-11-22: techniczna wersja SVG suchego bruku (17+ rzędów, transparentne tło, wspólne 1672x941) zapisana i odczytana z repo; nie zastępuje obowiązkowego terrain_near.png. Binarny zapis PNG nadal zablokowany, etap BLOCKED.",
         "2026-11-22 next step: wrote reproducible Pillow split script and Actions workflow; three native 1672x941 candidate PNGs tested locally with identical full-image reassembly. Upload of PNGs via Actions awaits verification; keep task BLOCKED/REWORK, do not mark DONE.",
-        "Przebieg 2026-11-22: GitHub Actions Hiellego workflow run 45031912667 completed failure (job 137237139775 had no recorded steps; logs unavailable 404), so PNG generated locally were NOT written into repo. Workflow and source Python saved, but transfer remains BLOCKED."
+        "Przebieg 2026-11-22: GitHub Actions Hiellego workflow run 45031912667 completed failure (job 137237139775 had no recorded steps; logs unavailable 404), so PNG generated locally were NOT written into repo. Workflow and source Python saved, but transfer remains BLOCKED.",
+        "2026-11-22 manual continuation: exact neutral v2 source recovered from libfile_852093843bc081918d47774e4568b508; SHA-256 verified. Two selected native image_gen candidates and a partial base_manifest saved. See hiellego_base_v5/qa_report.json. Previous temporary upload blocker is resolved; remaining problems are image geometry/alpha, not access."
       ],
       "attempts": 3,
-      "updated_at": "2026-11-22T15:30:46.770Z",
+      "updated_at": "2026-11-22T15:39:25.319Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": {
-        "run_id": "manual-hiellego-base-20261122T153046770Z",
-        "started_at": "2026-11-22T15:30:46.770Z",
-        "heartbeat_at": "2026-11-22T15:30:46.770Z",
-        "expires_at": "2026-11-22T16:15:46.770Z",
-        "task_ids": [
-          "zyrardow-hiellego:BASE"
-        ]
-      }
+      "lease": null
     },
     {
       "id": "zyrardow-hiellego:DEPTH",

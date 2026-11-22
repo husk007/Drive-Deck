@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-22",
+  "updated_on": "2026-11-22T15:39:25.319Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -353,6 +353,83 @@
       "raster_png_sha256": "912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297",
       "raster_png_blob_sha": "b6fc3e6676e9a63e6d23dae49f7234b46aa013d2",
       "raster_png_bytes": 1574569
+    },
+    {
+      "id": "zyrardow_hiellego_architecture_native_v5",
+      "task_id": "zyrardow-hiellego:BASE",
+      "repo_path": "assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png",
+      "status": "REWORK",
+      "bytes": 2456243,
+      "sha256": "c489c350dea958cefe8f0a80d22e0b44d0660501f76ad6b085a8f5821f485ac5",
+      "git_blob_sha": "1afea4ec2e302de596af559ca9c83c103ae3b01b",
+      "width": 1671,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 446178,
+      "opaque_pixels": 609,
+      "partial_alpha_pixels": 1125624,
+      "dominant_alpha": 253,
+      "alpha_bbox": [
+        0,
+        0,
+        1671,
+        941
+      ],
+      "canvas_matches_source": false,
+      "generated_on": "2026-11-22T15:39:25.319Z",
+      "generation_tool": "image_gen",
+      "prompt": "Use case: background-extraction. Asset: architecture-only production layer for the existing Hiellego street scene. Edit the provided NEUTRAL RGBA street master, preserving the original exact 1672 by 941 canvas and every existing building pixel position: do not change perspective, lens, street vanishing point, scale, building silhouettes, window grid or the overhead pale concrete glazed bridge. The reference is already the intended architecture and palette. Extract ONLY all permanent vertical architecture and urban fixtures: brick facades, all roofs, the pale enclosed skybridge with its columns, unlit lamps, wall and empty rectangular stone planters on the left, all stone bollards, empty tree grates/guards and bicycle racks, red street cabinet. Keep their colors neutral and their exact placement. Remove ALL horizontal paved street, cobblestones and sidewalks, setting those pixels to alpha 0; beneath and between isolated bollards/racks/planters there must be transparent ground, not a continuous pavement wedge. Keep already-transparent sky and the open sky above the far street under the bridge fully transparent. The ground converges near (490,666); do not move that convergence. Keep all disconnected small fixtures in place, without cropping the image to their bounds. Reconstruct no new buildings and add no new objects. No foliage, trunks, sky, moon, sun, weather, fog, glow, lit windows, lighting gradients or cast sun shadows. PNG RGBA with real transparency, no white/gray/black backdrop and no checkerboard painted into pixels. Preserve the entire canvas including all transparent margins. Output one full-width architecture cutout image only.",
+      "notes": "Actual image_gen architecture-only output. Preserved native 1671x941; width differs from source1672 and right anchors shift1px. Surface alpha253 and trace empty-pixel alpha1 require correction. Do not promote.",
+      "qa_report": "assets/wallpapers/candidates/hiellego_base_v5/qa_report.json",
+      "qa": {
+        "file_readable": true,
+        "alpha_present": true,
+        "visual_edges_verified": true,
+        "geometry_registered": false,
+        "composite_verified": false,
+        "durable_git_blob_verified": true
+      }
+    },
+    {
+      "id": "zyrardow_hiellego_terrain_clean_native_v6",
+      "task_id": "zyrardow-hiellego:BASE",
+      "repo_path": "assets/wallpapers/candidates/hiellego_base_v5/terrain_clean_native_v6.png",
+      "status": "REWORK",
+      "bytes": 559912,
+      "sha256": "5da8015cf4b456c47113e1a7929340438799b288adc5e74c19b243b57e37be89",
+      "git_blob_sha": "334495baad8d8d489374693bb2192121894bc655",
+      "width": 1602,
+      "height": 981,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1340874,
+      "opaque_pixels": 414,
+      "partial_alpha_pixels": 230274,
+      "dominant_alpha": 0,
+      "alpha_bbox": [
+        0,
+        37,
+        1602,
+        888
+      ],
+      "canvas_matches_source": false,
+      "visible_pixels_below_requested_y785": 143562,
+      "generated_on": "2026-11-22T15:39:25.319Z",
+      "generation_tool": "image_gen",
+      "prompt": "Use case: precise-object-edit. Edit this extracted paving layer only. It still incorrectly contains stone planters, stone bollards, bicycle racks and metal grates; REMOVE EVERY ONE OF THESE FIXTURES and reconstruct only plain dry pavement beneath them. Keep the original image canvas EXACTLY 1672 pixels wide and 941 pixels high, no reframing, no resizing. Keep the top ground convergence at (490,666). This image must become ONLY A THIN DISTANT TERRAIN BAND: all rows 786 through 940 inclusive are completely empty with alpha 0. The hard bottom edge of the retained paving is the horizontal line y=785, about 83.4% down the canvas. Keep only the existing far road and sidewalks between their original upper outline around y666 and that y785 cutoff. All buildings, fixtures, sky and near paving are absent. Do not move the retained patch toward the center; it stays at the same coordinates in the lower part of a mostly transparent frame. Preserve neutral stone colors and perspective, no cast shadows, no weather, no snow, no vegetation, no glows, no text. True transparent PNG RGBA, solid paving fully opaque, completely transparent elsewhere.",
+      "notes": "Actual image_gen paving-only output. Furniture removed, but 1602x981 canvas and y785 cutoff do not match source. Candidate study, not terrain_far master.",
+      "qa_report": "assets/wallpapers/candidates/hiellego_base_v5/qa_report.json",
+      "qa": {
+        "file_readable": true,
+        "alpha_present": true,
+        "visual_edges_verified": true,
+        "geometry_registered": false,
+        "composite_verified": false,
+        "durable_git_blob_verified": true
+      }
     }
   ]
 }

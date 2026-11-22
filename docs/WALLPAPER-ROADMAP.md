@@ -1,5 +1,12 @@
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
+## Przebieg 22.11.2026 — wydzielona architektura i podłoże Hiellego
+
+- Zapisano dwa **rzeczywiste obrazy image_gen**: [architekturę V5](../assets/wallpapers/candidates/hiellego_base_v5/architecture_native_v5.png) i [oczyszczone podłoże V6](../assets/wallpapers/candidates/hiellego_base_v5/terrain_clean_native_v6.png), bez zastępowania ich proceduralną grafiką. Pełne pomiary, prompty i wady: [raport QA](../assets/wallpapers/candidates/hiellego_base_v5/qa_report.json).
+- `zyrardow-hiellego:BASE` pozostaje **REWORK**. Architektura ma 1671×941 zamiast 1672×941 i lekko przepuszcza tło; podłoże ma 1602×981 i nieprawidłowy podział głębi. Zapisano [manifest z bieżącymi brakami](../assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json); geometria nie jest zamrożona.
+- Naprawiono kontrolę rekonstrukcji, która mogła ukryć różnicę RGB przy zerowej różnicy alfa; **5 testów regresji PASS**. Wcześniejsza deklaracja „różnica 0” z wadliwego testu nie potwierdza złożenia.
+- Stan: **22 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 586 TODO**, QA scen **0/49**. Następny: dopasowanie płótna, alfa i podłoża do jednego mastera oraz rzeczywiste złożenie. Harmonogram aktywny.
+
 ## Przebieg 22.11.2026 — binarny PNG Hiellego zapisany
 
 - Przywrócono zapis plików PNG do `main` za pomocą GitHub Git Data API (blob + drzewo + commit bez force). Nowy plik: [`terrain_near.png`](../assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png), 1672×941, 1 574 569 B, indexed 8-bit PNG z prawdziwą przezroczystością (1 335 910 przezroczystych pikseli), SHA-256 `912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297`. Odtworzono i rasteryzowano istniejący wektorowy kandydat suchego bruku. Repo potwierdza blob `b6fc3e6676e9a63e6d23dae49f7234b46aa013d2` o zgodnym rozmiarze.
@@ -31,7 +38,7 @@ Każda scena będzie zestawem dopasowanych warstw, z których później da się 
 
 Ta mapa dotyczy **materiałów graficznych, referencji, masek, podglądów i pakietów**. Nie oznacza wykonania silnika tapet, działającej animacji, integracji Android Auto, pobierania pogody, obliczeń astronomicznych ani przełączania scen według GPS. Te mechanizmy pozostają następnym etapem projektu.
 
-Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Zapisano 7 kandydatów graficznych; 6 powiązano z etapami, a drzewo pozostaje nieprzypisane. Aktualny stan kanoniczny widoczny w sekcji 10 i BACKLOG.json. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
+Źródłem stanu wykonania jest [`BACKLOG.json`](wallpapers/BACKLOG.json), a szczegóły materiałów opisuje [`LAYERED-WALLPAPERS.md`](LAYERED-WALLPAPERS.md). Utworzenie tego planu nie oznacza ukończenia zadań graficznych. Kolejka zawiera **610 etapów**. Indeks CANDIDATES.json zawiera bieżące kandydatury, ich źródła i wyniki kontroli. Aktualny stan kanoniczny widoczny w sekcji 10 i BACKLOG.json. Wcześniejsze zaakceptowanie wyglądu płaskiej tapety nie zastępuje kontroli warstw.
 
 ## 2. Zakres zamknięty i kolejność
 
@@ -54,8 +61,8 @@ Kolejność wyboru pracy: **Hiellego → kościół → materiały wspólne → 
 
 | Kolejność | Grupa | Miasto / region | Motyw |
 |---:|---|---|---|
-| 1 | PILOT | Żyrardów — Hiellego | Ceglana ulica i jasny przeszklony łącznik nad ulicą, według zdjęć użytkownika |
-| 2 | PILOT | Żyrardów — kościół | Kościół Matki Bożej Pocieszenia, rzeczywista dwuwieżowa fasada |
+| 1 | PILOT | Żyrardów — Hiellego | 1/12 | BASE REWORK: nowe PNG architektury/podłoża i manifest braków; dopasowanie płótna/alfa oczekuje |
+| 2 | PILOT | Żyrardów — kościół | 1/12 | REF DONE; BASE TODO |
 | 3 | P0 | Warszawa | PKiN z Parku Świętokrzyskiego |
 | 4 | P0 | Kraków | Sukiennice z płyty Rynku Głównego |
 | 5 | P0 | Gdańsk | Żuraw oglądany przez Motławę |
@@ -273,7 +280,7 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po kolejnym przebiegu (22.11.2026): **21 DONE · 1 REVIEW · 2 REWORK · 586 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 2026-11-22T15:39:25.319Z: **22 DONE · 0 REVIEW · 2 REWORK · 586 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
