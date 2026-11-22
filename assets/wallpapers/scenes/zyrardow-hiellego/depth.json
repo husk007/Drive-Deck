@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "scene_id": "zyrardow-hiellego",
+  "stage": "DEPTH",
+  "status": "DONE",
+  "completed_at": "2026-11-22T16:12:10.421Z",
+  "run_id": "hourly-depth-20261122T160654Z",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "bit_depth": 8,
+    "pixel_format": "PNG RGBA",
+    "alpha_mode": "straight",
+    "frozen": true
+  },
+  "base_master": {
+    "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+    "sha256": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
+    "version": "hiellego-base-v7",
+    "rgb_transform": "identity"
+  },
+  "role_source": {
+    "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
+    "sha256": "aeb83e2d1b0a4f954a9526dbce747760ea0113babb7f896333879305741637ee",
+    "git_blob_sha": "b8cc708926f3ae77ce7ad4ec339c2ec1f8868c62",
+    "encoding": "RGBA semantic ownership map",
+    "colors_rgba": {
+      "terrain_far": [
+        33,
+        196,
+        226,
+        255
+      ],
+      "architecture": [
+        174,
+        104,
+        221,
+        255
+      ],
+      "terrain_near": [
+        255,
+        166,
+        64,
+        255
+      ],
+      "unassigned": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "method": "Deterministic pixel-registered mask export from the previously approved image_gen BASE v7 geometry; each PNG generated independently for one semantic role. No repaint or resize; transparent pixels RGBA=0, opaque pixels RGBA=255. Binary occlusion masks are deliberately hard matte; final rendering must combine them with the original BASE alpha at anti-aliased edges.",
+  "mask_semantics": "255 = current depth class occludes effects behind it, 0 = no occluder; use as matte/coverage, not as standalone finished scenery",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png",
+      "role": "terrain_far",
+      "bytes": 58937,
+      "sha256": "f6ff24efa066944d9a8088225e33e858ea5a02142a3a1fe9ab28a69fc2a7744e",
+      "git_blob_sha": "fd9db419aca7d895daf4cb5a191bbe8833d3ee48",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_pixels": 66340,
+      "transparent_pixels": 1507012,
+      "partial_alpha_pixels": 0,
+      "alpha_bbox": [
+        200,
+        651,
+        1631,
+        785
+      ]
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png",
+      "role": "architecture",
+      "bytes": 67698,
+      "sha256": "2bb84b8622521af25fa2c2e3b8082575c87478e7106f62b26f49fcbcd3754eba",
+      "git_blob_sha": "fbd38adc28ca5167618291f107d6ea37fa6e8e24",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_pixels": 1088653,
+      "transparent_pixels": 484699,
+      "partial_alpha_pixels": 0,
+      "alpha_bbox": [
+        0,
+        0,
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png",
+      "role": "terrain_near",
+      "bytes": 57633,
+      "sha256": "2d98b76632625053b9fd2971bc73688bd318a01935da20fcaefa9f915d2a97ac",
+      "git_blob_sha": "af0f6f8fd44c0d7d66cfc4aae357bc0931ebee17",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "opaque_pixels": 198572,
+      "transparent_pixels": 1374780,
+      "partial_alpha_pixels": 0,
+      "alpha_bbox": [
+        82,
+        785,
+        1672,
+        941
+      ]
+    }
+  ],
+  "base_order": [
+    "terrain_far.png",
+    "terrain_near.png",
+    "architecture.png"
+  ],
+  "depth_roles": {
+    "back": "terrain_far.png",
+    "main": "architecture.png",
+    "front": "terrain_near.png"
+  },
+  "occlusion_rules": {
+    "far_fog": "Fog behind main architecture and foreground terrain must be clipped by occlusion_main / occlusion_front",
+    "near_fog": "Fog may cover the scene but must not fill fully transparent sky holes in the opaque-layer mattes",
+    "rain_snow_hail": "Separate far and near particle passes; geometry shadows and masking from the corresponding depth classes",
+    "priority": "Depth class masks are non-overlapping by construction; final BASE rendering order remains base_order",
+    "antialiasing": "Multiply hard depth mattes with the related original BASE layer alpha when the final effect compositor is implemented; masks do not replace original layer edges"
+  },
+  "qa": {
+    "status": "PASS",
+    "manual_visual": "PASS: all three actual saved masks viewed separately after remote readback; silhouettes, sky gaps, passage and street contacts visually matched frozen ownership map",
+    "expected_canvas": [
+      1672,
+      941
+    ],
+    "actual_canvas_each": [
+      1672,
+      941
+    ],
+    "alpha_type": "RGBA8, 0 or 255 with true transparency",
+    "role_pixel_counts": {
+      "terrain_far": 66340,
+      "architecture": 1088653,
+      "terrain_near": 198572,
+      "transparent_sky": 219787
+    },
+    "union_opaque": 1353565,
+    "overlapping_opaque_pixels": 0,
+    "unassigned_visible_role_pixels": 0,
+    "missing_or_extra_role_pixels": 0,
+    "reconstruction": "PASS: per-pixel union and exclusive classes exactly reproduce approved 4-color base_roles.png semantic map",
+    "remote_sha256_readback": "PASS: all 3 GitHub files fetched, binary SHA-256 matched authoring bytes, PNG signature/IHDR 1672x941 RGBA8 verified",
+    "warnings": [
+      "This validates DEPTH semantic masks only; full artwork QA remains pending until vegetation/light/weather compositing.",
+      "Rejected unregistered image_gen visual experiments in this run have no production artifact and were not substituted for these precise masks."
+    ]
+  },
+  "asset_commit": "4ff40a1e21009e923ed977e3fbd5b81a1fd5cd21"
+}

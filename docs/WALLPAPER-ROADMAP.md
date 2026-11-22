@@ -1,5 +1,12 @@
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
+## Przebieg 22.11.2026 — zatwierdzone maski DEPTH Hiellego
+
+- **DONE `zyrardow-hiellego:DEPTH`**: zapisano trzy rzeczywiste, odrębne pliki **PNG RGBA 1672×941** o prawdziwej przezroczystości: [back](../assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png), [main](../assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png), [front](../assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png). [Mapa i raport QA](../assets/wallpapers/scenes/zyrardow-hiellego/depth.json).
+- Maski są **deterministycznie wyprowadzone z zaakceptowanego materiału image_gen BASE v7** i jego mapy klas, a nie niezależnie wygenerowanymi wariantami kadru. Dokładnie pokrywają trzy role geometrii: 66 340 + 1 088 653 + 198 572 = **1 353 565** pikseli. Nakładanie = 0, luki = 0, obce piksele = 0. Granice w całym płótnie i w prześwicie nad ulicą obejrzano; późniejszy silnik ma używać oryginalnej antyaliasowanej alfy BASE na krawędziach.
+- [Commit plików](https://github.com/husk007/AA-launcher-/commit/4ff40a1e21009e923ed977e3fbd5b81a1fd5cd21). Po pobraniu trzech PNG z `main` potwierdzono ich SHA-256, rzeczywiste wymiary, 8-bitowy format RGBA i prawidłową sygnaturę. Eksperymentalny obraz `image_gen` z drzewami nie został zatwierdzony (brak przezroczystości i zgodności kadru); nie użyto go jako maski ani nie doliczono do postępu.
+- **Stan: 24 DONE / 0 REVIEW / 1 REWORK / 0 BLOCKED / 585 TODO**, Hiellego **3/12**, końcowe QA scen **0/49**. Następny: **`zyrardow-hiellego:TRUNKS`**, z oddzieleniem stałych pni od koron sezonowych. Harmonogram pozostaje aktywny.
+
 ## Przebieg 22.11.2026 — BASE Hiellego zatwierdzone
 
 - **DONE `zyrardow-hiellego:BASE`**. Zapisano trzy dopasowane warstwy PNG RGBA: [architektura](../assets/wallpapers/scenes/zyrardow-hiellego/architecture.png), [daleki teren](../assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png) i [bliski teren](../assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png), wszystkie w natywnym płótnie **1672×941**. Szczegóły: [manifest](../assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json), [raport QA](../assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json).
@@ -289,11 +296,11 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 2026-11-22T15:56:51.577Z: **23 DONE · 0 REVIEW · 1 REWORK · 586 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po przebiegu 2026-11-22T16:12:10.421Z: **24 DONE · 0 REVIEW · 1 REWORK · 585 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
-| Żyrardów — Hiellego | 2/12 | REF i BASE DONE; DEPTH TODO |
+| Żyrardów — Hiellego | 3/12 | REF, BASE i DEPTH DONE; TRUNKS TODO |
 | Żyrardów — kościół | 1/12 | REF DONE, BASE TODO |
 | Warszawa | 0/12 | REF TODO, BASE REWORK |
 | Kraków | 0/12 | REF TODO, BASE TODO |

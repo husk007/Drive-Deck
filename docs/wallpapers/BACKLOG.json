@@ -84,23 +84,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "hourly-depth-20261122T160654Z",
-    "selected_task_ids": [
-      "zyrardow-hiellego:DEPTH"
-    ],
-    "started_at": "2026-11-22T16:06:54.766Z",
-    "heartbeat_at": "2026-11-22T16:06:54.766Z",
-    "expires_at": "2026-11-22T16:51:54.766Z",
-    "owner": "automation runtime"
-  },
-  "updated_on": "2026-11-22T16:06:54.766Z",
+  "active_run": null,
+  "updated_on": "2026-11-22T16:12:10.421Z",
   "status_counts": {
-    "DONE": 23,
+    "DONE": 24,
     "REVIEW": 0,
     "REWORK": 1,
     "BLOCKED": 0,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "TODO": 585,
     "N_A": 0
   },
@@ -1149,7 +1140,7 @@
       "id": "zyrardow-hiellego:DEPTH",
       "scene_id": "zyrardow-hiellego",
       "stage": "DEPTH",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "zyrardow-hiellego:BASE"
       ],
@@ -1159,12 +1150,121 @@
         "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png",
         "assets/wallpapers/scenes/zyrardow-hiellego/depth.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png",
+          "sha256": "f6ff24efa066944d9a8088225e33e858ea5a02142a3a1fe9ab28a69fc2a7744e",
+          "bytes": 58937,
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "opaque_pixels": 66340,
+          "transparent_pixels": 1507012,
+          "alpha_bbox": [
+            200,
+            651,
+            1631,
+            785
+          ],
+          "git_blob_sha": "fd9db419aca7d895daf4cb5a191bbe8833d3ee48",
+          "verified_at": "2026-11-22T16:12:10.421Z",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png",
+          "sha256": "2bb84b8622521af25fa2c2e3b8082575c87478e7106f62b26f49fcbcd3754eba",
+          "bytes": 67698,
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "opaque_pixels": 1088653,
+          "transparent_pixels": 484699,
+          "alpha_bbox": [
+            0,
+            0,
+            1672,
+            941
+          ],
+          "git_blob_sha": "fbd38adc28ca5167618291f107d6ea37fa6e8e24",
+          "verified_at": "2026-11-22T16:12:10.421Z",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png",
+          "sha256": "2d98b76632625053b9fd2971bc73688bd318a01935da20fcaefa9f915d2a97ac",
+          "bytes": 57633,
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "opaque_pixels": 198572,
+          "transparent_pixels": 1374780,
+          "alpha_bbox": [
+            82,
+            785,
+            1672,
+            941
+          ],
+          "git_blob_sha": "af0f6f8fd44c0d7d66cfc4aae357bc0931ebee17",
+          "verified_at": "2026-11-22T16:12:10.421Z",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/depth.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/depth.json",
+          "bytes": 5897,
+          "sha256": "577f77a7cff5bcfc6225c6803fd0fcdc02290f360e25b19f75c834091558a7aa",
+          "media_type": "application/json",
+          "verified_at": "2026-11-22T16:12:10.421Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T16:12:10.421Z",
+        "reviewed_by": "pixel-exact role-map segmentation, visual inspection after GitHub re-read, SHA-256 and geometry/integrity checks",
+        "checks": [
+          {
+            "name": "All three layer mattes actual RGBA8 native 1672x941, true alpha, GitHub readback and SHA-256",
+            "result": "PASS"
+          },
+          {
+            "name": "One-to-one exclusive pixels against approved BASE role map; no overlap/gaps",
+            "result": "PASS",
+            "error_pixels": 0
+          },
+          {
+            "name": "Sky opening, upper passage, road split and foreground contacts; visual inspection",
+            "result": "PASS"
+          },
+          {
+            "name": "Composition of three masks recovers classified source ownership",
+            "result": "PASS",
+            "error_pixels": 0
+          }
+        ],
+        "details_path": "assets/wallpapers/scenes/zyrardow-hiellego/depth.json",
+        "notes": "Hard semantic mattes; original anti-aliased BASE texture alphas remain authoritative in later compositor. Does not claim entire scene QA."
+      },
       "notes": [],
       "queue_order": 3,
-      "updated_at": "2026-11-22T16:06:54.766Z",
-      "attempts": 1
+      "updated_at": "2026-11-22T16:12:10.421Z",
+      "attempts": 1,
+      "completed_at": "2026-11-22T16:12:10.421Z"
     },
     {
       "id": "zyrardow-hiellego:TRUNKS",
