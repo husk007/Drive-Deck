@@ -85,7 +85,7 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T20:26:12Z",
+  "updated_on": "2026-11-22T21:06:58.475Z",
   "status_counts": {
     "TODO": 584,
     "IN_PROGRESS": 0,
@@ -1434,12 +1434,68 @@
           "base_master_version": "hiellego-base-v7",
           "verified_at": "2026-11-22T19:05:00Z",
           "notes": "Color-textured registration candidate, not production RGBA8; 16-color transparency palette; full BASE compositing and antialias QA not completed."
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_back_rgba8_v5.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_trunks_v5/trunks_back_rgba8_v5.png",
+          "bytes": 30005,
+          "sha256": "ba073103680d58b1e61a3f3ca9b1660ca41af89fca62d1422ef49fef33a0953b",
+          "git_blob_sha": "2e78bd7e94b494af37cfed35102e3867a4f2d758",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA8",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "alpha_bbox": [
+            376,
+            671,
+            478,
+            834
+          ],
+          "transparent_pixels": 1568473,
+          "partial_alpha_pixels": 4546,
+          "opaque_pixels": 333,
+          "candidate": true,
+          "source_generator": "image_gen",
+          "generation_id": "65398a7a-bf2a-417e-ad96-fd18a7acfca6",
+          "verified_at": "2026-11-22T21:06:58.475Z",
+          "run_id": "hourly-hiellego-trunks-v5-20261122T210658475Z",
+          "notes": "new full-color RGBA8 tree; scene composite not yet passed"
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_front_rgba8_v5.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_trunks_v5/trunks_front_rgba8_v5.png",
+          "bytes": 55867,
+          "sha256": "dcf0611d233cae78127032b7fe1df954b7aa9ff77bff238f882f3b09b7f1000d",
+          "git_blob_sha": "4120032399859fbbce9eb5c7176501cad22bc1af",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA8",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "alpha_bbox": [
+            228,
+            674,
+            373,
+            864
+          ],
+          "transparent_pixels": 1562560,
+          "partial_alpha_pixels": 9756,
+          "opaque_pixels": 1036,
+          "candidate": true,
+          "source_generator": "image_gen",
+          "generation_id": "3c347e45-7dd4-440c-80da-75bde9b3d518",
+          "verified_at": "2026-11-22T21:06:58.475Z",
+          "run_id": "hourly-hiellego-trunks-v5-20261122T210658475Z",
+          "notes": "new full-color RGBA8 tree; scene composite not yet passed"
         }
       ],
       "qa": {
         "status": "FAIL",
-        "reviewed_at": "2026-11-22T20:26:12Z",
-        "reviewed_by": "GitHub binary candidate read and native PNG RGBA8 lossless conversion; encoded/decoded roundtrip",
+        "reviewed_at": "2026-11-22T21:06:58.475Z",
+        "reviewed_by": "local color/alpha QA and visual background contrast, excluding BASE scene overlay",
         "checks": [
           {
             "name": "Independent original image generation",
@@ -1484,20 +1540,31 @@
           {
             "name": "v4 remote bytes, full PNG IHDR RGBA8, SHA-256 and visual raster readback",
             "result": "PASS: both exact remote SHA-256 match; both 1672x941 8-bit RGBA PNGs opened"
+          },
+          {
+            "name": "v5 full-color native 1672x941 RGBA8 and actual tree sources",
+            "result": "PASS",
+            "evidence": "two independent image_gen sources, 2329/6288 actual visible RGB colors, SHA-256 in qa_v5.json"
+          },
+          {
+            "name": "v5 BASE v7 exact composite",
+            "result": "PENDING",
+            "evidence": "requires actual BASE pixel comparison, not just documented coordinates"
           }
         ],
-        "notes": "RGBA8 encoding now exists in candidate form only. Original palette quality, exact planter contact and pixel composite remain unapproved. Do not mark DONE. GitHub readback verified and source candidate raster inspected; geometry and color fidelity still fail production."
+        "notes": "Two true-color RGBA8 candidates uploaded; still REWORK until exact BASE overlap/edge QA and all three production outputs."
       },
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
         "2026-11-22T17:09:59.918Z: Two genuine image_gen tree cutouts, individually generated and exported onto 1672x941 canvas, recorded as Git-hosted candidate previews, not production. Needs proper source master overlay and full-resolution RGBA before DONE.",
         "2026-11-22T18:14:03.730Z: Two new image_gen-derived true-transparent registration silhouettes saved for Hiellego back/front, but these have flat geometry-only 1-bit alpha. Full production RGBA texture and actual BASE overlay remain incomplete; GH Actions review run failed before steps. Marked REWORK, never DONE.",
         "2026-11-22T19:05:00Z: Two independently generated genuine trees color version v3, native 1672x941 PNG palette+tRNS; compositing and production RGBA8 pending; remains REWORK.",
-        "2026-11-22T20:26:12Z: Dwa rzeczywiste pliki kandydujace v4 zapisane w natywnym 1672x941, PNG RGBA8 (z paletowych obrazow image_gen v3); konwersja bezstratna 0 zmienionych kanalow po dekodowaniu. UWAGA: 16 kolorow zrodla nie da sie odzyskac przez samo przepisanie formatu, a kotwice/kompozycja BASE v7 nadal niezatwierdzone. Status REWORK."
+        "2026-11-22T20:26:12Z: Dwa rzeczywiste pliki kandydujace v4 zapisane w natywnym 1672x941, PNG RGBA8 (z paletowych obrazow image_gen v3); konwersja bezstratna 0 zmienionych kanalow po dekodowaniu. UWAGA: 16 kolorow zrodla nie da sie odzyskac przez samo przepisanie formatu, a kotwice/kompozycja BASE v7 nadal niezatwierdzone. Status REWORK.",
+        "2026-11-22T21:06:58.475Z: V5 fresh image_gen color RGBA8 candidates with real alpha, but BASE-v7 composite pending; REWORK retained."
       ],
       "queue_order": 4,
-      "attempts": 4,
-      "updated_at": "2026-11-22T20:26:12Z",
+      "attempts": 5,
+      "updated_at": "2026-11-22T21:06:58.475Z",
       "lease": null,
       "blocked_reason": null
     },

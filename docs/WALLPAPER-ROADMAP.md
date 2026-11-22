@@ -1,3 +1,11 @@
+## Przebieg 22.11.2026 — Hiellego TRUNKS: pełnokolorowe drzewa RGBA8 v5 (kandydaci, REWORK)
+
+- Wygenerowano dwa niezależne nowe obrazy image_gen i zapisano rzeczywiste pliki PNG RGBA8 1672×941:
+  [drzewo tylne](../assets/wallpapers/candidates/hiellego_trunks_v5/trunks_back_rgba8_v5.png) i [drzewo przednie](../assets/wallpapers/candidates/hiellego_trunks_v5/trunks_front_rgba8_v5.png).
+- QA: rzeczywista przezroczystość 0–255, 2329 i 6288 różnych kolorów RGB, sumy SHA-256 i Git blob, podglądy na białym/czarnym/ceglanym tle. Szczegóły: [raport v5](../assets/wallpapers/candidates/hiellego_trunks_v5/qa_v5.json), [kotwice robocze](../assets/wallpapers/candidates/hiellego_trunks_v5/vegetation_anchors_review_v5.json).
+- Kotwice 427,834 i 300,864 wymagają fizycznej kontroli z kompozycją BASE v7; nie zaliczono dopasowania ani produkcyjnych wyjść. TRUNKS pozostaje REWORK, bez fałszywego DONE.
+- Stan 610 rekordów: **24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO**. Następnie dokładne złożenie z BASE v7, ocena prześwitów, krawędzi, a później produkcyjne trunks_back.png, trunks_front.png i vegetation_anchors.json.
+
 ## Przebieg 22.11.2026 — Hiellego TRUNKS: natywne RGBA8 v4 (kandydaci)
 
 - Utworzono dwie rzeczywiste grafiki PNG RGBA8 z materiałów image_gen v3: [back](../assets/wallpapers/candidates/hiellego_trunks_v4/trunks_back_rgba8_v4.png) i [front](../assets/wallpapers/candidates/hiellego_trunks_v4/trunks_front_rgba8_v4.png), oba 1672×941. Kodowanie i dekodowanie daje zero różnic pikselowych RGBA w stosunku do kandydatów v3. [Wyniki i sumy SHA-256](../assets/wallpapers/candidates/hiellego_trunks_v4/qa_v4.json).

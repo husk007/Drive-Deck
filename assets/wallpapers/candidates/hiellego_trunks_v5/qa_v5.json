@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "run_id": "hourly-hiellego-trunks-v5-20261122T210658475Z",
+  "task_id": "zyrardow-hiellego:TRUNKS",
+  "created_at": "2026-11-22T21:06:58.475Z",
+  "status": "REWORK",
+  "master": {
+    "version": "hiellego-base-v7",
+    "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+    "sha256": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
+    "canvas": [
+      1672,
+      941
+    ]
+  },
+  "outputs": [
+    {
+      "path": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_back_rgba8_v5.png",
+      "bytes": 30005,
+      "sha256": "ba073103680d58b1e61a3f3ca9b1660ca41af89fca62d1422ef49fef33a0953b",
+      "git_blob_sha": "2e78bd7e94b494af37cfed35102e3867a4f2d758",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA8",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_bbox": [
+        376,
+        671,
+        478,
+        834
+      ],
+      "transparent_pixels": 1568473,
+      "partial_alpha_pixels": 4546,
+      "opaque_pixels": 333,
+      "unique_RGB_visible": 2329,
+      "image_gen_id": "65398a7a-bf2a-417e-ad96-fd18a7acfca6",
+      "root_anchor_px": [
+        427,
+        834
+      ]
+    },
+    {
+      "path": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_front_rgba8_v5.png",
+      "bytes": 55867,
+      "sha256": "dcf0611d233cae78127032b7fe1df954b7aa9ff77bff238f882f3b09b7f1000d",
+      "git_blob_sha": "4120032399859fbbce9eb5c7176501cad22bc1af",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA8",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_bbox": [
+        228,
+        674,
+        373,
+        864
+      ],
+      "transparent_pixels": 1562560,
+      "partial_alpha_pixels": 9756,
+      "opaque_pixels": 1036,
+      "unique_RGB_visible": 6288,
+      "image_gen_id": "3c347e45-7dd4-440c-80da-75bde9b3d518",
+      "root_anchor_px": [
+        300,
+        864
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "independent actual image_gen source for each sprite",
+      "result": "PASS"
+    },
+    {
+      "name": "RGBA8 / transparency / native dimensions, local raster inspection",
+      "result": "PASS"
+    },
+    {
+      "name": "inspection on black, white and brick-red background",
+      "result": "PASS"
+    },
+    {
+      "name": "greater than 16 visible RGB colors",
+      "result": "PASS",
+      "evidence": "2329 back / 6288 front"
+    },
+    {
+      "name": "matching tree roots to documented planter anchors",
+      "result": "PROVISIONAL",
+      "evidence": "Back 427,834 and front 300,864 from camera.json; no pixel-to-BASE overlay"
+    },
+    {
+      "name": "BASE v7 actual composite, occlusion and edge antialias verification",
+      "result": "PENDING",
+      "reason": "Approved BASE master PNG could not be decoded as a local bitmap from the GitHub connector in this run."
+    },
+    {
+      "name": "three production TRUNKS outputs",
+      "result": "FAIL",
+      "reason": "Two unapproved candidate images, no final vegetation_anchors.json"
+    }
+  ],
+  "notes": [
+    "New actual image_gen textures and native RGBA8, not reencoded 16-color v3/v4.",
+    "Source cutouts resized and alpha cleaned; front source vertically adjusted to prototype street-tree dimensions, requires scene composite approval.",
+    "Do not set DONE until exact BASE scene image registered and composed; no misleading production files."
+  ]
+}

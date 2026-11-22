@@ -257,3 +257,11 @@ Both 1672×941 PNG candidate files were re-read directly from `main` after commi
 ### 2026-11-22T20:29:00Z — v4 after-commit verification
 
 Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio z bajtow GitHub: back `009db619f8d41428f7ae109da6a740e4057886ab21f20512ee7a24dec32c8a6a`, front `6ebf6525e3170121165b347b0ea50e25623e763d876611d6d2afcf2397703b77`. IHDR: 1672x941, depth 8, RGBA type 6. Oba zostaly otwarte w przegladarce obrazow. Nie wykonano wizualnej kompozycji z BASE v7; etap w REWORK.
+
+## 2026-11-22T21:06:58.475Z — Hiellego TRUNKS v5
+
+- Przebieg hourly-hiellego-trunks-v5-20261122T210658475Z, wyjściowy HEAD 984c183f39e30dce25dae1124885d3b6e7527fb6; kanoniczne 610 rekordów, aktywna dzierżawa nie występowała.
+- Dwa niezależne image_gen: back 65398a7a-bf2a-417e-ad96-fd18a7acfca6, front 3c347e45-7dd4-440c-80da-75bde9b3d518. Materiały faktyczne 1672x941 RGBA8, transparentne, osobno drewno bez sezonowych koron.
+- Back: 30005 B, SHA-256 ba073103680d58b1e61a3f3ca9b1660ca41af89fca62d1422ef49fef33a0953b, blob 2e78bd7e94b494af37cfed35102e3867a4f2d758; front: 55867 B, SHA-256 dcf0611d233cae78127032b7fe1df954b7aa9ff77bff238f882f3b09b7f1000d, blob 4120032399859fbbce9eb5c7176501cad22bc1af.
+- Oględziny alfa na 3 tłach i lokalne sprawdzenie PNG PASS. Kotwice są HYPOTHESIS; pixel-perfect composite BASE v7 PENDING, status REWORK.
+- 24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO; harmonogram aktywny.
