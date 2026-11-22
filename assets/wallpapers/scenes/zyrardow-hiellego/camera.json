@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "zyrardow-hiellego",
+  "projection": "street level, approximately symmetric one-point perspective",
+  "reference_normalized_points": [
+    {
+      "id": "skybridge_left",
+      "x": 0.18,
+      "y": 0.35,
+      "meaning": "reference photo approximate left skybridge anchor"
+    },
+    {
+      "id": "skybridge_right",
+      "x": 0.8,
+      "y": 0.39,
+      "meaning": "reference photo approximate right skybridge anchor"
+    },
+    {
+      "id": "street_vanishing_point",
+      "x": 0.46,
+      "y": 0.73,
+      "meaning": "center of visual road convergence"
+    },
+    {
+      "id": "foreground_street",
+      "x": 0.5,
+      "y": 0.95,
+      "meaning": "cobbles and street surface"
+    }
+  ],
+  "candidate_base": {
+    "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+    "native_width": 1672,
+    "native_height": 941,
+    "geometry_verified": false,
+    "style": "neutral architecture RGBA"
+  },
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "source": "candidate",
+    "frozen": false,
+    "freeze_when": "BASE passes architecture silhouette/georegistration QA"
+  },
+  "layer_order": [
+    "sky",
+    "distant_atmosphere",
+    "moon_sun",
+    "clouds",
+    "backdrop",
+    "far_terrain",
+    "architecture",
+    "trunks_back",
+    "seasonal_back",
+    "trunks_front",
+    "seasonal_front",
+    "local_lights",
+    "precipitation_near",
+    "dashboard_veil"
+  ],
+  "constraints": [
+    "All layers from one frozen geometry, no independent recropping",
+    "Sky and weather separate, architecture with alpha",
+    "No permanent leaf, moon, glow or wet reflection on architecture"
+  ],
+  "reviewed_on": "2026-11-22",
+  "qa": {
+    "reference_alignment": "CONCEPT_ONLY",
+    "final_geometry_registration": "PENDING_BASE"
+  }
+}
