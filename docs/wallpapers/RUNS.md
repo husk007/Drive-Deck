@@ -152,3 +152,11 @@
 - `zyrardow-hiellego:BASE` — wykonano rzeczywistą generację `image_gen` przedstawiającą zgodny widok ulicy i łącznika. Z jej alfa wyznaczono przybliżenie konturu 38 punktów i zapisano rzeczywisty kandydat PNG `assets/wallpapers/candidates/zyrardow_hiellego_architecture_silhouette_v3.png` 1672×941, 197725 B, 1-bit indexed+tRNS, SHA-256 `9b3a39d2df58f92e3b1ddcd2606e9d9f0aaa68e986c26e5f15fb33364d544621`, blob `ba12c00bfe583163675e39a79856cf6b81b2f037`. PNG obejrzany i pobrany z GitHub. Maskę oznaczono tylko jako **kandydat**, bo nie zawiera kolorów elewacji ani osobnych podłóg i nie przeszła geometrii pełnego BASE.
 - `zyrardow-kosciol:REF` — zapisano dwa rzeczywiste JSON z opisem neogotyckiej fasady i źródłami Commons CC BY-SA; po odczycie z GitHuba SHA-256 `1bb0b9c8cf289c70a5ef44949de8617004a2d25f1460d9dbd11534cf971a7778` i `2180b05c789df5f2a9689815f5a498943777e17741112cd28e81bb07255cf52c`. Status REVIEW: dokładny kadr źródłowy niezweryfikowany wizualnie.
 - Przed zapisem QA żadna dodatkowa scena nie otrzymała fałszywego DONE. Liczniki: 21 DONE, 1 REVIEW, 2 REWORK, 586 TODO, 0 BLOCKED. QA scen: 0/49.
+
+
+## 2026-11-22 — kolejny krok: Hiellego BASE, ograniczenie publikacji PNG
+
+- Odczytano aktualny BACKLOG (610 rekordów, active_run=null), roadmapę, RUNBOOK, LAYERED-WALLPAPERS, AUTOMATION, REFERENCES, CANDIDATES, OUTPUT-CONTRACTS i ostatni RUNS. Priorytet: `zyrardow-hiellego:BASE`.
+- Wykonano dwa osobne wywołania `image_gen`. Kandydat architektury: lokalny `/mnt/data/wide_clean_cutout_architectural_scene_on_a_transp.png`, 1672×941, RGBA, alfa 0–255, 497107 pikseli alfa=0, SHA256 `e9abbff735fda4639c51bc501d164b5ca5f62edb28759f973bf99d42c7765c65`. Drugą wersję odrzucono (tło). Kandydat NIE trafił do repozytorium i nie spełnia kontraktu BASE (brak osobnych terenów, manifestu i QA geometrii).
+- Dostęp do GitHub przez connector: odczyt i zapis tekstu działają; przesłanie plików binarnych wygenerowanych lokalnie przez connector niedostępne w tym środowisku, a `git` w kontenerze nie może rozwiązać github.com. Zadanie `zyrardow-hiellego:BASE` oznaczono **BLOCKED — tymczasowy transport PNG**. W kolejnym przebiegu zweryfikować ponownie i przywrócić REWORK po odzyskaniu możliwości. Nie oznaczano DONE.
+- Liczniki: 21 DONE / 1 REVIEW / 1 REWORK / 1 BLOCKED / 586 TODO; sceny QA 0/49. Nie wyłączono harmonogramu.
