@@ -184,3 +184,11 @@
 - https://github.com/husk007/AA-launcher-/actions/runs/45031912667 — conclusion=failure, job 137237139775, brak kroków w API; próba pobrania logów zwróciła 404 BlobNotFound.
 - Nie przeniesiono lokalnych kandydatów PNG do repo. Zachowano status Hiellego BASE=BLOCKED. Żaden etap nie dostał fałszywego DONE.
 - Commit ze skryptem i maską SVG jest trwały. Kolejny przebieg musi sprawdzić politykę GitHub Actions/runnery i możliwość zapisu, dopiero potem QA PNG i status.
+
+
+## 2026-11-22 — odzyskanie zapisu PNG: Hiellego terrain_near
+
+- Z repo pobrano roadmapę, BACKLOG, RUNBOOK, LAYERED-WALLPAPERS, AUTOMATION, REFERENCES, CANDIDATES, ostatni RUNS, OUTPUT-CONTRACTS. Kanoniczne 610 rekordów, `active_run=null`. Wybrano najwcześniejsze REWORK/BLOCKED: `zyrardow-hiellego:BASE`.
+- Niezależne wywołanie image_gen wygenerowało nowy kadr naturalnego bruku do porównania (nie zastosowano jego pikseli w masterze). Zamieniono istniejący kanoniczny kandydat SVG `zyrardow_hiellego_terrain_near_vector_v1.svg` na rzeczywisty raster PNG w dokładnym płótnie 1672×941, bez upscalingu; 21 kolorów palety i transparentny indeks, 939 figur, 237442 piksele nieprzezroczyste, 1335910 przezroczyste. Zapisano do `assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png`.
+- Rozwiązano przejściowy problem binariów przez GitHub Git Data API: `create_blob` + `create_tree` + `create_commit` + `update_ref` (bez force) w commit `f5f53616a0f6d6ef482476d60c5688e7b786bd5d`. GitHub po zapisie zwrócił blob `b6fc3e6676e9a63e6d23dae49f7234b46aa013d2`, rozmiar 1574569 B, nieprzycięte drzewo. SHA-256 powtórzonej deterministycznej rasteryzacji `912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297`.
+- Nie wykonano pełnej wizualnej geometrii kompozycji i brakuje 3 pozostałych plików kontraktu BASE; etap pozostaje REWORK, nie DONE. Stan 22 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 586 TODO, QA 0/49; automatyzacja aktywna.

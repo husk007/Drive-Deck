@@ -89,8 +89,8 @@
   "status_counts": {
     "DONE": 22,
     "REVIEW": 0,
-    "REWORK": 1,
-    "BLOCKED": 1,
+    "REWORK": 2,
+    "BLOCKED": 0,
     "IN_PROGRESS": 0,
     "TODO": 586,
     "N_A": 0
@@ -655,7 +655,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "BLOCKED",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -708,6 +708,24 @@
           "mode": "SVG alpha transparent",
           "candidate": true,
           "verified_at": "2026-11-22"
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+          "sha256": "912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297",
+          "bytes": 1574569,
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "indexed PNG 8-bit tRNS",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1335910,
+          "opaque_pixels": 237442,
+          "candidate": true,
+          "git_blob_sha": "b6fc3e6676e9a63e6d23dae49f7234b46aa013d2",
+          "verified_at": "2026-11-22",
+          "source": "rasterized from SVG candidate (not direct image_gen output)"
         }
       ],
       "qa": {
@@ -722,11 +740,16 @@
             "name": "Pixel-preserving preliminary road/facade split",
             "result": "PASS_LOCAL_NOT_DURABLE",
             "evidence": "sha256 of source 0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65; local 1672x941 PNG triplet; opaque pixel diff bbox=null"
+          },
+          {
+            "name": "Native transparent near-terrain PNG persisted in main, Git tree SHA and size checked",
+            "result": "PASS",
+            "evidence": "commit f5f53616a0f6d6ef482476d60c5688e7b786bd5d, 1672x941, 1574569 bytes, blob b6fc3e6676e9a63e6d23dae49f7234b46aa013d2; SHA256 912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297; PNG indexed+tRNS, 1335910 fully transparent pixels"
           }
         ],
         "reviewed_at": "2026-11-22T03:05:23.085Z",
         "reviewed_by": null,
-        "notes": "Silhouette v3 (1672x941) from image_gen contour; byte-exact GitHub readback and visual alpha check. Not architecture texture; terrain_far / terrain_near / architecture master missing, no geometry lock. BASE remains REWORK. | Local image_gen candidate 1672x941 /mnt/data/wide_clean_cutout_architectural_scene_on_a_transp.png (sha256 e9abbff735fda4639c51bc501d164b5ca5f62edb28759f973bf99d42c7765c65) is not durable on GitHub and requires review, native geometry match, separate terrain. No DONE."
+        "notes": "Silhouette v3 (1672x941) from image_gen contour; byte-exact GitHub readback and visual alpha check. Not architecture texture; terrain_far / terrain_near / architecture master missing, no geometry lock. BASE remains REWORK. | Local image_gen candidate 1672x941 /mnt/data/wide_clean_cutout_architectural_scene_on_a_transp.png (sha256 e9abbff735fda4639c51bc501d164b5ca5f62edb28759f973bf99d42c7765c65) is not durable on GitHub and requires review, native geometry match, separate terrain. No DONE. | 2026-11-22: near terrain raster persisted. Architecture.png, terrain_far.png, base_manifest.json and cross-layer registered visual QA still missing. Previously attempted GitHub Actions failed. New image_gen ground study produced separately but published PNG derives from existing SVG."
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -741,7 +764,7 @@
       "attempts": 2,
       "updated_at": "2026-11-22",
       "queue_order": 2,
-      "blocked_reason": "Generated image PNG cannot be uploaded directly from current container to private GitHub via connector. Newly added GitHub Actions pipeline failed immediately (run 45031912667), no artifact persisted; log API returned 404. Check GitHub Actions repository settings/runners/policy before next retry."
+      "blocked_reason": null
     },
     {
       "id": "zyrardow-hiellego:DEPTH",

@@ -1,5 +1,12 @@
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
+## Przebieg 22.11.2026 — binarny PNG Hiellego zapisany
+
+- Przywrócono zapis plików PNG do `main` za pomocą GitHub Git Data API (blob + drzewo + commit bez force). Nowy plik: [`terrain_near.png`](../assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png), 1672×941, 1 574 569 B, indexed 8-bit PNG z prawdziwą przezroczystością (1 335 910 przezroczystych pikseli), SHA-256 `912780e68a5e873894f84343fc5fd0e186596d3defd134cc04a5883125c62297`. Odtworzono i rasteryzowano istniejący wektorowy kandydat suchego bruku. Repo potwierdza blob `b6fc3e6676e9a63e6d23dae49f7234b46aa013d2` o zgodnym rozmiarze.
+- `zyrardow-hiellego:BASE` przywrócono z BLOCKED do **REWORK**. Nadal brakuje kompletnego `architecture.png`, `terrain_far.png`, `base_manifest.json`, oraz kontroli geometrycznego złożenia. Nowe badanie image_gen nawierzchni wykonano osobno, lecz nie przeniesiono jego pikseli do opublikowanego PNG; nie oznaczono DONE.
+- Postęp: **22 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 586 TODO**. Pełne QA scen 0/49; harmonogram nadal aktywny.
+
+
 ## Postęp 22.11.2026 — REF kościoła zatwierdzony, Hiellego kandydat brukowania
 
 - **DONE** `zyrardow-kosciol:REF`: obejrzano dokładnie [fotografię 869.jpg](https://commons.wikimedia.org/wiki/File:%C5%BByrard%C3%B3w%2C_Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_869.jpg) (podgląd 500×667, oryginał 2448×3264), potwierdzono dwie wieże, rozetę i trzy wejścia. Zapisano współrzędne na fotografii w [camera.json](../assets/wallpapers/scenes/zyrardow-kosciol/camera.json) oraz SHA-256; przyszły kadr 16:9 pozostaje do zamrożenia podczas `BASE`.
