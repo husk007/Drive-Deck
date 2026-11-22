@@ -1,5 +1,11 @@
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
+## Aktualizacja przebiegu 2026-11-22 (blokada transportu PNG)
+
+- `zyrardow-hiellego:BASE` — **BLOCKED**: nowy kandydat 1672×941 wygenerowany lokalnie, ale brak możliwości publikacji binarnego PNG przez aktualne połączenie GitHub. Ponowić test dostępu przy następnym przebiegu. Nie jest to brak generatora ani zatwierdzona warstwa.
+- Stan kanoniczny: **21 DONE / 1 REVIEW / 1 REWORK / 1 BLOCKED / 586 TODO**, QA scen: **0/49**. Harmonogram pozostaje włączony.
+
+
 **Wersja zakresu: `assets-v1` · data: 22 listopada 2026 · strefa harmonogramu: Europe/Warsaw**
 
 ## 1. Wynik, który ma powstać
