@@ -136,3 +136,11 @@
 - Sprawdzono kanoniczne 610 zadań, active_run=null; po próbie poprawy Hiellego bez ryzyka duplikacji domknięto zaległe shared:CLOUD_CIRRUS. Aktualny generowany obraz image_gen ma 1672x941, a zapisana wersja po izolacji alfa i neutralizacji kolorowych obwódek 1280x720 PNG+tRNS, 923506 B. Zapis do main w commit f74a99fb842789db91cbf680b2c58a449fb9b403.
 - Kontrola rzeczywistych bajtów przez GitHub: 1280x720, alpha 0..242, nonzero 175984, przezroczyste brzegi, CRC32 wszystkich 5 bloków PNG; pełny odczyt deflate i SHA256 4b1abe152efc7db7da3dfd795be164c0ba2fdcbf2a39751057de27e0bb40abb7. Własny podgląd z pobranego PNG na ciemnym niebie oceniony; usunięto crosshatch z poprzednich wersji. JSON i backlog zaktualizowano po odczycie.
 - Hiellego BASE i Warszawa BASE REWORK; 20 DONE/0 REVIEW/2 REWORK/588 TODO/0 BLOCKED, QA 0/49. Harmonogram pozostawiony aktywny.
+
+
+## 2026-11-22T12:12:49.197Z — nowy przebieg: shared:CLOUD_OVERCAST
+
+- Odczytano `BACKLOG.json` (610 rekordów, bez aktywnej dzierżawy), `RUNBOOK.md`, `LAYERED-WALLPAPERS.md`, `AUTOMATION.json`, `REFERENCES.md`, `CANDIDATES.json`, `OUTPUT-CONTRACTS.json`, najnowszy `RUNS.md` i roadmapę. `zyrardow-hiellego:BASE` oraz `warszawa-pkin:BASE` nadal REWORK: wymagają oddzielonej geometrii architektury/terenu, nie zaliczono niekompletnego kandydata.
+- Osobne wywołanie `image_gen` przyniosło referencję realistycznego zachmurzenia; zapisany produkcyjny PNG jest niezależną proceduralną grafiką (nie przeniesiono bezpośrednio pikseli generatora). Utworzono `assets/wallpapers/shared/cloud_overcast.png`, 1280×720, 923506 B, PNG indeksowany 8 bitów z tRNS (prawdziwa alfa 0..194); 609486 niezerowych pikseli, wszystkie zewnętrzne brzegi przezroczyste.
+- SHA256 `b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce`, blob 35e2c15f8d284878721da4a42cfb54bf1a13c735. Lokalny renderer Node/Python i niezależny implementacyjnie SHA256 potwierdziły identyczne bajty; obejrzano kompozycję na granatowym tle. Bez wmalowanego nieba, deszczu, śniegu, księżyca i słońca. Sprawdzenie wielowarstwowego użycia w konkretnych scenach odłożone do PREVIEW.
+- Status `shared:CLOUD_OVERCAST` DONE; 21 DONE / 0 REVIEW / 2 REWORK / 587 TODO / 0 BLOCKED. QA 0/49. Nie wyłączano harmonogramu.

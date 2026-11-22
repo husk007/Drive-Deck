@@ -85,14 +85,14 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T11:08:00Z",
+  "updated_on": "2026-11-22T12:12:49.197Z",
   "status_counts": {
-    "DONE": 20,
+    "DONE": 21,
     "REVIEW": 0,
     "REWORK": 2,
     "BLOCKED": 0,
     "IN_PROGRESS": 0,
-    "TODO": 588,
+    "TODO": 587,
     "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -2022,19 +2022,76 @@
       "id": "shared:CLOUD_OVERCAST",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/cloud_overcast.png",
         "assets/wallpapers/shared/cloud_overcast.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/cloud_overcast.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/cloud_overcast.png",
+          "sha256": "b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce",
+          "bytes": 923506,
+          "media_type": "image/png",
+          "width": 1280,
+          "height": 720,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 194,
+          "nonzero_pixels": 609486,
+          "verified_at": "2026-11-22T12:12:49.197Z",
+          "source": "independent procedural after real image_gen study"
+        },
+        {
+          "path": "assets/wallpapers/shared/cloud_overcast.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/cloud_overcast.json",
+          "media_type": "application/json",
+          "verified_at": null
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-22T12:12:49.197Z",
+        "reviewed_by": "image_gen study + independently reproduced native sprite; visual/manual and binary verification",
+        "checks": [
+          {
+            "name": "Image generation",
+            "result": "PASS",
+            "evidence": "Separate real image_gen output generated and visually inspected; final artifact is an independent procedural render, not a pixel-identical copy"
+          },
+          {
+            "name": "Native PNG and transparency",
+            "result": "PASS",
+            "evidence": "Local Pillow decoded the exact 923506-byte PNG; indexed8 with tRNS (straight alpha), 1280x720, alpha 0..194, 609486 nonzero pixels"
+          },
+          {
+            "name": "SHA-256 parity",
+            "result": "PASS",
+            "evidence": "Local Node crypto and independent pure-JS SHA-256 both matched b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce"
+          },
+          {
+            "name": "Edges and composition",
+            "result": "PASS",
+            "evidence": "All 4 external edges alpha zero. Viewed full compositing result over solid midnight blue, no sky, sun, moon, horizon, buildings or text"
+          },
+          {
+            "name": "Shared alignment",
+            "result": "PASS",
+            "evidence": "Standalone shared layer; no scene-specific geometry to align. Later scene compositing evaluated at PREVIEW"
+          }
+        ],
+        "notes": "Wide, natural cloud cover with organic gaps; the imagegen study was not the committed raster."
+      },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "Kontrola jasnego/sinego tła, krawędzi i podglądu; materiał nie jest teksturą kafelkowaną ani gotowym niebem."
       ],
-      "queue_order": 36
+      "queue_order": 36,
+      "attempts": 1,
+      "updated_at": "2026-11-22T12:12:49.197Z"
     },
     {
       "id": "shared:FOG_FAR",

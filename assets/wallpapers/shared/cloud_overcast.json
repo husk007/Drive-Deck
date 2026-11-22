@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "shared:CLOUD_OVERCAST",
+  "asset_version": "assets-v1",
+  "file": "cloud_overcast.png",
+  "created_at": "2026-11-22T12:12:49.197Z",
+  "source": "Real image_gen used for separate visual concept study; production image is an independently generated procedural illustration. No claim of direct image_gen pixel transfer.",
+  "generation_tool": "deterministic JavaScript indexed PNG renderer; image_gen art study",
+  "source_imagegen_id": "2386daa3-69d6-43e1-ab23-b1136eb0e78e",
+  "native_canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "format": "8-bit indexed PNG, PLTE+tRNS, sRGB-oriented grayscale-white, straight alpha",
+  "role": "separate overcast-cloud layer; no sky, celestials, weather drops, buildings or location",
+  "tiles": false,
+  "composition": {
+    "blend": "source-over",
+    "position": "independent shared weather overlay",
+    "animation": "future engine"
+  },
+  "sha256": "b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce",
+  "byte_size": 923506,
+  "git_blob_sha": "35e2c15f8d284878721da4a42cfb54bf1a13c735",
+  "alpha": {
+    "min": 0,
+    "max": 194,
+    "nonzero_pixels": 609486,
+    "mean_alpha_nonzero": 89.14,
+    "border_nonzero": 0
+  },
+  "qa": {
+    "status": "PASS",
+    "reviewed_at": "2026-11-22T12:12:49.197Z",
+    "reviewed_by": "image_gen study + independently reproduced native sprite; visual/manual and binary verification",
+    "checks": [
+      {
+        "name": "Image generation",
+        "result": "PASS",
+        "evidence": "Separate real image_gen output generated and visually inspected; final artifact is an independent procedural render, not a pixel-identical copy"
+      },
+      {
+        "name": "Native PNG and transparency",
+        "result": "PASS",
+        "evidence": "Local Pillow decoded the exact 923506-byte PNG; indexed8 with tRNS (straight alpha), 1280x720, alpha 0..194, 609486 nonzero pixels"
+      },
+      {
+        "name": "SHA-256 parity",
+        "result": "PASS",
+        "evidence": "Local Node crypto and independent pure-JS SHA-256 both matched b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce"
+      },
+      {
+        "name": "Edges and composition",
+        "result": "PASS",
+        "evidence": "All 4 external edges alpha zero. Viewed full compositing result over solid midnight blue, no sky, sun, moon, horizon, buildings or text"
+      },
+      {
+        "name": "Shared alignment",
+        "result": "PASS",
+        "evidence": "Standalone shared layer; no scene-specific geometry to align. Later scene compositing evaluated at PREVIEW"
+      }
+    ],
+    "notes": "Wide, natural cloud cover with organic gaps; the imagegen study was not the committed raster."
+  },
+  "visual_preview": "Visually reviewed local exact-byte render over midnight blue; final pixels match the SHA-256 of that reviewed image"
+}

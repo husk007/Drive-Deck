@@ -252,7 +252,7 @@ Odbiór biblioteki zamyka etap grafiki. Nie stanowi testu uruchomienia aplikacji
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 12 (22.11.2026): **20 DONE · 0 REVIEW · 2 REWORK · 588 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
+Stan po kolejnym przebiegu (22.11.2026): **21 DONE · 0 REVIEW · 2 REWORK · 587 TODO · 0 BLOCKED**, pełne sceny QA: **0/49**.
 
 | Scena | Etapy DONE | Bieżąca praca |
 |---|---:|---|
@@ -319,7 +319,7 @@ Stan po przebiegu 12 (22.11.2026): **20 DONE · 0 REVIEW · 2 REWORK · 588 TODO
 | shared:SUN_HALO | DONE |
 | shared:CLOUD_CUMULUS | DONE |
 | shared:CLOUD_CIRRUS | DONE |
-| shared:CLOUD_OVERCAST | TODO |
+| shared:CLOUD_OVERCAST | DONE |
 | shared:FOG_FAR | DONE |
 | shared:FOG_NEAR | DONE |
 | shared:RAIN_FINE | DONE |
@@ -421,3 +421,9 @@ Zapisano `shared:MOON_DISC` (1254×1254), `shared:SUN_DISC` (512×512) i `shared
 - [x] `shared:CLOUD_CIRRUS` — [PNG](../assets/wallpapers/shared/cloud_cirrus.png) i [JSON](../assets/wallpapers/shared/cloud_cirrus.json). Podstawa graficzna powstała w rzeczywistym `image_gen`; jej geometrię przezroczystości pobrano do kontrolowanej 128×72 siatki i odtworzono jako 1280×720 PNG indexed8+tRNS bez kolorowych obwódek. To przeróbka wygenerowanego obrazu, nie niezależnie wymyślony kadr. SHA-256 `4b1abe152efc7db7da3dfd795be164c0ba2fdcbf2a39751057de27e0bb40abb7`, alfa 0–242, 175984 pikseli z alfa >0, wszystkie brzegi przezroczyste.
 - Obejrzano **kompozycję z rzeczywistych pikseli zapisanych w GitHubie** na granatowym niebie. Kontrole CRC32 wszystkich bloków PNG, pełnego dekodowania, rozmiaru i SHA256 zaliczone. Nie ma układu geometrycznych krzyżujących się kresek, który dyskwalifikował V1/V2. Poprzednich kandydatów nie usunięto; oznaczono jako SUPERSEDED.
 - Hiellego BASE i Warszawa BASE nadal REWORK, brak kompletnych warstw rozdzielonego podłoża i budynków. **20 DONE · 0 REVIEW · 2 REWORK · 588 TODO · 0 BLOCKED**; sceny QA: **0/49**. Następny: `zyrardow-hiellego:BASE`, potem `shared:CLOUD_OVERCAST` jeśli podział architektury nadal niewykonalny.
+
+
+### 22.11.2026 — chmury warstwowe OVERCAST
+
+- [x] `shared:CLOUD_OVERCAST`: [PNG](../assets/wallpapers/shared/cloud_overcast.png) i [manifest](../assets/wallpapers/shared/cloud_overcast.json). Natywny raster 1280×720, PNG indexed8+tRNS, rzeczywista przezroczystość alfa 0–194, SHA-256 `b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce`. Obraz proceduralny po odrębnej próbie `image_gen`, nie jej bezpośredni eksport. Dokładnie ten sam plik obejrzano po złożeniu na granatowym tle, sprawdzono krawędzie i odczyt Pillow.
+- Hiellego BASE i Warszawa BASE pozostają REWORK. Aktualnie **21 DONE · 0 REVIEW · 2 REWORK · 587 TODO · 0 BLOCKED**, QA 0/49. Dalej: poprawka `zyrardow-hiellego:BASE` oraz `shared:PREVIEW` po weryfikacji całości materiałów wspólnych.
