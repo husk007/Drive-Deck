@@ -1,5 +1,12 @@
 # AA Launcher — mapa wykonania biblioteki tapet warstwowych
 
+## Przebieg 22.11.2026 — Żyrardów Hiellego TRUNKS: prawdziwe drzewa w kolorze (v3)
+
+- **REWORK `zyrardow-hiellego:TRUNKS`** — dwa nowe niezależne wywołania `image_gen`, dwa rzeczywiste materiały teksturowane: [tylny](../assets/wallpapers/candidates/hiellego_trunks_v3/trunks_back_color_v3.png), [przedni](../assets/wallpapers/candidates/hiellego_trunks_v3/trunks_front_color_v3.png). Zapisano je na natywnym płótnie **1672×941** z rzeczywistą alfą PNG tRNS, dokładnymi Git SHA i SHA-256. Pojedyncze drzewa nie zawierają pogody, nieba, liści ani UI.
+- W przeciwieństwie do v2 nie są maskami monochromatycznymi: zachowują kolor i fakturę wygenerowanych pni. **Nadal są tylko kandydatami**: redukcja do 16 kolorów, brak produkcyjnego RGBA8 i udokumentowanej kompozycji z BASE v7. Kotwice (427,834) i (300,864) są hipotezami. Szczegóły: [QA v3](../assets/wallpapers/candidates/hiellego_trunks_v3/qa_v3.json). Nie wpisano DONE ani nie zastąpiono produkcyjnych plików.
+- Kolejka bez zmiany: **24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO**. Następnie pełna kolorystyka/antyalias, dopasowanie i złożenie z BASE v7. Harmonogram pozostaje aktywny.
+
+
 ## Przebieg 22.11.2026 — Hiellego TRUNKS, nowe maski sylwetek do dopasowania
 
 - **REWORK `zyrardow-hiellego:TRUNKS`**: dwa nowe, osobno wygenerowane obrazy image_gen przetworzono na rzeczywiste przezroczyste maski sylwetek 1672×941: [tylna](../assets/wallpapers/candidates/hiellego_trunks_v2/trunks_back_silhouette_v2.png) i [przednia](../assets/wallpapers/candidates/hiellego_trunks_v2/trunks_front_silhouette_v2.png). To pomocnicze materiały do rejestracji, **nie gotowe kolorowe pnie**; zachowano wcześniejsze źródła i kandydatów.

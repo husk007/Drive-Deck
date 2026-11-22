@@ -238,3 +238,12 @@
 
 ### 2026-11-22T18:14:49.585Z — after-commit binary verification (silhouette v2)
 Both 1672×941 PNG candidate files were re-read directly from `main` after commit `4f09a45`: lengths 1060/3097 bytes, Git blob SHAs equal exactly the locally calculated Git hashes; PNG signature, IHDR (1-bit indexed), transparent tRNS and remote visual previews checked. Original local SHA-256 matches the exact bytes referenced by their Git blob identities. No full-fidelity RGBA production assets or BASE composite; `zyrardow-hiellego:TRUNKS` stays REWORK; other 609 records unchanged.
+
+## 2026-11-22T19:05:00Z — Hiellego TRUNKS: teksturowane drzewa v3 (REWORK)
+
+- ID: `hourly-hiellego-trunks-v3-20261122T190500Z`. Odczytano bieżący stan 610 rekordów, runbook, umowy wyjść, referencje, dwa poprzednie zestawy kandydatów i ostatni RUNS. Poprzednie dzierżawy: brak. HEAD początkowy `006588c0836c521c7b9182bbaf395a877945c40e`.
+- Generator obrazów aktywny, osobne generacje `71f63cb1-49d5-4bab-9b52-c3354452efb7` (tylne) i `d4ad7a32-912c-49ed-9fb0-c5a378e56647` (przednie). Z oryginalnych pikseli przygotowano dwa transparentne PNG 1672x941 w docelowych kotwicach, zapisane jako V3 do katalogu candidates.
+- Back `assets/wallpapers/candidates/hiellego_trunks_v3/trunks_back_color_v3.png`: 3425 B, SHA-256 `a7a6c1dfe9778f54f1df5d65812bba0e1c10ad394e19276b83acc74e2ccc724d`, Git SHA `a27478138c26bbe0caa34da3428ab6b276ac97d7`, bbox [388,699,466,834]. Front `assets/wallpapers/candidates/hiellego_trunks_v3/trunks_front_color_v3.png`: 5369 B, SHA-256 `67bda2117197f7ec03ae674b48880823c6ce760006b6e08371d5ea813035fa6a`, Git SHA `8042c8d4a93774149a18517b331d1ef09916096d`, bbox [243,680,355,864]. Oba są 16-kolorowe z prawdziwym tRNS (RGBA po dekodowaniu), nie pełnym RGB8/RGBA8.
+- QA: rzeczywisty format/wymiary/alfa i oględziny na jasnym tle PASS; prawidłowe kontakty z planterami oraz bezpośredni composite BASE v7 nieprzeprowadzone; kompresja paletowa ogranicza fakturę. Nie zaliczono wymaganych produkcyjnych 3 plików i nie nadano DONE, status pozostaje REWORK. Nowe maski nie nadpisują innych prac.
+- Stan: 24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO, bez wyłączenia harmonogramu.
+

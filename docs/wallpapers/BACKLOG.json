@@ -85,7 +85,7 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-11-22T18:14:49.585Z",
+  "updated_on": "2026-11-22T19:05:00Z",
   "status_counts": {
     "TODO": 584,
     "IN_PROGRESS": 0,
@@ -1384,56 +1384,103 @@
           "remote_blob_sha_verified": true,
           "remote_bytes_sha256_verified": true,
           "verified_commit": "4f09a459184d147bef90c6dab306238d429ac18c"
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_trunks_v3/trunks_back_color_v3.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_trunks_v3/trunks_back_color_v3.png",
+          "bytes": 3425,
+          "sha256": "a7a6c1dfe9778f54f1df5d65812bba0e1c10ad394e19276b83acc74e2ccc724d",
+          "git_blob_sha": "a27478138c26bbe0caa34da3428ab6b276ac97d7",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "P indexed 16 colors with true PNG tRNS alpha (decoded RGBA)",
+          "alpha_min": 0,
+          "alpha_max": 243,
+          "alpha_bbox": [
+            388,
+            699,
+            466,
+            834
+          ],
+          "candidate": true,
+          "source_generator": "image_gen",
+          "generation_id": "71f63cb1-49d5-4bab-9b52-c3354452efb7",
+          "base_master_version": "hiellego-base-v7",
+          "verified_at": "2026-11-22T19:05:00Z",
+          "notes": "Color-textured registration candidate, not production RGBA8; 16-color transparency palette; full BASE compositing and antialias QA not completed."
+        },
+        {
+          "path": "assets/wallpapers/candidates/hiellego_trunks_v3/trunks_front_color_v3.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/hiellego_trunks_v3/trunks_front_color_v3.png",
+          "bytes": 5369,
+          "sha256": "67bda2117197f7ec03ae674b48880823c6ce760006b6e08371d5ea813035fa6a",
+          "git_blob_sha": "8042c8d4a93774149a18517b331d1ef09916096d",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "P indexed 16 colors with true PNG tRNS alpha (decoded RGBA)",
+          "alpha_min": 0,
+          "alpha_max": 247,
+          "alpha_bbox": [
+            243,
+            680,
+            355,
+            864
+          ],
+          "candidate": true,
+          "source_generator": "image_gen",
+          "generation_id": "d4ad7a32-912c-49ed-9fb0-c5a378e56647",
+          "base_master_version": "hiellego-base-v7",
+          "verified_at": "2026-11-22T19:05:00Z",
+          "notes": "Color-textured registration candidate, not production RGBA8; 16-color transparency palette; full BASE compositing and antialias QA not completed."
         }
       ],
       "qa": {
         "status": "FAIL",
-        "reviewed_at": "2026-11-22T18:14:03.730Z",
-        "reviewed_by": "local source-image visual review and PNG pixel checks; full BASE overlay still unavailable",
+        "reviewed_at": "2026-11-22T19:05:00Z",
+        "reviewed_by": "separate image_gen source + native PNG local pixel/color/alpha inspection",
         "checks": [
           {
-            "name": "Independent image_gen source for each silhouette",
+            "name": "Independent original image generation",
+            "result": "PASS",
+            "evidence": [
+              "71f63cb1-49d5-4bab-9b52-c3354452efb7",
+              "d4ad7a32-912c-49ed-9fb0-c5a378e56647"
+            ]
+          },
+          {
+            "name": "PNG native 1672x941 real transparency and no baked sky/moon",
             "result": "PASS"
           },
           {
-            "name": "Source RGBA genuine alpha",
-            "result": "PASS"
+            "name": "Color and texture as opposed to v2 binary-only silhouettes",
+            "result": "PASS, but restricted to 16-color indexed palette"
           },
           {
-            "name": "Silhouette placement on 1672x941 native scene canvas",
-            "result": "PASS; approximate anchor"
+            "name": "True production RGBA8 and full RGB detail",
+            "result": "FAIL: PNG indexed+tRNS, no production approval"
           },
           {
-            "name": "PNG signature/IHDR/true transparent pixels local",
-            "result": "PASS"
+            "name": "Registered contact points",
+            "result": "PROVISIONAL: planter_middle (427,834), planter_front (300,864); BASE master overlay unavailable"
           },
           {
-            "name": "Local Git blob SHA-1 equals remote GitHub blob SHA",
-            "result": "PASS"
-          },
-          {
-            "name": "After-commit remote file re-read",
-            "result": "PASS; GitHub blob SHA equals local git hash, PNG IHDR + tRNS confirmed on both"
-          },
-          {
-            "name": "Full-fidelity RGB texture",
-            "result": "FAIL; geometry-only silhouettes"
-          },
-          {
-            "name": "BASE overlay, occlusion and antialiased edges",
-            "result": "PENDING"
+            "name": "Overlap/occlusion, anti-aliased edges and final composite",
+            "result": "PENDING: no BASE-v7 pixel-composition review"
           }
         ],
-        "notes": "Not DONE. Source masks saved for registration, original trunk stage still needs production full-fidelity RGBA and BASE compositing. Binary readback succeeded on both masks; does not waive missing production textures or composite."
+        "notes": "Do not promote to DONE. These color candidates materially improve on earlier silhouette-only studies, but are intentionally not the 3 production outputs. Existing v1/v2 retained. GH blob IDs exactly verified against locally hashed PNG bytes before commit."
       },
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
         "2026-11-22T17:09:59.918Z: Two genuine image_gen tree cutouts, individually generated and exported onto 1672x941 canvas, recorded as Git-hosted candidate previews, not production. Needs proper source master overlay and full-resolution RGBA before DONE.",
-        "2026-11-22T18:14:03.730Z: Two new image_gen-derived true-transparent registration silhouettes saved for Hiellego back/front, but these have flat geometry-only 1-bit alpha. Full production RGBA texture and actual BASE overlay remain incomplete; GH Actions review run failed before steps. Marked REWORK, never DONE."
+        "2026-11-22T18:14:03.730Z: Two new image_gen-derived true-transparent registration silhouettes saved for Hiellego back/front, but these have flat geometry-only 1-bit alpha. Full production RGBA texture and actual BASE overlay remain incomplete; GH Actions review run failed before steps. Marked REWORK, never DONE.",
+        "2026-11-22T19:05:00Z: Two independently generated genuine trees color version v3, native 1672x941 PNG palette+tRNS; compositing and production RGBA8 pending; remains REWORK."
       ],
       "queue_order": 4,
-      "attempts": 2,
-      "updated_at": "2026-11-22T18:14:03.730Z",
+      "attempts": 3,
+      "updated_at": "2026-11-22T19:05:00Z",
       "lease": null,
       "blocked_reason": null
     },
