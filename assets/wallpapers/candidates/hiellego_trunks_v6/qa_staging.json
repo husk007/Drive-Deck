@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "run_id": "hiellego-trunks-staging-20261122-night",
+  "task_id": "zyrardow-hiellego:TRUNKS",
+  "status": "REWORK",
+  "created_at": "2026-11-22T22:05:23.260Z",
+  "stage": "provisional-copy-of-previous-imagegen-v5",
+  "copied_sources": [
+    {
+      "from": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_back_rgba8_v5.png",
+      "to": "assets/wallpapers/scenes/zyrardow-hiellego/trunks_back.png",
+      "sha256": "ba073103680d58b1e61a3f3ca9b1660ca41af89fca62d1422ef49fef33a0953b",
+      "git_blob_sha": "2e78bd7e94b494af37cfed35102e3867a4f2d758",
+      "bytes": 30005,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA8",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "source_generation_id": "65398a7a-bf2a-417e-ad96-fd18a7acfca6"
+    },
+    {
+      "from": "assets/wallpapers/candidates/hiellego_trunks_v5/trunks_front_rgba8_v5.png",
+      "to": "assets/wallpapers/scenes/zyrardow-hiellego/trunks_front.png",
+      "sha256": "dcf0611d233cae78127032b7fe1df954b7aa9ff77bff238f882f3b09b7f1000d",
+      "git_blob_sha": "4120032399859fbbce9eb5c7176501cad22bc1af",
+      "bytes": 55867,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA8",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "source_generation_id": "3c347e45-7dd4-440c-80da-75bde9b3d518"
+    }
+  ],
+  "locally_generated_untethered_v6_experiments": [
+    {
+      "gen_id": "da202a5a-b07b-4e1c-a4c1-9d6974ff631c",
+      "role": "back",
+      "status": "NOT_PUBLISHED",
+      "reason": "Another isolated source generated but full fidelity/GitHub binary transport and master composite not passed"
+    },
+    {
+      "gen_id": "be103af6-7ee0-4e7a-a9fd-d87ff7b11887",
+      "role": "front",
+      "status": "NOT_PUBLISHED",
+      "reason": "Another isolated source generated but full fidelity/GitHub binary transport and master composite not passed"
+    }
+  ],
+  "checks": [
+    {
+      "name": "source file provenance and existing Git blob identity",
+      "result": "PASS",
+      "evidence": "Exact existing v5 Git blob objects reused under stable production-target paths; images not regenerated or visually altered."
+    },
+    {
+      "name": "validated native size, alpha and RGB",
+      "result": "PASS_FOR_SOURCE_V5_ONLY",
+      "evidence": "v5 QA: 1672x941 RGBA8 alpha 0..255; back 2329 visible colors, front 6288"
+    },
+    {
+      "name": "verified on exact BASE v7",
+      "result": "NOT_RUN",
+      "reason": "BASE master > connector binary read limit; native montage was not possible in this run."
+    },
+    {
+      "name": "planter contact and overlap/occlusion",
+      "result": "PROVISIONAL",
+      "reason": "Only pixel coordinate hypotheses from approved camera.json, no demonstrated pixel-aligned overlay."
+    },
+    {
+      "name": "stage DONE",
+      "result": "FAIL",
+      "reason": "No exact-master composite, accurate edge/occlusion audit or approval."
+    }
+  ],
+  "blocking_issue": "Need to materialize exact approved BASE v7 to same raster runtime and visually inspect composite, planter contacts, edge halos and occlusion before production approval.",
+  "notes": "The three required destination paths now exist provisionally; filenames and object existence are not evidence of DONE. No force push, no new external paid API."
+}

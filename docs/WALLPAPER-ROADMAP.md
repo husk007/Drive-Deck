@@ -1,3 +1,9 @@
+## 2026-11-22T22:05 — Hiellego TRUNKS: źródła v5 osadzone pod nazwami docelowymi (REWORK)
+
+- W repo dodano dwa **rzeczywiste PNG z istniejących źródeł image_gen v5**: [trunks_back.png](../assets/wallpapers/scenes/zyrardow-hiellego/trunks_back.png) i [trunks_front.png](../assets/wallpapers/scenes/zyrardow-hiellego/trunks_front.png), wskazując dokładnie te same Git bloby co zaakceptowane do dalszych testów kandydaty v5. Nie deklaruje się nowego generowania pikseli tych dwóch opublikowanych obrazów.
+- Dodano [vegetation_anchors.json](../assets/wallpapers/scenes/zyrardow-hiellego/vegetation_anchors.json), **PROVISIONAL**, z kotwicami wynikającymi z zatwierdzonego camera.json. Dwa nowe obrazy eksperymentalne image_gen v6 powstały lokalnie, ale nie trafiły do repo — nie zostały ocenione względem BASE.
+- **TRUNKS nadal REWORK**: zapis pliku i zgodność źródłowej alfy nie zastępują pixel-perfect overlay z BASE v7, oceny krawędzi i złożenia. Raport: [qa_staging.json](../assets/wallpapers/candidates/hiellego_trunks_v6/qa_staging.json). Kolejka bez zmiany: **24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO**.
+
 ## Przebieg 22.11.2026 — Hiellego TRUNKS: pełnokolorowe drzewa RGBA8 v5 (kandydaci, REWORK)
 
 - Wygenerowano dwa niezależne nowe obrazy image_gen i zapisano rzeczywiste pliki PNG RGBA8 1672×941:

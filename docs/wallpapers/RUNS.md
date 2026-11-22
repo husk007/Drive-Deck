@@ -265,3 +265,10 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - Back: 30005 B, SHA-256 ba073103680d58b1e61a3f3ca9b1660ca41af89fca62d1422ef49fef33a0953b, blob 2e78bd7e94b494af37cfed35102e3867a4f2d758; front: 55867 B, SHA-256 dcf0611d233cae78127032b7fe1df954b7aa9ff77bff238f882f3b09b7f1000d, blob 4120032399859fbbce9eb5c7176501cad22bc1af.
 - Oględziny alfa na 3 tłach i lokalne sprawdzenie PNG PASS. Kotwice są HYPOTHESIS; pixel-perfect composite BASE v7 PENDING, status REWORK.
 - 24 DONE / 0 REVIEW / 2 REWORK / 0 BLOCKED / 584 TODO; harmonogram aktywny.
+
+## 2026-11-22T22:05:23.260Z — przygotowanie produkcyjnych ścieżek TRUNKS (bez zatwierdzenia)
+
+- Przeczytano aktualny backlog i wszystkie dokumenty procesu, brak dzierżawy. HEAD początkowy f6274dfd1cc605d55c8d96d99298499740551c96.
+- Wykorzystano już obecne w GitHub image_gen źródła v5 (dwa istniejące bloby, nie nowe piksele), tworząc oczekiwane ścieżki `trunks_back.png`, `trunks_front.png` oraz nowy plik `vegetation_anchors.json` z jawnym znacznikiem PROVISIONAL. Pochodzenie, SHA-256 i rozmiary: `assets/wallpapers/candidates/hiellego_trunks_v6/qa_staging.json`.
+- Wykonano dwa nowe wywołania image_gen, oba obrazy lokalne: nie włączono ich do repo z powodu braku potwierdzonego złożenia z BASE. To nie są nowe grafiki zapisane na GitHubie.
+- Znane braki: master BASE > limit odczytu binarnego aktualnego złącza, brak rzeczywistego kompozytu i kontroli zasłonięć. **REWORK, bez DONE**. Cały zakres i harmonogram bez zmian: 24/0/2/0/584.
