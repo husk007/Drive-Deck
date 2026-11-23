@@ -1,3 +1,5 @@
+**Kontrola 2026-11-23T18:02:10.038Z:** REF Legnica (Śledziówki), Tarnów (ratusz) i Koszalin (katedra) DONE; 6 JSON ze wskazanymi i obejrzanymi fotografiami, zdalny odczyt oraz zgodny Python hashlib SHA-256 / Git blob. **54/610 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 541 TODO**. BASE **0/49**, pełne QA **0/49**, PNG **0**, generacje **0**. [Raport](docs/wallpapers/audit/2026-11-23/ref-batch-legnica-tarnow-koszalin.json). P0 pilot/shared bez zmian.
+
 **Kontrola 2026-11-23T17:05:14Z:** 3 nowe fotograficzne REF Gorzów, Zielona Góra, Płock DONE, **51/610 DONE**, pozostałe 10 REVIEW, 3 REWORK, 2 BLOCKED, 544 TODO. Wszystkie 6 JSON sprawdzone SHA-256 przez `hashlib` i ponownie pobrane z GitHub; BASE 0/49, kompletne QA 0/49, 0 PNG. [Raport](docs/wallpapers/audit/2026-11-23/ref-batch-gorzow-zielona-plock.json).
 
 # AA Launcher / DriveDeck — szczegółowa ROADMAP

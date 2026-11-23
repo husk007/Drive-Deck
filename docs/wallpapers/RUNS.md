@@ -440,3 +440,11 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - Wykonano kontrolę schematu 3/3. Żaden master nie został wygenerowany; natywna geometria, maski głębi, przesłony i QA scen pozostają do wykonania. Nie dodano N_A ani waivers.
 - Stan: DONE 51, REVIEW 10, REWORK 3, BLOCKED 2, TODO 544, IN_PROGRESS 0; zaakceptowane BASE 0/49, pełne QA 0/49. Nowe PNG, kompozyty, generacje wykorzystane/odrzucone: 0/0/0/0.
 - Blokady pilota nie zmienione: Hiellego REWORK (wyposażenie/nasadzenia, DEPTH, TRUNKS), shared PREVIEW (runner zero-step / binaria) oraz Mazury BASE (woda, trzciny, zapis binarny). Nie ponawiano identycznych prób. Lease zamknięta.
+
+## 2026-11-23T18:02:10.038Z — wallpapers-20261123T175614Z-ref-legnica-tarnow-koszalin
+
+- Faza P0; lease zapisany przed badaniem źródeł, zwolniony po odczycie wyników. Zmieniono tylko trzy niezależne REF według queue_order (383, 395, 407); główne blokady pilota miały niezmienione failure_key i warunki wznowienia.
+- DONE: `legnica-kramy-sledziowe:REF`, `tarnow-ratusz:REF`, `koszalin-katedra:REF`. Dla każdej sceny dodano `reference.json` i `camera.json`: jedno ujęcie fotograficzne, rzeczywiste elementy, prawa/ograniczenia, inwentaryzację zabudowy/roślinności/wody/okien/świateł i brak zamrożenia mastera.
+- 6/6 nowych plików JSON odczytano z commitu `82b74c1815ce069421775df715a2bc6008a18018`; Git blob SHA-1 identyczne z lokalnymi oryginalnymi bajtami, ich SHA-256 wcześniej policzył Python `hashlib`. To dowód tożsamości pliku, a nie zaakceptowanego obrazu.
+- Zasoby produkcyjne: PNG 0; BASE 0/49; kompletne QA scen 0/49; imagegen użyte 0, odrzucone 0; nowe kompozyty 0. Nie przeprowadzano audytu/kompresji PNG, bo nie zmieniono obrazów. Brak testu APK lub shared PREVIEW.
+- Status końcowy: 54 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 541 TODO (=610). Raport: `docs/wallpapers/audit/2026-11-23/ref-batch-legnica-tarnow-koszalin.json`. Poprzednie wpisy pozostawiono.

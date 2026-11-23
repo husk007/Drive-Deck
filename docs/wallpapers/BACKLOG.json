@@ -37,8 +37,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 10,
-    "IN_PROGRESS": 3,
-    "DONE": 51,
+    "IN_PROGRESS": 0,
+    "DONE": 54,
     "REWORK": 3,
     "BLOCKED": 2,
     "TODO": 541
@@ -93,28 +93,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261123T175614Z-ref-legnica-tarnow-koszalin",
-    "started_at": "2026-11-23T17:56:14Z",
-    "heartbeat_at": "2026-11-23T17:56:14Z",
-    "expires_at": "2026-11-23T19:56:14Z",
-    "status": "IN_PROGRESS",
-    "task_ids": [
-      "legnica-kramy-sledziowe:REF",
-      "tarnow-ratusz:REF",
-      "koszalin-katedra:REF"
-    ],
-    "phase": "P0",
-    "notes": "Independent REF while pilot visual rework and shared runner blocked"
-  },
+  "active_run": null,
   "updated_on": "2026-11-23",
   "status_counts": {
-    "DONE": 51,
+    "DONE": 54,
     "REWORK": 3,
     "TODO": 541,
     "REVIEW": 10,
     "BLOCKED": 2,
-    "IN_PROGRESS": 3
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -14405,21 +14392,77 @@
       "id": "legnica-kramy-sledziowe:REF",
       "scene_id": "legnica-kramy-sledziowe",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/legnica-kramy-sledziowe/reference.json",
         "assets/wallpapers/scenes/legnica-kramy-sledziowe/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/reference.json",
+          "bytes": 3704,
+          "sha256": "d3aa909103707e2c6537206b5398aef02b54f11b19f217397d0947744ba551bc",
+          "git_blob_sha": "35374a19bcc4fca9390e6eefd0f9a27f6811b5c4",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/82b74c1815ce069421775df715a2bc6008a18018/assets/wallpapers/scenes/legnica-kramy-sledziowe/reference.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T18:02:10.038Z",
+          "verified_commit": "82b74c1815ce069421775df715a2bc6008a18018",
+          "sha256_method": "Python hashlib.sha256 on exact locally generated UTF-8 bytes; remote pinned Git blob SHA-1 byte identity independently confirmed"
+        },
+        {
+          "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/camera.json",
+          "bytes": 2923,
+          "sha256": "1c9f3c6e62618ef21a8dd3d49ffd166ebbdfb3ca03e6cdc290f0daf8a1b6f4bb",
+          "git_blob_sha": "26726b2e7e9fdb0799eef0823c688e99d20e5b5c",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/82b74c1815ce069421775df715a2bc6008a18018/assets/wallpapers/scenes/legnica-kramy-sledziowe/camera.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T18:02:10.038Z",
+          "verified_commit": "82b74c1815ce069421775df715a2bc6008a18018",
+          "sha256_method": "Python hashlib.sha256 on exact locally generated UTF-8 bytes; remote pinned Git blob SHA-1 byte identity independently confirmed"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T18:02:10.038Z",
+        "reviewed_by": "visual inspection of chosen image reference plus official architecture source, verified Commons photo metadata and byte-identical remote JSON readback",
+        "checks": [
+          {
+            "name": "Single photographic viewpoint and material inventory including architecture, vegetation, water, windows and lamps",
+            "result": "PASS"
+          },
+          {
+            "name": "Source photo rights documented; photo not redistributed",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 JSON parsed; local hashlib.sha256; exact remote blob SHA-1 content identity",
+            "result": "PASS"
+          },
+          {
+            "name": "Production BASE visual match, native master and composite",
+            "result": "NOT_DONE",
+            "scope": "BASE separate stage"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23T18:02:10.038Z: verified photographic REF and two JSON from pinned Git commit; rights in selected source not confirmed (reference only), licensed secondary Commons metadata; no BASE, no PNG."
       ],
       "queue_order": 383,
-      "updated_at": "2026-11-23T17:56:14Z",
-      "attempts": 1
+      "updated_at": "2026-11-23T18:02:10.038Z",
+      "attempts": 1,
+      "lease": null
     },
     {
       "id": "legnica-kramy-sledziowe:BASE",
@@ -14697,21 +14740,77 @@
       "id": "tarnow-ratusz:REF",
       "scene_id": "tarnow-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/tarnow-ratusz/reference.json",
         "assets/wallpapers/scenes/tarnow-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/tarnow-ratusz/reference.json",
+          "bytes": 3720,
+          "sha256": "cedfb77d09931306dbf073338bc433a1f9ee27b5f5ad01fcd3bf907636146c4b",
+          "git_blob_sha": "bc3e338d496f3b7f87ec2dad887ac126d09b2a54",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/82b74c1815ce069421775df715a2bc6008a18018/assets/wallpapers/scenes/tarnow-ratusz/reference.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T18:02:10.038Z",
+          "verified_commit": "82b74c1815ce069421775df715a2bc6008a18018",
+          "sha256_method": "Python hashlib.sha256 on exact locally generated UTF-8 bytes; remote pinned Git blob SHA-1 byte identity independently confirmed"
+        },
+        {
+          "path": "assets/wallpapers/scenes/tarnow-ratusz/camera.json",
+          "bytes": 2955,
+          "sha256": "5952f4fdde69483b3022bb0775ef765bbc500457e14d9528d0c0b773ab5d9fc0",
+          "git_blob_sha": "d202ddf0746fafc5e84544fbe01206a0a9576ab3",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/82b74c1815ce069421775df715a2bc6008a18018/assets/wallpapers/scenes/tarnow-ratusz/camera.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T18:02:10.038Z",
+          "verified_commit": "82b74c1815ce069421775df715a2bc6008a18018",
+          "sha256_method": "Python hashlib.sha256 on exact locally generated UTF-8 bytes; remote pinned Git blob SHA-1 byte identity independently confirmed"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T18:02:10.038Z",
+        "reviewed_by": "visual inspection of chosen image reference plus official architecture source, verified Commons photo metadata and byte-identical remote JSON readback",
+        "checks": [
+          {
+            "name": "Single photographic viewpoint and material inventory including architecture, vegetation, water, windows and lamps",
+            "result": "PASS"
+          },
+          {
+            "name": "Source photo rights documented; photo not redistributed",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 JSON parsed; local hashlib.sha256; exact remote blob SHA-1 content identity",
+            "result": "PASS"
+          },
+          {
+            "name": "Production BASE visual match, native master and composite",
+            "result": "NOT_DONE",
+            "scope": "BASE separate stage"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23T18:02:10.038Z: verified photographic REF and two JSON from pinned Git commit; rights in selected source not confirmed (reference only), licensed secondary Commons metadata; no BASE, no PNG."
       ],
       "queue_order": 395,
-      "updated_at": "2026-11-23T17:56:14Z",
-      "attempts": 1
+      "updated_at": "2026-11-23T18:02:10.038Z",
+      "attempts": 1,
+      "lease": null
     },
     {
       "id": "tarnow-ratusz:BASE",
@@ -14989,21 +15088,77 @@
       "id": "koszalin-katedra:REF",
       "scene_id": "koszalin-katedra",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/koszalin-katedra/reference.json",
         "assets/wallpapers/scenes/koszalin-katedra/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/koszalin-katedra/reference.json",
+          "bytes": 3706,
+          "sha256": "453204945118a989ac7ffa78e47f3a8a447430dc2a833ac6c9fb12c029ed2054",
+          "git_blob_sha": "84804da52d48cb5d8e73b972b163683129d9fcff",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/82b74c1815ce069421775df715a2bc6008a18018/assets/wallpapers/scenes/koszalin-katedra/reference.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T18:02:10.038Z",
+          "verified_commit": "82b74c1815ce069421775df715a2bc6008a18018",
+          "sha256_method": "Python hashlib.sha256 on exact locally generated UTF-8 bytes; remote pinned Git blob SHA-1 byte identity independently confirmed"
+        },
+        {
+          "path": "assets/wallpapers/scenes/koszalin-katedra/camera.json",
+          "bytes": 2986,
+          "sha256": "4c8ff5f3cf0731b8206e3dd1e5d6d507e2049de3b5af06d45fa0820e681c0019",
+          "git_blob_sha": "127353b5715bdf86a4d178fcd462952cc4087470",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/82b74c1815ce069421775df715a2bc6008a18018/assets/wallpapers/scenes/koszalin-katedra/camera.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T18:02:10.038Z",
+          "verified_commit": "82b74c1815ce069421775df715a2bc6008a18018",
+          "sha256_method": "Python hashlib.sha256 on exact locally generated UTF-8 bytes; remote pinned Git blob SHA-1 byte identity independently confirmed"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T18:02:10.038Z",
+        "reviewed_by": "visual inspection of chosen image reference plus official architecture source, verified Commons photo metadata and byte-identical remote JSON readback",
+        "checks": [
+          {
+            "name": "Single photographic viewpoint and material inventory including architecture, vegetation, water, windows and lamps",
+            "result": "PASS"
+          },
+          {
+            "name": "Source photo rights documented; photo not redistributed",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 JSON parsed; local hashlib.sha256; exact remote blob SHA-1 content identity",
+            "result": "PASS"
+          },
+          {
+            "name": "Production BASE visual match, native master and composite",
+            "result": "NOT_DONE",
+            "scope": "BASE separate stage"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23T18:02:10.038Z: verified photographic REF and two JSON from pinned Git commit; rights in selected source not confirmed (reference only), licensed secondary Commons metadata; no BASE, no PNG."
       ],
       "queue_order": 407,
-      "updated_at": "2026-11-23T17:56:14Z",
-      "attempts": 1
+      "updated_at": "2026-11-23T18:02:10.038Z",
+      "attempts": 1,
+      "lease": null
     },
     {
       "id": "koszalin-katedra:BASE",
@@ -20035,15 +20190,17 @@
     "full_scene_qa_count": 0
   },
   "last_reference_batch": {
-    "run_id": "wallpapers-20261123T165822Z-ref-lubuskie-plock",
+    "run_id": "wallpapers-20261123T175614Z-ref-legnica-tarnow-koszalin",
     "scene_ids": [
-      "gorzow-katedra",
-      "zielona-gora-ratusz",
-      "plock-wzgorze-tumskie"
+      "legnica-kramy-sledziowe",
+      "tarnow-ratusz",
+      "koszalin-katedra"
     ],
-    "new_done": 3,
-    "artifact_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
-    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-gorzow-zielona-plock.json"
+    "files_confirmed": 6,
+    "source_photos_bundled": false,
+    "approved_base_count": 0,
+    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-legnica-tarnow-koszalin.json",
+    "hash_method": "Python hashlib.sha256 on final local UTF-8 bytes; all six pinned Git blobs remotely read back and SHA-1 identifiers exactly matched local file blobs"
   },
   "last_technical_fixture": {
     "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
@@ -20060,5 +20217,5 @@
     "generation_calls": 0,
     "production_ready": false
   },
-  "last_run_note": "wallpapers-20261123T165822Z-ref-lubuskie-plock: 3 verified REF stages DONE, 6 metadata JSON, SHA-256 via Python hashlib with exact Git blob match; PNG=0; BASE=0/49; QA=0/49; Hiellego, shared PREVIEW and Mazury unchanged; lease released."
+  "last_run_note": "wallpapers-20261123T175614Z-ref-legnica-tarnow-koszalin: 3 independently inspected REF DONE, 6 JSON, SHA-256 via Python hashlib and exact pinned Git blob verification, PNG 0, accepted BASE 0/49, complete scene QA 0/49, no unresolved pilot blockers changed, lease released."
 }
