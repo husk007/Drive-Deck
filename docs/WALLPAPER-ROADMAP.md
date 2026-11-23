@@ -218,7 +218,7 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 2026-11-23T06:23Z · **28 DONE · 11 REVIEW · 2 REWORK · 2 BLOCKED · 567 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. REF Wrocław + Poznań potwierdzone: 4/4 JSON sprawdzone z GitHuba. Wygenerowano jednego nowego kandydata PNG Mazur, lecz nie opublikowano binarnego źródła; brak nowych PNG w repo.
+Stan po przebiegu 2026-11-23T08:07:51.492Z · **30 DONE · 11 REVIEW · 2 REWORK · 2 BLOCKED · 565 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. REF Łódź + Katowice potwierdzone: 4/4 JSON sprawdzone z GitHuba. Wygenerowano jednego nowego kandydata PNG Mazur, lecz nie opublikowano binarnego źródła; brak nowych PNG w repo.
 
 | Scena | Etapy DONE | Bieżący stan |
 |---|---:|---|
@@ -229,8 +229,8 @@ Stan po przebiegu 2026-11-23T06:23Z · **28 DONE · 11 REVIEW · 2 REWORK · 2 B
 | Gdańsk | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw). |
 | Wrocław | 1/12 | REF DONE: [kadr i źródła](../assets/wallpapers/scenes/wroclaw-ratusz/reference.json) + [kamera](../assets/wallpapers/scenes/wroclaw-ratusz/camera.json); kandydat BASE pozostaje REVIEW. |
 | Poznań | 1/12 | REF DONE: [kadr i źródła](../assets/wallpapers/scenes/poznan-ratusz/reference.json) + [kamera](../assets/wallpapers/scenes/poznan-ratusz/camera.json); kandydat BASE pozostaje REVIEW. |
-| Łódź | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/lodz-manufaktura). |
-| Katowice | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/katowice-spodek). |
+| Łódź | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/lodz-manufaktura/reference.json) i [camera](../assets/wallpapers/scenes/lodz-manufaktura/camera.json). BASE REVIEW: [wcześniejsze kandydaty](../assets/wallpapers/candidates/field-batch-v1/lodz-manufaktura). |
+| Katowice | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/katowice-spodek/reference.json) i [camera](../assets/wallpapers/scenes/katowice-spodek/camera.json). BASE REVIEW: [wcześniejsze kandydaty](../assets/wallpapers/candidates/field-batch-v1/katowice-spodek). |
 | Gdynia | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza). |
 | Szczecin | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego). |
 | Bydgoszcz | 0/12 | REF TODO; BASE TODO |
@@ -305,3 +305,7 @@ Do repo dodano `scripts/wallpapers/build_shared_native_qa.py` i `.github/workflo
 ### 2026-11-23T04:03Z — REF Mazury + Warszawa, bez fałszywego przyrostu obrazów
 
 Dwa etapy źródeł zdjęciowych przeszły kontrolę wybranego rzeczywistego kadru i mają po dwa zweryfikowane pliki JSON. [Mazury](../assets/wallpapers/scenes/region-mazury/reference.json) — jedno zdjęcie jeziora Śniardwy z okolic Folwarku Łuknajno, odróżnione od jeziora Łuknajno. [Warszawa](../assets/wallpapers/scenes/warszawa-pkin/reference.json) — frontalny PKiN z parku. Materiały graficzne 16:9 nadal są do przygotowania; źródła nie są rozpowszechniane w repo. Wykonano **0 nowych PNG**, **0 wywołań generatora**, 4 JSON potwierdzone z GitHuba; nie zmieniano danych Hiellego i shared. REF DONE nie stanowi BASE DONE. Aktualny bilans: 24 DONE / 11 REVIEW / 2 REWORK / 1 BLOCKED / 572 TODO.
+
+### 2026-11-23T08:07:51.492Z — REF Łódź, Katowice i QA alfy Mazur
+
+Zweryfikowano rzeczywiste zdjęcia i licencje Commons; 4/4 plików JSON w repo przeszły odczyt z przypiętego commitu i SHA-256. REF 2× DONE, BASE 0/49, pełne QA 0/49. Lokalnie wykonano [normalizację alfa](wallpapers/audit/2026-11-23/region-mazury-alpha-recovery.json) istniejącej grafiki Mazur, bez zmiany RGB; woda i trzciny pozostają niesepаrowane, źródło nie zostało wgrane do repo. Nowych PNG w GitHub 0; runner shared:PREVIEW nadal nie uruchamia kroków. Dzierżawa odzyskana i zwolniona.

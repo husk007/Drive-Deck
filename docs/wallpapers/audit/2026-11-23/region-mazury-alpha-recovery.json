@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-23T08:07:51.492Z",
+  "task_id": "region-mazury:BASE",
+  "status": "LOCAL_QA_ONLY_NOT_PRODUCTION_APPROVED",
+  "source_generation_id": "f1b5df47-86cb-44e8-a10b-07257a1ab5fa",
+  "source_png": {
+    "file": "region-mazury-master-candidate-v1.png",
+    "sha256": "5e330de471da2b5d5c7ea9092618ca528dd8cc3c781a45fac2de4783276323de",
+    "canvas": [
+      1672,
+      941
+    ],
+    "mode": "RGBA"
+  },
+  "method": "Set alpha pixels >=248 to 255, leave RGB unchanged and preserve lower-alpha antialiased horizon and sky alpha 0.",
+  "alpha_before": {
+    "zero": 605968,
+    "partial": 967358,
+    "opaque": 26,
+    "water_median_alpha": 252
+  },
+  "alpha_after": {
+    "zero": 605968,
+    "partial": 42219,
+    "opaque": 925165
+  },
+  "local_outputs": [
+    {
+      "file": "region-mazury-alpha-normalized-review.png",
+      "bytes": 1996998,
+      "sha256": "8baf48fc232ebafa42d9939c8665a7322dee9e79b6a7e72c049885f4f708930b"
+    },
+    {
+      "file": "region-mazury-original-alpha-diagnostic.png",
+      "bytes": 153520,
+      "sha256": "af1a7c6e7d582bac41a80fc35ac3237d6771c1a86eb0659b41c2cf68c6cfa457"
+    },
+    {
+      "file": "region-mazury-alpha-normalization-comparison.jpg",
+      "bytes": 451237,
+      "sha256": "cf156fae4bfe04bf098fbdc316099695ce4f9c932fa51157b45812bf111ff95a"
+    }
+  ],
+  "checks": {
+    "RGB_identical": true,
+    "sky_alpha_zero_preserved": true,
+    "QA_composite_visually_reviewed": true,
+    "independent_water_layer": false,
+    "independent_reeds_layer": false,
+    "geometry_approved": false,
+    "source_binary_uploaded_to_github": false
+  },
+  "conclusion": "The alpha defect is largely near-opaque 251-252 (not fully transparent water); deterministic cleanup technically works, but this does not solve semantic separation or provenance. BASE remains BLOCKED. All corrected binaries are local only, do not count as repo materials."
+}
