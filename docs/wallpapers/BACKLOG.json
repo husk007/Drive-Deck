@@ -89,15 +89,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-23T06:23:00Z",
+  "active_run": {
+    "run_id": "wallpaper-20261123-native-mazury-mask-provenance-10",
+    "started_at": "2026-11-23T06:59:06.613Z",
+    "expires_at": "2026-11-23T07:34:06.613Z",
+    "heartbeat_at": "2026-11-23T06:59:06.613Z",
+    "task_ids": [
+      "region-mazury:BASE"
+    ],
+    "purpose": "Recover local image_gen candidate and export true alpha QA masks; no production approval"
+  },
+  "updated_on": "2026-11-23T06:59:06.613Z",
   "status_counts": {
     "TODO": 567,
+    "IN_PROGRESS": 1,
     "DONE": 28,
     "REVIEW": 11,
     "REWORK": 2,
-    "BLOCKED": 2,
-    "IN_PROGRESS": 0,
+    "BLOCKED": 1,
     "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -16173,7 +16182,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -16229,8 +16238,15 @@
         "2026-11-23 generated one new native real-image candidate; source remains local attachment, not a repo PNG. Full independent water/vegetation separation, correct material alpha and remote readback required."
       ],
       "queue_order": 504,
-      "updated_at": "2026-11-23T06:23:00Z",
-      "attempts": 1
+      "updated_at": "2026-11-23T06:59:06.613Z",
+      "attempts": 1,
+      "lease": {
+        "run_id": "wallpaper-20261123-native-mazury-mask-provenance-10",
+        "started_at": "2026-11-23T06:59:06.613Z",
+        "expires_at": "2026-11-23T07:34:06.613Z",
+        "heartbeat_at": "2026-11-23T06:59:06.613Z",
+        "previous_status": "BLOCKED"
+      }
     },
     {
       "id": "region-mazury:DEPTH",
