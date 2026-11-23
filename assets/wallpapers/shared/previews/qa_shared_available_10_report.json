@@ -260,14 +260,16 @@
       "width": 960,
       "height": 216,
       "bytes": 622409,
-      "sha256": "ae485f51614ed56619c941fb0857496009585cccd4f530b8401f730e7ea25e03"
+      "sha256": "ae485f51614ed56619c941fb0857496009585cccd4f530b8401f730e7ea25e03",
+      "git_blob_sha": "b3be1b784abacb1ae19a79854f6e04bebd065d00"
     },
     {
       "path": "assets/wallpapers/shared/previews/qa_shared_available_10_repeat.png",
       "width": 960,
       "height": 216,
       "bytes": 622409,
-      "sha256": "48ec63539f8ef3ac1c88788a8183d9deeba4f618dd9f23105065380077c13cc9"
+      "sha256": "48ec63539f8ef3ac1c88788a8183d9deeba4f618dd9f23105065380077c13cc9",
+      "git_blob_sha": "b319d1f6056ad942cc69857ee3e3d2a0b2f5b78c"
     }
   ],
   "checks": {
@@ -275,8 +277,16 @@
     "require_all_20": "NOT_MET",
     "native_final_preview": "NOT_MET - reduced images",
     "tileability": "not asserted; visually test discontinuity",
-    "github_persisted": "PENDING",
-    "visual_review": "PENDING"
+    "github_persisted": "PASS - both files full downloaded from main, bytes and SHA-256 matched source",
+    "visual_review": "PASS_DIAGNOSTIC_ONLY - 10 materials, 3 contrast backgrounds, alpha and hard 2x2 repeats; no native-scale visual QA",
+    "source_sha_match_backlog": "PASS for all 10 source PNGs"
   },
-  "production_ready": false
+  "production_ready": false,
+  "readback_commit": "643e8df2918b739a7121b8cfd8b6c1ee8efcf252",
+  "notes": [
+    "Diagnostic RGB PNGs are pixel-derived from sources and are not production layers.",
+    "A zero opposite-edge alpha delta does not establish color-seam-free tiling.",
+    "Fog alpha max is 39 (far) and 37 (near), subtle on light background.",
+    "Nine larger files are not retrievable as complete binary through the current connector; cloud_cumulus was retrievable but uses compressed RGBA requiring a full DEFLATE decoder."
+  ]
 }
