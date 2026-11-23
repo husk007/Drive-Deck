@@ -464,3 +464,13 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - Shared: sprawdzono GitHub Actions #45104101736, job native-qa zawiódł przed jakimkolwiek krokiem (steps=0). Nie udawano, że uruchomiono skrypt i nie podniesiono `shared:PREVIEW`. Również APK #45162432571 kończy się zerowym przebiegiem kroków. Generator 0 wykorzystanych / 0 odrzuconych, PNG 0, kompozyty 0.
 - Przy braku lokalnego pełnego checkoutu i nowych PNG nie uruchomiono `audit_assets.py`/kompresji; REF zweryfikowano parserem JSON, inwentaryzacją i hashlib. Narzędziowe PASS nie oznacza zaakceptowanego BASE.
 - Wynik: DONE 60, REVIEW 10, REWORK 3, BLOCKED 2, TODO 535; zaakceptowane BASE **0/49**, pełne QA scen **0/49**. Powtarzające się blokady: wyposażenie/nasadzenia, przesłony i korzenie Hiellego, runner shared PREVIEW i wodno-roślinny master Mazur. Raport `docs/wallpapers/audit/2026-11-23/ref-batch-beskidy-bieszczady-karkonosze.json`. Lease zwolniona.
+
+
+## 2026-11-23T21:06:46.232Z — P0: niezależne regiony Bałtyk, Kaszuby, Jura
+
+- Odczytano bieżący PRODUCTION-PLAN, audyt Hiellego, BACKLOG i poprzednie RUNS. Poprzedni przebieg zwolnił dzierżawę; aktywne zadania IN_PROGRESS: 0. Utworzono nowy lease i najpierw utrwalono trzy REF jako IN_PROGRESS na main.
+- Wykonano `region-baltyk:REF` (nadmorska plaża i wydmy widziane ukośnie z góry), `region-kaszuby:REF` (Jezioro Ostrzyckie z Jastrzębiej Góry w Ostrzycach) i `region-jura:REF` (Ogrodzieniec). Każdy ma `reference.json` oraz `camera.json`; uwzględniono teren, wodę, roślinność, zabudowę, okna i lampy. Nie kopiowano źródłowych fotografii.
+- Zdalny odczyt sześciu plików i porównanie SHA-256 dla bajtów UTF-8 wykonano w JS; niezależne Python `hashlib` zweryfikowało testowe wektory (puste, abc, polski tekst). Nie było bezpośredniego Python-hashlib plików GitHub ze względu na brak lokalnego checkoutu/DNS. Szczegóły i sześć hashy: `docs/wallpapers/audit/2026-11-23/ref-batch-baltyk-kaszuby-jura.json`.
+- Źródła fotograficzne są tylko podstawą referencji, bez prawa do skopiowania pikseli do paczki. Bałtycki kadr lotniczy wymaga ostatecznego potwierdzenia przed BASE, bo plan ogólny zakłada niski horyzont. Nie zamrażano geometrii, nie przypisywano N_A ani output_waivers.
+- Hiellego REWORK (wyposażenie/nasadzenia, przesłony i korzenie), shared PREVIEW BLOCKED (runner 0 kroków) i Mazury bez nowych danych. Nie ponawiano bezcelowych generacji.
+- Wynik: **63 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 532 TODO = 610**. BASE **0/49**, pełne QA scen **0/49**; grafiki PNG 0, kompozyty 0, Imagegen wykorzystane/odrzucone 0/0. Audyt PNG i bezstratna kompresja nie były uruchamiane, bo nie było nowych PNG. Harmonogram aktywny.
