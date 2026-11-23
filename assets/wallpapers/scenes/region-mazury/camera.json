@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "region-mazury",
+  "projection": "Szeroki, naturalny widok z niewielkiej wysokości nad brzegiem/folwarkiem, daleki horyzont. Nie wolno składać widoków z wieży Łuknajno nad innym jeziorem.",
+  "target_canvas": {
+    "width": null,
+    "height": null,
+    "native": true,
+    "frozen": false,
+    "source": "Docelowy rozmiar ustalić podczas BASE bez sztucznego powiększania"
+  },
+  "photo_preview": {
+    "size_px": [
+      512,
+      512
+    ],
+    "viewed": true,
+    "frame_crop_reference_px": [
+      0,
+      0,
+      512,
+      288
+    ],
+    "crop_reason": "16:9 ograniczający górną część fotografii do Śniardw, dalekiego brzegu i zieleni; zabudowa folwarku pozostaje poza proponowanym kadrem",
+    "crop_not_final_source_file": true,
+    "original_dimensions_unverified": true
+  },
+  "reference_normalized_points": [
+    {
+      "id": "distant_shore",
+      "point_in_source_preview_px": [
+        256,
+        149
+      ],
+      "verified": "approximate_from_viewed_thumbnail",
+      "meaning": "Niski ciemny horyzont przez szerokość jeziora"
+    },
+    {
+      "id": "water_mid",
+      "point_in_source_preview_px": [
+        256,
+        189
+      ],
+      "verified": "approximate_from_viewed_thumbnail",
+      "meaning": "Otwarta tafla Śniardw"
+    },
+    {
+      "id": "near_green_edge",
+      "point_in_source_preview_px": [
+        256,
+        242
+      ],
+      "verified": "approximate_from_viewed_thumbnail",
+      "meaning": "Nieregularna granica zieleni/brzegu z jeziorem"
+    }
+  ],
+  "layer_plan": [
+    "sky (shared, not baked)",
+    "terrain_far (distant shore silhouette)",
+    "water (independent from precipitation)",
+    "terrain_near (dry banks; no snow/wetness)",
+    "seasonal reeds and tree crowns only where image shows them",
+    "lighting and weather later as independent layers"
+  ],
+  "constraints": [
+    "To samo niebo i jeden krajobraz w każdej porze roku",
+    "Nie przenosić obiektów z jeziora Łuknajno nad Śniardwy",
+    "Bez zamrożonego Księżyca, chmur, śniegu i refleksów w wodzie",
+    "Źródło 512x512 służy tylko referencji; finalny master 16:9 ma zostać osobno oceniony"
+  ],
+  "qa": {
+    "photo_reference_checked": true,
+    "ref_anchors_only": true,
+    "master_geometry_approved": false,
+    "reason": "Punkty dotyczą źródłowego podglądu, nie nowej ilustracji; nie używać ich jako współrzędnych masek."
+  }
+}
