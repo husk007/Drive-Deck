@@ -37,8 +37,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 11,
-    "IN_PROGRESS": 3,
-    "DONE": 39,
+    "IN_PROGRESS": 0,
+    "DONE": 42,
     "REWORK": 2,
     "BLOCKED": 2,
     "TODO": 553
@@ -93,26 +93,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpaper-20261123-1401-refs-kielce-radom-czestochowa-11",
-    "started_at": "2026-11-23T13:05:19.667Z",
-    "heartbeat_at": "2026-11-23T13:05:19.667Z",
-    "expires_at": "2026-11-23T13:55:19.667Z",
-    "phase": "P0: ready independent REF while Hiellego/shared need new inputs",
-    "task_ids": [
-      "kielce-palac-biskupow:REF",
-      "radom-ratusz:REF",
-      "czestochowa-jasna-gora:REF"
-    ],
-    "owner": "scheduled-automation-11"
-  },
-  "updated_on": "2026-11-23T13:05:19.667Z",
+  "active_run": null,
+  "updated_on": "2026-11-23T13:10:04.216Z",
   "status_counts": {
-    "DONE": 39,
+    "DONE": 42,
     "REVIEW": 11,
     "REWORK": 2,
     "BLOCKED": 2,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 0,
     "TODO": 553
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -10255,27 +10243,65 @@
       "id": "kielce-palac-biskupow:REF",
       "scene_id": "kielce-palac-biskupow",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/kielce-palac-biskupow/reference.json",
         "assets/wallpapers/scenes/kielce-palac-biskupow/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/reference.json",
+          "sha256": "c9c04482606124f487410eb21d32734c6b3630063d1a714059ca1ef777ae17a8",
+          "bytes": 3881,
+          "git_blob_sha": "86196ea977b235f4267be734a97d26e2d170b511",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/kielce-palac-biskupow/reference.json",
+          "verified_at": "2026-11-23T13:10:03.800Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/camera.json",
+          "sha256": "ea884076a044231f7a8e45ab60c96ba296e25dca3302f31f759edd45f69a24c2",
+          "bytes": 3081,
+          "git_blob_sha": "815d911a1785878025dd0cf568618b374db48cdc",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/kielce-palac-biskupow/camera.json",
+          "verified_at": "2026-11-23T13:10:03.805Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T13:10:04.216Z",
+        "reviewed_by": "Selected source photographs visually inspected, JSON records re-read from main",
+        "checks": [
+          {
+            "name": "Actual place and visual inventory recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Rights, crop, unresolved geometry recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "JSON parse, bytes and SHA-256 integrity",
+            "result": "PASS",
+            "method": "Portable JavaScript SHA-256 tested with Python hashlib known-answer digests; independent Python check of fetched remote bytes not performed"
+          }
+        ],
+        "notes": "REF only. No source photographs republished and no BASE or physical master generated."
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: Verified photo/reference/camera pair committed; visual reference only, no production BASE or QA."
       ],
       "queue_order": 239,
-      "lease": {
-        "run_id": "wallpaper-20261123-1401-refs-kielce-radom-czestochowa-11",
-        "started_at": "2026-11-23T13:05:19.667Z",
-        "heartbeat_at": "2026-11-23T13:05:19.667Z",
-        "expires_at": "2026-11-23T13:55:19.667Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T13:05:19.667Z"
+      "updated_at": "2026-11-23T13:10:04.216Z",
+      "blocked_reason": null
     },
     {
       "id": "kielce-palac-biskupow:BASE",
@@ -10553,27 +10579,65 @@
       "id": "radom-ratusz:REF",
       "scene_id": "radom-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/radom-ratusz/reference.json",
         "assets/wallpapers/scenes/radom-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/radom-ratusz/reference.json",
+          "sha256": "5b0fca871f93d49bf309d0b08f7847e0c8b3b30f334111577eba8cae0905944c",
+          "bytes": 3353,
+          "git_blob_sha": "03121f84b4266f0d36047a1b2305df2f987cb4eb",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/radom-ratusz/reference.json",
+          "verified_at": "2026-11-23T13:10:03.819Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/radom-ratusz/camera.json",
+          "sha256": "b770ec0850719a7ba8b0049f26fad2433e6af58fb878bff267a15a5a7136bd04",
+          "bytes": 3031,
+          "git_blob_sha": "c5b361d890a678f3b709880420dcd48a6a635cf0",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/radom-ratusz/camera.json",
+          "verified_at": "2026-11-23T13:10:03.814Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T13:10:04.216Z",
+        "reviewed_by": "Selected source photographs visually inspected, JSON records re-read from main",
+        "checks": [
+          {
+            "name": "Actual place and visual inventory recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Rights, crop, unresolved geometry recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "JSON parse, bytes and SHA-256 integrity",
+            "result": "PASS",
+            "method": "Portable JavaScript SHA-256 tested with Python hashlib known-answer digests; independent Python check of fetched remote bytes not performed"
+          }
+        ],
+        "notes": "REF only. No source photographs republished and no BASE or physical master generated."
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: Verified photo/reference/camera pair committed; visual reference only, no production BASE or QA."
       ],
       "queue_order": 251,
-      "lease": {
-        "run_id": "wallpaper-20261123-1401-refs-kielce-radom-czestochowa-11",
-        "started_at": "2026-11-23T13:05:19.667Z",
-        "heartbeat_at": "2026-11-23T13:05:19.667Z",
-        "expires_at": "2026-11-23T13:55:19.667Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T13:05:19.667Z"
+      "updated_at": "2026-11-23T13:10:04.216Z",
+      "blocked_reason": null
     },
     {
       "id": "radom-ratusz:BASE",
@@ -10851,27 +10915,65 @@
       "id": "czestochowa-jasna-gora:REF",
       "scene_id": "czestochowa-jasna-gora",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/czestochowa-jasna-gora/reference.json",
         "assets/wallpapers/scenes/czestochowa-jasna-gora/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/reference.json",
+          "sha256": "efb87a8fb614bfa686fb48e081ecc3644c885dba7be64754c83254802ce209c9",
+          "bytes": 3896,
+          "git_blob_sha": "48e0541a07c68babc1f90a05d2521fe41e4e6925",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/czestochowa-jasna-gora/reference.json",
+          "verified_at": "2026-11-23T13:10:03.810Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/camera.json",
+          "sha256": "b44ff69ccd25e671e6b204e143969edc812208822ed706b128036b319bd8e249",
+          "bytes": 2997,
+          "git_blob_sha": "6c94d88bda121be02e41e67ce872ad2cbc3aed58",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/czestochowa-jasna-gora/camera.json",
+          "verified_at": "2026-11-23T13:10:03.823Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T13:10:04.216Z",
+        "reviewed_by": "Selected source photographs visually inspected, JSON records re-read from main",
+        "checks": [
+          {
+            "name": "Actual place and visual inventory recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Rights, crop, unresolved geometry recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "JSON parse, bytes and SHA-256 integrity",
+            "result": "PASS",
+            "method": "Portable JavaScript SHA-256 tested with Python hashlib known-answer digests; independent Python check of fetched remote bytes not performed"
+          }
+        ],
+        "notes": "REF only. No source photographs republished and no BASE or physical master generated."
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: Verified photo/reference/camera pair committed; visual reference only, no production BASE or QA."
       ],
       "queue_order": 263,
-      "lease": {
-        "run_id": "wallpaper-20261123-1401-refs-kielce-radom-czestochowa-11",
-        "started_at": "2026-11-23T13:05:19.667Z",
-        "heartbeat_at": "2026-11-23T13:05:19.667Z",
-        "expires_at": "2026-11-23T13:55:19.667Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T13:05:19.667Z"
+      "updated_at": "2026-11-23T13:10:04.216Z",
+      "blocked_reason": null
     },
     {
       "id": "czestochowa-jasna-gora:BASE",
@@ -19379,14 +19481,16 @@
     "complete_scene_qa": 0
   },
   "last_reference_batch": {
-    "run_id": "wallpaper-20261123-1300-refs-bialystok-olsztyn-opole",
+    "run_id": "wallpaper-20261123-1401-refs-kielce-radom-czestochowa-11",
     "scene_ids": [
-      "bialystok-palac-branickich",
-      "olsztyn-zamek",
-      "opole-ratusz"
+      "kielce-palac-biskupow",
+      "radom-ratusz",
+      "czestochowa-jasna-gora"
     ],
-    "source_commit": "54ec4a08560c4b00e3b9098c9f4ef0b5381bbc9e",
-    "verified_at": "2026-11-23T12:07:57.545Z"
+    "source_commit": "561e7dcab2d9d88aab37d499a4d7740b4bca4056",
+    "verified_at": "2026-11-23T13:10:04.216Z",
+    "readback_count": 6,
+    "sha256_method": "JS SHA-256 with hashlib vectors; no independent Python fetch hashing"
   },
   "last_technical_fixture": {
     "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
