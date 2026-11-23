@@ -1,6 +1,6 @@
 # DriveDeck — plan wykonania biblioteki tapet warstwowych
 
-**Aktualizacja 2026-11-23, 14:10 Europe/Warsaw:** `kielce-palac-biskupow:REF`, `radom-ratusz:REF`, `czestochowa-jasna-gora:REF` osiągnęły DONE po obejrzeniu fotografii źródłowych i odczycie sześciu trwałych JSON. 42/610 DONE; BASE 0/49, QA scen 0/49; Hiellego, shared PREVIEW i BASE Mazur nadal wymagają realnego wejścia. Szczegóły: [raport partii](docs/wallpapers/audit/2026-11-23/ref-batch-kielce-radom-czestochowa.json). Bez nowych PNG i bez przechodzenia z P0.
+**Aktualizacja 2026-11-23:** Trzy nowe REF: Sopot, Elbląg, Kalisz. Sześć JSON zdalnie odczytanych, SHA-256 policzone przez Python `hashlib` i porównane z potwierdzonymi bajtami Git. **48 DONE / 610**, 11 REVIEW, 2 REWORK, 2 BLOCKED, 547 TODO. BASE **0/49**, pełne QA **0/49**. Brak nowych PNG i generacji. [Raport partii](wallpapers/audit/2026-11-23/ref-batch-sopot-elblag-kalisz.json). Faza nadal P0.
 
 Aktualizacja planu: **22 listopada 2026**. Zakres `assets-v1` pozostaje zamknięty: **49 scen, 12 etapów na scenę oraz 22 zadania wspólne, razem 610 rekordów**. Wymagania materiałów i odbioru pozostają obowiązujące. Historia przebiegów znajduje się w [RUNS.md](wallpapers/RUNS.md) i historii Git; ten dokument opisuje bieżącą kolejność i warunki ukończenia.
 
@@ -220,15 +220,15 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 2026-11-23T09:03:41.687Z · **33 DONE · 11 REVIEW · 2 REWORK · 2 BLOCKED · 562 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. REF Gdynia, Szczecin i Bydgoszcz potwierdzone: 6/6 JSON odczytanych z przypiętego commitu z SHA-256. Nie powstały nowe PNG ani generacje; materiały BASE istniejące wcześniej pozostają niezaakceptowane.
+Stan po przebiegu 2026-11-23T15:16:41.220Z · **48 DONE · 11 REVIEW · 2 REWORK · 2 BLOCKED · 547 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. W tym przebiegu REF Sopot, Elbląg i Kalisz: 6/6 JSON odczytanych z przypiętego commitu i potwierdzonych przez `hashlib`. Nie ma nowych PNG, generacji ani kompozytów.
 
 | Scena | Etapy DONE | Bieżący stan |
 |---|---:|---|
 | Żyrardów — Hiellego | 1/12 | BASE REVIEW; DEPTH/TRUNKS REWORK. Pnie niezgodne z nasadzeniem, koron sezonowych nie zatwierdzono. |
 | Żyrardów — kościół | 1/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol). |
 | Warszawa | 1/12 | REF DONE: [foto, kadr i kamery](../assets/wallpapers/scenes/warszawa-pkin/reference.json) + [camera](../assets/wallpapers/scenes/warszawa-pkin/camera.json); BASE REVIEW (niezatwierdzony). |
-| Kraków | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice). |
-| Gdańsk | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw). |
+| Kraków | 1/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice). |
+| Gdańsk | 1/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw). |
 | Wrocław | 1/12 | REF DONE: [kadr i źródła](../assets/wallpapers/scenes/wroclaw-ratusz/reference.json) + [kamera](../assets/wallpapers/scenes/wroclaw-ratusz/camera.json); kandydat BASE pozostaje REVIEW. |
 | Poznań | 1/12 | REF DONE: [kadr i źródła](../assets/wallpapers/scenes/poznan-ratusz/reference.json) + [kamera](../assets/wallpapers/scenes/poznan-ratusz/camera.json); kandydat BASE pozostaje REVIEW. |
 | Łódź | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/lodz-manufaktura/reference.json) i [camera](../assets/wallpapers/scenes/lodz-manufaktura/camera.json). BASE REVIEW: [wcześniejsze kandydaty](../assets/wallpapers/candidates/field-batch-v1/lodz-manufaktura). |
@@ -236,21 +236,21 @@ Stan po przebiegu 2026-11-23T09:03:41.687Z · **33 DONE · 11 REVIEW · 2 REWORK
 | Gdynia | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/gdynia-dar-pomorza/reference.json) i [camera](../assets/wallpapers/scenes/gdynia-dar-pomorza/camera.json); BASE REVIEW: [wcześniejszy kandydat](../assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza). |
 | Szczecin | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json) i [camera](../assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json); BASE REVIEW: [wcześniejszy kandydat](../assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego). |
 | Bydgoszcz | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/bydgoszcz-spichrze/reference.json) i [camera](../assets/wallpapers/scenes/bydgoszcz-spichrze/camera.json). BASE TODO, bez zatwierdzonego PNG. |
-| Toruń | 0/12 | REF TODO; BASE TODO |
-| Lublin | 0/12 | REF TODO; BASE TODO |
-| Rzeszów | 0/12 | REF TODO; BASE TODO |
-| Białystok | 0/12 | REF TODO; BASE TODO |
-| Olsztyn | 0/12 | REF TODO; BASE TODO |
-| Opole | 0/12 | REF TODO; BASE TODO |
-| Kielce | 0/12 | REF TODO; BASE TODO |
-| Radom | 0/12 | REF TODO; BASE TODO |
-| Częstochowa | 0/12 | REF TODO; BASE TODO |
-| Bielsko-Biała | 0/12 | REF TODO; BASE TODO |
-| Gliwice | 0/12 | REF TODO; BASE TODO |
-| Zabrze | 0/12 | REF TODO; BASE TODO |
-| Sopot | 0/12 | REF TODO; BASE TODO |
-| Elbląg | 0/12 | REF TODO; BASE TODO |
-| Kalisz | 0/12 | REF TODO; BASE TODO |
+| Toruń | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/torun-ratusz/reference.json) i [camera](../assets/wallpapers/scenes/torun-ratusz/camera.json); BASE TODO. |
+| Lublin | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/lublin-brama-krakowska/reference.json) i [camera](../assets/wallpapers/scenes/lublin-brama-krakowska/camera.json); BASE TODO. |
+| Rzeszów | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/rzeszow-ratusz/reference.json) i [camera](../assets/wallpapers/scenes/rzeszow-ratusz/camera.json); BASE TODO. |
+| Białystok | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/bialystok-palac-branickich/reference.json) i [camera](../assets/wallpapers/scenes/bialystok-palac-branickich/camera.json); BASE TODO. |
+| Olsztyn | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/olsztyn-zamek/reference.json) i [camera](../assets/wallpapers/scenes/olsztyn-zamek/camera.json); BASE TODO. |
+| Opole | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/opole-ratusz/reference.json) i [camera](../assets/wallpapers/scenes/opole-ratusz/camera.json); BASE TODO. |
+| Kielce | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/kielce-palac-biskupow/reference.json) i [camera](../assets/wallpapers/scenes/kielce-palac-biskupow/camera.json); BASE TODO. |
+| Radom | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/radom-ratusz/reference.json) i [camera](../assets/wallpapers/scenes/radom-ratusz/camera.json); BASE TODO. |
+| Częstochowa | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/czestochowa-jasna-gora/reference.json) i [camera](../assets/wallpapers/scenes/czestochowa-jasna-gora/camera.json); BASE TODO. |
+| Bielsko-Biała | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/bielsko-biala-ratusz/reference.json) i [camera](../assets/wallpapers/scenes/bielsko-biala-ratusz/camera.json); BASE TODO. |
+| Gliwice | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/gliwice-radiostacja/reference.json) i [camera](../assets/wallpapers/scenes/gliwice-radiostacja/camera.json); BASE TODO. |
+| Zabrze | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/zabrze-wieza-cisnien/reference.json) i [camera](../assets/wallpapers/scenes/zabrze-wieza-cisnien/camera.json); BASE TODO. |
+| Sopot | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/sopot-molo/reference.json) i [camera](../assets/wallpapers/scenes/sopot-molo/camera.json); BASE TODO. |
+| Elbląg | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/elblag-brama-targowa/reference.json) i [camera](../assets/wallpapers/scenes/elblag-brama-targowa/camera.json); BASE TODO. |
+| Kalisz | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/kalisz-ratusz/reference.json) i [camera](../assets/wallpapers/scenes/kalisz-ratusz/camera.json); BASE TODO. |
 | Gorzów Wielkopolski | 0/12 | REF TODO; BASE TODO |
 | Zielona Góra | 0/12 | REF TODO; BASE TODO |
 | Płock | 0/12 | REF TODO; BASE TODO |

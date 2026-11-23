@@ -37,8 +37,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 11,
-    "IN_PROGRESS": 3,
-    "DONE": 45,
+    "IN_PROGRESS": 0,
+    "DONE": 48,
     "REWORK": 2,
     "BLOCKED": 2,
     "TODO": 547
@@ -93,27 +93,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261123T1504Z-ref-sopot-elblag-kalisz",
-    "started_at": "2026-11-23T15:08:09.115Z",
-    "heartbeat_at": "2026-11-23T15:08:09.115Z",
-    "expires_at": "2026-11-23T16:08:09.115Z",
-    "task_ids": [
-      "sopot-molo:REF",
-      "elblag-brama-targowa:REF",
-      "kalisz-ratusz:REF"
-    ],
-    "phase": "P0",
-    "note": "Independent REF after three unchanged P0 blockers; no art generation"
-  },
-  "updated_on": "2026-11-23T15:08:09.115Z",
+  "active_run": null,
+  "updated_on": "2026-11-23T15:16:41.220Z",
   "status_counts": {
-    "DONE": 45,
+    "DONE": 48,
     "REVIEW": 11,
     "REWORK": 2,
     "BLOCKED": 2,
-    "IN_PROGRESS": 3,
-    "TODO": 547
+    "TODO": 547,
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -12313,20 +12301,75 @@
       "id": "sopot-molo:REF",
       "scene_id": "sopot-molo",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/sopot-molo/reference.json",
         "assets/wallpapers/scenes/sopot-molo/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/sopot-molo/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/514eead43e321825b3f474a6816d967f7602acf7/assets/wallpapers/scenes/sopot-molo/reference.json",
+          "bytes": 3501,
+          "sha256": "54d3eaa3edaa0fd3b2cf10671175c016280784b1252baf9e7ed2e0ec9cf0224b",
+          "git_blob_sha": "b63a3328ccceb614437cdaf08fefa1f34d8ed9d8",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T15:16:41.220Z",
+          "verified_commit": "514eead43e321825b3f474a6816d967f7602acf7",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on exactly reconstructed UTF-8 file bytes; independently Git blob SHA-1 matched pinned GitHub file",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/sopot-molo/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/514eead43e321825b3f474a6816d967f7602acf7/assets/wallpapers/scenes/sopot-molo/camera.json",
+          "bytes": 3210,
+          "sha256": "e01a3ba0155e87060cea2fdf9e95470cbbf0839f7bcbdc4e3ca8a688bbc310d0",
+          "git_blob_sha": "e59b09f12adaf90a9906aa541c7293d499ffae37",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T15:16:41.220Z",
+          "verified_commit": "514eead43e321825b3f474a6816d967f7602acf7",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on exactly reconstructed UTF-8 file bytes; independently Git blob SHA-1 matched pinned GitHub file",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T15:16:41.220Z",
+        "reviewed_by": "visual reference inspection; Commons authorship/licensing; byte-verified JSON readback",
+        "checks": [
+          {
+            "name": "single scene photographic reference and rights checked",
+            "result": "PASS"
+          },
+          {
+            "name": "real architecture/vegetation/water/lights/ground inventory, missing information left unverified",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 file contents read from pinned commit; exact SHA-256 via Python hashlib, Git SHA-1 crosscheck",
+            "result": "PASS"
+          },
+          {
+            "name": "master BASE generated and camera frozen",
+            "result": "NOT_DONE",
+            "scope": "Not required for REF"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: independent P0 REF selected with scene inventory; full native camera/BASE unapproved. Source JSON re-read from pinned commit; 2/2 byte-for-byte reconstructed and SHA-256 calculated with Python hashlib (matching Git blob SHA1)."
       ],
       "queue_order": 311,
-      "run_id": "wallpapers-20261123T1504Z-ref-sopot-elblag-kalisz"
+      "lease": null,
+      "updated_at": "2026-11-23T15:16:41.220Z",
+      "attempts": 1
     },
     {
       "id": "sopot-molo:BASE",
@@ -12604,20 +12647,75 @@
       "id": "elblag-brama-targowa:REF",
       "scene_id": "elblag-brama-targowa",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/elblag-brama-targowa/reference.json",
         "assets/wallpapers/scenes/elblag-brama-targowa/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/elblag-brama-targowa/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/514eead43e321825b3f474a6816d967f7602acf7/assets/wallpapers/scenes/elblag-brama-targowa/reference.json",
+          "bytes": 3478,
+          "sha256": "983492b7bd3eb64363e00d9f403a1894a19d0569dd0d7aed6e4a853fd60a695d",
+          "git_blob_sha": "f2cceee70bbdf9be8c09559c8708317c5655c3dd",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T15:16:41.220Z",
+          "verified_commit": "514eead43e321825b3f474a6816d967f7602acf7",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on exactly reconstructed UTF-8 file bytes; independently Git blob SHA-1 matched pinned GitHub file",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/elblag-brama-targowa/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/514eead43e321825b3f474a6816d967f7602acf7/assets/wallpapers/scenes/elblag-brama-targowa/camera.json",
+          "bytes": 3241,
+          "sha256": "83d29d1f330318f730d71a9cf8c632c8e07305d5369bc66f30ff5f2ac30c450f",
+          "git_blob_sha": "7f53032c492c584a1c8d52016f45fd72b53d9bc4",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T15:16:41.220Z",
+          "verified_commit": "514eead43e321825b3f474a6816d967f7602acf7",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on exactly reconstructed UTF-8 file bytes; independently Git blob SHA-1 matched pinned GitHub file",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T15:16:41.220Z",
+        "reviewed_by": "visual reference inspection; Commons authorship/licensing; byte-verified JSON readback",
+        "checks": [
+          {
+            "name": "single scene photographic reference and rights checked",
+            "result": "PASS"
+          },
+          {
+            "name": "real architecture/vegetation/water/lights/ground inventory, missing information left unverified",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 file contents read from pinned commit; exact SHA-256 via Python hashlib, Git SHA-1 crosscheck",
+            "result": "PASS"
+          },
+          {
+            "name": "master BASE generated and camera frozen",
+            "result": "NOT_DONE",
+            "scope": "Not required for REF"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: independent P0 REF selected with scene inventory; full native camera/BASE unapproved. Source JSON re-read from pinned commit; 2/2 byte-for-byte reconstructed and SHA-256 calculated with Python hashlib (matching Git blob SHA1)."
       ],
       "queue_order": 323,
-      "run_id": "wallpapers-20261123T1504Z-ref-sopot-elblag-kalisz"
+      "lease": null,
+      "updated_at": "2026-11-23T15:16:41.220Z",
+      "attempts": 1
     },
     {
       "id": "elblag-brama-targowa:BASE",
@@ -12895,20 +12993,75 @@
       "id": "kalisz-ratusz:REF",
       "scene_id": "kalisz-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/kalisz-ratusz/reference.json",
         "assets/wallpapers/scenes/kalisz-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kalisz-ratusz/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/514eead43e321825b3f474a6816d967f7602acf7/assets/wallpapers/scenes/kalisz-ratusz/reference.json",
+          "bytes": 3579,
+          "sha256": "9e26a0c99ae6e29a8145f381083d417c02b4e8385f4ca598a0e7fe829a70f8e5",
+          "git_blob_sha": "8034daaa2b6b8f0270b031052e82dcb69008e1cf",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T15:16:41.220Z",
+          "verified_commit": "514eead43e321825b3f474a6816d967f7602acf7",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on exactly reconstructed UTF-8 file bytes; independently Git blob SHA-1 matched pinned GitHub file",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kalisz-ratusz/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/514eead43e321825b3f474a6816d967f7602acf7/assets/wallpapers/scenes/kalisz-ratusz/camera.json",
+          "bytes": 3444,
+          "sha256": "6e00bacf972f0cbb572ab0fec762ff4df202312af72e2cfadfa80d7df1d5a1c2",
+          "git_blob_sha": "e6fdc8b12f7c8ac3a32f884abb2f8c254fd56d19",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T15:16:41.220Z",
+          "verified_commit": "514eead43e321825b3f474a6816d967f7602acf7",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on exactly reconstructed UTF-8 file bytes; independently Git blob SHA-1 matched pinned GitHub file",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T15:16:41.220Z",
+        "reviewed_by": "visual reference inspection; Commons authorship/licensing; byte-verified JSON readback",
+        "checks": [
+          {
+            "name": "single scene photographic reference and rights checked",
+            "result": "PASS"
+          },
+          {
+            "name": "real architecture/vegetation/water/lights/ground inventory, missing information left unverified",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 file contents read from pinned commit; exact SHA-256 via Python hashlib, Git SHA-1 crosscheck",
+            "result": "PASS"
+          },
+          {
+            "name": "master BASE generated and camera frozen",
+            "result": "NOT_DONE",
+            "scope": "Not required for REF"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: independent P0 REF selected with scene inventory; full native camera/BASE unapproved. Source JSON re-read from pinned commit; 2/2 byte-for-byte reconstructed and SHA-256 calculated with Python hashlib (matching Git blob SHA1)."
       ],
       "queue_order": 335,
-      "run_id": "wallpapers-20261123T1504Z-ref-sopot-elblag-kalisz"
+      "lease": null,
+      "updated_at": "2026-11-23T15:16:41.220Z",
+      "attempts": 1
     },
     {
       "id": "kalisz-ratusz:BASE",
@@ -19679,16 +19832,15 @@
     "complete_scene_qa": 0
   },
   "last_reference_batch": {
-    "run_id": "wallpaper-20261123-1456-ref-bielsko-gliwice-zabrze",
+    "run_id": "wallpapers-20261123T1504Z-ref-sopot-elblag-kalisz",
     "scene_ids": [
-      "bielsko-biala-ratusz",
-      "gliwice-radiostacja",
-      "zabrze-wieza-cisnien"
+      "sopot-molo",
+      "elblag-brama-targowa",
+      "kalisz-ratusz"
     ],
-    "source_commit": "e753f2d240a3dfe97c8063a4c9d7eda47e26902c",
-    "verified_at": "2026-11-23T14:05:28Z",
-    "readback_count": 6,
-    "sha256_method": "Python hashlib.sha256; exact fetched JSON byte reconstruction verified by Git blob SHA-1"
+    "new_done": 3,
+    "artifact_commit": "514eead43e321825b3f474a6816d967f7602acf7",
+    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-sopot-elblag-kalisz.json"
   },
   "last_technical_fixture": {
     "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
@@ -19705,5 +19857,5 @@
     "generation_calls": 0,
     "production_ready": false
   },
-  "last_run_note": "REF Bielsko-Biała, Gliwice and Zabrze DONE; 6 JSON verified, no new PNG. P0 Hiellego & shared blockers unchanged; docs/wallpapers/audit/2026-11-23/ref-batch-bielsko-gliwice-zabrze.json"
+  "last_run_note": "3 new REF DONE, 6 real source/camera JSON verified by Python hashlib against exact pinned Git blob bytes; no PNG or image generations, Hiellego/shared/Mazury blocked unchanged."
 }

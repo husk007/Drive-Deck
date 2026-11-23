@@ -6,6 +6,8 @@ Kontrola 2026-11-23T13:10Z: fotograficzne REF Kielce, Radom i Częstochowa DONE;
 
 ## Aktualny priorytet — M0 i poprawa pilota równolegle (22 listopada 2026)
 
+**Postęp 2026-11-23:** REF Sopot (`sopot-molo`), Elbląg (`elblag-brama-targowa`) i Kalisz (`kalisz-ratusz`) zapisane i odczytane w 6 plikach JSON. **48 DONE / 610**, pozostałe 11 REVIEW, 2 REWORK, 2 BLOCKED, 547 TODO; BASE **0/49**, pełne QA **0/49**. Brak nowych PNG/generacji, brak działającego renderera. Szczegóły: [raport partii](docs/wallpapers/audit/2026-11-23/ref-batch-sopot-elblag-kalisz.json). Historyczne wpisy pozostawione poniżej.
+
 Rozpoczynamy **M0: sprawdzenie CI/APK i prosty odtwarzacz PNG z manifestem**, równolegle z poprawą pierwszej sceny. Uruchomienie kodu nie czeka na ukończenie 49 scen. Niniejszy dokument określa plan i kryteria odbioru; nie potwierdza kompilacji APK, uruchomienia aplikacji ani wydajności renderera.
 
 Zakres graficzny `assets-v1` pozostaje zamknięty: **34 miasta na 35 scenach oraz 14 regionów, razem 49 scen i 610 rekordów**. Kolejność produkcji opisują [WALLPAPER-ROADMAP.md](docs/WALLPAPER-ROADMAP.md) i [PRODUCTION-PLAN.md](docs/wallpapers/PRODUCTION-PLAN.md), a ustalenia kontroli — [AUDIT-2026-11-22.md](docs/wallpapers/AUDIT-2026-11-22.md). [BACKLOG.json](docs/wallpapers/BACKLOG.json) pozostaje źródłem statusów grafik; [specyfikacja warstw](docs/LAYERED-WALLPAPERS.md) określa ich wymagania. Jej wcześniejsze odłożenie kodu dotyczyło poprzedniej kolejności prac; obowiązuje równoległe M0 opisane tutaj.
