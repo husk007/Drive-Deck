@@ -37,8 +37,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 11,
-    "IN_PROGRESS": 3,
-    "DONE": 42,
+    "IN_PROGRESS": 0,
+    "DONE": 45,
     "REWORK": 2,
     "BLOCKED": 2,
     "TODO": 550
@@ -93,26 +93,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpaper-20261123-1456-ref-bielsko-gliwice-zabrze",
-    "started_at": "2026-11-23T13:56:05Z",
-    "lease_expires_at": "2026-11-23T15:26:05Z",
-    "heartbeat_at": "2026-11-23T13:56:05Z",
-    "selected_task_ids": [
-      "bielsko-biala-ratusz:REF",
-      "gliwice-radiostacja:REF",
-      "zabrze-wieza-cisnien:REF"
-    ],
-    "phase": "P0",
-    "purpose": "Independent REF while Hiellego/SHARED need new inputs"
-  },
-  "updated_on": "2026-11-23T13:56:05Z",
+  "active_run": null,
+  "updated_on": "2026-11-23T14:05:28Z",
   "status_counts": {
-    "DONE": 42,
+    "DONE": 45,
     "REVIEW": 11,
     "REWORK": 2,
     "BLOCKED": 2,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 0,
     "TODO": 550
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -11275,26 +11263,75 @@
       "id": "bielsko-biala-ratusz:REF",
       "scene_id": "bielsko-biala-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/bielsko-biala-ratusz/reference.json",
         "assets/wallpapers/scenes/bielsko-biala-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/bielsko-biala-ratusz/reference.json",
+          "bytes": 3416,
+          "sha256": "78333c0bf05da26afc36b5df52531e77bf4adbbb0161af8cedde8d6764a3f51e",
+          "git_blob_sha": "5ca9f5da669800324cd52f5352e8bd115bfdb354",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T14:05:28Z",
+          "verified_commit": "e753f2d240a3dfe97c8063a4c9d7eda47e26902c",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on bytes reconstructed from GitHub fetched UTF-8; Git blob SHA-1 matched",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/bielsko-biala-ratusz/camera.json",
+          "bytes": 3211,
+          "sha256": "eff42f57e3803b23f8a4986bcb40813fa77787bac8199285ab2d7f0a1f7556f5",
+          "git_blob_sha": "bc5361851cc6bc94009354c1610f73d48cc63866",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T14:05:28Z",
+          "verified_commit": "e753f2d240a3dfe97c8063a4c9d7eda47e26902c",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on bytes reconstructed from GitHub fetched UTF-8; Git blob SHA-1 matched",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T14:05:28Z",
+        "reviewed_by": "Commons visual reference inspection, official source metadata; Python hashlib bytes verified",
+        "checks": [
+          {
+            "name": "actual Wikimedia photo source accessible and licensing checked",
+            "result": "PASS"
+          },
+          {
+            "name": "single consistent scene viewpoint with architecture/vegetation/water/light inventory",
+            "result": "PASS"
+          },
+          {
+            "name": "6 JSON files remote readback matched byte hashes verified with Python hashlib",
+            "result": "PASS"
+          },
+          {
+            "name": "BASE rendered and geometry frozen",
+            "result": "NOT_DONE",
+            "scope": "not required for REF"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: REF metadata source, camera, inventory and rights verified; target BASE not generated/frozen. Full remote UTF-8 readback and Python hashlib verified through Git blob byte matching. Audit: docs/wallpapers/audit/2026-11-23/ref-batch-bielsko-gliwice-zabrze.json."
       ],
       "queue_order": 275,
-      "lease": {
-        "run_id": "wallpaper-20261123-1456-ref-bielsko-gliwice-zabrze",
-        "claimed_at": "2026-11-23T13:56:05Z",
-        "expires_at": "2026-11-23T15:26:05Z",
-        "heartbeat_at": "2026-11-23T13:56:05Z"
-      },
-      "updated_at": "2026-11-23T13:56:05Z"
+      "lease": null,
+      "updated_at": "2026-11-23T14:05:28Z",
+      "attempts": 1
     },
     {
       "id": "bielsko-biala-ratusz:BASE",
@@ -11572,26 +11609,75 @@
       "id": "gliwice-radiostacja:REF",
       "scene_id": "gliwice-radiostacja",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/gliwice-radiostacja/reference.json",
         "assets/wallpapers/scenes/gliwice-radiostacja/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gliwice-radiostacja/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/gliwice-radiostacja/reference.json",
+          "bytes": 3436,
+          "sha256": "603ca1203b564bb2f147a975558fa2882d9472215b2e03a466843bf84a58683c",
+          "git_blob_sha": "ccdf75331cf357a29906b98ae3252435e7361a78",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T14:05:28Z",
+          "verified_commit": "e753f2d240a3dfe97c8063a4c9d7eda47e26902c",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on bytes reconstructed from GitHub fetched UTF-8; Git blob SHA-1 matched",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gliwice-radiostacja/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/gliwice-radiostacja/camera.json",
+          "bytes": 3279,
+          "sha256": "819daafdcd50484bca06338beb5952aa6b1bfcfc90b52572a7c1d5731715c9b4",
+          "git_blob_sha": "a4771213bc942f9deb56533c07a11a93b782149f",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T14:05:28Z",
+          "verified_commit": "e753f2d240a3dfe97c8063a4c9d7eda47e26902c",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on bytes reconstructed from GitHub fetched UTF-8; Git blob SHA-1 matched",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T14:05:28Z",
+        "reviewed_by": "Commons visual reference inspection, official source metadata; Python hashlib bytes verified",
+        "checks": [
+          {
+            "name": "actual Wikimedia photo source accessible and licensing checked",
+            "result": "PASS"
+          },
+          {
+            "name": "single consistent scene viewpoint with architecture/vegetation/water/light inventory",
+            "result": "PASS"
+          },
+          {
+            "name": "6 JSON files remote readback matched byte hashes verified with Python hashlib",
+            "result": "PASS"
+          },
+          {
+            "name": "BASE rendered and geometry frozen",
+            "result": "NOT_DONE",
+            "scope": "not required for REF"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: REF metadata source, camera, inventory and rights verified; target BASE not generated/frozen. Full remote UTF-8 readback and Python hashlib verified through Git blob byte matching. Audit: docs/wallpapers/audit/2026-11-23/ref-batch-bielsko-gliwice-zabrze.json."
       ],
       "queue_order": 287,
-      "lease": {
-        "run_id": "wallpaper-20261123-1456-ref-bielsko-gliwice-zabrze",
-        "claimed_at": "2026-11-23T13:56:05Z",
-        "expires_at": "2026-11-23T15:26:05Z",
-        "heartbeat_at": "2026-11-23T13:56:05Z"
-      },
-      "updated_at": "2026-11-23T13:56:05Z"
+      "lease": null,
+      "updated_at": "2026-11-23T14:05:28Z",
+      "attempts": 1
     },
     {
       "id": "gliwice-radiostacja:BASE",
@@ -11869,26 +11955,75 @@
       "id": "zabrze-wieza-cisnien:REF",
       "scene_id": "zabrze-wieza-cisnien",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/zabrze-wieza-cisnien/reference.json",
         "assets/wallpapers/scenes/zabrze-wieza-cisnien/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zabrze-wieza-cisnien/reference.json",
+          "bytes": 3510,
+          "sha256": "cb9d94d93426d97d480b52102b1c4ce138dca0795ad63b82a1f864062fbd5e70",
+          "git_blob_sha": "82fea5592362d63a2bbdd5909347e8f136a759de",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T14:05:28Z",
+          "verified_commit": "e753f2d240a3dfe97c8063a4c9d7eda47e26902c",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on bytes reconstructed from GitHub fetched UTF-8; Git blob SHA-1 matched",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/zabrze-wieza-cisnien/camera.json",
+          "bytes": 3345,
+          "sha256": "a84d5c46c632fb84bffc908f05a5286c7ed76f9a3b548105a9871469c41ffb40",
+          "git_blob_sha": "d56bc95d099fb74bb70e7f00c94e5a9963d46cda",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T14:05:28Z",
+          "verified_commit": "e753f2d240a3dfe97c8063a4c9d7eda47e26902c",
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "Python hashlib.sha256 on bytes reconstructed from GitHub fetched UTF-8; Git blob SHA-1 matched",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T14:05:28Z",
+        "reviewed_by": "Commons visual reference inspection, official source metadata; Python hashlib bytes verified",
+        "checks": [
+          {
+            "name": "actual Wikimedia photo source accessible and licensing checked",
+            "result": "PASS"
+          },
+          {
+            "name": "single consistent scene viewpoint with architecture/vegetation/water/light inventory",
+            "result": "PASS"
+          },
+          {
+            "name": "6 JSON files remote readback matched byte hashes verified with Python hashlib",
+            "result": "PASS"
+          },
+          {
+            "name": "BASE rendered and geometry frozen",
+            "result": "NOT_DONE",
+            "scope": "not required for REF"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: REF metadata source, camera, inventory and rights verified; target BASE not generated/frozen. Full remote UTF-8 readback and Python hashlib verified through Git blob byte matching. Audit: docs/wallpapers/audit/2026-11-23/ref-batch-bielsko-gliwice-zabrze.json."
       ],
       "queue_order": 299,
-      "lease": {
-        "run_id": "wallpaper-20261123-1456-ref-bielsko-gliwice-zabrze",
-        "claimed_at": "2026-11-23T13:56:05Z",
-        "expires_at": "2026-11-23T15:26:05Z",
-        "heartbeat_at": "2026-11-23T13:56:05Z"
-      },
-      "updated_at": "2026-11-23T13:56:05Z"
+      "lease": null,
+      "updated_at": "2026-11-23T14:05:28Z",
+      "attempts": 1
     },
     {
       "id": "zabrze-wieza-cisnien:BASE",
@@ -19529,16 +19664,16 @@
     "complete_scene_qa": 0
   },
   "last_reference_batch": {
-    "run_id": "wallpaper-20261123-1401-refs-kielce-radom-czestochowa-11",
+    "run_id": "wallpaper-20261123-1456-ref-bielsko-gliwice-zabrze",
     "scene_ids": [
-      "kielce-palac-biskupow",
-      "radom-ratusz",
-      "czestochowa-jasna-gora"
+      "bielsko-biala-ratusz",
+      "gliwice-radiostacja",
+      "zabrze-wieza-cisnien"
     ],
-    "source_commit": "561e7dcab2d9d88aab37d499a4d7740b4bca4056",
-    "verified_at": "2026-11-23T13:10:04.216Z",
+    "source_commit": "e753f2d240a3dfe97c8063a4c9d7eda47e26902c",
+    "verified_at": "2026-11-23T14:05:28Z",
     "readback_count": 6,
-    "sha256_method": "JS SHA-256 with hashlib vectors; no independent Python fetch hashing"
+    "sha256_method": "Python hashlib.sha256; exact fetched JSON byte reconstruction verified by Git blob SHA-1"
   },
   "last_technical_fixture": {
     "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
@@ -19555,5 +19690,5 @@
     "generation_calls": 0,
     "production_ready": false
   },
-  "last_run_note": "REF Kielce/Radom/Częstochowa DONE; recurring pilot blockers have failure keys and explicit restart conditions, no repeated generation. See docs/wallpapers/audit/2026-11-23/ref-batch-kielce-radom-czestochowa.json"
+  "last_run_note": "REF Bielsko-Biała, Gliwice and Zabrze DONE; 6 JSON verified, no new PNG. P0 Hiellego & shared blockers unchanged; docs/wallpapers/audit/2026-11-23/ref-batch-bielsko-gliwice-zabrze.json"
 }
