@@ -1,5 +1,7 @@
 # DriveDeck — plan wykonania biblioteki tapet warstwowych
 
+**Aktualizacja 2026-11-23, 14:10 Europe/Warsaw:** `kielce-palac-biskupow:REF`, `radom-ratusz:REF`, `czestochowa-jasna-gora:REF` osiągnęły DONE po obejrzeniu fotografii źródłowych i odczycie sześciu trwałych JSON. 42/610 DONE; BASE 0/49, QA scen 0/49; Hiellego, shared PREVIEW i BASE Mazur nadal wymagają realnego wejścia. Szczegóły: [raport partii](docs/wallpapers/audit/2026-11-23/ref-batch-kielce-radom-czestochowa.json). Bez nowych PNG i bez przechodzenia z P0.
+
 Aktualizacja planu: **22 listopada 2026**. Zakres `assets-v1` pozostaje zamknięty: **49 scen, 12 etapów na scenę oraz 22 zadania wspólne, razem 610 rekordów**. Wymagania materiałów i odbioru pozostają obowiązujące. Historia przebiegów znajduje się w [RUNS.md](wallpapers/RUNS.md) i historii Git; ten dokument opisuje bieżącą kolejność i warunki ukończenia.
 
 Dokumenty powiązane: [audyt](wallpapers/AUDIT-2026-11-22.md), [strategia produkcji](wallpapers/PRODUCTION-PLAN.md), [plan aplikacji](../ROADMAP.md), [BACKLOG.json](wallpapers/BACKLOG.json), [specyfikacja warstw](LAYERED-WALLPAPERS.md), [kontrakty wyników](wallpapers/OUTPUT-CONTRACTS.json) i [RUNBOOK.md](wallpapers/RUNBOOK.md).
