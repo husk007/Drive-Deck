@@ -1,3 +1,5 @@
+**Kontrola 2026-11-23T17:05:14Z:** 3 fotoreferencje REF Gorzów, Zielona Góra, Płock ukończone; 6 JSON na main, ponownie odczytanych i porównanych z SHA-256 Python hashlib i Git blob. **51/610 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 544 TODO**. BASE **0/49**, pełne QA **0/49**; nowe PNG/generacje **0**. [Raport](docs/wallpapers/audit/2026-11-23/ref-batch-gorzow-zielona-plock.json). Hiellego/shared/Mazury bez zmian.
+
 # DriveDeck — plan wykonania biblioteki tapet warstwowych
 **QA 2026-11-23T16:15Z:** Bezpośrednie porównanie wybranego kadru Onet nr 1 z rzeczywistym kompozytem audytu Hiellego v7 wykazało konkretną niezgodność wyposażenia/nasadzeń: lewe puste donice w BASE przy lewym railing i prawych drzewach na fotografii. Etap `zyrardow-hiellego:BASE` zmieniono z REVIEW na **REWORK**. Bez nowych grafik i bez zatwierdzania korzeni. **48 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 547 TODO = 610; BASE 0/49, QA 0/49.** [Dowód](wallpapers/audit/2026-11-23/hiellego-planting-reference-v1.json). Historyczny opis niżej pozostaje bez zmian.
 

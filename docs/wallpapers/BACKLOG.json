@@ -37,8 +37,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 10,
-    "IN_PROGRESS": 3,
-    "DONE": 48,
+    "IN_PROGRESS": 0,
+    "DONE": 51,
     "REWORK": 3,
     "BLOCKED": 2,
     "TODO": 544
@@ -93,29 +93,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261123T165822Z-ref-lubuskie-plock",
-    "started_at": "2026-11-23T16:58:22Z",
-    "heartbeat_at": "2026-11-23T16:58:22Z",
-    "expires_at": "2026-11-23T18:08:22Z",
-    "phase": "P0",
-    "task_ids": [
-      "gorzow-katedra:REF",
-      "zielona-gora-ratusz:REF",
-      "plock-wzgorze-tumskie:REF"
-    ],
-    "owner": "DriveDeck scheduled task",
-    "base_head": "d79a8e30960d386681c757293781dec4cfeffa11",
-    "selection_reason": "Hiellego BASE/DEPTH/TRUNKS repeat semantic defects; shared PREVIEW GitHub Actions zero-step failure; independent REF ready; queue_order"
-  },
-  "updated_on": "2026-11-23T16:58:22Z",
+  "active_run": null,
+  "updated_on": "2026-11-23T17:05:14Z",
   "status_counts": {
-    "DONE": 48,
+    "DONE": 51,
     "REWORK": 3,
     "TODO": 544,
     "REVIEW": 10,
     "BLOCKED": 2,
-    "IN_PROGRESS": 3
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -13362,27 +13348,77 @@
       "id": "gorzow-katedra:REF",
       "scene_id": "gorzow-katedra",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/gorzow-katedra/reference.json",
         "assets/wallpapers/scenes/gorzow-katedra/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gorzow-katedra/reference.json",
+          "bytes": 3638,
+          "sha256": "620f5f67a2fa858b53045a0bf8cc937e437c713856b686d4bd358a86642f21ca",
+          "git_blob_sha": "fc685f2f38c9c5580a2a459569265fdf29f58b98",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/4225ab9d92b2301951d5ff6dd62c08e8731f1e6e/assets/wallpapers/scenes/gorzow-katedra/reference.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T17:05:14Z",
+          "verified_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
+          "sha256_method": "Python hashlib.sha256 on locally reproduced exact UTF-8 bytes, confirmed by matching Git blob SHA-1 and remote pinned-file readback"
+        },
+        {
+          "path": "assets/wallpapers/scenes/gorzow-katedra/camera.json",
+          "bytes": 3018,
+          "sha256": "be409f05e3b6110fcc152c206d02a4d8561c59a31afaedb35e99229a3a26a4da",
+          "git_blob_sha": "3838e55c5ef1d547cd0b550a0be8bbe56638ab2d",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/4225ab9d92b2301951d5ff6dd62c08e8731f1e6e/assets/wallpapers/scenes/gorzow-katedra/camera.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T17:05:14Z",
+          "verified_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
+          "sha256_method": "Python hashlib.sha256 on locally reproduced exact UTF-8 bytes, confirmed by matching Git blob SHA-1 and remote pinned-file readback"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T17:05:14Z",
+        "reviewed_by": "direct visual inspection of individually selected Wikimedia photograph, author/license check, local metadata validation and SHA-256 hashlib binary verification",
+        "checks": [
+          {
+            "name": "single photographic reference photographed and rights verified",
+            "result": "PASS"
+          },
+          {
+            "name": "inventory of architecture, vegetation, water, windows, lights and ground",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 JSON final bytes Python hashlib SHA-256 matching remotely fetched Git blob",
+            "result": "PASS"
+          },
+          {
+            "name": "BASE pixel geometry and composite",
+            "result": "NOT_DONE",
+            "scope": "separate stage; not required for REF"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: source photo visually inspected; native BASE camera deliberately unfrozen; 2 JSON read from pinned GitHub commit, exact bytes confirmed by Git blob hash and Python hashlib SHA-256."
       ],
       "queue_order": 347,
-      "lease": {
-        "run_id": "wallpapers-20261123T165822Z-ref-lubuskie-plock",
-        "started_at": "2026-11-23T16:58:22Z",
-        "heartbeat_at": "2026-11-23T16:58:22Z",
-        "expires_at": "2026-11-23T18:08:22Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T16:58:22Z"
+      "updated_at": "2026-11-23T17:05:14Z"
     },
     {
       "id": "gorzow-katedra:BASE",
@@ -13660,27 +13696,77 @@
       "id": "zielona-gora-ratusz:REF",
       "scene_id": "zielona-gora-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/zielona-gora-ratusz/reference.json",
         "assets/wallpapers/scenes/zielona-gora-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/reference.json",
+          "bytes": 3458,
+          "sha256": "d51d060c6dc9cb439f827fd39931aa64f0a6ef4372996ebb77765bd5833e2e37",
+          "git_blob_sha": "a0035602e46029b798718d9dffb92be513f02232",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/4225ab9d92b2301951d5ff6dd62c08e8731f1e6e/assets/wallpapers/scenes/zielona-gora-ratusz/reference.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T17:05:14Z",
+          "verified_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
+          "sha256_method": "Python hashlib.sha256 on locally reproduced exact UTF-8 bytes, confirmed by matching Git blob SHA-1 and remote pinned-file readback"
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/camera.json",
+          "bytes": 2886,
+          "sha256": "04643d3e306561cd08e7ce45c7bc2be2f2faf63f71964c77c830edce71dad767",
+          "git_blob_sha": "b55e1aea5682469582a27ff7dd1995d18ed19a2a",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/4225ab9d92b2301951d5ff6dd62c08e8731f1e6e/assets/wallpapers/scenes/zielona-gora-ratusz/camera.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T17:05:14Z",
+          "verified_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
+          "sha256_method": "Python hashlib.sha256 on locally reproduced exact UTF-8 bytes, confirmed by matching Git blob SHA-1 and remote pinned-file readback"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T17:05:14Z",
+        "reviewed_by": "direct visual inspection of individually selected Wikimedia photograph, author/license check, local metadata validation and SHA-256 hashlib binary verification",
+        "checks": [
+          {
+            "name": "single photographic reference photographed and rights verified",
+            "result": "PASS"
+          },
+          {
+            "name": "inventory of architecture, vegetation, water, windows, lights and ground",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 JSON final bytes Python hashlib SHA-256 matching remotely fetched Git blob",
+            "result": "PASS"
+          },
+          {
+            "name": "BASE pixel geometry and composite",
+            "result": "NOT_DONE",
+            "scope": "separate stage; not required for REF"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: source photo visually inspected; native BASE camera deliberately unfrozen; 2 JSON read from pinned GitHub commit, exact bytes confirmed by Git blob hash and Python hashlib SHA-256."
       ],
       "queue_order": 359,
-      "lease": {
-        "run_id": "wallpapers-20261123T165822Z-ref-lubuskie-plock",
-        "started_at": "2026-11-23T16:58:22Z",
-        "heartbeat_at": "2026-11-23T16:58:22Z",
-        "expires_at": "2026-11-23T18:08:22Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T16:58:22Z"
+      "updated_at": "2026-11-23T17:05:14Z"
     },
     {
       "id": "zielona-gora-ratusz:BASE",
@@ -13958,27 +14044,77 @@
       "id": "plock-wzgorze-tumskie:REF",
       "scene_id": "plock-wzgorze-tumskie",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/plock-wzgorze-tumskie/reference.json",
         "assets/wallpapers/scenes/plock-wzgorze-tumskie/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/plock-wzgorze-tumskie/reference.json",
+          "bytes": 3587,
+          "sha256": "e1b265baefa763f97a5ac1c3aed0c578e7f1c374b8f3b53855f204aa3b3b2d64",
+          "git_blob_sha": "2f38d29faa1f0b1869f8c13987fe8b6f03072dd3",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/4225ab9d92b2301951d5ff6dd62c08e8731f1e6e/assets/wallpapers/scenes/plock-wzgorze-tumskie/reference.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T17:05:14Z",
+          "verified_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
+          "sha256_method": "Python hashlib.sha256 on locally reproduced exact UTF-8 bytes, confirmed by matching Git blob SHA-1 and remote pinned-file readback"
+        },
+        {
+          "path": "assets/wallpapers/scenes/plock-wzgorze-tumskie/camera.json",
+          "bytes": 3028,
+          "sha256": "83f605444a7a888efb80943d6dd9d691b86fe5569ad5abeb5f237d958b45812a",
+          "git_blob_sha": "f8629add0e63f580221d3d691c12e58840320cde",
+          "sha1_readback": "PASS",
+          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/4225ab9d92b2301951d5ff6dd62c08e8731f1e6e/assets/wallpapers/scenes/plock-wzgorze-tumskie/camera.json",
+          "media_type": "application/json",
+          "candidate": false,
+          "verified_at": "2026-11-23T17:05:14Z",
+          "verified_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
+          "sha256_method": "Python hashlib.sha256 on locally reproduced exact UTF-8 bytes, confirmed by matching Git blob SHA-1 and remote pinned-file readback"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T17:05:14Z",
+        "reviewed_by": "direct visual inspection of individually selected Wikimedia photograph, author/license check, local metadata validation and SHA-256 hashlib binary verification",
+        "checks": [
+          {
+            "name": "single photographic reference photographed and rights verified",
+            "result": "PASS"
+          },
+          {
+            "name": "inventory of architecture, vegetation, water, windows, lights and ground",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 JSON final bytes Python hashlib SHA-256 matching remotely fetched Git blob",
+            "result": "PASS"
+          },
+          {
+            "name": "BASE pixel geometry and composite",
+            "result": "NOT_DONE",
+            "scope": "separate stage; not required for REF"
+          }
+        ],
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: source photo visually inspected; native BASE camera deliberately unfrozen; 2 JSON read from pinned GitHub commit, exact bytes confirmed by Git blob hash and Python hashlib SHA-256."
       ],
       "queue_order": 371,
-      "lease": {
-        "run_id": "wallpapers-20261123T165822Z-ref-lubuskie-plock",
-        "started_at": "2026-11-23T16:58:22Z",
-        "heartbeat_at": "2026-11-23T16:58:22Z",
-        "expires_at": "2026-11-23T18:08:22Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T16:58:22Z"
+      "updated_at": "2026-11-23T17:05:14Z"
     },
     {
       "id": "plock-wzgorze-tumskie:BASE",
@@ -19880,15 +20016,15 @@
     "full_scene_qa_count": 0
   },
   "last_reference_batch": {
-    "run_id": "wallpapers-20261123T1504Z-ref-sopot-elblag-kalisz",
+    "run_id": "wallpapers-20261123T165822Z-ref-lubuskie-plock",
     "scene_ids": [
-      "sopot-molo",
-      "elblag-brama-targowa",
-      "kalisz-ratusz"
+      "gorzow-katedra",
+      "zielona-gora-ratusz",
+      "plock-wzgorze-tumskie"
     ],
     "new_done": 3,
-    "artifact_commit": "514eead43e321825b3f474a6816d967f7602acf7",
-    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-sopot-elblag-kalisz.json"
+    "artifact_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
+    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-gorzow-zielona-plock.json"
   },
   "last_technical_fixture": {
     "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
@@ -19905,5 +20041,5 @@
     "generation_calls": 0,
     "production_ready": false
   },
-  "last_run_note": "wallpapers-20261123T1602Z-hiellego-semantic-review: verified selected Onet photo vs BASE v7 composite, confirmed left planter/right tree inventory mismatch; BASE REWORK; PNG 0, accepted BASE 0/49, full scene QA 0/49; lease released."
+  "last_run_note": "wallpapers-20261123T165822Z-ref-lubuskie-plock: 3 verified REF stages DONE, 6 metadata JSON, SHA-256 via Python hashlib with exact Git blob match; PNG=0; BASE=0/49; QA=0/49; Hiellego, shared PREVIEW and Mazury unchanged; lease released."
 }

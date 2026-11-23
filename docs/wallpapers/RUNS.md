@@ -432,3 +432,11 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - W istniejącym audycie punkty (427,834), (300,864) to zewnętrzne naroża donic i odrzucone korzenie; DEPTH nadal nie ma poprawnych lokalnych przesłon. Nie generowano koron ani nowych wariantów.
 - **Wynik:** `zyrardow-hiellego:BASE` REVIEW → REWORK (dowód w `docs/wallpapers/audit/2026-11-23/hiellego-planting-reference-v1.json` i `assets/wallpapers/scenes/zyrardow-hiellego/planting_review.json`). Pozostałe zablokowane etapy bez zmiany; BASE pixels i hashe historyczne nietknięte. Statusy **48 DONE / 10 REVIEW / 3 REWORK / 2 BLOCKED / 547 TODO / 0 IN_PROGRESS**; 0/49 BASE i 0/49 pełnych QA. 0 nowych PNG, 0 generacji wykorzystanych/odrzuconych, 0 nowych złożeń, 0 testów APK.
 - Warunek wznowienia: nowa, potwierdzona geometria jednego wybranego kadru i poprawione BASE z miejscami nasadzeń, potem nowe przesłony, korzenie i realny kompozyt. Zamknięto lease; harmonogram nadal aktywny.
+
+## 2026-11-23T17:05:14Z — wallpapers-20261123T165822Z-ref-lubuskie-plock: 3 niezależne REF
+
+- Etapy DONE: `gorzow-katedra:REF`, `zielona-gora-ratusz:REF`, `plock-wzgorze-tumskie:REF`. Każdy ma fotograficzną źródłową referencję Commons, sprawdzone autorstwo/licencję i inventaryzację 6 klas materiałów, bez mieszania punktów widzenia.
+- Trwałe wyniki: 6 JSON `reference.json` i `camera.json`; commit źródłowy [4225ab9d92b2301951d5ff6dd62c08e8731f1e6e](https://github.com/husk007/AA-launcher-/commit/4225ab9d92b2301951d5ff6dd62c08e8731f1e6e); dokładne bajty odtworzone lokalnie i porównane `hashlib.sha256` oraz Git blob SHA-1 z GitHub na pinowanym commitcie. [Raport](docs/wallpapers/audit/2026-11-23/ref-batch-gorzow-zielona-plock.json).
+- Wykonano kontrolę schematu 3/3. Żaden master nie został wygenerowany; natywna geometria, maski głębi, przesłony i QA scen pozostają do wykonania. Nie dodano N_A ani waivers.
+- Stan: DONE 51, REVIEW 10, REWORK 3, BLOCKED 2, TODO 544, IN_PROGRESS 0; zaakceptowane BASE 0/49, pełne QA 0/49. Nowe PNG, kompozyty, generacje wykorzystane/odrzucone: 0/0/0/0.
+- Blokady pilota nie zmienione: Hiellego REWORK (wyposażenie/nasadzenia, DEPTH, TRUNKS), shared PREVIEW (runner zero-step / binaria) oraz Mazury BASE (woda, trzciny, zapis binarny). Nie ponawiano identycznych prób. Lease zamknięta.
