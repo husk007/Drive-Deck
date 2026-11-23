@@ -89,26 +89,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpaper-20261123-0604-mazury-pilot-and-refs",
-    "started_at": "2026-11-23T06:04:02Z",
-    "heartbeat_at": "2026-11-23T06:04:02Z",
-    "expires_at": "2026-11-23T08:00:00Z",
-    "task_ids": [
-      "region-mazury:BASE",
-      "wroclaw-ratusz:REF",
-      "poznan-ratusz:REF"
-    ],
-    "owner": "scheduled-production"
-  },
-  "updated_on": "2026-11-23T06:04:02Z",
+  "active_run": null,
+  "updated_on": "2026-11-23T06:23:00Z",
   "status_counts": {
     "TODO": 567,
-    "DONE": 26,
+    "DONE": 28,
     "REVIEW": 11,
     "REWORK": 2,
-    "BLOCKED": 1,
-    "IN_PROGRESS": 3,
+    "BLOCKED": 2,
+    "IN_PROGRESS": 0,
     "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -5395,20 +5384,72 @@
       "id": "wroclaw-ratusz:REF",
       "scene_id": "wroclaw-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/wroclaw-ratusz/reference.json",
         "assets/wallpapers/scenes/wroclaw-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/wroclaw-ratusz/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/14c5cd3b1ca6d2f10e20ab2c3ba8469bb2ee272d/assets/wallpapers/scenes/wroclaw-ratusz/reference.json",
+          "bytes": 2991,
+          "sha256": "82de1ec9bf13ef708628169f0c738b207bebc4a8f1a6abf1982b58a715aecac2",
+          "git_blob_sha": "81cd4501e46e2b2d08c7d967fc30770754a1a074",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T06:23:00Z",
+          "verified_commit": "14c5cd3b1ca6d2f10e20ab2c3ba8469bb2ee272d",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/wroclaw-ratusz/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/14c5cd3b1ca6d2f10e20ab2c3ba8469bb2ee272d/assets/wallpapers/scenes/wroclaw-ratusz/camera.json",
+          "bytes": 2493,
+          "sha256": "b35c3ce8e38d0dd23ec2b1d952c79b450c912dad9e2818970e4de9b246c5a473",
+          "git_blob_sha": "2369c31595c1715dd6ffab6d0c2519b781fbc318",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T06:23:00Z",
+          "verified_commit": "14c5cd3b1ca6d2f10e20ab2c3ba8469bb2ee272d",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T06:23:00Z",
+        "reviewed_by": "Visual search image inspection; Wikimedia source author/license and full pinned GitHub text re-read",
+        "checks": [
+          {
+            "name": "Real building and single view",
+            "result": "PASS_REF_ONLY",
+            "evidence": "Stary Ratusz, genuine corner view; photographic reference and license checked, wide master geometry not frozen"
+          },
+          {
+            "name": "Reference provenance/licensing and original dimensions",
+            "result": "PASS"
+          },
+          {
+            "name": "Exact expected JSONs parsed and remote SHA256",
+            "result": "PASS",
+            "evidence": "2/2 remote full-file readback from pinned commit; SHA256 and byte count computed from decoded UTF8"
+          },
+          {
+            "name": "Final 16:9 master and pixel-accurate geometry",
+            "result": "NOT_APPLICABLE_TO_REF",
+            "evidence": "Intentionally deferred until BASE"
+          }
+        ],
+        "production_base_approved": false,
+        "source_photo_pixels_copied": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 83,
-      "updated_at": "2026-11-23T06:04:02Z",
+      "updated_at": "2026-11-23T06:23:00Z",
       "attempts": 1
     },
     {
@@ -5762,20 +5803,72 @@
       "id": "poznan-ratusz:REF",
       "scene_id": "poznan-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/poznan-ratusz/reference.json",
         "assets/wallpapers/scenes/poznan-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/poznan-ratusz/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/14c5cd3b1ca6d2f10e20ab2c3ba8469bb2ee272d/assets/wallpapers/scenes/poznan-ratusz/reference.json",
+          "bytes": 3055,
+          "sha256": "1e876870238cd582edd7541252c983d9a489ba7bdd1750c94c9b4f3b0e23c056",
+          "git_blob_sha": "bea39dea9fc42b5136a1028720c0e6025718d899",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T06:23:00Z",
+          "verified_commit": "14c5cd3b1ca6d2f10e20ab2c3ba8469bb2ee272d",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/poznan-ratusz/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/14c5cd3b1ca6d2f10e20ab2c3ba8469bb2ee272d/assets/wallpapers/scenes/poznan-ratusz/camera.json",
+          "bytes": 2552,
+          "sha256": "175652eac6b962b3695fff184e523b2f8b5c57cb1200debcfdfcb6589b95cc48",
+          "git_blob_sha": "32ac6889fb83e4d5007a34d006e26e8d7825ade6",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T06:23:00Z",
+          "verified_commit": "14c5cd3b1ca6d2f10e20ab2c3ba8469bb2ee272d",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T06:23:00Z",
+        "reviewed_by": "Visual search image inspection; Wikimedia source author/license and full pinned GitHub text re-read",
+        "checks": [
+          {
+            "name": "Real building and single view",
+            "result": "PASS_REF_ONLY",
+            "evidence": "Renaissance east facade, real three-tier loggia and central clock tower; photo reference and license checked, BASE geometry not frozen"
+          },
+          {
+            "name": "Reference provenance/licensing and original dimensions",
+            "result": "PASS"
+          },
+          {
+            "name": "Exact expected JSONs parsed and remote SHA256",
+            "result": "PASS",
+            "evidence": "2/2 remote full-file readback from pinned commit; SHA256 and byte count computed from decoded UTF8"
+          },
+          {
+            "name": "Final 16:9 master and pixel-accurate geometry",
+            "result": "NOT_APPLICABLE_TO_REF",
+            "evidence": "Intentionally deferred until BASE"
+          }
+        ],
+        "production_base_approved": false,
+        "source_photo_pixels_copied": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 95,
-      "updated_at": "2026-11-23T06:04:02Z",
+      "updated_at": "2026-11-23T06:23:00Z",
       "attempts": 1
     },
     {
@@ -16080,7 +16173,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -16091,14 +16184,52 @@
         "assets/wallpapers/scenes/region-mazury/base_manifest.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "BLOCKED",
+        "reviewed_at": "2026-11-23T06:23:00Z",
+        "run_id": "wallpaper-20261123-0604-mazury-pilot-and-refs",
+        "report_path": "docs/wallpapers/audit/2026-11-23/region-mazury-base-v1.json",
+        "candidate_source_image_id": "file_00000000e6c88230bac43c907db24b2a",
+        "candidate_sha256": "5e330de471da2b5d5c7ea9092618ca528dd8cc3c781a45fac2de4783276323de",
+        "source_pixels_verified_locally": true,
+        "source_stored_in_repo": false,
+        "known_defects": [
+          "Water baked with grass/reeds and distant treeline; not separated into BASE layers",
+          "Only 26 pixels have full opacity; 967358 have partial transparency",
+          "Exact shoreline identity and 16:9 view not validated"
+        ],
+        "checks": [
+          {
+            "name": "Real independent image_gen original",
+            "result": "PASS",
+            "evidence": "native 1672x941 RGBA with transparent upper sky; source SHA256 and alpha histogram measured locally"
+          },
+          {
+            "name": "Light/dark alpha contact sheet visual inspection",
+            "result": "PASS_DIAGNOSTIC_ONLY"
+          },
+          {
+            "name": "Production output separation and full QA",
+            "result": "FAIL_PENDING_REWORK"
+          },
+          {
+            "name": "GitHub binary full-quality upload and readback",
+            "result": "BLOCKED"
+          }
+        ],
+        "failure_key": "github-binary-transit-unavailable-in-code-mode",
+        "reason": "Generated source was not published: GitHub connector accepts base64 blob content, but the image file cannot be supplied to that action from the isolated raster runtime; container GitHub DNS resolution fails. No bit-depth downgrade to evade transfer constraints.",
+        "resumption_condition": "Full-fidelity image binary upload tool or authenticated network git available; then repair separation/alpha and publish only after scene QA",
+        "production_ready": false
+      },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
+        "2026-11-23 generated one new native real-image candidate; source remains local attachment, not a repo PNG. Full independent water/vegetation separation, correct material alpha and remote readback required."
       ],
       "queue_order": 504,
-      "updated_at": "2026-11-23T06:04:02Z",
+      "updated_at": "2026-11-23T06:23:00Z",
       "attempts": 1
     },
     {
@@ -18680,14 +18811,15 @@
     "complete_scene_qa": 0
   },
   "last_reference_batch": {
-    "at": "2026-11-23T05:03:36.713Z",
-    "source_commit": "1773259237c3fe010091e8357d2ef8cda6245292",
+    "at": "2026-11-23T06:23:00Z",
+    "source_commit": "14c5cd3b1ca6d2f10e20ab2c3ba8469bb2ee272d",
     "task_ids": [
-      "krakow-sukiennice:REF",
-      "gdansk-zuraw:REF"
+      "wroclaw-ratusz:REF",
+      "poznan-ratusz:REF"
     ],
     "count": 2,
-    "binary_graphics_created": 0,
-    "notes": "Two visually checked real Wikimedia photos; four verified JSON files, not source photographs nor BASE PNG. GitHub shared QA runner still failed presteps."
+    "binary_graphics_committed": 0,
+    "new_generated_image_candidates": 1,
+    "notes": "Two visually verified real landmark reference sets and one new Mazury imagegen lake source candidate with transparent sky. Candidate source not uploaded; BASE BLOCKED, no false DONE."
   }
 }

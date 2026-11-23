@@ -218,17 +218,17 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 2026-11-23T05:03Z · **26 DONE · 11 REVIEW · 2 REWORK · 1 BLOCKED · 570 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. Potwierdzono REF Sukiennic (Kraków) i Żurawia (Gdańsk): 4 nowe zdalnie zweryfikowane JSON, 0 nowych PNG.
+Stan po przebiegu 2026-11-23T06:23Z · **28 DONE · 11 REVIEW · 2 REWORK · 2 BLOCKED · 567 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. REF Wrocław + Poznań potwierdzone: 4/4 JSON sprawdzone z GitHuba. Wygenerowano jednego nowego kandydata PNG Mazur, lecz nie opublikowano binarnego źródła; brak nowych PNG w repo.
 
 | Scena | Etapy DONE | Bieżący stan |
 |---|---:|---|
-| Żyrardów — Hiellego | 1/12 | BASE REVIEW i DEPTH REWORK. Pnie i korony mają nowe złożenie demonstracyjne. |
+| Żyrardów — Hiellego | 1/12 | BASE REVIEW; DEPTH/TRUNKS REWORK. Pnie niezgodne z nasadzeniem, koron sezonowych nie zatwierdzono. |
 | Żyrardów — kościół | 1/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol). |
 | Warszawa | 1/12 | REF DONE: [foto, kadr i kamery](../assets/wallpapers/scenes/warszawa-pkin/reference.json) + [camera](../assets/wallpapers/scenes/warszawa-pkin/camera.json); BASE REVIEW (niezatwierdzony). |
 | Kraków | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice). |
 | Gdańsk | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw). |
-| Wrocław | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/wroclaw-ratusz). |
-| Poznań | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/poznan-ratusz). |
+| Wrocław | 1/12 | REF DONE: [kadr i źródła](../assets/wallpapers/scenes/wroclaw-ratusz/reference.json) + [kamera](../assets/wallpapers/scenes/wroclaw-ratusz/camera.json); kandydat BASE pozostaje REVIEW. |
+| Poznań | 1/12 | REF DONE: [kadr i źródła](../assets/wallpapers/scenes/poznan-ratusz/reference.json) + [kamera](../assets/wallpapers/scenes/poznan-ratusz/camera.json); kandydat BASE pozostaje REVIEW. |
 | Łódź | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/lodz-manufaktura). |
 | Katowice | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/katowice-spodek). |
 | Gdynia | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza). |
@@ -262,7 +262,7 @@ Stan po przebiegu 2026-11-23T05:03Z · **26 DONE · 11 REVIEW · 2 REWORK · 1 B
 | Bieszczady | 0/12 | REF TODO; BASE TODO |
 | Karkonosze / Sudety | 0/12 | REF TODO; BASE TODO |
 | Bałtyk | 0/12 | REF TODO; BASE TODO |
-| Mazury | 1/12 | REF DONE: [zdjęcie Śniardw i inwentaryzacja](../assets/wallpapers/scenes/region-mazury/reference.json) + [camera](../assets/wallpapers/scenes/region-mazury/camera.json); BASE TODO. |
+| Mazury | 1/12 | REF DONE: [zdjęcie Śniardw i inwentaryzacja](../assets/wallpapers/scenes/region-mazury/reference.json) + [camera](../assets/wallpapers/scenes/region-mazury/camera.json); BASE BLOCKED: [nowy oryginalny kadr w lokalnej ocenie](wallpapers/audit/2026-11-23/region-mazury-base-v1.json), bez repo PNG. |
 | Kaszuby | 0/12 | REF TODO; BASE TODO |
 | Jura Krakowsko-Częstochowska | 0/12 | REF TODO; BASE TODO |
 | Puszcza Białowieska | 0/12 | REF TODO; BASE TODO |
@@ -277,6 +277,11 @@ Materiały wspólne: **20/22 DONE**; shared:PREVIEW BLOCKED po błędzie runnera
 ### 2026-11-23 — REF Kraków i Gdańsk (przegląd rzeczywistych zdjęć)
 
 [krakow-sukiennice](../assets/wallpapers/scenes/krakow-sukiennice/reference.json) — zachodnia elewacja Sukiennic, panorama rzeczywistego Rynku z odseparowaniem odległych wież; [gdansk-zuraw](../assets/wallpapers/scenes/gdansk-zuraw/reference.json) — widok Żurawia od Motławy, dwie ceglane wieże oraz drewniany mechanizm, rzeka wydzielona. Po dwa JSON z planem kamery i prawami źródeł, 4/4 odczytane ponownie z `17732592` i potwierdzone SHA-256. To tylko REF; docelowe BASE i 16:9 bez zatwierdzenia. W tym przebiegu **nie powstały nowe PNG ani kompozyty**, ponieważ pełne binaria masterów nie są dostępne, a runner shared QA nadal kończy się przed pierwszym krokiem. Liczniki: 26 DONE, 11 REVIEW, 2 REWORK, 1 BLOCKED, 570 TODO.
+
+
+### 2026-11-23T06:23Z — REF Wrocław/Poznań oraz rzeczywisty kandydat Mazur
+
+Zweryfikowano fotografie i licencje Ratusza Starego we Wrocławiu oraz renesansowego Ratusza w Poznaniu. Zatwierdzono jedynie dwa etapy REF; [Wrocław](../assets/wallpapers/scenes/wroclaw-ratusz/reference.json) i [Poznań](../assets/wallpapers/scenes/poznan-ratusz/reference.json) mają 4 pliki JSON pobrane po publikacji i zweryfikowane SHA-256. Osobne wywołanie image_gen dało oryginalny kadr Śniardw 1672×941 RGBA z przezroczystą górą. Kontrola ujawniła brak rozdziału wody i roślinności oraz niewłaściwą alfę prawie całej warstwy (26 w pełni nieprzezroczystych pikseli). Binaria nie zostały wysłane do GitHub — etap Mazury BASE BLOCKED i bez DONE. Nie ma nowych produkcyjnych PNG w repo. Zobacz [QA źródła](wallpapers/audit/2026-11-23/region-mazury-base-v1.json). Następny krok: pełny binarny transport i naprawa alfy/wydzielenia albo inny niezależny REF, bez kolejnej bezcelowej generacji.
 
 <!-- PROGRESS:END -->
 
