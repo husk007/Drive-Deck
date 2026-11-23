@@ -118,42 +118,48 @@
       "bytes": 3992,
       "sha256": "7ce137b26c3309bc0208e4c734d0b46636ed734b3f1bca652c70573c09be4a92",
       "git_blob_sha": "6bdc4fca63e0628da00767df139d2dd963eba636",
-      "remote_readback": "PENDING_POST_COMMIT"
+      "remote_readback": "PASS_EXACT_UTF8_SHA256_AND_GIT_BLOB",
+      "remote_pinned_commit": "12f8adf77043664bd4f9906f5aaabce3682328f8"
     },
     {
       "path": "assets/wallpapers/scenes/region-zulawy/camera.json",
       "bytes": 3200,
       "sha256": "501263cca3021071eb54fd2a7a33eedba287dc74cd98a6581aa921a569f9b29c",
       "git_blob_sha": "0a41f430551cd22588c8a5eb676d4aabfce66956",
-      "remote_readback": "PENDING_POST_COMMIT"
+      "remote_readback": "PASS_EXACT_UTF8_SHA256_AND_GIT_BLOB",
+      "remote_pinned_commit": "12f8adf77043664bd4f9906f5aaabce3682328f8"
     },
     {
       "path": "assets/wallpapers/scenes/region-dolina-wisly/reference.json",
       "bytes": 4078,
       "sha256": "7cd04736a2b00eebe313643229979b825f27b91cf7fe32e56e29d7ce55865c17",
       "git_blob_sha": "80884625931e8f009989131009588803d02e1de8",
-      "remote_readback": "PENDING_POST_COMMIT"
+      "remote_readback": "PASS_EXACT_UTF8_SHA256_AND_GIT_BLOB",
+      "remote_pinned_commit": "12f8adf77043664bd4f9906f5aaabce3682328f8"
     },
     {
       "path": "assets/wallpapers/scenes/region-dolina-wisly/camera.json",
       "bytes": 3266,
       "sha256": "ef220402ff001ca5db1dd3fa5f2186172709932b8de9cc6b2d5f389e891cdacf",
       "git_blob_sha": "05bf3dad41bfbac0eb008c42b26078e5a404fed4",
-      "remote_readback": "PENDING_POST_COMMIT"
+      "remote_readback": "PASS_EXACT_UTF8_SHA256_AND_GIT_BLOB",
+      "remote_pinned_commit": "12f8adf77043664bd4f9906f5aaabce3682328f8"
     },
     {
       "path": "assets/wallpapers/scenes/region-mazowsze/reference.json",
       "bytes": 4120,
       "sha256": "3b7fc94a5c09033f0e4b3d275f81726b88b42e192c2d88c3180dfa5460a4184f",
       "git_blob_sha": "9efc1d708a00235ce95ea9a1aba84e9766a27f0a",
-      "remote_readback": "PENDING_POST_COMMIT"
+      "remote_readback": "PASS_EXACT_UTF8_SHA256_AND_GIT_BLOB",
+      "remote_pinned_commit": "12f8adf77043664bd4f9906f5aaabce3682328f8"
     },
     {
       "path": "assets/wallpapers/scenes/region-mazowsze/camera.json",
       "bytes": 3284,
       "sha256": "9a603eb4b5a9746d6ca96c5e8e0e89435fda7f0f7b71d9f8310769bb20a44dd2",
       "git_blob_sha": "d41c812cb97d6c430a790c4434ac8c42c39da875",
-      "remote_readback": "PENDING_POST_COMMIT"
+      "remote_readback": "PASS_EXACT_UTF8_SHA256_AND_GIT_BLOB",
+      "remote_pinned_commit": "12f8adf77043664bd4f9906f5aaabce3682328f8"
     }
   ],
   "qa_checks": [
@@ -182,6 +188,12 @@
       "name": "Actual full PNG audit_assets.py",
       "result": "NOT_RUN",
       "reason": "No new PNG and production repository PNG not mounted locally"
+    },
+    {
+      "name": "Remote reread 6 files from pinned Git commit with UTF-8 byte length, SHA256 and Git blob",
+      "result": "PASS",
+      "evidence": "6/6 matching SHA-256, byte length and blob SHA on source and remote bytes",
+      "pinned_commit": "12f8adf77043664bd4f9906f5aaabce3682328f8"
     }
   ],
   "counts": {
@@ -218,8 +230,65 @@
   ],
   "limitations": [
     "Only REF metadata is completed. BASE and scene QA are not passed.",
-    "Need final post-commit ref readback and hash comparison; source SHA256 computed in JS, not Python hashlib.",
+    "Six actual final JSON files reread at pinned commit; all SHA-256/byte counts match via independently tested JavaScript SHA-256. Python hashlib not run due inaccessible mount.",
     "Visual inspection of photograph does not establish reuse rights nor exact pixel coordinates."
   ],
-  "complete": false
+  "complete": false,
+  "post_publication": {
+    "pinned_commit": "12f8adf77043664bd4f9906f5aaabce3682328f8",
+    "verified_at": "2026-11-23T23:06:00Z",
+    "checks": [
+      {
+        "path": "assets/wallpapers/scenes/region-zulawy/reference.json",
+        "verified": true,
+        "got": "7ce137b26c3309bc0208e4c734d0b46636ed734b3f1bca652c70573c09be4a92",
+        "expected": "7ce137b26c3309bc0208e4c734d0b46636ed734b3f1bca652c70573c09be4a92",
+        "bytes": 3992,
+        "blob": "6bdc4fca63e0628da00767df139d2dd963eba636"
+      },
+      {
+        "path": "assets/wallpapers/scenes/region-zulawy/camera.json",
+        "verified": true,
+        "got": "501263cca3021071eb54fd2a7a33eedba287dc74cd98a6581aa921a569f9b29c",
+        "expected": "501263cca3021071eb54fd2a7a33eedba287dc74cd98a6581aa921a569f9b29c",
+        "bytes": 3200,
+        "blob": "0a41f430551cd22588c8a5eb676d4aabfce66956"
+      },
+      {
+        "path": "assets/wallpapers/scenes/region-dolina-wisly/reference.json",
+        "verified": true,
+        "got": "7cd04736a2b00eebe313643229979b825f27b91cf7fe32e56e29d7ce55865c17",
+        "expected": "7cd04736a2b00eebe313643229979b825f27b91cf7fe32e56e29d7ce55865c17",
+        "bytes": 4078,
+        "blob": "80884625931e8f009989131009588803d02e1de8"
+      },
+      {
+        "path": "assets/wallpapers/scenes/region-dolina-wisly/camera.json",
+        "verified": true,
+        "got": "ef220402ff001ca5db1dd3fa5f2186172709932b8de9cc6b2d5f389e891cdacf",
+        "expected": "ef220402ff001ca5db1dd3fa5f2186172709932b8de9cc6b2d5f389e891cdacf",
+        "bytes": 3266,
+        "blob": "05bf3dad41bfbac0eb008c42b26078e5a404fed4"
+      },
+      {
+        "path": "assets/wallpapers/scenes/region-mazowsze/reference.json",
+        "verified": true,
+        "got": "3b7fc94a5c09033f0e4b3d275f81726b88b42e192c2d88c3180dfa5460a4184f",
+        "expected": "3b7fc94a5c09033f0e4b3d275f81726b88b42e192c2d88c3180dfa5460a4184f",
+        "bytes": 4120,
+        "blob": "9efc1d708a00235ce95ea9a1aba84e9766a27f0a"
+      },
+      {
+        "path": "assets/wallpapers/scenes/region-mazowsze/camera.json",
+        "verified": true,
+        "got": "9a603eb4b5a9746d6ca96c5e8e0e89435fda7f0f7b71d9f8310769bb20a44dd2",
+        "expected": "9a603eb4b5a9746d6ca96c5e8e0e89435fda7f0f7b71d9f8310769bb20a44dd2",
+        "bytes": 3284,
+        "blob": "d41c812cb97d6c430a790c4434ac8c42c39da875"
+      }
+    ],
+    "pass_count": 6,
+    "failed_count": 0,
+    "method": "JS UTF-8 SHA-256; comparison with stored pre-publication digest + Git blob and byte length."
+  }
 }
