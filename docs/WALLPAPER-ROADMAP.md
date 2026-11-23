@@ -218,13 +218,13 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 <!-- PROGRESS:START -->
 
-Stan po kontroli 23.11.2026 · **22 DONE · 12 REVIEW · 2 REWORK · 0 BLOCKED · 574 TODO**. QA pełnych scen **0/49**. [Grafiki partii](../assets/wallpapers/candidates/field-batch-v1).
+Stan po przebiegu 2026-11-23T04:03Z · **24 DONE · 11 REVIEW · 2 REWORK · 1 BLOCKED · 572 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. REF Mazur i Warszawy zamknięte na podstawie obejrzanych zdjęć oraz trwałych plików JSON, bez nowych PNG.
 
 | Scena | Etapy DONE | Bieżący stan |
 |---|---:|---|
 | Żyrardów — Hiellego | 1/12 | BASE REVIEW i DEPTH REWORK. Pnie i korony mają nowe złożenie demonstracyjne. |
 | Żyrardów — kościół | 1/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol). |
-| Warszawa | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/warszawa-pkin). |
+| Warszawa | 1/12 | REF DONE: [foto, kadr i kamery](../assets/wallpapers/scenes/warszawa-pkin/reference.json) + [camera](../assets/wallpapers/scenes/warszawa-pkin/camera.json); BASE REVIEW (niezatwierdzony). |
 | Kraków | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice). |
 | Gdańsk | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw). |
 | Wrocław | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/wroclaw-ratusz). |
@@ -262,7 +262,7 @@ Stan po kontroli 23.11.2026 · **22 DONE · 12 REVIEW · 2 REWORK · 0 BLOCKED �
 | Bieszczady | 0/12 | REF TODO; BASE TODO |
 | Karkonosze / Sudety | 0/12 | REF TODO; BASE TODO |
 | Bałtyk | 0/12 | REF TODO; BASE TODO |
-| Mazury | 0/12 | REF TODO; BASE TODO |
+| Mazury | 1/12 | REF DONE: [zdjęcie Śniardw i inwentaryzacja](../assets/wallpapers/scenes/region-mazury/reference.json) + [camera](../assets/wallpapers/scenes/region-mazury/camera.json); BASE TODO. |
 | Kaszuby | 0/12 | REF TODO; BASE TODO |
 | Jura Krakowsko-Częstochowska | 0/12 | REF TODO; BASE TODO |
 | Puszcza Białowieska | 0/12 | REF TODO; BASE TODO |
@@ -272,7 +272,7 @@ Stan po kontroli 23.11.2026 · **22 DONE · 12 REVIEW · 2 REWORK · 0 BLOCKED �
 | Dolina Wisły | 0/12 | REF TODO; BASE TODO |
 | Mazowsze | 0/12 | REF TODO; BASE TODO |
 
-Materiały wspólne: **20/22 etapów DONE**; shared:PREVIEW jest w REVIEW (dwa rzeczywiste [kompozyty QA overcast](../assets/wallpapers/shared/previews/preview_report.json), pełna plansza 20 materiałów nadal niegotowa), shared:QA TODO. Następny pakiet graficzny: uzupełnienie shared PREVIEW z pełnego lokalnego odczytu 20 PNG oraz przegląd BASE Hiellego; następny krok kodu: M0 CI/APK oraz odczyt warstw z jawnego fixture.
+Materiały wspólne: **20/22 DONE**; shared:PREVIEW BLOCKED po błędzie runnera przed pierwszym krokiem (20 źródeł obecnych, nie wszystkie ponownie odczytane), shared:QA TODO. Zachowano 10 częściowych podglądów; nie kopiowano zdjęć osób trzecich ani nie ogłaszano gotowych PNG.
 
 <!-- PROGRESS:END -->
 
@@ -292,3 +292,7 @@ Zdekodowano piksele 10 źródłowych PNG shared 1280×720 (PLTE+tRNS) i zweryfik
 ## 2026-11-23 — próba pełnego QA 20 shared na runnerze
 
 Do repo dodano `scripts/wallpapers/build_shared_native_qa.py` i `.github/workflows/shared-native-preview.yml` (commit `f441e53`). Skrypt ma w pełnym checkoutcie odczytywać 20 materiałów i porównywać SHA-256 z BACKLOG, generować `contact_sheet.png`, `tile_edges.png` oraz natywny złożony fixture Hiellego. Jest to implementacja QA, a nie gotowy wynik. Automatyczny run [45104101736](https://github.com/husk007/AA-launcher-/actions/runs/45104101736) zakończył się awarią przed pierwszym zarejestrowanym krokiem (0 steps); wyjściowe PNG **nie powstały**. Dostępne 20 wpisów plików ma zgodne nazwy i rozmiary, ale nie wykonano ponownego pełnego dekodowania 20 źródeł. `shared:PREVIEW` w BLOCKED do odzyskania runnera albo pełnego lokalnego checkoutu; bez DONE, bez usuwania wcześniejszych partial REVIEW. [Dowód](wallpapers/audit/2026-11-23/shared-native-runner-block.json). Nie należy tworzyć kolejnej redukowanej kontaktówki dla tych samych dziesięciu materiałów.
+
+### 2026-11-23T04:03Z — REF Mazury + Warszawa, bez fałszywego przyrostu obrazów
+
+Dwa etapy źródeł zdjęciowych przeszły kontrolę wybranego rzeczywistego kadru i mają po dwa zweryfikowane pliki JSON. [Mazury](../assets/wallpapers/scenes/region-mazury/reference.json) — jedno zdjęcie jeziora Śniardwy z okolic Folwarku Łuknajno, odróżnione od jeziora Łuknajno. [Warszawa](../assets/wallpapers/scenes/warszawa-pkin/reference.json) — frontalny PKiN z parku. Materiały graficzne 16:9 nadal są do przygotowania; źródła nie są rozpowszechniane w repo. Wykonano **0 nowych PNG**, **0 wywołań generatora**, 4 JSON potwierdzone z GitHuba; nie zmieniano danych Hiellego i shared. REF DONE nie stanowi BASE DONE. Aktualny bilans: 24 DONE / 11 REVIEW / 2 REWORK / 1 BLOCKED / 572 TODO.

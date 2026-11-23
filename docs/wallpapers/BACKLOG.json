@@ -36,8 +36,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 1,
-    "IN_PROGRESS": -1
+    "REVIEW": 11,
+    "IN_PROGRESS": 0
   },
   "format": {
     "preferred_scene_canvas": {
@@ -89,26 +89,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpaper-20261123-mazury-reference",
-    "task_id": "region-mazury:REF",
-    "started_at": "2026-11-23T04:00:27.703Z",
-    "heartbeat_at": "2026-11-23T04:01:23.588Z",
-    "expires_at": "2026-11-23T04:26:23.588Z",
-    "head_at_start": "d594b94757afcac85b0dee19e898980c4142b67f",
-    "task_ids": [
-      "region-mazury:REF",
-      "warszawa-pkin:REF"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-11-23",
   "status_counts": {
     "TODO": 572,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "REVIEW": 11,
     "REWORK": 2,
     "BLOCKED": 1,
-    "DONE": 22,
+    "DONE": 24,
     "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -4139,27 +4128,82 @@
       "id": "warszawa-pkin:REF",
       "scene_id": "warszawa-pkin",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/warszawa-pkin/reference.json",
         "assets/wallpapers/scenes/warszawa-pkin/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/reference.json",
+          "sha256": "09a05d12fa4c11689214dc0a84efe7869ae505abaaae8b310665ce8657272e12",
+          "bytes": 3045,
+          "git_blob_sha": "d70ddc0dc3a44450fdc38b8736f949d4283c818b",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/a54c5cb76a05c088df3cc210cda919215b5e0633/assets/wallpapers/scenes/warszawa-pkin/reference.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T04:03:54.393Z",
+          "verified_commit": "a54c5cb76a05c088df3cc210cda919215b5e0633",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/camera.json",
+          "sha256": "59b9530144f7e2b937c784983ce6e04fc0c721387eaef55dfd4b0775db23713e",
+          "bytes": 1694,
+          "git_blob_sha": "2b5dcab17294556995a65c26f45bf3deef72dd57",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/a54c5cb76a05c088df3cc210cda919215b5e0633/assets/wallpapers/scenes/warszawa-pkin/camera.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T04:03:54.393Z",
+          "verified_commit": "a54c5cb76a05c088df3cc210cda919215b5e0633",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T04:03:54.393Z",
+        "reviewed_by": "Visual inspection of individually identified real photos and GitHub commit readback of both REF JSON documents",
+        "checks": [
+          {
+            "name": "One real geographical scene, with separately identified image source",
+            "result": "PASS",
+            "evidence": "Visual review: official City of Warsaw photo from Świętokrzyski Park; frontal PKiN plus park trees and fountain, target 16:9 remains to design."
+          },
+          {
+            "name": "Real thumbnail visually examined; location confirmed via independent institutional source",
+            "result": "PASS"
+          },
+          {
+            "name": "Contract REF reference.json + camera.json in repository",
+            "result": "PASS"
+          },
+          {
+            "name": "Files re-read from pinned commit; UTF-8 JSON decoded, byte counts and SHA-256 match",
+            "result": "PASS"
+          },
+          {
+            "name": "Target 16:9 source art and final camera geometry",
+            "result": "PENDING_BASE",
+            "evidence": "REF does not freeze or approve the future BASE; original reference photos not copied to repo"
+          },
+          {
+            "name": "Copyright",
+            "result": "REFERENCE_ONLY",
+            "evidence": "Do not redistribute third-party photographs; source license not granted or presumed."
+          }
+        ],
+        "notes": "Completion applies only to photographic reference and camera planning, not production artwork, not approved BASE and not final scene QA."
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23T04:03:54.393Z: REF outputs saved and remote-verified at a54c5cb76a05c088df3cc210cda919215b5e0633; source-photo geometry reviewed; target master remains unfrozen."
       ],
       "queue_order": 47,
       "attempts": 1,
-      "lease": {
-        "run_id": "wallpaper-20261123-mazury-reference",
-        "started_at": "2026-11-23T04:01:23.588Z",
-        "heartbeat_at": "2026-11-23T04:01:23.588Z",
-        "expires_at": "2026-11-23T04:26:23.588Z"
-      },
-      "updated_at": "2026-11-23T04:01:23.588Z"
+      "lease": null,
+      "updated_at": "2026-11-23T04:03:54.393Z",
+      "blocked_reason": null,
+      "completed_at": "2026-11-23T04:03:54.393Z"
     },
     {
       "id": "warszawa-pkin:BASE",
@@ -15870,27 +15914,82 @@
       "id": "region-mazury:REF",
       "scene_id": "region-mazury",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-mazury/reference.json",
         "assets/wallpapers/scenes/region-mazury/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-mazury/reference.json",
+          "sha256": "c8e4c0cc7763947af66425c75c99b244ebdf254f2f7fe4954a83a6067232dd8a",
+          "bytes": 4067,
+          "git_blob_sha": "484fb2dbaefb27082b47d659cd45bb7d966918b3",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/a54c5cb76a05c088df3cc210cda919215b5e0633/assets/wallpapers/scenes/region-mazury/reference.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T04:03:54.393Z",
+          "verified_commit": "a54c5cb76a05c088df3cc210cda919215b5e0633",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-mazury/camera.json",
+          "sha256": "a9b9625e6facd4b4f75f09194f5e2edde0bd669247bd219d36e12335b6fb4681",
+          "bytes": 2448,
+          "git_blob_sha": "9cd66bc338c7ebd18979bcfd963ce3a73990c4f8",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/a54c5cb76a05c088df3cc210cda919215b5e0633/assets/wallpapers/scenes/region-mazury/camera.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T04:03:54.393Z",
+          "verified_commit": "a54c5cb76a05c088df3cc210cda919215b5e0633",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T04:03:54.393Z",
+        "reviewed_by": "Visual inspection of individually identified real photos and GitHub commit readback of both REF JSON documents",
+        "checks": [
+          {
+            "name": "One real geographical scene, with separately identified image source",
+            "result": "PASS",
+            "evidence": "Visual review: aerial Folwark Łuknajno facing Śniardwy, official Mazurski Park Krajobrazowy confirmation; source preview crop 512x288, not a frozen production master."
+          },
+          {
+            "name": "Real thumbnail visually examined; location confirmed via independent institutional source",
+            "result": "PASS"
+          },
+          {
+            "name": "Contract REF reference.json + camera.json in repository",
+            "result": "PASS"
+          },
+          {
+            "name": "Files re-read from pinned commit; UTF-8 JSON decoded, byte counts and SHA-256 match",
+            "result": "PASS"
+          },
+          {
+            "name": "Target 16:9 source art and final camera geometry",
+            "result": "PENDING_BASE",
+            "evidence": "REF does not freeze or approve the future BASE; original reference photos not copied to repo"
+          },
+          {
+            "name": "Copyright",
+            "result": "REFERENCE_ONLY",
+            "evidence": "Do not redistribute third-party photographs; source license not granted or presumed."
+          }
+        ],
+        "notes": "Completion applies only to photographic reference and camera planning, not production artwork, not approved BASE and not final scene QA."
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23T04:03:54.393Z: REF outputs saved and remote-verified at a54c5cb76a05c088df3cc210cda919215b5e0633; source-photo geometry reviewed; target master remains unfrozen."
       ],
       "queue_order": 503,
-      "lease": {
-        "run_id": "wallpaper-20261123-mazury-reference",
-        "started_at": "2026-11-23T04:00:27.703Z",
-        "heartbeat_at": "2026-11-23T04:00:27.703Z",
-        "expires_at": "2026-11-23T04:30:27.703Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T04:00:27.703Z"
+      "updated_at": "2026-11-23T04:03:54.393Z",
+      "blocked_reason": null,
+      "completed_at": "2026-11-23T04:03:54.393Z"
     },
     {
       "id": "region-mazury:BASE",
@@ -18492,5 +18591,16 @@
     "initial_done": 24,
     "done_after_review": 22,
     "complete_scene_qa": 0
+  },
+  "last_reference_batch": {
+    "at": "2026-11-23T04:03:54.393Z",
+    "source_commit": "a54c5cb76a05c088df3cc210cda919215b5e0633",
+    "task_ids": [
+      "region-mazury:REF",
+      "warszawa-pkin:REF"
+    ],
+    "count": 2,
+    "binary_graphics_created": 0,
+    "notes": "Four new verified JSON sources only; image artwork not generated in this run; native graphics runner still blocked."
   }
 }
