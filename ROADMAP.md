@@ -1,5 +1,7 @@
 # AA Launcher / DriveDeck — szczegółowa ROADMAP
 
+Kontrola 2026-11-23T13:10Z: fotograficzne REF Kielce, Radom i Częstochowa DONE; **42/610 DONE, 11 REVIEW, 2 REWORK, 2 BLOCKED, 553 TODO**. BASE zaakceptowane 0/49, pełne QA 0/49. Sześć nowych JSON odczytano po zapisie; PNG i nowych generacji 0. Blokady pilota mają teraz failure_key oraz warunki wznowienia. Szczegóły w docs/wallpapers/RUNS.md i docs/wallpapers/audit/2026-11-23/ref-batch-kielce-radom-czestochowa.json.
+
 ## Aktualny priorytet — M0 i poprawa pilota równolegle (22 listopada 2026)
 
 Rozpoczynamy **M0: sprawdzenie CI/APK i prosty odtwarzacz PNG z manifestem**, równolegle z poprawą pierwszej sceny. Uruchomienie kodu nie czeka na ukończenie 49 scen. Niniejszy dokument określa plan i kryteria odbioru; nie potwierdza kompilacji APK, uruchomienia aplikacji ani wydajności renderera.
