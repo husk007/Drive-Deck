@@ -87,25 +87,12 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpaper-20261122T235636-shared-weather-qa-v2",
-    "started_at": "2026-11-22T23:56:36Z",
-    "heartbeat_at": "2026-11-22T23:56:36Z",
-    "expires_at": "2026-11-23T00:20:00Z",
-    "owner": "scheduled-run-5",
-    "scope": [
-      "shared:PREVIEW"
-    ],
-    "task_ids": [
-      "shared:PREVIEW"
-    ],
-    "state": "IN_PROGRESS"
-  },
-  "updated_on": "2026-11-22T23:56:36Z",
+  "active_run": null,
+  "updated_on": "2026-11-23T00:01:07.583Z",
   "status_counts": {
     "TODO": 574,
-    "IN_PROGRESS": 1,
-    "REVIEW": 11,
+    "IN_PROGRESS": 0,
+    "REVIEW": 12,
     "REWORK": 2,
     "BLOCKED": 0,
     "DONE": 22,
@@ -114,18 +101,9 @@
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
     "attempts": 0,
-    "lease": {
-      "run_id": "wallpaper-20261122T235636-shared-weather-qa-v2",
-      "started_at": "2026-11-22T23:56:36Z",
-      "heartbeat_at": "2026-11-22T23:56:36Z",
-      "expires_at": "2026-11-23T00:20:00Z",
-      "owner": "scheduled-run-5",
-      "scope": [
-        "shared:PREVIEW"
-      ]
-    },
+    "lease": null,
     "blocked_reason": null,
-    "updated_at": "2026-11-22T23:56:36Z"
+    "updated_at": "2026-11-23T00:01:07.583Z"
   },
   "scenes": [
     {
@@ -3891,7 +3869,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -3947,6 +3925,48 @@
           "alpha": "fully opaque diagnostic composite",
           "source": "assets/wallpapers/shared/cloud_overcast.png",
           "review_status": "REVIEW"
+        },
+        {
+          "path": "assets/wallpapers/shared/previews/qa_weather_dark_light_4.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/previews/qa_weather_dark_light_4.png",
+          "sha256": "ed41a115db6bc880cb9f48ae80884e680449d2fe10e186e0659bf10fda784c60",
+          "git_blob_sha": "e843947f05d8c7bb2a3a3885d86a34c04a416966",
+          "bytes": 1180094,
+          "width": 1024,
+          "height": 288,
+          "mode": "RGBA8",
+          "media_type": "image/png",
+          "candidate": true,
+          "verified_at": "2026-11-23T00:01:07.583Z",
+          "review_status": "REVIEW",
+          "qa_role": "four sources alpha-composited against true navy/very light backgrounds, unaltered alpha",
+          "source_paths": [
+            "assets/wallpapers/shared/cloud_overcast.png",
+            "assets/wallpapers/shared/fog_far.png",
+            "assets/wallpapers/shared/rain_fine.png",
+            "assets/wallpapers/shared/snow_particles.png"
+          ]
+        },
+        {
+          "path": "assets/wallpapers/shared/previews/qa_weather_repeat_4.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/previews/qa_weather_repeat_4.png",
+          "sha256": "25e90a02a119033c0f5dcb001370bc5bc70c9222de294dc76df1774974060dfa",
+          "git_blob_sha": "6dbbc67744bc4f0eb1b5d95c3879e37a206985e0",
+          "bytes": 590081,
+          "width": 1024,
+          "height": 144,
+          "mode": "RGBA8",
+          "media_type": "image/png",
+          "candidate": true,
+          "verified_at": "2026-11-23T00:01:07.583Z",
+          "review_status": "REVIEW",
+          "qa_role": "2x2 repeat of each source scaled, 4-column diagnostic, non-seamless by design",
+          "source_paths": [
+            "assets/wallpapers/shared/cloud_overcast.png",
+            "assets/wallpapers/shared/fog_far.png",
+            "assets/wallpapers/shared/rain_fine.png",
+            "assets/wallpapers/shared/snow_particles.png"
+          ]
         }
       ],
       "qa": {
@@ -3959,25 +3979,25 @@
           "assets/wallpapers/shared/previews/contact_sheet.png",
           "assets/wallpapers/shared/previews/tile_edges.png"
         ],
-        "failure_key": "shared-preview-large-source-binary-access",
-        "resumption_condition": "read all 20 full original PNGs in a local raster runtime or provide a supported optimized transfer; do not fabricate missing tiles"
+        "failure_key": "shared-preview-nine-large-source-binary-access",
+        "resumption_condition": "Obtain all 20 shared source PNGs in one raster runtime; 4 of 20 have current visual QA evidence, native scale and full contact sheet outstanding.",
+        "batch4_report_path": "assets/wallpapers/shared/previews/qa_weather_4_report.json",
+        "batch4_sources": [
+          "cloud_overcast",
+          "fog_far",
+          "rain_fine",
+          "snow_particles"
+        ],
+        "batch4_visual_review": "pass on two 4-source diagnostic images; seam artifact seen on overcast repeat"
       },
       "notes": [
-        "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE."
+        "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE.",
+        "2026-11-23T00:01:07.583Z: 2 new 4-material real-pixel QA PNGs (cloud_overcast,fog_far,rain_fine,snow_particles) on dark/light and 2x2 repeat; source indexed+tRNS decoded; overcast repeats visibly, other effects faint on 256x144. This is partial REVIEW, not production. Two Git blobs created; commit readback pending."
       ],
       "queue_order": 45,
-      "attempts": 1,
-      "lease": {
-        "run_id": "wallpaper-20261122T235636-shared-weather-qa-v2",
-        "started_at": "2026-11-22T23:56:36Z",
-        "heartbeat_at": "2026-11-22T23:56:36Z",
-        "expires_at": "2026-11-23T00:20:00Z",
-        "owner": "scheduled-run-5",
-        "scope": [
-          "shared:PREVIEW"
-        ]
-      },
-      "updated_at": "2026-11-22T23:56:36Z"
+      "attempts": 2,
+      "lease": null,
+      "updated_at": "2026-11-23T00:01:07.583Z"
     },
     {
       "id": "shared:QA",

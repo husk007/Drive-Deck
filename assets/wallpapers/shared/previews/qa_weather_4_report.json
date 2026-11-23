@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "stage": "shared:PREVIEW",
+  "run_id": "wallpaper-20261122T235636-shared-weather-qa-v2",
+  "reviewed_at": "2026-11-23T00:01:07.583Z",
+  "status": "PARTIAL_REVIEW",
+  "production_ready": false,
+  "scope": "4 of 20 shared source materials; no scene QA, no animation",
+  "canvas": "four source panels; 1024x288 and 1024x144; sampled at reduced resolution only",
+  "sources": [
+    {
+      "name": "cloud_overcast",
+      "path": "assets/wallpapers/shared/cloud_overcast.png",
+      "git_blob_sha": "35e2c15f8d284878721da4a42cfb54bf1a13c735",
+      "sha256": "b7dbd168fbf2c0ebaad51c4a2ef09c74f723d18fc179d04d41cdc991e42497ce",
+      "alpha_nonzero": 609486,
+      "alpha_partial": 609486,
+      "alpha_opaque": 0,
+      "bbox": [
+        4,
+        79,
+        1276,
+        646
+      ],
+      "tileable": false,
+      "native_px": [
+        1280,
+        720
+      ],
+      "source_type": "procedural PNG in repo; not a pixel copy of image_gen",
+      "format": "indexed PNG + PLTE+tRNS",
+      "source_decoded": "PASS: PNG stored-DEFLATE IDAT decoded; filter=0 all 720 scanlines",
+      "original_alpha_preserved_for_compositing": true
+    },
+    {
+      "name": "fog_far",
+      "path": "assets/wallpapers/shared/fog_far.png",
+      "git_blob_sha": "23fe276e6033cf12e747e685390ed4741954328e",
+      "sha256": "c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030",
+      "alpha_nonzero": 221131,
+      "alpha_partial": 221131,
+      "alpha_opaque": 0,
+      "bbox": [
+        90,
+        341,
+        1218,
+        577
+      ],
+      "tileable": false,
+      "native_px": [
+        1280,
+        720
+      ],
+      "source_type": "procedural PNG in repo; not a pixel copy of image_gen",
+      "format": "indexed PNG + PLTE+tRNS",
+      "source_decoded": "PASS: PNG stored-DEFLATE IDAT decoded; filter=0 all 720 scanlines",
+      "original_alpha_preserved_for_compositing": true
+    },
+    {
+      "name": "rain_fine",
+      "path": "assets/wallpapers/shared/rain_fine.png",
+      "git_blob_sha": "cab48deeacdb76fe48e3d72e83f8139bbe4202cf",
+      "sha256": "613161339e2507705adce90c73d9c59dac478ce4ed8f15ec4c9c95cb647b5bde",
+      "alpha_nonzero": 57439,
+      "alpha_partial": 57439,
+      "alpha_opaque": 0,
+      "bbox": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "tileable": false,
+      "native_px": [
+        1280,
+        720
+      ],
+      "source_type": "procedural PNG in repo; not a pixel copy of image_gen",
+      "format": "indexed PNG + PLTE+tRNS",
+      "source_decoded": "PASS: PNG stored-DEFLATE IDAT decoded; filter=0 all 720 scanlines",
+      "original_alpha_preserved_for_compositing": true
+    },
+    {
+      "name": "snow_particles",
+      "path": "assets/wallpapers/shared/snow_particles.png",
+      "git_blob_sha": "5ac5309e326b349d77f60ba3298824d058f41f03",
+      "sha256": "40502f5cf831ced3e2d71ad44ba6434f64c8e7f66f4bfb1a9ad7b0c869bec9d6",
+      "alpha_nonzero": 50397,
+      "alpha_partial": 50397,
+      "alpha_opaque": 0,
+      "bbox": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "tileable": false,
+      "native_px": [
+        1280,
+        720
+      ],
+      "source_type": "procedural PNG in repo; not a pixel copy of image_gen",
+      "format": "indexed PNG + PLTE+tRNS",
+      "source_decoded": "PASS: PNG stored-DEFLATE IDAT decoded; filter=0 all 720 scanlines",
+      "original_alpha_preserved_for_compositing": true
+    }
+  ],
+  "output_files": [
+    {
+      "path": "assets/wallpapers/shared/previews/qa_weather_dark_light_4.png",
+      "sha256": "ed41a115db6bc880cb9f48ae80884e680449d2fe10e186e0659bf10fda784c60",
+      "git_blob_sha": "e843947f05d8c7bb2a3a3885d86a34c04a416966",
+      "bytes": 1180094,
+      "width": 1024,
+      "height": 288,
+      "mode": "RGBA8",
+      "qa_role": "four sources alpha-composited against true navy/very light backgrounds, unaltered alpha"
+    },
+    {
+      "path": "assets/wallpapers/shared/previews/qa_weather_repeat_4.png",
+      "sha256": "25e90a02a119033c0f5dcb001370bc5bc70c9222de294dc76df1774974060dfa",
+      "git_blob_sha": "6dbbc67744bc4f0eb1b5d95c3879e37a206985e0",
+      "bytes": 590081,
+      "width": 1024,
+      "height": 144,
+      "mode": "RGBA8",
+      "qa_role": "2x2 repeat of each source scaled, 4-column diagnostic, non-seamless by design"
+    }
+  ],
+  "renderer": "Deterministic source-over compositing of decoded original palette/tRNS source pixels, nearest-neighbour resampling solely for QA; dark #182237 light #EAF1EB, 2x2 repeat panels for edge testing; no new artistic pixels.",
+  "visual_inspection": {
+    "pass": "Both 4-source diagnostic previews viewed; true differentiated overcast cloud, three low faint fog bands, fine rain, sparse snow; alpha visible against dark and light",
+    "needs_followup": [
+      "Overcast produces an obvious rectangular repeating pattern and must not be tiled seamlessly",
+      "Low-opacity far fog almost vanishes on light background; review at final scene exposure",
+      "Rain and snow appear very subtle after 1/5 downsampling; inspect at native scale and target display before judging quality",
+      "No conclusions about FPS or animated seamless loops can be drawn from still assets"
+    ],
+    "full_shared_contact_sheet": false,
+    "full_20_asset_edge_matrix": false
+  },
+  "checks": {
+    "source_rgba_paletted_and_alpha": "PASS: transparent + partial-alpha pixels; 0 fully opaque pixels in four selected sources",
+    "native_dimensions": "PASS: 1280x720 each",
+    "sha256_code_self_test": "PASS: known abc digest",
+    "png_created_and_visualized": "PASS",
+    "github_blob_upload": "PASS: two blobs uploaded, commit and readback separately verified",
+    "official_python_audit_assets": "NOT_RUN: full repo not mounted in this runtime",
+    "full_20_asset_coverage": "NOT_DONE",
+    "shared_QA": "NOT_DONE"
+  },
+  "next": "Continue remaining 16 shared sources with byte access or execute full shared preview export script on checkout; do not mark PREVIEW or QA as DONE."
+}
