@@ -93,15 +93,28 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-23T15:16:41.220Z",
+  "active_run": {
+    "run_id": "wallpapers-20261123T1602Z-hiellego-semantic-review",
+    "started_at": "2026-11-23T16:02:13Z",
+    "heartbeat_at": "2026-11-23T16:02:13Z",
+    "expires_at": "2026-11-23T17:02:13Z",
+    "owner": "automation:Generuj tapety DriveDeck",
+    "task_ids": [
+      "zyrardow-hiellego:BASE"
+    ],
+    "expected_outputs": [
+      "docs/wallpapers/audit/2026-11-23/hiellego-reference-planting-review.json"
+    ],
+    "recovery_note": "Semantic comparison only; no image generation. On exit restore REVIEW or set REWORK with evidence; release lease."
+  },
+  "updated_on": "2026-11-23T16:02:13Z",
   "status_counts": {
     "DONE": 48,
-    "REVIEW": 11,
+    "REVIEW": 10,
     "REWORK": 2,
     "BLOCKED": 2,
     "TODO": 547,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -669,7 +682,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -929,10 +942,15 @@
         "2026-11-22T22:29:49.935088+00:00: Audit reopened production acceptance; orientation confirmed, equipment and planting inventory under review. See docs/wallpapers/AUDIT-2026-11-22.md"
       ],
       "attempts": 4,
-      "updated_at": "2026-11-22T22:29:49.935088+00:00",
+      "updated_at": "2026-11-23T16:02:13Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261123T1602Z-hiellego-semantic-review",
+        "started_at": "2026-11-23T16:02:13Z",
+        "expires_at": "2026-11-23T17:02:13Z",
+        "previous_status": "REVIEW"
+      },
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
