@@ -38,7 +38,7 @@
     "total_tasks": 610,
     "REVIEW": 11,
     "IN_PROGRESS": 3,
-    "DONE": 66,
+    "DONE": 69,
     "REWORK": 3,
     "BLOCKED": 1,
     "TODO": 526
@@ -93,32 +93,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261123T2256Z-region-last-refs",
-    "owner": "DriveDeck scheduled production",
-    "started_at": "2026-11-23T22:56:37Z",
-    "heartbeat_at": "2026-11-23T22:56:37Z",
-    "expires_at": "2026-11-24T00:56:37Z",
-    "task_ids": [
-      "region-zulawy:REF",
-      "region-dolina-wisly:REF",
-      "region-mazowsze:REF"
-    ],
-    "phase": "P0",
-    "expected_outputs": [
-      "assets/wallpapers/scenes/region-zulawy/reference.json",
-      "assets/wallpapers/scenes/region-dolina-wisly/reference.json",
-      "assets/wallpapers/scenes/region-mazowsze/reference.json"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-11-23",
   "status_counts": {
-    "DONE": 66,
+    "DONE": 69,
     "REWORK": 3,
     "TODO": 526,
     "REVIEW": 11,
-    "BLOCKED": 1,
-    "IN_PROGRESS": 3
+    "BLOCKED": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -20069,26 +20051,85 @@
       "id": "region-zulawy:REF",
       "scene_id": "region-zulawy",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-zulawy/reference.json",
         "assets/wallpapers/scenes/region-zulawy/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-zulawy/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-zulawy/reference.json",
+          "bytes": 3992,
+          "sha256": "7ce137b26c3309bc0208e4c734d0b46636ed734b3f1bca652c70573c09be4a92",
+          "git_blob_sha": "6bdc4fca63e0628da00767df139d2dd963eba636",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T23:03:00Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": false,
+          "sha256_method": "Pure JS SHA-256 on source UTF-8, test vectors verified; post-publication readback required",
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-zulawy/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-zulawy/camera.json",
+          "bytes": 3200,
+          "sha256": "501263cca3021071eb54fd2a7a33eedba287dc74cd98a6581aa921a569f9b29c",
+          "git_blob_sha": "0a41f430551cd22588c8a5eb676d4aabfce66956",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T23:03:00Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": false,
+          "sha256_method": "Pure JS SHA-256 on source UTF-8, test vectors verified; post-publication readback required",
+          "production_ready": false
+        }
+      ],
+      "qa": {
+        "status": "PASS_REF_ONLY",
+        "reviewed_at": "2026-11-23T23:03:00Z",
+        "reviewed_by": "Visually inspected named photographs; inventory independently checked; source data registered and remote blob SHA recorded; downstream BASE not approved",
+        "checks": [
+          {
+            "name": "Selected photographs and regional subjects inspected",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "All 6 reference/camera JSON files serialized and parsed",
+            "result": "PASS"
+          },
+          {
+            "name": "Source image reuse permissions",
+            "result": "NOT_CLEARED"
+          },
+          {
+            "name": "Image generation, masks, native master, compositor",
+            "result": "NOT_DONE"
+          },
+          {
+            "name": "Python hashlib on exact final remote bytes",
+            "result": "NOT_RUN",
+            "reason": "No mountable local GitHub checkout; SHA-256 computed independently in JS on UTF-8 data and checked against SHA-256 test vectors."
+          },
+          {
+            "name": "Actual full PNG audit_assets.py",
+            "result": "NOT_RUN",
+            "reason": "No new PNG and production repository PNG not mounted locally"
+          }
+        ],
+        "report_path": "docs/wallpapers/audit/2026-11-23/ref-batch-zulawy-wisla-mazowsze.json",
+        "production_ready": false,
+        "camera_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 575,
-      "lease": {
-        "run_id": "wallpapers-20261123T2256Z-region-last-refs",
-        "acquired_at": "2026-11-23T22:56:37Z",
-        "heartbeat_at": "2026-11-23T22:56:37Z",
-        "expires_at": "2026-11-24T00:56:37Z"
-      },
-      "updated_at": "2026-11-23T22:56:37Z"
+      "lease": null,
+      "updated_at": "2026-11-23T23:03:00Z",
+      "completed_at": "2026-11-23T23:03:00Z"
     },
     {
       "id": "region-zulawy:BASE",
@@ -20366,26 +20407,85 @@
       "id": "region-dolina-wisly:REF",
       "scene_id": "region-dolina-wisly",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-dolina-wisly/reference.json",
         "assets/wallpapers/scenes/region-dolina-wisly/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-dolina-wisly/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-dolina-wisly/reference.json",
+          "bytes": 4078,
+          "sha256": "7cd04736a2b00eebe313643229979b825f27b91cf7fe32e56e29d7ce55865c17",
+          "git_blob_sha": "80884625931e8f009989131009588803d02e1de8",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T23:03:00Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": false,
+          "sha256_method": "Pure JS SHA-256 on source UTF-8, test vectors verified; post-publication readback required",
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-dolina-wisly/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-dolina-wisly/camera.json",
+          "bytes": 3266,
+          "sha256": "ef220402ff001ca5db1dd3fa5f2186172709932b8de9cc6b2d5f389e891cdacf",
+          "git_blob_sha": "05bf3dad41bfbac0eb008c42b26078e5a404fed4",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T23:03:00Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": false,
+          "sha256_method": "Pure JS SHA-256 on source UTF-8, test vectors verified; post-publication readback required",
+          "production_ready": false
+        }
+      ],
+      "qa": {
+        "status": "PASS_REF_ONLY",
+        "reviewed_at": "2026-11-23T23:03:00Z",
+        "reviewed_by": "Visually inspected named photographs; inventory independently checked; source data registered and remote blob SHA recorded; downstream BASE not approved",
+        "checks": [
+          {
+            "name": "Selected photographs and regional subjects inspected",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "All 6 reference/camera JSON files serialized and parsed",
+            "result": "PASS"
+          },
+          {
+            "name": "Source image reuse permissions",
+            "result": "NOT_CLEARED"
+          },
+          {
+            "name": "Image generation, masks, native master, compositor",
+            "result": "NOT_DONE"
+          },
+          {
+            "name": "Python hashlib on exact final remote bytes",
+            "result": "NOT_RUN",
+            "reason": "No mountable local GitHub checkout; SHA-256 computed independently in JS on UTF-8 data and checked against SHA-256 test vectors."
+          },
+          {
+            "name": "Actual full PNG audit_assets.py",
+            "result": "NOT_RUN",
+            "reason": "No new PNG and production repository PNG not mounted locally"
+          }
+        ],
+        "report_path": "docs/wallpapers/audit/2026-11-23/ref-batch-zulawy-wisla-mazowsze.json",
+        "production_ready": false,
+        "camera_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 587,
-      "lease": {
-        "run_id": "wallpapers-20261123T2256Z-region-last-refs",
-        "acquired_at": "2026-11-23T22:56:37Z",
-        "heartbeat_at": "2026-11-23T22:56:37Z",
-        "expires_at": "2026-11-24T00:56:37Z"
-      },
-      "updated_at": "2026-11-23T22:56:37Z"
+      "lease": null,
+      "updated_at": "2026-11-23T23:03:00Z",
+      "completed_at": "2026-11-23T23:03:00Z"
     },
     {
       "id": "region-dolina-wisly:BASE",
@@ -20663,26 +20763,85 @@
       "id": "region-mazowsze:REF",
       "scene_id": "region-mazowsze",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-mazowsze/reference.json",
         "assets/wallpapers/scenes/region-mazowsze/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-mazowsze/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-mazowsze/reference.json",
+          "bytes": 4120,
+          "sha256": "3b7fc94a5c09033f0e4b3d275f81726b88b42e192c2d88c3180dfa5460a4184f",
+          "git_blob_sha": "9efc1d708a00235ce95ea9a1aba84e9766a27f0a",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T23:03:00Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": false,
+          "sha256_method": "Pure JS SHA-256 on source UTF-8, test vectors verified; post-publication readback required",
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-mazowsze/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-mazowsze/camera.json",
+          "bytes": 3284,
+          "sha256": "9a603eb4b5a9746d6ca96c5e8e0e89435fda7f0f7b71d9f8310769bb20a44dd2",
+          "git_blob_sha": "d41c812cb97d6c430a790c4434ac8c42c39da875",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T23:03:00Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": false,
+          "sha256_method": "Pure JS SHA-256 on source UTF-8, test vectors verified; post-publication readback required",
+          "production_ready": false
+        }
+      ],
+      "qa": {
+        "status": "PASS_REF_ONLY",
+        "reviewed_at": "2026-11-23T23:03:00Z",
+        "reviewed_by": "Visually inspected named photographs; inventory independently checked; source data registered and remote blob SHA recorded; downstream BASE not approved",
+        "checks": [
+          {
+            "name": "Selected photographs and regional subjects inspected",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "All 6 reference/camera JSON files serialized and parsed",
+            "result": "PASS"
+          },
+          {
+            "name": "Source image reuse permissions",
+            "result": "NOT_CLEARED"
+          },
+          {
+            "name": "Image generation, masks, native master, compositor",
+            "result": "NOT_DONE"
+          },
+          {
+            "name": "Python hashlib on exact final remote bytes",
+            "result": "NOT_RUN",
+            "reason": "No mountable local GitHub checkout; SHA-256 computed independently in JS on UTF-8 data and checked against SHA-256 test vectors."
+          },
+          {
+            "name": "Actual full PNG audit_assets.py",
+            "result": "NOT_RUN",
+            "reason": "No new PNG and production repository PNG not mounted locally"
+          }
+        ],
+        "report_path": "docs/wallpapers/audit/2026-11-23/ref-batch-zulawy-wisla-mazowsze.json",
+        "production_ready": false,
+        "camera_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 599,
-      "lease": {
-        "run_id": "wallpapers-20261123T2256Z-region-last-refs",
-        "acquired_at": "2026-11-23T22:56:37Z",
-        "heartbeat_at": "2026-11-23T22:56:37Z",
-        "expires_at": "2026-11-24T00:56:37Z"
-      },
-      "updated_at": "2026-11-23T22:56:37Z"
+      "lease": null,
+      "updated_at": "2026-11-23T23:03:00Z",
+      "completed_at": "2026-11-23T23:03:00Z"
     },
     {
       "id": "region-mazowsze:BASE",
@@ -20967,15 +21126,16 @@
     "full_scene_qa_count": 0
   },
   "last_reference_batch": {
-    "run_id": "wallpapers-20261123T2201Z-regional-ref-final-six",
+    "run_id": "wallpapers-20261123T2256Z-region-last-refs",
     "scene_ids": [
-      "region-bialowieza",
-      "region-roztocze",
-      "region-pojezierze-pomorskie"
+      "region-zulawy",
+      "region-dolina-wisly",
+      "region-mazowsze"
     ],
-    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-bialowieza-roztocze-drawsko.json",
+    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-zulawy-wisla-mazowsze.json",
     "produced_png": 0,
-    "accepted_base": 0
+    "accepted_base": 0,
+    "base_qa_complete": 0
   },
   "last_technical_fixture": {
     "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
@@ -20992,5 +21152,5 @@
     "generation_calls": 0,
     "production_ready": false
   },
-  "last_run_note": "Lease for last 3 regional REF tasks; evaluate sources before DONE."
+  "last_run_note": "All 49 REF stages are DONE (verified at backlog level); no accepted production BASE or final scene QA. Regional last three photographed REF; no pixels copied."
 }

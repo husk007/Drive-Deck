@@ -490,3 +490,12 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - Potwierdzono zgodność 38 PNG P0 z archiwum na podstawie sum Git. Dodano 10 nocnych podglądów, trzy sezonowe Hiellego i zbiorcze zestawienie. Starszy podział Hiellego v4 opiera się o materiał zastąpiony przez v7.
 - Z jednego nowego kadru Śniardw (1672 × 941) wydzielono dwa plany terenu, wodę, trzciny nad wodą i maskę tafli. Zapisano źródło i podglądy złożenia. Przy wyłączonych trzcinach są miejscami widoczne ślady łodyg, a nasady na brzegu nadal są częścią podłoża. Do sprawdzenia pozostaje wysokość kamery i zgodność linii brzegu z referencją.
 - Mazury BASE REVIEW. 66 DONE, 11 REVIEW, 3 REWORK, 1 BLOCKED, 529 TODO. Zaakceptowane BASE 0/49, pełne QA scen 0/49.
+
+
+## 2026-11-23T23:03:00Z — końcowe trzy REF regionalne
+
+- DONE: `region-zulawy:REF`, `region-dolina-wisly:REF`, `region-mazowsze:REF`. Wybrano i wizualnie oceniono fotografię Palczewa (bez kompletnych skrzydeł), lotniczy kadr łach Wisły oraz mazowiecką drogę wierzbową w Dręszewie. Dręszew nie jest Kampinosem; punkt ten jawnie różni się od wcześniejszego przykładu w REFERENCES, zachowując regionalny motyw.
+- Wymagane dwa JSON na scenę. Wszystkie 49 etapów REF oznaczone jako DONE; nie oznacza to ukończenia BASE ani właściwego QA scen.
+- Po utworzeniu blobów Git sprawdzić 6 odczytów z przypiętego HEAD, bajty i SHA-256. Przy braku lokalnego checkoutu nie deklarować Python `hashlib` na finalnych bajtach ani pełnego `audit_assets.py`.
+- Nie powstał PNG, nowa generacja, kompozyt ani zmiana statusów P0 Hiellego, shared lub Mazur. Blokady zostają z dotychczasowymi warunkami wznowienia.
+- [Raport](audit/2026-11-23/ref-batch-zulawy-wisla-mazowsze.json).
