@@ -90,24 +90,24 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": {
-    "run_id": "wallpaper-20261123-native-mazury-mask-provenance-10",
-    "started_at": "2026-11-23T06:59:06.613Z",
-    "expires_at": "2026-11-23T07:34:06.613Z",
-    "heartbeat_at": "2026-11-23T06:59:06.613Z",
+    "run_id": "wallpaper-20261123-0900-refs-lodz-katowice",
+    "started_at": "2026-11-23T08:02:36.838Z",
+    "expires_at": "2026-11-23T08:37:36.838Z",
+    "heartbeat_at": "2026-11-23T08:02:36.838Z",
     "task_ids": [
-      "region-mazury:BASE"
+      "lodz-manufaktura:REF",
+      "katowice-spodek:REF"
     ],
-    "purpose": "Recover local image_gen candidate and export true alpha QA masks; no production approval"
+    "purpose": "Two source-backed REF packages, recover expired Mazury lease; no image generation"
   },
-  "updated_on": "2026-11-23T06:59:06.613Z",
+  "updated_on": "2026-11-23T08:02:36.838Z",
   "status_counts": {
-    "TODO": 567,
-    "IN_PROGRESS": 1,
     "DONE": 28,
     "REVIEW": 11,
     "REWORK": 2,
-    "BLOCKED": 1,
-    "N_A": 0
+    "TODO": 565,
+    "BLOCKED": 2,
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -6231,7 +6231,7 @@
       "id": "lodz-manufaktura:REF",
       "scene_id": "lodz-manufaktura",
       "stage": "REF",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/lodz-manufaktura/reference.json",
@@ -6243,7 +6243,16 @@
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
-      "queue_order": 107
+      "queue_order": 107,
+      "lease": {
+        "run_id": "wallpaper-20261123-0900-refs-lodz-katowice",
+        "started_at": "2026-11-23T08:02:36.838Z",
+        "expires_at": "2026-11-23T08:37:36.838Z",
+        "heartbeat_at": "2026-11-23T08:02:36.838Z",
+        "previous_status": "TODO"
+      },
+      "attempts": 1,
+      "updated_at": "2026-11-23T08:02:36.838Z"
     },
     {
       "id": "lodz-manufaktura:BASE",
@@ -6596,7 +6605,7 @@
       "id": "katowice-spodek:REF",
       "scene_id": "katowice-spodek",
       "stage": "REF",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/katowice-spodek/reference.json",
@@ -6608,7 +6617,16 @@
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
-      "queue_order": 119
+      "queue_order": 119,
+      "lease": {
+        "run_id": "wallpaper-20261123-0900-refs-lodz-katowice",
+        "started_at": "2026-11-23T08:02:36.838Z",
+        "expires_at": "2026-11-23T08:37:36.838Z",
+        "heartbeat_at": "2026-11-23T08:02:36.838Z",
+        "previous_status": "TODO"
+      },
+      "attempts": 1,
+      "updated_at": "2026-11-23T08:02:36.838Z"
     },
     {
       "id": "katowice-spodek:BASE",
@@ -16182,7 +16200,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -16229,7 +16247,8 @@
         "failure_key": "github-binary-transit-unavailable-in-code-mode",
         "reason": "Generated source was not published: GitHub connector accepts base64 blob content, but the image file cannot be supplied to that action from the isolated raster runtime; container GitHub DNS resolution fails. No bit-depth downgrade to evade transfer constraints.",
         "resumption_condition": "Full-fidelity image binary upload tool or authenticated network git available; then repair separation/alpha and publish only after scene QA",
-        "production_ready": false
+        "production_ready": false,
+        "recovery_note": "Wygasla dzierzawa wallpaper-20261123-native-mazury-mask-provenance-10 bez wyniku; bez ponownego nadania DONE"
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -16238,15 +16257,8 @@
         "2026-11-23 generated one new native real-image candidate; source remains local attachment, not a repo PNG. Full independent water/vegetation separation, correct material alpha and remote readback required."
       ],
       "queue_order": 504,
-      "updated_at": "2026-11-23T06:59:06.613Z",
-      "attempts": 1,
-      "lease": {
-        "run_id": "wallpaper-20261123-native-mazury-mask-provenance-10",
-        "started_at": "2026-11-23T06:59:06.613Z",
-        "expires_at": "2026-11-23T07:34:06.613Z",
-        "heartbeat_at": "2026-11-23T06:59:06.613Z",
-        "previous_status": "BLOCKED"
-      }
+      "updated_at": "2026-11-23T08:02:36.838Z",
+      "attempts": 1
     },
     {
       "id": "region-mazury:DEPTH",
