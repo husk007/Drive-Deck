@@ -1,3 +1,5 @@
+**Kontrola 2026-11-23T20:16:49.747Z:** REF Beskidy — Babia Góra, Bieszczady — Połonina Caryńska, Karkonosze — Śnieżne Kotły. **60/610 DONE**, 10 REVIEW, 3 REWORK, 2 BLOCKED, 535 TODO; 0/49 BASE i 0/49 QA, bez nowych PNG i generacji. [Raport](wallpapers/audit/2026-11-23/ref-batch-beskidy-bieszczady-karkonosze.json).
+
 **Kontrola 2026-11-23T19:09:47.763Z:** Trzy REF: Słupsk — ratusz, Wałbrzych — Książ, Tatry — Morskie Oko. Dwa JSON na scenę, kontrola zdalnych blobów i SHA-256 (JS); **57/610 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 538 TODO**. BASE **0/49**, QA scen **0/49**; brak PNG i generacji. [Raport](wallpapers/audit/2026-11-23/ref-batch-slupsk-ksiaz-tatry.json).
 
 **Kontrola 2026-11-23T18:02:10.038Z:** REF Legnica (Śledziówki), Tarnów (ratusz) i Koszalin (katedra) DONE; 6 JSON ze wskazanymi i obejrzanymi fotografiami, zdalny odczyt oraz zgodny Python hashlib SHA-256 / Git blob. **54/610 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 541 TODO**. BASE **0/49**, pełne QA **0/49**, PNG **0**, generacje **0**. [Raport](wallpapers/audit/2026-11-23/ref-batch-legnica-tarnow-koszalin.json). P0 pilot/shared bez zmian.
