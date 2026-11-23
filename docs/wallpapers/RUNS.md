@@ -448,3 +448,10 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - 6/6 nowych plików JSON odczytano z commitu `82b74c1815ce069421775df715a2bc6008a18018`; Git blob SHA-1 identyczne z lokalnymi oryginalnymi bajtami, ich SHA-256 wcześniej policzył Python `hashlib`. To dowód tożsamości pliku, a nie zaakceptowanego obrazu.
 - Zasoby produkcyjne: PNG 0; BASE 0/49; kompletne QA scen 0/49; imagegen użyte 0, odrzucone 0; nowe kompozyty 0. Nie przeprowadzano audytu/kompresji PNG, bo nie zmieniono obrazów. Brak testu APK lub shared PREVIEW.
 - Status końcowy: 54 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 541 TODO (=610). Raport: `docs/wallpapers/audit/2026-11-23/ref-batch-legnica-tarnow-koszalin.json`. Poprzednie wpisy pozostawiono.
+## 2026-11-23T19:09:47.763Z — wallpapers-20261123T1903Z-ref-slupsk-ksiaz-tatry
+
+- W P0 odzyskano stan i zapisano dzierżawę w BACKLOG przed przeglądem; w run zamknięto etapy wg queue_order (419, 431, 443): `slupsk-ratusz:REF`, `walbrzych-ksiaz:REF`, `region-tatry:REF`.
+- Każda scena: `reference.json` i `camera.json` z jednym obejrzanym kadrem, źródłem i oddzielnie licencjonowaną fotografią Commons, inwentaryzacją terenu, zabudowy, roślinności, wody, świateł i okien. Bez utrwalania natywnej geometrii BASE i bez kopiowania fotografii.
+- Sześć nowych obiektów Git Blob ponownie odczytano i sprawdzono JSON, długość UTF-8 i SHA-256 (samodzielna implementacja JS sprawdzona na pustym tekście i `abc`); niezależnego `hashlib` Python ani pełnego `audit_assets.py` nie uruchomiono z powodu braku repo checkoutu w kontenerze.
+- Wynik: 57 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 538 TODO. Nowe PNG 0, zaakceptowane BASE 0/49, pełny QA scen 0/49, użyte/odrzucone generacje 0/0, nowe kompozyty 0. Powtarzające się bramki Hiellego / shared / Mazury niezmienione; bez ponawiania odrzuconych korzeni.
+- Raport: `docs/wallpapers/audit/2026-11-23/ref-batch-slupsk-ksiaz-tatry.json`. Lease zwolniona przed publikacją. Żaden renderer ani APK nie zostały uznane za przetestowane.

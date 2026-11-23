@@ -93,28 +93,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261123T1903Z-ref-slupsk-ksiaz-tatry",
-    "owner": "automation:Generuj tapety DriveDeck",
-    "started_at": "2026-11-23T19:05:13.913Z",
-    "lease_expires_at": "2026-11-23T19:55:13.913Z",
-    "task_ids": [
-      "slupsk-ratusz:REF",
-      "walbrzych-ksiaz:REF",
-      "region-tatry:REF"
-    ],
-    "phase": "P0",
-    "status": "IN_PROGRESS",
-    "baseline_head": "89a6aa618d267c8143338acf521e0f4a956694ec"
-  },
+  "active_run": null,
   "updated_on": "2026-11-23",
   "status_counts": {
-    "DONE": 54,
+    "DONE": 57,
     "REWORK": 3,
     "TODO": 538,
     "REVIEW": 10,
     "BLOCKED": 2,
-    "IN_PROGRESS": 3
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -15449,20 +15436,63 @@
       "id": "slupsk-ratusz:REF",
       "scene_id": "slupsk-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/slupsk-ratusz/reference.json",
         "assets/wallpapers/scenes/slupsk-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/slupsk-ratusz/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/slupsk-ratusz/reference.json",
+          "bytes": 3628,
+          "sha256": "523b55fc10540b6fc7fe87587aa0a80a9d45aa6f52f8a4b74c26089b113dfece",
+          "git_blob_sha": "af72849bc6e5ce1c4e585a97b1e34334f26e6b33",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T19:09:47.763Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/slupsk-ratusz/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/slupsk-ratusz/camera.json",
+          "bytes": 2780,
+          "sha256": "30f73724ea908272d025021df0e98109fd522e953dab931edc2379cd23619cde",
+          "git_blob_sha": "7b0078d9646b6668b7f6ced5ec68db846c83ce69",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T19:09:47.763Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T19:09:47.763Z",
+        "reviewed_by": "inspection of selected photographic reference plus linked rights metadata; pinned Git blob content/readback",
+        "checks": [
+          {
+            "name": "Photographic source image visually inspected",
+            "result": "PASS"
+          },
+          {
+            "name": "Planting, architecture, water, lights, windows recorded with evidence",
+            "result": "PASS"
+          },
+          {
+            "name": "Both source JSON parsed; SHA-256 bytes verified by tested JS algorithm and Git blob readback",
+            "result": "PASS"
+          }
+        ],
+        "notes": "Only REF, no original photo in repo. Primary photo rights not confirmed, secondary Commons license documented; candidate BASE absent and geometry unfrozen.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false,
+        "hashlib_independent_validation": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 419,
-      "updated_at": "2026-11-23T19:05:13.913Z",
+      "updated_at": "2026-11-23T19:09:47.763Z",
       "attempts": 1
     },
     {
@@ -15741,20 +15771,63 @@
       "id": "walbrzych-ksiaz:REF",
       "scene_id": "walbrzych-ksiaz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/walbrzych-ksiaz/reference.json",
         "assets/wallpapers/scenes/walbrzych-ksiaz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/walbrzych-ksiaz/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/walbrzych-ksiaz/reference.json",
+          "bytes": 3846,
+          "sha256": "fd7d40b5591dc6a45f0518e959f6fe7f0555935646c67218188e165ac194f12f",
+          "git_blob_sha": "26d37df23a7601023e6435f9c48ff230a056e6b6",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T19:09:47.763Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/walbrzych-ksiaz/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/walbrzych-ksiaz/camera.json",
+          "bytes": 2865,
+          "sha256": "c5be8fb82dd72afce9bcf7a7da57e062fdb5efe982ac8d0ed25e1229bdfee135",
+          "git_blob_sha": "58490b8bb43f7d0e073b4285a03480308801ceb2",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T19:09:47.763Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T19:09:47.763Z",
+        "reviewed_by": "inspection of selected photographic reference plus linked rights metadata; pinned Git blob content/readback",
+        "checks": [
+          {
+            "name": "Photographic source image visually inspected",
+            "result": "PASS"
+          },
+          {
+            "name": "Planting, architecture, water, lights, windows recorded with evidence",
+            "result": "PASS"
+          },
+          {
+            "name": "Both source JSON parsed; SHA-256 bytes verified by tested JS algorithm and Git blob readback",
+            "result": "PASS"
+          }
+        ],
+        "notes": "Only REF, no original photo in repo. Primary photo rights not confirmed, secondary Commons license documented; candidate BASE absent and geometry unfrozen.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false,
+        "hashlib_independent_validation": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 431,
-      "updated_at": "2026-11-23T19:05:13.913Z",
+      "updated_at": "2026-11-23T19:09:47.763Z",
       "attempts": 1
     },
     {
@@ -16033,20 +16106,63 @@
       "id": "region-tatry:REF",
       "scene_id": "region-tatry",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-tatry/reference.json",
         "assets/wallpapers/scenes/region-tatry/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-tatry/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-tatry/reference.json",
+          "bytes": 3907,
+          "sha256": "4d94e44637ddff61387f17bbc5f56f0bc8823287094f81351be93696b53c3982",
+          "git_blob_sha": "248db78b6081f0cb4469d2b82ea689a7c18625d1",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T19:09:47.763Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-tatry/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-tatry/camera.json",
+          "bytes": 2963,
+          "sha256": "df68001b4cf4d816193fc2b4cbe6889a97820c55a18b4f4fcf0b470fe8b6ee99",
+          "git_blob_sha": "31f431748a88739830d80a4e3d4d056209ea80ac",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T19:09:47.763Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T19:09:47.763Z",
+        "reviewed_by": "inspection of selected photographic reference plus linked rights metadata; pinned Git blob content/readback",
+        "checks": [
+          {
+            "name": "Photographic source image visually inspected",
+            "result": "PASS"
+          },
+          {
+            "name": "Planting, architecture, water, lights, windows recorded with evidence",
+            "result": "PASS"
+          },
+          {
+            "name": "Both source JSON parsed; SHA-256 bytes verified by tested JS algorithm and Git blob readback",
+            "result": "PASS"
+          }
+        ],
+        "notes": "Only REF, no original photo in repo. Primary photo rights not confirmed, secondary Commons license documented; candidate BASE absent and geometry unfrozen.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false,
+        "hashlib_independent_validation": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 443,
-      "updated_at": "2026-11-23T19:05:13.913Z",
+      "updated_at": "2026-11-23T19:09:47.763Z",
       "attempts": 1
     },
     {
@@ -20209,17 +20325,17 @@
     "full_scene_qa_count": 0
   },
   "last_reference_batch": {
-    "run_id": "wallpapers-20261123T175614Z-ref-legnica-tarnow-koszalin",
+    "run_id": "wallpapers-20261123T1903Z-ref-slupsk-ksiaz-tatry",
     "scene_ids": [
-      "legnica-kramy-sledziowe",
-      "tarnow-ratusz",
-      "koszalin-katedra"
+      "slupsk-ratusz",
+      "walbrzych-ksiaz",
+      "region-tatry"
     ],
     "files_confirmed": 6,
     "source_photos_bundled": false,
     "approved_base_count": 0,
-    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-legnica-tarnow-koszalin.json",
-    "hash_method": "Python hashlib.sha256 on final local UTF-8 bytes; all six pinned Git blobs remotely read back and SHA-1 identifiers exactly matched local file blobs"
+    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-slupsk-ksiaz-tatry.json",
+    "hash_method": "standard SHA-256 in JS checked against test vectors; Git blob source readback; Python hashlib independent audit unavailable"
   },
   "last_technical_fixture": {
     "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
@@ -20236,5 +20352,5 @@
     "generation_calls": 0,
     "production_ready": false
   },
-  "last_run_note": "wallpapers-20261123T175614Z-ref-legnica-tarnow-koszalin: 3 independently inspected REF DONE, 6 JSON, SHA-256 via Python hashlib and exact pinned Git blob verification, PNG 0, accepted BASE 0/49, complete scene QA 0/49, no unresolved pilot blockers changed, lease released."
+  "last_run_note": "wallpapers-20261123T1903Z-ref-slupsk-ksiaz-tatry: 3 REF source+camera JSON metadata DONE; six blobs remotely verified; SHA-256 computed in validated JS; Python hashlib and full audit_assets.py not runnable without checked-out GitHub filesystem, so reported limitation. BASE 0/49, QA scenes 0/49, PNG 0, AI generations 0. Lease released."
 }
