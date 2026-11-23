@@ -89,12 +89,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "shared-native-qa-20261123T030606",
+    "task_id": "shared:PREVIEW",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "started_at": "2026-11-23T03:06:06.720Z",
+    "heartbeat_at": "2026-11-23T03:06:06.720Z",
+    "expires_at": "2026-11-23T03:56:06.720Z",
+    "owner": "scheduled-assets-production",
+    "intent": "full native shared 20 PNG QA contact/tile edges + Hiellego fixture via GitHub runner; no asset stage DONE without visual review"
+  },
   "updated_on": "2026-11-23",
   "status_counts": {
     "TODO": 574,
-    "IN_PROGRESS": 0,
-    "REVIEW": 12,
+    "IN_PROGRESS": 1,
+    "REVIEW": 11,
     "REWORK": 2,
     "BLOCKED": 0,
     "DONE": 22,
@@ -3871,7 +3882,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4091,12 +4102,13 @@
       "notes": [
         "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE.",
         "2026-11-23T00:01:07.583Z: 2 new 4-material real-pixel QA PNGs (cloud_overcast,fog_far,rain_fine,snow_particles) on dark/light and 2x2 repeat; source indexed+tRNS decoded; overcast repeats visibly, other effects faint on 256x144. This is partial REVIEW, not production. Two Git blobs created; commit readback pending.",
-        "2026-11-23T02:08:03.669Z: True pixel-derived 10-source QA contact and hard repetition previews, sha verified after GitHub publish, 2 new materials leaf and splash. REVIEW not DONE."
+        "2026-11-23T02:08:03.669Z: True pixel-derived 10-source QA contact and hard repetition previews, sha verified after GitHub publish, 2 new materials leaf and splash. REVIEW not DONE.",
+        "2026-11-23T03:06:06.720Z: Lease taken for full native shared QA on checked-out GitHub runner. No DONE until visual review."
       ],
       "queue_order": 45,
-      "attempts": 4,
+      "attempts": 5,
       "lease": null,
-      "updated_at": "2026-11-23T02:08:03.669Z"
+      "updated_at": "2026-11-23T03:06:06.720Z"
     },
     {
       "id": "shared:QA",
