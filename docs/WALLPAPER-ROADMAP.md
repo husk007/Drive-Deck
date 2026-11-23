@@ -1,4 +1,6 @@
 # DriveDeck — plan wykonania biblioteki tapet warstwowych
+**QA 2026-11-23T16:15Z:** Bezpośrednie porównanie wybranego kadru Onet nr 1 z rzeczywistym kompozytem audytu Hiellego v7 wykazało konkretną niezgodność wyposażenia/nasadzeń: lewe puste donice w BASE przy lewym railing i prawych drzewach na fotografii. Etap `zyrardow-hiellego:BASE` zmieniono z REVIEW na **REWORK**. Bez nowych grafik i bez zatwierdzania korzeni. **48 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 547 TODO = 610; BASE 0/49, QA 0/49.** [Dowód](wallpapers/audit/2026-11-23/hiellego-planting-reference-v1.json). Historyczny opis niżej pozostaje bez zmian.
+
 
 **Aktualizacja 2026-11-23:** Trzy nowe REF: Sopot, Elbląg, Kalisz. Sześć JSON zdalnie odczytanych, SHA-256 policzone przez Python `hashlib` i porównane z potwierdzonymi bajtami Git. **48 DONE / 610**, 11 REVIEW, 2 REWORK, 2 BLOCKED, 547 TODO. BASE **0/49**, pełne QA **0/49**. Brak nowych PNG i generacji. [Raport partii](wallpapers/audit/2026-11-23/ref-batch-sopot-elblag-kalisz.json). Faza nadal P0.
 

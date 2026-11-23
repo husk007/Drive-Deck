@@ -1,4 +1,6 @@
 # AA Launcher / DriveDeck — szczegółowa ROADMAP
+Kontrola P0 2026-11-23T16:15Z: dodatkowy bezpośredni przegląd zdjęcia Onet nr 1 i istniejącego kompozytu Hiellego v7 potwierdził błąd wyposażenia: kadr referencyjny ma drzewa po prawej i balustradę po lewej, a BASE pokazuje puste duże donice po lewej, bez odpowiadającego rzędu drzew po prawej. **Hiellego BASE REVIEW → REWORK** (zgodność pikselowa pozostaje tylko technicznym fixture). Nowe PNG 0, generacje 0, zaakceptowane BASE 0/49, pełne QA 0/49. Dowód: [raport](docs/wallpapers/audit/2026-11-23/hiellego-planting-reference-v1.json).
+
 
 Kontrola 2026-11-23T14:05Z: fotograficzne REF Bielsko-Biała, Gliwice i Zabrze DONE, 6 JSON zdalnie odczytanych i zweryfikowanych Python hashlib SHA-256 wraz z zgodnym Git blob. **45/610 DONE, 11 REVIEW, 2 REWORK, 2 BLOCKED, 550 TODO; BASE 0/49, pełne QA 0/49.** Zero nowych PNG i generacji. Hiellego, shared PREVIEW i BASE Mazur wymagają nowych wejść. Raport: docs/wallpapers/audit/2026-11-23/ref-batch-bielsko-gliwice-zabrze.json. Dzierżawa zamknięta, harmonogram aktywny.
 

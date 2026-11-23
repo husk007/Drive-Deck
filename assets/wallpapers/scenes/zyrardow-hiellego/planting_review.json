@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "scene_id": "zyrardow-hiellego",
+  "stage": "BASE",
+  "review_id": "hiellego-reference-vs-base-v7-20261123",
+  "status": "REWORK",
+  "production_ready": false,
+  "reviewed_at": "2026-11-23T16:15:00Z",
+  "review_method": "Side-by-side human visual review of actual Onet gallery photo 1 and repository audit composite from frozen BASE v7; not an automated pixel alignment",
+  "selected_view": {
+    "source_page": "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+    "gallery_item": 1,
+    "orientation": "Street view with bridge, left railing, planted small trees in the RIGHT pavement along brick facade",
+    "source_image_not_redistributed": true
+  },
+  "baseline": {
+    "master": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+    "master_sha256": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
+    "native_size": [
+      1672,
+      941
+    ],
+    "visual_evidence": "docs/wallpapers/audit/2026-11-22/trunks-evidence.jpg",
+    "master_not_changed": true
+  },
+  "inventory": {
+    "reference": {
+      "architecture": "present: brick facades and pale concrete bridge",
+      "vegetation": "present: regularly spaced small trimmed trees on right-side pavement",
+      "water": "absent in selected photograph",
+      "windows": "present; emission not visible in daytime",
+      "artificial_lights": "unverified",
+      "left_planters": "not shown; metal railing at left",
+      "right_tree_planting": "visible in pavement openings"
+    },
+    "base_v7": {
+      "architecture": "present: red brick facades and bridge",
+      "vegetation": "missing target row of planted small trees at right in frozen BASE image",
+      "water": "not observed",
+      "windows": "present",
+      "artificial_lights": "unverified",
+      "left_planters": "present: multiple large empty concrete planters",
+      "right_walkway": "bollards and bicycle stands; does not reproduce selected reference tree row"
+    }
+  },
+  "findings": [
+    {
+      "id": "HIE-PLANT-01",
+      "severity": "REWORK",
+      "confirmed": true,
+      "issue": "Candidate BASE places a row of massive empty planters on the left, absent from selected Onet view; Onet reference shows planted trees on right-side paving. Reference photographs of opposite viewpoint cannot be combined into one frame.",
+      "evidence": [
+        "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+        "docs/wallpapers/audit/2026-11-22/trunks-evidence.jpg"
+      ]
+    },
+    {
+      "id": "HIE-ROOT-02",
+      "severity": "REWORK",
+      "confirmed": true,
+      "issue": "Rejected roots (427,834) and (300,864) coincide with outside planter-edge QA points and stand on pavement instead of soil. No corrected root can be approved until target planting layout is reconciled.",
+      "rejected_root_px": [
+        [
+          427,
+          834
+        ],
+        [
+          300,
+          864
+        ]
+      ],
+      "evidence": [
+        "assets/wallpapers/scenes/zyrardow-hiellego/vegetation_anchors.json",
+        "docs/wallpapers/audit/2026-11-22/trunks-evidence.jpg"
+      ]
+    },
+    {
+      "id": "HIE-DEPTH-03",
+      "severity": "REWORK",
+      "confirmed": true,
+      "issue": "Current architecture/terrain masks are material segmentation, not local planter-front occlusion. Existing composite covers back trunk or puts it on front face; local occlusion still missing.",
+      "evidence": [
+        "docs/wallpapers/AUDIT-2026-11-22.md",
+        "docs/wallpapers/audit/2026-11-22/trunks-evidence.jpg"
+      ]
+    }
+  ],
+  "geometry_scope": "Current registration and source RGB identity remain technically valid for BASE v7, but geographic inventory mismatch prevents scene approval; corrected BASE requires re-registration of dependent masks/anchors.",
+  "acceptance_next": [
+    "Choose and freeze one dated photographic viewpoint (current or Onet historical); do not mix MWFC reverse viewpoint",
+    "Replace or artistically correct the BASE equipment/planting to match selected view, preserving native resolution and one camera",
+    "Reinspect and mark actual soil/planting regions on corrected BASE; never promote QA exterior edge points to root anchors",
+    "Re-export local occluders before correcting roots; build actual composite with BASE/sky/occluder for each trunk and verify contact/scale on both light and dark backgrounds",
+    "Run audit_assets.py and verify final PNG SHA-256 with hashlib and readback before any DONE"
+  ],
+  "outputs_created": [
+    "review metadata and machine-readable audit only"
+  ],
+  "new_png": 0,
+  "new_imagegen_calls": 0,
+  "composites_created": 0,
+  "accepted_base": false,
+  "constraints": {
+    "photo_copyright": "Original photographs used for visual review only; none copied",
+    "output_waivers": [],
+    "seasonal_crowns": "do_not_generate_while_roots_rejected"
+  },
+  "failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
+  "resumption_condition": "New selected viewpoint or corrected BASE preview with true image pixels and planting/occluder composite available for visual QA"
+}

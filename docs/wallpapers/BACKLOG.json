@@ -93,28 +93,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261123T1602Z-hiellego-semantic-review",
-    "started_at": "2026-11-23T16:02:13Z",
-    "heartbeat_at": "2026-11-23T16:02:13Z",
-    "expires_at": "2026-11-23T17:02:13Z",
-    "owner": "automation:Generuj tapety DriveDeck",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "expected_outputs": [
-      "docs/wallpapers/audit/2026-11-23/hiellego-reference-planting-review.json"
-    ],
-    "recovery_note": "Semantic comparison only; no image generation. On exit restore REVIEW or set REWORK with evidence; release lease."
-  },
-  "updated_on": "2026-11-23T16:02:13Z",
+  "active_run": null,
+  "updated_on": "2026-11-23T16:15:00Z",
   "status_counts": {
     "DONE": 48,
     "REVIEW": 10,
-    "REWORK": 2,
+    "REWORK": 3,
     "BLOCKED": 2,
     "TODO": 547,
-    "IN_PROGRESS": 1
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -682,7 +669,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -867,10 +854,10 @@
         }
       ],
       "qa": {
-        "status": "REVIEW",
-        "reviewed_at": "2026-11-22T22:29:49.935088+00:00",
+        "status": "REWORK",
+        "reviewed_at": "2026-11-23T16:15:00Z",
         "reviewed_by": "Native PNG measurements, primary visual inspection, independent visual audit and complete repository byte readback",
-        "report_path": "assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json",
+        "report_path": "docs/wallpapers/audit/2026-11-23/hiellego-planting-reference-v1.json",
         "checks": [
           {
             "name": "Native canvas and source RGB registration",
@@ -929,7 +916,15 @@
           ],
           "evidence_report": "docs/wallpapers/AUDIT-2026-11-22.md",
           "source_photo_is_not_current_inventory_proof": true
-        }
+        },
+        "production_approved": false,
+        "semantic_inventory_status": "FAIL_CONFIRMED",
+        "findings": [
+          "Candidate large left empty planters contradict selected Onet historical photo 1 left railing/right trees",
+          "Right-side planted tree row from selected photo missing in candidate BASE; reverse MWFC viewpoint must not be mixed"
+        ],
+        "review_path": "assets/wallpapers/scenes/zyrardow-hiellego/planting_review.json",
+        "resumption_condition": "New selected viewpoint or corrected BASE preview with true image pixels and planting/occluder composite available for visual QA"
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -939,18 +934,14 @@
         "Maskę semantyczną v5 dopasowano do płótna bez resamplingu RGB; sprawdzono 14 punktów styku, poprawiono 207 pikseli murku i zachowano 83 piksele chodnika. Pełny raport i źródło SVG są w repo.",
         "Rekonstrukcja z ponownie otwartych trzech PNG: 0 różnic RGBA względem base_reference i 0 różnic na czarnym, białym oraz niebieskim tle. Brak nakładania i nieprzydzielonych widocznych pikseli.",
         "Pięć PNG odczytano w całości z opublikowanego commitu f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7; rozmiary i SHA-256 zgodne. Geometria BASE zamrożona. Następny etap: DEPTH; pełne QA sceny nadal TODO.",
-        "2026-11-22T22:29:49.935088+00:00: Audit reopened production acceptance; orientation confirmed, equipment and planting inventory under review. See docs/wallpapers/AUDIT-2026-11-22.md"
+        "2026-11-22T22:29:49.935088+00:00: Audit reopened production acceptance; orientation confirmed, equipment and planting inventory under review. See docs/wallpapers/AUDIT-2026-11-22.md",
+        "2026-11-23T16:15:00Z: visual photo-vs-base comparison identified confirmed equipment and planting mismatch; BASE changed REVIEW -> REWORK, existing technical registration remains fixture-only. See assets/wallpapers/scenes/zyrardow-hiellego/planting_review.json."
       ],
       "attempts": 4,
-      "updated_at": "2026-11-23T16:02:13Z",
+      "updated_at": "2026-11-23T16:15:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": {
-        "run_id": "wallpapers-20261123T1602Z-hiellego-semantic-review",
-        "started_at": "2026-11-23T16:02:13Z",
-        "expires_at": "2026-11-23T17:02:13Z",
-        "previous_status": "REVIEW"
-      },
+      "lease": null,
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -19842,12 +19833,13 @@
     }
   ],
   "last_quality_audit": {
-    "at": "2026-11-22T22:29:49.935088+00:00",
-    "snapshot_commit": "de85134105dca462fd1c101f1c2c0da50976008f",
-    "report": "docs/wallpapers/AUDIT-2026-11-22.md",
-    "initial_done": 24,
-    "done_after_review": 22,
-    "complete_scene_qa": 0
+    "id": "hiellego-reference-vs-base-v7-20261123",
+    "at": "2026-11-23T16:15:00Z",
+    "task_id": "zyrardow-hiellego:BASE",
+    "result": "REWORK",
+    "report_path": "docs/wallpapers/audit/2026-11-23/hiellego-planting-reference-v1.json",
+    "accepted_base_count": 0,
+    "full_scene_qa_count": 0
   },
   "last_reference_batch": {
     "run_id": "wallpapers-20261123T1504Z-ref-sopot-elblag-kalisz",
@@ -19875,5 +19867,5 @@
     "generation_calls": 0,
     "production_ready": false
   },
-  "last_run_note": "3 new REF DONE, 6 real source/camera JSON verified by Python hashlib against exact pinned Git blob bytes; no PNG or image generations, Hiellego/shared/Mazury blocked unchanged."
+  "last_run_note": "wallpapers-20261123T1602Z-hiellego-semantic-review: verified selected Onet photo vs BASE v7 composite, confirmed left planter/right tree inventory mismatch; BASE REWORK; PNG 0, accepted BASE 0/49, full scene QA 0/49; lease released."
 }

@@ -1,0 +1,59 @@
+{
+  "run_id": "wallpapers-20261123T1602Z-hiellego-semantic-review",
+  "checked_at": "2026-11-23T16:15:00Z",
+  "branch": "main",
+  "input_head": "d5fcae7c88058de45094a41e28079d7ec99154a1",
+  "task_id": "zyrardow-hiellego:BASE",
+  "phase": "P0",
+  "decision": "REWORK",
+  "review_file": "assets/wallpapers/scenes/zyrardow-hiellego/planting_review.json",
+  "reference_photo": "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+  "qa_composite_photo": "docs/wallpapers/audit/2026-11-22/trunks-evidence.jpg",
+  "what_was_verified": [
+    "Onet gallery photo 1 shows planted right-side pavement and left railing",
+    "Current full BASE visual QA composite visibly has multiple large empty left planters and no corresponding right row",
+    "Both rejected roots at QA outside corners; four DEPTH hash discrepancies known since audit 2026-11-22 (unchanged)"
+  ],
+  "what_remains_unverified": [
+    "Exact coordinates of any new tree planting wells on a corrected BASE",
+    "Current-day street inventory beyond dated photo sources",
+    "New master/PNG pixels and local occlusion composites",
+    "Native 20-shared PREVIEW due workflow failure"
+  ],
+  "status_changes": [
+    {
+      "id": "zyrardow-hiellego:BASE",
+      "from": "REVIEW",
+      "to": "REWORK"
+    }
+  ],
+  "unchanged": [
+    "zyrardow-hiellego:DEPTH REWORK",
+    "zyrardow-hiellego:TRUNKS REWORK",
+    "shared:PREVIEW BLOCKED",
+    "region-mazury:BASE BLOCKED"
+  ],
+  "metrics": {
+    "asset_records": 610,
+    "new_done": 0,
+    "new_png": 0,
+    "new_image_generations_used": 0,
+    "new_image_generations_rejected": 0,
+    "composites_created": 0,
+    "accepted_bases": 0,
+    "scene_full_qa": 0
+  },
+  "methods": {
+    "reference_visual": "Direct image inspection and existing repository composite",
+    "script_audit": "Not run: no local checkout of repo PNGs and no new PNG",
+    "png_compression": "not applicable",
+    "hashlib": "No new binary outputs; existing master SHA-256 as previously recorded, not recalculated in this run",
+    "commit_verification": "Read back newly committed UTF-8 files and check Git blob; direct Python hash of fetched bytes pending if runtime cannot transfer them"
+  },
+  "limits": [
+    "This audit is not proof of corrected BASE, DEPTH, TRUNKS or full PREVIEW",
+    "No candidate generation or art editing in this run; no false production approval",
+    "Existing user-requested scope stays fixed at 610 records; automation remains enabled"
+  ],
+  "resume_from": "Correct BASE inventory and plantings, then actual occluder and roots QA; shared preview can proceed independently with full source binaries"
+}
