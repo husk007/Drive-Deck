@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "run_id": "shared-native-qa-20261123T030606",
+  "task_id": "shared:PREVIEW",
+  "checked_at": "2026-11-23T03:09:12.690Z",
+  "stage": "P0",
+  "status": "BLOCKED",
+  "checked_main_start": "34fdb290e31a33d090ab5afb34d023368f8e32f2",
+  "lease_commit": "96d12d86dbe2419d8d13d7617498f209e7473064",
+  "pipeline_commit": "f441e53c81e75f05e656667557a12975ec36882b",
+  "pipeline_files": [
+    "scripts/wallpapers/build_shared_native_qa.py",
+    ".github/workflows/shared-native-preview.yml"
+  ],
+  "github_preflight": {
+    "expected_shared_png": 20,
+    "all_matching_path_and_size": true,
+    "recorded_git_blob_sha": 5,
+    "all_5_match": true,
+    "note": "Existence and size checked for all 20. Full raster SHA-256 of the 10 previously unreadable objects is NOT checked."
+  },
+  "github_actions": {
+    "run_id": 45104101736,
+    "url": "https://github.com/husk007/AA-launcher-/actions/runs/45104101736",
+    "status": "completed",
+    "conclusion": "failure",
+    "job_id": 137461318742,
+    "job_name": "native-qa",
+    "job_started": false,
+    "reported_step_count": 0,
+    "runner_name": "",
+    "note": "GitHub reported failure before any listed step. Root cause not available from job step logs."
+  },
+  "expected_outputs": [
+    "assets/wallpapers/shared/previews/contact_sheet.png",
+    "assets/wallpapers/shared/previews/tile_edges.png",
+    "assets/wallpapers/shared/previews/hiellego_weather_fixture_native.png",
+    "assets/wallpapers/shared/previews/preview_report.json"
+  ],
+  "output_observation": {
+    "new_native_contact": false,
+    "new_native_tile_edges": false,
+    "new_native_fixture": false,
+    "prior_partial_preview_report_exists": true
+  },
+  "binary_access": {
+    "github_connector_text_read_and_write": true,
+    "large_binary_download": false,
+    "container_direct_github_dns": false
+  },
+  "imagegen": {
+    "calls": 0,
+    "reason": "Only deterministic QA from existing pixels was required"
+  },
+  "production_approval": false,
+  "full_scene_qa": 0,
+  "source_visual_qa_new": false,
+  "failure_key": "shared-native-github-actions-presteps-failure",
+  "resumption_condition": "Next run: check if GitHub Actions can start steps; if yes run workflow_dispatch for shared-native-preview.yml or re-trigger by a minimal qualified workflow change. Otherwise obtain a fully mountable checkout of 20 shared PNGs and frozen Hiellego BASE. Never claim pixel QA before runner output exists and is visually inspected.",
+  "notes": [
+    "Workflow and implementation are durably committed and read back; they are not generated images.",
+    "No source PNG changed; no new art, no new production QA acceptance.",
+    "Do not create further partial ten-source contact sheets. Recover runner or full binary access first.",
+    "Do not disable this recurring schedule for a transient CI/runner failure."
+  ]
+}
