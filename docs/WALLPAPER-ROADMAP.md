@@ -318,3 +318,5 @@ Dwa etapy źródeł zdjęciowych przeszły kontrolę wybranego rzeczywistego kad
 ### 2026-11-23T08:07:51.492Z — REF Łódź, Katowice i QA alfy Mazur
 
 Zweryfikowano rzeczywiste zdjęcia i licencje Commons; 4/4 plików JSON w repo przeszły odczyt z przypiętego commitu i SHA-256. REF 2× DONE, BASE 0/49, pełne QA 0/49. Lokalnie wykonano [normalizację alfa](wallpapers/audit/2026-11-23/region-mazury-alpha-recovery.json) istniejącej grafiki Mazur, bez zmiany RGB; woda i trzciny pozostają niesepаrowane, źródło nie zostało wgrane do repo. Nowych PNG w GitHub 0; runner shared:PREVIEW nadal nie uruchamia kroków. Dzierżawa odzyskana i zwolniona.
+
+Kontrola 2026-11-23T11:08:18.638Z: w P0/M0 przygotowano **weryfikowalny kontrakt fixture** `assets/wallpapers/fixtures/zyrardow-hiellego/render_manifest.json` oraz skrypt złożenia 3 istniejących warstw BASE z `sky_day` (SHA-256 bajtów i wspólna geometria). Testy syntetyczne 5/5 PASS; prawdziwy kompozyt, odbiór wizualny i APK NIE zostały uruchomione w pełnym checkout. Nie oznacza to zaakceptowanego BASE ani gotowego odtwarzacza w aplikacji. Liczniki 36/610 DONE, BASE 0/49, QA 0/49.

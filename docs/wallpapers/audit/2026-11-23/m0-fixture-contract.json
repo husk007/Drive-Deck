@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
+  "created_at": "2026-11-23T11:08:18.638Z",
+  "repo": "husk007/AA-launcher-",
+  "branch": "main",
+  "phase": "P0 / M0 technical contract",
+  "work": "Native pixel-preserving 3 BASE layers plus checked-in shared sky_day fixture; explicit unapproved Hiellego sample",
+  "output_contract": "drivedeck.fixture.render.v1",
+  "outputs": [
+    {
+      "path": "assets/wallpapers/fixtures/zyrardow-hiellego/render_manifest.json",
+      "role": "schema fixture, exact source hashes"
+    },
+    {
+      "path": "scripts/wallpapers/render_fixture_manifest.py",
+      "role": "SHA256 bytes, native size and RGBA validation, source-over composition",
+      "sha256_local_hashlib": "bd051b769c6ab4408725b2c6d327ff66a5d926ed6ec0832a590b7c8ee911f60a"
+    },
+    {
+      "path": "tests/wallpapers/test_render_fixture_manifest.py",
+      "role": "synthetic tests",
+      "sha256_local_hashlib": "bdbb3bc225e8a0dea717c0e8a0eb6ca814e751f76645e3d5332782a975ce9765"
+    }
+  ],
+  "local_tests": {
+    "command": "python3 -m unittest discover -s /mnt/data/drive_m0/tests/wallpapers -v",
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "requires_real_assets": false,
+    "python_syntax_check": "PASS"
+  },
+  "source_provenance": "From current BACKLOG task artifacts, SHA-256 must be revalidated by script on downloaded complete checkout",
+  "native_canvas": [
+    1672,
+    941
+  ],
+  "source_inputs": 4,
+  "real_scene_composite": "NOT_RUN_NO_FULL_CHECKOUT",
+  "visual_semantic_review": "NOT_RUN",
+  "github_action_preview": "BLOCKED_FAILURE_BEFORE_FIRST_STEP_RUN_45104101736",
+  "full_audit_assets": "NOT_RUN_NO_BINARY_CHECKOUT",
+  "new_png_committed": 0,
+  "new_imagegen_calls": 0,
+  "generations_used": 0,
+  "generations_rejected": 0,
+  "completed_stages": 0,
+  "accepted_base_scenes": 0,
+  "completed_scene_qa": 0,
+  "backlog_status_counts": {
+    "DONE": 36,
+    "REVIEW": 11,
+    "REWORK": 2,
+    "TODO": 559,
+    "BLOCKED": 2,
+    "IN_PROGRESS": 0
+  },
+  "blockers": [
+    {
+      "failure_key": "hiellego-planter-root-occlusion-semantic-defect",
+      "resume": "review accurate physical planting and local foreground occluder in native composite, do not generate crowns"
+    },
+    {
+      "failure_key": "shared-native-github-runner-pre-step-failure",
+      "resume": "GitHub runner processes jobs then real 20-source preview and audits can be run"
+    },
+    {
+      "failure_key": "github-binary-transit-unavailable-in-code-mode",
+      "resume": "access real PNGs in full authenticated checkout or binary handoff"
+    }
+  ],
+  "scope": "610 unchanged; no P2",
+  "approval": "No stage promoted or N_A granted"
+}

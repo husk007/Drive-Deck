@@ -1,0 +1,99 @@
+{
+  "schema_version": "drivedeck.fixture.render.v1",
+  "kind": "fixture",
+  "scene_id": "zyrardow-hiellego",
+  "content_version": "hiellego-base-v7-fixture-20261123",
+  "production_ready": false,
+  "render_status": "UNVERIFIED_ON_DEVICE",
+  "source_status": {
+    "BASE": "REVIEW",
+    "DEPTH": "REWORK",
+    "TRUNKS": "REWORK",
+    "shared:SKY_DAY": "DONE"
+  },
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "origin": "top-left",
+    "alpha": "straight",
+    "color_space": "sRGB",
+    "shared_transform": "identity-for-scene-layers"
+  },
+  "layers": [
+    {
+      "role": "sky",
+      "z": 0,
+      "path": "assets/wallpapers/shared/sky_day.png",
+      "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+      "bytes": 2361489,
+      "source_size": [
+        2048,
+        1152
+      ],
+      "transform": "cover-center",
+      "blend": "source-over"
+    },
+    {
+      "role": "terrain_far",
+      "z": 1,
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
+      "sha256": "4e3b9ff586e67d6809d6f7d4aa5463439106d756c375e5f51ff473045eab2f56",
+      "bytes": 155226,
+      "source_size": [
+        1672,
+        941
+      ],
+      "transform": "identity",
+      "blend": "source-over"
+    },
+    {
+      "role": "architecture",
+      "z": 2,
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
+      "sha256": "fcafd97aeb3969880b8dc5dec48cdd22af937f691c8db6fb47f00d7699552c29",
+      "bytes": 2267246,
+      "source_size": [
+        1672,
+        941
+      ],
+      "transform": "identity",
+      "blend": "source-over"
+    },
+    {
+      "role": "terrain_near",
+      "z": 3,
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+      "sha256": "8639ac2dcd34af99836f3ead6a1d80494d14301f9d731e3e94827608eb011504",
+      "bytes": 414205,
+      "source_size": [
+        1672,
+        941
+      ],
+      "transform": "identity",
+      "blend": "source-over"
+    }
+  ],
+  "capabilities": {
+    "manual_day_background": true,
+    "weather": false,
+    "night": false,
+    "seasons": false,
+    "moon_phase": false,
+    "animation": false
+  },
+  "runtime_package": [],
+  "preview_instruction": "python3 scripts/wallpapers/render_fixture_manifest.py --root . --preview /tmp/hiellego-fixture.png --report /tmp/hiellego-fixture.json",
+  "constraints": [
+    "Fixture only: no accepted BASE/DEPTH/TRUNKS, no foreground planting semantics",
+    "Sky is center-cropped to match native 1672x941 without resizing scene layers",
+    "No precipitation, crowns, emission, depth masking or physical animation tested",
+    "Candidate and diagnostic files are not APK runtime assets",
+    "Composite is only a technical visual test after script executes in a full checkout"
+  ],
+  "qa": {
+    "binary_hash_sources": "from current BACKLOG artifacts; revalidate on physical file bytes",
+    "native_composite": "NOT_YET_EXECUTED_WITH_REAL_IMAGES",
+    "visual_semantic_approval": "PENDING",
+    "device_test": "NOT_EXECUTED"
+  }
+}
