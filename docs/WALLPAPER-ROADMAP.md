@@ -294,6 +294,10 @@ Zweryfikowano fotografie i licencje Ratusza Starego we Wrocławiu oraz renesanso
 
 Nowe etapy `torun-ratusz:REF`, `lublin-brama-krakowska:REF`, `rzeszow-ratusz:REF` otrzymały 6 plików JSON ([Toruń](../assets/wallpapers/scenes/torun-ratusz/reference.json), [Lublin](../assets/wallpapers/scenes/lublin-brama-krakowska/reference.json), [Rzeszów](../assets/wallpapers/scenes/rzeszow-ratusz/reference.json)); ich pełny odczyt z commitu 5dc88a9232068f06e1e64eb59d747bbe756f1b57, SHA-256 i długości UTF-8 są udokumentowane w [raporcie](wallpapers/audit/2026-11-23/ref-batch-torun-lublin-rzeszow.json). Źródłowych zdjęć nie skopiowano, a generatora ilustracji nie użyto. Kamera mastera nie jest zamrożona: **to 3 REF DONE, nie 3 gotowe tapety**. Hiellego, shared PREVIEW i Mazury bez zmiany akceptacji; BASE 0/49, QA scen 0/49. Stan kolejki: **36 DONE / 11 REVIEW / 2 REWORK / 2 BLOCKED / 559 TODO**.
 
+### 2026-11-23T14:05Z — trzy REF, Bielsko-Biała / Gliwice / Zabrze
+
+W P0 wybrano trzy niezależne zadania z gotowymi zależnościami, bez ponownego uruchamiania odrzuconych korzeni Hiellego czy runnera shared. `bielsko-biala-ratusz:REF`, `gliwice-radiostacja:REF`, `zabrze-wieza-cisnien:REF` ukończone po kontroli fotografii/licencji, zapisaniu inwentaryzacji obiektów i publikacji 6 JSON (reference + camera). Po readback 6/6 odtworzono dokładne bajty UTF-8 i policzono SHA-256 w Python hashlib (Git blob SHA-1 rekonstrukcji zgodne). [Szczegółowy raport](wallpapers/audit/2026-11-23/ref-batch-bielsko-gliwice-zabrze.json). Nie kopiowano zdjęć, kadry i master BASE nie są zatwierdzone, grafiki PNG nie powstały. Statusy: **45 DONE, 11 REVIEW, 2 REWORK, 2 BLOCKED, 550 TODO**, 610 łącznie; BASE **0/49**, pełne QA **0/49**, generacje AI **0/0**. Powtarzalne blokady Hiellego, shared PREVIEW i Mazur niezmienione; dzierżawa zwolniona.
+
 <!-- PROGRESS:END -->
 
 ### 2026-11-23T00:01 — P0: cztery materiały atmosferyczne, dwa nowe kompozyty QA
