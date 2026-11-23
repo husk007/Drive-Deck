@@ -279,3 +279,7 @@ Materiały wspólne: **20/22 etapów DONE**; shared:PREVIEW jest w REVIEW (dwa r
 ### 2026-11-23T00:01 — P0: cztery materiały atmosferyczne, dwa nowe kompozyty QA
 
 Sprawdzono autentyczne piksele plików `shared/cloud_overcast.png`, `fog_far.png`, `rain_fine.png`, `snow_particles.png`. Dodano dwa diagnostyczne obrazy PNG: `assets/wallpapers/shared/previews/qa_weather_dark_light_4.png` (test alfa na ciemnym/jasnym tle) i `qa_weather_repeat_4.png` (test szwów powtórzenia), oraz raport `qa_weather_4_report.json`. Obejrzenie rzeczywistych złożeń potwierdza widoczne powtarzanie chmury i małą intensywność mgły/opadów w miniaturach. To tylko **częściowy REVIEW shared:PREVIEW**, a nie produkt ani zatwierdzenie animacji; `contact_sheet.png` i `tile_edges.png` dla pełnych 20 materiałów nadal nie istnieją. Bilans bez zmiany: **22 DONE / 12 REVIEW / 2 REWORK / 0 BLOCKED / 574 TODO; QA scen 0/49.**
+
+### 23 listopada 2026 — shared:PREVIEW, kontrole czterech dalszych warstw
+
+Zapisano [2 rzeczywiste podglady redukowane](../assets/wallpapers/shared/previews/qa_weather_b_report.json) dla cloud_cirrus, fog_near, rain_heavy, hail_particles; wszystkie piksele pochodza z istniejacych plikow PNG, a zdalne SHA-256 zostaly ponownie potwierdzone. Oba obejrzano na ciemnym/jasnym tle i po powtorzeniu 2x2. W sumie czesciowe proby obejmuja 8/20 materialow wspolnych. Nadal brak pelnego natywnego contact_sheet i tile_edges, ocen w scenie oraz renderera; shared:PREVIEW pozostaje REVIEW. 22 DONE / 12 REVIEW / 2 REWORK / 0 BLOCKED / 574 TODO, koncowe QA scen 0/49.
