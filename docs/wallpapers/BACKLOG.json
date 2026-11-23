@@ -35,7 +35,9 @@
     "scene_tasks": 588,
     "shared_tasks": 22,
     "tasks": 610,
-    "total_tasks": 610
+    "total_tasks": 610,
+    "REVIEW": null,
+    "IN_PROGRESS": null
   },
   "format": {
     "preferred_scene_canvas": {
@@ -87,12 +89,21 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-23T01:02:04.122Z",
+  "active_run": {
+    "run_id": "wallpaper-20261123T0203Z-shared-source-qa",
+    "started_at": "2026-11-23T02:02:53.406Z",
+    "heartbeat_at": "2026-11-23T02:02:53.406Z",
+    "expires_at": "2026-11-23T02:57:53.406Z",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "status": "IN_PROGRESS"
+  },
+  "updated_on": "2026-11-23",
   "status_counts": {
     "TODO": 574,
-    "IN_PROGRESS": 0,
-    "REVIEW": 12,
+    "IN_PROGRESS": 1,
+    "REVIEW": 11,
     "REWORK": 2,
     "BLOCKED": 0,
     "DONE": 22,
@@ -3869,7 +3880,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4049,8 +4060,15 @@
       ],
       "queue_order": 45,
       "attempts": 3,
-      "lease": null,
-      "updated_at": "2026-11-23T01:02:04.122Z"
+      "lease": {
+        "run_id": "wallpaper-20261123T0203Z-shared-source-qa",
+        "acquired_at": "2026-11-23T02:02:53.406Z",
+        "heartbeat_at": "2026-11-23T02:02:53.406Z",
+        "expires_at": "2026-11-23T02:57:53.406Z",
+        "previous_status": "REVIEW",
+        "work": "Recover available shared source PNGs and produce genuinely pixel-derived QA atlas; no DONE without full outputs"
+      },
+      "updated_at": "2026-11-23T02:02:53.406Z"
     },
     {
       "id": "shared:QA",
