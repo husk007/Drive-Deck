@@ -484,3 +484,9 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - **Stan:** 66 DONE / 10 REVIEW / 3 REWORK / 2 BLOCKED / 529 TODO, łącznie 610. BASE 0/49, pełne QA 0/49, nowe PNG 0, kompozyty 0, Imagegen 0/0. Brak uruchomienia `audit_assets.py` i kompresji, bo nie zmieniano PNG.
 - Blokady P0 bez zmiany: Hiellego wyposażenie/nasadzenia, DEPTH, TRUNKS; shared PREVIEW runner 0 kroków; Mazury woda/trzciny. Nie generowano koron na odrzuconych kotwicach; zwolniono lease.
 - Raport: `docs/wallpapers/audit/2026-11-23/ref-batch-bialowieza-roztocze-drawsko.json`.
+
+## 2026-11-23T22:08:20Z — uzupełnienie P0 i Śniardwy v2
+
+- Potwierdzono zgodność 38 PNG P0 z archiwum na podstawie sum Git. Dodano 10 nocnych podglądów, trzy sezonowe Hiellego i zbiorcze zestawienie. Starszy podział Hiellego v4 opiera się o materiał zastąpiony przez v7.
+- Z jednego nowego kadru Śniardw (1672 × 941) wydzielono dwa plany terenu, wodę, trzciny nad wodą i maskę tafli. Zapisano źródło i podglądy złożenia. Przy wyłączonych trzcinach są miejscami widoczne ślady łodyg, a nasady na brzegu nadal są częścią podłoża. Do sprawdzenia pozostaje wysokość kamery i zgodność linii brzegu z referencją.
+- Mazury BASE REVIEW. 66 DONE, 11 REVIEW, 3 REWORK, 1 BLOCKED, 529 TODO. Zaakceptowane BASE 0/49, pełne QA scen 0/49.

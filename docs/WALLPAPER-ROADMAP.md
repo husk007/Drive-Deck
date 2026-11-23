@@ -232,6 +232,8 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 ## 9. Bieżący postęp
 
+**Aktualizacja 2026-11-23.** Dodano 14 brakujących podglądów P0. [Śniardwy v2](../assets/wallpapers/candidates/region-mazury-v2/base_manifest.json) mają osobne plany terenu, wodę, maskę i trzciny nad taflą. BASE Mazur jest w REVIEW. **66 DONE, 11 REVIEW, 3 REWORK, 1 BLOCKED, 529 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.
+
 <!-- PROGRESS:START -->
 
 Stan po przebiegu 2026-11-23T15:16:41.220Z · **48 DONE · 11 REVIEW · 2 REWORK · 2 BLOCKED · 547 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. W tym przebiegu REF Sopot, Elbląg i Kalisz: 6/6 JSON odczytanych z przypiętego commitu i potwierdzonych przez `hashlib`. Nie ma nowych PNG, generacji ani kompozytów.
@@ -278,7 +280,7 @@ Stan po przebiegu 2026-11-23T15:16:41.220Z · **48 DONE · 11 REVIEW · 2 REWORK
 | Bieszczady | 0/12 | REF TODO; BASE TODO |
 | Karkonosze / Sudety | 0/12 | REF TODO; BASE TODO |
 | Bałtyk | 0/12 | REF TODO; BASE TODO |
-| Mazury | 1/12 | REF DONE: [zdjęcie Śniardw i inwentaryzacja](../assets/wallpapers/scenes/region-mazury/reference.json) + [camera](../assets/wallpapers/scenes/region-mazury/camera.json); BASE BLOCKED: [nowy oryginalny kadr w lokalnej ocenie](wallpapers/audit/2026-11-23/region-mazury-base-v1.json), bez repo PNG. |
+| Mazury | 1/12 | REF DONE. BASE REVIEW: [manifest v2](../assets/wallpapers/candidates/region-mazury-v2/base_manifest.json), [złożenia i maska](../assets/wallpapers/candidates/region-mazury-v2/preview_layers.jpg). Pozostały kontrola kadru i wydzielenie roślin przy brzegu. |
 | Kaszuby | 0/12 | REF TODO; BASE TODO |
 | Jura Krakowsko-Częstochowska | 0/12 | REF TODO; BASE TODO |
 | Puszcza Białowieska | 0/12 | REF TODO; BASE TODO |
