@@ -159,3 +159,5 @@ R6 Średnie: bateria/temperatura telefonu; mitigacja: redukcja FPS, pauzowanie, 
 6. Po końcowym odbiorze 49 scen i shared QA zamknąć `assets-v1` i jego zadanie produkcyjne. Stabilizację aplikacji oraz integrację samochodową rozliczyć według odrębnych kryteriów M5.
 
 Kontrola 2026-11-23T11:08:18.638Z: w P0/M0 przygotowano **weryfikowalny kontrakt fixture** `assets/wallpapers/fixtures/zyrardow-hiellego/render_manifest.json` oraz skrypt złożenia 3 istniejących warstw BASE z `sky_day` (SHA-256 bajtów i wspólna geometria). Testy syntetyczne 5/5 PASS; prawdziwy kompozyt, odbiór wizualny i APK NIE zostały uruchomione w pełnym checkout. Nie oznacza to zaakceptowanego BASE ani gotowego odtwarzacza w aplikacji. Liczniki 36/610 DONE, BASE 0/49, QA 0/49.
+
+Kontrola 2026-11-23T12:07:57.545Z: 3 REF DONE (Białystok, Olsztyn, Opole). 39/610 zadań DONE, 0/49 BASE, 0/49 QA. Bez nowej grafiki PNG i bez dowodu uruchomienia APK.
