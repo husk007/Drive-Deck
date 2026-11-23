@@ -1,0 +1,117 @@
+{
+  "run_id": "wallpapers-20261123T2201Z-regional-ref-final-six",
+  "asset_version": "assets-v1",
+  "date_utc": "2026-11-23T22:07:59.466Z",
+  "phase": "P0",
+  "scope_unchanged": {
+    "cities": 34,
+    "regions": 14,
+    "scenes": 49,
+    "per_scene": 12,
+    "shared": 22,
+    "records": 610
+  },
+  "source_head_commit": "ef0ae3a0c5a0e172aedeeaa6d33da49fb696b936",
+  "accepted_stages": [
+    "region-bialowieza:REF",
+    "region-roztocze:REF",
+    "region-pojezierze-pomorskie:REF"
+  ],
+  "accepted_for": "REFERENCE_ONLY",
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/reference.json",
+      "bytes": 3799,
+      "sha256": "45749c59df253e0daa09c556d188c774958a59d7729468e66ad230c2f324782b",
+      "git_blob_sha": "0e9b88a826ec9ed5f3dd9016f30bec7bb818e899"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/camera.json",
+      "bytes": 2976,
+      "sha256": "998d2221ea9f692f10299273753b90b539fee974c9dfc150cb37b74ecac88c54",
+      "git_blob_sha": "db40f50a36b8be0cd77cc329c89c194245d1ca41"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/reference.json",
+      "bytes": 3885,
+      "sha256": "b16303b2a3d0ce0bebd3a0e88027875851db4df9167567420752a07cb72f7b71",
+      "git_blob_sha": "b3b3a7c5d2ed197aacc26fb4f2cd2bfb943be3de"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/camera.json",
+      "bytes": 3226,
+      "sha256": "5499d0a24f071c57a4608226133fb529583a15f2af8b21d831831851da3c59e3",
+      "git_blob_sha": "bcf86ccfc14bc5e5bcd8e5e309eaa32a5c22525b"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/reference.json",
+      "bytes": 3771,
+      "sha256": "a7c9b45600dca0a6a285aec0c5b195c381b1d655f3c006c70af86938d54be0b7",
+      "git_blob_sha": "cb016331c77fac7721877a4bd81e92896995f50a"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/camera.json",
+      "bytes": 2936,
+      "sha256": "476613522cf38fd427868165abdf43a315cc4d086c6bb064d19fc5a34d4a12d6",
+      "git_blob_sha": "e19de1bc2d877138a881f8b269562ef3b417523a"
+    }
+  ],
+  "quality": {
+    "file_readback": "PASS 6/6 at pinned GitHub commit",
+    "json_parse": "PASS 6/6",
+    "scene_identifiers": "PASS 6/6",
+    "hash_method": "JavaScript SHA-256 on GitHub fetched UTF-8 data, tested against canonical SHA-256 vectors; not independently Python-hashed",
+    "python_hashlib_remote_bytes": false,
+    "license_clearance_for_photo_reuse": false,
+    "pixel_alignment": false,
+    "native_master": false,
+    "production_composite": false,
+    "production_qa": false,
+    "asset_png_audit": "NOT_RUN: no PNG generated or changed",
+    "lossless_png_optimization": "NOT_APPLICABLE: no PNG generated or changed"
+  },
+  "metrics": {
+    "status_counts": {
+      "DONE": 66,
+      "REVIEW": 10,
+      "REWORK": 3,
+      "BLOCKED": 2,
+      "TODO": 529,
+      "IN_PROGRESS": 0
+    },
+    "base_accepted": 0,
+    "scene_full_qa": 0,
+    "generated_png": 0,
+    "new_composites": 0,
+    "imagegen_used": 0,
+    "imagegen_rejected": 0
+  },
+  "repeated_blockers": [
+    {
+      "failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
+      "resumption_condition": "Photo-consistent repaired real BASE, one viewport and verified planting surfaces"
+    },
+    {
+      "failure_key": "HIELLEGO_DEPTH_LOCAL_PLANTER_OCCLUSION",
+      "resumption_condition": "New local occluder masks based on repaired BASE and reviewed layering"
+    },
+    {
+      "failure_key": "HIELLEGO_ROOT_ANCHORS_AT_PLANTER_QA_CORNERS",
+      "resumption_condition": "True planting anchors then root and occlusion composite; do not generate new crowns on rejected positions"
+    },
+    {
+      "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
+      "resumption_condition": "Runner job starts and executes steps, or all 20 shared binaries available to local QA pipeline"
+    },
+    {
+      "failure_key": "MAZURY_WATER_VEGETATION_SEPARATION",
+      "resumption_condition": "Source master with native binary export and water/reed masks"
+    }
+  ],
+  "notes": [
+    "Three actual external images were visually reviewed; no photograph pixels copied.",
+    "New REF records do not assert an accepted BASE, complete scene or functional renderer.",
+    "No retry of runner with zero steps and no new Hiellego crown generation.",
+    "Output hashes reflect actual fetched JSON data, not Git SHA-1 alone; independent Python hashlib verification could not be performed."
+  ]
+}

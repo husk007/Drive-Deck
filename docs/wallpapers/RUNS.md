@@ -474,3 +474,13 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - Źródła fotograficzne są tylko podstawą referencji, bez prawa do skopiowania pikseli do paczki. Bałtycki kadr lotniczy wymaga ostatecznego potwierdzenia przed BASE, bo plan ogólny zakłada niski horyzont. Nie zamrażano geometrii, nie przypisywano N_A ani output_waivers.
 - Hiellego REWORK (wyposażenie/nasadzenia, przesłony i korzenie), shared PREVIEW BLOCKED (runner 0 kroków) i Mazury bez nowych danych. Nie ponawiano bezcelowych generacji.
 - Wynik: **63 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 532 TODO = 610**. BASE **0/49**, pełne QA scen **0/49**; grafiki PNG 0, kompozyty 0, Imagegen wykorzystane/odrzucone 0/0. Audyt PNG i bezstratna kompresja nie były uruchamiane, bo nie było nowych PNG. Harmonogram aktywny.
+
+
+## 2026-11-23T22:07:59.466Z — wallpapers-20261123T2201Z-regional-ref-final-six
+
+- W P0 sprawdzono niezajętą dzierżawę, zapisano IN_PROGRESS przed przeglądem fotografii, zakończono 3 REF w kolejności 539/551/563. HEAD sprawdzono przed publikacją, bez force i bez przejmowania cudzej pracy.
+- **DONE**: `region-bialowieza:REF`, `region-roztocze:REF`, `region-pojezierze-pomorskie:REF`. Dla każdego są rzeczywiste `reference.json` i `camera.json` z jednym obejrzanym kadrem, sześcioma klasami inwentaryzacji i jawnymi ograniczeniami. Odnośniki do zdjęć są zewnętrzne; fotografii nie dystrybuowano.
+- 6/6 rzeczywistych blobów GitHub odczytano z przypiętego commitu ef0ae3a0c5a0e172aedeeaa6d33da49fb696b936, przeparsowano, sprawdzono rozmiar UTF-8, Git SHA-1 i SHA-256 w JS. **Nie** wykonano niezależnego `hashlib` na pobranych bajtach w kontenerze (brak dostępu do repo binarnego); to jawna luka kontrolna, a nie zaliczony test Pythona.
+- **Stan:** 66 DONE / 10 REVIEW / 3 REWORK / 2 BLOCKED / 529 TODO, łącznie 610. BASE 0/49, pełne QA 0/49, nowe PNG 0, kompozyty 0, Imagegen 0/0. Brak uruchomienia `audit_assets.py` i kompresji, bo nie zmieniano PNG.
+- Blokady P0 bez zmiany: Hiellego wyposażenie/nasadzenia, DEPTH, TRUNKS; shared PREVIEW runner 0 kroków; Mazury woda/trzciny. Nie generowano koron na odrzuconych kotwicach; zwolniono lease.
+- Raport: `docs/wallpapers/audit/2026-11-23/ref-batch-bialowieza-roztocze-drawsko.json`.

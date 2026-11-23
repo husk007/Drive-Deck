@@ -93,34 +93,22 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261123T2201Z-regional-ref-final-six",
-    "started_at": "2026-11-23T22:01:30Z",
-    "heartbeat_at": "2026-11-23T22:01:30Z",
-    "expires_at": "2026-11-23T22:50:00Z",
-    "task_ids": [
-      "region-bialowieza:REF",
-      "region-roztocze:REF",
-      "region-pojezierze-pomorskie:REF"
-    ],
-    "phase": "P0",
-    "plan": "docs/wallpapers/PRODUCTION-PLAN.md"
-  },
+  "active_run": null,
   "updated_on": "2026-11-23",
   "status_counts": {
     "BLOCKED": 2,
-    "DONE": 63,
+    "DONE": 66,
     "REVIEW": 10,
     "REWORK": 3,
     "TODO": 529,
-    "IN_PROGRESS": 3
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
     "attempts": 0,
     "lease": null,
     "blocked_reason": null,
-    "updated_at": "2026-11-23T00:01:07.583Z"
+    "updated_at": "2026-11-23T22:07:59.466Z"
   },
   "scenes": [
     {
@@ -18926,23 +18914,77 @@
       "id": "region-bialowieza:REF",
       "scene_id": "region-bialowieza",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-bialowieza/reference.json",
         "assets/wallpapers/scenes/region-bialowieza/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-bialowieza/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-bialowieza/reference.json",
+          "bytes": 3799,
+          "sha256": "45749c59df253e0daa09c556d188c774958a59d7729468e66ad230c2f324782b",
+          "git_blob_sha": "0e9b88a826ec9ed5f3dd9016f30bec7bb818e899",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T22:07:59.466Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JS SHA-256 applied to fetched UTF-8 bytes, algorithm validated on standard empty/abc vectors; independent Python hashlib of remote bytes not completed",
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-bialowieza/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-bialowieza/camera.json",
+          "bytes": 2976,
+          "sha256": "998d2221ea9f692f10299273753b90b539fee974c9dfc150cb37b74ecac88c54",
+          "git_blob_sha": "db40f50a36b8be0cd77cc329c89c194245d1ca41",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T22:07:59.466Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JS SHA-256 applied to fetched UTF-8 bytes, algorithm validated on standard empty/abc vectors; independent Python hashlib of remote bytes not completed",
+          "production_ready": false
+        }
+      ],
+      "qa": {
+        "status": "PASS_REF_ONLY",
+        "reviewed_at": "2026-11-23T22:07:59.466Z",
+        "reviewed_by": "Selected photographic source inspected; six actual GitHub files reread and parsed; UTF-8 byte lengths, Git blob IDs and JavaScript SHA-256 recorded",
+        "checks": [
+          {
+            "name": "Required reference.json and camera.json both present and parse",
+            "result": "PASS"
+          },
+          {
+            "name": "Real viewpoint and visual object inventory",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "Rights for redistributing selected photo pixels",
+            "result": "NOT_CLEARED"
+          },
+          {
+            "name": "Native BASE and physical occlusion/composite QA",
+            "result": "NOT_DONE"
+          },
+          {
+            "name": "Direct Python hashlib verification on remote bytes",
+            "result": "NOT_DONE",
+            "reason": "Container cannot access GitHub files; equivalent SHA-256 computed on remote UTF-8 using tested JS implementation"
+          }
+        ],
+        "report_path": "docs/wallpapers/audit/2026-11-23/ref-batch-bialowieza-roztocze-drawsko.json",
+        "production_ready": false,
+        "camera_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
-      "queue_order": 539,
-      "in_progress": {
-        "run_id": "wallpapers-20261123T2201Z-regional-ref-final-six",
-        "started_at": "2026-11-23T22:01:30Z"
-      }
+      "queue_order": 539
     },
     {
       "id": "region-bialowieza:BASE",
@@ -19220,23 +19262,77 @@
       "id": "region-roztocze:REF",
       "scene_id": "region-roztocze",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-roztocze/reference.json",
         "assets/wallpapers/scenes/region-roztocze/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-roztocze/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-roztocze/reference.json",
+          "bytes": 3885,
+          "sha256": "b16303b2a3d0ce0bebd3a0e88027875851db4df9167567420752a07cb72f7b71",
+          "git_blob_sha": "b3b3a7c5d2ed197aacc26fb4f2cd2bfb943be3de",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T22:07:59.466Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JS SHA-256 applied to fetched UTF-8 bytes, algorithm validated on standard empty/abc vectors; independent Python hashlib of remote bytes not completed",
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-roztocze/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-roztocze/camera.json",
+          "bytes": 3226,
+          "sha256": "5499d0a24f071c57a4608226133fb529583a15f2af8b21d831831851da3c59e3",
+          "git_blob_sha": "bcf86ccfc14bc5e5bcd8e5e309eaa32a5c22525b",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T22:07:59.466Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JS SHA-256 applied to fetched UTF-8 bytes, algorithm validated on standard empty/abc vectors; independent Python hashlib of remote bytes not completed",
+          "production_ready": false
+        }
+      ],
+      "qa": {
+        "status": "PASS_REF_ONLY",
+        "reviewed_at": "2026-11-23T22:07:59.466Z",
+        "reviewed_by": "Selected photographic source inspected; six actual GitHub files reread and parsed; UTF-8 byte lengths, Git blob IDs and JavaScript SHA-256 recorded",
+        "checks": [
+          {
+            "name": "Required reference.json and camera.json both present and parse",
+            "result": "PASS"
+          },
+          {
+            "name": "Real viewpoint and visual object inventory",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "Rights for redistributing selected photo pixels",
+            "result": "NOT_CLEARED"
+          },
+          {
+            "name": "Native BASE and physical occlusion/composite QA",
+            "result": "NOT_DONE"
+          },
+          {
+            "name": "Direct Python hashlib verification on remote bytes",
+            "result": "NOT_DONE",
+            "reason": "Container cannot access GitHub files; equivalent SHA-256 computed on remote UTF-8 using tested JS implementation"
+          }
+        ],
+        "report_path": "docs/wallpapers/audit/2026-11-23/ref-batch-bialowieza-roztocze-drawsko.json",
+        "production_ready": false,
+        "camera_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
-      "queue_order": 551,
-      "in_progress": {
-        "run_id": "wallpapers-20261123T2201Z-regional-ref-final-six",
-        "started_at": "2026-11-23T22:01:30Z"
-      }
+      "queue_order": 551
     },
     {
       "id": "region-roztocze:BASE",
@@ -19514,23 +19610,77 @@
       "id": "region-pojezierze-pomorskie:REF",
       "scene_id": "region-pojezierze-pomorskie",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-pojezierze-pomorskie/reference.json",
         "assets/wallpapers/scenes/region-pojezierze-pomorskie/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-pojezierze-pomorskie/reference.json",
+          "bytes": 3771,
+          "sha256": "a7c9b45600dca0a6a285aec0c5b195c381b1d655f3c006c70af86938d54be0b7",
+          "git_blob_sha": "cb016331c77fac7721877a4bd81e92896995f50a",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T22:07:59.466Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JS SHA-256 applied to fetched UTF-8 bytes, algorithm validated on standard empty/abc vectors; independent Python hashlib of remote bytes not completed",
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-pojezierze-pomorskie/camera.json",
+          "bytes": 2936,
+          "sha256": "476613522cf38fd427868165abdf43a315cc4d086c6bb064d19fc5a34d4a12d6",
+          "git_blob_sha": "e19de1bc2d877138a881f8b269562ef3b417523a",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T22:07:59.466Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JS SHA-256 applied to fetched UTF-8 bytes, algorithm validated on standard empty/abc vectors; independent Python hashlib of remote bytes not completed",
+          "production_ready": false
+        }
+      ],
+      "qa": {
+        "status": "PASS_REF_ONLY",
+        "reviewed_at": "2026-11-23T22:07:59.466Z",
+        "reviewed_by": "Selected photographic source inspected; six actual GitHub files reread and parsed; UTF-8 byte lengths, Git blob IDs and JavaScript SHA-256 recorded",
+        "checks": [
+          {
+            "name": "Required reference.json and camera.json both present and parse",
+            "result": "PASS"
+          },
+          {
+            "name": "Real viewpoint and visual object inventory",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "Rights for redistributing selected photo pixels",
+            "result": "NOT_CLEARED"
+          },
+          {
+            "name": "Native BASE and physical occlusion/composite QA",
+            "result": "NOT_DONE"
+          },
+          {
+            "name": "Direct Python hashlib verification on remote bytes",
+            "result": "NOT_DONE",
+            "reason": "Container cannot access GitHub files; equivalent SHA-256 computed on remote UTF-8 using tested JS implementation"
+          }
+        ],
+        "report_path": "docs/wallpapers/audit/2026-11-23/ref-batch-bialowieza-roztocze-drawsko.json",
+        "production_ready": false,
+        "camera_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
-      "queue_order": 563,
-      "in_progress": {
-        "run_id": "wallpapers-20261123T2201Z-regional-ref-final-six",
-        "started_at": "2026-11-23T22:01:30Z"
-      }
+      "queue_order": 563
     },
     {
       "id": "region-pojezierze-pomorskie:BASE",
@@ -20685,13 +20835,13 @@
     "full_scene_qa_count": 0
   },
   "last_reference_batch": {
-    "run_id": "wallpapers-20261123T2100Z-regional-ref-and-qa-contract",
+    "run_id": "wallpapers-20261123T2201Z-regional-ref-final-six",
     "scene_ids": [
-      "region-baltyk",
-      "region-kaszuby",
-      "region-jura"
+      "region-bialowieza",
+      "region-roztocze",
+      "region-pojezierze-pomorskie"
     ],
-    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-baltyk-kaszuby-jura.json",
+    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-bialowieza-roztocze-drawsko.json",
     "produced_png": 0,
     "accepted_base": 0
   },
@@ -20710,5 +20860,5 @@
     "generation_calls": 0,
     "production_ready": false
   },
-  "last_run_note": "wallpapers-20261123T2100Z-regional-ref-and-qa-contract: three external-photo REF accepted, 6 JSON remote read back; 63 DONE 10 REVIEW 3 REWORK 2 BLOCKED 532 TODO, BASE 0/49 QA 0/49, 0 PNG/generations; SHA256 JS vector-confirmed, no direct remote hashlib; P0 Hiellego and shared blocked; lease released."
+  "last_run_note": "wallpapers-20261123T2201Z-regional-ref-final-six: three photograph-based region REF metadata pairs committed and remote-read; 66 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 529 TODO. BASE 0/49, full QA 0/49, PNG 0, no render/generations. SHA256 JS not Python of remote bytes; P0 defects unchanged; lease released."
 }
