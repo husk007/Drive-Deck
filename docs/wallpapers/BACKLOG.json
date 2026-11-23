@@ -37,7 +37,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 11,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 0,
+    "DONE": 33,
+    "REWORK": 2,
+    "BLOCKED": 2,
+    "TODO": 562
   },
   "format": {
     "preferred_scene_canvas": {
@@ -89,27 +93,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpaper-20261123-0956-refs-gdynia-szczecin-bydgoszcz-11",
-    "started_at": "2026-11-23T08:56:45Z",
-    "heartbeat_at": "2026-11-23T08:56:45Z",
-    "expires_at": "2026-11-23T10:56:45Z",
-    "task_ids": [
-      "gdynia-dar-pomorza:REF",
-      "szczecin-waly-chrobrego:REF",
-      "bydgoszcz-spichrze:REF"
-    ],
-    "phase": "P0",
-    "plan": "Photographic inspection, verified reference.json and camera.json for each scene; SHA-256 remote readback; no BASE approval or image generation."
-  },
-  "updated_on": "2026-11-23T08:56:45Z",
+  "active_run": null,
+  "updated_on": "2026-11-23T09:03:41.687Z",
   "status_counts": {
-    "DONE": 30,
+    "DONE": 33,
     "REVIEW": 11,
     "REWORK": 2,
     "TODO": 562,
     "BLOCKED": 2,
-    "IN_PROGRESS": 3
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -7065,27 +7057,73 @@
       "id": "gdynia-dar-pomorza:REF",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/gdynia-dar-pomorza/reference.json",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/reference.json",
+          "bytes": 2953,
+          "sha256": "603fc1e07e44336b285c579484c3c9fc9be629ea83a8b0ee2c4f5357c64a2147",
+          "git_blob_sha": "c5408329fb59ac23e8f5825f74bbb91f32abd506",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/75002bfaca85e740ebed0bd3b347bbfb94ec0c8b/assets/wallpapers/scenes/gdynia-dar-pomorza/reference.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T09:03:41.687Z",
+          "verified_commit": "75002bfaca85e740ebed0bd3b347bbfb94ec0c8b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/camera.json",
+          "bytes": 1406,
+          "sha256": "47c5322e5fb91af27fe6cb2e2181d2f2cfd8bdceaf7836ec870f6df6a20afdee",
+          "git_blob_sha": "76d2bb7c055b9dd311ce75a02def60105edb03e7",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/75002bfaca85e740ebed0bd3b347bbfb94ec0c8b/assets/wallpapers/scenes/gdynia-dar-pomorza/camera.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T09:03:41.687Z",
+          "verified_commit": "75002bfaca85e740ebed0bd3b347bbfb94ec0c8b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T09:03:41.687Z",
+        "reviewed_by": "Visual source photography inspection plus pinned GitHub full UTF-8 JSON readback and SHA-256 verification",
+        "checks": [
+          {
+            "name": "One authentic photographic viewpoint and inventory; correct landmark",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "Source origin, usage rights and scene constraints documented",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 required JSON source files complete, re-read from pinned commit, byte length and SHA-256 verified",
+            "result": "PASS"
+          },
+          {
+            "name": "Native 16:9 production master and composited layers",
+            "result": "NOT_TESTED_REF_ONLY"
+          }
+        ],
+        "production_base_approved": false,
+        "photo_pixels_copied": false,
+        "camera_frozen": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: jedno obejrzane ujęcie referencyjne, inwentaryzacja i licencje zapisane; 2 pliki JSON zweryfikowane z commitu 75002bfaca85. Brak zaakceptowanej grafiki BASE."
       ],
       "queue_order": 131,
-      "lease": {
-        "run_id": "wallpaper-20261123-0956-refs-gdynia-szczecin-bydgoszcz-11",
-        "started_at": "2026-11-23T08:56:45Z",
-        "heartbeat_at": "2026-11-23T08:56:45Z",
-        "expires_at": "2026-11-23T10:56:45Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T08:56:45Z"
+      "updated_at": "2026-11-23T09:03:41.687Z"
     },
     {
       "id": "gdynia-dar-pomorza:BASE",
@@ -7438,27 +7476,73 @@
       "id": "szczecin-waly-chrobrego:REF",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json",
         "assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json",
+          "bytes": 3622,
+          "sha256": "cf54483cd3f147af16842a28b2968b116f2d0151e66b3094f86b72757101bfc7",
+          "git_blob_sha": "92aa9e70afe8c4e3eb6ac1eebe00f53a69253be8",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/75002bfaca85e740ebed0bd3b347bbfb94ec0c8b/assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T09:03:41.687Z",
+          "verified_commit": "75002bfaca85e740ebed0bd3b347bbfb94ec0c8b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json",
+          "bytes": 1492,
+          "sha256": "7ef580fd8851416745c434a1f7780da1e97eb152eda6ad33d48b1f490ffd9492",
+          "git_blob_sha": "4f5532ff626edbbbc3cf7a02474a9d91c416a735",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/75002bfaca85e740ebed0bd3b347bbfb94ec0c8b/assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T09:03:41.687Z",
+          "verified_commit": "75002bfaca85e740ebed0bd3b347bbfb94ec0c8b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T09:03:41.687Z",
+        "reviewed_by": "Visual source photography inspection plus pinned GitHub full UTF-8 JSON readback and SHA-256 verification",
+        "checks": [
+          {
+            "name": "One authentic photographic viewpoint and inventory; correct landmark",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "Source origin, usage rights and scene constraints documented",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 required JSON source files complete, re-read from pinned commit, byte length and SHA-256 verified",
+            "result": "PASS"
+          },
+          {
+            "name": "Native 16:9 production master and composited layers",
+            "result": "NOT_TESTED_REF_ONLY"
+          }
+        ],
+        "production_base_approved": false,
+        "photo_pixels_copied": false,
+        "camera_frozen": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: jedno obejrzane ujęcie referencyjne, inwentaryzacja i licencje zapisane; 2 pliki JSON zweryfikowane z commitu 75002bfaca85. Brak zaakceptowanej grafiki BASE."
       ],
       "queue_order": 143,
-      "lease": {
-        "run_id": "wallpaper-20261123-0956-refs-gdynia-szczecin-bydgoszcz-11",
-        "started_at": "2026-11-23T08:56:45Z",
-        "heartbeat_at": "2026-11-23T08:56:45Z",
-        "expires_at": "2026-11-23T10:56:45Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T08:56:45Z"
+      "updated_at": "2026-11-23T09:03:41.687Z"
     },
     {
       "id": "szczecin-waly-chrobrego:BASE",
@@ -7811,27 +7895,73 @@
       "id": "bydgoszcz-spichrze:REF",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/bydgoszcz-spichrze/reference.json",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/reference.json",
+          "bytes": 3247,
+          "sha256": "6626a1ae3ba11fdaba24af29355588a13bc6554f6e8960db5fb12d482bc85640",
+          "git_blob_sha": "d7151b7c52e7b227c5c4498d1baf00e13ff90fc3",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/75002bfaca85e740ebed0bd3b347bbfb94ec0c8b/assets/wallpapers/scenes/bydgoszcz-spichrze/reference.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T09:03:41.687Z",
+          "verified_commit": "75002bfaca85e740ebed0bd3b347bbfb94ec0c8b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/camera.json",
+          "bytes": 1409,
+          "sha256": "dd8c0801eb05e92e4f7905a1f4dfff363b65a046b32e7e59b4fb8d202c7c457c",
+          "git_blob_sha": "28a40322efddb7f82f75ae8c9c6b21818c895d5e",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/75002bfaca85e740ebed0bd3b347bbfb94ec0c8b/assets/wallpapers/scenes/bydgoszcz-spichrze/camera.json",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T09:03:41.687Z",
+          "verified_commit": "75002bfaca85e740ebed0bd3b347bbfb94ec0c8b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T09:03:41.687Z",
+        "reviewed_by": "Visual source photography inspection plus pinned GitHub full UTF-8 JSON readback and SHA-256 verification",
+        "checks": [
+          {
+            "name": "One authentic photographic viewpoint and inventory; correct landmark",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "Source origin, usage rights and scene constraints documented",
+            "result": "PASS"
+          },
+          {
+            "name": "2/2 required JSON source files complete, re-read from pinned commit, byte length and SHA-256 verified",
+            "result": "PASS"
+          },
+          {
+            "name": "Native 16:9 production master and composited layers",
+            "result": "NOT_TESTED_REF_ONLY"
+          }
+        ],
+        "production_base_approved": false,
+        "photo_pixels_copied": false,
+        "camera_frozen": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: jedno obejrzane ujęcie referencyjne, inwentaryzacja i licencje zapisane; 2 pliki JSON zweryfikowane z commitu 75002bfaca85. Brak zaakceptowanej grafiki BASE."
       ],
       "queue_order": 155,
-      "lease": {
-        "run_id": "wallpaper-20261123-0956-refs-gdynia-szczecin-bydgoszcz-11",
-        "started_at": "2026-11-23T08:56:45Z",
-        "heartbeat_at": "2026-11-23T08:56:45Z",
-        "expires_at": "2026-11-23T10:56:45Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T08:56:45Z"
+      "updated_at": "2026-11-23T09:03:41.687Z"
     },
     {
       "id": "bydgoszcz-spichrze:BASE",
@@ -18949,15 +19079,17 @@
     "complete_scene_qa": 0
   },
   "last_reference_batch": {
-    "at": "2026-11-23T08:07:51.492Z",
-    "source_commit": "6118948f49cfd49e6c69938825ef78628ded5287",
+    "at": "2026-11-23T09:03:41.687Z",
+    "source_commit": "75002bfaca85e740ebed0bd3b347bbfb94ec0c8b",
     "task_ids": [
-      "lodz-manufaktura:REF",
-      "katowice-spodek:REF"
+      "gdynia-dar-pomorza:REF",
+      "szczecin-waly-chrobrego:REF",
+      "bydgoszcz-spichrze:REF"
     ],
-    "count": 2,
+    "count": 3,
+    "verified_json_files": 6,
     "binary_graphics_committed": 0,
     "new_generated_image_candidates": 0,
-    "notes": "Two source-backed REF with full remote readback; Mazury alpha normalization was independent local QA without binary GitHub upload."
+    "notes": "Photo-backed REF only. Source/photos not copied. Pinned full UTF-8 readback and SHA-256 for 6 JSON. No QA of BASE or native binary scenes."
   }
 }

@@ -218,7 +218,7 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 2026-11-23T08:07:51.492Z · **30 DONE · 11 REVIEW · 2 REWORK · 2 BLOCKED · 565 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. REF Łódź + Katowice potwierdzone: 4/4 JSON sprawdzone z GitHuba. Wygenerowano jednego nowego kandydata PNG Mazur, lecz nie opublikowano binarnego źródła; brak nowych PNG w repo.
+Stan po przebiegu 2026-11-23T09:03:41.687Z · **33 DONE · 11 REVIEW · 2 REWORK · 2 BLOCKED · 562 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. REF Gdynia, Szczecin i Bydgoszcz potwierdzone: 6/6 JSON odczytanych z przypiętego commitu z SHA-256. Nie powstały nowe PNG ani generacje; materiały BASE istniejące wcześniej pozostają niezaakceptowane.
 
 | Scena | Etapy DONE | Bieżący stan |
 |---|---:|---|
@@ -231,9 +231,9 @@ Stan po przebiegu 2026-11-23T08:07:51.492Z · **30 DONE · 11 REVIEW · 2 REWORK
 | Poznań | 1/12 | REF DONE: [kadr i źródła](../assets/wallpapers/scenes/poznan-ratusz/reference.json) + [kamera](../assets/wallpapers/scenes/poznan-ratusz/camera.json); kandydat BASE pozostaje REVIEW. |
 | Łódź | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/lodz-manufaktura/reference.json) i [camera](../assets/wallpapers/scenes/lodz-manufaktura/camera.json). BASE REVIEW: [wcześniejsze kandydaty](../assets/wallpapers/candidates/field-batch-v1/lodz-manufaktura). |
 | Katowice | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/katowice-spodek/reference.json) i [camera](../assets/wallpapers/scenes/katowice-spodek/camera.json). BASE REVIEW: [wcześniejsze kandydaty](../assets/wallpapers/candidates/field-batch-v1/katowice-spodek). |
-| Gdynia | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza). |
-| Szczecin | 0/12 | BASE REVIEW. [Trzy warstwy](../assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego). |
-| Bydgoszcz | 0/12 | REF TODO; BASE TODO |
+| Gdynia | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/gdynia-dar-pomorza/reference.json) i [camera](../assets/wallpapers/scenes/gdynia-dar-pomorza/camera.json); BASE REVIEW: [wcześniejszy kandydat](../assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza). |
+| Szczecin | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json) i [camera](../assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json); BASE REVIEW: [wcześniejszy kandydat](../assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego). |
+| Bydgoszcz | 1/12 | REF DONE: [reference](../assets/wallpapers/scenes/bydgoszcz-spichrze/reference.json) i [camera](../assets/wallpapers/scenes/bydgoszcz-spichrze/camera.json). BASE TODO, bez zatwierdzonego PNG. |
 | Toruń | 0/12 | REF TODO; BASE TODO |
 | Lublin | 0/12 | REF TODO; BASE TODO |
 | Rzeszów | 0/12 | REF TODO; BASE TODO |
@@ -282,6 +282,10 @@ Materiały wspólne: **20/22 DONE**; shared:PREVIEW BLOCKED po błędzie runnera
 ### 2026-11-23T06:23Z — REF Wrocław/Poznań oraz rzeczywisty kandydat Mazur
 
 Zweryfikowano fotografie i licencje Ratusza Starego we Wrocławiu oraz renesansowego Ratusza w Poznaniu. Zatwierdzono jedynie dwa etapy REF; [Wrocław](../assets/wallpapers/scenes/wroclaw-ratusz/reference.json) i [Poznań](../assets/wallpapers/scenes/poznan-ratusz/reference.json) mają 4 pliki JSON pobrane po publikacji i zweryfikowane SHA-256. Osobne wywołanie image_gen dało oryginalny kadr Śniardw 1672×941 RGBA z przezroczystą górą. Kontrola ujawniła brak rozdziału wody i roślinności oraz niewłaściwą alfę prawie całej warstwy (26 w pełni nieprzezroczystych pikseli). Binaria nie zostały wysłane do GitHub — etap Mazury BASE BLOCKED i bez DONE. Nie ma nowych produkcyjnych PNG w repo. Zobacz [QA źródła](wallpapers/audit/2026-11-23/region-mazury-base-v1.json). Następny krok: pełny binarny transport i naprawa alfy/wydzielenia albo inny niezależny REF, bez kolejnej bezcelowej generacji.
+
+### 2026-11-23T09:03:41.687Z — trzy nowe zweryfikowane kadry REF
+
+[Dar Pomorza](../assets/wallpapers/scenes/gdynia-dar-pomorza/reference.json), [Wały Chrobrego](../assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json) i [spichrze Bydgoszczy](../assets/wallpapers/scenes/bydgoszcz-spichrze/reference.json): po dwa JSON z rzeczywistej fotografii, inwentaryzacji i planu kamery. **3 REF DONE, 6/6 pełnych odczytów i SHA-256 PASS** (commit [75002bfa](https://github.com/husk007/AA-launcher-/commit/75002bfaca85e740ebed0bd3b347bbfb94ec0c8b)). Zdjęcia nie są kopiowane; kadr mastera niezamrożony. **0 nowych PNG, 0 nowych wywołań imagegen**. Podtrzymano ograniczenia Hiellego/shared/Mazur; bez awansu BASE.
 
 <!-- PROGRESS:END -->
 
