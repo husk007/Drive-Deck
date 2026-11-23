@@ -218,7 +218,7 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 <!-- PROGRESS:START -->
 
-Stan po przebiegu 2026-11-23T04:03Z · **24 DONE · 11 REVIEW · 2 REWORK · 1 BLOCKED · 572 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. REF Mazur i Warszawy zamknięte na podstawie obejrzanych zdjęć oraz trwałych plików JSON, bez nowych PNG.
+Stan po przebiegu 2026-11-23T05:03Z · **26 DONE · 11 REVIEW · 2 REWORK · 1 BLOCKED · 570 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. Potwierdzono REF Sukiennic (Kraków) i Żurawia (Gdańsk): 4 nowe zdalnie zweryfikowane JSON, 0 nowych PNG.
 
 | Scena | Etapy DONE | Bieżący stan |
 |---|---:|---|
@@ -273,6 +273,10 @@ Stan po przebiegu 2026-11-23T04:03Z · **24 DONE · 11 REVIEW · 2 REWORK · 1 B
 | Mazowsze | 0/12 | REF TODO; BASE TODO |
 
 Materiały wspólne: **20/22 DONE**; shared:PREVIEW BLOCKED po błędzie runnera przed pierwszym krokiem (20 źródeł obecnych, nie wszystkie ponownie odczytane), shared:QA TODO. Zachowano 10 częściowych podglądów; nie kopiowano zdjęć osób trzecich ani nie ogłaszano gotowych PNG.
+
+### 2026-11-23 — REF Kraków i Gdańsk (przegląd rzeczywistych zdjęć)
+
+[krakow-sukiennice](../assets/wallpapers/scenes/krakow-sukiennice/reference.json) — zachodnia elewacja Sukiennic, panorama rzeczywistego Rynku z odseparowaniem odległych wież; [gdansk-zuraw](../assets/wallpapers/scenes/gdansk-zuraw/reference.json) — widok Żurawia od Motławy, dwie ceglane wieże oraz drewniany mechanizm, rzeka wydzielona. Po dwa JSON z planem kamery i prawami źródeł, 4/4 odczytane ponownie z `17732592` i potwierdzone SHA-256. To tylko REF; docelowe BASE i 16:9 bez zatwierdzenia. W tym przebiegu **nie powstały nowe PNG ani kompozyty**, ponieważ pełne binaria masterów nie są dostępne, a runner shared QA nadal kończy się przed pierwszym krokiem. Liczniki: 26 DONE, 11 REVIEW, 2 REWORK, 1 BLOCKED, 570 TODO.
 
 <!-- PROGRESS:END -->
 
