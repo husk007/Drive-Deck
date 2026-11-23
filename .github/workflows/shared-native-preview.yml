@@ -1,0 +1,41 @@
+name: Build native shared wallpaper QA preview (20 materials)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/shared-native-preview.yml'
+      - 'scripts/wallpapers/build_shared_native_qa.py'
+permissions:
+  contents: write
+concurrency:
+  group: drivedeck-shared-native-preview
+  cancel-in-progress: false
+jobs:
+  native-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow==11.3.0
+      - name: Verify all previous DONE input artifacts
+        run: python scripts/wallpapers/audit_assets.py --root . --output /tmp/drivedeck-technical-audit.json
+      - name: Create real 20-source previews and native Hiellego weather fixture
+        run: python scripts/wallpapers/build_shared_native_qa.py
+      - name: Commit diagnostic files without promoting DONE
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/wallpapers/shared/previews/contact_sheet.png assets/wallpapers/shared/previews/tile_edges.png assets/wallpapers/shared/previews/hiellego_weather_fixture_native.png assets/wallpapers/shared/previews/preview_report.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "assets(wallpapers): full 20-source native shared QA preview candidates"
+          git pull --rebase origin main
+          git push origin HEAD:main
