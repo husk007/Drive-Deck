@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "run_id": "wallpapers-20261123T2100Z-regional-ref-and-qa-contract",
+  "checked_at": "2026-11-23T21:06:15.137Z",
+  "asset_version": "assets-v1",
+  "phase": "P0 — pilot/shared gating, independent regional REF while blocked",
+  "scope": {
+    "cities": 34,
+    "regions": 14,
+    "scenes": 49,
+    "stages_per_scene": 12,
+    "shared_stages": 22,
+    "total": 610
+  },
+  "task_ids": [
+    "region-baltyk:REF",
+    "region-kaszuby:REF",
+    "region-jura:REF"
+  ],
+  "output": "inspected reference metadata only",
+  "new_done": 3,
+  "output_files": [
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/reference.json",
+      "sha256": "77a6b5b48a623dea5305336e773fe8ea6ce09aa58dc219f9d4f2237252a573c4",
+      "bytes": 3559,
+      "hash_method": "JavaScript SHA-256 over returned final UTF-8, cross-checked against Python hashlib vectors; direct Python hashing of remote bytes not available",
+      "verified_from": "GitHub connector readback, main"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/camera.json",
+      "sha256": "4e41858eb229d8ddc34328bd100e8aef4cead6c957390c650d89310e816d1c0d",
+      "bytes": 2962,
+      "hash_method": "JavaScript SHA-256 over returned final UTF-8, cross-checked against Python hashlib vectors; direct Python hashing of remote bytes not available",
+      "verified_from": "GitHub connector readback, main"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/reference.json",
+      "sha256": "c42979aca1dd107e837b3d8cf7de21049362058f3a772feeee151b48669dc18f",
+      "bytes": 3538,
+      "hash_method": "JavaScript SHA-256 over returned final UTF-8, cross-checked against Python hashlib vectors; direct Python hashing of remote bytes not available",
+      "verified_from": "GitHub connector readback, main"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/camera.json",
+      "sha256": "0e94642ab3a1a0e7d285582263aedfcda09037e4dbde90480ca8459a0442e445",
+      "bytes": 2985,
+      "hash_method": "JavaScript SHA-256 over returned final UTF-8, cross-checked against Python hashlib vectors; direct Python hashing of remote bytes not available",
+      "verified_from": "GitHub connector readback, main"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-jura/reference.json",
+      "sha256": "fb484b2ffc10b53b2b0c09c82fc1fe80d4b72a79ec7c3e95f8545a9d3cedd44a",
+      "bytes": 3459,
+      "hash_method": "JavaScript SHA-256 over returned final UTF-8, cross-checked against Python hashlib vectors; direct Python hashing of remote bytes not available",
+      "verified_from": "GitHub connector readback, main"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-jura/camera.json",
+      "sha256": "556494c2791c4c447cc8b16b8c3bd2c2d6669aeec96c70dd8284f2e12d167040",
+      "bytes": 2892,
+      "hash_method": "JavaScript SHA-256 over returned final UTF-8, cross-checked against Python hashlib vectors; direct Python hashing of remote bytes not available",
+      "verified_from": "GitHub connector readback, main"
+    }
+  ],
+  "sources": [
+    {
+      "scene": "region-baltyk",
+      "source": "WakacyjniPiraci image labelled Słowiński Park/Shutterstock",
+      "visual": "Aerial sea, strand and dunes; source not redistribution-cleared",
+      "risk": "High oblique perspective diverges from generic low-horizon plan; freeze camera only after BASE review"
+    },
+    {
+      "scene": "region-kaszuby",
+      "source": "ZwiedzajKaszuby Jastrzębia Góra Ostrzyce photograph",
+      "visual": "Lake Ostrzyckie, wooded moraines, foreground purple flowers",
+      "risk": "Flowers seasonal; photographer/license not independently confirmed"
+    },
+    {
+      "scene": "region-jura",
+      "source": "Official Zamek Ogrodzieniec site photograph",
+      "visual": "Ruins, limestone outcrops, slope and trees",
+      "risk": "Photo reuse permission unverified; windows and lights not invented"
+    }
+  ],
+  "semantic_checks": [
+    {
+      "name": "One identified photograph per scene and SOURCE/camera coherent",
+      "status": "PASS_REF_ONLY"
+    },
+    {
+      "name": "Vegetation, water, architecture, windows, lights, ground inventoried",
+      "status": "PASS_REF_ONLY"
+    },
+    {
+      "name": "Seasonal vegetation and sky/emission excluded from BASE planning",
+      "status": "PASS_PLAN_ONLY"
+    },
+    {
+      "name": "Master geometry, native PNG alpha, composite and semantic visual scene QA",
+      "status": "NOT_PERFORMED"
+    },
+    {
+      "name": "Python hashlib SHA-256 of six remote file bytes",
+      "status": "NOT_PERFORMED_DIRECTLY",
+      "reason": "Python container has no network/local checkout; JS source-byte SHA-256 verified against Python hashlib known input vectors"
+    },
+    {
+      "name": "audit_assets.py and optimize_png_idat.py",
+      "status": "NOT_APPLICABLE_TO_THIS_BATCH",
+      "reason": "No PNG created or changed"
+    }
+  ],
+  "metrics": {
+    "before": {
+      "DONE": 60,
+      "REVIEW": 10,
+      "REWORK": 3,
+      "BLOCKED": 2,
+      "TODO": 532,
+      "IN_PROGRESS": 3
+    },
+    "after": {
+      "DONE": 63,
+      "REVIEW": 10,
+      "REWORK": 3,
+      "BLOCKED": 2,
+      "TODO": 532,
+      "IN_PROGRESS": 0
+    },
+    "accepted_base": 0,
+    "completed_scene_qa": 0,
+    "new_png": 0,
+    "new_composites": 0,
+    "imagegen_used": 0,
+    "imagegen_rejected": 0
+  },
+  "blocking": [
+    {
+      "failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
+      "resume_condition": "Corrected master image from selected photographic axis and visual equipment/planting approval"
+    },
+    {
+      "failure_key": "HIELLEGO_DEPTH_LOCAL_PLANTER_OCCLUSION",
+      "resume_condition": "Corrected BASE and actual local front-occluder composite"
+    },
+    {
+      "failure_key": "HIELLEGO_ROOT_ANCHORS_AT_PLANTER_QA_CORNERS",
+      "resume_condition": "Documented true planting locations, revised roots and masking composite"
+    },
+    {
+      "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
+      "resume_condition": "Working native runner with 20 original shared source PNGs, full source/alpha and scene composite QA"
+    },
+    {
+      "failure_key": "MAZURY_WATER_REED_MASTER_INCOMPLETE",
+      "resume_condition": "Full separable water and vegetation source for same frozen view"
+    }
+  ],
+  "status": "REF_ACCEPTED_ONLY",
+  "production_base_approved": false,
+  "full_shared_qa_approved": false,
+  "notes": "Photos are external references, not copied into repo; no N_A or output_waivers assigned. No P2 additions. Fixture not promoted to runtime. Older statuses remain unchanged."
+}
