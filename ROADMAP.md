@@ -1,5 +1,7 @@
 # AA Launcher / DriveDeck — szczegółowa ROADMAP
 
+Kontrola 2026-11-23T14:05Z: fotograficzne REF Bielsko-Biała, Gliwice i Zabrze DONE, 6 JSON zdalnie odczytanych i zweryfikowanych Python hashlib SHA-256 wraz z zgodnym Git blob. **45/610 DONE, 11 REVIEW, 2 REWORK, 2 BLOCKED, 550 TODO; BASE 0/49, pełne QA 0/49.** Zero nowych PNG i generacji. Hiellego, shared PREVIEW i BASE Mazur wymagają nowych wejść. Raport: docs/wallpapers/audit/2026-11-23/ref-batch-bielsko-gliwice-zabrze.json. Dzierżawa zamknięta, harmonogram aktywny.
+
 Kontrola 2026-11-23T13:10Z: fotograficzne REF Kielce, Radom i Częstochowa DONE; **42/610 DONE, 11 REVIEW, 2 REWORK, 2 BLOCKED, 553 TODO**. BASE zaakceptowane 0/49, pełne QA 0/49. Sześć nowych JSON odczytano po zapisie; PNG i nowych generacji 0. Blokady pilota mają teraz failure_key oraz warunki wznowienia. Szczegóły w docs/wallpapers/RUNS.md i docs/wallpapers/audit/2026-11-23/ref-batch-kielce-radom-czestochowa.json.
 
 ## Aktualny priorytet — M0 i poprawa pilota równolegle (22 listopada 2026)
