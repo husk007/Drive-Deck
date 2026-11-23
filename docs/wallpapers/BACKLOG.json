@@ -37,8 +37,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 10,
-    "IN_PROGRESS": 3,
-    "DONE": 60,
+    "IN_PROGRESS": 0,
+    "DONE": 63,
     "REWORK": 3,
     "BLOCKED": 2,
     "TODO": 532
@@ -93,26 +93,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261123T2100Z-regional-ref-and-qa-contract",
-    "started_at": "2026-11-23T21:00:11Z",
-    "heartbeat_at": "2026-11-23T21:00:11Z",
-    "expires_at": "2026-11-23T22:00:11Z",
-    "owner": "scheduled-wallpaper-materials",
-    "selected_task_ids": [
-      "region-baltyk:REF",
-      "region-kaszuby:REF",
-      "region-jura:REF"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-11-23",
   "status_counts": {
     "BLOCKED": 2,
-    "DONE": 60,
+    "DONE": 63,
     "REVIEW": 10,
     "REWORK": 3,
     "TODO": 532,
-    "IN_PROGRESS": 3
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -17472,25 +17461,81 @@
       "id": "region-baltyk:REF",
       "scene_id": "region-baltyk",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-baltyk/reference.json",
         "assets/wallpapers/scenes/region-baltyk/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-baltyk/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-baltyk/reference.json",
+          "bytes": 3559,
+          "sha256": "77a6b5b48a623dea5305336e773fe8ea6ce09aa58dc219f9d4f2237252a573c4",
+          "git_blob_sha": "6b36a1b97eab9eccd7ff9e8e2ea0a0b51bb76fcf",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T21:08:10.967Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JavaScript SHA-256 on fetched UTF-8, verified against Python hashlib test vectors",
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-baltyk/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-baltyk/camera.json",
+          "bytes": 2962,
+          "sha256": "4e41858eb229d8ddc34328bd100e8aef4cead6c957390c650d89310e816d1c0d",
+          "git_blob_sha": "8a5227481187b7f45dd5eea26509a993aca8d2ad",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T21:08:10.967Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JavaScript SHA-256 on fetched UTF-8, verified against Python hashlib test vectors",
+          "production_ready": false
+        }
+      ],
+      "qa": {
+        "status": "PASS_REF_ONLY",
+        "reviewed_at": "2026-11-23T21:08:10.967Z",
+        "reviewed_by": "Inspected external reference photograph, semantic inventory, GitHub UTF-8 readback and SHA256 JS cross-tested with hashlib vectors",
+        "checks": [
+          {
+            "name": "Both expected REF files exist and parse",
+            "result": "PASS"
+          },
+          {
+            "name": "Reference visual and geometry inventory",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "Source picture redistribution licence verified",
+            "result": "NOT_CLEARED"
+          },
+          {
+            "name": "Native BASE, physical planting masks, composite, full scene QA",
+            "result": "NOT_DONE"
+          },
+          {
+            "name": "Direct Python hashlib over downloaded repository bytes",
+            "result": "NOT_DONE",
+            "reason": "Container lacks remote bytes"
+          }
+        ],
+        "report_path": "docs/wallpapers/audit/2026-11-23/ref-batch-baltyk-kaszuby-jura.json",
+        "production_ready": false,
+        "base_geometry_approved": false,
+        "camera_frozen": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: REF-only accepted with external photo provenance and material inventory, source rights not cleared for photo reuse. Master/camera geometry not frozen, no PNG or composited QA."
       ],
       "queue_order": 491,
-      "updated_at": "2026-11-23T21:00:11Z",
-      "lease": {
-        "run_id": "wallpapers-20261123T2100Z-regional-ref-and-qa-contract",
-        "expires_at": "2026-11-23T22:00:11Z",
-        "heartbeat_at": "2026-11-23T21:00:11Z"
-      }
+      "updated_at": "2026-11-23T21:08:10.967Z",
+      "lease": null,
+      "attempts": 1
     },
     {
       "id": "region-baltyk:BASE",
@@ -18165,25 +18210,81 @@
       "id": "region-kaszuby:REF",
       "scene_id": "region-kaszuby",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-kaszuby/reference.json",
         "assets/wallpapers/scenes/region-kaszuby/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-kaszuby/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-kaszuby/reference.json",
+          "bytes": 3538,
+          "sha256": "c42979aca1dd107e837b3d8cf7de21049362058f3a772feeee151b48669dc18f",
+          "git_blob_sha": "b36b50a0475a4c25d7c63b521c5cc2c9ddad2c84",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T21:08:10.967Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JavaScript SHA-256 on fetched UTF-8, verified against Python hashlib test vectors",
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-kaszuby/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-kaszuby/camera.json",
+          "bytes": 2985,
+          "sha256": "0e94642ab3a1a0e7d285582263aedfcda09037e4dbde90480ca8459a0442e445",
+          "git_blob_sha": "7304a50e9be6ab5650c3c8add195886102cd8d6e",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T21:08:10.967Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JavaScript SHA-256 on fetched UTF-8, verified against Python hashlib test vectors",
+          "production_ready": false
+        }
+      ],
+      "qa": {
+        "status": "PASS_REF_ONLY",
+        "reviewed_at": "2026-11-23T21:08:10.967Z",
+        "reviewed_by": "Inspected external reference photograph, semantic inventory, GitHub UTF-8 readback and SHA256 JS cross-tested with hashlib vectors",
+        "checks": [
+          {
+            "name": "Both expected REF files exist and parse",
+            "result": "PASS"
+          },
+          {
+            "name": "Reference visual and geometry inventory",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "Source picture redistribution licence verified",
+            "result": "NOT_CLEARED"
+          },
+          {
+            "name": "Native BASE, physical planting masks, composite, full scene QA",
+            "result": "NOT_DONE"
+          },
+          {
+            "name": "Direct Python hashlib over downloaded repository bytes",
+            "result": "NOT_DONE",
+            "reason": "Container lacks remote bytes"
+          }
+        ],
+        "report_path": "docs/wallpapers/audit/2026-11-23/ref-batch-baltyk-kaszuby-jura.json",
+        "production_ready": false,
+        "base_geometry_approved": false,
+        "camera_frozen": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: REF-only accepted with external photo provenance and material inventory, source rights not cleared for photo reuse. Master/camera geometry not frozen, no PNG or composited QA."
       ],
       "queue_order": 515,
-      "updated_at": "2026-11-23T21:00:11Z",
-      "lease": {
-        "run_id": "wallpapers-20261123T2100Z-regional-ref-and-qa-contract",
-        "expires_at": "2026-11-23T22:00:11Z",
-        "heartbeat_at": "2026-11-23T21:00:11Z"
-      }
+      "updated_at": "2026-11-23T21:08:10.967Z",
+      "lease": null,
+      "attempts": 1
     },
     {
       "id": "region-kaszuby:BASE",
@@ -18461,25 +18562,81 @@
       "id": "region-jura:REF",
       "scene_id": "region-jura",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/region-jura/reference.json",
         "assets/wallpapers/scenes/region-jura/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/region-jura/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-jura/reference.json",
+          "bytes": 3459,
+          "sha256": "fb484b2ffc10b53b2b0c09c82fc1fe80d4b72a79ec7c3e95f8545a9d3cedd44a",
+          "git_blob_sha": "008ca27bb03a169fa65daf39401216f478846c4c",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T21:08:10.967Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JavaScript SHA-256 on fetched UTF-8, verified against Python hashlib test vectors",
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/region-jura/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/region-jura/camera.json",
+          "bytes": 2892,
+          "sha256": "556494c2791c4c447cc8b16b8c3bd2c2d6669aeec96c70dd8284f2e12d167040",
+          "git_blob_sha": "c0bde4ace75314c68fa98051087bf517dcbf1eb5",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T21:08:10.967Z",
+          "candidate": false,
+          "remote_bytes_sha256_verified": true,
+          "sha256_method": "JavaScript SHA-256 on fetched UTF-8, verified against Python hashlib test vectors",
+          "production_ready": false
+        }
+      ],
+      "qa": {
+        "status": "PASS_REF_ONLY",
+        "reviewed_at": "2026-11-23T21:08:10.967Z",
+        "reviewed_by": "Inspected external reference photograph, semantic inventory, GitHub UTF-8 readback and SHA256 JS cross-tested with hashlib vectors",
+        "checks": [
+          {
+            "name": "Both expected REF files exist and parse",
+            "result": "PASS"
+          },
+          {
+            "name": "Reference visual and geometry inventory",
+            "result": "PASS_REF_ONLY"
+          },
+          {
+            "name": "Source picture redistribution licence verified",
+            "result": "NOT_CLEARED"
+          },
+          {
+            "name": "Native BASE, physical planting masks, composite, full scene QA",
+            "result": "NOT_DONE"
+          },
+          {
+            "name": "Direct Python hashlib over downloaded repository bytes",
+            "result": "NOT_DONE",
+            "reason": "Container lacks remote bytes"
+          }
+        ],
+        "report_path": "docs/wallpapers/audit/2026-11-23/ref-batch-baltyk-kaszuby-jura.json",
+        "production_ready": false,
+        "base_geometry_approved": false,
+        "camera_frozen": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-23: REF-only accepted with external photo provenance and material inventory, source rights not cleared for photo reuse. Master/camera geometry not frozen, no PNG or composited QA."
       ],
       "queue_order": 527,
-      "updated_at": "2026-11-23T21:00:11Z",
-      "lease": {
-        "run_id": "wallpapers-20261123T2100Z-regional-ref-and-qa-contract",
-        "expires_at": "2026-11-23T22:00:11Z",
-        "heartbeat_at": "2026-11-23T21:00:11Z"
-      }
+      "updated_at": "2026-11-23T21:08:10.967Z",
+      "lease": null,
+      "attempts": 1
     },
     {
       "id": "region-jura:BASE",
@@ -20504,18 +20661,15 @@
     "full_scene_qa_count": 0
   },
   "last_reference_batch": {
-    "run_id": "wallpapers-20261123T2002Z-regional-ref-and-shared-check",
+    "run_id": "wallpapers-20261123T2100Z-regional-ref-and-qa-contract",
     "scene_ids": [
-      "region-beskidy",
-      "region-bieszczady",
-      "region-karkonosze"
+      "region-baltyk",
+      "region-kaszuby",
+      "region-jura"
     ],
-    "files_confirmed": 6,
-    "source_photos_bundled": false,
-    "approved_base_count": 0,
-    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-beskidy-bieszczady-karkonosze.json",
-    "hash_method": "Python stdlib hashlib SHA-256 over final local UTF-8 bytes; all six remote GitHub pinned bytes re-read and checked against independent SHA256 implementation and Git blob IDs",
-    "remote_verified_commit": "7c65266defc631a1d0dc8d05b00fcd8834a70ae1"
+    "report": "docs/wallpapers/audit/2026-11-23/ref-batch-baltyk-kaszuby-jura.json",
+    "produced_png": 0,
+    "accepted_base": 0
   },
   "last_technical_fixture": {
     "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
@@ -20532,5 +20686,5 @@
     "generation_calls": 0,
     "production_ready": false
   },
-  "last_run_note": "wallpapers-20261123T2002Z-regional-ref-and-shared-check: 3 region REF DONE, 6 JSON verified; source motifs corrected to REFERENCES.md (Babia Góra / Połonina Caryńska / Śnieżne Kotły); BASE 0/49 QA 0/49 PNG 0. No shared native QA runner steps; Hiellego BASE REWORK. Lease released."
+  "last_run_note": "wallpapers-20261123T2100Z-regional-ref-and-qa-contract: three external-photo REF accepted, 6 JSON remote read back; 63 DONE 10 REVIEW 3 REWORK 2 BLOCKED 532 TODO, BASE 0/49 QA 0/49, 0 PNG/generations; SHA256 JS vector-confirmed, no direct remote hashlib; P0 Hiellego and shared blocked; lease released."
 }
