@@ -13,6 +13,7 @@ Najpierw potwierdzamy źródło, kadr i docelowy styl pilota, zanim powielimy je
 Wersja 1.1 • 22.11.2026 • status: skorygowany plan produktu i wykonania
 
 Kontrola 2026-11-23T09:03:41.687Z: REF Gdynia, Szczecin i Bydgoszcz DONE; **33/610 etapów DONE**; zaakceptowanych BASE **0/49**, pełnych QA **0/49**. Sześć JSON referencyjnych potwierdzono odczytem i SHA-256 z repo; bez nowych PNG. Hiellego, shared PREVIEW i BASE Mazur pozostają do poprawy/odblokowania. Szczegóły w docs/WALLPAPER-ROADMAP.md i RUNS.md.
+Kontrola 2026-11-23T10:09:00Z: 3 kolejne źródłowe etapy REF (Toruń, Lublin, Rzeszów) DONE; 36/610 etapów DONE, 0/49 zaakceptowanych BASE i 0/49 pełnych QA scen. Dodano 6 plików JSON, 0 nowych PNG; szczegóły w WALLPAPER-ROADMAP i RUNS.
 
 ## 1. Wizja i granice
 DriveDeck to własny, minimalistyczny pulpit samochodowy działający jako aplikacja na telefonie Android i — po potwierdzeniu zgodności — wyświetlany na ekranie Android Auto. Projekt nie zastępuje firmware samochodu ani systemowego launchera Android Auto. Priorytety: czytelność w ruchu, bezpieczeństwo, wydajność, offline-first, prostota i estetyka. Docelowe środowisko testowe: Xiaomi 13T Pro / Android 16, Toyota Corolla E210 2019, AA Anything, Shizuku (opcjonalnie). Pierwsze testy tylko na postoju.

@@ -287,6 +287,11 @@ Zweryfikowano fotografie i licencje Ratusza Starego we Wrocławiu oraz renesanso
 
 [Dar Pomorza](../assets/wallpapers/scenes/gdynia-dar-pomorza/reference.json), [Wały Chrobrego](../assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json) i [spichrze Bydgoszczy](../assets/wallpapers/scenes/bydgoszcz-spichrze/reference.json): po dwa JSON z rzeczywistej fotografii, inwentaryzacji i planu kamery. **3 REF DONE, 6/6 pełnych odczytów i SHA-256 PASS** (commit [75002bfa](https://github.com/husk007/AA-launcher-/commit/75002bfaca85e740ebed0bd3b347bbfb94ec0c8b)). Zdjęcia nie są kopiowane; kadr mastera niezamrożony. **0 nowych PNG, 0 nowych wywołań imagegen**. Podtrzymano ograniczenia Hiellego/shared/Mazur; bez awansu BASE.
 
+
+### 2026-11-23T10:09:00Z — trzy kolejne REF z inwentaryzacją konkretnego kadru
+
+Nowe etapy `torun-ratusz:REF`, `lublin-brama-krakowska:REF`, `rzeszow-ratusz:REF` otrzymały 6 plików JSON ([Toruń](../assets/wallpapers/scenes/torun-ratusz/reference.json), [Lublin](../assets/wallpapers/scenes/lublin-brama-krakowska/reference.json), [Rzeszów](../assets/wallpapers/scenes/rzeszow-ratusz/reference.json)); ich pełny odczyt z commitu 5dc88a9232068f06e1e64eb59d747bbe756f1b57, SHA-256 i długości UTF-8 są udokumentowane w [raporcie](wallpapers/audit/2026-11-23/ref-batch-torun-lublin-rzeszow.json). Źródłowych zdjęć nie skopiowano, a generatora ilustracji nie użyto. Kamera mastera nie jest zamrożona: **to 3 REF DONE, nie 3 gotowe tapety**. Hiellego, shared PREVIEW i Mazury bez zmiany akceptacji; BASE 0/49, QA scen 0/49. Stan kolejki: **36 DONE / 11 REVIEW / 2 REWORK / 2 BLOCKED / 559 TODO**.
+
 <!-- PROGRESS:END -->
 
 ### 2026-11-23T00:01 — P0: cztery materiały atmosferyczne, dwa nowe kompozyty QA

@@ -93,27 +93,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpaper-20261123-1104-refs-torun-lublin-rzeszow-11",
-    "started_at": "2026-11-23T10:04:30Z",
-    "heartbeat_at": "2026-11-23T10:04:30Z",
-    "expires_at": "2026-11-23T12:04:30Z",
-    "task_ids": [
-      "torun-ratusz:REF",
-      "lublin-brama-krakowska:REF",
-      "rzeszow-ratusz:REF"
-    ],
-    "phase": "P0",
-    "plan": "Source-backed REF of Torun, Lublin, Rzeszow; full JSON readback before DONE. No imagegen and no claimed BASE."
-  },
-  "updated_on": "2026-11-23T10:04:30Z",
+  "active_run": null,
+  "updated_on": "2026-11-23T10:09:00Z",
   "status_counts": {
-    "DONE": 33,
+    "DONE": 36,
     "REVIEW": 11,
     "REWORK": 2,
     "TODO": 559,
     "BLOCKED": 2,
-    "IN_PROGRESS": 3
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -8251,27 +8239,67 @@
       "id": "torun-ratusz:REF",
       "scene_id": "torun-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/torun-ratusz/reference.json",
         "assets/wallpapers/scenes/torun-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/torun-ratusz/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/torun-ratusz/reference.json",
+          "bytes": 3201,
+          "sha256": "883c9dc77e5d9e4774b6430527f1cc10a0f1db73db745dbee543d3c6c1e8079b",
+          "git_blob_sha": "fe0085b5080d87413de1052557865c4878a0260a",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T10:09:00Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/torun-ratusz/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/torun-ratusz/camera.json",
+          "bytes": 2737,
+          "sha256": "5cc51e2a8341949f8442d6208ea6d9e7d7621f196c4a07738039531a2c182812",
+          "git_blob_sha": "f500450d5148ad0a62c37f4a48e49923fbfcfe60",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T10:09:00Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T10:09:00Z",
+        "reviewed_by": "source-image visual inspection + repository JSON readback",
+        "checks": [
+          {
+            "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Both REF files parsed and downloaded from pinned Git commit",
+            "result": "PASS"
+          },
+          {
+            "name": "SHA-256 from complete UTF-8 content and byte count recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Master camera pixels verified",
+            "result": "NOT_APPLICABLE_TO_REF; pending BASE"
+          }
+        ],
+        "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA. SHA256 implemented in isolated JS, checked against Python hashlib test vectors; no isolated Python read of remote file in this execution.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 167,
-      "lease": {
-        "run_id": "wallpaper-20261123-1104-refs-torun-lublin-rzeszow-11",
-        "started_at": "2026-11-23T10:04:30Z",
-        "heartbeat_at": "2026-11-23T10:04:30Z",
-        "expires_at": "2026-11-23T12:04:30Z"
-      },
       "attempts": 1,
-      "updated_at": "2026-11-23T10:04:30Z"
+      "updated_at": "2026-11-23T10:09:00Z"
     },
     {
       "id": "torun-ratusz:BASE",
@@ -8549,27 +8577,67 @@
       "id": "lublin-brama-krakowska:REF",
       "scene_id": "lublin-brama-krakowska",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/lublin-brama-krakowska/reference.json",
         "assets/wallpapers/scenes/lublin-brama-krakowska/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/lublin-brama-krakowska/reference.json",
+          "bytes": 3720,
+          "sha256": "eaa138e78748060615cf9897a71d468589f3f8c50ae145e63fa28100638374ad",
+          "git_blob_sha": "46f05d89099ecc39fcbaee586b6fbeef1622dc67",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T10:09:00Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/lublin-brama-krakowska/camera.json",
+          "bytes": 2927,
+          "sha256": "b493d3a5f57e91d717336e2d1f7208698beecb888d3d1202fd56467ec62d0ace",
+          "git_blob_sha": "9418e2a498c4a72f8c2657ec67f311b853afe79f",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T10:09:00Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T10:09:00Z",
+        "reviewed_by": "source-image visual inspection + repository JSON readback",
+        "checks": [
+          {
+            "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Both REF files parsed and downloaded from pinned Git commit",
+            "result": "PASS"
+          },
+          {
+            "name": "SHA-256 from complete UTF-8 content and byte count recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Master camera pixels verified",
+            "result": "NOT_APPLICABLE_TO_REF; pending BASE"
+          }
+        ],
+        "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA. SHA256 implemented in isolated JS, checked against Python hashlib test vectors; no isolated Python read of remote file in this execution.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 179,
-      "lease": {
-        "run_id": "wallpaper-20261123-1104-refs-torun-lublin-rzeszow-11",
-        "started_at": "2026-11-23T10:04:30Z",
-        "heartbeat_at": "2026-11-23T10:04:30Z",
-        "expires_at": "2026-11-23T12:04:30Z"
-      },
       "attempts": 1,
-      "updated_at": "2026-11-23T10:04:30Z"
+      "updated_at": "2026-11-23T10:09:00Z"
     },
     {
       "id": "lublin-brama-krakowska:BASE",
@@ -8847,27 +8915,67 @@
       "id": "rzeszow-ratusz:REF",
       "scene_id": "rzeszow-ratusz",
       "stage": "REF",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/scenes/rzeszow-ratusz/reference.json",
         "assets/wallpapers/scenes/rzeszow-ratusz/camera.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/rzeszow-ratusz/reference.json",
+          "bytes": 3500,
+          "sha256": "8b7d08572d8e15cea212a8fc073f1ddeec1ef5d0e58f971b400134fefaf12b32",
+          "git_blob_sha": "041cb9219f75d5f20d9dd0c49b57862573ceb7cf",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T10:09:00Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/rzeszow-ratusz/camera.json",
+          "bytes": 2697,
+          "sha256": "dad04f2c899b21a65aad1d3109a9b7f7a55a19a7d43c52fa34a5005ecfc8eb7f",
+          "git_blob_sha": "087890f025ac893b7beade1b8aad5d75dd8cfc3d",
+          "media_type": "application/json",
+          "verified_at": "2026-11-23T10:09:00Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-23T10:09:00Z",
+        "reviewed_by": "source-image visual inspection + repository JSON readback",
+        "checks": [
+          {
+            "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Both REF files parsed and downloaded from pinned Git commit",
+            "result": "PASS"
+          },
+          {
+            "name": "SHA-256 from complete UTF-8 content and byte count recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Master camera pixels verified",
+            "result": "NOT_APPLICABLE_TO_REF; pending BASE"
+          }
+        ],
+        "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA. SHA256 implemented in isolated JS, checked against Python hashlib test vectors; no isolated Python read of remote file in this execution.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
       ],
       "queue_order": 191,
-      "lease": {
-        "run_id": "wallpaper-20261123-1104-refs-torun-lublin-rzeszow-11",
-        "started_at": "2026-11-23T10:04:30Z",
-        "heartbeat_at": "2026-11-23T10:04:30Z",
-        "expires_at": "2026-11-23T12:04:30Z"
-      },
       "attempts": 1,
-      "updated_at": "2026-11-23T10:04:30Z"
+      "updated_at": "2026-11-23T10:09:00Z"
     },
     {
       "id": "rzeszow-ratusz:BASE",
@@ -19115,17 +19223,18 @@
     "complete_scene_qa": 0
   },
   "last_reference_batch": {
-    "at": "2026-11-23T09:03:41.687Z",
-    "source_commit": "75002bfaca85e740ebed0bd3b347bbfb94ec0c8b",
+    "at": "2026-11-23T10:09:00Z",
     "task_ids": [
-      "gdynia-dar-pomorza:REF",
-      "szczecin-waly-chrobrego:REF",
-      "bydgoszcz-spichrze:REF"
+      "torun-ratusz:REF",
+      "lublin-brama-krakowska:REF",
+      "rzeszow-ratusz:REF"
     ],
+    "source_commit": "5dc88a9232068f06e1e64eb59d747bbe756f1b57",
     "count": 3,
     "verified_json_files": 6,
+    "graphics_generated": 0,
     "binary_graphics_committed": 0,
     "new_generated_image_candidates": 0,
-    "notes": "Photo-backed REF only. Source/photos not copied. Pinned full UTF-8 readback and SHA-256 for 6 JSON. No QA of BASE or native binary scenes."
+    "notes": "Viewed authentic named landmarks; licensed Commons metadata and restrictions recorded. Six JSON files full remote readback, byte sizes and SHA256; no BASE approvals."
   }
 }
