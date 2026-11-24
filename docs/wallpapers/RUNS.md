@@ -586,3 +586,10 @@ P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local
 P0 shared fog: full connector-byte SHA-256 and native alpha scan of two sources; repeat gaps >=152/275 px, explicit tileable=false conflicts with horizontal-repeat contract. FOG_FAR/FOG_NEAR DONE -> REWORK. Two exact reduced samples, 4 sampled-fog scene composites, 2 baselines, 15/15 local file checks, one candidate PNG. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE.
 
 - [Raport](audit/2026-11-24/p0-shared-fog-repeat.md), local Python hashlib SHA-256 143e5ec319d65335ff7bc34a4236a2782e2dc53f86531ac6eac931dc8e2603ca (5068 bytes). [Fixture](../../assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png). New fog failure key and resumption condition in BACKLOG. Samples only; full native audit still outstanding. Lease released; no force.
+
+
+## 2026-11-24T12:05:09Z — wallpapers-20261124T1201Z-periodic-fog-repair
+
+P0 fog: two new native 1280x720 periodic candidate PNGs; boundary alpha delta 0 and median repeat gap 0 for both, 4 real BASE fixture composites at two offsets, 18/18 file checks. Visual weakness (regular ribbons, low intensity), keep both tasks REWORK; no production promotion. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.
+
+- [Raport](audit/2026-11-24/p0-native-periodic-fog-repair.md). [Far candidate](../../assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png), [near candidate](../../assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png). Source and candidate hashes, explicit procedural origin, local composition checks, failure key and next condition recorded. Lease released, no force.

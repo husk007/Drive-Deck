@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "DONE": 67,
-    "REWORK": 17,
+    "REWORK": 19,
     "BLOCKED": 0,
     "TODO": 523,
     "N_A": 0
@@ -94,24 +94,12 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T1201Z-periodic-fog-repair",
-    "started_at": "2026-11-24T12:01:02Z",
-    "heartbeat_at": "2026-11-24T12:01:02Z",
-    "expires_at": "2026-11-24T12:55:00Z",
-    "task_ids": [
-      "shared:FOG_FAR",
-      "shared:FOG_NEAR"
-    ],
-    "phase": "P0",
-    "purpose": "Native deterministic periodic repair of existing procedural fog style; two real BASE fixture composites; preserve originals"
-  },
-  "updated_on": "2026-11-24T12:01:02Z",
+  "active_run": null,
+  "updated_on": "2026-11-24T12:05:09Z",
   "status_counts": {
     "DONE": 67,
-    "REWORK": 17,
+    "REWORK": 19,
     "TODO": 523,
-    "IN_PROGRESS": 2,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -3329,7 +3317,7 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
@@ -3392,21 +3380,45 @@
         "repeat_gap_min_px": 152,
         "repeat_gap_peak_row_px": 163,
         "metadata_tileable": false,
-        "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
+        "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
+        "last_candidate_review": {
+          "at": "2026-11-24T12:05:09Z",
+          "artifact": {
+            "path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
+            "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
+            "bytes": 29201,
+            "sha256": "7c93b9247348a6916ad69c3c4ea575b7069c1cca320c275f4b5fe16a672baa07",
+            "git_blob_sha": "32c171bbd5962eb624beae7850d758d088bfc5c2",
+            "media_type": "image/png",
+            "width": 1280,
+            "height": 720,
+            "mode": "indexed8+tRNS",
+            "alpha_min": 0,
+            "alpha_max": 15,
+            "transparent_pixels": 641947,
+            "partial_alpha_pixels": 279653,
+            "candidate": true,
+            "production_ready": false,
+            "source_path": "assets/wallpapers/shared/fog_far.png",
+            "source_sha256": "c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030",
+            "source_commit": "338ad26eca4163278b06bd5ca975f9be29b901fe",
+            "observed_at": "2026-11-24T12:05:09Z",
+            "report": "docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
+          },
+          "seam_alpha_delta": 0,
+          "median_gap_px": 0,
+          "visual": "REWORK: regular ribbons, faint scene appearance; original production non-tileable file unchanged"
+        }
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
-        "2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
+        "2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
+        "2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
       ],
       "queue_order": 37,
-      "lease": {
-        "run_id": "wallpapers-20261124T1201Z-periodic-fog-repair",
-        "started_at": "2026-11-24T12:01:02Z",
-        "heartbeat_at": "2026-11-24T12:01:02Z",
-        "expires_at": "2026-11-24T12:55:00Z"
-      },
-      "updated_at": "2026-11-24T12:01:02Z",
+      "lease": null,
+      "updated_at": "2026-11-24T12:05:09Z",
       "attempts": 2,
       "qa_history": [
         {
@@ -3441,15 +3453,15 @@
           }
         }
       ],
-      "failure_key": "FOG_HORIZONTAL_REPEAT_CONTRACT_GAP",
-      "resume_condition": "New native horizontally repeatable fog master or explicit evidence-based contract change; actual adjacent repeat and two native scene composites. Preserve old asset as diagnostic.",
-      "last_failed_condition_checked_at": "2026-11-24T11:06:00Z"
+      "failure_key": "FOG_PERIODIC_STYLE_INTENSITY_REVIEW",
+      "resume_condition": "New visually reviewed native periodic fog master with less regular band structure and acceptable intensity on actual BASE and depth; retain zero boundary discontinuity, document local occlusion. Do not repeat identical periodic reconstruction.",
+      "last_failed_condition_checked_at": "2026-11-24T12:05:09Z"
     },
     {
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
@@ -3512,24 +3524,48 @@
         "repeat_gap_min_px": 275,
         "repeat_gap_peak_row_px": 276,
         "metadata_tileable": false,
-        "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
+        "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
+        "last_candidate_review": {
+          "at": "2026-11-24T12:05:09Z",
+          "artifact": {
+            "path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
+            "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
+            "bytes": 54067,
+            "sha256": "8dbaed97a8bcde960c9a28325bc599faff96449cff6baae5c85e409a20a147e8",
+            "git_blob_sha": "7a0883b799a83837bd1b0fe9a9dd30859077e939",
+            "media_type": "image/png",
+            "width": 1280,
+            "height": 720,
+            "mode": "indexed8+tRNS",
+            "alpha_min": 0,
+            "alpha_max": 23,
+            "transparent_pixels": 436097,
+            "partial_alpha_pixels": 485503,
+            "candidate": true,
+            "production_ready": false,
+            "source_path": "assets/wallpapers/shared/fog_near.png",
+            "source_sha256": "45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98",
+            "source_commit": "338ad26eca4163278b06bd5ca975f9be29b901fe",
+            "observed_at": "2026-11-24T12:05:09Z",
+            "report": "docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
+          },
+          "seam_alpha_delta": 0,
+          "median_gap_px": 0,
+          "visual": "REWORK: regular ribbons, faint scene appearance; original production non-tileable file unchanged"
+        }
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.",
         "2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank.",
-        "2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
+        "2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
+        "2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
       ],
       "attempts": 5,
-      "updated_at": "2026-11-24T12:01:02Z",
+      "updated_at": "2026-11-24T12:05:09Z",
       "queue_order": 38,
-      "lease": {
-        "run_id": "wallpapers-20261124T1201Z-periodic-fog-repair",
-        "started_at": "2026-11-24T12:01:02Z",
-        "heartbeat_at": "2026-11-24T12:01:02Z",
-        "expires_at": "2026-11-24T12:55:00Z"
-      },
+      "lease": null,
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
@@ -3563,9 +3599,9 @@
           }
         }
       ],
-      "failure_key": "FOG_HORIZONTAL_REPEAT_CONTRACT_GAP",
-      "resume_condition": "New native horizontally repeatable fog master or explicit evidence-based contract change; actual adjacent repeat and two native scene composites. Preserve old asset as diagnostic.",
-      "last_failed_condition_checked_at": "2026-11-24T11:06:00Z"
+      "failure_key": "FOG_PERIODIC_STYLE_INTENSITY_REVIEW",
+      "resume_condition": "New visually reviewed native periodic fog master with less regular band structure and acceptable intensity on actual BASE and depth; retain zero boundary discontinuity, document local occlusion. Do not repeat identical periodic reconstruction.",
+      "last_failed_condition_checked_at": "2026-11-24T12:05:09Z"
     },
     {
       "id": "shared:RAIN_FINE",
@@ -21901,59 +21937,87 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "run_id": "wallpapers-20261124T1101Z-fog-repeat-native",
-    "at": "2026-11-24T11:06:00Z",
-    "kind": "shared_fog_horizontal_repeat_contract_review",
+    "run_id": "wallpapers-20261124T1201Z-periodic-fog-repair",
+    "at": "2026-11-24T12:05:09Z",
+    "kind": "native_periodic_fog_repair_candidate",
     "task_ids": [
       "shared:FOG_FAR",
-      "shared:FOG_NEAR",
-      "shared:PREVIEW"
+      "shared:FOG_NEAR"
     ],
     "scene_ids": [
       "zyrardow-kosciol",
       "warszawa-pkin"
     ],
-    "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
-    "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
-    "artifact": {
-      "path": "assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
-      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
-      "bytes": 2100,
-      "sha256": "0cc69c7ff54f89342db2f93fd3ff69111fd073ae2bba0b435106b32c0b92d9a4",
-      "git_blob_sha": "ea85165c818e5a5f6f8efefdd2005bf187781337",
-      "media_type": "image/png",
-      "width": 160,
-      "height": 90,
-      "mode": "RGBA",
-      "alpha_min": 0,
-      "alpha_max": 36,
-      "transparent_pixels": 10204,
-      "partial_alpha_pixels": 4196,
-      "candidate": true,
-      "production_ready": false,
-      "review_status": "REVIEW",
-      "source_paths": [
-        "assets/wallpapers/shared/fog_far.png",
-        "assets/wallpapers/shared/fog_near.png"
-      ],
-      "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
-      "method": "Exact 80x45 RGBA pixel-center samples, horizontally duplicated; far top near bottom; diagnostic only, not native fog master",
-      "observed_at": "2026-11-24T11:06:00Z",
-      "report": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
-    },
-    "source_full_connector_sha256_matches": 2,
-    "source_full_local_hashlib_matches": 0,
-    "source_sample_rgba_hashlib_matches": 2,
-    "source_base_local_hashlib_matches": 6,
-    "source_min_repeat_gap_px": {
-      "fog_far": 152,
-      "fog_near": 275
-    },
+    "source_commit": "338ad26eca4163278b06bd5ca975f9be29b901fe",
+    "report_path": "docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md",
+    "artifacts": [
+      {
+        "path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
+        "bytes": 29201,
+        "sha256": "7c93b9247348a6916ad69c3c4ea575b7069c1cca320c275f4b5fe16a672baa07",
+        "git_blob_sha": "32c171bbd5962eb624beae7850d758d088bfc5c2",
+        "media_type": "image/png",
+        "width": 1280,
+        "height": 720,
+        "mode": "indexed8+tRNS",
+        "alpha_min": 0,
+        "alpha_max": 15,
+        "transparent_pixels": 641947,
+        "partial_alpha_pixels": 279653,
+        "candidate": true,
+        "production_ready": false,
+        "source_path": "assets/wallpapers/shared/fog_far.png",
+        "source_sha256": "c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030",
+        "source_commit": "338ad26eca4163278b06bd5ca975f9be29b901fe",
+        "observed_at": "2026-11-24T12:05:09Z",
+        "report": "docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
+      },
+      {
+        "path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
+        "bytes": 54067,
+        "sha256": "8dbaed97a8bcde960c9a28325bc599faff96449cff6baae5c85e409a20a147e8",
+        "git_blob_sha": "7a0883b799a83837bd1b0fe9a9dd30859077e939",
+        "media_type": "image/png",
+        "width": 1280,
+        "height": 720,
+        "mode": "indexed8+tRNS",
+        "alpha_min": 0,
+        "alpha_max": 23,
+        "transparent_pixels": 436097,
+        "partial_alpha_pixels": 485503,
+        "candidate": true,
+        "production_ready": false,
+        "source_path": "assets/wallpapers/shared/fog_near.png",
+        "source_sha256": "45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98",
+        "source_commit": "338ad26eca4163278b06bd5ca975f9be29b901fe",
+        "observed_at": "2026-11-24T12:05:09Z",
+        "report": "docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
+      }
+    ],
+    "method": "New native procedural periodic reconstruction of existing procedural fog; measured row-mean alpha every 8 pixels from complete connector-decoded originals, linear vertical interpolation and 8 cyclic smoothstep knots for vertical displacement and density; no imagegen, no source pixel identity claimed. Indexed palette intentional from original procedural style; real alpha. Sub filter + fixed Huffman compression.",
+    "source_base_hashlib_matches": 6,
+    "local_file_checks_pass": 18,
     "local_composites": 4,
     "local_baselines": 2,
-    "local_file_checks_pass": 15,
+    "repeat_strips": 2,
+    "native_seam_max_alpha_delta": [
+      0,
+      0
+    ],
+    "native_seam_median_gap_px": [
+      0,
+      0
+    ],
+    "native_edge_active_rows": [
+      225,
+      360
+    ],
     "far_leaks_opaque": 0,
-    "production_ready": false
+    "local_lossless_optimization_saved_bytes": 52139,
+    "production_ready": false,
+    "visual_review": "Continuous horizontal repeat and zero edge step; faint and conspicuously ribbon-like especially at 5x visibility, not approved. BASE fixtures rejected, no local DEPTH."
   },
-  "last_run_note": "P0 shared fog: full connector-byte SHA-256 and native alpha scan of two sources; repeat gaps >=152/275 px, explicit tileable=false conflicts with horizontal-repeat contract. FOG_FAR/FOG_NEAR DONE -> REWORK. Two exact reduced samples, 4 sampled-fog scene composites, 2 baselines, 15/15 local file checks, one candidate PNG. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE."
+  "last_run_note": "P0 fog: two new native 1280x720 periodic candidate PNGs; boundary alpha delta 0 and median repeat gap 0 for both, 4 real BASE fixture composites at two offsets, 18/18 file checks. Visual weakness (regular ribbons, low intensity), keep both tasks REWORK; no production promotion. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0."
 }

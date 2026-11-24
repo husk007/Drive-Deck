@@ -255,6 +255,9 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 **Aktualizacja 2026-11-23.** Dodano 14 brakujących podglądów P0. [Śniardwy v2](../assets/wallpapers/candidates/region-mazury-v2/base_manifest.json) mają osobne plany terenu, wodę, maskę i trzciny nad taflą. BASE Mazur jest w REVIEW. **66 DONE, 11 REVIEW, 3 REWORK, 1 BLOCKED, 529 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.
 
 <!-- PROGRESS:START -->
+**Kontrola 2026-11-24T12:05:09Z:** P0 fog: two new native 1280x720 periodic candidate PNGs; boundary alpha delta 0 and median repeat gap 0 for both, 4 real BASE fixture composites at two offsets, 18/18 file checks. Visual weakness (regular ribbons, low intensity), keep both tasks REWORK; no production promotion. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0. [Raport](wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md).
+
+
 **Kontrola 2026-11-24T10:05:00Z:** P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. [Raport](wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md).
 
 **Kontrola 2026-11-24T08:12:00Z:** P0: Krakow and Gdansk BASE REVIEW -> REWORK against exact selected photographs; six native PNGs tested losslessly (4147123 -> 4135234 bytes), three local composites, one exposed-water candidate PNG published. No new production BASE or DONE; 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations. [Raport](wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md).
@@ -264,7 +267,7 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 
 
-Stan bieżący 2026-11-24T08:12:00Z: **69 DONE · 1 REVIEW · 17 REWORK · 523 TODO**. REF **49/49**, zaakceptowane BASE **0/49**, QA **0/49**. P0: Krakow and Gdansk BASE REVIEW -> REWORK against exact selected photographs; six native PNGs tested losslessly (4147123 -> 4135234 bytes), three local composites, one exposed-water candidate PNG published. No new production BASE or DONE; 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations.
+Stan bieżący 2026-11-24T12:05:09Z: **67 DONE · 1 REVIEW · 19 REWORK · 523 TODO**. REF **49/49**, zaakceptowane BASE **0/49**, QA **0/49**. P0 fog: two new native 1280x720 periodic candidate PNGs; boundary alpha delta 0 and median repeat gap 0 for both, 4 real BASE fixture composites at two offsets, 18/18 file checks. Visual weakness (regular ribbons, low intensity), keep both tasks REWORK; no production promotion. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.
 
 [Raport](wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md).
 
