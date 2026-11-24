@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 67,
-    "REWORK": 19,
+    "REWORK": 17,
     "BLOCKED": 0,
     "TODO": 523,
     "N_A": 0
@@ -94,12 +94,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-24T11:06:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261124T1201Z-periodic-fog-repair",
+    "started_at": "2026-11-24T12:01:02Z",
+    "heartbeat_at": "2026-11-24T12:01:02Z",
+    "expires_at": "2026-11-24T12:55:00Z",
+    "task_ids": [
+      "shared:FOG_FAR",
+      "shared:FOG_NEAR"
+    ],
+    "phase": "P0",
+    "purpose": "Native deterministic periodic repair of existing procedural fog style; two real BASE fixture composites; preserve originals"
+  },
+  "updated_on": "2026-11-24T12:01:02Z",
   "status_counts": {
     "DONE": 67,
-    "REWORK": 19,
+    "REWORK": 17,
     "TODO": 523,
+    "IN_PROGRESS": 2,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -3317,7 +3329,7 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
@@ -3388,9 +3400,14 @@
         "2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
       ],
       "queue_order": 37,
-      "lease": null,
-      "updated_at": "2026-11-24T11:06:00Z",
-      "attempts": 1,
+      "lease": {
+        "run_id": "wallpapers-20261124T1201Z-periodic-fog-repair",
+        "started_at": "2026-11-24T12:01:02Z",
+        "heartbeat_at": "2026-11-24T12:01:02Z",
+        "expires_at": "2026-11-24T12:55:00Z"
+      },
+      "updated_at": "2026-11-24T12:01:02Z",
+      "attempts": 2,
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
@@ -3432,7 +3449,7 @@
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
@@ -3504,10 +3521,15 @@
         "2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank.",
         "2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
       ],
-      "attempts": 4,
-      "updated_at": "2026-11-24T11:06:00Z",
+      "attempts": 5,
+      "updated_at": "2026-11-24T12:01:02Z",
       "queue_order": 38,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261124T1201Z-periodic-fog-repair",
+        "started_at": "2026-11-24T12:01:02Z",
+        "heartbeat_at": "2026-11-24T12:01:02Z",
+        "expires_at": "2026-11-24T12:55:00Z"
+      },
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
