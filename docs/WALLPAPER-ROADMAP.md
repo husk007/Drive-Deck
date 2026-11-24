@@ -265,6 +265,8 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 **Aktualizacja 2026-11-23.** Dodano 14 brakujących podglądów P0. [Śniardwy v2](../assets/wallpapers/candidates/region-mazury-v2/base_manifest.json) mają osobne plany terenu, wodę, maskę i trzciny nad taflą. BASE Mazur jest w REVIEW. **66 DONE, 11 REVIEW, 3 REWORK, 1 BLOCKED, 529 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.
 
 <!-- PROGRESS:START -->
+**Kontrola 2026-11-24T18:06:00Z:** P0 lunar alpha: 905933 core pixels alpha 248–254 -> 255, 71 detached pixels removed, zero RGB change; 4 actual BASE fixture composites, 21789 foreground test pixels, zero leakage, 15 local check_file PASS. One binary candidate mask and tested exporter published; full readback of PNG via Python hashlib. Visual difference <=4/255, no production promotion. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0. [Raport](wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md).
+
 **Kontrola 2026-11-24T12:05:09Z:** P0 fog: two new native 1280x720 periodic candidate PNGs; boundary alpha delta 0 and median repeat gap 0 for both, 4 real BASE fixture composites at two offsets, 18/18 file checks. Visual weakness (regular ribbons, low intensity), keep both tasks REWORK; no production promotion. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0. [Raport](wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md).
 
 

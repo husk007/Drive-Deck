@@ -642,3 +642,9 @@ P0 leaf atlas: 32/32 native cells nonempty and clear gutters; 22 contain disconn
 - [Raport](audit/2026-11-24/p0-leaf-atlas-topology.md). [Candidate](../../assets/wallpapers/candidates/shared-leaf-topology-v1/leaf-cell7-largest-component-fixture.png). Native original full source SHA-256 in connector, transferred cell RGBA SHA-256 matches Python. Original preserved; no runtime promotion, no full repo audit. Lease released; no force. Post-publish verification pending.
 
 - Post-publication readback aaa2900927b46e0049d68d2ff164f8f51fb68464: final PNG full-byte SHA-256 matches Python hashlib (2178 B); BACKLOG 610 records, no active lease. No production promotion.
+
+## 2026-11-24T18:06:00Z — wallpapers-20261124T1801Z-solar-halo
+
+P0 lunar alpha: 905933 core pixels alpha 248–254 -> 255, 71 detached pixels removed, zero RGB change; 4 actual BASE fixture composites, 21789 foreground test pixels, zero leakage, 15 local check_file PASS. One binary candidate mask and tested exporter published; full readback of PNG via Python hashlib. Visual difference <=4/255, no production promotion. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.
+
+- [Report](audit/2026-11-24/p0-lunar-alpha-core.md), [candidate](../../assets/wallpapers/candidates/shared-moon-alpha-v1/moon-detached-alpha-mask-fixture.png), [exporter](../../scripts/wallpapers/export_moon_alpha_fixture.py). Assets commit 8ccc1dd1a66fee7ef85509b97ccba89d78513d87; 506-byte PNG read back in full, Python hashlib SHA-256 e39b4159dc23cf02ebd243ce0dbfb39e845ccc1becd7d01d4afa6337939b4da6; exact text readback for report and exporter. Solar full-byte access unavailable, switched to recovered moon source. Existing moon DONE and shared PREVIEW REVIEW / QA TODO unchanged. Failure key SHARED_NATIVE_FULL_BYTES_UNAVAILABLE; do not repeat without new input. No runtime promotion, no complete audit or app test. Lease released, no force.

@@ -94,25 +94,15 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T1801Z-solar-halo",
-    "started_at": "2026-11-24T18:01:00Z",
-    "heartbeat_at": "2026-11-24T18:01:00Z",
-    "expires_at": "2026-11-24T18:55:00Z",
-    "task_ids": [
-      "shared:MOON_DISC",
-      "shared:PREVIEW"
-    ],
-    "purpose": "Solar disc and halo full bytes unavailable (empty base64 and binary UTF-8 rejection); switch to independent real recovered Moon disc alpha/registration QA and actual BASE fixture composites"
-  },
-  "updated_on": "2026-11-24T18:01:00Z",
+  "active_run": null,
+  "updated_on": "2026-11-24T18:06:00Z",
   "status_counts": {
-    "REVIEW": 1,
-    "IN_PROGRESS": 0,
     "DONE": 62,
+    "REVIEW": 1,
     "REWORK": 27,
-    "BLOCKED": 0,
     "TODO": 520,
+    "BLOCKED": 0,
+    "IN_PROGRESS": 0,
     "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -2856,10 +2846,11 @@
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
-        "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona."
+        "Wygenerowany kandydat. Sprawdzono format i obecność kanału alfa. Pełna kontrola kompozycji, krawędzi i dopasowania nieukończona.",
+        "2026-11-24T18:06:00Z: original native moon alpha measured, core 248..254, 71 detached alpha=1 pixels. Local candidate core opacity 255, zero RGB changes, visual difference <=4/255. Existing DONE unchanged; diagnostic candidate not promoted. docs/wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md"
       ],
       "attempts": 2,
-      "updated_at": "2026-11-22T00:11:25.551Z",
+      "updated_at": "2026-11-24T18:06:00Z",
       "queue_order": 30
     },
     {
@@ -4393,6 +4384,30 @@
           "method": "Boolean fully opaque foreground intersection with transformed nonzero moon alpha; two 104x104 crops from native scene compositions; not runtime depth",
           "observed_at": "2026-11-24T10:05:00Z",
           "report": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md"
+        },
+        {
+          "path": "assets/wallpapers/candidates/shared-moon-alpha-v1/moon-detached-alpha-mask-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8ccc1dd1a66fee7ef85509b97ccba89d78513d87/assets/wallpapers/candidates/shared-moon-alpha-v1/moon-detached-alpha-mask-fixture.png",
+          "bytes": 506,
+          "sha256": "e39b4159dc23cf02ebd243ce0dbfb39e845ccc1becd7d01d4afa6337939b4da6",
+          "git_blob_sha": "7839a0757aeac07ee27fdfd8757592a41fccd0c5",
+          "media_type": "image/png",
+          "width": 1254,
+          "height": 1254,
+          "mode": "indexed1+tRNS; binary diagnostic mask",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "opaque_pixels": 71,
+          "candidate": true,
+          "production_ready": false,
+          "review_status": "REVIEW",
+          "source": "assets/wallpapers/shared/moon_disc.png",
+          "source_sha256": "206a69835f82a5551754756d1c8e0784e0c7470f7e96ee9eb1ddbea18cd6099e",
+          "verified_at": "2026-11-24T18:06:00Z",
+          "verified_commit": "8ccc1dd1a66fee7ef85509b97ccba89d78513d87",
+          "remote_bytes_sha256_verified": true,
+          "verification": "Full post-publication remote bytes decoded in Python; byte equality and hashlib SHA-256 match 506-byte local PNG",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md"
         }
       ],
       "qa": {
@@ -4518,14 +4533,15 @@
         "2026-11-24T03:00:32Z: Recovered expired lease; inspected 20 real shared metadata records; fixed cirrus string compositing crash and thumbnail repeat stride, added explicit declarations/native edge metrics and 10 helper regression tests. No real PNG run; REVIEW, not DONE.",
         "2026-11-24T09:08:00Z: P0 partial splash atlas native-cell transport; 32-cell alpha check, 3 exact cells, 2 actual scene fixture composites; new PNG only candidate. docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md",
         "2026-11-24T10:05:00Z: P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md",
-        "2026-11-24T11:06:00Z: P0 shared fog: full connector-byte SHA-256 and native alpha scan of two sources; repeat gaps >=152/275 px, explicit tileable=false conflicts with horizontal-repeat contract. FOG_FAR/FOG_NEAR DONE -> REWORK. Two exact reduced samples, 4 sampled-fog scene composites, 2 baselines, 15/15 local file checks, one candidate PNG. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
+        "2026-11-24T11:06:00Z: P0 shared fog: full connector-byte SHA-256 and native alpha scan of two sources; repeat gaps >=152/275 px, explicit tileable=false conflicts with horizontal-repeat contract. FOG_FAR/FOG_NEAR DONE -> REWORK. Two exact reduced samples, 4 sampled-fog scene composites, 2 baselines, 15/15 local file checks, one candidate PNG. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
+        "2026-11-24T18:06:00Z: 4 actual BASE moon alpha fixture compositions, 21789 opaque foreground test pixels, zero changes under opaque foreground, source and output checks; no full shared QA. docs/wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md"
       ],
       "queue_order": 45,
       "attempts": 10,
-      "updated_at": "2026-11-24T11:06:00Z",
+      "updated_at": "2026-11-24T18:06:00Z",
       "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
-      "resume_condition": "Corrected shared weather dependencies and full native checkout/runner/all required shared source PNGs plus scene master; actual full shared PREVIEW and semantic QA.",
-      "last_failed_condition_checked_at": "2026-11-24T11:06:00Z",
+      "resume_condition": "Restore full native source/master access or runner; no further solar retries without changed access, no near-invisible lunar alpha variations without new material need. Prioritize actual corrected artistic BASE.",
+      "last_failed_condition_checked_at": "2026-11-24T18:06:00Z",
       "lease": null
     },
     {
@@ -22395,67 +22411,81 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "run_id": "wallpapers-20261124T1601Z-rain-repeat",
-    "at": "2026-11-24T16:15:00Z",
-    "kind": "shared_rain_repeat_contract_and_crop_trials",
+    "id": "wallpapers-20261124T1801Z-solar-halo",
+    "run_id": "wallpapers-20261124T1801Z-solar-halo",
     "task_ids": [
-      "shared:RAIN_FINE",
-      "shared:RAIN_HEAVY"
+      "shared:MOON_DISC",
+      "shared:PREVIEW"
     ],
-    "source_commit": "2b61a0ad8babf70d71414ebb66ef9943fbdfeae7",
-    "published_commit": "ea73792c1479fbd0630774d737d7d2ec18c6a63e",
-    "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-rain-repeat.md",
-    "report_sha256_local": "85f2aef03e684e8e5d7e86417c888864ee7df3ecb1d143f60ed11db16d272e11",
-    "report_bytes_local": 5292,
+    "kind": "lunar_alpha_core_and_detached_mask",
+    "status": "REVIEW",
+    "candidate_only": true,
+    "production_ready": false,
+    "source_commit": "80867d44a59e61ff4809748e475f047b3f08c1f5",
+    "published_commit": "8ccc1dd1a66fee7ef85509b97ccba89d78513d87",
+    "source_paths": [
+      "assets/wallpapers/shared/moon_disc.png"
+    ],
+    "repo_path": "assets/wallpapers/candidates/shared-moon-alpha-v1/moon-detached-alpha-mask-fixture.png",
     "artifacts": [
       {
-        "path": "assets/wallpapers/candidates/shared-rain-repeat-v1/rain-vertical-seam-native-patches-fixture.png",
-        "bytes": 3571,
-        "sha256": "6df3646e6ef61787c1f3972febef91e19f90f744d9ac1751d7c9270e8e7f8e8a",
-        "width": 96,
-        "height": 64,
-        "blob": "1c9f71091d268402b1d837f79a55ca054741fbf9",
+        "path": "assets/wallpapers/candidates/shared-moon-alpha-v1/moon-detached-alpha-mask-fixture.png",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8ccc1dd1a66fee7ef85509b97ccba89d78513d87/assets/wallpapers/candidates/shared-moon-alpha-v1/moon-detached-alpha-mask-fixture.png",
+        "bytes": 506,
+        "sha256": "e39b4159dc23cf02ebd243ce0dbfb39e845ccc1becd7d01d4afa6337939b4da6",
+        "git_blob_sha": "7839a0757aeac07ee27fdfd8757592a41fccd0c5",
+        "media_type": "image/png",
+        "width": 1254,
+        "height": 1254,
+        "mode": "indexed1+tRNS; binary diagnostic mask",
         "alpha_min": 0,
         "alpha_max": 255,
-        "media_type": "image/png",
+        "opaque_pixels": 71,
         "candidate": true,
         "production_ready": false,
-        "verified_at": "2026-11-24T16:15:00Z",
-        "verification": "Python hashlib on final local PNG; independent SHA-256 of complete post-publication repository bytes matches",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-rain-repeat-v1/rain-vertical-seam-native-patches-fixture.png",
-        "verified_commit": "ea73792c1479fbd0630774d737d7d2ec18c6a63e",
-        "remote_bytes_sha256_verified": true
-      },
-      {
-        "path": "assets/wallpapers/candidates/shared-rain-repeat-v1/rain_heavy-repair2-patch-fixture.png",
-        "bytes": 2169,
-        "sha256": "db4a94fd768153ed4c687c42e705060fdc7f0848be1f99513e4376544ae9dc1c",
-        "width": 48,
-        "height": 32,
-        "blob": "13599bbc578ed69693ef4e0ba089dcf69f43f158",
-        "alpha_min": 0,
-        "alpha_max": 255,
-        "media_type": "image/png",
-        "candidate": true,
-        "production_ready": false,
-        "verified_at": "2026-11-24T16:15:00Z",
-        "verification": "Python hashlib on final local PNG; independent SHA-256 of complete post-publication repository bytes matches",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-rain-repeat-v1/rain_heavy-repair2-patch-fixture.png",
-        "verified_commit": "ea73792c1479fbd0630774d737d7d2ec18c6a63e",
-        "remote_bytes_sha256_verified": true
+        "review_status": "REVIEW",
+        "source": "assets/wallpapers/shared/moon_disc.png",
+        "source_sha256": "206a69835f82a5551754756d1c8e0784e0c7470f7e96ee9eb1ddbea18cd6099e",
+        "verified_at": "2026-11-24T18:06:00Z",
+        "verified_commit": "8ccc1dd1a66fee7ef85509b97ccba89d78513d87",
+        "remote_bytes_sha256_verified": true,
+        "verification": "Full post-publication remote bytes decoded in Python; byte equality and hashlib SHA-256 match 506-byte local PNG",
+        "report": "docs/wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md"
       }
     ],
-    "full_source_connector_sha256_matches": 2,
-    "full_native_python_export": false,
-    "exact_source_crops": 5,
-    "local_composites": 10,
-    "local_check_file_pass": 25,
-    "new_png": 2,
+    "report": "docs/wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md",
+    "report_bytes_local": 3799,
+    "report_sha256_local": "71b8d248838bd1c31bc92c5ff9e7f07fd8137f6c6d2fd4be9f1d424bbc4bc300",
+    "exporter": "scripts/wallpapers/export_moon_alpha_fixture.py",
+    "exporter_bytes_local": 1939,
+    "exporter_sha256_local": "77d531dad3c9cbd84a31350737e296cdf422d4626ea98799c874fe81fa5ae1de",
+    "core_pixels": 905933,
+    "core_alpha_original": [
+      248,
+      254
+    ],
+    "core_alpha_candidate": 255,
+    "detached_pixels": 71,
+    "changed_rgb_pixels": 0,
+    "local_composites": 4,
+    "local_file_checks_pass": 15,
+    "opaque_foreground_test_pixels": 21789,
+    "opaque_foreground_leaks": 0,
+    "corrected_full_png_local_only": {
+      "bytes": 1563887,
+      "sha256": "fef847671b1b321a4ef69cd49747cb6dbee68236fe359551f3aa81fa7728f568"
+    },
+    "core_mask_local_only": {
+      "bytes": 4637,
+      "sha256": "5a203de2f6d690cddbf0bccb52f957396535e9f6de7d09088708790bce7576c1"
+    },
     "new_done": 0,
     "generations_used": 0,
     "generations_rejected": 0,
-    "production_ready": false,
-    "full_audit_executed": false
+    "full_audit_executed": false,
+    "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
+    "resume_condition": "Restore full native source/master access or runner; no further solar retries without changed access, no near-invisible lunar alpha variations without new material need. Prioritize actual corrected artistic BASE.",
+    "created_at": "2026-11-24T18:06:00Z"
   },
-  "last_run_note": "2026-11-24T16:15:00Z: rain repeat contract mismatch, RAIN_FINE/RAIN_HEAVY REWORK; two diagnostic PNGs, report and exporter full readback SHA-256 match. 63 DONE, 1 REVIEW, 26 REWORK, 520 TODO."
+  "last_run_note": "2026-11-24T18:06:00Z: lunar alpha correction local only, one exact binary candidate published and full hashlib readback confirmed; no new DONE; 62 DONE, 1 REVIEW, 27 REWORK, 520 TODO."
 }
