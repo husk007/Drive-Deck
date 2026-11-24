@@ -260,6 +260,9 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 ## 9. Bieżący postęp
 
+**2026-11-24 21:05Z — P0 shared preflight:** 20/20 metadata SHA-256 declarations match BACKLOG, 18/20 lengths declared, 64 atlas cell rectangles valid; 13/20 shared sources DONE, 7 REWORK. New read-only preflight checked 2 exact local PNG+JSON pairs, 8 regression assertions PASS; strict native export gate correctly fails. No new PNG, generation or DONE; REF 49/49, BASE 0/49, full scene QA 0/49; 62 DONE, 1 REVIEW, 27 REWORK, 520 TODO. [Report](wallpapers/audit/2026-11-24/p0-shared-contract-preflight.md).
+
+
 **Aktualizacja 2026-11-24.** P0: Tatry, Bieszczady, Roztocze independent BASE review -> REWORK. 3 actual candidate sheets and 3 exact photos viewed; 8/10 layer streams available, 4 native Roztocze layers decoded, zero overlap/bottom gaps, 2190 magenta-heuristic pixels. Crop transfer rejected; no new PNG or DONE. 65 DONE / 1 REVIEW / 24 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49. [Raport](wallpapers/audit/2026-11-24/p0-regional-independent-review.md).
 
 **Aktualizacja 2026-11-24.** Dodano kandydatów BASE dla Bałtyku (4 PNG), Kaszub (3 PNG) i Jury (3 PNG). Obejrzano złożenia na jasnym i ciemnym niebie. Trzy etapy BASE mają status REVIEW. **69 DONE, 12 REVIEW, 6 REWORK, 523 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.

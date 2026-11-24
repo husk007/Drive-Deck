@@ -657,3 +657,10 @@ P0 lunar alpha: 905933 core pixels alpha 248–254 -> 255, 71 detached pixels re
 - [Report](audit/2026-11-24/p0-native-source-recovery.md), [utility](../../scripts/wallpapers/recover_native_inputs.py). Script published 6fa6e284c223b98337c2b3ccc7c9d8a08d0186da; report f543f219f176ac7f758a2b3173746ad3a534a85e; complete text readback matched.
 - SHARED_NATIVE_FULL_BYTES_UNAVAILABLE: Do not rescan the same eight archives or retry unchanged binary transfer. Resume on new original archives, working binary checkout/transfer or changed source manifest, and repaired shared prerequisites. Keep actual artistic BASE corrections prioritized; no new crowns on rejected roots. Missing locally 18 shared originals and 5 Hiellego inputs; Hiellego artistic planting discrepancy still REWORK. No ROOT/CROWN generation.
 - 610 records: DONE 62, REVIEW 1, REWORK 27, TODO 520; accepted BASE 0/49 and full scene QA 0/49; shared PREVIEW REVIEW, QA TODO. IN_PROGRESS; scheduler remains enabled. Release lease in final BACKLOG update.
+
+
+## 2026-11-24T21:05:23Z — wallpapers-20261124T2101Z-shared-contract-index
+
+- P0 shared:PREVIEW / shared:QA: new input preflight; 2026-11-24 21:05Z — P0 shared preflight: 20/20 metadata SHA-256 declarations match BACKLOG, 18/20 lengths declared, 64 atlas cell rectangles valid; 13/20 shared sources DONE, 7 REWORK. New read-only preflight checked 2 exact local PNG+JSON pairs, 8 regression assertions PASS; strict native export gate correctly fails. No new PNG, generation or DONE; REF 49/49, BASE 0/49, full scene QA 0/49; 62 DONE, 1 REVIEW, 27 REWORK, 520 TODO.
+- [Report](audit/2026-11-24/p0-shared-contract-preflight.md), [script](../../scripts/wallpapers/preflight_shared_inputs.py). Script 6075 B, report 4274 B, exact complete text readbacks; local Python hashlib hashes recorded in CANDIDATES. No new PNG or full audit, no app test.
+- SHARED_NATIVE_FULL_BYTES_UNAVAILABLE and SHARED_STRICT_EXPORT_REQUIRES_20_DONE; do not repeat unchanged transfer; resume on working binary access and repair seven source defects. No root/crown generation. Lease released, scheduler stays enabled; no force.

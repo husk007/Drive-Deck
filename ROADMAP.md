@@ -56,6 +56,9 @@ Kontrola 2026-11-23T13:10Z: fotograficzne REF Kielce, Radom i Częstochowa DONE;
 
 ## Aktualny priorytet — M0 i poprawa pilota równolegle (22 listopada 2026)
 
+**2026-11-24 21:05Z — P0 shared preflight:** 20/20 metadata SHA-256 declarations match BACKLOG, 18/20 lengths declared, 64 atlas cell rectangles valid; 13/20 shared sources DONE, 7 REWORK. New read-only preflight checked 2 exact local PNG+JSON pairs, 8 regression assertions PASS; strict native export gate correctly fails. No new PNG, generation or DONE; REF 49/49, BASE 0/49, full scene QA 0/49; 62 DONE, 1 REVIEW, 27 REWORK, 520 TODO. [Report](docs/wallpapers/audit/2026-11-24/p0-shared-contract-preflight.md).
+
+
 **Postęp 2026-11-23:** REF Sopot (`sopot-molo`), Elbląg (`elblag-brama-targowa`) i Kalisz (`kalisz-ratusz`) zapisane i odczytane w 6 plikach JSON. **48 DONE / 610**, pozostałe 11 REVIEW, 2 REWORK, 2 BLOCKED, 547 TODO; BASE **0/49**, pełne QA **0/49**. Brak nowych PNG/generacji, brak działającego renderera. Szczegóły: [raport partii](docs/wallpapers/audit/2026-11-23/ref-batch-sopot-elblag-kalisz.json). Historyczne wpisy pozostawione poniżej.
 
 Rozpoczynamy **M0: sprawdzenie CI/APK i prosty odtwarzacz PNG z manifestem**, równolegle z poprawą pierwszej sceny. Uruchomienie kodu nie czeka na ukończenie 49 scen. Niniejszy dokument określa plan i kryteria odbioru; nie potwierdza kompilacji APK, uruchomienia aplikacji ani wydajności renderera.
