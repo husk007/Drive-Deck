@@ -94,24 +94,12 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T0100Z-alternate-base-review",
-    "started_at": "2026-11-24T01:00:05Z",
-    "heartbeat_at": "2026-11-24T01:00:05Z",
-    "expires_at": "2026-11-24T01:55:00Z",
-    "task_ids": [
-      "zyrardow-kosciol:BASE",
-      "region-mazury:BASE"
-    ],
-    "phase": "P0",
-    "purpose": "Review existing alternate BASE candidate composites and identify concrete semantic blockers; no new generation without transferable full sources."
-  },
+  "active_run": null,
   "updated_on": "2026-11-24T01:00:05Z",
   "status_counts": {
     "DONE": 69,
-    "REWORK": 3,
+    "REWORK": 5,
     "TODO": 526,
-    "IN_PROGRESS": 2,
     "REVIEW": 10
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -2118,7 +2106,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -2207,11 +2195,13 @@
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału."
+        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
+        "2026-11-24: independent visual review of actual repository candidate and documented reference confirms semantic defects; REWORK, not production. The candidate facade is much wider relative to its height; central gable is triangular instead of stepped and green copper spires are dark grey. The documented 2024 forecourt has vegetation, fountain and multi-head lamps; the candidate depicts a bare paved square with different adjoining wings. The 2011 photograph also shows vegetation and lamps. Evidence: docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json"
       ],
       "queue_order": 14,
       "updated_at": "2026-11-22T22:41:32Z",
-      "run_id": "wallpapers-20261124T0100Z-alternate-base-review"
+      "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
+      "resume_condition": "Use the documented frontal view; correct silhouette and spire proportions, stepped gable and forecourt inventory; inspect the new native master and actual layer composition before DEPTH."
     },
     {
       "id": "zyrardow-kosciol:DEPTH",
@@ -17911,7 +17901,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -18062,12 +18052,14 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-11-23 generated one new native real-image candidate; source remains local attachment, not a repo PNG. Full independent water/vegetation separation, correct material alpha and remote readback required.",
-        "Kandydat v2 z osobną wodą, maską wody i trzcinami nad taflą zapisany w repozytorium. Brzegi kępek i część roślin na piasku wymagają wydzielenia."
+        "Kandydat v2 z osobną wodą, maską wody i trzcinami nad taflą zapisany w repozytorium. Brzegi kępek i część roślin na piasku wymagają wydzielenia.",
+        "2026-11-24: independent visual review of actual repository candidate and documented reference confirms semantic defects; REWORK, not production. The selected reference looks down on an irregular shoreline; the candidate is a low beach-level view with an almost straight near shore and an uninterrupted tree belt. The lower-left reeds-off composite and the isolated water PNG visibly retain reed-shaped ghosts at both edges; the isolated terrain_near PNG contains reed roots and stalks baked into sand. The existing mask represents only exposed water. It must not be reused as a complete water footprint after changing the reeds without a matching vegetation occlusion mask. Evidence: docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json"
       ],
       "queue_order": 504,
       "updated_at": "2026-11-23T22:08:20Z",
       "attempts": 2,
-      "run_id": "wallpapers-20261124T0100Z-alternate-base-review"
+      "failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
+      "resume_condition": "Approve a reference-consistent camera first; then clean the independent water and ground under vegetation, retain matched complete water footprint and vegetation occlusion, and inspect reeds-on/off composites at native size."
     },
     {
       "id": "region-mazury:DEPTH",
@@ -21167,5 +21159,5 @@
     "production_ready": false,
     "report_path": "docs/wallpapers/audit/2026-11-24/p0-native-base-gate.json"
   },
-  "last_run_note": "2026-11-24: six local synthetic regression tests PASS for exact verified three-layer BASE composition, integrated into shared QA preview tool, workflow artifact-only; original GitHub runner still 0 steps. Shared PREVIEW stays REVIEW; no PNG or status DONE newly promoted."
+  "last_run_note": "P0 alternate BASE visual review: church and Mazury REVIEW -> REWORK. Six existing repo images and three reference photos reviewed; zero new PNG/generations. docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json"
 }

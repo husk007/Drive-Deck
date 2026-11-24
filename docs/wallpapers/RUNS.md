@@ -507,3 +507,10 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - Sześć testów lokalnych na syntetycznych PNG przechodzi (6/6). Świadomie nie są dowodem działania dla rzeczywistych 20 shared. Zmieniono `build_shared_native_qa.py`, aby używał fizycznego złożenia trzech warstw BASE, nie tylko spłaszczonego mastera. Workflow udostępnia diagnostykę jako artifact, nie publikuje samodzielnie do main.
 - Wcześniejszy job 137461318742: failure, zero kroków; przyczyna nadal niewiadoma. Nie odtwarzano bez nowych wejść. Hiellego BASE/DEPTH/TRUNKS nadal REWORK; bez nowych koron. `shared:PREVIEW` pozostaje REVIEW, `shared:QA` TODO.
 - W tej sesji bez pełnego lokalnego checkoutu nie wykonano narzędziowego audytu wszystkich realnych PNG, nie utworzono kompozytu produkcyjnego i nie zbudowano APK. PNG 0; imagegen 0/0; BASE 0/49; pełne QA scen 0/49. Raport: `docs/wallpapers/audit/2026-11-24/p0-native-base-gate.json`.
+
+
+## 2026-11-24T01:00:05Z — P0, ocena alternatywnych BASE
+
+- `zyrardow-kosciol:BASE`, `region-mazury:BASE`: REVIEW → REWORK po obejrzeniu istniejących repozytoryjnych kompozytów oraz udokumentowanych fotoreferencji. Oceniono też trzy izolowane PNG Mazur; woda zawiera ślady trzcin, a piasek nasady. Dla kościoła przybliżona relacja rozstawu wież do wysokości fasady 0,46 w kandydacie wobec 0,22–0,23 na zdjęciach (ocena wizualna, nie kalibracja kamery).
+- Zapisano dwa nowe failure_key i warunki wznowienia. Hiellego i shared PREVIEW bez zmian. Brak lokalnego checkoutu (DNS GitHub), brak pełnego audit_assets.py i hashlib dla obrazów; nie zmieniano PNG. 0 nowych kompozytów/generacji, 0 zaakceptowanych BASE, 0 pełnych QA. 69 DONE / 10 REVIEW / 5 REWORK / 526 TODO; 610 rekordów. Dzierżawa zwolniona, bez P2.
+- Raport: [p0-alternate-base-review.json](audit/2026-11-24/p0-alternate-base-review.json). SHA-256 lokalnego raportu (Python hashlib): ce493e15b2e9283e4e3b79318a9a248904924497f5a02f1a70c31ee1e5699569; zdalny readback do weryfikacji po publikacji.
