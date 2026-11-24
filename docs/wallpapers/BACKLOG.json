@@ -36,10 +36,10 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 7,
-    "IN_PROGRESS": 4,
+    "REVIEW": 9,
+    "IN_PROGRESS": 0,
     "DONE": 69,
-    "REWORK": 4,
+    "REWORK": 6,
     "BLOCKED": 0,
     "TODO": 526,
     "N_A": 0
@@ -94,32 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T0401Z-hiellego-source-evidence",
-    "started_at": "2026-11-24T04:02:00Z",
-    "heartbeat_at": "2026-11-24T04:05:00Z",
-    "expires_at": "2026-11-24T04:55:00Z",
-    "task_ids": [
-      "zyrardow-hiellego:BASE",
-      "warszawa-pkin:BASE",
-      "krakow-sukiennice:BASE",
-      "gdansk-zuraw:BASE"
-    ],
-    "previous_statuses": {
-      "zyrardow-hiellego:BASE": "REWORK",
-      "warszawa-pkin:BASE": "REVIEW",
-      "krakow-sukiennice:BASE": "REVIEW",
-      "gdansk-zuraw:BASE": "REVIEW"
-    },
-    "base_head": "72337c27a607a3cf9c272b463dc6c7f8aecb6261"
-  },
-  "updated_on": "2026-11-24T04:05:00Z",
+  "active_run": null,
+  "updated_on": "2026-11-24T04:08:00Z",
   "status_counts": {
     "DONE": 69,
-    "IN_PROGRESS": 4,
-    "REWORK": 4,
+    "REWORK": 6,
     "TODO": 526,
-    "REVIEW": 7
+    "REVIEW": 9
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -687,7 +668,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -942,7 +923,12 @@
           "Right-side planted tree row from selected photo missing in candidate BASE; reverse MWFC viewpoint must not be mixed"
         ],
         "review_path": "assets/wallpapers/scenes/zyrardow-hiellego/planting_review.json",
-        "resumption_condition": "New selected viewpoint or corrected BASE preview with true image pixels and planting/occluder composite available for visual QA"
+        "resumption_condition": "New selected viewpoint or corrected BASE preview with true image pixels and planting/occluder composite available for visual QA",
+        "latest_source_evidence": {
+          "at": "2026-11-24T04:08:00Z",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json",
+          "production_approved": false
+        }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -953,25 +939,14 @@
         "Rekonstrukcja z ponownie otwartych trzech PNG: 0 różnic RGBA względem base_reference i 0 różnic na czarnym, białym oraz niebieskim tle. Brak nakładania i nieprzydzielonych widocznych pikseli.",
         "Pięć PNG odczytano w całości z opublikowanego commitu f367c26d0b65fcd4e19f2a0a1404ec560cc7b2e7; rozmiary i SHA-256 zgodne. Geometria BASE zamrożona. Następny etap: DEPTH; pełne QA sceny nadal TODO.",
         "2026-11-22T22:29:49.935088+00:00: Audit reopened production acceptance; orientation confirmed, equipment and planting inventory under review. See docs/wallpapers/AUDIT-2026-11-22.md",
-        "2026-11-23T16:15:00Z: visual photo-vs-base comparison identified confirmed equipment and planting mismatch; BASE changed REVIEW -> REWORK, existing technical registration remains fixture-only. See assets/wallpapers/scenes/zyrardow-hiellego/planting_review.json."
+        "2026-11-23T16:15:00Z: visual photo-vs-base comparison identified confirmed equipment and planting mismatch; BASE changed REVIEW -> REWORK, existing technical registration remains fixture-only. See assets/wallpapers/scenes/zyrardow-hiellego/planting_review.json.",
+        "2026-11-24T04:08:00Z: inspected additional historical NID photo and another same-direction street photo; support right-side planted trees, do not establish repeated left planter row in chosen frame. Library illustration has alpha 10..253, not a valid replacement. No corrected master, no new roots or crowns. docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json"
       ],
       "attempts": 4,
-      "updated_at": "2026-11-24T04:02:00Z",
+      "updated_at": "2026-11-24T04:08:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": {
-        "run_id": "wallpapers-20261124T0401Z-hiellego-source-evidence",
-        "started_at": "2026-11-24T04:02:00Z",
-        "heartbeat_at": "2026-11-24T04:02:00Z",
-        "expires_at": "2026-11-24T04:55:00Z",
-        "task_ids": [
-          "zyrardow-hiellego:BASE"
-        ],
-        "previous_statuses": {
-          "zyrardow-hiellego:BASE": "REWORK"
-        },
-        "base_head": "72337c27a607a3cf9c272b463dc6c7f8aecb6261"
-      },
+      "lease": null,
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -4274,7 +4249,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -4383,6 +4358,13 @@
           "path": "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/base_manifest.json",
           "geometry_registration": "Exact RGBA recomposition on a single native master",
           "published_at": "2026-11-22T22:41:32Z"
+        },
+        "recovered_fixture_review": {
+          "at": "2026-11-24T04:08:00Z",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json",
+          "technical": "PASS 3 candidate files only",
+          "status": "REWORK",
+          "production_approved": false
         }
       },
       "notes": [
@@ -4390,15 +4372,15 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Ucięty czubek iglicy; trzeba oddalić kadr z bezpiecznym marginesem. Krawędzie alfa wymagają kontroli.",
-        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału."
+        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
+        "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Brak basenu/fontanny z wybranego kadru Parku Swietokrzyskiego; iglica nie jest ucieta w tym kandydacie, ale margines 13 px jest maly. Sasiednia zabudowa do porownania. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval."
       ],
       "attempts": 1,
-      "updated_at": "2026-11-22T22:41:32Z",
+      "updated_at": "2026-11-24T04:08:00Z",
       "queue_order": 48,
-      "lease": {
-        "run_id": "wallpapers-20261124T0401Z-hiellego-source-evidence",
-        "expires_at": "2026-11-24T04:55:00Z"
-      }
+      "lease": null,
+      "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
+      "resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes."
     },
     {
       "id": "warszawa-pkin:DEPTH",
@@ -4706,7 +4688,7 @@
       "id": "krakow-sukiennice:BASE",
       "scene_id": "krakow-sukiennice",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "krakow-sukiennice:REF"
       ],
@@ -4789,20 +4771,25 @@
           "path": "assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice/base_manifest.json",
           "geometry_registration": "Exact RGBA recomposition on a single native master",
           "published_at": "2026-11-22T22:41:32Z"
+        },
+        "recovered_fixture_review": {
+          "at": "2026-11-24T04:08:00Z",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json",
+          "technical": "PASS 3 candidate files only",
+          "status": "REVIEW",
+          "production_approved": false
         }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału."
+        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
+        "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Rozpoznawalne Sukiennice, bez ostatecznego porownania wybranego kadru, naroznikow i attyki; obejrzano uzupelniajace zdjecie zachodniej elewacji. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval."
       ],
       "queue_order": 60,
-      "updated_at": "2026-11-22T22:41:32Z",
-      "lease": {
-        "run_id": "wallpapers-20261124T0401Z-hiellego-source-evidence",
-        "expires_at": "2026-11-24T04:55:00Z"
-      }
+      "updated_at": "2026-11-24T04:08:00Z",
+      "lease": null
     },
     {
       "id": "krakow-sukiennice:DEPTH",
@@ -5110,7 +5097,7 @@
       "id": "gdansk-zuraw:BASE",
       "scene_id": "gdansk-zuraw",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "gdansk-zuraw:REF"
       ],
@@ -5193,20 +5180,25 @@
           "path": "assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw/base_manifest.json",
           "geometry_registration": "Exact RGBA recomposition on a single native master",
           "published_at": "2026-11-22T22:41:32Z"
+        },
+        "recovered_fixture_review": {
+          "at": "2026-11-24T04:08:00Z",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json",
+          "technical": "PASS 3 candidate files only",
+          "status": "REVIEW",
+          "production_approved": false
         }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału."
+        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
+        "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Rozpoznawalny Zuraw, osobny pas wody i nabrzeze; brak potwierdzenia sasiedniej pierzei i dokladnego kadru z wybranej fotografii. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval."
       ],
       "queue_order": 72,
-      "updated_at": "2026-11-22T22:41:32Z",
-      "lease": {
-        "run_id": "wallpapers-20261124T0401Z-hiellego-source-evidence",
-        "expires_at": "2026-11-24T04:55:00Z"
-      }
+      "updated_at": "2026-11-24T04:08:00Z",
+      "lease": null
     },
     {
       "id": "gdansk-zuraw:DEPTH",
@@ -21205,5 +21197,5 @@
     "production_ready": false,
     "report_path": "docs/wallpapers/audit/2026-11-24/p0-native-base-gate.json"
   },
-  "last_run_note": "P0 shared metadata and repeat gate repaired; 10 local helper tests PASS; actual 20-source preview not produced, review remains."
+  "last_run_note": "P0 recovered archive, nine real candidate layers audited and six local native contrast fixtures; Warsaw BASE REWORK, Krakow and Gdansk REVIEW, Hiellego REWORK. No production PNG or DONE."
 }

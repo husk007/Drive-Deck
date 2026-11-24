@@ -520,3 +520,9 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 
 - P0 shared PREVIEW: odtworzono wygasłą dzierżawę, przejrzano 20 rzeczywistych metadanych. Naprawiono błąd tekstowego compositing cirrus, błędny krok powielania miniatur i pomiar krawędzi w skali miniatury. 10/10 lokalnych testów pomocniczych PASS (wycinki metadanych i syntetyczne fixtures). Brak pełnych PNG/checkoutu, audytu PNG i kompozytów, więc shared PREVIEW REVIEW, QA TODO. 69 DONE, 10 REVIEW, 5 REWORK, 526 TODO; 610 rekordów, BASE 0/49, pełne QA 0/49, PNG/generacje 0.
 - Raport: [p0-shared-metadata-repeat-gate.json](audit/2026-11-24/p0-shared-metadata-repeat-gate.json). Brak force; dzierżawa zwolniona w końcowym commicie.
+
+## 2026-11-24T04:08Z — P0, odzyskane warstwy i kompozyty testowe
+
+**Kontrola 2026-11-24T04:08Z:** P0: odzyskano archiwum P0, sprawdzono 9 rzeczywistych warstw RGBA (audit_assets.check_file 9/9) i zlozono 6 lokalnych natywnych kompozytow na tlach testowych. Warszawa BASE REWORK (brak basenu fontanny), Krakow i Gdansk REVIEW, Hiellego REWORK po dodatkowej kontroli referencji. 69 DONE, 9 REVIEW, 6 REWORK, 526 TODO / 610; REF 49/49, BASE 0/49, QA 0/49. PNG produkcyjne/generacje 0. [Raport](docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json).
+
+- Archiwalne bajty: hashlib, 9/9 zgodnych z manifestami i aktualnymi identyfikatorami Git; 2 duze zdalne PNG niedostepne. Bez pelnego audytu produkcyjnego i oryginalnych masterow. 6 PNG lokalnie, 1 miniatura JPG w dokumentacji. Dzierzawa zwolniona; shared PREVIEW bez zmiany.
