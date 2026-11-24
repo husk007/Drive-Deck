@@ -1,0 +1,20 @@
+# P0 — fog style refinement v2
+
+2026-11-24T14:08:00Z; source HEAD `a0521672553fc13771f4fae0c74ad2ef075d5050`; candidate only, no runtime promotion.
+
+## Inputs and method
+Deterministic procedural refinement of measured native row profiles previously used for v1: blend 3 vertically displaced profiles with 5 cyclic knot fields, broaden, shift down, increase opacity. Same 1280x720 native dimensions and straight palette alpha. Not exact source-pixel preservation, not Imagegen; no realistic art claim. Six native 1672×941 BASE source layers recovered from archived fixtures, Python hashlib SHA-256 matched current BACKLOG. Two native v1 candidates matched recorded SHA-256. Original measured profiles reused, not original full fog PNG bytes. Hiellego correction still requires new art and local planting evidence; no crowns generated. No P2.
+
+## Native PNG outputs
+- shared:FOG_FAR: [fog_far](https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png), 147028 B, SHA-256 `ecb476b5de0c01ca441a6a78cb8411bbbf4d6d00aa032dfc2461b10e66627181` (Python hashlib), 1280×720, alpha 0..45, 536560 transparent pixels; mean alpha 2.497 → 7.118, seam delta 0, max interior delta 2. Master assets/wallpapers/shared/fog_far.png; v1 assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png SHA-256 7c93b9247348a6916ad69c3c4ea575b7069c1cca320c275f4b5fe16a672baa07.
+- shared:FOG_NEAR: [fog_near](https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png), 259819 B, SHA-256 `94710f44a97c3828424c85a2e4015bd0974d10006be1a4769599c69f592920e1` (Python hashlib), 1280×720, alpha 0..91, 354400 transparent pixels; mean alpha 4.046 → 16.744, seam delta 0, max interior delta 4. Master assets/wallpapers/shared/fog_near.png; v1 assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png SHA-256 8dbaed97a8bcde960c9a28325bc599faff96449cff6baae5c85e409a20a147e8.
+
+## Composition and QA
+Four new native v2 composites at offsets 0 and 640, plus two v1 comparison composites; two native 2× repeat strips. Solid diagnostic sky, actual terrain_far → far fog → architecture → terrain_near → near fog. Rejected BASEs are fixtures, not approved local depth. Opaque test pixels 618935 (church), 605573 (Warsaw), zero far-fog leakage at all tested offsets. Mean absolute RGB difference from clear: church 2.352 (v1) → 8.873 (v2), Warsaw 2.067 → 7.686. 20/20 local check_file checks using extracted repository audit_assets.py function, not full audit. Lossless optimize trial on local copies; no replacement of runtime files. No animation test.
+
+Visual: Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime.
+
+## Disposition
+Both fog records remain REWORK. Do not regenerate this procedural profile again without new evidence. Resume with an artistic natural-fog source/texture (or approved distinct style reference) and full-byte access, compose both depths against actual BASE with local occluders, compare at dashboard scale. Horizontal seam and intensity weakness are no longer the only blockers. Shared PREVIEW REVIEW and QA TODO. Full checkout unavailable (DNS), full original master audit not performed. Local diagnostic package contains sources, full composite PNGs, scripts, metrics and candidate PNGs; repo contains two native candidate PNGs and metadata. Publication binary readback must be verified separately before claiming final-byte verification. 
+
+P0 fog v2: 2 native procedural candidates, 4 new v2 BASE fixture composites plus 2 v1 comparisons; mean alpha 2.50→7.12 and 4.05→16.74, zero horizontal edge alpha delta, zero far-fog leakage on opaque material-order test. 20/20 local file checks; visible improvement but cloud-like bands remain, both REWORK. 65 DONE / 1 REVIEW / 21 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.

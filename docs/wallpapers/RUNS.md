@@ -600,3 +600,10 @@ P0 fog: two new native 1280x720 periodic candidate PNGs; boundary alpha delta 0 
 P0: SNOW_FALL/HAIL original overlays fail atlas contract (missing cell metadata); both DONE -> REWORK. 928/666 native connected components, 8+6 exact isolated sprites exported as two candidate PNGs with cell metadata, 4 actual BASE composites, 19,284 covered back-particle pixels, 0 leaks, 24/24 local file checks. Distinction remains weak at screen scale. 65 DONE / 1 REVIEW / 21 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.
 
 - [Raport](audit/2026-11-24/p0-precipitation-atlas-extraction.md). Two candidate PNGs and cell metadata in assets/wallpapers/candidates/shared-precipitation-atlas-v1. No production promotion. Lease released, no force.
+
+
+## 2026-11-24T14:08:00Z — wallpapers-20261124T1400Z-fog-style-refinement
+
+P0 fog v2: 2 native procedural candidates, 4 new v2 BASE fixture composites plus 2 v1 comparisons; mean alpha 2.50→7.12 and 4.05→16.74, zero horizontal edge alpha delta, zero far-fog leakage on opaque material-order test. 20/20 local file checks; visible improvement but cloud-like bands remain, both REWORK. 65 DONE / 1 REVIEW / 21 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.
+
+- [Raport](audit/2026-11-24/p0-fog-style-refinement.md). Do not regenerate this procedural profile again without new evidence. Resume with an artistic natural-fog source/texture (or approved distinct style reference) and full-byte access, compose both depths against actual BASE with local occluders, compare at dashboard scale. Horizontal seam and intensity weakness are no longer the only blockers. No production promotion. Lease released in final commit; no force.
