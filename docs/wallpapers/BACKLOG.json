@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 6,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 0,
     "DONE": 69,
-    "REWORK": 9,
+    "REWORK": 12,
     "BLOCKED": 0,
     "TODO": 523,
     "N_A": 0
@@ -94,24 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T0601Z-urban-fixture-qa",
-    "started_at": "2026-11-24T06:01:00Z",
-    "heartbeat_at": "2026-11-24T06:01:00Z",
-    "expires_at": "2026-11-24T06:55:00Z",
-    "task_ids": [
-      "wroclaw-ratusz:BASE",
-      "poznan-ratusz:BASE",
-      "lodz-manufaktura:BASE"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-11-24",
   "status_counts": {
     "DONE": 69,
-    "REWORK": 9,
+    "REWORK": 12,
     "TODO": 523,
-    "REVIEW": 6,
-    "IN_PROGRESS": 3
+    "REVIEW": 6
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -5536,7 +5525,7 @@
       "id": "wroclaw-ratusz:BASE",
       "scene_id": "wroclaw-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "wroclaw-ratusz:REF"
       ],
@@ -5619,29 +5608,39 @@
           "path": "assets/wallpapers/candidates/field-batch-v1/wroclaw-ratusz/base_manifest.json",
           "geometry_registration": "Exact RGBA recomposition on a single native master",
           "published_at": "2026-11-22T22:41:32Z"
+        },
+        "urban_native_review": {
+          "status": "REWORK",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md",
+          "reviewed_at": "2026-11-24T06:12:00Z",
+          "source_master_sha256": "4792047ae09a85783604876bcd2177a0affe27f1a86d45b26e1b084d3138eafd",
+          "master_available": false,
+          "local_native_layers_checked": 3,
+          "local_layer_audit": "PASS check_file excerpt only; archive hashes match BACKLOG",
+          "remote_sha256_verified_layers": 2,
+          "remote_architecture_binary_unavailable": true,
+          "visual_review": "More frontal east elevation and narrower visible south side in selected Fred Romero photo; candidate exaggerates side length and broad pale Gothic portal. Native top margin 18 px.",
+          "architecture_top_margin_px": 18,
+          "architecture_partial_alpha_pixels": 6150,
+          "overlap_pixels": 0,
+          "uncovered_bottom_100": 0,
+          "local_native_diagnostic_outputs": 3,
+          "production_acceptance": false
         }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału."
+        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
+        "2026-11-24T06:12:00Z: More frontal east elevation and narrower visible south side in selected Fred Romero photo; candidate exaggerates side length and broad pale Gothic portal. Native top margin 18 px. Match selected viewpoint, stepped gable, window and portal geometry; obtain new native master and actual layer composite. Report: docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md. Local fixture diagnostics only, no runtime promotion."
       ],
       "queue_order": 84,
-      "updated_at": "2026-11-24T06:01:00Z",
-      "lease": {
-        "run_id": "wallpapers-20261124T0601Z-urban-fixture-qa",
-        "started_at": "2026-11-24T06:01:00Z",
-        "heartbeat_at": "2026-11-24T06:01:00Z",
-        "expires_at": "2026-11-24T06:55:00Z",
-        "task_ids": [
-          "wroclaw-ratusz:BASE",
-          "poznan-ratusz:BASE",
-          "lodz-manufaktura:BASE"
-        ],
-        "previous_status": "REVIEW"
-      },
-      "attempts": 1
+      "updated_at": "2026-11-24T06:12:00Z",
+      "lease": null,
+      "attempts": 1,
+      "failure_key": "WROCLAW_EAST_GABLE_AND_CAMERA",
+      "resume_condition": "Match selected viewpoint, stepped gable, window and portal geometry; obtain new native master and actual layer composite."
     },
     {
       "id": "wroclaw-ratusz:DEPTH",
@@ -5968,7 +5967,7 @@
       "id": "poznan-ratusz:BASE",
       "scene_id": "poznan-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "poznan-ratusz:REF"
       ],
@@ -6051,29 +6050,39 @@
           "path": "assets/wallpapers/candidates/field-batch-v1/poznan-ratusz/base_manifest.json",
           "geometry_registration": "Exact RGBA recomposition on a single native master",
           "published_at": "2026-11-22T22:41:32Z"
+        },
+        "urban_native_review": {
+          "status": "REWORK",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md",
+          "reviewed_at": "2026-11-24T06:12:00Z",
+          "source_master_sha256": "ecaa4499f3c8e11e739448a05b8f27cf78830ad9da7674a653525c08af9c7992",
+          "master_available": false,
+          "local_native_layers_checked": 3,
+          "local_layer_audit": "PASS check_file excerpt only; archive hashes match BACKLOG",
+          "remote_sha256_verified_layers": 2,
+          "remote_architecture_binary_unavailable": true,
+          "visual_review": "A.Savin selected photo has visible left side, distinct smaller central turret, narrower upper arcades, entry staircase. Candidate symmetrical/frontal, turret and staircase missing. Native top margin 11 px.",
+          "architecture_top_margin_px": 11,
+          "architecture_partial_alpha_pixels": 5567,
+          "overlap_pixels": 0,
+          "uncovered_bottom_100": 0,
+          "local_native_diagnostic_outputs": 3,
+          "production_acceptance": false
         }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału."
+        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
+        "2026-11-24T06:12:00Z: A.Savin selected photo has visible left side, distinct smaller central turret, narrower upper arcades, entry staircase. Candidate symmetrical/frontal, turret and staircase missing. Native top margin 11 px. Match selected viewpoint, loggia spacing/counts, turret, stairs and tower margin; obtain master and actual layer composite. Report: docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md. Local fixture diagnostics only, no runtime promotion."
       ],
       "queue_order": 96,
-      "updated_at": "2026-11-24T06:01:00Z",
-      "lease": {
-        "run_id": "wallpapers-20261124T0601Z-urban-fixture-qa",
-        "started_at": "2026-11-24T06:01:00Z",
-        "heartbeat_at": "2026-11-24T06:01:00Z",
-        "expires_at": "2026-11-24T06:55:00Z",
-        "task_ids": [
-          "wroclaw-ratusz:BASE",
-          "poznan-ratusz:BASE",
-          "lodz-manufaktura:BASE"
-        ],
-        "previous_status": "REVIEW"
-      },
-      "attempts": 1
+      "updated_at": "2026-11-24T06:12:00Z",
+      "lease": null,
+      "attempts": 1,
+      "failure_key": "POZNAN_LOGGIA_TURRET_STAIRS_CAMERA",
+      "resume_condition": "Match selected viewpoint, loggia spacing/counts, turret, stairs and tower margin; obtain master and actual layer composite."
     },
     {
       "id": "poznan-ratusz:DEPTH",
@@ -6397,7 +6406,7 @@
       "id": "lodz-manufaktura:BASE",
       "scene_id": "lodz-manufaktura",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "lodz-manufaktura:REF"
       ],
@@ -6480,29 +6489,39 @@
           "path": "assets/wallpapers/candidates/field-batch-v1/lodz-manufaktura/base_manifest.json",
           "geometry_registration": "Exact RGBA recomposition on a single native master",
           "published_at": "2026-11-22T22:41:32Z"
+        },
+        "urban_native_review": {
+          "status": "REWORK",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md",
+          "reviewed_at": "2026-11-24T06:12:00Z",
+          "source_master_sha256": "525399eb9799b8e3a6c2650f0e19e45873bbb6b0837031a110a53372d66dae1d",
+          "master_available": false,
+          "local_native_layers_checked": 3,
+          "local_layer_audit": "PASS check_file excerpt only; archive hashes match BACKLOG",
+          "remote_sha256_verified_layers": 2,
+          "remote_architecture_binary_unavailable": true,
+          "visual_review": "Selected Michal Wezowski photo has water channel, rails and large right brick building, replaced in candidate by dry square and different frontage. Lamps remain in architecture, not emission. Top edge left crop intentional.",
+          "architecture_top_margin_px": 0,
+          "architecture_partial_alpha_pixels": 2733,
+          "overlap_pixels": 0,
+          "uncovered_bottom_100": 0,
+          "local_native_diagnostic_outputs": 3,
+          "production_acceptance": false
         }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału."
+        "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
+        "2026-11-24T06:12:00Z: Selected Michal Wezowski photo has water channel, rails and large right brick building, replaced in candidate by dry square and different frontage. Lamps remain in architecture, not emission. Top edge left crop intentional. Use selected water-channel perspective, actual rails and right building; separate water from dry pavement and recompose. Report: docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md. Local fixture diagnostics only, no runtime promotion."
       ],
       "queue_order": 108,
-      "updated_at": "2026-11-24T06:01:00Z",
-      "lease": {
-        "run_id": "wallpapers-20261124T0601Z-urban-fixture-qa",
-        "started_at": "2026-11-24T06:01:00Z",
-        "heartbeat_at": "2026-11-24T06:01:00Z",
-        "expires_at": "2026-11-24T06:55:00Z",
-        "task_ids": [
-          "wroclaw-ratusz:BASE",
-          "poznan-ratusz:BASE",
-          "lodz-manufaktura:BASE"
-        ],
-        "previous_status": "REVIEW"
-      },
-      "attempts": 1
+      "updated_at": "2026-11-24T06:12:00Z",
+      "lease": null,
+      "attempts": 1,
+      "failure_key": "LODZ_FINISHING_BUILDING_WATER_INVENTORY",
+      "resume_condition": "Use selected water-channel perspective, actual rails and right building; separate water from dry pavement and recompose."
     },
     {
       "id": "lodz-manufaktura:DEPTH",
@@ -21587,5 +21606,5 @@
     "production_ready": false,
     "report_path": "docs/wallpapers/audit/2026-11-24/p0-native-base-gate.json"
   },
-  "last_run_note": "2026-11-24T05:04:31.197Z: P0 independent regional QA: 10 real PNG decoded, 3 BASE REWORK; no new PNG or DONE. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md"
+  "last_run_note": "2026-11-24T06:12:00Z: P0 3 urban BASE reviews -> REWORK; 9 local source PNG audit checks PASS; 6 remote SHA256; 9 local QA fixtures; 0 new DONE/production PNG. docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md"
 }

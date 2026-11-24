@@ -544,3 +544,12 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - region-kaszuby:BASE KASZUBY_VIEW_AND_BANK_OWNERSHIP: Niska kamera i uproszczona zatoka zamiast wysokiego punktu widokowego; zielony fragment brzegu w wodzie, cztery skoki >=8 px, max 20 px.
 - region-jura:BASE JURA_CASTLE_FRAME_AND_ROCK_OWNERSHIP: Zblizenie ruin zamiast szerokiej panoramy; fragmenty ostancow w architekturze i wielokatne granice muru/skaly.
 - Report: [p0-regional-native-review.md](audit/2026-11-24/p0-regional-native-review.md), local Python hashlib SHA-256: 76e2a4b1a1379ba87ee1c1ac06b6aba7ddaf9bd9a9530ba976817f652893d215 (4964 bytes). Existing PNG untouched; no runtime promotion. Lease released.
+
+
+## 2026-11-24T06:12:00Z — wallpapers-20261124T0601Z-urban-fixture-qa
+
+**Kontrola 2026-11-24T06:12:00Z:** P0 — Wroclaw, Poznan, Lodz: 3 BASE REVIEW -> REWORK po porownaniu rzeczywistych kompozytow i 3 wybranych fotografii. 9 zrodlowych PNG: 9/9 lokalnych kontroli check_file PASS, 6/9 pelnych zdalnych SHA-256; 6 kompozytow i 3 mapy rol lokalnie (nie runtime). 69 DONE, 6 REVIEW, 12 REWORK, 523 TODO / 610; REF 49/49, BASE 0/49, QA 0/49. 0 nowych produkcyjnych PNG/generacji/DONE.
+
+- wroclaw-ratusz:BASE / WROCLAW_EAST_GABLE_AND_CAMERA; poznan-ratusz:BASE / POZNAN_LOGGIA_TURRET_STAIRS_CAMERA; lodz-manufaktura:BASE / LODZ_FINISHING_BUILDING_WATER_INVENTORY. Przyczyny i warunki wznowienia w BACKLOG.
+- Archiwalne warstwy: Python hashlib i Git blob zgodne z BACKLOG. 6 warstw terenu odczytanych zdalnie i zweryfikowanych SHA-256 JS; 3 architektury nie zwracaja bajtow. Brak oryginalnych masterow. Nie uznano pelnego audytu ani produkcyjnego PREVIEW.
+- [Raport](audit/2026-11-24/p0-urban-native-review.md), lokalny hashlib SHA-256 c01ddc1a6c1cce406806579ab7da075bcfb495c5ea470d8095001fe90f1f6e01 (4594 bytes). Lokalna paczka QA zawiera 9 diagnostyk, bez publikowania ich jako runtime. Dzierzawa zwolniona, bez force. Harmonogram pozostaje aktywny.
