@@ -36,8 +36,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "REVIEW": 0,
+    "IN_PROGRESS": 1,
     "DONE": 69,
     "REWORK": 17,
     "BLOCKED": 0,
@@ -94,13 +94,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261124T0903Z-shared-native-transport",
+    "started_at": "2026-11-24T09:03:00Z",
+    "heartbeat_at": "2026-11-24T09:03:00Z",
+    "expires_at": "2026-11-24T09:55:00Z",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "phase": "P0",
+    "plan": "Recover full native shared bytes using reversible byte transport, verify SHA-256 and compose actual layers with labelled existing scene fixture; no promotion if required inputs missing."
+  },
   "updated_on": "2026-11-24",
   "status_counts": {
     "DONE": 69,
     "REWORK": 17,
     "TODO": 523,
-    "REVIEW": 1
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3900,7 +3910,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4140,11 +4150,17 @@
         "2026-11-24T03:00:32Z: Recovered expired lease; inspected 20 real shared metadata records; fixed cirrus string compositing crash and thumbnail repeat stride, added explicit declarations/native edge metrics and 10 helper regression tests. No real PNG run; REVIEW, not DONE."
       ],
       "queue_order": 45,
-      "attempts": 7,
-      "updated_at": "2026-11-24T03:00:32Z",
+      "attempts": 8,
+      "updated_at": "2026-11-24T09:03:00Z",
       "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
       "resume_condition": "Uruchomiony checkout z kompletnymi 20 PNG i logami kroków; obecny job 137461318742 ma zero kroków, a log 404.",
-      "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z"
+      "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z",
+      "lease": {
+        "run_id": "wallpapers-20261124T0903Z-shared-native-transport",
+        "started_at": "2026-11-24T09:03:00Z",
+        "heartbeat_at": "2026-11-24T09:03:00Z",
+        "expires_at": "2026-11-24T09:55:00Z"
+      }
     },
     {
       "id": "shared:QA",
