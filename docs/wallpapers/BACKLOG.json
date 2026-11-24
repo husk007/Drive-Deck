@@ -36,8 +36,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 0,
-    "IN_PROGRESS": 1,
+    "REVIEW": 1,
+    "IN_PROGRESS": 0,
     "DONE": 69,
     "REWORK": 17,
     "BLOCKED": 0,
@@ -94,23 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T1000Z-exact-native-transport",
-    "started_at": "2026-11-24T10:00:10Z",
-    "heartbeat": "2026-11-24T10:00:10Z",
-    "expires_at": "2026-11-24T11:00:10Z",
-    "task_ids": [
-      "shared:PREVIEW"
-    ],
-    "previous_status": "REVIEW",
-    "scope": "Recover complete original PNG bytes using lossless transport; verify Python hashlib, optimize and render actual atlas/scene fixtures."
-  },
-  "updated_on": "2026-11-24",
+  "active_run": null,
+  "updated_on": "2026-11-24T10:05:00Z",
   "status_counts": {
-    "DONE": 69,
-    "REWORK": 17,
     "TODO": 523,
-    "IN_PROGRESS": 1
+    "REVIEW": 1,
+    "REWORK": 17,
+    "DONE": 69
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3910,7 +3900,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4110,6 +4100,32 @@
           "method": "exact native indexed8/tRNS samples; sparse alpha runs; Python RGBA export; no artistic modification",
           "observed_at": "2026-11-24T09:08:00Z",
           "report": "docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md"
+        },
+        {
+          "path": "assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
+          "bytes": 827,
+          "sha256": "4f063a5484ab2e99f2b895f8913032ce5d50b176e942da4fb4427f44d7c7ee69",
+          "git_blob_sha": "32638368a908f2395280bb3a146da275ec41e668",
+          "width": 208,
+          "height": 104,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "opaque_pixels": 4015,
+          "transparent_pixels": 17617,
+          "media_type": "image/png",
+          "candidate": true,
+          "production_ready": false,
+          "review_status": "REVIEW",
+          "source_paths": [
+            "assets/wallpapers/shared/moon_disc.png",
+            "assets/wallpapers/shared/cloud_cumulus.png"
+          ],
+          "source_commit": "6c3368638427f0348267f347543557071944a9fc",
+          "method": "Boolean fully opaque foreground intersection with transformed nonzero moon alpha; two 104x104 crops from native scene compositions; not runtime depth",
+          "observed_at": "2026-11-24T10:05:00Z",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md"
         }
       ],
       "qa": {
@@ -4167,22 +4183,55 @@
         "gate_note_20261124_metadata": "Real cirrus metadata exposes eager .get() crash; exact adjacency and native edge measurements fixed. 10 local helper tests PASS. Native source execution/visual review pending.",
         "metadata_gate_report": "docs/wallpapers/audit/2026-11-24/p0-shared-metadata-repeat-gate.json",
         "last_partial_fixture": {
-          "run_id": "wallpapers-20261124T0903Z-shared-native-transport",
-          "report": "docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md",
-          "all_32_splash_cells_nonempty": true,
-          "cell_edges_alpha_zero": true,
-          "extracted_cells": 3,
-          "native_scene_composites_local": 2,
-          "contact_points_valid": 6,
-          "production_ready": false,
-          "previous_failure": {
-            "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
-            "resume_condition": "Uruchomiony checkout z kompletnymi 20 PNG i logami kroków; obecny job 137461318742 ma zero kroków, a log 404.",
-            "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z"
+          "run_id": "wallpapers-20261124T1000Z-exact-native-transport",
+          "at": "2026-11-24T10:05:00Z",
+          "kind": "shared_celestial_occlusion_native",
+          "task_ids": [
+            "shared:PREVIEW"
+          ],
+          "scene_ids": [
+            "zyrardow-kosciol",
+            "warszawa-pkin"
+          ],
+          "source_commit": "6c3368638427f0348267f347543557071944a9fc",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md",
+          "artifact": {
+            "path": "assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
+            "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
+            "bytes": 827,
+            "sha256": "4f063a5484ab2e99f2b895f8913032ce5d50b176e942da4fb4427f44d7c7ee69",
+            "git_blob_sha": "32638368a908f2395280bb3a146da275ec41e668",
+            "width": 208,
+            "height": 104,
+            "mode": "RGBA",
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "opaque_pixels": 4015,
+            "transparent_pixels": 17617,
+            "media_type": "image/png",
+            "candidate": true,
+            "production_ready": false,
+            "review_status": "REVIEW",
+            "source_paths": [
+              "assets/wallpapers/shared/moon_disc.png",
+              "assets/wallpapers/shared/cloud_cumulus.png"
+            ],
+            "source_commit": "6c3368638427f0348267f347543557071944a9fc",
+            "method": "Boolean fully opaque foreground intersection with transformed nonzero moon alpha; two 104x104 crops from native scene compositions; not runtime depth",
+            "observed_at": "2026-11-24T10:05:00Z",
+            "report": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md"
           },
+          "local_composites": 8,
+          "local_diagnostics": 4,
+          "local_source_hashlib_matches": 8,
+          "remote_source_sha256_matches": 6,
+          "opaque_foreground_pixels_tested": 4015,
+          "changed_pixels_under_opaque_foreground": 0,
+          "changed_pixels_outside_moon": 0,
+          "lossless_trial_saved_bytes": 285425,
+          "production_ready": false,
           "full_source_hashlib_verified": false,
-          "full_audit_executed": false,
-          "visual_note": "Too faint on light pavement at native scale; more visible on water but subtle. No approved wetness or depth."
+          "full_audit_executed": false
         }
       },
       "notes": [
@@ -4194,25 +4243,16 @@
         "2026-11-24: new scene BASE source verification and exact RGBA master reconstruction gate added to shared 20-source QA pipeline; 6 synthetic tests PASS. Real native output still needs complete checkout/runner; no DONE.",
         "2026-11-24T03:00:32Z: recovered expired previous lease after prior scheduled run completed, no HEAD change, no active workflow or heartbeat since 02:00:23Z; no previous outputs recorded. Resume same task with actual metadata contract inspection, no duplicate generation.",
         "2026-11-24T03:00:32Z: Recovered expired lease; inspected 20 real shared metadata records; fixed cirrus string compositing crash and thumbnail repeat stride, added explicit declarations/native edge metrics and 10 helper regression tests. No real PNG run; REVIEW, not DONE.",
-        "2026-11-24T09:08:00Z: P0 partial splash atlas native-cell transport; 32-cell alpha check, 3 exact cells, 2 actual scene fixture composites; new PNG only candidate. docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md"
+        "2026-11-24T09:08:00Z: P0 partial splash atlas native-cell transport; 32-cell alpha check, 3 exact cells, 2 actual scene fixture composites; new PNG only candidate. docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md",
+        "2026-11-24T10:05:00Z: P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md"
       ],
       "queue_order": 45,
       "attempts": 9,
-      "updated_at": "2026-11-24T10:00:10Z",
+      "updated_at": "2026-11-24T10:05:00Z",
       "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
-      "resume_condition": "Full local native master and all 20 source PNGs with Python hashlib checks, then actual full shared PREVIEW and semantic QA. Three recovered splash atlas cells are partial diagnostic evidence only; no renderer or animation accepted.",
-      "last_failed_condition_checked_at": "2026-11-24T09:08:00Z",
-      "lease": {
-        "run_id": "wallpapers-20261124T1000Z-exact-native-transport",
-        "started_at": "2026-11-24T10:00:10Z",
-        "heartbeat": "2026-11-24T10:00:10Z",
-        "expires_at": "2026-11-24T11:00:10Z",
-        "task_ids": [
-          "shared:PREVIEW"
-        ],
-        "previous_status": "REVIEW",
-        "scope": "Recover complete original PNG bytes using lossless transport; verify Python hashlib, optimize and render actual atlas/scene fixtures."
-      }
+      "resume_condition": "Full native checkout/runner and all 20 source PNGs plus frozen scene master; actual full shared PREVIEW and semantic QA. Independent moon/cloud occlusion fixtures do not establish production depth or night lighting.",
+      "last_failed_condition_checked_at": "2026-11-24T10:05:00Z",
+      "lease": null
     },
     {
       "id": "shared:QA",
@@ -21744,39 +21784,53 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "run_id": "wallpapers-20261124T0903Z-shared-native-transport",
-    "scope": "P0 shared splash atlas native cells and actual scene fixture compositing",
-    "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md",
-    "fixture": {
-      "path": "assets/wallpapers/candidates/shared-preview-splash-v1/splash-three-cells-fixture.png",
-      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-splash-v1/splash-three-cells-fixture.png",
-      "bytes": 4227,
-      "sha256": "0b57e0444b13f17d70c5f8022b311557376088c21ebc6b463b2f6b19152b9d9e",
-      "git_blob_sha": "bfdc8a48d02dc7c69e9f68dc378673f91b1e0979",
-      "media_type": "image/png",
-      "width": 480,
-      "height": 180,
+    "run_id": "wallpapers-20261124T1000Z-exact-native-transport",
+    "at": "2026-11-24T10:05:00Z",
+    "kind": "shared_celestial_occlusion_native",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "scene_ids": [
+      "zyrardow-kosciol",
+      "warszawa-pkin"
+    ],
+    "source_commit": "6c3368638427f0348267f347543557071944a9fc",
+    "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md",
+    "artifact": {
+      "path": "assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
+      "bytes": 827,
+      "sha256": "4f063a5484ab2e99f2b895f8913032ce5d50b176e942da4fb4427f44d7c7ee69",
+      "git_blob_sha": "32638368a908f2395280bb3a146da275ec41e668",
+      "width": 208,
+      "height": 104,
       "mode": "RGBA",
       "alpha_min": 0,
-      "alpha_max": 187,
-      "transparent_pixels": 84533,
-      "partial_alpha_pixels": 1867,
+      "alpha_max": 255,
+      "opaque_pixels": 4015,
+      "transparent_pixels": 17617,
+      "media_type": "image/png",
       "candidate": true,
       "production_ready": false,
       "review_status": "REVIEW",
-      "source": "assets/wallpapers/shared/splash_particles.png",
-      "source_blob": "6c3697cfdec880bb4e9f75ae6cdff99534230fd1",
-      "source_cells": [
-        1,
-        10,
-        22
+      "source_paths": [
+        "assets/wallpapers/shared/moon_disc.png",
+        "assets/wallpapers/shared/cloud_cumulus.png"
       ],
-      "method": "exact native indexed8/tRNS samples; sparse alpha runs; Python RGBA export; no artistic modification",
-      "observed_at": "2026-11-24T09:08:00Z",
-      "report": "docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md"
+      "source_commit": "6c3368638427f0348267f347543557071944a9fc",
+      "method": "Boolean fully opaque foreground intersection with transformed nonzero moon alpha; two 104x104 crops from native scene compositions; not runtime depth",
+      "observed_at": "2026-11-24T10:05:00Z",
+      "report": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md"
     },
-    "local_composites": 2,
+    "local_composites": 8,
+    "local_diagnostics": 4,
+    "local_source_hashlib_matches": 8,
+    "remote_source_sha256_matches": 6,
+    "opaque_foreground_pixels_tested": 4015,
+    "changed_pixels_under_opaque_foreground": 0,
+    "changed_pixels_outside_moon": 0,
+    "lossless_trial_saved_bytes": 285425,
     "production_ready": false
   },
-  "last_run_note": "2026-11-24T09:08:00Z P0 shared PREVIEW: 32/32 actual splash atlas cells nonempty with clear borders; 3 exact cells exported as one candidate PNG; 2 native scene fixture composites + 2 overlay and 2 BASE diagnostics locally. 6 contact checks PASS; light pavement visibility weak; no production approval. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md"
+  "last_run_note": "P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE."
 }

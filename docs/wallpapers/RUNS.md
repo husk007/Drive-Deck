@@ -574,3 +574,9 @@ P0: Krakow and Gdansk BASE REVIEW -> REWORK against exact selected photographs; 
 P0 shared PREVIEW: 32/32 actual splash atlas cells nonempty with clear borders; 3 exact cells exported as one candidate PNG; 2 native scene fixture composites + 2 overlay and 2 BASE diagnostics locally. 6 contact checks PASS; light pavement visibility weak; no production approval. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE.
 
 - [Raport](audit/2026-11-24/p0-shared-splash-atlas.md), local Python hashlib SHA-256 6f9a90f94d55b68d8663a18f0e7e419408d2794d171b1b0b736c4cd1457f80ca (4831 bytes). [Fixture](../../assets/wallpapers/candidates/shared-preview-splash-v1/splash-three-cells-fixture.png). Full native shared transport and complete audit still missing. No runtime promotion; lease released, no force.
+
+## 2026-11-24T10:05:00Z — wallpapers-20261124T1000Z-exact-native-transport
+
+P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE.
+
+- [Raport](audit/2026-11-24/p0-shared-celestial-occlusion.md), local Python hashlib SHA-256 950fca9e6c1e30bedb40ba612b1dda79fdec8a56f989ea13593ce039358c2de9 (3889 bytes). [Fixture](../../assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png). No full native shared audit, new BASE approval, or runtime change. Lease released; no force.
