@@ -36,8 +36,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "REVIEW": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
     "REWORK": 27,
     "BLOCKED": 0,
@@ -94,15 +94,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-24T20:17:12Z",
+  "active_run": {
+    "run_id": "wallpapers-20261124T2101Z-shared-contract-index",
+    "started_at": "2026-11-24T21:01:00Z",
+    "heartbeat_at": "2026-11-24T21:01:00Z",
+    "expires_at": "2026-11-24T22:00:00Z",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "purpose": "P0 shared metadata contract index and native sky transfer via compact lossless representation",
+    "previous_status": "REVIEW"
+  },
+  "updated_on": "2026-11-24T21:01:00Z",
   "status_counts": {
     "DONE": 62,
-    "REVIEW": 1,
+    "REVIEW": 0,
     "REWORK": 27,
     "TODO": 520,
     "BLOCKED": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -4158,7 +4168,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4547,12 +4557,17 @@
         "2026-11-24T20:17:12Z: recovery utility and local exact-byte snapshot: 8/31 original PNGs, 8/8 local PNG audit, 5 regression assertions; no new composites, no full remote binary readback. docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md"
       ],
       "queue_order": 45,
-      "attempts": 11,
-      "updated_at": "2026-11-24T20:17:12Z",
+      "attempts": 12,
+      "updated_at": "2026-11-24T21:01:00Z",
       "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
       "resume_condition": "Do not rescan the same eight archives or retry unchanged binary transfer. Resume on new original archives, working binary checkout/transfer or changed source manifest, and repaired shared prerequisites. Keep actual artistic BASE corrections prioritized; no new crowns on rejected roots.",
       "last_failed_condition_checked_at": "2026-11-24T20:17:12Z",
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261124T2101Z-shared-contract-index",
+        "started_at": "2026-11-24T21:01:00Z",
+        "heartbeat_at": "2026-11-24T21:01:00Z",
+        "expires_at": "2026-11-24T22:00:00Z"
+      }
     },
     {
       "id": "shared:QA",
