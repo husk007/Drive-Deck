@@ -580,3 +580,9 @@ P0 shared PREVIEW: 32/32 actual splash atlas cells nonempty with clear borders; 
 P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE.
 
 - [Raport](audit/2026-11-24/p0-shared-celestial-occlusion.md), local Python hashlib SHA-256 950fca9e6c1e30bedb40ba612b1dda79fdec8a56f989ea13593ce039358c2de9 (3889 bytes). [Fixture](../../assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png). No full native shared audit, new BASE approval, or runtime change. Lease released; no force.
+
+## 2026-11-24T11:06:00Z — wallpapers-20261124T1101Z-fog-repeat-native
+
+P0 shared fog: full connector-byte SHA-256 and native alpha scan of two sources; repeat gaps >=152/275 px, explicit tileable=false conflicts with horizontal-repeat contract. FOG_FAR/FOG_NEAR DONE -> REWORK. Two exact reduced samples, 4 sampled-fog scene composites, 2 baselines, 15/15 local file checks, one candidate PNG. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE.
+
+- [Raport](audit/2026-11-24/p0-shared-fog-repeat.md), local Python hashlib SHA-256 143e5ec319d65335ff7bc34a4236a2782e2dc53f86531ac6eac931dc8e2603ca (5068 bytes). [Fixture](../../assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png). New fog failure key and resumption condition in BACKLOG. Samples only; full native audit still outstanding. Lease released; no force.

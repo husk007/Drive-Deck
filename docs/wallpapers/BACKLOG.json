@@ -36,10 +36,10 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 0,
-    "IN_PROGRESS": 1,
-    "DONE": 69,
-    "REWORK": 17,
+    "REVIEW": 1,
+    "IN_PROGRESS": 0,
+    "DONE": 67,
+    "REWORK": 19,
     "BLOCKED": 0,
     "TODO": 523,
     "N_A": 0
@@ -94,26 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T1101Z-fog-repeat-native",
-    "started_at": "2026-11-24T11:01:00Z",
-    "heartbeat_at": "2026-11-24T11:01:00Z",
-    "expires_at": "2026-11-24T11:55:00Z",
-    "task_ids": [
-      "shared:PREVIEW"
-    ],
-    "phase": "P0",
-    "previous_status": {
-      "shared:PREVIEW": "REVIEW"
-    },
-    "plan": "New native fog near/far horizontal seam and in-scene contrast tests from actual shared pixels; candidate only."
-  },
-  "updated_on": "2026-11-24T11:01:00Z",
+  "active_run": null,
+  "updated_on": "2026-11-24T11:06:00Z",
   "status_counts": {
-    "DONE": 69,
-    "REWORK": 17,
+    "DONE": 67,
+    "REWORK": 19,
     "TODO": 523,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3330,7 +3317,7 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "DONE",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
@@ -3362,8 +3349,8 @@
         }
       ],
       "qa": {
-        "status": "PASS",
-        "reviewed_at": "2026-11-22T06:01:59.374Z",
+        "status": "REWORK",
+        "reviewed_at": "2026-11-24T11:06:00Z",
         "reviewed_by": "procedural raster QA, Pillow preview of equivalent pixel algorithm, GitHub blob-size and SHA1 verification",
         "checks": [
           {
@@ -3386,22 +3373,66 @@
             "result": "PASS",
             "evidence": "No sky, location, accumulated snow, surface wetness, or baked animation; non-tileable texture"
           }
-        ]
+        ],
+        "production_approved": false,
+        "technical_original_preserved": true,
+        "repeat_contract": "FAIL",
+        "repeat_gap_min_px": 152,
+        "repeat_gap_peak_row_px": 163,
+        "metadata_tileable": false,
+        "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
       ],
       "queue_order": 37,
       "lease": null,
-      "updated_at": "2026-11-22T06:01:59.374Z",
-      "attempts": 1
+      "updated_at": "2026-11-24T11:06:00Z",
+      "attempts": 1,
+      "qa_history": [
+        {
+          "at": "2026-11-24T11:06:00Z",
+          "previous_status": "DONE",
+          "previous_qa": {
+            "status": "PASS",
+            "reviewed_at": "2026-11-22T06:01:59.374Z",
+            "reviewed_by": "procedural raster QA, Pillow preview of equivalent pixel algorithm, GitHub blob-size and SHA1 verification",
+            "checks": [
+              {
+                "name": "PNG structure, native dimensions, indexed palette with tRNS",
+                "result": "PASS",
+                "evidence": "1280x720, RGBA-equivalent palette transparency; sha256 c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030"
+              },
+              {
+                "name": "Appearance on dark navy composite",
+                "result": "PASS",
+                "evidence": "Three translucent horizontal distant bands (opacity max 39/255), no dark solid rectangle"
+              },
+              {
+                "name": "Persistence and matched manifest",
+                "result": "PASS",
+                "evidence": "Git tree SHA1 23fe276e6033cf12e747e685390ed4741954328e; PNG size 923506; metadata SHA256 91083d98a637a2ee27bbaaac7896c626dd17a39d74f579a8ea809ddbbbcc72f1"
+              },
+              {
+                "name": "Compositing independence",
+                "result": "PASS",
+                "evidence": "No sky, location, accumulated snow, surface wetness, or baked animation; non-tileable texture"
+              }
+            ]
+          }
+        }
+      ],
+      "failure_key": "FOG_HORIZONTAL_REPEAT_CONTRACT_GAP",
+      "resume_condition": "New native horizontally repeatable fog master or explicit evidence-based contract change; actual adjacent repeat and two native scene composites. Preserve old asset as diagnostic.",
+      "last_failed_condition_checked_at": "2026-11-24T11:06:00Z"
     },
     {
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "DONE",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
@@ -3433,8 +3464,8 @@
         }
       ],
       "qa": {
-        "status": "PASS",
-        "reviewed_at": "2026-11-22T07:10:45.457Z",
+        "status": "REWORK",
+        "reviewed_at": "2026-11-24T11:06:00Z",
         "reviewed_by": "native PNG palette expansion via Pillow, local rendered dark-background composites, Git blob SHA1 verification",
         "checks": [
           {
@@ -3457,18 +3488,62 @@
             "result": "PASS",
             "evidence": "No sky, buildings, raindrops, wetness, snow or runtime animation"
           }
-        ]
+        ],
+        "production_approved": false,
+        "technical_original_preserved": true,
+        "repeat_contract": "FAIL",
+        "repeat_gap_min_px": 275,
+        "repeat_gap_peak_row_px": 276,
+        "metadata_tileable": false,
+        "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.",
-        "2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank."
+        "2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank.",
+        "2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
       ],
       "attempts": 4,
-      "updated_at": "2026-11-22T07:10:45.457Z",
+      "updated_at": "2026-11-24T11:06:00Z",
       "queue_order": 38,
-      "lease": null
+      "lease": null,
+      "qa_history": [
+        {
+          "at": "2026-11-24T11:06:00Z",
+          "previous_status": "DONE",
+          "previous_qa": {
+            "status": "PASS",
+            "reviewed_at": "2026-11-22T07:10:45.457Z",
+            "reviewed_by": "native PNG palette expansion via Pillow, local rendered dark-background composites, Git blob SHA1 verification",
+            "checks": [
+              {
+                "name": "Visual split into multiple weak wisps",
+                "result": "PASS",
+                "evidence": "Four independent overlapping low-opacity irregular bands viewed on navy; alpha max 37"
+              },
+              {
+                "name": "PNG transparency and borders",
+                "result": "PASS",
+                "evidence": "1280x720, indexed+tRNS; 316292 nonzero pixels, all four borders zero"
+              },
+              {
+                "name": "Registered durable master and metadata",
+                "result": "PASS",
+                "evidence": "SHA256 45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98; Git blob e25cd8cce054416dda3064a9cb35b7fbe763757f; metadata SHA256 9ebd7ab3a75baeb58713c512fc6b1a44ca328d5f28f947a224247183c10a1d5f"
+              },
+              {
+                "name": "Layering independence",
+                "result": "PASS",
+                "evidence": "No sky, buildings, raindrops, wetness, snow or runtime animation"
+              }
+            ]
+          }
+        }
+      ],
+      "failure_key": "FOG_HORIZONTAL_REPEAT_CONTRACT_GAP",
+      "resume_condition": "New native horizontally repeatable fog master or explicit evidence-based contract change; actual adjacent repeat and two native scene composites. Preserve old asset as diagnostic.",
+      "last_failed_condition_checked_at": "2026-11-24T11:06:00Z"
     },
     {
       "id": "shared:RAIN_FINE",
@@ -3913,7 +3988,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4196,56 +4271,62 @@
         "gate_note_20261124_metadata": "Real cirrus metadata exposes eager .get() crash; exact adjacency and native edge measurements fixed. 10 local helper tests PASS. Native source execution/visual review pending.",
         "metadata_gate_report": "docs/wallpapers/audit/2026-11-24/p0-shared-metadata-repeat-gate.json",
         "last_partial_fixture": {
-          "run_id": "wallpapers-20261124T1000Z-exact-native-transport",
-          "at": "2026-11-24T10:05:00Z",
-          "kind": "shared_celestial_occlusion_native",
+          "run_id": "wallpapers-20261124T1101Z-fog-repeat-native",
+          "at": "2026-11-24T11:06:00Z",
+          "kind": "shared_fog_horizontal_repeat_contract_review",
           "task_ids": [
+            "shared:FOG_FAR",
+            "shared:FOG_NEAR",
             "shared:PREVIEW"
           ],
           "scene_ids": [
             "zyrardow-kosciol",
             "warszawa-pkin"
           ],
-          "source_commit": "6c3368638427f0348267f347543557071944a9fc",
-          "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md",
+          "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
           "artifact": {
-            "path": "assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
-            "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
-            "bytes": 827,
-            "sha256": "4f063a5484ab2e99f2b895f8913032ce5d50b176e942da4fb4427f44d7c7ee69",
-            "git_blob_sha": "32638368a908f2395280bb3a146da275ec41e668",
-            "width": 208,
-            "height": 104,
+            "path": "assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
+            "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
+            "bytes": 2100,
+            "sha256": "0cc69c7ff54f89342db2f93fd3ff69111fd073ae2bba0b435106b32c0b92d9a4",
+            "git_blob_sha": "ea85165c818e5a5f6f8efefdd2005bf187781337",
+            "media_type": "image/png",
+            "width": 160,
+            "height": 90,
             "mode": "RGBA",
             "alpha_min": 0,
-            "alpha_max": 255,
-            "opaque_pixels": 4015,
-            "transparent_pixels": 17617,
-            "media_type": "image/png",
+            "alpha_max": 36,
+            "transparent_pixels": 10204,
+            "partial_alpha_pixels": 4196,
             "candidate": true,
             "production_ready": false,
             "review_status": "REVIEW",
             "source_paths": [
-              "assets/wallpapers/shared/moon_disc.png",
-              "assets/wallpapers/shared/cloud_cumulus.png"
+              "assets/wallpapers/shared/fog_far.png",
+              "assets/wallpapers/shared/fog_near.png"
             ],
-            "source_commit": "6c3368638427f0348267f347543557071944a9fc",
-            "method": "Boolean fully opaque foreground intersection with transformed nonzero moon alpha; two 104x104 crops from native scene compositions; not runtime depth",
-            "observed_at": "2026-11-24T10:05:00Z",
-            "report": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md"
+            "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
+            "method": "Exact 80x45 RGBA pixel-center samples, horizontally duplicated; far top near bottom; diagnostic only, not native fog master",
+            "observed_at": "2026-11-24T11:06:00Z",
+            "report": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
           },
-          "local_composites": 8,
-          "local_diagnostics": 4,
-          "local_source_hashlib_matches": 8,
-          "remote_source_sha256_matches": 6,
-          "opaque_foreground_pixels_tested": 4015,
-          "changed_pixels_under_opaque_foreground": 0,
-          "changed_pixels_outside_moon": 0,
-          "lossless_trial_saved_bytes": 285425,
-          "production_ready": false,
-          "full_source_hashlib_verified": false,
-          "full_audit_executed": false
-        }
+          "source_full_connector_sha256_matches": 2,
+          "source_full_local_hashlib_matches": 0,
+          "source_sample_rgba_hashlib_matches": 2,
+          "source_base_local_hashlib_matches": 6,
+          "source_min_repeat_gap_px": {
+            "fog_far": 152,
+            "fog_near": 275
+          },
+          "local_composites": 4,
+          "local_baselines": 2,
+          "local_file_checks_pass": 15,
+          "far_leaks_opaque": 0,
+          "production_ready": false
+        },
+        "full_audit_executed": false,
+        "new_dependency_defect": "FOG_FAR/FOG_NEAR horizontal repeat contract reopened"
       },
       "notes": [
         "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE.",
@@ -4257,20 +4338,16 @@
         "2026-11-24T03:00:32Z: recovered expired previous lease after prior scheduled run completed, no HEAD change, no active workflow or heartbeat since 02:00:23Z; no previous outputs recorded. Resume same task with actual metadata contract inspection, no duplicate generation.",
         "2026-11-24T03:00:32Z: Recovered expired lease; inspected 20 real shared metadata records; fixed cirrus string compositing crash and thumbnail repeat stride, added explicit declarations/native edge metrics and 10 helper regression tests. No real PNG run; REVIEW, not DONE.",
         "2026-11-24T09:08:00Z: P0 partial splash atlas native-cell transport; 32-cell alpha check, 3 exact cells, 2 actual scene fixture composites; new PNG only candidate. docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md",
-        "2026-11-24T10:05:00Z: P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md"
+        "2026-11-24T10:05:00Z: P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md",
+        "2026-11-24T11:06:00Z: P0 shared fog: full connector-byte SHA-256 and native alpha scan of two sources; repeat gaps >=152/275 px, explicit tileable=false conflicts with horizontal-repeat contract. FOG_FAR/FOG_NEAR DONE -> REWORK. Two exact reduced samples, 4 sampled-fog scene composites, 2 baselines, 15/15 local file checks, one candidate PNG. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
       ],
       "queue_order": 45,
       "attempts": 10,
-      "updated_at": "2026-11-24T11:01:00Z",
+      "updated_at": "2026-11-24T11:06:00Z",
       "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
-      "resume_condition": "Full native checkout/runner and all 20 source PNGs plus frozen scene master; actual full shared PREVIEW and semantic QA. Independent moon/cloud occlusion fixtures do not establish production depth or night lighting.",
-      "last_failed_condition_checked_at": "2026-11-24T10:05:00Z",
-      "lease": {
-        "run_id": "wallpapers-20261124T1101Z-fog-repeat-native",
-        "started_at": "2026-11-24T11:01:00Z",
-        "heartbeat_at": "2026-11-24T11:01:00Z",
-        "expires_at": "2026-11-24T11:55:00Z"
-      }
+      "resume_condition": "Corrected fog dependencies and full native checkout/runner/all required shared source PNGs plus scene master; actual full shared PREVIEW and semantic QA.",
+      "last_failed_condition_checked_at": "2026-11-24T11:06:00Z",
+      "lease": null
     },
     {
       "id": "shared:QA",
@@ -21802,53 +21879,59 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "run_id": "wallpapers-20261124T1000Z-exact-native-transport",
-    "at": "2026-11-24T10:05:00Z",
-    "kind": "shared_celestial_occlusion_native",
+    "run_id": "wallpapers-20261124T1101Z-fog-repeat-native",
+    "at": "2026-11-24T11:06:00Z",
+    "kind": "shared_fog_horizontal_repeat_contract_review",
     "task_ids": [
+      "shared:FOG_FAR",
+      "shared:FOG_NEAR",
       "shared:PREVIEW"
     ],
     "scene_ids": [
       "zyrardow-kosciol",
       "warszawa-pkin"
     ],
-    "source_commit": "6c3368638427f0348267f347543557071944a9fc",
-    "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md",
+    "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
+    "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
     "artifact": {
-      "path": "assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
-      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-celestial-v1/opaque-foreground-two-crops-fixture.png",
-      "bytes": 827,
-      "sha256": "4f063a5484ab2e99f2b895f8913032ce5d50b176e942da4fb4427f44d7c7ee69",
-      "git_blob_sha": "32638368a908f2395280bb3a146da275ec41e668",
-      "width": 208,
-      "height": 104,
+      "path": "assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
+      "bytes": 2100,
+      "sha256": "0cc69c7ff54f89342db2f93fd3ff69111fd073ae2bba0b435106b32c0b92d9a4",
+      "git_blob_sha": "ea85165c818e5a5f6f8efefdd2005bf187781337",
+      "media_type": "image/png",
+      "width": 160,
+      "height": 90,
       "mode": "RGBA",
       "alpha_min": 0,
-      "alpha_max": 255,
-      "opaque_pixels": 4015,
-      "transparent_pixels": 17617,
-      "media_type": "image/png",
+      "alpha_max": 36,
+      "transparent_pixels": 10204,
+      "partial_alpha_pixels": 4196,
       "candidate": true,
       "production_ready": false,
       "review_status": "REVIEW",
       "source_paths": [
-        "assets/wallpapers/shared/moon_disc.png",
-        "assets/wallpapers/shared/cloud_cumulus.png"
+        "assets/wallpapers/shared/fog_far.png",
+        "assets/wallpapers/shared/fog_near.png"
       ],
-      "source_commit": "6c3368638427f0348267f347543557071944a9fc",
-      "method": "Boolean fully opaque foreground intersection with transformed nonzero moon alpha; two 104x104 crops from native scene compositions; not runtime depth",
-      "observed_at": "2026-11-24T10:05:00Z",
-      "report": "docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md"
+      "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
+      "method": "Exact 80x45 RGBA pixel-center samples, horizontally duplicated; far top near bottom; diagnostic only, not native fog master",
+      "observed_at": "2026-11-24T11:06:00Z",
+      "report": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
     },
-    "local_composites": 8,
-    "local_diagnostics": 4,
-    "local_source_hashlib_matches": 8,
-    "remote_source_sha256_matches": 6,
-    "opaque_foreground_pixels_tested": 4015,
-    "changed_pixels_under_opaque_foreground": 0,
-    "changed_pixels_outside_moon": 0,
-    "lossless_trial_saved_bytes": 285425,
+    "source_full_connector_sha256_matches": 2,
+    "source_full_local_hashlib_matches": 0,
+    "source_sample_rgba_hashlib_matches": 2,
+    "source_base_local_hashlib_matches": 6,
+    "source_min_repeat_gap_px": {
+      "fog_far": 152,
+      "fog_near": 275
+    },
+    "local_composites": 4,
+    "local_baselines": 2,
+    "local_file_checks_pass": 15,
+    "far_leaks_opaque": 0,
     "production_ready": false
   },
-  "last_run_note": "P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE."
+  "last_run_note": "P0 shared fog: full connector-byte SHA-256 and native alpha scan of two sources; repeat gaps >=152/275 px, explicit tileable=false conflicts with horizontal-repeat contract. FOG_FAR/FOG_NEAR DONE -> REWORK. Two exact reduced samples, 4 sampled-fog scene composites, 2 baselines, 15/15 local file checks, one candidate PNG. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE."
 }
