@@ -94,30 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "p0-regional-review-20261124T0501Z",
-    "started_at": "2026-11-24T05:01:38.509Z",
-    "heartbeat_at": "2026-11-24T05:01:38.509Z",
-    "expires_at": "2026-11-24T05:46:38.509Z",
-    "task_ids": [
-      "region-baltyk:BASE",
-      "region-kaszuby:BASE",
-      "region-jura:BASE"
-    ],
-    "previous_statuses": {
-      "region-baltyk:BASE": "REVIEW",
-      "region-kaszuby:BASE": "REVIEW",
-      "region-jura:BASE": "REVIEW"
-    },
-    "purpose": "Independent review of new regional candidate masters and layer previews; technical inspection without runtime promotion"
-  },
+  "active_run": null,
   "updated_on": "2026-11-24",
   "status_counts": {
     "DONE": 69,
-    "REWORK": 6,
+    "REWORK": 9,
     "TODO": 523,
-    "REVIEW": 9,
-    "IN_PROGRESS": 3
+    "REVIEW": 9
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -17603,7 +17586,7 @@
       "id": "region-baltyk:BASE",
       "scene_id": "region-baltyk",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-baltyk:REF"
       ],
@@ -17704,7 +17687,7 @@
         }
       ],
       "qa": {
-        "status": "REVIEW",
+        "status": "REWORK",
         "production_ready": false,
         "reviewed_at": "2026-11-24T04:53:48Z",
         "manifest_path": "assets/wallpapers/candidates/region-baltyk-v1/base_manifest.json",
@@ -17720,34 +17703,29 @@
             "result": "PENDING",
             "evidence": "Wysokość i orientacja ujęcia względem zdjęcia referencyjnego. Trawy wydmowe są częścią bliższego terenu; wymagają rozdzielenia do wariantów sezonowych. Nieruchome drobne fale są częścią wody; do oceny przed animacją przyboju."
           }
-        ]
+        ],
+        "independent_review": {
+          "at": "2026-11-24T05:04:31.197Z",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md",
+          "technical": "10 PNG decoded across batch; no overlap or bottom gaps. Master bytes unavailable. No full audit.",
+          "semantic": "FAIL",
+          "reason": "Niezgodna wysoka perspektywa referencji; prostokatne fragmenty przyboju pozostaja w terenie, 16 skokow granicy wody >=8 px, max 25 px; trawa w terenie.",
+          "resume_condition": "Master zgodny z fotografia lotnicza, czyste podloze i prawidlowa wlasnosc wody/przyboju, kompozyt."
+        }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru."
+        "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru.",
+        "2026-11-24T05:04:31.197Z: Niezgodna wysoka perspektywa referencji; prostokatne fragmenty przyboju pozostaja w terenie, 16 skokow granicy wody >=8 px, max 25 px; trawa w terenie. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md"
       ],
       "queue_order": 492,
-      "updated_at": "2026-11-24T05:01:38.509Z",
+      "updated_at": "2026-11-24T05:04:31.197Z",
       "attempts": 2,
-      "lease": {
-        "run_id": "p0-regional-review-20261124T0501Z",
-        "started_at": "2026-11-24T05:01:38.509Z",
-        "heartbeat_at": "2026-11-24T05:01:38.509Z",
-        "expires_at": "2026-11-24T05:46:38.509Z",
-        "task_ids": [
-          "region-baltyk:BASE",
-          "region-kaszuby:BASE",
-          "region-jura:BASE"
-        ],
-        "previous_statuses": {
-          "region-baltyk:BASE": "REVIEW",
-          "region-kaszuby:BASE": "REVIEW",
-          "region-jura:BASE": "REVIEW"
-        },
-        "purpose": "Independent review of new regional candidate masters and layer previews; technical inspection without runtime promotion"
-      }
+      "lease": null,
+      "failure_key": "BALTIC_CAMERA_AND_SURF_OWNERSHIP",
+      "resume_condition": "Master zgodny z fotografia lotnicza, czyste podloze i prawidlowa wlasnosc wody/przyboju, kompozyt."
     },
     {
       "id": "region-baltyk:DEPTH",
@@ -18576,7 +18554,7 @@
       "id": "region-kaszuby:BASE",
       "scene_id": "region-kaszuby",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-kaszuby:REF"
       ],
@@ -18664,7 +18642,7 @@
         }
       ],
       "qa": {
-        "status": "REVIEW",
+        "status": "REWORK",
         "production_ready": false,
         "reviewed_at": "2026-11-24T04:53:48Z",
         "manifest_path": "assets/wallpapers/candidates/region-kaszuby-v1/base_manifest.json",
@@ -18680,34 +18658,29 @@
             "result": "PENDING",
             "evidence": "Sprawdzić z fotografią kształt półwyspu i szerokość jeziora. Sprawdzić styki tafli przy obu cyplach i zieleń zbocza przed wariantami sezonowymi."
           }
-        ]
+        ],
+        "independent_review": {
+          "at": "2026-11-24T05:04:31.197Z",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md",
+          "technical": "10 PNG decoded across batch; no overlap or bottom gaps. Master bytes unavailable. No full audit.",
+          "semantic": "FAIL",
+          "reason": "Niska kamera i uproszczona zatoka zamiast wysokiego punktu widokowego; zielony fragment brzegu w wodzie, cztery skoki >=8 px, max 20 px.",
+          "resume_condition": "Wysoki kadr referencyjny, prawidlowa linia brzegowa, oddzielna sezonowa roslinnosc, kompozyt."
+        }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru."
+        "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru.",
+        "2026-11-24T05:04:31.197Z: Niska kamera i uproszczona zatoka zamiast wysokiego punktu widokowego; zielony fragment brzegu w wodzie, cztery skoki >=8 px, max 20 px. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md"
       ],
       "queue_order": 516,
-      "updated_at": "2026-11-24T05:01:38.509Z",
+      "updated_at": "2026-11-24T05:04:31.197Z",
       "attempts": 2,
-      "lease": {
-        "run_id": "p0-regional-review-20261124T0501Z",
-        "started_at": "2026-11-24T05:01:38.509Z",
-        "heartbeat_at": "2026-11-24T05:01:38.509Z",
-        "expires_at": "2026-11-24T05:46:38.509Z",
-        "task_ids": [
-          "region-baltyk:BASE",
-          "region-kaszuby:BASE",
-          "region-jura:BASE"
-        ],
-        "previous_statuses": {
-          "region-baltyk:BASE": "REVIEW",
-          "region-kaszuby:BASE": "REVIEW",
-          "region-jura:BASE": "REVIEW"
-        },
-        "purpose": "Independent review of new regional candidate masters and layer previews; technical inspection without runtime promotion"
-      }
+      "lease": null,
+      "failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
+      "resume_condition": "Wysoki kadr referencyjny, prawidlowa linia brzegowa, oddzielna sezonowa roslinnosc, kompozyt."
     },
     {
       "id": "region-kaszuby:DEPTH",
@@ -19042,7 +19015,7 @@
       "id": "region-jura:BASE",
       "scene_id": "region-jura",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-jura:REF"
       ],
@@ -19130,7 +19103,7 @@
         }
       ],
       "qa": {
-        "status": "REVIEW",
+        "status": "REWORK",
         "production_ready": false,
         "reviewed_at": "2026-11-24T04:53:48Z",
         "manifest_path": "assets/wallpapers/candidates/region-jura-v1/base_manifest.json",
@@ -19146,34 +19119,29 @@
             "result": "PENDING",
             "evidence": "Porównać obrys i proporcje ruin z fotografią Ogrodzieńca. Ręcznie prowadzone granice skał i murów wymagają oceny z bliska; możliwe lokalne pozostawienie fragmentów skał na warstwie murów."
           }
-        ]
+        ],
+        "independent_review": {
+          "at": "2026-11-24T05:04:31.197Z",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md",
+          "technical": "10 PNG decoded across batch; no overlap or bottom gaps. Master bytes unavailable. No full audit.",
+          "semantic": "FAIL",
+          "reason": "Zblizenie ruin zamiast szerokiej panoramy; fragmenty ostancow w architekturze i wielokatne granice muru/skaly.",
+          "resume_condition": "Master zgodny z szerokim kadrem, fizyczna granica mur/skala, lokalna okluzja i kompozyt."
+        }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru."
+        "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru.",
+        "2026-11-24T05:04:31.197Z: Zblizenie ruin zamiast szerokiej panoramy; fragmenty ostancow w architekturze i wielokatne granice muru/skaly. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md"
       ],
       "queue_order": 528,
-      "updated_at": "2026-11-24T05:01:38.509Z",
+      "updated_at": "2026-11-24T05:04:31.197Z",
       "attempts": 2,
-      "lease": {
-        "run_id": "p0-regional-review-20261124T0501Z",
-        "started_at": "2026-11-24T05:01:38.509Z",
-        "heartbeat_at": "2026-11-24T05:01:38.509Z",
-        "expires_at": "2026-11-24T05:46:38.509Z",
-        "task_ids": [
-          "region-baltyk:BASE",
-          "region-kaszuby:BASE",
-          "region-jura:BASE"
-        ],
-        "previous_statuses": {
-          "region-baltyk:BASE": "REVIEW",
-          "region-kaszuby:BASE": "REVIEW",
-          "region-jura:BASE": "REVIEW"
-        },
-        "purpose": "Independent review of new regional candidate masters and layer previews; technical inspection without runtime promotion"
-      }
+      "lease": null,
+      "failure_key": "JURA_CASTLE_FRAME_AND_ROCK_OWNERSHIP",
+      "resume_condition": "Master zgodny z szerokim kadrem, fizyczna granica mur/skala, lokalna okluzja i kompozyt."
     },
     {
       "id": "region-jura:DEPTH",
@@ -21569,5 +21537,5 @@
     "production_ready": false,
     "report_path": "docs/wallpapers/audit/2026-11-24/p0-native-base-gate.json"
   },
-  "last_run_note": "2026-11-24T04:53:48Z: 10 warstw i masek PNG z trzech nowych kadrów. Bałtyk, Kaszuby i Jura BASE REVIEW. 69 DONE, 12 REVIEW, 6 REWORK, 523 TODO."
+  "last_run_note": "2026-11-24T05:04:31.197Z: P0 independent regional QA: 10 real PNG decoded, 3 BASE REWORK; no new PNG or DONE. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md"
 }

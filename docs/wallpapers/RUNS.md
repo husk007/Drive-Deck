@@ -534,3 +534,13 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - Jura Krakowsko-Częstochowska: 3 PNG. [Manifest](../../assets/wallpapers/candidates/region-jura-v1/base_manifest.json) i [podgląd](../../assets/wallpapers/candidates/region-jura-v1/preview_layers.jpg). Porównać obrys i proporcje ruin z fotografią Ogrodzieńca. Ręcznie prowadzone granice skał i murów wymagają oceny z bliska; możliwe lokalne pozostawienie fragmentów skał na warstwie murów.
 - Zapisano także trzy wygenerowane kadry źródłowe, trzy podglądy i manifesty. Wszystkie 10 wyników ma format PNG RGBA 1672 × 941. Sprawdzono zgodność pikseli z bazą po wykluczowaniu nieba, osobno granice ról i wyodrębnioną wodę lub architekturę.
 - 69 DONE, 12 REVIEW, 6 REWORK, 523 TODO. Zaakceptowane BASE 0/49, pełne QA scen 0/49.
+
+
+## 2026-11-24T05:04:31.197Z — P0 independent regional native review
+
+**Kontrola 2026-11-24T05:04:31.197Z:** P0 — niezalezny odbior nowych kandydatow Baltyku, Kaszub i Jury: 10 rzeczywistych PNG RGBA8 zdekodowanych, 3 podglady i 3 dokladne fotoreferencje obejrzane. BASE wszystkich trzech REVIEW -> REWORK (kadr i semantyka granic). 69 DONE, 9 REVIEW, 9 REWORK, 523 TODO / 610; REF 49/49, BASE 0/49, QA 0/49; nowe PNG/kompozyty/generacje 0. Brak masterow i pelnego audytu Python.
+
+- region-baltyk:BASE BALTIC_CAMERA_AND_SURF_OWNERSHIP: Niezgodna wysoka perspektywa referencji; prostokatne fragmenty przyboju pozostaja w terenie, 16 skokow granicy wody >=8 px, max 25 px; trawa w terenie.
+- region-kaszuby:BASE KASZUBY_VIEW_AND_BANK_OWNERSHIP: Niska kamera i uproszczona zatoka zamiast wysokiego punktu widokowego; zielony fragment brzegu w wodzie, cztery skoki >=8 px, max 20 px.
+- region-jura:BASE JURA_CASTLE_FRAME_AND_ROCK_OWNERSHIP: Zblizenie ruin zamiast szerokiej panoramy; fragmenty ostancow w architekturze i wielokatne granice muru/skaly.
+- Report: [p0-regional-native-review.md](audit/2026-11-24/p0-regional-native-review.md), local Python hashlib SHA-256: 76e2a4b1a1379ba87ee1c1ac06b6aba7ddaf9bd9a9530ba976817f652893d215 (4964 bytes). Existing PNG untouched; no runtime promotion. Lease released.

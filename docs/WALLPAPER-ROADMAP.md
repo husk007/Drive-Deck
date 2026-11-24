@@ -248,6 +248,8 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 <!-- PROGRESS:START -->
 
+**Kontrola 2026-11-24T05:04:31.197Z:** P0 — niezalezny odbior nowych kandydatow Baltyku, Kaszub i Jury: 10 rzeczywistych PNG RGBA8 zdekodowanych, 3 podglady i 3 dokladne fotoreferencje obejrzane. BASE wszystkich trzech REVIEW -> REWORK (kadr i semantyka granic). 69 DONE, 9 REVIEW, 9 REWORK, 523 TODO / 610; REF 49/49, BASE 0/49, QA 0/49; nowe PNG/kompozyty/generacje 0. Brak masterow i pelnego audytu Python. [Raport](wallpapers/audit/2026-11-24/p0-regional-native-review.md).
+
 Stan po przebiegu 2026-11-23T15:16:41.220Z · **48 DONE · 11 REVIEW · 2 REWORK · 2 BLOCKED · 547 TODO**. QA pełnych scen **0/49**; zatwierdzone BASE **0/49**. W tym przebiegu REF Sopot, Elbląg i Kalisz: 6/6 JSON odczytanych z przypiętego commitu i potwierdzonych przez `hashlib`. Nie ma nowych PNG, generacji ani kompozytów.
 
 | Scena | Etapy DONE | Bieżący stan |
@@ -291,10 +293,10 @@ Stan po przebiegu 2026-11-23T15:16:41.220Z · **48 DONE · 11 REVIEW · 2 REWORK
 | Beskidy | 0/12 | REF TODO; BASE TODO |
 | Bieszczady | 0/12 | REF TODO; BASE TODO |
 | Karkonosze / Sudety | 0/12 | REF TODO; BASE TODO |
-| Bałtyk | 1/12 | REF DONE. BASE REVIEW. [4 grafiki PNG](../assets/wallpapers/candidates/region-baltyk-v1/base_manifest.json) i [podgląd warstw](../assets/wallpapers/candidates/region-baltyk-v1/preview_layers.jpg). |
+| Bałtyk | 1/12 | REF DONE. BASE REWORK. [4 grafiki PNG](../assets/wallpapers/candidates/region-baltyk-v1/base_manifest.json) i [podgląd warstw](../assets/wallpapers/candidates/region-baltyk-v1/preview_layers.jpg). |
 | Mazury | 1/12 | REF DONE. BASE REVIEW: [manifest v2](../assets/wallpapers/candidates/region-mazury-v2/base_manifest.json), [złożenia i maska](../assets/wallpapers/candidates/region-mazury-v2/preview_layers.jpg). Pozostały kontrola kadru i wydzielenie roślin przy brzegu. |
-| Kaszuby | 1/12 | REF DONE. BASE REVIEW. [3 grafiki PNG](../assets/wallpapers/candidates/region-kaszuby-v1/base_manifest.json) i [podgląd warstw](../assets/wallpapers/candidates/region-kaszuby-v1/preview_layers.jpg). |
-| Jura Krakowsko-Częstochowska | 1/12 | REF DONE. BASE REVIEW. [3 grafiki PNG](../assets/wallpapers/candidates/region-jura-v1/base_manifest.json) i [podgląd warstw](../assets/wallpapers/candidates/region-jura-v1/preview_layers.jpg). |
+| Kaszuby | 1/12 | REF DONE. BASE REWORK. [3 grafiki PNG](../assets/wallpapers/candidates/region-kaszuby-v1/base_manifest.json) i [podgląd warstw](../assets/wallpapers/candidates/region-kaszuby-v1/preview_layers.jpg). |
+| Jura Krakowsko-Częstochowska | 1/12 | REF DONE. BASE REWORK. [3 grafiki PNG](../assets/wallpapers/candidates/region-jura-v1/base_manifest.json) i [podgląd warstw](../assets/wallpapers/candidates/region-jura-v1/preview_layers.jpg). |
 | Puszcza Białowieska | 0/12 | REF TODO; BASE TODO |
 | Roztocze | 0/12 | REF TODO; BASE TODO |
 | Pojezierze Pomorskie | 0/12 | REF TODO; BASE TODO |
