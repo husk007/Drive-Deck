@@ -95,17 +95,17 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": {
-    "run_id": "wallpapers-20261124T020023Z-shared-metadata-gate",
-    "started_at": "2026-11-24T02:00:23Z",
-    "heartbeat_at": "2026-11-24T02:00:23Z",
-    "expires_at": "2026-11-24T02:55:00Z",
+    "run_id": "wallpapers-20261124T030032Z-recover-shared-metadata",
+    "started_at": "2026-11-24T03:00:32Z",
+    "heartbeat_at": "2026-11-24T03:00:32Z",
+    "expires_at": "2026-11-24T03:55:00Z",
     "task_ids": [
       "shared:PREVIEW"
     ],
     "phase": "P0",
-    "purpose": "Fix reproducible shared preview crash on real metadata; audit available source contracts"
+    "purpose": "Recover previous shared PREVIEW metadata gate; validate real metadata and fix reproducible source contract errors if found."
   },
-  "updated_on": "2026-11-24T02:00:23Z",
+  "updated_on": "2026-11-24T03:00:32Z",
   "status_counts": {
     "DONE": 69,
     "REWORK": 5,
@@ -4138,17 +4138,18 @@
         "2026-11-23T02:08:03.669Z: True pixel-derived 10-source QA contact and hard repetition previews, sha verified after GitHub publish, 2 new materials leaf and splash. REVIEW not DONE.",
         "2026-11-23T03:06:06.720Z: Lease taken for full native shared QA on checked-out GitHub runner. No DONE until visual review.",
         "2026-11-23T03:09:12.690Z: Native 20-source QA pipeline committed f441e53, GitHub Actions run 45104101736 failed before job steps (0 steps). Full binaries and renderer not available locally; blocked, no images claimed. Evidence docs/wallpapers/audit/2026-11-23/shared-native-runner-block.json.",
-        "2026-11-24: new scene BASE source verification and exact RGBA master reconstruction gate added to shared 20-source QA pipeline; 6 synthetic tests PASS. Real native output still needs complete checkout/runner; no DONE."
+        "2026-11-24: new scene BASE source verification and exact RGBA master reconstruction gate added to shared 20-source QA pipeline; 6 synthetic tests PASS. Real native output still needs complete checkout/runner; no DONE.",
+        "2026-11-24T03:00:32Z: recovered expired previous lease after prior scheduled run completed, no HEAD change, no active workflow or heartbeat since 02:00:23Z; no previous outputs recorded. Resume same task with actual metadata contract inspection, no duplicate generation."
       ],
       "queue_order": 45,
-      "attempts": 6,
+      "attempts": 7,
       "lease": {
-        "run_id": "wallpapers-20261124T020023Z-shared-metadata-gate",
-        "started_at": "2026-11-24T02:00:23Z",
-        "heartbeat_at": "2026-11-24T02:00:23Z",
-        "expires_at": "2026-11-24T02:55:00Z"
+        "run_id": "wallpapers-20261124T030032Z-recover-shared-metadata",
+        "started_at": "2026-11-24T03:00:32Z",
+        "heartbeat_at": "2026-11-24T03:00:32Z",
+        "expires_at": "2026-11-24T03:55:00Z"
       },
-      "updated_at": "2026-11-24T02:00:23Z",
+      "updated_at": "2026-11-24T03:00:32Z",
       "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
       "resume_condition": "Uruchomiony checkout z kompletnymi 20 PNG i logami kroków; obecny job 137461318742 ma zero kroków, a log 404.",
       "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z"
