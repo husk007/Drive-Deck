@@ -36,8 +36,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "REVIEW": 0,
+    "IN_PROGRESS": 1,
     "DONE": 69,
     "REWORK": 17,
     "BLOCKED": 0,
@@ -94,13 +94,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-24T10:05:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261124T1101Z-fog-repeat-native",
+    "started_at": "2026-11-24T11:01:00Z",
+    "heartbeat_at": "2026-11-24T11:01:00Z",
+    "expires_at": "2026-11-24T11:55:00Z",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "phase": "P0",
+    "previous_status": {
+      "shared:PREVIEW": "REVIEW"
+    },
+    "plan": "New native fog near/far horizontal seam and in-scene contrast tests from actual shared pixels; candidate only."
+  },
+  "updated_on": "2026-11-24T11:01:00Z",
   "status_counts": {
-    "TODO": 523,
-    "REVIEW": 1,
+    "DONE": 69,
     "REWORK": 17,
-    "DONE": 69
+    "TODO": 523,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3900,7 +3913,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4247,12 +4260,17 @@
         "2026-11-24T10:05:00Z: P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md"
       ],
       "queue_order": 45,
-      "attempts": 9,
-      "updated_at": "2026-11-24T10:05:00Z",
+      "attempts": 10,
+      "updated_at": "2026-11-24T11:01:00Z",
       "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
       "resume_condition": "Full native checkout/runner and all 20 source PNGs plus frozen scene master; actual full shared PREVIEW and semantic QA. Independent moon/cloud occlusion fixtures do not establish production depth or night lighting.",
       "last_failed_condition_checked_at": "2026-11-24T10:05:00Z",
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261124T1101Z-fog-repeat-native",
+        "started_at": "2026-11-24T11:01:00Z",
+        "heartbeat_at": "2026-11-24T11:01:00Z",
+        "expires_at": "2026-11-24T11:55:00Z"
+      }
     },
     {
       "id": "shared:QA",
