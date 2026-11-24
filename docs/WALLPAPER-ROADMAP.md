@@ -242,6 +242,8 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 ## 9. Bieżący postęp
 
+**Aktualizacja 2026-11-24.** Dodano kandydatów BASE dla Bałtyku (4 PNG), Kaszub (3 PNG) i Jury (3 PNG). Obejrzano złożenia na jasnym i ciemnym niebie. Trzy etapy BASE mają status REVIEW. **69 DONE, 12 REVIEW, 6 REWORK, 523 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.
+
 **Aktualizacja 2026-11-23.** Dodano 14 brakujących podglądów P0. [Śniardwy v2](../assets/wallpapers/candidates/region-mazury-v2/base_manifest.json) mają osobne plany terenu, wodę, maskę i trzciny nad taflą. BASE Mazur jest w REVIEW. **66 DONE, 11 REVIEW, 3 REWORK, 1 BLOCKED, 529 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.
 
 <!-- PROGRESS:START -->
@@ -289,10 +291,10 @@ Stan po przebiegu 2026-11-23T15:16:41.220Z · **48 DONE · 11 REVIEW · 2 REWORK
 | Beskidy | 0/12 | REF TODO; BASE TODO |
 | Bieszczady | 0/12 | REF TODO; BASE TODO |
 | Karkonosze / Sudety | 0/12 | REF TODO; BASE TODO |
-| Bałtyk | 0/12 | REF TODO; BASE TODO |
+| Bałtyk | 1/12 | REF DONE. BASE REVIEW. [4 grafiki PNG](../assets/wallpapers/candidates/region-baltyk-v1/base_manifest.json) i [podgląd warstw](../assets/wallpapers/candidates/region-baltyk-v1/preview_layers.jpg). |
 | Mazury | 1/12 | REF DONE. BASE REVIEW: [manifest v2](../assets/wallpapers/candidates/region-mazury-v2/base_manifest.json), [złożenia i maska](../assets/wallpapers/candidates/region-mazury-v2/preview_layers.jpg). Pozostały kontrola kadru i wydzielenie roślin przy brzegu. |
-| Kaszuby | 0/12 | REF TODO; BASE TODO |
-| Jura Krakowsko-Częstochowska | 0/12 | REF TODO; BASE TODO |
+| Kaszuby | 1/12 | REF DONE. BASE REVIEW. [3 grafiki PNG](../assets/wallpapers/candidates/region-kaszuby-v1/base_manifest.json) i [podgląd warstw](../assets/wallpapers/candidates/region-kaszuby-v1/preview_layers.jpg). |
+| Jura Krakowsko-Częstochowska | 1/12 | REF DONE. BASE REVIEW. [3 grafiki PNG](../assets/wallpapers/candidates/region-jura-v1/base_manifest.json) i [podgląd warstw](../assets/wallpapers/candidates/region-jura-v1/preview_layers.jpg). |
 | Puszcza Białowieska | 0/12 | REF TODO; BASE TODO |
 | Roztocze | 0/12 | REF TODO; BASE TODO |
 | Pojezierze Pomorskie | 0/12 | REF TODO; BASE TODO |
