@@ -622,3 +622,12 @@ P0 fog v2: 2 native procedural candidates, 4 new v2 BASE fixture composites plus
 P0: Tatry, Bieszczady, Roztocze independent BASE review -> REWORK. 3 actual candidate sheets and 3 exact photos viewed; 8/10 layer streams available, 4 native Roztocze layers decoded, zero overlap/bottom gaps, 2190 magenta-heuristic pixels. Crop transfer rejected; no new PNG or DONE. 65 DONE / 1 REVIEW / 24 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49.
 
 - [Report](audit/2026-11-24/p0-regional-independent-review.md). Prior sources preserved. Local binary transfer and full audit unavailable; no image publication or production promotion. Lease released, no force.
+
+
+## 2026-11-24T16:14:00Z — wallpapers-20261124T1601Z-rain-repeat
+
+P0: RAIN_FINE/RAIN_HEAVY repeat contract mismatch, full source streams decoded and SHA-256 matched; heavy vertical seam MAE 33.945 -> 1.834/2.231 in two native alpha-only trials, visual gap/soft doubled streaks remain. 5 exact native crops transferred, 10 localized actual BASE compositions, 25/25 local check_file checks. 2 crop-only diagnostic PNGs, candidate exporter, no production promotion. 63 DONE / 1 REVIEW / 26 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.
+
+- [Raport](audit/2026-11-24/p0-shared-rain-repeat.md)
+- Failure: `RAIN_REPEAT_CONTRACT_AND_STREAK_CONTINUITY`; Obtain complete native source locally; full visual repeat QA in both axes and better edge-continuous streak source preserving direction/density; do not repeat donor shifts 360/496 unchanged.
+- Source commit 2b61a0ad8babf70d71414ebb66ef9943fbdfeae7. Lease released in final publication; full native PNG export and full audit not executed.
