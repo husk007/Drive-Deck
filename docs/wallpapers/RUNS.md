@@ -514,3 +514,9 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - `zyrardow-kosciol:BASE`, `region-mazury:BASE`: REVIEW → REWORK po obejrzeniu istniejących repozytoryjnych kompozytów oraz udokumentowanych fotoreferencji. Oceniono też trzy izolowane PNG Mazur; woda zawiera ślady trzcin, a piasek nasady. Dla kościoła przybliżona relacja rozstawu wież do wysokości fasady 0,46 w kandydacie wobec 0,22–0,23 na zdjęciach (ocena wizualna, nie kalibracja kamery).
 - Zapisano dwa nowe failure_key i warunki wznowienia. Hiellego i shared PREVIEW bez zmian. Brak lokalnego checkoutu (DNS GitHub), brak pełnego audit_assets.py i hashlib dla obrazów; nie zmieniano PNG. 0 nowych kompozytów/generacji, 0 zaakceptowanych BASE, 0 pełnych QA. 69 DONE / 10 REVIEW / 5 REWORK / 526 TODO; 610 rekordów. Dzierżawa zwolniona, bez P2.
 - Raport: [p0-alternate-base-review.json](audit/2026-11-24/p0-alternate-base-review.json). SHA-256 lokalnego raportu (Python hashlib): ce493e15b2e9283e4e3b79318a9a248904924497f5a02f1a70c31ee1e5699569; zdalny readback do weryfikacji po publikacji.
+
+
+## 2026-11-24T03:00:32Z — odzyskanie P0 shared metadata/repeat gate
+
+- P0 shared PREVIEW: odtworzono wygasłą dzierżawę, przejrzano 20 rzeczywistych metadanych. Naprawiono błąd tekstowego compositing cirrus, błędny krok powielania miniatur i pomiar krawędzi w skali miniatury. 10/10 lokalnych testów pomocniczych PASS (wycinki metadanych i syntetyczne fixtures). Brak pełnych PNG/checkoutu, audytu PNG i kompozytów, więc shared PREVIEW REVIEW, QA TODO. 69 DONE, 10 REVIEW, 5 REWORK, 526 TODO; 610 rekordów, BASE 0/49, pełne QA 0/49, PNG/generacje 0.
+- Raport: [p0-shared-metadata-repeat-gate.json](audit/2026-11-24/p0-shared-metadata-repeat-gate.json). Brak force; dzierżawa zwolniona w końcowym commicie.

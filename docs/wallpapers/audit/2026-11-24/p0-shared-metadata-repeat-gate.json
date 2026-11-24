@@ -1,0 +1,58 @@
+{
+  "run_id": "wallpapers-20261124T030032Z-recover-shared-metadata",
+  "source_commit": "b5930861d7a1d4159bda5f10ed40945ae9031a2a",
+  "task_id": "shared:PREVIEW",
+  "phase": "P0",
+  "date": "2026-11-24T03:00:32Z",
+  "classification": "TECHNICAL_TESTS_ONLY",
+  "production_ready": false,
+  "findings": [
+    {
+      "path": "assets/wallpapers/shared/cloud_cirrus.json",
+      "actual": "compositing is a string",
+      "old_error": "AttributeError: 'str' object has no attribute 'get' when eager default is evaluated",
+      "fix": "type-safe explicit boolean repeatability declarations"
+    },
+    {
+      "path": "assets/wallpapers/shared/cloud_overcast.json",
+      "actual": "tiles=false",
+      "fix": "recognize top-level tiles boolean"
+    },
+    {
+      "path": "scripts/wallpapers/build_shared_native_qa.py",
+      "old_error": "fit(1280x720,300,105) yields 186x105, but repeat stride used 300x105; 114-pixel gaps and guide lines were mistaken for seam evidence",
+      "fix": "repeat at actual dimensions; no lines over content; measure native alpha and composited RGB on dark/light backgrounds; include all declared tileable materials"
+    }
+  ],
+  "metadata_inspected": 20,
+  "metadata_declared_false": 13,
+  "metadata_no_explicit_boolean": 7,
+  "local_python_tests": {
+    "passed": 10,
+    "total": 10,
+    "scope": "actual metadata excerpts and synthetic non-square/alpha/color fixtures; no real source PNGs"
+  },
+  "local_hashlib": [
+    {
+      "path": "scripts/wallpapers/shared_preview_checks.py",
+      "bytes": 2152,
+      "sha256": "1973a1bbbcc792465167877089f7c7e52988c52387a77eefe058b79c65efaf26"
+    },
+    {
+      "path": "scripts/wallpapers/test_shared_preview_checks.py",
+      "bytes": 2577,
+      "sha256": "dd669af8813e147cc03f5e6b0d1eb4459468bdf7509b3284e030061f65e96234"
+    }
+  ],
+  "remaining": "Full native checkout, run audit_assets.py, build previews, inspect native and scene composites. Local git ls-remote DNS failed, full real PNG QA and compression not run.",
+  "lease_recovery": "Prior scheduled run completed at 02:06:26Z; last lease heartbeat 02:00:23Z; expired 02:55Z; unchanged HEAD and no running Actions in recent list. CAS recovery, no duplicate generation.",
+  "new_png": 0,
+  "new_composites": 0,
+  "imagegen_used": 0,
+  "imagegen_rejected": 0,
+  "shared_preview_status": "REVIEW",
+  "shared_qa_status": "TODO",
+  "accepted_base": 0,
+  "scene_qa": 0,
+  "readback": "Pending final commit readback; no claimed visual approval"
+}

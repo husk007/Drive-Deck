@@ -36,8 +36,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 9,
-    "IN_PROGRESS": 1,
+    "REVIEW": 10,
+    "IN_PROGRESS": 0,
     "DONE": 69,
     "REWORK": 5,
     "BLOCKED": 0,
@@ -94,24 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T030032Z-recover-shared-metadata",
-    "started_at": "2026-11-24T03:00:32Z",
-    "heartbeat_at": "2026-11-24T03:00:32Z",
-    "expires_at": "2026-11-24T03:55:00Z",
-    "task_ids": [
-      "shared:PREVIEW"
-    ],
-    "phase": "P0",
-    "purpose": "Recover previous shared PREVIEW metadata gate; validate real metadata and fix reproducible source contract errors if found."
-  },
+  "active_run": null,
   "updated_on": "2026-11-24T03:00:32Z",
   "status_counts": {
     "DONE": 69,
     "REWORK": 5,
     "TODO": 526,
-    "IN_PROGRESS": 1,
-    "REVIEW": 9
+    "REVIEW": 10
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3905,7 +3894,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4130,7 +4119,9 @@
         "gate_note_20261124": "Created independently testable native BASE pixel gate for full shared fixture composites; 6 synthetic tests PASS locally. Full 20-source repository PNG run and visual review NOT executed; shared PREVIEW remains REVIEW.",
         "gate_tool": "scripts/wallpapers/verify_base_layers.py",
         "gate_tests": "scripts/wallpapers/test_verify_base_layers.py",
-        "gate_scope": "technical fixture; Hiellego BASE remains REWORK and roots rejected; no production approval"
+        "gate_scope": "technical fixture; Hiellego BASE remains REWORK and roots rejected; no production approval",
+        "gate_note_20261124_metadata": "Real cirrus metadata exposes eager .get() crash; exact adjacency and native edge measurements fixed. 10 local helper tests PASS. Native source execution/visual review pending.",
+        "metadata_gate_report": "docs/wallpapers/audit/2026-11-24/p0-shared-metadata-repeat-gate.json"
       },
       "notes": [
         "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE.",
@@ -4139,16 +4130,11 @@
         "2026-11-23T03:06:06.720Z: Lease taken for full native shared QA on checked-out GitHub runner. No DONE until visual review.",
         "2026-11-23T03:09:12.690Z: Native 20-source QA pipeline committed f441e53, GitHub Actions run 45104101736 failed before job steps (0 steps). Full binaries and renderer not available locally; blocked, no images claimed. Evidence docs/wallpapers/audit/2026-11-23/shared-native-runner-block.json.",
         "2026-11-24: new scene BASE source verification and exact RGBA master reconstruction gate added to shared 20-source QA pipeline; 6 synthetic tests PASS. Real native output still needs complete checkout/runner; no DONE.",
-        "2026-11-24T03:00:32Z: recovered expired previous lease after prior scheduled run completed, no HEAD change, no active workflow or heartbeat since 02:00:23Z; no previous outputs recorded. Resume same task with actual metadata contract inspection, no duplicate generation."
+        "2026-11-24T03:00:32Z: recovered expired previous lease after prior scheduled run completed, no HEAD change, no active workflow or heartbeat since 02:00:23Z; no previous outputs recorded. Resume same task with actual metadata contract inspection, no duplicate generation.",
+        "2026-11-24T03:00:32Z: Recovered expired lease; inspected 20 real shared metadata records; fixed cirrus string compositing crash and thumbnail repeat stride, added explicit declarations/native edge metrics and 10 helper regression tests. No real PNG run; REVIEW, not DONE."
       ],
       "queue_order": 45,
       "attempts": 7,
-      "lease": {
-        "run_id": "wallpapers-20261124T030032Z-recover-shared-metadata",
-        "started_at": "2026-11-24T03:00:32Z",
-        "heartbeat_at": "2026-11-24T03:00:32Z",
-        "expires_at": "2026-11-24T03:55:00Z"
-      },
       "updated_at": "2026-11-24T03:00:32Z",
       "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
       "resume_condition": "Uruchomiony checkout z kompletnymi 20 PNG i logami kroków; obecny job 137461318742 ma zero kroków, a log 404.",
@@ -21176,5 +21162,5 @@
     "production_ready": false,
     "report_path": "docs/wallpapers/audit/2026-11-24/p0-native-base-gate.json"
   },
-  "last_run_note": "P0 alternate BASE visual review: church and Mazury REVIEW -> REWORK. Six existing repo images and three reference photos reviewed; zero new PNG/generations. docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json"
+  "last_run_note": "P0 shared metadata and repeat gate repaired; 10 local helper tests PASS; actual 20-source preview not produced, review remains."
 }

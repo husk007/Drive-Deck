@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageChops
 from verify_base_layers import compose_verified_base
+from shared_preview_checks import repeatability, hard_repeat, native_edge_metrics
 
 ROOT = Path(__file__).resolve().parents[2]
 SHARED = ROOT / "assets/wallpapers/shared"
@@ -68,14 +69,14 @@ def main():
         hist = pic.getchannel("A").histogram()
         meta_path = path.with_suffix(".json")
         meta = json.loads(meta_path.read_text(encoding="utf8"))
-        tiling = meta.get("tileable", meta.get("compositing", {}).get("tileable",
-                         meta.get("compositing", {}).get("repeatable", False)))
+        tiling, declarations = repeatability(meta)
         evidence.append({"id":task["id"],"path":rec["path"],"bytes":len(raw),
             "sha256":sha(raw),"size":[pic.width,pic.height],
             "alpha":{"transparent":hist[0],"partial":sum(hist[1:255]),"opaque":hist[255],
                      "min":next(i for i,v in enumerate(hist) if v),
                      "max":next(i for i in range(255,-1,-1) if hist[i])},
-            "declared_tileable":tiling})
+            "declared_tileable":tiling,"repeatability_declarations":declarations,
+            "native_edge_metrics":native_edge_metrics(pic)})
         sources.append((task, pic))
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -99,9 +100,11 @@ def main():
     contact_path=OUT/"contact_sheet.png"
     contact.convert("RGB").save(contact_path,format="PNG",optimize=True,compress_level=9)
 
-    # Deliberately hard-repeated 2x2 test for chosen effects.
-    chosen=["shared:FOG_FAR","shared:FOG_NEAR","shared:RAIN_FINE","shared:RAIN_HEAVY"]
-    tiles=Image.new("RGBA",(640*2,260*2),(17,25,34,255))
+    # Adjacent 2x2 repeats without artificial gaps/guide lines. Include every
+    # explicitly tileable input, plus four historical weather diagnostics.
+    chosen=list(dict.fromkeys(["shared:FOG_FAR","shared:FOG_NEAR","shared:RAIN_FINE","shared:RAIN_HEAVY"]
+                + [e["id"] for e in evidence if e["declared_tileable"] is True]))
+    tiles=Image.new("RGBA",(640*2,260*((len(chosen)+1)//2)),(17,25,34,255))
     dt=ImageDraw.Draw(tiles)
     issues=[]
     for i,ident in enumerate(chosen):
@@ -109,16 +112,12 @@ def main():
         source=fit(pic,300,105)
         x,y=(i%2)*640,(i//2)*260
         dt.text((x+10,y+7),ident+" — HARD REPEAT 2x2 (diagnostic, not seamless)",fill="white",font=font(13))
-        ground=Image.new("RGBA",(600,210),(49,64,76,255))
-        for dy in (0,105):
-            for dx in (0,300):
-                ground.alpha_composite(source,(dx,dy))
-        tiles.alpha_composite(ground,(x+12,y+30))
-        dt.line([(x+12+300,y+30),(x+12+300,y+240)],fill=(232,91,82,255),width=1)
-        dt.line([(x+12,y+135),(x+612,y+135)],fill=(232,91,82,255),width=1)
-        issues.append({"id":ident,"repeat":"hard repetition demonstrated only",
-                       "left_right_alpha_diff_mean":sum(abs(source.getchannel("A").getpixel((0,j))-source.getchannel("A").getpixel((source.width-1,j))) for j in range(source.height))/source.height,
-                       "top_bottom_alpha_diff_mean":sum(abs(source.getchannel("A").getpixel((j,0))-source.getchannel("A").getpixel((j,source.height-1))) for j in range(source.width))/source.width})
+        ground=hard_repeat(source)
+        tiles.alpha_composite(ground,(x+(640-ground.width)//2,y+30+(210-ground.height)//2))
+        issues.append({"id":ident,"repeat":"adjacent hard repetition demonstrated only",
+                       "preview_tile_size":list(source.size),
+                       "native_edge_metrics":native_edge_metrics(pic),
+                       "visual_review":"PENDING"})
     tiles_path=OUT/"tile_edges.png"
     tiles.convert("RGB").save(tiles_path,format="PNG",optimize=True,compress_level=9)
 
@@ -150,7 +149,7 @@ def main():
         "outputs":outputs,"seam_tests":issues,
         "base_layer_registration": base_validation,
         "master":{"path":str(MASTER.relative_to(ROOT)),"sha256":sha(raw_master),"size":list(base.size),
-                  "acceptance":"FIXTURE ONLY; BASE remains REVIEW"},
+                  "acceptance":"FIXTURE ONLY; BASE is not production approved"},
         "limits":["Individual large source PNGs were decoded at native resolution; contact sheet uses scaled thumbnails",
                   "Hard 2x2 repetition is diagnostic, not a claim of tileability",
                   "No automatic visual/semantic approval, animation proof or app renderer",
