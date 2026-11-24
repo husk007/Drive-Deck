@@ -640,3 +640,5 @@ P0: RAIN_FINE/RAIN_HEAVY repeat contract mismatch, full source streams decoded a
 P0 leaf atlas: 32/32 native cells nonempty and clear gutters; 22 contain disconnected alpha components (481 pixels); cell 7 original/one largest-component fixture and 4 actual BASE compositions, 13 local file checks PASS, zero opaque-foreground leakage. Broken protruding lines and stylized leaf remain; LEAF_PARTICLES DONE -> REWORK. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.
 
 - [Raport](audit/2026-11-24/p0-leaf-atlas-topology.md). [Candidate](../../assets/wallpapers/candidates/shared-leaf-topology-v1/leaf-cell7-largest-component-fixture.png). Native original full source SHA-256 in connector, transferred cell RGBA SHA-256 matches Python. Original preserved; no runtime promotion, no full repo audit. Lease released; no force. Post-publish verification pending.
+
+- Post-publication readback aaa2900927b46e0049d68d2ff164f8f51fb68464: final PNG full-byte SHA-256 matches Python hashlib (2178 B); BACKLOG 610 records, no active lease. No production promotion.
