@@ -631,3 +631,5 @@ P0: RAIN_FINE/RAIN_HEAVY repeat contract mismatch, full source streams decoded a
 - [Raport](audit/2026-11-24/p0-shared-rain-repeat.md)
 - Failure: `RAIN_REPEAT_CONTRACT_AND_STREAK_CONTINUITY`; Obtain complete native source locally; full visual repeat QA in both axes and better edge-continuous streak source preserving direction/density; do not repeat donor shifts 360/496 unchanged.
 - Source commit 2b61a0ad8babf70d71414ebb66ef9943fbdfeae7. Lease released in final publication; full native PNG export and full audit not executed.
+
+- Post-publication readback of ea73792c1479fbd0630774d737d7d2ec18c6a63e: both fixture PNGs (3571/2169 B), report (5292 B), exporter (2748 B) full-byte SHA-256 matches local Python hashlib. No production promotion.

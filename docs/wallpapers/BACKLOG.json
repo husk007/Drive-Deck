@@ -4452,7 +4452,7 @@
           "production_ready": false
         },
         "full_audit_executed": false,
-        "new_dependency_defect": "FOG_FAR/FOG_NEAR horizontal repeat contract reopened"
+        "new_dependency_defect": "FOG_FAR/FOG_NEAR horizontal repeat, SNOW_FALL/HAIL atlas, RAIN_FINE/RAIN_HEAVY repeat contract reopened"
       },
       "notes": [
         "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE.",
@@ -4471,7 +4471,7 @@
       "attempts": 10,
       "updated_at": "2026-11-24T11:06:00Z",
       "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
-      "resume_condition": "Corrected fog dependencies and full native checkout/runner/all required shared source PNGs plus scene master; actual full shared PREVIEW and semantic QA.",
+      "resume_condition": "Corrected shared weather dependencies and full native checkout/runner/all required shared source PNGs plus scene master; actual full shared PREVIEW and semantic QA.",
       "last_failed_condition_checked_at": "2026-11-24T11:06:00Z",
       "lease": null
     },
@@ -22342,33 +22342,67 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "run_id": "wallpapers-20261124T1502Z-regional-review",
-    "at": "2026-11-24T15:12:00Z",
-    "kind": "independent_regional_base_review",
+    "run_id": "wallpapers-20261124T1601Z-rain-repeat",
+    "at": "2026-11-24T16:15:00Z",
+    "kind": "shared_rain_repeat_contract_and_crop_trials",
     "task_ids": [
-      "region-tatry:BASE",
-      "region-bieszczady:BASE",
-      "region-roztocze:BASE"
+      "shared:RAIN_FINE",
+      "shared:RAIN_HEAVY"
     ],
-    "source_commit": "aa5bb8741bd4ee7bddbb820688d5d20d3e414454",
-    "report_path": "docs/wallpapers/audit/2026-11-24/p0-regional-independent-review.md",
-    "report_sha256_local": "a631843f03174f0861749dc23517dd984372124a1fe99e18d0400b6002fe627d",
-    "report_bytes_local": 5751,
-    "source_previews_viewed": 3,
-    "exact_photos_viewed": 3,
-    "layer_streams_available": 8,
-    "layer_streams_expected": 10,
-    "decoded_native_roztocze": 4,
-    "overlap_pixels": 0,
-    "bottom_100_uncovered": 0,
-    "magenta_heuristic_pixels": 2190,
-    "new_png": 0,
+    "source_commit": "2b61a0ad8babf70d71414ebb66ef9943fbdfeae7",
+    "published_commit": "ea73792c1479fbd0630774d737d7d2ec18c6a63e",
+    "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-rain-repeat.md",
+    "report_sha256_local": "85f2aef03e684e8e5d7e86417c888864ee7df3ecb1d143f60ed11db16d272e11",
+    "report_bytes_local": 5292,
+    "artifacts": [
+      {
+        "path": "assets/wallpapers/candidates/shared-rain-repeat-v1/rain-vertical-seam-native-patches-fixture.png",
+        "bytes": 3571,
+        "sha256": "6df3646e6ef61787c1f3972febef91e19f90f744d9ac1751d7c9270e8e7f8e8a",
+        "width": 96,
+        "height": 64,
+        "blob": "1c9f71091d268402b1d837f79a55ca054741fbf9",
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "media_type": "image/png",
+        "candidate": true,
+        "production_ready": false,
+        "verified_at": "2026-11-24T16:15:00Z",
+        "verification": "Python hashlib on final local PNG; independent SHA-256 of complete post-publication repository bytes matches",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-rain-repeat-v1/rain-vertical-seam-native-patches-fixture.png",
+        "verified_commit": "ea73792c1479fbd0630774d737d7d2ec18c6a63e",
+        "remote_bytes_sha256_verified": true
+      },
+      {
+        "path": "assets/wallpapers/candidates/shared-rain-repeat-v1/rain_heavy-repair2-patch-fixture.png",
+        "bytes": 2169,
+        "sha256": "db4a94fd768153ed4c687c42e705060fdc7f0848be1f99513e4376544ae9dc1c",
+        "width": 48,
+        "height": 32,
+        "blob": "13599bbc578ed69693ef4e0ba089dcf69f43f158",
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "media_type": "image/png",
+        "candidate": true,
+        "production_ready": false,
+        "verified_at": "2026-11-24T16:15:00Z",
+        "verification": "Python hashlib on final local PNG; independent SHA-256 of complete post-publication repository bytes matches",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-rain-repeat-v1/rain_heavy-repair2-patch-fixture.png",
+        "verified_commit": "ea73792c1479fbd0630774d737d7d2ec18c6a63e",
+        "remote_bytes_sha256_verified": true
+      }
+    ],
+    "full_source_connector_sha256_matches": 2,
+    "full_native_python_export": false,
+    "exact_source_crops": 5,
+    "local_composites": 10,
+    "local_check_file_pass": 25,
+    "new_png": 2,
     "new_done": 0,
     "generations_used": 0,
     "generations_rejected": 0,
     "production_ready": false,
-    "full_audit_executed": false,
-    "transfer_failure": "Three masters and two layers unavailable; diagnostic crop rejected on byte length mismatch."
+    "full_audit_executed": false
   },
-  "last_run_note": "2026-11-24T15:12:00Z: Independent three-region BASE review -> REWORK. 65 DONE, 1 REVIEW, 24 REWORK, 520 TODO."
+  "last_run_note": "2026-11-24T16:15:00Z: rain repeat contract mismatch, RAIN_FINE/RAIN_HEAVY REWORK; two diagnostic PNGs, report and exporter full readback SHA-256 match. 63 DONE, 1 REVIEW, 26 REWORK, 520 TODO."
 }
