@@ -254,6 +254,8 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 ## 9. Bieżący postęp
 
+**Aktualizacja 2026-11-24.** 10 nowych warstw PNG: Tatry (3), Bieszczady (3), Roztocze (4). Trzy etapy BASE w REVIEW. **65 DONE, 4 REVIEW, 21 REWORK, 520 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.
+
 **Aktualizacja 2026-11-24.** Dodano kandydatów BASE dla Bałtyku (4 PNG), Kaszub (3 PNG) i Jury (3 PNG). Obejrzano złożenia na jasnym i ciemnym niebie. Trzy etapy BASE mają status REVIEW. **69 DONE, 12 REVIEW, 6 REWORK, 523 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.
 
 **Aktualizacja 2026-11-23.** Dodano 14 brakujących podglądów P0. [Śniardwy v2](../assets/wallpapers/candidates/region-mazury-v2/base_manifest.json) mają osobne plany terenu, wodę, maskę i trzciny nad taflą. BASE Mazur jest w REVIEW. **66 DONE, 11 REVIEW, 3 REWORK, 1 BLOCKED, 529 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.
@@ -312,16 +314,16 @@ Stan bieżący 2026-11-24T12:05:09Z: **67 DONE · 1 REVIEW · 19 REWORK · 523 T
 | Koszalin | 1/12 | REF DONE; BASE TODO |
 | Słupsk | 1/12 | REF DONE; BASE TODO |
 | Wałbrzych | 1/12 | REF DONE; BASE TODO |
-| Tatry | 1/12 | REF DONE; BASE TODO |
+| Tatry | 1/12 | REF DONE. BASE REVIEW: [3 warstwy PNG](../assets/wallpapers/candidates/region-tatry-v1/base_manifest.json) i [podgląd](../assets/wallpapers/candidates/region-tatry-v1/preview_layers.jpg). |
 | Beskidy | 1/12 | REF DONE; BASE TODO |
-| Bieszczady | 1/12 | REF DONE; BASE TODO |
+| Bieszczady | 1/12 | REF DONE. BASE REVIEW: [3 warstwy PNG](../assets/wallpapers/candidates/region-bieszczady-v1/base_manifest.json) i [podgląd](../assets/wallpapers/candidates/region-bieszczady-v1/preview_layers.jpg). |
 | Karkonosze / Sudety | 1/12 | REF DONE; BASE TODO |
 | Bałtyk | 1/12 | REF DONE; BASE REWORK |
 | Mazury | 1/12 | REF DONE; BASE REWORK |
 | Kaszuby | 1/12 | REF DONE; BASE REWORK |
 | Jura Krakowsko-Częstochowska | 1/12 | REF DONE; BASE REWORK |
 | Puszcza Białowieska | 1/12 | REF DONE; BASE TODO |
-| Roztocze | 1/12 | REF DONE; BASE TODO |
+| Roztocze | 1/12 | REF DONE. BASE REVIEW: [4 warstwy PNG](../assets/wallpapers/candidates/region-roztocze-v1/base_manifest.json) i [podgląd](../assets/wallpapers/candidates/region-roztocze-v1/preview_layers.jpg). |
 | Pojezierze Pomorskie | 1/12 | REF DONE; BASE TODO |
 | Żuławy | 1/12 | REF DONE; BASE TODO |
 | Dolina Wisły | 1/12 | REF DONE; BASE TODO |
