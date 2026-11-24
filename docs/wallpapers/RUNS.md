@@ -615,3 +615,10 @@ P0 fog v2: 2 native procedural candidates, 4 new v2 BASE fixture composites plus
 - Roztocze — 4 warstwy. [Manifest](../../assets/wallpapers/candidates/region-roztocze-v1/base_manifest.json) i [podgląd](../../assets/wallpapers/candidates/region-roztocze-v1/preview_layers.jpg). Porównać wysokość kamery i zakończenie kładki z referencją. Sprawdzić w powiększeniu wąskie słupki i prześwity balustrady. Oddzielna warstwa przechowuje widoczne piksele kładki; pod piaskiem i wodą nie rekonstruowano miejsc, które zasłania. Na części koron drzew przy linii nieba pozostaje słaby fioletowy zafarb.
 - Trzy oryginalne kadry, 10 warstw RGBA 1672 × 941 oraz podglądy jasnego i ciemnego nieba, granic ról i jednej odizolowanej warstwy w każdej scenie.
 - BASE trzech scen REVIEW. 65 DONE, 4 REVIEW, 21 REWORK, 520 TODO. Zaakceptowane BASE 0/49, pełne QA 0/49.
+
+
+## 2026-11-24T15:12:00Z — wallpapers-20261124T1502Z-regional-review
+
+P0: Tatry, Bieszczady, Roztocze independent BASE review -> REWORK. 3 actual candidate sheets and 3 exact photos viewed; 8/10 layer streams available, 4 native Roztocze layers decoded, zero overlap/bottom gaps, 2190 magenta-heuristic pixels. Crop transfer rejected; no new PNG or DONE. 65 DONE / 1 REVIEW / 24 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49.
+
+- [Report](audit/2026-11-24/p0-regional-independent-review.md). Prior sources preserved. Local binary transfer and full audit unavailable; no image publication or production promotion. Lease released, no force.

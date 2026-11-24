@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 0,
     "DONE": 65,
-    "REWORK": 21,
+    "REWORK": 24,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,24 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T1502Z-regional-review",
-    "started_at": "2026-11-24T15:02:00Z",
-    "heartbeat": "2026-11-24T15:02:00Z",
-    "expires_at": "2026-11-24T15:55:00Z",
-    "task_ids": [
-      "region-tatry:BASE",
-      "region-bieszczady:BASE",
-      "region-roztocze:BASE"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-11-24",
   "status_counts": {
     "DONE": 65,
-    "REWORK": 21,
+    "REWORK": 24,
     "TODO": 520,
-    "REVIEW": 1,
-    "IN_PROGRESS": 3
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -16687,7 +16676,7 @@
       "id": "region-tatry:BASE",
       "scene_id": "region-tatry",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-tatry:REF"
       ],
@@ -16775,7 +16764,7 @@
         }
       ],
       "qa": {
-        "status": "REVIEW",
+        "status": "REWORK",
         "production_ready": false,
         "reviewed_at": "2026-11-24T14:19:35Z",
         "manifest_path": "assets/wallpapers/candidates/region-tatry-v1/base_manifest.json",
@@ -16791,7 +16780,17 @@
             "result": "PENDING",
             "evidence": "Porównać układ Mięguszowieckich Szczytów i Mnicha z fotografią. Sprawdzić granice kamieni i drobnej roślinności na brzegu przy powiększeniu."
           }
-        ]
+        ],
+        "independent_review": {
+          "at": "2026-11-24T15:12:00Z",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-regional-independent-review.md",
+          "result": "Photo comparison: central massif skyline differs, right bank straightened and rocky foreground differs; light inventory contradictory (no artificial lamps visible).",
+          "full_native_audit": false,
+          "new_generation": false,
+          "source_commit": "aa5bb8741bd4ee7bddbb820688d5d20d3e414454"
+        },
+        "failure_key": "REGIONAL_NATIVE_MASTER_TRANSFER_AND_VIEWPOINT",
+        "resumption_condition": "Correct artistic master against exact photo, full native binary transfer and actual layer composite/semantic QA."
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -16800,19 +16799,9 @@
         "Pierwszy kandydat BASE, z podglądami na dwóch tłach nieba."
       ],
       "queue_order": 444,
-      "updated_at": "2026-11-24T15:02:00Z",
+      "updated_at": "2026-11-24T15:12:00Z",
       "attempts": 2,
-      "lease": {
-        "run_id": "wallpapers-20261124T1502Z-regional-review",
-        "started_at": "2026-11-24T15:02:00Z",
-        "heartbeat": "2026-11-24T15:02:00Z",
-        "expires_at": "2026-11-24T15:55:00Z",
-        "task_ids": [
-          "region-tatry:BASE",
-          "region-bieszczady:BASE",
-          "region-roztocze:BASE"
-        ]
-      }
+      "lease": null
     },
     {
       "id": "region-tatry:DEPTH",
@@ -17475,7 +17464,7 @@
       "id": "region-bieszczady:BASE",
       "scene_id": "region-bieszczady",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-bieszczady:REF"
       ],
@@ -17563,7 +17552,7 @@
         }
       ],
       "qa": {
-        "status": "REVIEW",
+        "status": "REWORK",
         "production_ready": false,
         "reviewed_at": "2026-11-24T14:19:35Z",
         "manifest_path": "assets/wallpapers/candidates/region-bieszczady-v1/base_manifest.json",
@@ -17579,7 +17568,17 @@
             "result": "PENDING",
             "evidence": "Sprawdzić profil połoniny z fotografią. Warstwa roślinności pierwszego planu obejmuje większe skupiska. Cienkie łodygi i część runa nadal leżą w bazie; wymiana sezonowa wymaga także uzupełnienia podłoża pod wycięciami."
           }
-        ]
+        ],
+        "independent_review": {
+          "at": "2026-11-24T15:12:00Z",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-regional-independent-review.md",
+          "result": "Photo comparison: central convex crest replaced by straight rising slope; fewer receding ridges, remaining seasonal vegetation in terrain.",
+          "full_native_audit": false,
+          "new_generation": false,
+          "source_commit": "aa5bb8741bd4ee7bddbb820688d5d20d3e414454"
+        },
+        "failure_key": "REGIONAL_NATIVE_MASTER_TRANSFER_AND_VIEWPOINT",
+        "resumption_condition": "Correct artistic master against exact photo, full native binary transfer and actual layer composite/semantic QA."
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -17588,19 +17587,9 @@
         "Pierwszy kandydat BASE, z podglądami na dwóch tłach nieba."
       ],
       "queue_order": 468,
-      "updated_at": "2026-11-24T15:02:00Z",
+      "updated_at": "2026-11-24T15:12:00Z",
       "attempts": 2,
-      "lease": {
-        "run_id": "wallpapers-20261124T1502Z-regional-review",
-        "started_at": "2026-11-24T15:02:00Z",
-        "heartbeat": "2026-11-24T15:02:00Z",
-        "expires_at": "2026-11-24T15:55:00Z",
-        "task_ids": [
-          "region-tatry:BASE",
-          "region-bieszczady:BASE",
-          "region-roztocze:BASE"
-        ]
-      }
+      "lease": null
     },
     {
       "id": "region-bieszczady:DEPTH",
@@ -20509,7 +20498,7 @@
       "id": "region-roztocze:BASE",
       "scene_id": "region-roztocze",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-roztocze:REF"
       ],
@@ -20610,7 +20599,7 @@
         }
       ],
       "qa": {
-        "status": "REVIEW",
+        "status": "REWORK",
         "production_ready": false,
         "reviewed_at": "2026-11-24T14:19:35Z",
         "manifest_path": "assets/wallpapers/candidates/region-roztocze-v1/base_manifest.json",
@@ -20626,7 +20615,17 @@
             "result": "PENDING",
             "evidence": "Porównać wysokość kamery i zakończenie kładki z referencją. Sprawdzić w powiększeniu wąskie słupki i prześwity balustrady. Oddzielna warstwa przechowuje widoczne piksele kładki; pod piaskiem i wodą nie rekonstruowano miejsc, które zasłania. Na części koron drzew przy linii nieba pozostaje słaby fioletowy zafarb."
           }
-        ]
+        ],
+        "independent_review": {
+          "at": "2026-11-24T15:12:00Z",
+          "report_path": "docs/wallpapers/audit/2026-11-24/p0-regional-independent-review.md",
+          "result": "Photo comparison: symmetrical level boardwalk versus elevated asymmetric approach; missing tree/angled shoreline/reed meadow. Purple spill visible, 2190 magenta-heuristic pixels in terrain_far; rail gap semantics unresolved.",
+          "full_native_audit": false,
+          "new_generation": false,
+          "source_commit": "aa5bb8741bd4ee7bddbb820688d5d20d3e414454"
+        },
+        "failure_key": "REGIONAL_NATIVE_MASTER_TRANSFER_AND_VIEWPOINT",
+        "resumption_condition": "Correct artistic master against exact photo, full native binary transfer and actual layer composite/semantic QA."
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -20635,19 +20634,9 @@
         "Pierwszy kandydat BASE, z podglądami na dwóch tłach nieba."
       ],
       "queue_order": 552,
-      "updated_at": "2026-11-24T15:02:00Z",
+      "updated_at": "2026-11-24T15:12:00Z",
       "attempts": 2,
-      "lease": {
-        "run_id": "wallpapers-20261124T1502Z-regional-review",
-        "started_at": "2026-11-24T15:02:00Z",
-        "heartbeat": "2026-11-24T15:02:00Z",
-        "expires_at": "2026-11-24T15:55:00Z",
-        "task_ids": [
-          "region-tatry:BASE",
-          "region-bieszczady:BASE",
-          "region-roztocze:BASE"
-        ]
-      }
+      "lease": null
     },
     {
       "id": "region-roztocze:DEPTH",
@@ -22337,89 +22326,33 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "run_id": "wallpapers-20261124T1400Z-fog-style-refinement",
-    "at": "2026-11-24T14:08:00Z",
-    "kind": "procedural_fog_style_refinement_v2",
+    "run_id": "wallpapers-20261124T1502Z-regional-review",
+    "at": "2026-11-24T15:12:00Z",
+    "kind": "independent_regional_base_review",
     "task_ids": [
-      "shared:FOG_FAR",
-      "shared:FOG_NEAR"
+      "region-tatry:BASE",
+      "region-bieszczady:BASE",
+      "region-roztocze:BASE"
     ],
-    "scene_ids": [
-      "zyrardow-kosciol",
-      "warszawa-pkin"
-    ],
-    "source_commit": "a0521672553fc13771f4fae0c74ad2ef075d5050",
-    "report_path": "docs/wallpapers/audit/2026-11-24/p0-fog-style-refinement.md",
-    "artifacts": [
-      {
-        "task_id": "shared:FOG_FAR",
-        "name": "fog_far",
-        "bytes": 147028,
-        "sha256": "ecb476b5de0c01ca441a6a78cb8411bbbf4d6d00aa032dfc2461b10e66627181",
-        "git_blob_sha": "3fa48dad5af9a98af36f8dbd8f9eb2d34e55fe5f",
-        "alpha_max": 45,
-        "transparent_pixels": 536560,
-        "partial_alpha_pixels": 385040,
-        "mean_alpha_v1": 2.497348090277778,
-        "mean_alpha_v2": 7.118475477430556,
-        "interior_step_max": 2,
-        "source_v1_sha256": "7c93b9247348a6916ad69c3c4ea575b7069c1cca320c275f4b5fe16a672baa07",
-        "path": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
-        "width": 1280,
-        "height": 720,
-        "mode": "indexed8+tRNS",
-        "alpha_min": 0,
-        "edge_alpha_delta": 0,
-        "media_type": "image/png",
-        "candidate": true,
-        "production_ready": false,
-        "source_commit": "a0521672553fc13771f4fae0c74ad2ef075d5050",
-        "source_path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
-        "source_master": "assets/wallpapers/shared/fog_far.png",
-        "report": "docs/wallpapers/audit/2026-11-24/p0-fog-style-refinement.md",
-        "observed_at": "2026-11-24T14:08:00Z"
-      },
-      {
-        "task_id": "shared:FOG_NEAR",
-        "name": "fog_near",
-        "bytes": 259819,
-        "sha256": "94710f44a97c3828424c85a2e4015bd0974d10006be1a4769599c69f592920e1",
-        "git_blob_sha": "5212ba7af893c2f6d2a79d3134786046c32db9d3",
-        "alpha_max": 91,
-        "transparent_pixels": 354400,
-        "partial_alpha_pixels": 567200,
-        "mean_alpha_v1": 4.045567491319445,
-        "mean_alpha_v2": 16.744373914930556,
-        "interior_step_max": 4,
-        "source_v1_sha256": "8dbaed97a8bcde960c9a28325bc599faff96449cff6baae5c85e409a20a147e8",
-        "path": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
-        "width": 1280,
-        "height": 720,
-        "mode": "indexed8+tRNS",
-        "alpha_min": 0,
-        "edge_alpha_delta": 0,
-        "media_type": "image/png",
-        "candidate": true,
-        "production_ready": false,
-        "source_commit": "a0521672553fc13771f4fae0c74ad2ef075d5050",
-        "source_path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
-        "source_master": "assets/wallpapers/shared/fog_near.png",
-        "report": "docs/wallpapers/audit/2026-11-24/p0-fog-style-refinement.md",
-        "observed_at": "2026-11-24T14:08:00Z"
-      }
-    ],
-    "method": "Deterministic procedural refinement of measured native row profiles previously used for v1: blend 3 vertically displaced profiles with 5 cyclic knot fields, broaden, shift down, increase opacity. Same 1280x720 native dimensions and straight palette alpha. Not exact source-pixel preservation, not Imagegen; no realistic art claim.",
-    "source_base_hashlib_matches": 6,
-    "source_v1_hashlib_matches": 2,
-    "local_file_checks_pass": 20,
-    "local_composites": 6,
-    "new_v2_composites": 4,
-    "repeat_strips": 2,
-    "opaque_far_leaks": 0,
-    "visual_review": "Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime.",
-    "production_ready": false
+    "source_commit": "aa5bb8741bd4ee7bddbb820688d5d20d3e414454",
+    "report_path": "docs/wallpapers/audit/2026-11-24/p0-regional-independent-review.md",
+    "report_sha256_local": "a631843f03174f0861749dc23517dd984372124a1fe99e18d0400b6002fe627d",
+    "report_bytes_local": 5751,
+    "source_previews_viewed": 3,
+    "exact_photos_viewed": 3,
+    "layer_streams_available": 8,
+    "layer_streams_expected": 10,
+    "decoded_native_roztocze": 4,
+    "overlap_pixels": 0,
+    "bottom_100_uncovered": 0,
+    "magenta_heuristic_pixels": 2190,
+    "new_png": 0,
+    "new_done": 0,
+    "generations_used": 0,
+    "generations_rejected": 0,
+    "production_ready": false,
+    "full_audit_executed": false,
+    "transfer_failure": "Three masters and two layers unavailable; diagnostic crop rejected on byte length mismatch."
   },
-  "last_run_note": "2026-11-24T14:19:35Z: 10 nowych warstw PNG z 3 kadrów. Tatry, Bieszczady i Roztocze w BASE REVIEW. 65 DONE, 4 REVIEW, 21 REWORK, 520 TODO."
+  "last_run_note": "2026-11-24T15:12:00Z: Independent three-region BASE review -> REWORK. 65 DONE, 1 REVIEW, 24 REWORK, 520 TODO."
 }
