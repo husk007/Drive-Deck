@@ -38,8 +38,8 @@
     "total_tasks": 610,
     "REVIEW": 1,
     "IN_PROGRESS": 0,
-    "DONE": 63,
-    "REWORK": 26,
+    "DONE": 62,
+    "REWORK": 27,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,25 +94,16 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T1701Z-leaf-atlas-scene-check",
-    "started_at": "2026-11-24T17:01:00Z",
-    "heartbeat_at": "2026-11-24T17:01:00Z",
-    "expires_at": "2026-11-24T17:55:00Z",
-    "task_ids": [
-      "shared:LEAF_PARTICLES"
-    ],
-    "previous_statuses": {
-      "shared:LEAF_PARTICLES": "DONE"
-    }
-  },
-  "updated_on": "2026-11-24T17:01:00Z",
+  "active_run": null,
+  "updated_on": "2026-11-24T17:12:00Z",
   "status_counts": {
+    "REVIEW": 1,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 26,
+    "REWORK": 27,
+    "BLOCKED": 0,
     "TODO": 520,
-    "IN_PROGRESS": 1,
-    "REVIEW": 1
+    "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -4054,7 +4045,7 @@
       "id": "shared:LEAF_PARTICLES",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/leaf_particles.png",
@@ -4086,7 +4077,7 @@
         }
       ],
       "qa": {
-        "status": "PASS",
+        "status": "REWORK",
         "reviewed_at": "2026-11-22T10:11:38.922Z",
         "reviewed_by": "Visual inspection of actual procedural dark-sky composite and independent GitHub readback",
         "checks": [
@@ -4111,28 +4102,53 @@
             "result": "PASS"
           }
         ],
-        "notes": "Illustrated leaf particle atlas, not a photorealistic photograph. All 32 tiles share one 1280x720 atlas master. Animations/GPS/season-engine not included; separate real image_gen trials supplied concept reference, committed pixel art is procedural."
+        "notes": "Illustrated leaf particle atlas, not a photorealistic photograph. All 32 tiles share one 1280x720 atlas master. Animations/GPS/season-engine not included; separate real image_gen trials supplied concept reference, committed pixel art is procedural.",
+        "previous_review_preserved": true,
+        "latest_report": "docs/wallpapers/audit/2026-11-24/p0-leaf-atlas-topology.md",
+        "latest_candidate": {
+          "path": "assets/wallpapers/candidates/shared-leaf-topology-v1/leaf-cell7-largest-component-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-leaf-topology-v1/leaf-cell7-largest-component-fixture.png",
+          "bytes": 2178,
+          "sha256": "ec3cbaa8cae46091069dec80b8e9b25b95b1c392cc2da3f6b5dc4dd719369fe6",
+          "git_blob_sha": "59931125b7ed3f3ea2e40654e531dc9287b58f55",
+          "media_type": "image/png",
+          "width": 160,
+          "height": 180,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 242,
+          "transparent_pixels": 26983,
+          "partial_alpha_pixels": 1817,
+          "candidate": true,
+          "production_ready": false,
+          "review_status": "REWORK",
+          "source": "assets/wallpapers/shared/leaf_particles.png",
+          "source_cell": 7,
+          "source_rect": [
+            1120,
+            0,
+            160,
+            180
+          ],
+          "method": "Largest 8-connected component of exact native source cell; alpha-zero RGB normalized; lossless IDAT optimization.",
+          "observed_at": "2026-11-24T17:12:00Z",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-leaf-atlas-topology.md",
+          "remote_bytes_sha256_verified": false
+        },
+        "latest_review_at": "2026-11-24T17:12:00Z"
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
-        "2026-11-22: 32 leaf sprites committed, alpha-gutter edges repaired after failed QA; final re-read and sha256 verified. No separate imagegen pixels are claimed for the stored file."
+        "2026-11-22: 32 leaf sprites committed, alpha-gutter edges repaired after failed QA; final re-read and sha256 verified. No separate imagegen pixels are claimed for the stored file.",
+        "2026-11-24T17:12:00Z: 32 native cells checked, 22 with disconnected alpha components (481 pixels). Cell 7 original/one largest-component candidate visually compared on two actual BASE fixtures, thin broken lines beyond blade and flat stylization. Original retained, REWORK. docs/wallpapers/audit/2026-11-24/p0-leaf-atlas-topology.md"
       ],
       "queue_order": 44,
-      "updated_at": "2026-11-22T10:11:38.922Z",
-      "attempts": 1,
-      "lease": {
-        "run_id": "wallpapers-20261124T1701Z-leaf-atlas-scene-check",
-        "started_at": "2026-11-24T17:01:00Z",
-        "heartbeat_at": "2026-11-24T17:01:00Z",
-        "expires_at": "2026-11-24T17:55:00Z",
-        "task_ids": [
-          "shared:LEAF_PARTICLES"
-        ],
-        "previous_statuses": {
-          "shared:LEAF_PARTICLES": "DONE"
-        }
-      }
+      "updated_at": "2026-11-24T17:12:00Z",
+      "attempts": 2,
+      "lease": null,
+      "failure_key": "LEAF_ATLAS_BROKEN_STEM_AND_STYLE",
+      "resume_condition": "Native source locally and natural leaf/stem art source or approved stylization; inspect per-cell semantics before any filter; compose against actual BASE. Do not blindly remove detached stems."
     },
     {
       "id": "shared:PREVIEW",
