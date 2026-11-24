@@ -94,24 +94,12 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T1301Z-precipitation-atlas",
-    "started_at": "2026-11-24T13:01:00Z",
-    "heartbeat_at": "2026-11-24T13:01:00Z",
-    "expires_at": "2026-11-24T13:45:00Z",
-    "task_ids": [
-      "shared:SNOW_FALL",
-      "shared:HAIL"
-    ],
-    "phase": "P0",
-    "purpose": "Native audit of atlas contract and actual isolated particle extraction; no production promotion without visual/semantic QA"
-  },
-  "updated_on": "2026-11-24T13:01:00Z",
+  "active_run": null,
+  "updated_on": "2026-11-24T13:05:00Z",
   "status_counts": {
     "DONE": 65,
-    "REWORK": 19,
+    "REWORK": 21,
     "TODO": 523,
-    "IN_PROGRESS": 2,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -3760,7 +3748,7 @@
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
@@ -3822,24 +3810,31 @@
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "2026-11-24T13:05:00Z: 928 connected alpha components, 18 touch edge, 8 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
       ],
       "queue_order": 41,
       "attempts": 2,
-      "updated_at": "2026-11-24T13:01:00Z",
-      "previous_status": "DONE",
-      "lease": {
-        "run_id": "wallpapers-20261124T1301Z-precipitation-atlas",
-        "started_at": "2026-11-24T13:01:00Z",
-        "heartbeat_at": "2026-11-24T13:01:00Z",
-        "expires_at": "2026-11-24T13:45:00Z"
-      }
+      "updated_at": "2026-11-24T13:05:00Z",
+      "lease": null,
+      "failure_key": "PRECIPITATION_OVERLAY_NOT_ATLAS_CONTRACT",
+      "resume_condition": "Review native isolated sprite atlas with sufficient snow/hail visual distinction (snow soft flakes vs solid ice pellets), approved cell coordinates and intended scale; verify full source SHA-256 and actual BASE + proper DEPTH before promotion. Do not republish overlay as atlas.",
+      "last_failed_condition_checked_at": "2026-11-24T13:05:00Z",
+      "qa_history": [
+        {
+          "at": "2026-11-24T13:05:00Z",
+          "previous_status": "DONE",
+          "new_status": "REWORK",
+          "reason": "Contract requires sprite atlas; canonical source is a full-screen procedural precipitation overlay, no usable per-cell atlas metadata. Isolated sprite candidate exists but visual distinction at scene scale is weak and full source SHA-256 not independently verified this run.",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
+        }
+      ]
     },
     {
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
@@ -3906,18 +3901,25 @@
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "2026-11-24T13:05:00Z: 666 connected alpha components, 0 touch edge, 6 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
       ],
       "queue_order": 42,
       "attempts": 2,
-      "updated_at": "2026-11-24T13:01:00Z",
-      "previous_status": "DONE",
-      "lease": {
-        "run_id": "wallpapers-20261124T1301Z-precipitation-atlas",
-        "started_at": "2026-11-24T13:01:00Z",
-        "heartbeat_at": "2026-11-24T13:01:00Z",
-        "expires_at": "2026-11-24T13:45:00Z"
-      }
+      "updated_at": "2026-11-24T13:05:00Z",
+      "lease": null,
+      "failure_key": "PRECIPITATION_OVERLAY_NOT_ATLAS_CONTRACT",
+      "resume_condition": "Review native isolated sprite atlas with sufficient snow/hail visual distinction (snow soft flakes vs solid ice pellets), approved cell coordinates and intended scale; verify full source SHA-256 and actual BASE + proper DEPTH before promotion. Do not republish overlay as atlas.",
+      "last_failed_condition_checked_at": "2026-11-24T13:05:00Z",
+      "qa_history": [
+        {
+          "at": "2026-11-24T13:05:00Z",
+          "previous_status": "DONE",
+          "new_status": "REWORK",
+          "reason": "Contract requires sprite atlas; canonical source is a full-screen procedural precipitation overlay, no usable per-cell atlas metadata. Isolated sprite candidate exists but visual distinction at scene scale is weak and full source SHA-256 not independently verified this run.",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
+        }
+      ]
     },
     {
       "id": "shared:SPLASH",
@@ -22045,5 +22047,5 @@
     "production_ready": false,
     "visual_review": "Continuous horizontal repeat and zero edge step; faint and conspicuously ribbon-like especially at 5x visibility, not approved. BASE fixtures rejected, no local DEPTH."
   },
-  "last_run_note": "P0 fog: two new native 1280x720 periodic candidate PNGs; boundary alpha delta 0 and median repeat gap 0 for both, 4 real BASE fixture composites at two offsets, 18/18 file checks. Visual weakness (regular ribbons, low intensity), keep both tasks REWORK; no production promotion. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0."
+  "last_run_note": "P0: SNOW_FALL/HAIL original overlays fail atlas contract (missing cell metadata); both DONE -> REWORK. 928/666 native connected components, 8+6 exact isolated sprites exported as two candidate PNGs with cell metadata, 4 actual BASE composites, 19,284 covered back-particle pixels, 0 leaks, 24/24 local file checks. Distinction remains weak at screen scale. 65 DONE / 1 REVIEW / 21 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0."
 }

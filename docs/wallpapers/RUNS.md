@@ -593,3 +593,10 @@ P0 shared fog: full connector-byte SHA-256 and native alpha scan of two sources;
 P0 fog: two new native 1280x720 periodic candidate PNGs; boundary alpha delta 0 and median repeat gap 0 for both, 4 real BASE fixture composites at two offsets, 18/18 file checks. Visual weakness (regular ribbons, low intensity), keep both tasks REWORK; no production promotion. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.
 
 - [Raport](audit/2026-11-24/p0-native-periodic-fog-repair.md). [Far candidate](../../assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png), [near candidate](../../assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png). Source and candidate hashes, explicit procedural origin, local composition checks, failure key and next condition recorded. Lease released, no force.
+
+
+## 2026-11-24T13:05:00Z — wallpapers-20261124T1301Z-precipitation-atlas
+
+P0: SNOW_FALL/HAIL original overlays fail atlas contract (missing cell metadata); both DONE -> REWORK. 928/666 native connected components, 8+6 exact isolated sprites exported as two candidate PNGs with cell metadata, 4 actual BASE composites, 19,284 covered back-particle pixels, 0 leaks, 24/24 local file checks. Distinction remains weak at screen scale. 65 DONE / 1 REVIEW / 21 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0.
+
+- [Raport](audit/2026-11-24/p0-precipitation-atlas-extraction.md). Two candidate PNGs and cell metadata in assets/wallpapers/candidates/shared-precipitation-atlas-v1. No production promotion. Lease released, no force.
