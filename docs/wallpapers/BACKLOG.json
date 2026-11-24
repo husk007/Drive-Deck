@@ -94,31 +94,8 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T2001Z-native-source-recovery",
-    "started_at": "2026-11-24T20:01:00Z",
-    "heartbeat": "2026-11-24T20:01:00Z",
-    "expires_at": "2026-11-24T20:45:00Z",
-    "phase": "P0",
-    "task_ids": [
-      "shared:PREVIEW",
-      "shared:QA"
-    ],
-    "plan": "Recover original bytes from previous QA archives by matching current manifest SHA-256; test actual native inputs with repository validator; identify exact missing sources. Diagnostic only, no production promotion; prerequisites still REWORK.",
-    "recovered_previous_run": {
-      "run_id": "wallpapers-20261124T1901Z-shared-contract-validation",
-      "started_at": "2026-11-24T19:01:00Z",
-      "heartbeat": "2026-11-24T19:01:00Z",
-      "expires_at": "2026-11-24T19:45:00Z",
-      "phase": "P0",
-      "task_ids": [
-        "shared:PREVIEW",
-        "shared:QA"
-      ],
-      "plan": "Audit shared metadata and cross-check existing assets/contract, build reproducible gate for QA; no new generation or promotion without full evidence."
-    }
-  },
-  "updated_on": "2026-11-24T20:01:00Z",
+  "active_run": null,
+  "updated_on": "2026-11-24T20:17:12Z",
   "status_counts": {
     "DONE": 62,
     "REVIEW": 1,
@@ -4543,7 +4520,16 @@
           "production_ready": false
         },
         "full_audit_executed": false,
-        "new_dependency_defect": "FOG_FAR/FOG_NEAR horizontal repeat, SNOW_FALL/HAIL atlas, RAIN_FINE/RAIN_HEAVY repeat contract reopened"
+        "new_dependency_defect": "FOG_FAR/FOG_NEAR horizontal repeat, SNOW_FALL/HAIL atlas, RAIN_FINE/RAIN_HEAVY repeat contract reopened",
+        "last_native_recovery": {
+          "run_id": "wallpapers-20261124T2001Z-native-source-recovery",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md",
+          "local_originals_verified": 8,
+          "local_shared_originals_verified": 2,
+          "missing_shared_local": 18,
+          "missing_hiellego_local": 5,
+          "full_audit_executed": false
+        }
       },
       "notes": [
         "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE.",
@@ -4557,14 +4543,15 @@
         "2026-11-24T09:08:00Z: P0 partial splash atlas native-cell transport; 32-cell alpha check, 3 exact cells, 2 actual scene fixture composites; new PNG only candidate. docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md",
         "2026-11-24T10:05:00Z: P0 shared PREVIEW: recovered real moon disc/cumulus and six BASE layers (8 local SHA-256 matches, 6 full remote); 8 native scene composites, 4 crop/strip diagnostics, 4015 opaque foreground test pixels with zero leakage, 22/22 local file checks, lossless local trial saves 285425 B. One exact candidate PNG; no production promotion. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-celestial-occlusion.md",
         "2026-11-24T11:06:00Z: P0 shared fog: full connector-byte SHA-256 and native alpha scan of two sources; repeat gaps >=152/275 px, explicit tileable=false conflicts with horizontal-repeat contract. FOG_FAR/FOG_NEAR DONE -> REWORK. Two exact reduced samples, 4 sampled-fog scene composites, 2 baselines, 15/15 local file checks, one candidate PNG. 67 DONE / 1 REVIEW / 19 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
-        "2026-11-24T18:06:00Z: 4 actual BASE moon alpha fixture compositions, 21789 opaque foreground test pixels, zero changes under opaque foreground, source and output checks; no full shared QA. docs/wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md"
+        "2026-11-24T18:06:00Z: 4 actual BASE moon alpha fixture compositions, 21789 opaque foreground test pixels, zero changes under opaque foreground, source and output checks; no full shared QA. docs/wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md",
+        "2026-11-24T20:17:12Z: recovery utility and local exact-byte snapshot: 8/31 original PNGs, 8/8 local PNG audit, 5 regression assertions; no new composites, no full remote binary readback. docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md"
       ],
       "queue_order": 45,
-      "attempts": 10,
-      "updated_at": "2026-11-24T18:06:00Z",
+      "attempts": 11,
+      "updated_at": "2026-11-24T20:17:12Z",
       "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
-      "resume_condition": "Restore full native source/master access or runner; no further solar retries without changed access, no near-invisible lunar alpha variations without new material need. Prioritize actual corrected artistic BASE.",
-      "last_failed_condition_checked_at": "2026-11-24T18:06:00Z",
+      "resume_condition": "Do not rescan the same eight archives or retry unchanged binary transfer. Resume on new original archives, working binary checkout/transfer or changed source manifest, and repaired shared prerequisites. Keep actual artistic BASE corrections prioritized; no new crowns on rejected roots.",
+      "last_failed_condition_checked_at": "2026-11-24T20:17:12Z",
       "lease": null
     },
     {
@@ -4582,8 +4569,11 @@
       ],
       "artifacts": [],
       "qa": {},
-      "notes": [],
-      "queue_order": 46
+      "notes": [
+        "2026-11-24T20:17:12Z: no QA promotion; PREVIEW and seven shared material repairs outstanding. docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md"
+      ],
+      "queue_order": 46,
+      "updated_at": "2026-11-24T20:17:12Z"
     },
     {
       "id": "warszawa-pkin:REF",
@@ -22434,81 +22424,180 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "id": "wallpapers-20261124T1801Z-solar-halo",
-    "run_id": "wallpapers-20261124T1801Z-solar-halo",
+    "id": "wallpapers-20261124T2001Z-native-source-recovery",
+    "run_id": "wallpapers-20261124T2001Z-native-source-recovery",
     "task_ids": [
-      "shared:MOON_DISC",
-      "shared:PREVIEW"
+      "shared:PREVIEW",
+      "shared:QA"
     ],
-    "kind": "lunar_alpha_core_and_detached_mask",
+    "kind": "native_input_recovery_tool_and_local_snapshot",
     "status": "REVIEW",
     "candidate_only": true,
     "production_ready": false,
-    "source_commit": "80867d44a59e61ff4809748e475f047b3f08c1f5",
-    "published_commit": "8ccc1dd1a66fee7ef85509b97ccba89d78513d87",
+    "source_commit": "52179f8f0beebae58257ed78d44476ee51bcef93",
+    "published_commit": "f543f219f176ac7f758a2b3173746ad3a534a85e",
+    "report": "docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md",
+    "exporter": "scripts/wallpapers/recover_native_inputs.py",
+    "exporter_sha256_local": "47869565ac11c4101f8f4bab075df7e752a31957a2a189fb8773fe1bab04bed9",
+    "exporter_text_readback_equal": true,
+    "report_text_readback_equal": true,
     "source_paths": [
-      "assets/wallpapers/shared/moon_disc.png"
+      "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/terrain_near.png",
+      "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/architecture.png",
+      "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/terrain_far.png",
+      "assets/wallpapers/shared/moon_disc.png",
+      "assets/wallpapers/shared/cloud_cumulus.png",
+      "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_near.png",
+      "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/architecture.png",
+      "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_far.png"
     ],
-    "repo_path": "assets/wallpapers/candidates/shared-moon-alpha-v1/moon-detached-alpha-mask-fixture.png",
-    "artifacts": [
+    "recovered_sources": [
       {
-        "path": "assets/wallpapers/candidates/shared-moon-alpha-v1/moon-detached-alpha-mask-fixture.png",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8ccc1dd1a66fee7ef85509b97ccba89d78513d87/assets/wallpapers/candidates/shared-moon-alpha-v1/moon-detached-alpha-mask-fixture.png",
-        "bytes": 506,
-        "sha256": "e39b4159dc23cf02ebd243ce0dbfb39e845ccc1becd7d01d4afa6337939b4da6",
-        "git_blob_sha": "7839a0757aeac07ee27fdfd8757592a41fccd0c5",
-        "media_type": "image/png",
-        "width": 1254,
-        "height": 1254,
-        "mode": "indexed1+tRNS; binary diagnostic mask",
+        "task_id": "zyrardow-kosciol:BASE",
+        "path": "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/terrain_near.png",
+        "bytes": 81275,
+        "sha256": "36ec6e0de67feb46e6f80049d95c7098212a70267fb5fbb614de8739b9685f82",
+        "width": 1672,
+        "height": 941,
         "alpha_min": 0,
         "alpha_max": 255,
-        "opaque_pixels": 71,
-        "candidate": true,
-        "production_ready": false,
-        "review_status": "REVIEW",
-        "source": "assets/wallpapers/shared/moon_disc.png",
-        "source_sha256": "206a69835f82a5551754756d1c8e0784e0c7470f7e96ee9eb1ddbea18cd6099e",
-        "verified_at": "2026-11-24T18:06:00Z",
-        "verified_commit": "8ccc1dd1a66fee7ef85509b97ccba89d78513d87",
-        "remote_bytes_sha256_verified": true,
-        "verification": "Full post-publication remote bytes decoded in Python; byte equality and hashlib SHA-256 match 506-byte local PNG",
-        "report": "docs/wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md"
+        "local_hashlib_match": true,
+        "local_check_file": "PASS",
+        "remote_full_readback_this_run": false
+      },
+      {
+        "task_id": "zyrardow-kosciol:BASE",
+        "path": "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/architecture.png",
+        "bytes": 1416179,
+        "sha256": "83f48c2d04b0cf4b14f91b0cc39bcce2da9d2c96edf2b6ea87c1eaef00ccab99",
+        "width": 1672,
+        "height": 941,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "local_hashlib_match": true,
+        "local_check_file": "PASS",
+        "remote_full_readback_this_run": false
+      },
+      {
+        "task_id": "zyrardow-kosciol:BASE",
+        "path": "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/terrain_far.png",
+        "bytes": 116453,
+        "sha256": "66054a24842b1209a836454be38647919b1038f0528d0d13dfa465aee31628a0",
+        "width": 1672,
+        "height": 941,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "local_hashlib_match": true,
+        "local_check_file": "PASS",
+        "remote_full_readback_this_run": false
+      },
+      {
+        "task_id": "shared:MOON_DISC",
+        "path": "assets/wallpapers/shared/moon_disc.png",
+        "bytes": 1868248,
+        "sha256": "206a69835f82a5551754756d1c8e0784e0c7470f7e96ee9eb1ddbea18cd6099e",
+        "width": 1254,
+        "height": 1254,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "local_hashlib_match": true,
+        "local_check_file": "PASS",
+        "remote_full_readback_this_run": false
+      },
+      {
+        "task_id": "shared:CLOUD_CUMULUS",
+        "path": "assets/wallpapers/shared/cloud_cumulus.png",
+        "bytes": 950332,
+        "sha256": "0b994611f553b51266f6d8a74bd95ce6f17cc3c50d9a6356fb416fa2c7a5e983",
+        "width": 1672,
+        "height": 941,
+        "alpha_min": 0,
+        "alpha_max": 254,
+        "local_hashlib_match": true,
+        "local_check_file": "PASS",
+        "remote_full_readback_this_run": false
+      },
+      {
+        "task_id": "warszawa-pkin:BASE",
+        "path": "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_near.png",
+        "bytes": 641896,
+        "sha256": "56b6b55377d5af3e1dc7a6422fa87005dbbae6406d9216b16851c0b1f35a6026",
+        "width": 1672,
+        "height": 941,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "local_hashlib_match": true,
+        "local_check_file": "PASS",
+        "remote_full_readback_this_run": false
+      },
+      {
+        "task_id": "warszawa-pkin:BASE",
+        "path": "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/architecture.png",
+        "bytes": 799052,
+        "sha256": "5bf0cabf396fad498313f673b64dcb1e15e07ea1a92286dfcff902b1132d6081",
+        "width": 1672,
+        "height": 941,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "local_hashlib_match": true,
+        "local_check_file": "PASS",
+        "remote_full_readback_this_run": false
+      },
+      {
+        "task_id": "warszawa-pkin:BASE",
+        "path": "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_far.png",
+        "bytes": 127763,
+        "sha256": "ac11b107329b5aec4244c516cb27776f30da215783f444c76c054c6ad27f6f2a",
+        "width": 1672,
+        "height": 941,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "local_hashlib_match": true,
+        "local_check_file": "PASS",
+        "remote_full_readback_this_run": false
       }
     ],
-    "report": "docs/wallpapers/audit/2026-11-24/p0-lunar-alpha-core.md",
-    "report_bytes_local": 3799,
-    "report_sha256_local": "71b8d248838bd1c31bc92c5ff9e7f07fd8137f6c6d2fd4be9f1d424bbc4bc300",
-    "exporter": "scripts/wallpapers/export_moon_alpha_fixture.py",
-    "exporter_bytes_local": 1939,
-    "exporter_sha256_local": "77d531dad3c9cbd84a31350737e296cdf422d4626ea98799c874fe81fa5ae1de",
-    "core_pixels": 905933,
-    "core_alpha_original": [
-      248,
-      254
+    "missing_local_sources": [
+      "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
+      "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
+      "assets/wallpapers/scenes/zyrardow-hiellego/terrain_near.png",
+      "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+      "assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
+      "assets/wallpapers/shared/sky_dawn.png",
+      "assets/wallpapers/shared/sky_day.png",
+      "assets/wallpapers/shared/sky_dusk.png",
+      "assets/wallpapers/shared/sky_night.png",
+      "assets/wallpapers/shared/stars.png",
+      "assets/wallpapers/shared/moon_halo.png",
+      "assets/wallpapers/shared/sun_disc.png",
+      "assets/wallpapers/shared/sun_halo.png",
+      "assets/wallpapers/shared/cloud_cirrus.png",
+      "assets/wallpapers/shared/cloud_overcast.png",
+      "assets/wallpapers/shared/fog_far.png",
+      "assets/wallpapers/shared/fog_near.png",
+      "assets/wallpapers/shared/rain_fine.png",
+      "assets/wallpapers/shared/rain_heavy.png",
+      "assets/wallpapers/shared/snow_particles.png",
+      "assets/wallpapers/shared/hail_particles.png",
+      "assets/wallpapers/shared/splash_particles.png",
+      "assets/wallpapers/shared/leaf_particles.png"
     ],
-    "core_alpha_candidate": 255,
-    "detached_pixels": 71,
-    "changed_rgb_pixels": 0,
-    "local_composites": 4,
-    "local_file_checks_pass": 15,
-    "opaque_foreground_test_pixels": 21789,
-    "opaque_foreground_leaks": 0,
-    "corrected_full_png_local_only": {
-      "bytes": 1563887,
-      "sha256": "fef847671b1b321a4ef69cd49747cb6dbee68236fe359551f3aa81fa7728f568"
-    },
-    "core_mask_local_only": {
-      "bytes": 4637,
-      "sha256": "5a203de2f6d690cddbf0bccb52f957396535e9f6de7d09088708790bce7576c1"
-    },
+    "archives_scanned": 8,
+    "entries_scanned": 222,
+    "entries_hashed": 51,
+    "source_pngs_recovered": 8,
+    "source_bytes_recovered": 6001198,
+    "local_file_checks_pass": 8,
+    "regression_assertions_pass": 5,
+    "local_composites": 0,
+    "new_pngs": 0,
     "new_done": 0,
     "generations_used": 0,
     "generations_rejected": 0,
     "full_audit_executed": false,
     "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
-    "resume_condition": "Restore full native source/master access or runner; no further solar retries without changed access, no near-invisible lunar alpha variations without new material need. Prioritize actual corrected artistic BASE.",
-    "created_at": "2026-11-24T18:06:00Z"
+    "resume_condition": "Do not rescan the same eight archives or retry unchanged binary transfer. Resume on new original archives, working binary checkout/transfer or changed source manifest, and repaired shared prerequisites. Keep actual artistic BASE corrections prioritized; no new crowns on rejected roots.",
+    "created_at": "2026-11-24T20:17:12Z"
   },
-  "last_run_note": "2026-11-24T18:06:00Z: lunar alpha correction local only, one exact binary candidate published and full hashlib readback confirmed; no new DONE; 62 DONE, 1 REVIEW, 27 REWORK, 520 TODO."
+  "last_run_note": "2026-11-24T20:17:12Z: 8 exact PNGs recovered locally; no new PNG or DONE; 62 DONE, 1 REVIEW, 27 REWORK, 520 TODO; lease released."
 }
