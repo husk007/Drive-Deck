@@ -36,10 +36,10 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 12,
-    "IN_PROGRESS": 0,
+    "REVIEW": 9,
+    "IN_PROGRESS": 1,
     "DONE": 69,
-    "REWORK": 3,
+    "REWORK": 5,
     "BLOCKED": 0,
     "TODO": 526,
     "N_A": 0
@@ -94,13 +94,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-24T01:00:05Z",
+  "active_run": {
+    "run_id": "wallpapers-20261124T020023Z-shared-metadata-gate",
+    "started_at": "2026-11-24T02:00:23Z",
+    "heartbeat_at": "2026-11-24T02:00:23Z",
+    "expires_at": "2026-11-24T02:55:00Z",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "phase": "P0",
+    "purpose": "Fix reproducible shared preview crash on real metadata; audit available source contracts"
+  },
+  "updated_on": "2026-11-24T02:00:23Z",
   "status_counts": {
     "DONE": 69,
     "REWORK": 5,
     "TODO": 526,
-    "REVIEW": 10
+    "IN_PROGRESS": 1,
+    "REVIEW": 9
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3894,7 +3905,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4130,9 +4141,14 @@
         "2026-11-24: new scene BASE source verification and exact RGBA master reconstruction gate added to shared 20-source QA pipeline; 6 synthetic tests PASS. Real native output still needs complete checkout/runner; no DONE."
       ],
       "queue_order": 45,
-      "attempts": 5,
-      "lease": null,
-      "updated_at": "2026-11-24T00:00:11Z",
+      "attempts": 6,
+      "lease": {
+        "run_id": "wallpapers-20261124T020023Z-shared-metadata-gate",
+        "started_at": "2026-11-24T02:00:23Z",
+        "heartbeat_at": "2026-11-24T02:00:23Z",
+        "expires_at": "2026-11-24T02:55:00Z"
+      },
+      "updated_at": "2026-11-24T02:00:23Z",
       "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
       "resume_condition": "Uruchomiony checkout z kompletnymi 20 PNG i logami kroków; obecny job 137461318742 ma zero kroków, a log 404.",
       "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z"
