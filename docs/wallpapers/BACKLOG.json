@@ -36,12 +36,13 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 11,
-    "IN_PROGRESS": 1,
+    "REVIEW": 12,
+    "IN_PROGRESS": 0,
     "DONE": 69,
     "REWORK": 3,
-    "BLOCKED": 1,
-    "TODO": 526
+    "BLOCKED": 0,
+    "TODO": 526,
+    "N_A": 0
   },
   "format": {
     "preferred_scene_canvas": {
@@ -93,23 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpaper-20261124T000011Z-shared-qa-tooling",
-    "task_ids": [
-      "shared:PREVIEW"
-    ],
-    "started_at": "2026-11-24T00:00:11Z",
-    "lease_expires_at": "2026-11-24T00:59:00Z",
-    "base_head": "dc311941b2555c6d110e0f2898c430e0f36c1039",
-    "scope": "P0 shared native QA tooling; no art approval"
-  },
+  "active_run": null,
   "updated_on": "2026-11-24",
   "status_counts": {
     "DONE": 69,
     "REWORK": 3,
     "TODO": 526,
-    "REVIEW": 11,
-    "IN_PROGRESS": 1
+    "REVIEW": 12
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3900,7 +3891,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4121,26 +4112,27 @@
           "url": "https://github.com/husk007/AA-launcher-/actions/runs/45104101736",
           "conclusion": "failure",
           "reported_step_count": 0
-        }
+        },
+        "gate_note_20261124": "Created independently testable native BASE pixel gate for full shared fixture composites; 6 synthetic tests PASS locally. Full 20-source repository PNG run and visual review NOT executed; shared PREVIEW remains REVIEW.",
+        "gate_tool": "scripts/wallpapers/verify_base_layers.py",
+        "gate_tests": "scripts/wallpapers/test_verify_base_layers.py",
+        "gate_scope": "technical fixture; Hiellego BASE remains REWORK and roots rejected; no production approval"
       },
       "notes": [
         "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE.",
         "2026-11-23T00:01:07.583Z: 2 new 4-material real-pixel QA PNGs (cloud_overcast,fog_far,rain_fine,snow_particles) on dark/light and 2x2 repeat; source indexed+tRNS decoded; overcast repeats visibly, other effects faint on 256x144. This is partial REVIEW, not production. Two Git blobs created; commit readback pending.",
         "2026-11-23T02:08:03.669Z: True pixel-derived 10-source QA contact and hard repetition previews, sha verified after GitHub publish, 2 new materials leaf and splash. REVIEW not DONE.",
         "2026-11-23T03:06:06.720Z: Lease taken for full native shared QA on checked-out GitHub runner. No DONE until visual review.",
-        "2026-11-23T03:09:12.690Z: Native 20-source QA pipeline committed f441e53, GitHub Actions run 45104101736 failed before job steps (0 steps). Full binaries and renderer not available locally; blocked, no images claimed. Evidence docs/wallpapers/audit/2026-11-23/shared-native-runner-block.json."
+        "2026-11-23T03:09:12.690Z: Native 20-source QA pipeline committed f441e53, GitHub Actions run 45104101736 failed before job steps (0 steps). Full binaries and renderer not available locally; blocked, no images claimed. Evidence docs/wallpapers/audit/2026-11-23/shared-native-runner-block.json.",
+        "2026-11-24: new scene BASE source verification and exact RGBA master reconstruction gate added to shared 20-source QA pipeline; 6 synthetic tests PASS. Real native output still needs complete checkout/runner; no DONE."
       ],
       "queue_order": 45,
       "attempts": 5,
-      "lease": {
-        "run_id": "wallpaper-20261124T000011Z-shared-qa-tooling",
-        "expires_at": "2026-11-24T00:59:00Z"
-      },
+      "lease": null,
       "updated_at": "2026-11-24T00:00:11Z",
       "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
       "resume_condition": "Uruchomiony checkout z kompletnymi 20 PNG i logami kroków; obecny job 137461318742 ma zero kroków, a log 404.",
-      "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z",
-      "previous_status": "BLOCKED"
+      "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z"
     },
     {
       "id": "shared:QA",
@@ -21151,19 +21143,15 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "run_id": "wallpaper-20261123-1202-m0-fixture-contract-11",
-    "created_at": "2026-11-23T11:08:18.638Z",
-    "phase": "P0 / M0",
-    "status": "CREATED_FIXTURE_ONLY",
-    "manifest_path": "assets/wallpapers/fixtures/zyrardow-hiellego/render_manifest.json",
-    "script": "scripts/wallpapers/render_fixture_manifest.py",
-    "test_file": "tests/wallpapers/test_render_fixture_manifest.py",
-    "synthetic_tests_passed": 5,
-    "native_scene_composite_executed": false,
-    "root_geometry_approved": false,
-    "scene_status_changes": 0,
-    "generation_calls": 0,
-    "production_ready": false
+    "run_id": "wallpaper-20261124T000011Z-shared-qa-tooling",
+    "scope": "P0 native base layer registration for shared weather preview",
+    "source_scene": "zyrardow-hiellego",
+    "tool": "scripts/wallpapers/verify_base_layers.py",
+    "tests": "scripts/wallpapers/test_verify_base_layers.py",
+    "synthetic_tests_passed": 6,
+    "real_assets_executed": false,
+    "production_ready": false,
+    "report_path": "docs/wallpapers/audit/2026-11-24/p0-native-base-gate.json"
   },
-  "last_run_note": "All 49 REF stages are DONE (verified at backlog level); no accepted production BASE or final scene QA. Regional last three photographed REF; no pixels copied."
+  "last_run_note": "2026-11-24: six local synthetic regression tests PASS for exact verified three-layer BASE composition, integrated into shared QA preview tool, workflow artifact-only; original GitHub runner still 0 steps. Shared PREVIEW stays REVIEW; no PNG or status DONE newly promoted."
 }

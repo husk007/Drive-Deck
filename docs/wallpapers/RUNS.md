@@ -499,3 +499,11 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - Po utworzeniu blobów Git sprawdzić 6 odczytów z przypiętego HEAD, bajty i SHA-256. Przy braku lokalnego checkoutu nie deklarować Python `hashlib` na finalnych bajtach ani pełnego `audit_assets.py`.
 - Nie powstał PNG, nowa generacja, kompozyt ani zmiana statusów P0 Hiellego, shared lub Mazur. Blokady zostają z dotychczasowymi warunkami wznowienia.
 - [Raport](audit/2026-11-23/ref-batch-zulawy-wisla-mazowsze.json).
+
+## 2026-11-24T00:00:11Z — P0, niezależna bramka techniczna shared PREVIEW
+
+- Dziedziczony stan pobrany z main (610 rekordów), brak aktywnej dzierżawy; IN_PROGRESS i lease zapisane przed pracą, po wykonaniu zwolnione.
+- Dodano `scripts/wallpapers/verify_base_layers.py`: niezależne otwarcie rzeczywistych warstw PNG z BACKLOG, kontrola SHA-256 przez Python hashlib, wymiarów, natywnego RGBA oraz dokładne porównanie z `base_reference.png`. Zakaz nadania produkcyjnego DONE samym testem.
+- Sześć testów lokalnych na syntetycznych PNG przechodzi (6/6). Świadomie nie są dowodem działania dla rzeczywistych 20 shared. Zmieniono `build_shared_native_qa.py`, aby używał fizycznego złożenia trzech warstw BASE, nie tylko spłaszczonego mastera. Workflow udostępnia diagnostykę jako artifact, nie publikuje samodzielnie do main.
+- Wcześniejszy job 137461318742: failure, zero kroków; przyczyna nadal niewiadoma. Nie odtwarzano bez nowych wejść. Hiellego BASE/DEPTH/TRUNKS nadal REWORK; bez nowych koron. `shared:PREVIEW` pozostaje REVIEW, `shared:QA` TODO.
+- W tej sesji bez pełnego lokalnego checkoutu nie wykonano narzędziowego audytu wszystkich realnych PNG, nie utworzono kompozytu produkcyjnego i nie zbudowano APK. PNG 0; imagegen 0/0; BASE 0/49; pełne QA scen 0/49. Raport: `docs/wallpapers/audit/2026-11-24/p0-native-base-gate.json`.

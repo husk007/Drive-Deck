@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-23",
+  "updated_on": "2026-11-24",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -1870,6 +1870,25 @@
       ],
       "outcome": "5 local synthetic tests PASS; real 4-source composite not executed because full PNG bytes unavailable in current local checkout; no APK build or visual approval",
       "captured_at": "2026-11-23T11:08:18.638Z"
+    },
+    {
+      "id": "p0-verified-base-compositor-20261124",
+      "kind": "technical_base_pixel_gate",
+      "source_task": "zyrardow-hiellego:BASE",
+      "source_status": "REWORK",
+      "preview_task": "shared:PREVIEW",
+      "production_ready": false,
+      "qa_status": "SYNTHETIC_TESTED_ONLY",
+      "script": "scripts/wallpapers/verify_base_layers.py",
+      "integration": "scripts/wallpapers/build_shared_native_qa.py",
+      "test_path": "scripts/wallpapers/test_verify_base_layers.py",
+      "synthetic_tests_passed": 6,
+      "real_source_test": "PENDING_FULL_CHECKOUT",
+      "native_scene_composite": "NOT_GENERATED_IN_THIS_RUN",
+      "workflow": "actions artifact upload for explicit review; no automatic main write",
+      "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
+      "resume_condition": "GitHub runner/job executes steps or complete local checkout containing native shared PNGs",
+      "captured_at": "2026-11-24T00:00:11Z"
     }
   ]
 }

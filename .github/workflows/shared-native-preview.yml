@@ -6,8 +6,10 @@ on:
     paths:
       - '.github/workflows/shared-native-preview.yml'
       - 'scripts/wallpapers/build_shared_native_qa.py'
+      - 'scripts/wallpapers/verify_base_layers.py'
+      - 'scripts/wallpapers/test_verify_base_layers.py'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: drivedeck-shared-native-preview
   cancel-in-progress: false
@@ -27,15 +29,16 @@ jobs:
         run: python scripts/wallpapers/audit_assets.py --root . --output /tmp/drivedeck-technical-audit.json
       - name: Create real 20-source previews and native Hiellego weather fixture
         run: python scripts/wallpapers/build_shared_native_qa.py
-      - name: Commit diagnostic files without promoting DONE
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/wallpapers/shared/previews/contact_sheet.png assets/wallpapers/shared/previews/tile_edges.png assets/wallpapers/shared/previews/hiellego_weather_fixture_native.png assets/wallpapers/shared/previews/preview_report.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git commit -m "assets(wallpapers): full 20-source native shared QA preview candidates"
-          git pull --rebase origin main
-          git push origin HEAD:main
+      - name: Synthetic fixture-only regression tests (not scene approval)
+        run: python -m unittest discover -s scripts/wallpapers -p 'test_verify_base_layers.py' -v
+      - name: Upload diagnostic results for review, without auto-committing to main
+        uses: actions/upload-artifact@v4
+        with:
+          name: drivedeck-shared-native-qa-review
+          path: |
+            assets/wallpapers/shared/previews/contact_sheet.png
+            assets/wallpapers/shared/previews/tile_edges.png
+            assets/wallpapers/shared/previews/hiellego_weather_fixture_native.png
+            assets/wallpapers/shared/previews/preview_report.json
+          if-no-files-found: error
+          retention-days: 14

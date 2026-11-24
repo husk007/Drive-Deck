@@ -10,6 +10,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageChops
+from verify_base_layers import compose_verified_base
 
 ROOT = Path(__file__).resolve().parents[2]
 SHARED = ROOT / "assets/wallpapers/shared"
@@ -125,7 +126,7 @@ def main():
     raw_master=MASTER.read_bytes()
     if sha(raw_master)!=EXPECTED_MASTER_SHA:
         raise AssertionError("Frozen Hiellego BASE master changed")
-    base=Image.open(MASTER).convert("RGBA")
+    base, base_validation = compose_verified_base(ROOT, "zyrardow-hiellego")
     by_id={t["id"]:p for t,p in sources}
     sky=ImageOps.fit(by_id["shared:SKY_DAY"],base.size,Image.Resampling.LANCZOS)
     cloud=ImageOps.fit(by_id["shared:CLOUD_OVERCAST"],base.size,Image.Resampling.LANCZOS)
@@ -147,12 +148,13 @@ def main():
         "method":"Pillow source-over compositing of exact checked-in image pixels",
         "generation_calls":0,"verified_shared_source_count":len(sources),"source_files":evidence,
         "outputs":outputs,"seam_tests":issues,
+        "base_layer_registration": base_validation,
         "master":{"path":str(MASTER.relative_to(ROOT)),"sha256":sha(raw_master),"size":list(base.size),
                   "acceptance":"FIXTURE ONLY; BASE remains REVIEW"},
         "limits":["Individual large source PNGs were decoded at native resolution; contact sheet uses scaled thumbnails",
                   "Hard 2x2 repetition is diagnostic, not a claim of tileability",
                   "No automatic visual/semantic approval, animation proof or app renderer",
-                  "Native Hiellego composite uses real BASE pixels but is a weather fixture, not production acceptance"],
+                  "Native Hiellego composite now composes three independently hash-verified registered BASE PNG layers; no local occlusion/semantic QA, fixture only"],
         "visual_review":"PENDING_HUMAN_REVIEW","production_approved":False}
     report_path=OUT/"preview_report.json"
     report_path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf8")

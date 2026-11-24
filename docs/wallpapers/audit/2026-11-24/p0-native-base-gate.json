@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpaper-20261124T000011Z-shared-qa-tooling",
+  "observed_branch_head_before_lease": "dc311941b2555c6d110e0f2898c430e0f36c1039",
+  "lease_commit": "9b1118600465da588984654d45468b6778b28422",
+  "scope": "P0 shared:PREVIEW technical gate / real registered BASE inputs",
+  "task_ids": [
+    "shared:PREVIEW"
+  ],
+  "task_outcome": "REVIEW_UNCHANGED",
+  "new_files": [
+    "scripts/wallpapers/verify_base_layers.py",
+    "scripts/wallpapers/test_verify_base_layers.py"
+  ],
+  "modified_files": [
+    "scripts/wallpapers/build_shared_native_qa.py",
+    ".github/workflows/shared-native-preview.yml",
+    "docs/wallpapers/BACKLOG.json",
+    "docs/wallpapers/CANDIDATES.json",
+    "docs/wallpapers/RUNS.md",
+    "ROADMAP.md",
+    "docs/WALLPAPER-ROADMAP.md"
+  ],
+  "tests": {
+    "executor": "local Python 3 with installed Pillow and synthetic native PNG fixtures; python3 -m unittest discover -s scripts/wallpapers -p test_verify_base_layers.py -v",
+    "cases_passed": 6,
+    "failures": 0,
+    "cases": [
+      "exact RGBA reconstruction from 3 real PNG files",
+      "tampering source SHA256 rejected",
+      "different RGB pixels rejected despite updated matching hash",
+      "missing provenance rejected",
+      "metadata dimensions mismatch rejected",
+      "path traversal via scene id rejected"
+    ],
+    "status": "PASS_SYNTHETIC_ONLY",
+    "python_compile": "PASS"
+  },
+  "source_test_on_real_hiellego_png": "NOT_EXECUTED: complete native repository checkout is unavailable to the current local container",
+  "workflow_run_45104101736": {
+    "job_id": 137461318742,
+    "status": "failure",
+    "steps": 0,
+    "reason": "UNKNOWN; do not diagnose from empty steps"
+  },
+  "changes": {
+    "source_sha256": "hashlib.sha256 of exact file bytes",
+    "composite": "Pillow alpha_composite verified native terrain_far + architecture + terrain_near; strict byte-for-byte RGBA match to source master",
+    "separate_integrity": "metadata byte sizes and SHA-256 from BACKLOG matched before decoding PNG",
+    "workflow": "replaces automatic main push with review-only GitHub Actions artifact; tests run before upload"
+  },
+  "production_approved": false,
+  "new_png": 0,
+  "new_preview_png": 0,
+  "new_composite": 0,
+  "imagegen_calls": 0,
+  "imagegen_accepted": 0,
+  "imagegen_rejected": 0,
+  "accepted_base": 0,
+  "scene_full_qa": 0,
+  "status_counts_after": {
+    "DONE": 69,
+    "REVIEW": 11,
+    "REWORK": 3,
+    "BLOCKED": 1,
+    "TODO": 526,
+    "IN_PROGRESS": 0
+  },
+  "limitations": [
+    "The test used synthetic PNGs, not 20 shared assets; does not count as shared PREVIEW or QA DONE",
+    "No actual new composite of checked-in graphics can be claimed in this run",
+    "Current Hiellego art has a confirmed equipment/planting discrepancy and incorrect rejected roots; no crowns created",
+    "Runner 0-step failure persists; no rerun of identical failing job was attempted",
+    "Official audit_assets.py and PNG IDAT optimizer were not executed on complete real repository: no PNG bytes modified here"
+  ],
+  "repeating_failures": [
+    {
+      "failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
+      "status": "REWORK",
+      "resume_condition": "New corrected visually reviewed BASE with documented real planting locations and local rim occluder"
+    },
+    {
+      "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
+      "status": "REVIEW",
+      "resume_condition": "Runner executes steps with full checkout and emits actual 20-source review artifact"
+    }
+  ],
+  "runtime_package_changes": 0,
+  "automation_stopped": false,
+  "note": "No art status was advanced and no production fixture was packaged"
+}
