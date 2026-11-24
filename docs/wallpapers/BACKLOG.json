@@ -37,8 +37,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
-    "DONE": 67,
+    "IN_PROGRESS": 2,
+    "DONE": 65,
     "REWORK": 19,
     "BLOCKED": 0,
     "TODO": 523,
@@ -94,12 +94,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261124T1400Z-fog-style-refinement",
+    "started_at": "2026-11-24T14:00:13Z",
+    "heartbeat": "2026-11-24T14:00:13Z",
+    "expires_at": "2026-11-24T15:00:13Z",
+    "task_ids": [
+      "shared:FOG_FAR",
+      "shared:FOG_NEAR"
+    ],
+    "phase": "P0"
+  },
   "updated_on": "2026-11-24T13:05:00Z",
   "status_counts": {
     "DONE": 65,
-    "REWORK": 21,
+    "REWORK": 19,
     "TODO": 523,
+    "IN_PROGRESS": 2,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -3317,7 +3328,7 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
@@ -3417,7 +3428,17 @@
         "2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
       ],
       "queue_order": 37,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261124T1400Z-fog-style-refinement",
+        "started_at": "2026-11-24T14:00:13Z",
+        "heartbeat": "2026-11-24T14:00:13Z",
+        "expires_at": "2026-11-24T15:00:13Z",
+        "task_ids": [
+          "shared:FOG_FAR",
+          "shared:FOG_NEAR"
+        ],
+        "phase": "P0"
+      },
       "updated_at": "2026-11-24T12:05:09Z",
       "attempts": 2,
       "qa_history": [
@@ -3455,13 +3476,14 @@
       ],
       "failure_key": "FOG_PERIODIC_STYLE_INTENSITY_REVIEW",
       "resume_condition": "New visually reviewed native periodic fog master with less regular band structure and acceptable intensity on actual BASE and depth; retain zero boundary discontinuity, document local occlusion. Do not repeat identical periodic reconstruction.",
-      "last_failed_condition_checked_at": "2026-11-24T12:05:09Z"
+      "last_failed_condition_checked_at": "2026-11-24T12:05:09Z",
+      "previous_status": "REWORK"
     },
     {
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
@@ -3565,7 +3587,17 @@
       "attempts": 5,
       "updated_at": "2026-11-24T12:05:09Z",
       "queue_order": 38,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261124T1400Z-fog-style-refinement",
+        "started_at": "2026-11-24T14:00:13Z",
+        "heartbeat": "2026-11-24T14:00:13Z",
+        "expires_at": "2026-11-24T15:00:13Z",
+        "task_ids": [
+          "shared:FOG_FAR",
+          "shared:FOG_NEAR"
+        ],
+        "phase": "P0"
+      },
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
@@ -3601,7 +3633,8 @@
       ],
       "failure_key": "FOG_PERIODIC_STYLE_INTENSITY_REVIEW",
       "resume_condition": "New visually reviewed native periodic fog master with less regular band structure and acceptable intensity on actual BASE and depth; retain zero boundary discontinuity, document local occlusion. Do not repeat identical periodic reconstruction.",
-      "last_failed_condition_checked_at": "2026-11-24T12:05:09Z"
+      "last_failed_condition_checked_at": "2026-11-24T12:05:09Z",
+      "previous_status": "REWORK"
     },
     {
       "id": "shared:RAIN_FINE",
