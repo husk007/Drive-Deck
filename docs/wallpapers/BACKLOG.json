@@ -36,8 +36,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "REVIEW": 0,
+    "IN_PROGRESS": 1,
     "DONE": 69,
     "REWORK": 17,
     "BLOCKED": 0,
@@ -94,13 +94,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261124T1000Z-exact-native-transport",
+    "started_at": "2026-11-24T10:00:10Z",
+    "heartbeat": "2026-11-24T10:00:10Z",
+    "expires_at": "2026-11-24T11:00:10Z",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "previous_status": "REVIEW",
+    "scope": "Recover complete original PNG bytes using lossless transport; verify Python hashlib, optimize and render actual atlas/scene fixtures."
+  },
   "updated_on": "2026-11-24",
   "status_counts": {
     "DONE": 69,
     "REWORK": 17,
     "TODO": 523,
-    "REVIEW": 1
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3900,7 +3910,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4187,12 +4197,22 @@
         "2026-11-24T09:08:00Z: P0 partial splash atlas native-cell transport; 32-cell alpha check, 3 exact cells, 2 actual scene fixture composites; new PNG only candidate. docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md"
       ],
       "queue_order": 45,
-      "attempts": 8,
-      "updated_at": "2026-11-24T09:08:00Z",
+      "attempts": 9,
+      "updated_at": "2026-11-24T10:00:10Z",
       "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
       "resume_condition": "Full local native master and all 20 source PNGs with Python hashlib checks, then actual full shared PREVIEW and semantic QA. Three recovered splash atlas cells are partial diagnostic evidence only; no renderer or animation accepted.",
       "last_failed_condition_checked_at": "2026-11-24T09:08:00Z",
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261124T1000Z-exact-native-transport",
+        "started_at": "2026-11-24T10:00:10Z",
+        "heartbeat": "2026-11-24T10:00:10Z",
+        "expires_at": "2026-11-24T11:00:10Z",
+        "task_ids": [
+          "shared:PREVIEW"
+        ],
+        "previous_status": "REVIEW",
+        "scope": "Recover complete original PNG bytes using lossless transport; verify Python hashlib, optimize and render actual atlas/scene fixtures."
+      }
     },
     {
       "id": "shared:QA",
