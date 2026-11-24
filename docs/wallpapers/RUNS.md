@@ -553,3 +553,11 @@ Pobrano z `main` obydwa pliki v4 i niezaleznie przeliczono SHA-256 bezposrednio 
 - wroclaw-ratusz:BASE / WROCLAW_EAST_GABLE_AND_CAMERA; poznan-ratusz:BASE / POZNAN_LOGGIA_TURRET_STAIRS_CAMERA; lodz-manufaktura:BASE / LODZ_FINISHING_BUILDING_WATER_INVENTORY. Przyczyny i warunki wznowienia w BACKLOG.
 - Archiwalne warstwy: Python hashlib i Git blob zgodne z BACKLOG. 6 warstw terenu odczytanych zdalnie i zweryfikowanych SHA-256 JS; 3 architektury nie zwracaja bajtow. Brak oryginalnych masterow. Nie uznano pelnego audytu ani produkcyjnego PREVIEW.
 - [Raport](audit/2026-11-24/p0-urban-native-review.md), lokalny hashlib SHA-256 c01ddc1a6c1cce406806579ab7da075bcfb495c5ea470d8095001fe90f1f6e01 (4594 bytes). Lokalna paczka QA zawiera 9 diagnostyk, bez publikowania ich jako runtime. Dzierzawa zwolniona, bez force. Harmonogram pozostaje aktywny.
+
+
+## 2026-11-24T07:10:00Z — wallpapers-20261124T070032Z-remaining-urban-review
+
+P0: Katowice, Gdynia, Szczecin BASE REVIEW -> REWORK. 9 source PNG archive SHA-256 and recorded Git blob match, 9/9 file checks PASS; 6 native contrast composites + 3 ownership maps locally, not runtime. 69 DONE, 3 REVIEW, 15 REWORK, 523 TODO / 610; REF 49/49, BASE 0/49, QA 0/49. No new production PNG/generations/DONE. No full remote binary readback.
+
+- katowice-spodek:BASE / SPODEK_ROOF_SUPPORTS_CAMERA; gdynia-dar-pomorza:BASE / GDYNIA_BOW_ORIENTATION_RIGGING_WATER; szczecin-waly-chrobrego:BASE / SZCZECIN_RIVER_VIEW_AND_WATER_MISSING.
+- [Raport](audit/2026-11-24/p0-remaining-urban-review.md). Local fixtures only; no new master or full audit. Lease released.

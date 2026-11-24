@@ -195,3 +195,6 @@ R6 Średnie: bateria/temperatura telefonu; mitigacja: redukcja FPS, pauzowanie, 
 Kontrola 2026-11-23T11:08:18.638Z: w P0/M0 przygotowano **weryfikowalny kontrakt fixture** `assets/wallpapers/fixtures/zyrardow-hiellego/render_manifest.json` oraz skrypt złożenia 3 istniejących warstw BASE z `sky_day` (SHA-256 bajtów i wspólna geometria). Testy syntetyczne 5/5 PASS; prawdziwy kompozyt, odbiór wizualny i APK NIE zostały uruchomione w pełnym checkout. Nie oznacza to zaakceptowanego BASE ani gotowego odtwarzacza w aplikacji. Liczniki 36/610 DONE, BASE 0/49, QA 0/49.
 
 Kontrola 2026-11-23T12:07:57.545Z: 3 REF DONE (Białystok, Olsztyn, Opole). 39/610 zadań DONE, 0/49 BASE, 0/49 QA. Bez nowej grafiki PNG i bez dowodu uruchomienia APK.
+
+
+**Kontrola 2026-11-24T07:10:00Z:** P0: Katowice, Gdynia, Szczecin BASE REVIEW -> REWORK. 9 source PNG archive SHA-256 and recorded Git blob match, 9/9 file checks PASS; 6 native contrast composites + 3 ownership maps locally, not runtime. 69 DONE, 3 REVIEW, 15 REWORK, 523 TODO / 610; REF 49/49, BASE 0/49, QA 0/49. No new production PNG/generations/DONE. No full remote binary readback. [Raport](docs/wallpapers/audit/2026-11-24/p0-remaining-urban-review.md).
