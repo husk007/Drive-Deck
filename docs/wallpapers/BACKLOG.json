@@ -37,7 +37,7 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 11,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 1,
     "DONE": 69,
     "REWORK": 3,
     "BLOCKED": 1,
@@ -93,14 +93,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-23",
+  "active_run": {
+    "id": "wallpaper-20261124T000011Z-shared-qa-tooling",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "started_at": "2026-11-24T00:00:11Z",
+    "lease_expires_at": "2026-11-24T00:59:00Z",
+    "base_head": "dc311941b2555c6d110e0f2898c430e0f36c1039",
+    "scope": "P0 shared native QA tooling; no art approval"
+  },
+  "updated_on": "2026-11-24",
   "status_counts": {
     "DONE": 69,
     "REWORK": 3,
     "TODO": 526,
     "REVIEW": 11,
-    "BLOCKED": 1
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3891,7 +3900,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4123,11 +4132,15 @@
       ],
       "queue_order": 45,
       "attempts": 5,
-      "lease": null,
-      "updated_at": "2026-11-23T03:09:12.690Z",
+      "lease": {
+        "run_id": "wallpaper-20261124T000011Z-shared-qa-tooling",
+        "expires_at": "2026-11-24T00:59:00Z"
+      },
+      "updated_at": "2026-11-24T00:00:11Z",
       "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
       "resume_condition": "Uruchomiony checkout z kompletnymi 20 PNG i logami kroków; obecny job 137461318742 ma zero kroków, a log 404.",
-      "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z"
+      "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z",
+      "previous_status": "BLOCKED"
     },
     {
       "id": "shared:QA",
