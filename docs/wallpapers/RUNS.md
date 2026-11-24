@@ -561,3 +561,10 @@ P0: Katowice, Gdynia, Szczecin BASE REVIEW -> REWORK. 9 source PNG archive SHA-2
 
 - katowice-spodek:BASE / SPODEK_ROOF_SUPPORTS_CAMERA; gdynia-dar-pomorza:BASE / GDYNIA_BOW_ORIENTATION_RIGGING_WATER; szczecin-waly-chrobrego:BASE / SZCZECIN_RIVER_VIEW_AND_WATER_MISSING.
 - [Raport](audit/2026-11-24/p0-remaining-urban-review.md). Local fixtures only; no new master or full audit. Lease released.
+
+
+## 2026-11-24T08:12:00Z — wallpapers-20261124T080103Z-two-base-lossless
+
+P0: Krakow and Gdansk BASE REVIEW -> REWORK against exact selected photographs; six native PNGs tested losslessly (4147123 -> 4135234 bytes), three local composites, one exposed-water candidate PNG published. No new production BASE or DONE; 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations.
+
+- [Raport](audit/2026-11-24/p0-krakow-gdansk-lossless.md). [Maska testowa](../../assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw/qa/water-exposed-mask-fixture.png). Full master bytes and native shared QA unavailable. Lease released; no force.

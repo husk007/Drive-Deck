@@ -198,3 +198,6 @@ Kontrola 2026-11-23T12:07:57.545Z: 3 REF DONE (Białystok, Olsztyn, Opole). 39/6
 
 
 **Kontrola 2026-11-24T07:10:00Z:** P0: Katowice, Gdynia, Szczecin BASE REVIEW -> REWORK. 9 source PNG archive SHA-256 and recorded Git blob match, 9/9 file checks PASS; 6 native contrast composites + 3 ownership maps locally, not runtime. 69 DONE, 3 REVIEW, 15 REWORK, 523 TODO / 610; REF 49/49, BASE 0/49, QA 0/49. No new production PNG/generations/DONE. No full remote binary readback. [Raport](docs/wallpapers/audit/2026-11-24/p0-remaining-urban-review.md).
+
+
+**Kontrola 2026-11-24T08:12:00Z:** P0: Krakow and Gdansk BASE REVIEW -> REWORK against exact selected photographs; six native PNGs tested losslessly (4147123 -> 4135234 bytes), three local composites, one exposed-water candidate PNG published. No new production BASE or DONE; 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations. [Raport](docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md).
