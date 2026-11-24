@@ -36,8 +36,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 0,
-    "IN_PROGRESS": 1,
+    "REVIEW": 1,
+    "IN_PROGRESS": 0,
     "DONE": 69,
     "REWORK": 17,
     "BLOCKED": 0,
@@ -94,23 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261124T0903Z-shared-native-transport",
-    "started_at": "2026-11-24T09:03:00Z",
-    "heartbeat_at": "2026-11-24T09:03:00Z",
-    "expires_at": "2026-11-24T09:55:00Z",
-    "task_ids": [
-      "shared:PREVIEW"
-    ],
-    "phase": "P0",
-    "plan": "Recover full native shared bytes using reversible byte transport, verify SHA-256 and compose actual layers with labelled existing scene fixture; no promotion if required inputs missing."
-  },
+  "active_run": null,
   "updated_on": "2026-11-24",
   "status_counts": {
     "DONE": 69,
     "REWORK": 17,
     "TODO": 523,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3910,7 +3900,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4082,6 +4072,34 @@
           "verified_at": "2026-11-23T02:08:03.669Z",
           "verified_commit": "643e8df2918b739a7121b8cfd8b6c1ee8efcf252",
           "qa_type": "10-source-hard-repeat"
+        },
+        {
+          "path": "assets/wallpapers/candidates/shared-preview-splash-v1/splash-three-cells-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-splash-v1/splash-three-cells-fixture.png",
+          "bytes": 4227,
+          "sha256": "0b57e0444b13f17d70c5f8022b311557376088c21ebc6b463b2f6b19152b9d9e",
+          "git_blob_sha": "bfdc8a48d02dc7c69e9f68dc378673f91b1e0979",
+          "media_type": "image/png",
+          "width": 480,
+          "height": 180,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 187,
+          "transparent_pixels": 84533,
+          "partial_alpha_pixels": 1867,
+          "candidate": true,
+          "production_ready": false,
+          "review_status": "REVIEW",
+          "source": "assets/wallpapers/shared/splash_particles.png",
+          "source_blob": "6c3697cfdec880bb4e9f75ae6cdff99534230fd1",
+          "source_cells": [
+            1,
+            10,
+            22
+          ],
+          "method": "exact native indexed8/tRNS samples; sparse alpha runs; Python RGBA export; no artistic modification",
+          "observed_at": "2026-11-24T09:08:00Z",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md"
         }
       ],
       "qa": {
@@ -4137,7 +4155,25 @@
         "gate_tests": "scripts/wallpapers/test_verify_base_layers.py",
         "gate_scope": "technical fixture; Hiellego BASE remains REWORK and roots rejected; no production approval",
         "gate_note_20261124_metadata": "Real cirrus metadata exposes eager .get() crash; exact adjacency and native edge measurements fixed. 10 local helper tests PASS. Native source execution/visual review pending.",
-        "metadata_gate_report": "docs/wallpapers/audit/2026-11-24/p0-shared-metadata-repeat-gate.json"
+        "metadata_gate_report": "docs/wallpapers/audit/2026-11-24/p0-shared-metadata-repeat-gate.json",
+        "last_partial_fixture": {
+          "run_id": "wallpapers-20261124T0903Z-shared-native-transport",
+          "report": "docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md",
+          "all_32_splash_cells_nonempty": true,
+          "cell_edges_alpha_zero": true,
+          "extracted_cells": 3,
+          "native_scene_composites_local": 2,
+          "contact_points_valid": 6,
+          "production_ready": false,
+          "previous_failure": {
+            "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
+            "resume_condition": "Uruchomiony checkout z kompletnymi 20 PNG i logami kroków; obecny job 137461318742 ma zero kroków, a log 404.",
+            "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z"
+          },
+          "full_source_hashlib_verified": false,
+          "full_audit_executed": false,
+          "visual_note": "Too faint on light pavement at native scale; more visible on water but subtle. No approved wetness or depth."
+        }
       },
       "notes": [
         "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE.",
@@ -4147,20 +4183,16 @@
         "2026-11-23T03:09:12.690Z: Native 20-source QA pipeline committed f441e53, GitHub Actions run 45104101736 failed before job steps (0 steps). Full binaries and renderer not available locally; blocked, no images claimed. Evidence docs/wallpapers/audit/2026-11-23/shared-native-runner-block.json.",
         "2026-11-24: new scene BASE source verification and exact RGBA master reconstruction gate added to shared 20-source QA pipeline; 6 synthetic tests PASS. Real native output still needs complete checkout/runner; no DONE.",
         "2026-11-24T03:00:32Z: recovered expired previous lease after prior scheduled run completed, no HEAD change, no active workflow or heartbeat since 02:00:23Z; no previous outputs recorded. Resume same task with actual metadata contract inspection, no duplicate generation.",
-        "2026-11-24T03:00:32Z: Recovered expired lease; inspected 20 real shared metadata records; fixed cirrus string compositing crash and thumbnail repeat stride, added explicit declarations/native edge metrics and 10 helper regression tests. No real PNG run; REVIEW, not DONE."
+        "2026-11-24T03:00:32Z: Recovered expired lease; inspected 20 real shared metadata records; fixed cirrus string compositing crash and thumbnail repeat stride, added explicit declarations/native edge metrics and 10 helper regression tests. No real PNG run; REVIEW, not DONE.",
+        "2026-11-24T09:08:00Z: P0 partial splash atlas native-cell transport; 32-cell alpha check, 3 exact cells, 2 actual scene fixture composites; new PNG only candidate. docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md"
       ],
       "queue_order": 45,
       "attempts": 8,
-      "updated_at": "2026-11-24T09:03:00Z",
-      "failure_key": "SHARED_RUNNER_ZERO_STEPS_45104101736",
-      "resume_condition": "Uruchomiony checkout z kompletnymi 20 PNG i logami kroków; obecny job 137461318742 ma zero kroków, a log 404.",
-      "last_failed_condition_checked_at": "2026-11-23T13:11:18.642Z",
-      "lease": {
-        "run_id": "wallpapers-20261124T0903Z-shared-native-transport",
-        "started_at": "2026-11-24T09:03:00Z",
-        "heartbeat_at": "2026-11-24T09:03:00Z",
-        "expires_at": "2026-11-24T09:55:00Z"
-      }
+      "updated_at": "2026-11-24T09:08:00Z",
+      "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
+      "resume_condition": "Full local native master and all 20 source PNGs with Python hashlib checks, then actual full shared PREVIEW and semantic QA. Three recovered splash atlas cells are partial diagnostic evidence only; no renderer or animation accepted.",
+      "last_failed_condition_checked_at": "2026-11-24T09:08:00Z",
+      "lease": null
     },
     {
       "id": "shared:QA",
@@ -21692,15 +21724,39 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "run_id": "wallpaper-20261124T000011Z-shared-qa-tooling",
-    "scope": "P0 native base layer registration for shared weather preview",
-    "source_scene": "zyrardow-hiellego",
-    "tool": "scripts/wallpapers/verify_base_layers.py",
-    "tests": "scripts/wallpapers/test_verify_base_layers.py",
-    "synthetic_tests_passed": 6,
-    "real_assets_executed": false,
-    "production_ready": false,
-    "report_path": "docs/wallpapers/audit/2026-11-24/p0-native-base-gate.json"
+    "run_id": "wallpapers-20261124T0903Z-shared-native-transport",
+    "scope": "P0 shared splash atlas native cells and actual scene fixture compositing",
+    "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md",
+    "fixture": {
+      "path": "assets/wallpapers/candidates/shared-preview-splash-v1/splash-three-cells-fixture.png",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-splash-v1/splash-three-cells-fixture.png",
+      "bytes": 4227,
+      "sha256": "0b57e0444b13f17d70c5f8022b311557376088c21ebc6b463b2f6b19152b9d9e",
+      "git_blob_sha": "bfdc8a48d02dc7c69e9f68dc378673f91b1e0979",
+      "media_type": "image/png",
+      "width": 480,
+      "height": 180,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 187,
+      "transparent_pixels": 84533,
+      "partial_alpha_pixels": 1867,
+      "candidate": true,
+      "production_ready": false,
+      "review_status": "REVIEW",
+      "source": "assets/wallpapers/shared/splash_particles.png",
+      "source_blob": "6c3697cfdec880bb4e9f75ae6cdff99534230fd1",
+      "source_cells": [
+        1,
+        10,
+        22
+      ],
+      "method": "exact native indexed8/tRNS samples; sparse alpha runs; Python RGBA export; no artistic modification",
+      "observed_at": "2026-11-24T09:08:00Z",
+      "report": "docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md"
+    },
+    "local_composites": 2,
+    "production_ready": false
   },
-  "last_run_note": "2026-11-24T08:12:00Z P0: Krakow and Gdansk BASE REVIEW -> REWORK against exact selected photographs; six native PNGs tested losslessly (4147123 -> 4135234 bytes), three local composites, one exposed-water candidate PNG published. No new production BASE or DONE; 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations. docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md"
+  "last_run_note": "2026-11-24T09:08:00Z P0 shared PREVIEW: 32/32 actual splash atlas cells nonempty with clear borders; 3 exact cells exported as one candidate PNG; 2 native scene fixture composites + 2 overlay and 2 BASE diagnostics locally. 6 contact checks PASS; light pavement visibility weak; no production approval. 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations/new DONE. docs/wallpapers/audit/2026-11-24/p0-shared-splash-atlas.md"
 }
