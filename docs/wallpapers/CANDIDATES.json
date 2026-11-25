@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-25T18:03:04.228Z",
+  "updated_on": "2026-11-25T19:04:00Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -4827,6 +4827,87 @@
       "animation_tested": false,
       "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "resume_condition": "Do not repeat color-space comparison, fog generation, alpha gains or native transfer tests without changed inputs. Freeze an explicit reference blending mode only after approved BASE/DEPTH and actual renderer comparison; do not retune fog solely to compensate for an unknown blend space. Preserve task-specific failure keys."
+    },
+    {
+      "id": "wallpapers-20261125T1900Z-alpha-contract",
+      "run_id": "wallpapers-20261125T1900Z-alpha-contract",
+      "created_at": "2026-11-25T19:04:00Z",
+      "phase": "P0",
+      "kind": "native_alpha_representation_fixture",
+      "task_ids": [
+        "shared:FOG_FAR",
+        "shared:RAIN_HEAVY"
+      ],
+      "scene_ids": [
+        "zyrardow-kosciol",
+        "warszawa-pkin"
+      ],
+      "source_commit": "cf7f409b648022a93fad2bdc970ec408d601e088",
+      "lease_commit": "730d5fa5f7535854b07e62420543222cbd255040",
+      "status": "REWORK",
+      "candidate_only": true,
+      "production_ready": false,
+      "report": "docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json",
+      "native_canvas": [
+        1672,
+        941
+      ],
+      "source_png_hash_matches": 8,
+      "source_archives": [
+        "DriveDeck-P0-color-space-QA.zip",
+        "DriveDeck-P0-artistic-rain-QA.zip"
+      ],
+      "input_effects": [
+        {
+          "path": "results/fog_far-fixture.png",
+          "sha256": "f0ab83bcd799675d1220792eb0758dbaf86cc1f5a8b8b4421b70aa316805fbbe",
+          "alpha": [
+            0,
+            65
+          ],
+          "master_generation_id": "27373b92-b648-48e1-bf2e-81c18d561aa4"
+        },
+        {
+          "path": "results/rain-heavy-fixture.png",
+          "sha256": "937199d674b6a4d316c3eb7caee6b1e7cb6d535176c59db748f43feb3fffb272",
+          "master_generation_id": "d0ccb512-8573-49c0-bff4-9decb8d5d5bd"
+        }
+      ],
+      "method": "8-bit integer sRGB source-over on opaque diagnostic day/night backgrounds; compare straight-alpha source, correctly rounded premultiplied terms, and erroneous double multiplication of source color by alpha. Existing six actual rejected BASE layers unchanged; far fog behind architecture and near terrain, heavy rain in front. Material order only, not semantic DEPTH.",
+      "cases": 8,
+      "local_composites": 28,
+      "local_baselines": 4,
+      "local_check_file_pass": 36,
+      "local_idat_saved_bytes": 28745,
+      "correct_ge3": 0,
+      "correct_max_channel_difference": 1,
+      "double_ge3": 1176771,
+      "double_ge8": 882951,
+      "double_max_channel_difference": 60,
+      "correct_visible_ge3": 928978,
+      "visibility_lost_ge3": 311812,
+      "opaque_foreground_test_occurrences": 1402420,
+      "opaque_foreground_differences": 0,
+      "visual_review": "Straight and correctly premultiplied columns visually match. Double premultiplication creates unnaturally dark day streaks and weakens night rain and fog. Night is diagnostic background, not final scene lighting.",
+      "recommendation": "PNG remains straight RGBA on disk; renderer must convert once if using premultiplied blend factors ONE, ONE_MINUS_SRC_ALPHA. If using straight blending, SRC_ALPHA, ONE_MINUS_SRC_ALPHA applies to RGB of straight source only; preserve correct destination alpha and avoid second multiplication. Actual app output must be measured before production acceptance.",
+      "local_archive": {
+        "name": "DriveDeck-P0-alpha-contract-QA.zip",
+        "bytes": 50014740,
+        "sha256": "dadd45d3b918e23a81075f63a46b8b8e478a56e11fe64c1a917bdcbc86a00d3a",
+        "remote": false
+      },
+      "local_full_report_sha256": "4062bcc0c9346c814bf0327716f0e655107ba0ce3a8f3f7060b7902e786ba179",
+      "local_script_sha256": "fb3f4bdbee2489206dc19e2b10cc6c917c287d64a3565e019a530455b2c0cc14",
+      "local_contact_sha256": "f58fb616be6b8b6078e9e0cafefcc07f62095f23c0b139d6f011ea156a560152",
+      "audit_scope": "Archived check_file and IDAT optimizer used on actual local files; current repository signatures checked, full checkout audit not run.",
+      "full_remote_binary_verified": false,
+      "app_integration": false,
+      "animation_tested": false,
+      "generations_used": 0,
+      "generations_rejected": 0,
+      "new_done": 0,
+      "failure_key": "ALPHA_CONTRACT_NATIVE_RENDERER_AND_TRANSFER_UNVERIFIED",
+      "resume_condition": "Do not repeat this arithmetic comparison unless renderer implementation or inputs change. Verify actual native renderer screenshot with correct alpha convention, approved BASE/DEPTH and authorized full binary transfer. Preserve prior task-specific failure keys."
     }
   ]
 }
