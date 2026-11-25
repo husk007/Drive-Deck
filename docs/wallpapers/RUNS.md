@@ -734,3 +734,9 @@ P0 lunar alpha: 905933 core pixels alpha 248–254 -> 255, 71 detached pixels re
 
 - P0 Hiellego: 3 new reference photographs inspected, 1 existing actual BASE/TRUNKS QA sheet reopened. Reverse-view small containers are not evidence of the continuous left planter row; right-side tree wells and local wall lamps remain required. No new master, PNG, composite or DONE; BASE/DEPTH/TRUNKS REWORK. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. New corrective brief grounded in additional evidence; do not repeat reference-only review. Lease released.
 - [Report](audit/2026-11-25/p0-hiellego-independent-inventory.json). New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7. No schedule change.
+
+
+## 2026-11-25T11:07:00Z — wallpapers-20261125T1103Z-runtime-eligibility
+
+- P0 runtime export preflight: 610 records/2496 expected paths; no DONE dependency violation. 26 metadata-eligible files (13 PNG + 13 JSON, 20,566,014 B) from 13 shared DONE stages; 25 known non-DONE required canonical paths excluded (15 PNG + 10 JSON); zero complete production paths pending scope QA. 12 local Python tests PASS, including 11/11 existing candidate PNG bytes/hash and all 11 denied. New script exact UTF-8 readback; no full remote PNG readback, new PNG, composition, APK or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE; PREVIEW REVIEW, QA TODO. Lease released.
+- [Report](audit/2026-11-25/p0-runtime-eligibility.json), [preflight script](../../scripts/wallpapers/runtime_preflight.py). Script commit 76e1fb775d356d146ccbbf822de1cb4bddfa5be5. NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH persists; no repeat of this preflight without changed inputs. No schedule change.

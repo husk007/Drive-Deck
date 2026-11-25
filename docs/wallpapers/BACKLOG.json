@@ -94,18 +94,8 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261125T1103Z-runtime-eligibility",
-    "started_at": "2026-11-25T11:03:00Z",
-    "heartbeat": "2026-11-25T11:03:00Z",
-    "expires_at": "2026-11-25T11:45:00Z",
-    "phase": "P0",
-    "task_ids": [
-      "shared:PREVIEW"
-    ],
-    "plan": "Independent export preflight only: generate and test a fail-closed runtime allowlist from actual BACKLOG, exclude all unapproved scene PNGs and shared effects, fixtures and diagnostic paths. No production promotion or claim of PREVIEW acceptance."
-  },
-  "updated_on": "2026-11-25T11:03:00Z",
+  "active_run": null,
+  "updated_on": "2026-11-25T11:07:00Z",
   "status_counts": {
     "TODO": 520,
     "IN_PROGRESS": 0,
@@ -4957,11 +4947,12 @@
       ],
       "queue_order": 45,
       "attempts": 12,
-      "updated_at": "2026-11-25T06:09:00Z",
+      "updated_at": "2026-11-25T11:07:00Z",
       "failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
       "resume_condition": "Do not repeat combined blend-order QA or identical transfer attempts. Resume on accepted BASE and documented local DEPTH/occluders, improved daytime fine-rain visibility, and full native binary transfer. Independently continue another ready P0 task.",
       "last_failed_condition_checked_at": "2026-11-25T06:09:00Z",
-      "lease": null
+      "lease": null,
+      "latest_export_preflight": "docs/wallpapers/audit/2026-11-25/p0-runtime-eligibility.json"
     },
     {
       "id": "shared:QA",
@@ -22914,5 +22905,43 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "wallpapers-20261125T1103Z-runtime-eligibility: IN_PROGRESS technical export preflight; shared PREVIEW stays REVIEW because production dependencies are not accepted."
+  "last_run_note": "wallpapers-20261125T1103Z-runtime-eligibility: P0 runtime preflight; 26 metadata-eligible files from 13 shared DONE stages, 25 known non-DONE required files (15 PNG), 0 production paths until scope QA. 12 local tests PASS; 11/11 actual archived candidate hashes match and paths rejected. No new PNG/DONE. Lease released.",
+  "last_export_preflight": {
+    "id": "wallpapers-20261125T1103Z-runtime-eligibility",
+    "phase": "P0",
+    "task_ids": [
+      "shared:PREVIEW"
+    ],
+    "kind": "runtime_export_metadata_preflight",
+    "source_commit": "3130bd8e8e5154cccb6df14f51d7d38b6ff3c8d1",
+    "script_commit": "76e1fb775d356d146ccbbf822de1cb4bddfa5be5",
+    "script": "scripts/wallpapers/runtime_preflight.py",
+    "script_local_bytes": 5819,
+    "script_local_sha256": "687aaa51c7f1d396491fc4efa1073c6e4ae9c2aa9727694e838284635dfc4222",
+    "script_remote_utf8_exact_match": true,
+    "script_independent_remote_hash": false,
+    "status": "REVIEW",
+    "candidate_only": true,
+    "production_ready": false,
+    "report": "docs/wallpapers/audit/2026-11-25/p0-runtime-eligibility.json",
+    "created_at": "2026-11-25T11:07:00Z",
+    "task_count": 610,
+    "stage_metadata_eligible_files": 26,
+    "stage_metadata_eligible_png": 13,
+    "stage_metadata_eligible_bytes": 20566014,
+    "known_denied_required_paths": 25,
+    "known_denied_required_png": 15,
+    "production_files": 0,
+    "python_tests_passed": 12,
+    "archived_candidate_byte_hash_matches": 11,
+    "archived_candidate_paths_denied": 11,
+    "done_dependency_violations": 0,
+    "new_done": 0,
+    "generations_used": 0,
+    "generations_rejected": 0,
+    "new_png": 0,
+    "new_composites": 0,
+    "app_integration": false,
+    "full_remote_binary_verified": false
+  }
 }
