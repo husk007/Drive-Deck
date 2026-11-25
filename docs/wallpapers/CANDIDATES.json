@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-25T12:00:00Z",
+  "updated_on": "2026-11-25T12:08:00Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -2376,6 +2376,111 @@
       "resume_condition": "Native source locally and natural leaf/stem art source or approved stylization; inspect per-cell semantics before any filter; compose against actual BASE. Do not blindly remove detached stems.",
       "created_at": "2026-11-24T17:12:00Z",
       "published_commit": "aaa2900927b46e0049d68d2ff164f8f51fb68464"
+    },
+    {
+      "id": "wallpapers-20261125T1204Z-leaf-art",
+      "run_id": "wallpapers-20261125T1204Z-leaf-art",
+      "task_ids": [
+        "shared:LEAF_PARTICLES"
+      ],
+      "scene_ids": [
+        "zyrardow-kosciol",
+        "warszawa-pkin"
+      ],
+      "phase": "P0",
+      "kind": "artistic_leaf_atlas_fixture",
+      "status": "REWORK",
+      "candidate_only": true,
+      "production_ready": false,
+      "source_commit": "d82b64b7fb27962b5179a5f76b25168f5a77e056",
+      "published_commit": "9f0db200599c898a539f5ed8bb1c67769b831063",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/shared-leaf-art-v1/leaf-far-atlas-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/9f0db200599c898a539f5ed8bb1c67769b831063/assets/wallpapers/candidates/shared-leaf-art-v1/leaf-far-atlas-fixture.png",
+          "sha256": "d5aaa6323a1cc7e4997cdb64f6ca2bb7fabb74b8b7766733fda8ebfa52715418",
+          "bytes": 1715,
+          "git_blob_sha": "ef408a6d20b6be7b658da2ea05b8e73cee5bbd52",
+          "media_type": "image/png",
+          "width": 72,
+          "height": 48,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 2327,
+          "opaque_pixels": 7,
+          "partial_alpha_pixels": 1122,
+          "candidate": true,
+          "production_ready": false,
+          "verified_commit": "9f0db200599c898a539f5ed8bb1c67769b831063",
+          "verified_at": "2026-11-25T12:08:00Z",
+          "remote_bytes_sha256_verified": true,
+          "verification": "Fetched full base64 from published commit, decoded independently in Python, exact equality and hashlib SHA-256 match."
+        }
+      ],
+      "master": {
+        "source": "ImageGen",
+        "generation_id": "cd6ecf86-3bad-466f-9293-21aa11307caa",
+        "local_name": "master.png",
+        "width": 1536,
+        "height": 1024,
+        "alpha_range": [
+          113,
+          251
+        ],
+        "bytes": 2895892,
+        "sha256": "f584747f714a6a206fc357e48c03700ec773f54977e5483a2aa8b73c5dbeda2f",
+        "remote": false
+      },
+      "local_atlases": [
+        {
+          "size": [
+            1584,
+            1056
+          ],
+          "bytes": 1290982,
+          "sha256": "033e106ac2a2c0a3f0ebb7ffde0aba0d0fb0d0c1dfc4f7470424f6f92f9912fb"
+        },
+        {
+          "size": [
+            288,
+            192
+          ],
+          "bytes": 85154,
+          "sha256": "95475fc3552c77d7cefde76ebacd2da0a5d20d46edd7cbe15f2c96bb6b15ae2c"
+        }
+      ],
+      "local_archive": {
+        "name": "DriveDeck-P0-leaf-art-QA.zip",
+        "bytes": 48548253,
+        "sha256": "93572bfa5194813b124279342b929f4033a64e4a83d13670786a03a1ba450c6f",
+        "remote": false
+      },
+      "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md",
+      "metadata_path": "assets/wallpapers/candidates/shared-leaf-art-v1/atlas-fixture.json",
+      "created_at": "2026-11-25T12:08:00Z",
+      "qa": {
+        "occupied_cells": 72,
+        "gutter_nonzero": 0,
+        "strong_alpha_components_v1_single": 7,
+        "strong_alpha_components_v2_single": 24,
+        "check_file_pass_v2": 21,
+        "check_file_pass_v1": 21,
+        "lossless_idat_savings_v2": 823179,
+        "base_input_hash_matches": 6,
+        "composites_v2": 12,
+        "effect_composites_v2": 8,
+        "opaque_material_order_occurrences_v2": 8914,
+        "leaks": 0,
+        "full_semantic_depth": false,
+        "visual_review": "V1 cream fringe removed in V2; stems connected; natural veins and leaf shapes visible on dark sheet; 7–34 px leaves appear scattered and brighter than surroundings, static placement not evidence of real vegetation or wind. Some generated leaves look almost repeated; far-scale details lost. No accepted BASE or real depth; no app/animation test.",
+        "full_audit": false
+      },
+      "generations_used": 1,
+      "generations_rejected": 0,
+      "new_done": 0,
+      "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
+      "resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion."
     }
   ],
   "last_reference_batch": {
@@ -4255,6 +4360,111 @@
       "animation_tested": false,
       "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "resume_condition": "Do not repeat viewport fixture QA without changed master, viewport measurement or transform contract. Resume actual Hiellego repair with verified source/master and authorized full binary transport. Existing rejected BASE/DEPTH remains rejected; use protected framing evidence only as diagnostic."
+    },
+    {
+      "id": "wallpapers-20261125T1204Z-leaf-art",
+      "run_id": "wallpapers-20261125T1204Z-leaf-art",
+      "task_ids": [
+        "shared:LEAF_PARTICLES"
+      ],
+      "scene_ids": [
+        "zyrardow-kosciol",
+        "warszawa-pkin"
+      ],
+      "phase": "P0",
+      "kind": "artistic_leaf_atlas_fixture",
+      "status": "REWORK",
+      "candidate_only": true,
+      "production_ready": false,
+      "source_commit": "d82b64b7fb27962b5179a5f76b25168f5a77e056",
+      "published_commit": "9f0db200599c898a539f5ed8bb1c67769b831063",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/shared-leaf-art-v1/leaf-far-atlas-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/9f0db200599c898a539f5ed8bb1c67769b831063/assets/wallpapers/candidates/shared-leaf-art-v1/leaf-far-atlas-fixture.png",
+          "sha256": "d5aaa6323a1cc7e4997cdb64f6ca2bb7fabb74b8b7766733fda8ebfa52715418",
+          "bytes": 1715,
+          "git_blob_sha": "ef408a6d20b6be7b658da2ea05b8e73cee5bbd52",
+          "media_type": "image/png",
+          "width": 72,
+          "height": 48,
+          "mode": "indexed8+tRNS",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 2327,
+          "opaque_pixels": 7,
+          "partial_alpha_pixels": 1122,
+          "candidate": true,
+          "production_ready": false,
+          "verified_commit": "9f0db200599c898a539f5ed8bb1c67769b831063",
+          "verified_at": "2026-11-25T12:08:00Z",
+          "remote_bytes_sha256_verified": true,
+          "verification": "Fetched full base64 from published commit, decoded independently in Python, exact equality and hashlib SHA-256 match."
+        }
+      ],
+      "master": {
+        "source": "ImageGen",
+        "generation_id": "cd6ecf86-3bad-466f-9293-21aa11307caa",
+        "local_name": "master.png",
+        "width": 1536,
+        "height": 1024,
+        "alpha_range": [
+          113,
+          251
+        ],
+        "bytes": 2895892,
+        "sha256": "f584747f714a6a206fc357e48c03700ec773f54977e5483a2aa8b73c5dbeda2f",
+        "remote": false
+      },
+      "local_atlases": [
+        {
+          "size": [
+            1584,
+            1056
+          ],
+          "bytes": 1290982,
+          "sha256": "033e106ac2a2c0a3f0ebb7ffde0aba0d0fb0d0c1dfc4f7470424f6f92f9912fb"
+        },
+        {
+          "size": [
+            288,
+            192
+          ],
+          "bytes": 85154,
+          "sha256": "95475fc3552c77d7cefde76ebacd2da0a5d20d46edd7cbe15f2c96bb6b15ae2c"
+        }
+      ],
+      "local_archive": {
+        "name": "DriveDeck-P0-leaf-art-QA.zip",
+        "bytes": 48548253,
+        "sha256": "93572bfa5194813b124279342b929f4033a64e4a83d13670786a03a1ba450c6f",
+        "remote": false
+      },
+      "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md",
+      "metadata_path": "assets/wallpapers/candidates/shared-leaf-art-v1/atlas-fixture.json",
+      "created_at": "2026-11-25T12:08:00Z",
+      "qa": {
+        "occupied_cells": 72,
+        "gutter_nonzero": 0,
+        "strong_alpha_components_v1_single": 7,
+        "strong_alpha_components_v2_single": 24,
+        "check_file_pass_v2": 21,
+        "check_file_pass_v1": 21,
+        "lossless_idat_savings_v2": 823179,
+        "base_input_hash_matches": 6,
+        "composites_v2": 12,
+        "effect_composites_v2": 8,
+        "opaque_material_order_occurrences_v2": 8914,
+        "leaks": 0,
+        "full_semantic_depth": false,
+        "visual_review": "V1 cream fringe removed in V2; stems connected; natural veins and leaf shapes visible on dark sheet; 7–34 px leaves appear scattered and brighter than surroundings, static placement not evidence of real vegetation or wind. Some generated leaves look almost repeated; far-scale details lost. No accepted BASE or real depth; no app/animation test.",
+        "full_audit": false
+      },
+      "generations_used": 1,
+      "generations_rejected": 0,
+      "new_done": 0,
+      "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
+      "resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion."
     }
   ]
 }

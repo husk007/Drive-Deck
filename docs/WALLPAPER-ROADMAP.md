@@ -386,6 +386,9 @@ Nowe etapy `torun-ratusz:REF`, `lublin-brama-krakowska:REF`, `rzeszow-ratusz:REF
 
 W P0 wybrano trzy niezależne zadania z gotowymi zależnościami, bez ponownego uruchamiania odrzuconych korzeni Hiellego czy runnera shared. `bielsko-biala-ratusz:REF`, `gliwice-radiostacja:REF`, `zabrze-wieza-cisnien:REF` ukończone po kontroli fotografii/licencji, zapisaniu inwentaryzacji obiektów i publikacji 6 JSON (reference + camera). Po readback 6/6 odtworzono dokładne bajty UTF-8 i policzono SHA-256 w Python hashlib (Git blob SHA-1 rekonstrukcji zgodne). [Szczegółowy raport](wallpapers/audit/2026-11-23/ref-batch-bielsko-gliwice-zabrze.json). Nie kopiowano zdjęć, kadry i master BASE nie są zatwierdzone, grafiki PNG nie powstały. Statusy: **45 DONE, 11 REVIEW, 2 REWORK, 2 BLOCKED, 550 TODO**, 610 łącznie; BASE **0/49**, pełne QA **0/49**, generacje AI **0/0**. Powtarzalne blokady Hiellego, shared PREVIEW i Mazur niezmienione; dzierżawa zwolniona.
 
+
+**Kontrola 2026-11-25T12:08:00Z — P0:** P0 artistic leaf atlas: 1 ImageGen master, 24 actual leaves, v1 pale fringe -> v2 24/24 strong-alpha single components (7/24 before), 72/72 occupied atlas cells in 3 scales with zero gutter pixels; 12 v2 native composites on 2 real rejected BASE fixtures, 6/6 input SHA-256, 21/21 archived check_file PASS per trial, 8914 opaque material-order test occurrences and zero leaks; 823179 B lossless IDAT savings v2. Full 72x48 1715 B far atlas persisted, post-publication Python hashlib exact byte readback. Native source/full atlases remain local, no semantic DEPTH, runtime, app or animation QA. LEAF_PARTICLES REWORK, new DONE 0; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE; PREVIEW REVIEW, QA TODO. Lease released. [Raport](wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md).
+
 <!-- PROGRESS:END -->
 
 ### 2026-11-23T00:01 — P0: cztery materiały atmosferyczne, dwa nowe kompozyty QA

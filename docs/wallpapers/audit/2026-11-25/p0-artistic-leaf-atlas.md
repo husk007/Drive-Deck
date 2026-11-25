@@ -9,3 +9,8 @@ Two actual archived church/PKiN rejected BASE fixtures (6/6 original layer byte 
 Local full archive DriveDeck-P0-leaf-art-QA.zip, 48548253 bytes, SHA-256 93572bfa5194813b124279342b929f4033a64e4a83d13670786a03a1ba450c6f; contains both trials, scripts, masters, original source layers, composited PNGs and metadata. Full native transfer remains separately blocked. See [candidate metadata](../../../../assets/wallpapers/candidates/shared-leaf-art-v1/atlas-fixture.json).
 
 Disposition REWORK: natural art is new evidence; do not repeat identical generation, topology repair or binary transfer attempts without changed inputs. Resume with full native binary transport, accepted BASE and verified scene-specific DEPTH/scale, suitable motion/leaf variety review. One generation used, zero rejected; zero new DONE, no production scene or app. Shared PREVIEW remains REVIEW, QA TODO.
+
+
+## Published candidate readback
+
+Full 1715-byte PNG fetched at 9f0db200599c898a539f5ed8bb1c67769b831063 and independently decoded in Python. Exact byte equality and SHA-256 d5aaa6323a1cc7e4997cdb64f6ca2bb7fabb74b8b7766733fda8ebfa52715418. Full native source and mid/native atlas not uploaded. No status promotion.
