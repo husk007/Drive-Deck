@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 26,
+    "REWORK": 27,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,21 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261125T0100Z-church-master",
-    "started_at": "2026-11-25T01:00:14Z",
-    "heartbeat_at": "2026-11-25T01:00:14Z",
-    "expires_at": "2026-11-25T02:00:14Z",
-    "task_ids": [
-      "zyrardow-kosciol:BASE"
-    ]
-  },
-  "updated_on": "2026-11-25T01:00:14Z",
+  "active_run": null,
+  "updated_on": "2026-11-25T01:05:00Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "REVIEW": 1,
-    "REWORK": 26,
+    "REWORK": 27,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -2123,7 +2115,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -2213,22 +2205,17 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
-        "2026-11-24: independent visual review of actual repository candidate and documented reference confirms semantic defects; REWORK, not production. The candidate facade is much wider relative to its height; central gable is triangular instead of stepped and green copper spires are dark grey. The documented 2024 forecourt has vegetation, fountain and multi-head lamps; the candidate depicts a bare paved square with different adjoining wings. The 2011 photograph also shows vegetation and lamps. Evidence: docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json"
+        "2026-11-24: independent visual review of actual repository candidate and documented reference confirms semantic defects; REWORK, not production. The candidate facade is much wider relative to its height; central gable is triangular instead of stepped and green copper spires are dark grey. The documented 2024 forecourt has vegetation, fountain and multi-head lamps; the candidate depicts a bare paved square with different adjoining wings. The 2011 photograph also shows vegetation and lamps. Evidence: docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json",
+        "2026-11-25T01:05:00Z: P0 church BASE: two ImageGen originals assessed, both rejected for production. v1 closer proportions/forecourt but spires touch top and 456347/456431 near-opaque interior pixels change on dark vs white; v2 embeds sky/clouds/seasonal foliage, alpha 1..253. 6 new native composites + 3 baselines, 4 exact source SHA-256 matches, 19/19 local file checks, 87764 B lossless savings; one exact 270x3 diagnostic PNG published and fully verified; full native masters local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. docs/wallpapers/audit/2026-11-25/p0-church-corrective-master.md"
       ],
       "queue_order": 14,
-      "updated_at": "2026-11-25T01:00:14Z",
+      "updated_at": "2026-11-25T01:05:00Z",
       "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
-      "resume_condition": "Use the documented frontal view; correct silhouette and spire proportions, stepped gable and forecourt inventory; inspect the new native master and actual layer composition before DEPTH.",
-      "lease": {
-        "run_id": "wallpapers-20261125T0100Z-church-master",
-        "started_at": "2026-11-25T01:00:14Z",
-        "heartbeat_at": "2026-11-25T01:00:14Z",
-        "expires_at": "2026-11-25T02:00:14Z",
-        "task_ids": [
-          "zyrardow-kosciol:BASE"
-        ]
-      },
-      "attempts": 1
+      "resume_condition": "Obtain a reference-consistent new master with transparent alpha-zero sky, opaque solid masonry, safe spire margin, and separately assigned documented forecourt/planting/water geometry. Change artistic method or use new verified input; do not repeat the same generation prompt. Verify native full binary transfer before production, then composite and review. No DEPTH/TRUNKS on rejected master.",
+      "lease": null,
+      "attempts": 1,
+      "last_failed_condition_checked_at": "2026-11-25T01:05:00Z",
+      "additional_failure_key": "KOSCIOL_MASTER_SKY_ALPHA_AND_TOP_MARGIN"
     },
     {
       "id": "zyrardow-kosciol:DEPTH",
@@ -22665,5 +22652,5 @@
     "published_commit": "a740823d3d937852a2bfff33a106bc71d390cd43",
     "created_at": "2026-11-25T00:03:00Z"
   },
-  "last_run_note": "wallpapers-20261125T0000Z-cumulus-sprite-check: published one clipping diagnostic; 12 cloud-state composites, 4 baselines local; no new DONE, no generation; lease released."
+  "last_run_note": "wallpapers-20261125T0100Z-church-master: P0 church BASE: two ImageGen originals assessed, both rejected for production. v1 closer proportions/forecourt but spires touch top and 456347/456431 near-opaque interior pixels change on dark vs white; v2 embeds sky/clouds/seasonal foliage, alpha 1..253. 6 new native composites + 3 baselines, 4 exact source SHA-256 matches, 19/19 local file checks, 87764 B lossless savings; one exact 270x3 diagnostic PNG published and fully verified; full native masters local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. Lease released."
 }
