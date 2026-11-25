@@ -1,0 +1,72 @@
+{
+  "id": "wallpapers-20261125T0957Z-hiellego-reference-inventory",
+  "phase": "P0",
+  "task_id": "zyrardow-hiellego:BASE",
+  "source_commit": "2a05573b0947e4394b34d4e55c705f04ddffb1fa",
+  "reviewed_at": "2026-11-25T10:00:00Z",
+  "decision": "REWORK",
+  "master": {
+    "version": "hiellego-base-v7",
+    "width": 1672,
+    "height": 941,
+    "sha256_recorded_not_recalculated": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
+    "qa_composite": "docs/wallpapers/audit/2026-11-22/trunks-evidence.jpg"
+  },
+  "new_visual_sources": [
+    {
+      "page": "https://www.mojekonferencje.pl/-zyrardow/aparthotel-stara-przedzalnia",
+      "image": "https://cdn.mojekonferencje.pl/media/crops/objects/object5079/object/zewnatrz-8-750x460.jpg",
+      "direction": "Reverse relative to selected BASE: brick retail facade left, parapet right, entrance portal ahead.",
+      "observed": "Small trees in pavement, half-sphere bollards, wall-mounted lamps, red telephone booth, parapet. No continuous row of large rectangular empty planters visible in the photographed segment.",
+      "date": "unverified"
+    },
+    {
+      "page": "https://www.mojekonferencje.pl/-zyrardow/aparthotel-stara-przedzalnia",
+      "image": "https://www.mojekonferencje.pl/media/objects/object5079/object/zewnatrz-9.jpg",
+      "direction": "From outside entrance portal toward passage, same broad direction as selected view; not the same camera station.",
+      "observed": "Portal, low red brick facade on right, enclosed bridge farther into passage; cannot locate individual tree wells from this view.",
+      "date": "unverified"
+    },
+    {
+      "page": "https://www.booking.com/hotel/pl/loft-studio-zyrardow.html",
+      "image": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/679223974.jpg?k=a439963b858d5b1b6e3f70b57a7c10173e29d4ff4bd831972db50ed23c79b461&o=",
+      "direction": "Reverse: tall cream/brick facade right, low brick facade left.",
+      "observed": "Glazed concrete bridge, alternating slabs and cobbled strips, rounded bollards, mounted lanterns on brick wall, small square containers and a planted bed on tall-building side. These are not proof of a continuous large empty planter row.",
+      "date": "unverified"
+    }
+  ],
+  "reuse": "Images inspected as reference previews only; no external image bytes redistributed. Licenses unverified; publication date is not capture date.",
+  "inventory": {
+    "architecture": "present: high industrial building and low retail facade linked by bridge",
+    "vegetation": "present: small clipped trees, planted wells/bed; exact count and coordinates unverified",
+    "ground_vegetation": "present locally; no evidence for broad lawn",
+    "water": "not observed in reviewed passage segments; no new waiver",
+    "lighting": "present: wall-mounted lanterns and windows; no permanent illumination in BASE",
+    "bollards": "present: low rounded stone bollards",
+    "left_large_empty_planter_row": "not substantiated by selected photograph or supplementary views; small containers in reverse view are different and undated"
+  },
+  "comparison": [
+    "Existing QA sheet visually re-opened; v7 shows repeated large empty rectangular planters on left and no right-side planted tree row.",
+    "QA crosses (427,834) and (300,864) land outside planter interiors, as seen in sheet. Do not reuse them as root positions.",
+    "Reverse view is corroboration of street layout, not a registration source; do not mirror or transfer pixel coordinates.",
+    "Preserve selected Onet gallery item 1 as canonical dated-view target rather than mix different dates or camera positions."
+  ],
+  "required_master_changes": [
+    "Replace unsupported continuous planter row with reference-consistent parapet/sidewalk treatment; do not assume no small containers exist.",
+    "Retain right-side tree-well geometry from selected view; trunks and crowns remain separate.",
+    "Retain wall lantern fixtures switched off, windows unlit, low rounded bollards; review surface and bridge openings.",
+    "New native master must be visually compared to selected frame, then regenerate role map, local occluders and actual planting anchors before dependent outputs."
+  ],
+  "failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
+  "resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
+  "metrics": {
+    "new_visual_sources": 3,
+    "existing_qa_sheets_viewed": 1,
+    "new_png": 0,
+    "new_composites": 0,
+    "generations_used": 0,
+    "generations_rejected": 0,
+    "new_done": 0
+  },
+  "verification": "Visual review of returned reference thumbnails and existing repository JPEG. No new PNG, so audit_assets.py and optimize_png_idat.py not run. No native byte rehash, app or animation test. All old asset hashes unchanged."
+}

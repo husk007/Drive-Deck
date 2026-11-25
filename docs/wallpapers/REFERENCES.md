@@ -126,3 +126,8 @@ Research do projektu; 22 listopada 2026. To katalog kadrów i wskazówek do gene
 
 Powyższe źródła sprawdzają tożsamość obiektu i sens geograficzny kadru. Ścisłe dopasowanie proporcji fasad wymaga jeszcze konkretnego zdjęcia referencyjnego oglądanego podczas generowania. Nie należy przedstawiać samego opisu tekstowego jako fotograficznego odwzorowania. Każde źródło jest wykorzystane w krótkiej parafrazie.
 
+
+
+### Hiellego — supplementary photo evidence, 2026-11-25
+
+[Inventory comparison](audit/2026-11-25/p0-hiellego-independent-inventory.json): three supplementary photographs, reverse and entrance views; no change of selected canonical Onet frame or accepted REF artifacts.
