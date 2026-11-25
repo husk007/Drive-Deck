@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 25,
+    "REWORK": 27,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,24 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261125T0300Z-artistic-fog",
-    "started_at": "2026-11-25T02:58:31Z",
-    "heartbeat_at": "2026-11-25T02:58:31Z",
-    "expires_at": "2026-11-25T04:10:00Z",
-    "task_ids": [
-      "shared:FOG_FAR",
-      "shared:FOG_NEAR"
-    ],
-    "phase": "P0",
-    "base_commit": "d7dcc70d34e10f1bb01c0f225ca6818ae330b30a"
-  },
-  "updated_on": "2026-11-25T02:58:31Z",
+  "active_run": null,
+  "updated_on": "2026-11-25T03:01:00Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "REVIEW": 1,
-    "REWORK": 25,
+    "REWORK": 27,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -3413,7 +3402,7 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
@@ -3445,7 +3434,7 @@
         }
       ],
       "qa": {
-        "status": "REWORK",
+        "status": "FAIL",
         "reviewed_at": "2026-11-24T11:06:00Z",
         "reviewed_by": "procedural raster QA, Pillow preview of equivalent pixel algorithm, GitHub blob-size and SHA1 verification",
         "checks": [
@@ -3468,6 +3457,11 @@
             "name": "Compositing independence",
             "result": "PASS",
             "evidence": "No sky, location, accumulated snow, surface wetness, or baked animation; non-tileable texture"
+          },
+          {
+            "name": "New artistic source native alpha and fixture repeat QA",
+            "result": "FAIL",
+            "evidence": "Technical checks pass, but local depth and placement plus full remote native binary remain unverified. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
           }
         ],
         "production_approved": false,
@@ -3507,22 +3501,19 @@
         },
         "latest_candidate": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
         "latest_report": "docs/wallpapers/audit/2026-11-24/p0-fog-style-refinement.md",
-        "latest_review": "Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime."
+        "latest_review": "Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime.",
+        "notes": "\nP0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
-        "2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
+        "2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md",
+        "2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
       ],
       "queue_order": 37,
-      "lease": {
-        "run_id": "wallpapers-20261125T0300Z-artistic-fog",
-        "started_at": "2026-11-25T02:58:31Z",
-        "heartbeat_at": "2026-11-25T02:58:31Z",
-        "expires_at": "2026-11-25T04:10:00Z"
-      },
-      "updated_at": "2026-11-25T02:58:31Z",
+      "lease": null,
+      "updated_at": "2026-11-25T03:01:00Z",
       "attempts": 4,
       "qa_history": [
         {
@@ -3566,15 +3557,15 @@
           "production_approved": false
         }
       ],
-      "failure_key": "FOG_PERIODIC_NATURALNESS_AND_LOCAL_DEPTH",
-      "resume_condition": "Do not regenerate this procedural profile again without new evidence. Resume with an artistic natural-fog source/texture (or approved distinct style reference) and full-byte access, compose both depths against actual BASE with local occluders, compare at dashboard scale. Horizontal seam and intensity weakness are no longer the only blockers.",
-      "last_failed_condition_checked_at": "2026-11-24T14:08:00Z"
+      "failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
+      "resume_condition": "New artistic source now exists; do not repeat procedural fog or this identical export. Recover full native master/candidates from DriveDeck-P0-artistic-fog-QA.zip or working binary transfer, verify full remote SHA-256, and test on accepted BASE with documented local occluders and scene-relative placement/night tint. Far layer weak by day, near still crosses church portals; no production approval.",
+      "last_failed_condition_checked_at": "2026-11-25T03:01:00Z"
     },
     {
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
@@ -3606,7 +3597,7 @@
         }
       ],
       "qa": {
-        "status": "REWORK",
+        "status": "FAIL",
         "reviewed_at": "2026-11-24T11:06:00Z",
         "reviewed_by": "native PNG palette expansion via Pillow, local rendered dark-background composites, Git blob SHA1 verification",
         "checks": [
@@ -3629,6 +3620,11 @@
             "name": "Layering independence",
             "result": "PASS",
             "evidence": "No sky, buildings, raindrops, wetness, snow or runtime animation"
+          },
+          {
+            "name": "New artistic source native alpha and fixture repeat QA",
+            "result": "FAIL",
+            "evidence": "Technical checks pass, but local depth and placement plus full remote native binary remain unverified. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
           }
         ],
         "production_approved": false,
@@ -3668,7 +3664,8 @@
         },
         "latest_candidate": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
         "latest_report": "docs/wallpapers/audit/2026-11-24/p0-fog-style-refinement.md",
-        "latest_review": "Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime."
+        "latest_review": "Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime.",
+        "notes": "\nP0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
@@ -3676,17 +3673,13 @@
         "Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.",
         "2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank.",
         "2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
-        "2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
+        "2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md",
+        "2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
       ],
       "attempts": 7,
-      "updated_at": "2026-11-25T02:58:31Z",
+      "updated_at": "2026-11-25T03:01:00Z",
       "queue_order": 38,
-      "lease": {
-        "run_id": "wallpapers-20261125T0300Z-artistic-fog",
-        "started_at": "2026-11-25T02:58:31Z",
-        "heartbeat_at": "2026-11-25T02:58:31Z",
-        "expires_at": "2026-11-25T04:10:00Z"
-      },
+      "lease": null,
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
@@ -3729,9 +3722,9 @@
           "production_approved": false
         }
       ],
-      "failure_key": "FOG_PERIODIC_NATURALNESS_AND_LOCAL_DEPTH",
-      "resume_condition": "Do not regenerate this procedural profile again without new evidence. Resume with an artistic natural-fog source/texture (or approved distinct style reference) and full-byte access, compose both depths against actual BASE with local occluders, compare at dashboard scale. Horizontal seam and intensity weakness are no longer the only blockers.",
-      "last_failed_condition_checked_at": "2026-11-24T14:08:00Z"
+      "failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
+      "resume_condition": "New artistic source now exists; do not repeat procedural fog or this identical export. Recover full native master/candidates from DriveDeck-P0-artistic-fog-QA.zip or working binary transfer, verify full remote SHA-256, and test on accepted BASE with documented local occluders and scene-relative placement/night tint. Far layer weak by day, near still crosses church portals; no production approval.",
+      "last_failed_condition_checked_at": "2026-11-25T03:01:00Z"
     },
     {
       "id": "shared:RAIN_FINE",
@@ -22673,78 +22666,94 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "id": "wallpapers-20261125T0200Z-church-opacity-repair",
-    "run_id": "wallpapers-20261125T0200Z-church-opacity-repair",
+    "id": "wallpapers-20261125T0300Z-artistic-fog",
+    "run_id": "wallpapers-20261125T0300Z-artistic-fog",
     "task_ids": [
-      "zyrardow-kosciol:BASE"
+      "shared:FOG_FAR",
+      "shared:FOG_NEAR"
     ],
     "scene_ids": [
-      "zyrardow-kosciol"
+      "zyrardow-kosciol",
+      "warszawa-pkin"
     ],
-    "kind": "church_master_solid_core_opacity_repair",
+    "kind": "artistic_fog_native_alpha_and_repeat_fixture",
     "status": "REWORK",
     "candidate_only": true,
     "production_ready": false,
-    "source_commit": "079c7032dadcf62633b1eff87dcff193c99621a5",
-    "source_master_sha256": "8df1e89b9d7127b1420e25b6849eb6be8be96424c67293262a2e43e20eb5570d",
-    "source_master_bytes": 1400386,
-    "repo_path": "assets/wallpapers/candidates/zyrardow-kosciol-opacity-v1/solid-interior-correction-mask-indexed-fixture.png",
+    "source_commit": "d7dcc70d34e10f1bb01c0f225ca6818ae330b30a",
+    "source_master": {
+      "origin": "ImageGen new grayscale fog artwork",
+      "generation_id": "27373b92-b648-48e1-bf2e-81c18d561aa4",
+      "sha256": "7a6d8b6daf07613e7c6c500e7daa5de4f093e24418932ca3a027cb7aa6b9d8cb",
+      "bytes": 942402,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "local_file": "master.png"
+    },
+    "variants": {
+      "far": {
+        "sha256": "f0ab83bcd799675d1220792eb0758dbaf86cc1f5a8b8b4421b70aa316805fbbe",
+        "bytes": 94144,
+        "alpha_min": 0,
+        "alpha_max": 65,
+        "mean_alpha": 8.218964351270408,
+        "nontransparent_pixels": 548780,
+        "seam_mae_before": 4.544102019128586,
+        "seam_mae_after": 0
+      },
+      "near": {
+        "sha256": "cb0f000ea4e7d3716a2bf3669f40145db52ffb64edd51bdca66d2ddf5b5e138d",
+        "bytes": 236205,
+        "alpha_min": 0,
+        "alpha_max": 105,
+        "mean_alpha": 13.128085132888254,
+        "nontransparent_pixels": 525183,
+        "seam_mae_before": 0.30818278427205104,
+        "seam_mae_after": 0
+      }
+    },
+    "method": "Native luminance extraction (threshold 5, 99.8 percentile), 96-pixel cosine seam correction; v2 far upward 55 px and gaussian blur 4 px, near horizontal phase 371 px and down 85 px, vertical fade 36 px. Constant neutral RGB and straight alpha. No scene resize; no generated procedural fog replacement.",
     "artifacts": [
       {
-        "path": "assets/wallpapers/candidates/zyrardow-kosciol-opacity-v1/solid-interior-correction-mask-indexed-fixture.png",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/1bf2bbc51c4d5e489b662e1271563dcff17ce37c/assets/wallpapers/candidates/zyrardow-kosciol-opacity-v1/solid-interior-correction-mask-indexed-fixture.png",
-        "sha256": "6e0d20a988dfcc8dbbb0aaf270703cd08b96d3de0c88a37cc5ec49b58cd4c97f",
-        "bytes": 4543,
-        "git_blob_sha": "730596053bbf12593acec56e4690974bb27b13db",
+        "path": "assets/wallpapers/candidates/shared-artistic-fog-v2/near-seam-crop-fixture.png",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/32159e952879368e870e55f77c8d1e478cd91563/assets/wallpapers/candidates/shared-artistic-fog-v2/near-seam-crop-fixture.png",
+        "sha256": "1a049aee7648daa02cfb3a6a1f98396948b64fa909325b9a1da3855a6c2ac38a",
+        "bytes": 1265,
         "media_type": "image/png",
-        "width": 1672,
-        "height": 941,
-        "mode": "P",
-        "palette_trns": true,
-        "alpha_min": 0,
-        "alpha_max": 255,
-        "transparent_pixels": 1116921,
-        "opaque_pixels": 456431,
-        "partial_alpha_pixels": 0,
-        "source_master_sha256": "8df1e89b9d7127b1420e25b6849eb6be8be96424c67293262a2e43e20eb5570d",
+        "git_blob_sha": "af2dfc721e5532377d58fff6b6946c8675ba567a",
+        "width": 48,
+        "height": 48,
+        "mode": "RGBA",
+        "alpha_min": 10,
+        "alpha_max": 43,
         "candidate": true,
         "production_ready": false,
-        "verified_at": "2026-11-25T02:05:00Z",
-        "verified_commit": "1bf2bbc51c4d5e489b662e1271563dcff17ce37c",
+        "verified_at": "2026-11-25T03:01:00Z",
+        "verified_commit": "32159e952879368e870e55f77c8d1e478cd91563",
         "remote_bytes_sha256_verified": true,
-        "verification": "Complete repository base64 readback decoded in Python, compared byte-for-byte and hashed using hashlib.sha256, then PNG decoded and checked."
+        "verification": "Full base64 file read at artifact commit, decoded in Python hashlib, byte-for-byte equality and alpha extrema verified."
       }
     ],
-    "report": "docs/wallpapers/audit/2026-11-25/p0-church-opacity-repair.md",
-    "exporter": "scripts/wallpapers/apply_church_opacity_fixture.py",
-    "exporter_sha256_local": "14e0e72b6d52e0d17aa276a1dee3e7178007866da80a0c7ca25b64d00706d627",
-    "exporter_git_blob_sha": "e2c8ce612c9234212923554304717ba938c9233e",
-    "exporter_text_readback": true,
-    "local_corrected_master_sha256": "52ac8f91b4b265f5764384ab723afcbf5a84bca4e1daa71b37f94c7b0ecfca6a",
-    "local_corrected_master_bytes": 1284201,
-    "local_archive": "DriveDeck-P0-church-opacity-QA.zip",
-    "method": "5 iterations cross-neighbor binary erosion of alpha >=240; force selected solid core to 255; exact binary mask encoded as 1-bit indexed PNG with tRNS, decoded RGBA identical.",
-    "corrected_alpha_pixels": 456431,
-    "background_dependent_core_pixels_before": 456347,
-    "background_dependent_core_pixels_after": 0,
-    "rgb_changed_pixels": 0,
-    "zero_alpha_footprint_changed_pixels": 0,
-    "top_row_nonzero_pixels": 40,
-    "local_composites": 9,
-    "local_new_corrected_composites": 3,
-    "local_checks_pass": 19,
-    "lossless_saved_bytes": 858,
-    "local_source_pngs": 5,
-    "new_pngs": 1,
-    "new_production_pngs": 0,
-    "new_done": 0,
-    "generations_used": 0,
-    "generations_rejected": 0,
+    "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md",
+    "local_archive": "DriveDeck-P0-artistic-fog-QA.zip",
+    "local_composites": 32,
+    "local_effect_composites": 24,
+    "local_baselines": 8,
+    "local_check_file_pass": 54,
+    "opaque_test_occurrences": 2348476,
+    "leaks": 0,
+    "lossless_saved_bytes": 186244,
     "full_audit_executed": false,
-    "failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY",
-    "resume_condition": "Do not repeat interior alpha repair on this master; the known top margin is still unacceptable. Resume church BASE only with a new reference-consistent master with safe margin and documented fixed forecourt/planting/water separation, plus viable complete binary transfer. Switch to another independent P0 task rather than repeat unchanged Hiellego/shared or church blockers.",
-    "created_at": "2026-11-25T02:05:00Z",
-    "published_commit": "1bf2bbc51c4d5e489b662e1271563dcff17ce37c"
+    "full_remote_layers_verified": false,
+    "new_done": 0,
+    "generations_used": 1,
+    "generations_rejected": 0,
+    "generation_production_accepted": 0,
+    "failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
+    "resume_condition": "New artistic source now exists; do not repeat procedural fog or this identical export. Recover full native master/candidates from DriveDeck-P0-artistic-fog-QA.zip or working binary transfer, verify full remote SHA-256, and test on accepted BASE with documented local occluders and scene-relative placement/night tint. Far layer weak by day, near still crosses church portals; no production approval.",
+    "created_at": "2026-11-25T03:01:00Z",
+    "published_commit": "32159e952879368e870e55f77c8d1e478cd91563"
   },
-  "last_run_note": "wallpapers-20261125T0200Z-church-opacity-repair: P0 church BASE: deterministic solid-interior alpha correction on exact previous native master v1. 456431 alpha values repaired; 456347 background-dependent core pixels -> 0; RGB/zero-alpha footprint unchanged; 9 actual comparison composites, 19 local check_file PASS, 858 B lossless IDAT savings. Full native 1672x941 indexed white binary mask published and read back via Python hashlib, 4543 B. Corrected full master and QA remain local; 40 top-row nonzero pixels and unverified foreground geometry remain; REWORK. 0 new generations/DONE. Lease released."
+  "last_run_note": "wallpapers-20261125T0300Z-artistic-fog: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. Lease released."
 }

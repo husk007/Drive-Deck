@@ -1,0 +1,21 @@
+# P0 — artistic fog source and native repeat QA
+
+2026-11-25. Run wallpapers-20261125T0300Z-artistic-fog. Lease commit 73c159551f2a440b3853e1d171716396cc0a4ad3; source state d7dcc70d34e10f1bb01c0f225ca6818ae330b30a. Artifact commit 32159e952879368e870e55f77c8d1e478cd91563. Both tasks independent, no dependencies; selected after known unchanged Hiellego/church blockers. No P2 or scope change.
+
+P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO.
+
+## Source and method
+
+New ImageGen monochrome artwork, native 1672x941 RGB, 7a6d8b6daf07613e7c6c500e7daa5de4f093e24418932ca3a027cb7aa6b9d8cb (942402 B), not an external photo and not procedural redraw. Extract opacity from image luminance (floor 5, normalize by 99.8 percentile); neutral RGB (225,230,233), straight alpha. Match opposite edge columns by 96 native px cosine feather; top/bottom fade 36 px. V1: far shifted -165 px, alpha max 90; near +38 px, max 132. V2: far -55 px, max 65, blur radius 4; near phase +371 px, vertical +85 px, max 105. No rescale. V2 complete native layer bytes/hash: far 94144 / f0ab83bcd799675d1220792eb0758dbaf86cc1f5a8b8b4421b70aa316805fbbe, near 236205 / cb0f000ea4e7d3716a2bf3669f40145db52ffb64edd51bdca66d2ddf5b5e138d. Alpha extrema 0..65/105, top/bottom clear; nonzero 548780/525183. V1 seam MAE 6.288/0.396 -> 0; v2 4.544/0.308 -> 0. No claim that equal edge pixels alone ensure perfect motion.
+
+## Actual fixture compositions
+
+Six existing BASE candidate layer hashes matched BACKLOG for church and PKiN. Each trial: two scenes x day/night solid diagnostic backgrounds x baseline/far/near/both. Far inserted between terrain_far and architecture/terrain_near; near after foreground. This is only material-order test, not approved local depth. 946056 + 1402420 opaque foreground test occurrences with zero differences. Native strips show seam; v1 too high/bright on dark background, v2 lower and softer; far remains almost invisible by day and can resemble suspended smoke, near still overlaps the church portal region. Need accepted scene and placement/tint tests. Do not mark DONE. No renderer/APK/animation test.
+
+## Integrity and delivery
+
+Both trials each 27 local check_file checks (repository audit implementation from recovered excerpt), no full backlog audit; lossless IDAT recompression 111630 + 74614 B (verified exact decoded RGBA/scanline). Final native 48x48 crop at [168,670,216,718] of near repeat strip, [fixture](../../../../assets/wallpapers/candidates/shared-artistic-fog-v2/near-seam-crop-fixture.png), 1265 bytes, SHA-256 1a049aee7648daa02cfb3a6a1f98396948b64fa909325b9a1da3855a6c2ac38a; remote full file decoded and compared byte-for-byte using Python hashlib; alpha 10..43. Full source, both variants, strips, 32 composites, per-file JSON and reproducible exporter are in local downloadable QA archive DriveDeck-P0-artistic-fog-QA.zip, not in runtime. Full binary upload unavailable in this environment; no claim of full remote layer persistence. The original canonical shared fog files remain unchanged.
+
+Failure key: ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY. New artistic source now exists; do not repeat procedural fog or this identical export. Recover full native master/candidates from DriveDeck-P0-artistic-fog-QA.zip or working binary transfer, verify full remote SHA-256, and test on accepted BASE with documented local occluders and scene-relative placement/night tint. Far layer weak by day, near still crosses church portals; no production approval.
+
+One generation used, none discarded, none accepted production. Both shared FOG stages REWORK; shared PREVIEW REVIEW and QA TODO. Lease released at final state update.
