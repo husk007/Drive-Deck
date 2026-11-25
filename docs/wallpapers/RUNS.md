@@ -787,3 +787,9 @@ P0 lunar alpha: 905933 core pixels alpha 248–254 -> 255, 71 detached pixels re
 
 - P0 alpha representation QA: 8/8 archived native PNG SHA-256 matches, 8 cases, 28 local native composites (24 effect + 4 baseline), 36/36 local check_file PASS, 28,745 B lossless IDAT savings. Correct premultiplication differs by <=1 channel level; incorrect second alpha multiplication differs >=3 in 1,176,771 pixel occurrences, >=8 in 882,951, max 60/255; 311,812 previously visible occurrences fall below threshold 3, zero differences in 1,402,420 opaque foreground fog test occurrences. Visual: dark day streaks, weak night fog/rain under double multiplication. No semantic DEPTH, approved scene, APK, animation or native remote transfer. New art/DONE 0; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. No repeat without changed input or renderer.
 - [Report](audit/2026-11-25/p0-alpha-representation-fixture.json). Local full native archive SHA-256 dadd45d3b918e23a81075f63a46b8b8e478a56e11fe64c1a917bdcbc86a00d3a; lease released; previous failure keys preserved; schedule unchanged.
+
+
+## 2026-11-25T20:01:00Z — wallpapers-20261125T2000Z-candidate-export-bundle
+
+- P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json
+- [Report](audit/2026-11-25/p0-native-candidate-handoff.json). Local archive only; lease released, schedule unchanged.
