@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 25,
+    "REWORK": 27,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,22 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261125T0401Z-rain-art-source",
-    "started_at": "2026-11-25T04:01:22Z",
-    "heartbeat_at": "2026-11-25T04:01:22Z",
-    "expires_at": "2026-11-25T05:01:22Z",
-    "task_ids": [
-      "shared:RAIN_FINE",
-      "shared:RAIN_HEAVY"
-    ]
-  },
-  "updated_on": "2026-11-25T04:01:22Z",
+  "active_run": null,
+  "updated_on": "2026-11-25T04:06:30Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "REVIEW": 1,
-    "REWORK": 25,
+    "REWORK": 27,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -3739,7 +3730,7 @@
       "id": "shared:RAIN_FINE",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_fine.png",
@@ -3804,29 +3795,21 @@
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "2026-11-25T04:06:30Z: P0 artistic rain: 1 new ImageGen master, 66 extracted native streaks, 2 periodic RGBA textures (fine v1/v2, heavy unchanged), independent 3x3 repeat comparisons exact in both axes; 40 output compositions (32 effect, 8 baseline, duplicates across trials), 62/62 local check_file passes, 1203332 opaque foreground/back-rain test occurrences, zero leaks; 69215 B lossless IDAT savings. Fine v2 mean alpha 0.222→0.482, heavy 1.624. Fine still subtle by day, heavy somewhat long; approved depth and full binary transfer missing. One exact 9x28 native diagnostic PNG remote SHA-256 verified; full master/tiles local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-rain.md"
       ],
       "queue_order": 39,
       "attempts": 3,
-      "updated_at": "2026-11-25T04:01:22Z",
-      "lease": {
-        "run_id": "wallpapers-20261125T0401Z-rain-art-source",
-        "started_at": "2026-11-25T04:01:22Z",
-        "heartbeat_at": "2026-11-25T04:01:22Z",
-        "expires_at": "2026-11-25T05:01:22Z",
-        "task_ids": [
-          "shared:RAIN_FINE",
-          "shared:RAIN_HEAVY"
-        ]
-      },
-      "failure_key": "RAIN_REPEAT_CONTRACT_AND_STREAK_CONTINUITY",
-      "resume_condition": "Obtain complete native source locally; full visual repeat QA in both axes and better edge-continuous streak source preserving direction/density; do not repeat donor shifts 360/496 unchanged."
+      "updated_at": "2026-11-25T04:06:30Z",
+      "lease": null,
+      "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
+      "resume_condition": "New ImageGen source and exact periodic sprite composition exist. Do not repeat donor-strip correction or identical export. Recover full native source and both final textures from DriveDeck-P0-artistic-rain-QA.zip or working binary transfer, verify full remote SHA-256; assess fine daytime visibility, heavy streak length, peak opacity and actual local occluders on approved BASE/DEPTH at screen scale."
     },
     {
       "id": "shared:RAIN_HEAVY",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_heavy.png",
@@ -3892,23 +3875,15 @@
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "2026-11-25T04:06:30Z: P0 artistic rain: 1 new ImageGen master, 66 extracted native streaks, 2 periodic RGBA textures (fine v1/v2, heavy unchanged), independent 3x3 repeat comparisons exact in both axes; 40 output compositions (32 effect, 8 baseline, duplicates across trials), 62/62 local check_file passes, 1203332 opaque foreground/back-rain test occurrences, zero leaks; 69215 B lossless IDAT savings. Fine v2 mean alpha 0.222→0.482, heavy 1.624. Fine still subtle by day, heavy somewhat long; approved depth and full binary transfer missing. One exact 9x28 native diagnostic PNG remote SHA-256 verified; full master/tiles local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-rain.md"
       ],
       "queue_order": 40,
-      "lease": {
-        "run_id": "wallpapers-20261125T0401Z-rain-art-source",
-        "started_at": "2026-11-25T04:01:22Z",
-        "heartbeat_at": "2026-11-25T04:01:22Z",
-        "expires_at": "2026-11-25T05:01:22Z",
-        "task_ids": [
-          "shared:RAIN_FINE",
-          "shared:RAIN_HEAVY"
-        ]
-      },
-      "updated_at": "2026-11-25T04:01:22Z",
+      "lease": null,
+      "updated_at": "2026-11-25T04:06:30Z",
       "attempts": 3,
-      "failure_key": "RAIN_REPEAT_CONTRACT_AND_STREAK_CONTINUITY",
-      "resume_condition": "Obtain complete native source locally; full visual repeat QA in both axes and better edge-continuous streak source preserving direction/density; do not repeat donor shifts 360/496 unchanged."
+      "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
+      "resume_condition": "New ImageGen source and exact periodic sprite composition exist. Do not repeat donor-strip correction or identical export. Recover full native source and both final textures from DriveDeck-P0-artistic-rain-QA.zip or working binary transfer, verify full remote SHA-256; assess fine daytime visibility, heavy streak length, peak opacity and actual local occluders on approved BASE/DEPTH at screen scale."
     },
     {
       "id": "shared:SNOW_FALL",
@@ -22693,94 +22668,101 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "id": "wallpapers-20261125T0300Z-artistic-fog",
-    "run_id": "wallpapers-20261125T0300Z-artistic-fog",
+    "id": "wallpapers-20261125T0401Z-rain-art-source",
+    "run_id": "wallpapers-20261125T0401Z-rain-art-source",
     "task_ids": [
-      "shared:FOG_FAR",
-      "shared:FOG_NEAR"
+      "shared:RAIN_FINE",
+      "shared:RAIN_HEAVY"
     ],
     "scene_ids": [
       "zyrardow-kosciol",
       "warszawa-pkin"
     ],
-    "kind": "artistic_fog_native_alpha_and_repeat_fixture",
+    "kind": "artistic_rain_native_streak_repeat_fixture",
     "status": "REWORK",
     "candidate_only": true,
     "production_ready": false,
-    "source_commit": "d7dcc70d34e10f1bb01c0f225ca6818ae330b30a",
+    "source_commit": "bb4641def2b928a29ef5d8224308634c2c0c4f55",
     "source_master": {
-      "origin": "ImageGen new grayscale fog artwork",
-      "generation_id": "27373b92-b648-48e1-bf2e-81c18d561aa4",
-      "sha256": "7a6d8b6daf07613e7c6c500e7daa5de4f093e24418932ca3a027cb7aa6b9d8cb",
-      "bytes": 942402,
+      "origin": "ImageGen new black-background rain artwork",
+      "generation_id": "d0ccb512-8573-49c0-bff4-9decb8d5d5bd",
+      "sha256": "19e0988f9bc2dade8f415789b72e7228c95b0f615b88ecfcc0ac8647d4493c9c",
+      "bytes": 503758,
       "width": 1672,
       "height": 941,
       "mode": "RGB",
       "local_file": "master.png"
     },
     "variants": {
-      "far": {
-        "sha256": "f0ab83bcd799675d1220792eb0758dbaf86cc1f5a8b8b4421b70aa316805fbbe",
-        "bytes": 94144,
+      "fine": {
+        "sha256": "d794deeed150ced091839a05ee5112e6842f3c8368732f3dfced77e75a0031ff",
+        "bytes": 131399,
         "alpha_min": 0,
-        "alpha_max": 65,
-        "mean_alpha": 8.218964351270408,
-        "nontransparent_pixels": 548780,
-        "seam_mae_before": 4.544102019128586,
-        "seam_mae_after": 0
+        "alpha_max": 132,
+        "mean_alpha": 0.48171356441533747,
+        "nontransparent_pixels": 57835,
+        "placements": 560,
+        "crossings_x_y": [
+          5,
+          16
+        ]
       },
-      "near": {
-        "sha256": "cb0f000ea4e7d3716a2bf3669f40145db52ffb64edd51bdca66d2ddf5b5e138d",
-        "bytes": 236205,
+      "heavy": {
+        "sha256": "937199d674b6a4d316c3eb7caee6b1e7cb6d535176c59db748f43feb3fffb272",
+        "bytes": 259445,
         "alpha_min": 0,
-        "alpha_max": 105,
-        "mean_alpha": 13.128085132888254,
-        "nontransparent_pixels": 525183,
-        "seam_mae_before": 0.30818278427205104,
-        "seam_mae_after": 0
+        "alpha_max": 129,
+        "mean_alpha": 1.6236506516024387,
+        "nontransparent_pixels": 147091,
+        "placements": 780,
+        "crossings_x_y": [
+          5,
+          41
+        ]
       }
     },
-    "method": "Native luminance extraction (threshold 5, 99.8 percentile), 96-pixel cosine seam correction; v2 far upward 55 px and gaussian blur 4 px, near horizontal phase 371 px and down 85 px, vertical fade 36 px. Constant neutral RGB and straight alpha. No scene resize; no generated procedural fog replacement.",
+    "method": "Threshold luminance>5, select 66 connected native streak components, source luminance minus 5 as alpha, seed periodic placements (maximum opacity overlap), exact independent 3x3 repeat assertion. No procedural strokes or geometry resize. Fine v2 one targeted density/opacity adjustment.",
     "artifacts": [
       {
-        "path": "assets/wallpapers/candidates/shared-artistic-fog-v2/near-seam-crop-fixture.png",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/32159e952879368e870e55f77c8d1e478cd91563/assets/wallpapers/candidates/shared-artistic-fog-v2/near-seam-crop-fixture.png",
-        "sha256": "1a049aee7648daa02cfb3a6a1f98396948b64fa909325b9a1da3855a6c2ac38a",
-        "bytes": 1265,
+        "path": "assets/wallpapers/candidates/shared-artistic-rain-v2/source-streak-native-fixture.png",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ae5fd218a877b697880b33ce1acfedfaf7179f09/assets/wallpapers/candidates/shared-artistic-rain-v2/source-streak-native-fixture.png",
+        "sha256": "1d23f2c9f857e075ed3d9284dc2f4098c53bf8a4f035783cbe183320ad07056d",
+        "bytes": 266,
         "media_type": "image/png",
-        "git_blob_sha": "af2dfc721e5532377d58fff6b6946c8675ba567a",
-        "width": 48,
-        "height": 48,
+        "git_blob_sha": "a8e75b31e01407804740a91d2bf320e6c67c5d62",
+        "width": 9,
+        "height": 28,
         "mode": "RGBA",
-        "alpha_min": 10,
-        "alpha_max": 43,
+        "alpha_min": 0,
+        "alpha_max": 41,
         "candidate": true,
         "production_ready": false,
-        "verified_at": "2026-11-25T03:01:00Z",
-        "verified_commit": "32159e952879368e870e55f77c8d1e478cd91563",
+        "verified_at": "2026-11-25T04:06:30Z",
+        "verified_commit": "ae5fd218a877b697880b33ce1acfedfaf7179f09",
         "remote_bytes_sha256_verified": true,
-        "verification": "Full base64 file read at artifact commit, decoded in Python hashlib, byte-for-byte equality and alpha extrema verified."
+        "verification": "Full PNG base64 fetched at artifact commit, decoded in Python; hashlib SHA-256 and byte-for-byte comparison matched."
       }
     ],
-    "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md",
-    "local_archive": "DriveDeck-P0-artistic-fog-QA.zip",
-    "local_composites": 32,
-    "local_effect_composites": 24,
+    "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-rain.md",
+    "local_archive": "DriveDeck-P0-artistic-rain-QA.zip",
+    "replay_script": "scripts/wallpapers/export_artistic_rain_fixture.py",
+    "local_composites": 40,
+    "local_effect_composites": 32,
     "local_baselines": 8,
-    "local_check_file_pass": 54,
-    "opaque_test_occurrences": 2348476,
+    "local_check_file_pass": 62,
+    "opaque_test_occurrences": 1203332,
     "leaks": 0,
-    "lossless_saved_bytes": 186244,
+    "lossless_saved_bytes": 69215,
     "full_audit_executed": false,
     "full_remote_layers_verified": false,
     "new_done": 0,
     "generations_used": 1,
     "generations_rejected": 0,
     "generation_production_accepted": 0,
-    "failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
-    "resume_condition": "New artistic source now exists; do not repeat procedural fog or this identical export. Recover full native master/candidates from DriveDeck-P0-artistic-fog-QA.zip or working binary transfer, verify full remote SHA-256, and test on accepted BASE with documented local occluders and scene-relative placement/night tint. Far layer weak by day, near still crosses church portals; no production approval.",
-    "created_at": "2026-11-25T03:01:00Z",
-    "published_commit": "32159e952879368e870e55f77c8d1e478cd91563"
+    "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
+    "resume_condition": "New ImageGen source and exact periodic sprite composition exist. Do not repeat donor-strip correction or identical export. Recover full native source and both final textures from DriveDeck-P0-artistic-rain-QA.zip or working binary transfer, verify full remote SHA-256; assess fine daytime visibility, heavy streak length, peak opacity and actual local occluders on approved BASE/DEPTH at screen scale.",
+    "created_at": "2026-11-25T04:06:30Z",
+    "published_commit": "ae5fd218a877b697880b33ce1acfedfaf7179f09"
   },
-  "last_run_note": "wallpapers-20261125T0300Z-artistic-fog: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. Lease released."
+  "last_run_note": "wallpapers-20261125T0401Z-rain-art-source: P0 artistic rain: 1 new ImageGen master, 66 extracted native streaks, 2 periodic RGBA textures (fine v1/v2, heavy unchanged), independent 3x3 repeat comparisons exact in both axes; 40 output compositions (32 effect, 8 baseline, duplicates across trials), 62/62 local check_file passes, 1203332 opaque foreground/back-rain test occurrences, zero leaks; 69215 B lossless IDAT savings. Fine v2 mean alpha 0.222→0.482, heavy 1.624. Fine still subtle by day, heavy somewhat long; approved depth and full binary transfer missing. One exact 9x28 native diagnostic PNG remote SHA-256 verified; full master/tiles local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared PREVIEW REVIEW, QA TODO. Lease released."
 }

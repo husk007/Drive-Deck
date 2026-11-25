@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-25T03:01:00Z",
+  "updated_on": "2026-11-25T04:06:30Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -3714,6 +3714,103 @@
       "resume_condition": "New artistic source now exists; do not repeat procedural fog or this identical export. Recover full native master/candidates from DriveDeck-P0-artistic-fog-QA.zip or working binary transfer, verify full remote SHA-256, and test on accepted BASE with documented local occluders and scene-relative placement/night tint. Far layer weak by day, near still crosses church portals; no production approval.",
       "created_at": "2026-11-25T03:01:00Z",
       "published_commit": "32159e952879368e870e55f77c8d1e478cd91563"
+    },
+    {
+      "id": "wallpapers-20261125T0401Z-rain-art-source",
+      "run_id": "wallpapers-20261125T0401Z-rain-art-source",
+      "task_ids": [
+        "shared:RAIN_FINE",
+        "shared:RAIN_HEAVY"
+      ],
+      "scene_ids": [
+        "zyrardow-kosciol",
+        "warszawa-pkin"
+      ],
+      "kind": "artistic_rain_native_streak_repeat_fixture",
+      "status": "REWORK",
+      "candidate_only": true,
+      "production_ready": false,
+      "source_commit": "bb4641def2b928a29ef5d8224308634c2c0c4f55",
+      "source_master": {
+        "origin": "ImageGen new black-background rain artwork",
+        "generation_id": "d0ccb512-8573-49c0-bff4-9decb8d5d5bd",
+        "sha256": "19e0988f9bc2dade8f415789b72e7228c95b0f615b88ecfcc0ac8647d4493c9c",
+        "bytes": 503758,
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB",
+        "local_file": "master.png"
+      },
+      "variants": {
+        "fine": {
+          "sha256": "d794deeed150ced091839a05ee5112e6842f3c8368732f3dfced77e75a0031ff",
+          "bytes": 131399,
+          "alpha_min": 0,
+          "alpha_max": 132,
+          "mean_alpha": 0.48171356441533747,
+          "nontransparent_pixels": 57835,
+          "placements": 560,
+          "crossings_x_y": [
+            5,
+            16
+          ]
+        },
+        "heavy": {
+          "sha256": "937199d674b6a4d316c3eb7caee6b1e7cb6d535176c59db748f43feb3fffb272",
+          "bytes": 259445,
+          "alpha_min": 0,
+          "alpha_max": 129,
+          "mean_alpha": 1.6236506516024387,
+          "nontransparent_pixels": 147091,
+          "placements": 780,
+          "crossings_x_y": [
+            5,
+            41
+          ]
+        }
+      },
+      "method": "Threshold luminance>5, select 66 connected native streak components, source luminance minus 5 as alpha, seed periodic placements (maximum opacity overlap), exact independent 3x3 repeat assertion. No procedural strokes or geometry resize. Fine v2 one targeted density/opacity adjustment.",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/shared-artistic-rain-v2/source-streak-native-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ae5fd218a877b697880b33ce1acfedfaf7179f09/assets/wallpapers/candidates/shared-artistic-rain-v2/source-streak-native-fixture.png",
+          "sha256": "1d23f2c9f857e075ed3d9284dc2f4098c53bf8a4f035783cbe183320ad07056d",
+          "bytes": 266,
+          "media_type": "image/png",
+          "git_blob_sha": "a8e75b31e01407804740a91d2bf320e6c67c5d62",
+          "width": 9,
+          "height": 28,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 41,
+          "candidate": true,
+          "production_ready": false,
+          "verified_at": "2026-11-25T04:06:30Z",
+          "verified_commit": "ae5fd218a877b697880b33ce1acfedfaf7179f09",
+          "remote_bytes_sha256_verified": true,
+          "verification": "Full PNG base64 fetched at artifact commit, decoded in Python; hashlib SHA-256 and byte-for-byte comparison matched."
+        }
+      ],
+      "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-rain.md",
+      "local_archive": "DriveDeck-P0-artistic-rain-QA.zip",
+      "replay_script": "scripts/wallpapers/export_artistic_rain_fixture.py",
+      "local_composites": 40,
+      "local_effect_composites": 32,
+      "local_baselines": 8,
+      "local_check_file_pass": 62,
+      "opaque_test_occurrences": 1203332,
+      "leaks": 0,
+      "lossless_saved_bytes": 69215,
+      "full_audit_executed": false,
+      "full_remote_layers_verified": false,
+      "new_done": 0,
+      "generations_used": 1,
+      "generations_rejected": 0,
+      "generation_production_accepted": 0,
+      "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
+      "resume_condition": "New ImageGen source and exact periodic sprite composition exist. Do not repeat donor-strip correction or identical export. Recover full native source and both final textures from DriveDeck-P0-artistic-rain-QA.zip or working binary transfer, verify full remote SHA-256; assess fine daytime visibility, heavy streak length, peak opacity and actual local occluders on approved BASE/DEPTH at screen scale.",
+      "created_at": "2026-11-25T04:06:30Z",
+      "published_commit": "ae5fd218a877b697880b33ce1acfedfaf7179f09"
     }
   ]
 }
