@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 27,
+    "REWORK": 26,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,13 +94,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-25T12:00:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261125T1204Z-leaf-art",
+    "owner": "wallpapers-20261125T1204Z-leaf-art",
+    "phase": "P0",
+    "task_ids": [
+      "shared:LEAF_PARTICLES"
+    ],
+    "started_at": "2026-11-25T12:04:08Z",
+    "expires_at": "2026-11-25T12:59:00Z",
+    "previous_statuses": {
+      "shared:LEAF_PARTICLES": "REWORK"
+    },
+    "source_commit": "d82b64b7fb27962b5179a5f76b25168f5a77e056"
+  },
+  "updated_on": "2026-11-25T12:04:08Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "REVIEW": 1,
-    "REWORK": 27,
+    "REWORK": 26,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -4243,7 +4256,7 @@
       "id": "shared:LEAF_PARTICLES",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/leaf_particles.png",
@@ -4345,9 +4358,15 @@
         "2026-11-24T17:12:00Z: 32 native cells checked, 22 with disconnected alpha components (481 pixels). Cell 7 original/one largest-component candidate visually compared on two actual BASE fixtures, thin broken lines beyond blade and flat stylization. Original retained, REWORK. docs/wallpapers/audit/2026-11-24/p0-leaf-atlas-topology.md"
       ],
       "queue_order": 44,
-      "updated_at": "2026-11-24T17:12:00Z",
-      "attempts": 2,
-      "lease": null,
+      "updated_at": "2026-11-25T12:04:08Z",
+      "attempts": 3,
+      "lease": {
+        "run_id": "wallpapers-20261125T1204Z-leaf-art",
+        "owner": "wallpapers-20261125T1204Z-leaf-art",
+        "started_at": "2026-11-25T12:04:08Z",
+        "expires_at": "2026-11-25T12:59:00Z",
+        "previous_status": "REWORK"
+      },
       "failure_key": "LEAF_ATLAS_BROKEN_STEM_AND_STYLE",
       "resume_condition": "Native source locally and natural leaf/stem art source or approved stylization; inspect per-cell semantics before any filter; compose against actual BASE. Do not blindly remove detached stems."
     },
