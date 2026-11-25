@@ -94,24 +94,12 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261125T1505Z-resampling-contract",
-    "started_at": "2026-11-25T15:05:00Z",
-    "heartbeat_at": "2026-11-25T15:05:00Z",
-    "expires_at": "2026-11-25T15:35:00Z",
-    "task_ids": [
-      "shared:RAIN_FINE",
-      "shared:RAIN_HEAVY"
-    ],
-    "phase": "P0",
-    "purpose": "New static resampling/source-over contract test on existing actual rain and BASE fixtures; no repeat native transport or art generation."
-  },
-  "updated_on": "2026-11-25T15:05:00Z",
+  "active_run": null,
+  "updated_on": "2026-11-25T15:07:01Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 25,
+    "REWORK": 27,
     "TODO": 520,
-    "IN_PROGRESS": 2,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -3770,7 +3758,7 @@
       "id": "shared:RAIN_FINE",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_fine.png",
@@ -3837,26 +3825,23 @@
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "2026-11-25T04:06:30Z: P0 artistic rain: 1 new ImageGen master, 66 extracted native streaks, 2 periodic RGBA textures (fine v1/v2, heavy unchanged), independent 3x3 repeat comparisons exact in both axes; 40 output compositions (32 effect, 8 baseline, duplicates across trials), 62/62 local check_file passes, 1203332 opaque foreground/back-rain test occurrences, zero leaks; 69215 B lossless IDAT savings. Fine v2 mean alpha 0.222→0.482, heavy 1.624. Fine still subtle by day, heavy somewhat long; approved depth and full binary transfer missing. One exact 9x28 native diagnostic PNG remote SHA-256 verified; full master/tiles local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-rain.md",
-        "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md"
+        "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md",
+        "2026-11-25T15:07:01Z: P0 rain resampling: 32 cases on two real rejected BASE fixtures; 68 local diagnostic PNGs (4 native, 64 scaled); 8/8 archived input PNG hash/check matches plus master hash; 76/76 local check_file PASS; 67,013 B lossless IDAT savings. Separate layer filtering versus native-first BOX: 27/32 cases with incremental rain difference >=3, 1,473 affected pixel occurrences, max 15/255, 151 newly visible occurrences in behind-BASE fixture. Fine daytime visibility at 418x235: 725/196,460 pixel occurrences >=3 (two scenes). Native transfer remains unavailable; no approved depth, runtime, animation or new DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md"
       ],
       "queue_order": 39,
       "attempts": 5,
-      "updated_at": "2026-11-25T15:05:00Z",
-      "lease": {
-        "run_id": "wallpapers-20261125T1505Z-resampling-contract",
-        "started_at": "2026-11-25T15:05:00Z",
-        "heartbeat_at": "2026-11-25T15:05:00Z",
-        "expires_at": "2026-11-25T15:35:00Z"
-      },
+      "updated_at": "2026-11-25T15:07:01Z",
+      "lease": null,
       "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
       "resume_condition": "New ImageGen source and exact periodic sprite composition exist. Do not repeat donor-strip correction or identical export. Recover full native source and both final textures from DriveDeck-P0-artistic-rain-QA.zip or working binary transfer, verify full remote SHA-256; assess fine daytime visibility, heavy streak length, peak opacity and actual local occluders on approved BASE/DEPTH at screen scale. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
-      "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH"
+      "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
+      "last_resampling_fixture": "docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md"
     },
     {
       "id": "shared:RAIN_HEAVY",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_heavy.png",
@@ -3924,20 +3909,17 @@
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "2026-11-25T04:06:30Z: P0 artistic rain: 1 new ImageGen master, 66 extracted native streaks, 2 periodic RGBA textures (fine v1/v2, heavy unchanged), independent 3x3 repeat comparisons exact in both axes; 40 output compositions (32 effect, 8 baseline, duplicates across trials), 62/62 local check_file passes, 1203332 opaque foreground/back-rain test occurrences, zero leaks; 69215 B lossless IDAT savings. Fine v2 mean alpha 0.222→0.482, heavy 1.624. Fine still subtle by day, heavy somewhat long; approved depth and full binary transfer missing. One exact 9x28 native diagnostic PNG remote SHA-256 verified; full master/tiles local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-rain.md",
-        "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md"
+        "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md",
+        "2026-11-25T15:07:01Z: P0 rain resampling: 32 cases on two real rejected BASE fixtures; 68 local diagnostic PNGs (4 native, 64 scaled); 8/8 archived input PNG hash/check matches plus master hash; 76/76 local check_file PASS; 67,013 B lossless IDAT savings. Separate layer filtering versus native-first BOX: 27/32 cases with incremental rain difference >=3, 1,473 affected pixel occurrences, max 15/255, 151 newly visible occurrences in behind-BASE fixture. Fine daytime visibility at 418x235: 725/196,460 pixel occurrences >=3 (two scenes). Native transfer remains unavailable; no approved depth, runtime, animation or new DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md"
       ],
       "queue_order": 40,
-      "lease": {
-        "run_id": "wallpapers-20261125T1505Z-resampling-contract",
-        "started_at": "2026-11-25T15:05:00Z",
-        "heartbeat_at": "2026-11-25T15:05:00Z",
-        "expires_at": "2026-11-25T15:35:00Z"
-      },
-      "updated_at": "2026-11-25T15:05:00Z",
+      "lease": null,
+      "updated_at": "2026-11-25T15:07:01Z",
       "attempts": 5,
       "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
       "resume_condition": "New ImageGen source and exact periodic sprite composition exist. Do not repeat donor-strip correction or identical export. Recover full native source and both final textures from DriveDeck-P0-artistic-rain-QA.zip or working binary transfer, verify full remote SHA-256; assess fine daytime visibility, heavy streak length, peak opacity and actual local occluders on approved BASE/DEPTH at screen scale. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
-      "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH"
+      "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
+      "last_resampling_fixture": "docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md"
     },
     {
       "id": "shared:SNOW_FALL",
@@ -23402,5 +23384,70 @@
     "animation_tested": false,
     "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
     "resume_condition": "Do not repeat this static transform QA without changed source, sampling or renderer. Use isolated sprites and padded pivot/bounds. Native transport and approved BASE/DEPTH still required; preserve existing task-specific failure keys."
+  },
+  "last_rain_resampling_fixture": {
+    "id": "wallpapers-20261125T1505Z-resampling-contract",
+    "phase": "P0",
+    "kind": "static_rain_resampling_contract_qa",
+    "task_ids": [
+      "shared:RAIN_FINE",
+      "shared:RAIN_HEAVY"
+    ],
+    "scene_ids": [
+      "zyrardow-kosciol",
+      "warszawa-pkin"
+    ],
+    "source_commit": "933b536360407c155a2e92ac5e79e8bef6952ba6",
+    "lease_commit": "04173beeb65d591bccf75e7a40dfe16a4c8dec2e",
+    "created_at": "2026-11-25T15:07:01Z",
+    "status": "REWORK",
+    "candidate_only": true,
+    "production_ready": false,
+    "report": "docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md",
+    "local_archive": {
+      "name": "DriveDeck-P0-rain-resampling-QA.zip",
+      "bytes": 28772348,
+      "sha256": "d14f1fda9667a32dbd9967ffb8f3ae903327c2327425d1fcf5b09ff998be01d4",
+      "remote": false
+    },
+    "local_report_sha256": "a9cebdce7669671f8bb417a840208bb19c49f92c3434457cf99d4978c4bba6ed",
+    "local_replay_sha256": "6c48747b6bbe4cf8919798da9431ed5bfd040c52d1c1a00f8a8d46610c61a2de",
+    "source_png_hash_matches": 8,
+    "master_hash_matches": 1,
+    "native_canvas": [
+      1672,
+      941
+    ],
+    "scales": [
+      [
+        836,
+        470
+      ],
+      [
+        418,
+        235
+      ]
+    ],
+    "cases": 32,
+    "diagnostic_pngs": 68,
+    "native_composites": 4,
+    "scaled_composites": 64,
+    "incremental_effect_difference_ge3_cases": 27,
+    "incremental_effect_difference_ge3_occurrences": 1473,
+    "incremental_effect_difference_max": 15,
+    "behind_newly_visible_ge3_occurrences": 151,
+    "day_fine_418_ge3": 725,
+    "day_fine_418_total": 196460,
+    "check_file_pass": 76,
+    "lossless_idat_saved_bytes": 67013,
+    "full_audit_executed": false,
+    "full_remote_binary_verified": false,
+    "new_done": 0,
+    "generations_used": 0,
+    "generations_rejected": 0,
+    "app_integration": false,
+    "animation_tested": false,
+    "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
+    "resume_condition": "Do not repeat identical BOX resampling QA. Resume with approved BASE/DEPTH, measured display viewport and actual renderer sampling or authorized complete native binary transport. Preserve task-specific visual failure keys."
   }
 }
