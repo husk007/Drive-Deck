@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 62,
-    "REWORK": 27,
+    "REWORK": 25,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,13 +94,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-25T18:03:04.228Z",
+  "active_run": {
+    "run_id": "wallpapers-20261125T1900Z-alpha-contract",
+    "started_at": "2026-11-25T19:00:00Z",
+    "heartbeat_at": "2026-11-25T19:00:00Z",
+    "expires_at": "2026-11-25T19:30:00Z",
+    "phase": "P0",
+    "task_ids": [
+      "shared:FOG_FAR",
+      "shared:RAIN_HEAVY"
+    ],
+    "purpose": "Distinct premultiplied-alpha decoding contract QA on existing native fixtures; no new intensity variants or combined weather tests."
+  },
+  "updated_on": "2026-11-25T19:00:00Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 27,
+    "REWORK": 25,
     "TODO": 520,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -3426,7 +3438,7 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
@@ -3587,9 +3599,14 @@
       },
       "notes": "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.",
       "queue_order": 37,
-      "lease": null,
-      "updated_at": "2026-11-25T18:03:04.228Z",
-      "attempts": 6,
+      "lease": {
+        "run_id": "wallpapers-20261125T1900Z-alpha-contract",
+        "started_at": "2026-11-25T19:00:00Z",
+        "heartbeat_at": "2026-11-25T19:00:00Z",
+        "expires_at": "2026-11-25T19:30:00Z"
+      },
+      "updated_at": "2026-11-25T19:00:00Z",
+      "attempts": 7,
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
@@ -4081,7 +4098,7 @@
       "id": "shared:RAIN_HEAVY",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_heavy.png",
@@ -4153,9 +4170,14 @@
         "2026-11-25T15:07:01Z: P0 rain resampling: 32 cases on two real rejected BASE fixtures; 68 local diagnostic PNGs (4 native, 64 scaled); 8/8 archived input PNG hash/check matches plus master hash; 76/76 local check_file PASS; 67,013 B lossless IDAT savings. Separate layer filtering versus native-first BOX: 27/32 cases with incremental rain difference >=3, 1,473 affected pixel occurrences, max 15/255, 151 newly visible occurrences in behind-BASE fixture. Fine daytime visibility at 418x235: 725/196,460 pixel occurrences >=3 (two scenes). Native transfer remains unavailable; no approved depth, runtime, animation or new DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md"
       ],
       "queue_order": 40,
-      "lease": null,
-      "updated_at": "2026-11-25T15:07:01Z",
-      "attempts": 5,
+      "lease": {
+        "run_id": "wallpapers-20261125T1900Z-alpha-contract",
+        "started_at": "2026-11-25T19:00:00Z",
+        "heartbeat_at": "2026-11-25T19:00:00Z",
+        "expires_at": "2026-11-25T19:30:00Z"
+      },
+      "updated_at": "2026-11-25T19:00:00Z",
+      "attempts": 6,
       "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
       "resume_condition": "New ImageGen source and exact periodic sprite composition exist. Do not repeat donor-strip correction or identical export. Recover full native source and both final textures from DriveDeck-P0-artistic-rain-QA.zip or working binary transfer, verify full remote SHA-256; assess fine daytime visibility, heavy streak length, peak opacity and actual local occluders on approved BASE/DEPTH at screen scale. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
