@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261125T1258Z-water-contract",
+  "phase": "P0",
+  "source_commit": "c845031882a955e03a80625771394ed5973bcf82",
+  "at": "2026-11-25T13:01:00Z",
+  "scope": "Read-only candidate preflight and new regression checker; no new art, no changed production contract or stage count; references are prior documented visual evidence, not a new photo inspection.",
+  "contract": {
+    "water_art": "Independent neutral water layer; full footprint even where vegetation/rim obscures it.",
+    "footprint": "Full native water coverage before occlusion. A visible-only mask is not interchangeable. Use a named candidate mask or declare semantics of water_mask.png at SURFACE; no new mandatory task.",
+    "occluder": "Water-local foreground occlusion, not terrain/architecture classification. Preserve antialiased edges.",
+    "visible": "round(footprint_alpha*(255-occluder_alpha)/255), tolerance <=1 channel value; diagnostic, not another mandatory PNG. Do not multiply twice if water is composed underneath the actual occluder.",
+    "visual_gate": "Review reference-consistent camera and actual reeds-on/off or rim/foreground compositions; no baked reed ghosts or source-water reflections. Pixel arithmetic does not establish geometry or clean water underneath."
+  },
+  "scenes": [
+    {
+      "scene_id": "zyrardow-kosciol",
+      "reference": "assets/wallpapers/scenes/zyrardow-kosciol/reference.json",
+      "camera": "assets/wallpapers/scenes/zyrardow-kosciol/camera.json",
+      "inventory": {
+        "water": {
+          "state": "unverified",
+          "evidence": "assets/wallpapers/scenes/zyrardow-kosciol/camera.json: inspected 2011 source records trees and lamps, not water; docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json: supplementary 2024 forecourt has fountain. Freeze selected wide frame before deciding; no waiver."
+        },
+        "architecture": {
+          "state": "present",
+          "evidence": "assets/wallpapers/scenes/zyrardow-kosciol/reference.json; existing inspected reference and selected crop"
+        },
+        "vegetation": {
+          "state": "present",
+          "evidence": "assets/wallpapers/scenes/zyrardow-kosciol/reference.json; existing inspected reference/crop"
+        },
+        "lights": {
+          "state": "present",
+          "evidence": "assets/wallpapers/scenes/zyrardow-kosciol/camera.json; 2011 visible_features"
+        }
+      },
+      "candidate_manifest": "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/base_manifest.json",
+      "canvas": [
+        1672,
+        941
+      ],
+      "master_sha256_recorded": "5afd457791297f9f9a9e53d59aba7842f64a3e1f99e36981e8af33014b777000",
+      "declared_files": [
+        "terrain_far.png",
+        "terrain_near.png",
+        "architecture.png"
+      ],
+      "declared_water_mask_role": null,
+      "findings": [
+        "SELECTED_FRAME_WATER_UNVERIFIED"
+      ],
+      "existing_visual_evidence": "docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json",
+      "native_water_pixel_checks": "NOT_RUN",
+      "status": "REWORK",
+      "production_approved": false,
+      "archive_inputs": [
+        {
+          "file": "terrain_far.png",
+          "bytes": 116453,
+          "sha256": "66054a24842b1209a836454be38647919b1038f0528d0d13dfa465aee31628a0",
+          "source_canvas": [
+            1672,
+            941
+          ]
+        },
+        {
+          "file": "terrain_near.png",
+          "bytes": 81275,
+          "sha256": "36ec6e0de67feb46e6f80049d95c7098212a70267fb5fbb614de8739b9685f82",
+          "source_canvas": [
+            1672,
+            941
+          ]
+        },
+        {
+          "file": "architecture.png",
+          "bytes": 1416179,
+          "sha256": "83f48c2d04b0cf4b14f91b0cc39bcce2da9d2c96edf2b6ea87c1eaef00ccab99",
+          "source_canvas": [
+            1672,
+            941
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "warszawa-pkin",
+      "reference": "assets/wallpapers/scenes/warszawa-pkin/reference.json",
+      "camera": "assets/wallpapers/scenes/warszawa-pkin/camera.json",
+      "inventory": {
+        "water": {
+          "state": "present",
+          "evidence": "assets/wallpapers/scenes/warszawa-pkin/reference.json: inventory.water=true and selected primary photograph observed shallow basin/fountain; assets/wallpapers/scenes/warszawa-pkin/camera.json: basin_center provisional."
+        },
+        "architecture": {
+          "state": "present",
+          "evidence": "assets/wallpapers/scenes/warszawa-pkin/reference.json; existing inspected reference and selected crop"
+        },
+        "vegetation": {
+          "state": "present",
+          "evidence": "assets/wallpapers/scenes/warszawa-pkin/reference.json; existing inspected reference/crop"
+        },
+        "lights": {
+          "state": "present",
+          "evidence": "assets/wallpapers/scenes/warszawa-pkin/reference.json; recorded inventory"
+        }
+      },
+      "candidate_manifest": "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/base_manifest.json",
+      "canvas": [
+        1672,
+        941
+      ],
+      "master_sha256_recorded": "fbeb959270fbd7c5d45071a2e99ac97b363663a28cecd2e70abce0252614c959",
+      "declared_files": [
+        "terrain_far.png",
+        "terrain_near.png",
+        "architecture.png"
+      ],
+      "declared_water_mask_role": null,
+      "findings": [
+        "INDEPENDENT_WATER_ART_MISSING",
+        "WATER_MASK_MISSING",
+        "LOCAL_WATER_OCCLUSION_NOT_ESTABLISHED"
+      ],
+      "existing_visual_evidence": "BACKLOG failure PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
+      "native_water_pixel_checks": "NOT_RUN",
+      "status": "REWORK",
+      "production_approved": false,
+      "archive_inputs": [
+        {
+          "file": "terrain_far.png",
+          "bytes": 127763,
+          "sha256": "ac11b107329b5aec4244c516cb27776f30da215783f444c76c054c6ad27f6f2a",
+          "source_canvas": [
+            1672,
+            941
+          ]
+        },
+        {
+          "file": "terrain_near.png",
+          "bytes": 641896,
+          "sha256": "56b6b55377d5af3e1dc7a6422fa87005dbbae6406d9216b16851c0b1f35a6026",
+          "source_canvas": [
+            1672,
+            941
+          ]
+        },
+        {
+          "file": "architecture.png",
+          "bytes": 799052,
+          "sha256": "5bf0cabf396fad498313f673b64dcb1e15e07ea1a92286dfcff902b1132d6081",
+          "source_canvas": [
+            1672,
+            941
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "region-mazury",
+      "reference": "assets/wallpapers/scenes/region-mazury/reference.json",
+      "camera": "assets/wallpapers/scenes/region-mazury/camera.json",
+      "inventory": {
+        "water": {
+          "state": "present",
+          "evidence": "assets/wallpapers/scenes/region-mazury/reference.json: inventory.water=true, primary viewed thumbnail Sniardwy; assets/wallpapers/scenes/region-mazury/camera.json: water_mid and independent water in layer plan."
+        },
+        "architecture": {
+          "state": "absent",
+          "evidence": "assets/wallpapers/scenes/region-mazury/reference.json; existing inspected reference and selected crop"
+        },
+        "vegetation": {
+          "state": "present",
+          "evidence": "assets/wallpapers/scenes/region-mazury/reference.json; existing inspected reference/crop"
+        },
+        "lights": {
+          "state": "absent",
+          "evidence": "assets/wallpapers/scenes/region-mazury/reference.json; recorded inventory"
+        }
+      },
+      "candidate_manifest": "assets/wallpapers/candidates/region-mazury-v2/base_manifest.json",
+      "canvas": [
+        1672,
+        941
+      ],
+      "master_sha256_recorded": "907a93d043414671f258c5de9da042c0ed863912e6bae5d7a09f75d78c775e00",
+      "declared_files": [
+        "preview_day.jpg",
+        "preview_layers.jpg",
+        "reeds_front.png",
+        "terrain_far.png",
+        "terrain_near.png",
+        "water.png",
+        "water_mask.png"
+      ],
+      "declared_water_mask_role": "Biała maska alfa widocznej tafli, z wycięciami na trzciny.",
+      "findings": [
+        "COMPLETE_FOOTPRINT_NOT_ESTABLISHED",
+        "LOCAL_WATER_OCCLUSION_NOT_ESTABLISHED"
+      ],
+      "existing_visual_evidence": "docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json",
+      "native_water_pixel_checks": "NOT_RUN",
+      "status": "REWORK",
+      "production_approved": false,
+      "archive_inputs": []
+    }
+  ],
+  "findings_total": 6,
+  "tests": {
+    "python_unit_tests_passed": 8,
+    "exhaustive_alpha_pairs": 65536,
+    "actual_archive_input_sha256_matches": 6,
+    "archived_check_file_pass": 6,
+    "full_current_audit": false,
+    "source_code_local_sha256": "83799ff9f3651db3782f8f84d6746d29ed179b62635994c48a3594e4f4090451",
+    "test_source_local_sha256": "5957ad8dfb359b4352226720ae3a4564561a44081c865bfc2ac2ec19f9b7f46d",
+    "native_water_pixels_checked": 0,
+    "synthetic_fixture_pixels_only": true,
+    "source_archive": "DriveDeck-P0-combined-weather-QA.zip",
+    "new_png": 0,
+    "new_composites": 0,
+    "optimization": "N/A: no art modified",
+    "remote_full_binary_readback": false
+  },
+  "generations_used": 0,
+  "generations_rejected": 0,
+  "new_done": 0,
+  "production_approved": false,
+  "app_integration": false,
+  "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
+  "resume_condition": "Do not repeat this preflight without new candidate geometry or water/occluder inputs. Hiellego and independent corrected BASE remain priority when full verified master and authorized transfer are available. Church: decide actual water in frozen selected reference. PKiN: include actual basin. Mazury: corrected camera, full neutral water under reeds and local occlusion. No new waivers."
+}
