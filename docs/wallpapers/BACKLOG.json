@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 27,
+    "REWORK": 26,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,12 +94,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-25T15:07:01Z",
+  "active_run": {
+    "run_id": "wallpapers-20261125-fine-visibility-repair",
+    "started_at": "2026-11-25T17:02:36.610Z",
+    "heartbeat_at": "2026-11-25T17:02:36.610Z",
+    "expires_at": "2026-11-25T17:32:36.610Z",
+    "task_ids": [
+      "shared:RAIN_FINE"
+    ],
+    "phase": "P0",
+    "purpose": "Targeted fine rain daytime visibility correction using archived native art and actual BASE fixtures; not repeat resampling tests."
+  },
+  "updated_on": "2026-11-25T17:02:36.610Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 27,
+    "REWORK": 26,
     "TODO": 520,
+    "IN_PROGRESS": 1,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -3758,7 +3769,7 @@
       "id": "shared:RAIN_FINE",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_fine.png",
@@ -3829,9 +3840,14 @@
         "2026-11-25T15:07:01Z: P0 rain resampling: 32 cases on two real rejected BASE fixtures; 68 local diagnostic PNGs (4 native, 64 scaled); 8/8 archived input PNG hash/check matches plus master hash; 76/76 local check_file PASS; 67,013 B lossless IDAT savings. Separate layer filtering versus native-first BOX: 27/32 cases with incremental rain difference >=3, 1,473 affected pixel occurrences, max 15/255, 151 newly visible occurrences in behind-BASE fixture. Fine daytime visibility at 418x235: 725/196,460 pixel occurrences >=3 (two scenes). Native transfer remains unavailable; no approved depth, runtime, animation or new DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md"
       ],
       "queue_order": 39,
-      "attempts": 5,
-      "updated_at": "2026-11-25T15:07:01Z",
-      "lease": null,
+      "attempts": 6,
+      "updated_at": "2026-11-25T17:02:36.610Z",
+      "lease": {
+        "run_id": "wallpapers-20261125-fine-visibility-repair",
+        "started_at": "2026-11-25T17:02:36.610Z",
+        "heartbeat_at": "2026-11-25T17:02:36.610Z",
+        "expires_at": "2026-11-25T17:32:36.610Z"
+      },
       "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
       "resume_condition": "New ImageGen source and exact periodic sprite composition exist. Do not repeat donor-strip correction or identical export. Recover full native source and both final textures from DriveDeck-P0-artistic-rain-QA.zip or working binary transfer, verify full remote SHA-256; assess fine daytime visibility, heavy streak length, peak opacity and actual local occluders on approved BASE/DEPTH at screen scale. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
