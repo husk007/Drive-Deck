@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-25T04:06:30Z",
+  "updated_on": "2026-11-25T06:09:00Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -3811,6 +3811,72 @@
       "resume_condition": "New ImageGen source and exact periodic sprite composition exist. Do not repeat donor-strip correction or identical export. Recover full native source and both final textures from DriveDeck-P0-artistic-rain-QA.zip or working binary transfer, verify full remote SHA-256; assess fine daytime visibility, heavy streak length, peak opacity and actual local occluders on approved BASE/DEPTH at screen scale.",
       "created_at": "2026-11-25T04:06:30Z",
       "published_commit": "ae5fd218a877b697880b33ce1acfedfaf7179f09"
+    },
+    {
+      "id": "wallpapers-20261125T0604Z-recover-combined-weather",
+      "run_id": "wallpapers-20261125T0604Z-recover-combined-weather",
+      "recovered_run": "wallpapers-20261125T0503Z-combined-weather-native",
+      "task_ids": [
+        "shared:FOG_FAR",
+        "shared:FOG_NEAR",
+        "shared:RAIN_FINE",
+        "shared:RAIN_HEAVY",
+        "shared:PREVIEW"
+      ],
+      "scene_ids": [
+        "zyrardow-kosciol",
+        "warszawa-pkin"
+      ],
+      "kind": "recovered_combined_weather_fixture",
+      "status": "REVIEW",
+      "candidate_only": true,
+      "production_ready": false,
+      "source_commit": "13bf64f57bb49b282151d2d9d4f54aa47384bbda",
+      "report": "docs/wallpapers/audit/2026-11-25/p0-combined-weather-recovery.md",
+      "local_archive": "DriveDeck-P0-combined-weather-QA.zip",
+      "local_archive_sha256": "1c6d73c63bbabb7a925630538fbfc2a817d9767bdde97b177e583cca8f2de994",
+      "local_archive_bytes": 62614766,
+      "local_source_hash_matches": 12,
+      "local_composites": 32,
+      "local_baselines": 4,
+      "local_single_effects": 12,
+      "local_combined_effects": 16,
+      "local_check_file_pass": 43,
+      "prior_opaque_test_occurrences": 2932342,
+      "prior_leaks": 0,
+      "prior_max_order_delta": 2,
+      "prior_idat_saved_bytes": 66026,
+      "new_composites_this_run": 0,
+      "new_done": 0,
+      "generations_used": 0,
+      "generations_rejected": 0,
+      "full_audit_executed": false,
+      "full_remote_layers_verified": false,
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/shared-combined-weather-v1/weather-order-native-crop-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fcbb515fe32cbe6437fd41673f67cd9aef6b43cc/assets/wallpapers/candidates/shared-combined-weather-v1/weather-order-native-crop-fixture.png",
+          "sha256": "404de09c276f5c33ac2315e33f43419b9e2746fe07a190d9f0de46086df13daa",
+          "bytes": 811,
+          "media_type": "image/png",
+          "git_blob_sha": "0f5b11c22d56f6d6dc420d2525f5fa8924fe6a69",
+          "width": 32,
+          "height": 16,
+          "mode": "RGBA",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "candidate": true,
+          "production_ready": false,
+          "verified_at": "2026-11-25T06:09:00Z",
+          "verified_commit": "fcbb515fe32cbe6437fd41673f67cd9aef6b43cc",
+          "remote_bytes_sha256_verified": true,
+          "verification": "Full remote base64 decoded in Python, exact bytes equal archived crop, hashlib SHA-256 match."
+        }
+      ],
+      "failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
+      "resume_condition": "Do not repeat combined blend-order QA or identical transfer attempts. Resume on accepted BASE and documented local DEPTH/occluders, improved daytime fine-rain visibility, and full native binary transfer. Independently continue another ready P0 task.",
+      "created_at": "2026-11-25T06:09:00Z",
+      "published_commit": "fcbb515fe32cbe6437fd41673f67cd9aef6b43cc"
     }
   ]
 }

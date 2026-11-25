@@ -237,3 +237,6 @@ Kontrola 2026-11-23T12:07:57.545Z: 3 REF DONE (Białystok, Olsztyn, Opole). 39/6
 
 
 **Kontrola 2026-11-24T08:12:00Z:** P0: Krakow and Gdansk BASE REVIEW -> REWORK against exact selected photographs; six native PNGs tested losslessly (4147123 -> 4135234 bytes), three local composites, one exposed-water candidate PNG published. No new production BASE or DONE; 69 DONE / 1 REVIEW / 17 REWORK / 523 TODO, 610 total; REF 49/49, BASE 0/49, QA 0/49. 0 generations. [Raport](docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md).
+
+
+**Kontrola 2026-11-25T06:09:00Z:** P0 recovered interrupted combined weather run: 12/12 source hashes, 43/43 archived PNG checks, 32 previously created actual BASE fixture composites (4 baseline, 12 single effect, 16 combined); 811 B diagnostic published and independently read back using Python hashlib. No new generation/composite/DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, accepted BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, QA TODO. Lease released. [Raport](docs/wallpapers/audit/2026-11-25/p0-combined-weather-recovery.md).
