@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 24,
+    "REWORK": 27,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,25 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261125T1356Z-atlas-transform-fixture",
-    "started_at": "2026-11-25T13:56:11Z",
-    "heartbeat_at": "2026-11-25T13:56:11Z",
-    "expires_at": "2026-11-25T14:46:11Z",
-    "phase": "P0",
-    "task_ids": [
-      "shared:SNOW_FALL",
-      "shared:HAIL",
-      "shared:LEAF_PARTICLES"
-    ],
-    "kind": "independent shared fixture QA: isolated sprite rotation and sampling; no new art or runtime promotion"
-  },
-  "updated_on": "2026-11-25T13:56:11Z",
+  "active_run": null,
+  "updated_on": "2026-11-25T14:00:14Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 0,
     "REVIEW": 1,
-    "REWORK": 24,
+    "REWORK": 27,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -3936,7 +3924,7 @@
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
@@ -4023,24 +4011,22 @@
           "remote_bytes_sha256_verified": true,
           "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
         },
-        "production_ready": false
+        "production_ready": false,
+        "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+        "latest_transform_fixture_at": "2026-11-25T14:00:14Z"
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "2026-11-24T13:05:00Z: 928 connected alpha components, 18 touch edge, 8 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md",
         "2026-11-25T07:04:00Z: P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released. docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
-        "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md"
+        "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md",
+        "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
       ],
       "queue_order": 41,
       "attempts": 4,
-      "updated_at": "2026-11-25T13:56:11Z",
-      "lease": {
-        "run_id": "wallpapers-20261125T1356Z-atlas-transform-fixture",
-        "started_at": "2026-11-25T13:56:11Z",
-        "heartbeat_at": "2026-11-25T13:56:11Z",
-        "expires_at": "2026-11-25T14:46:11Z"
-      },
+      "updated_at": "2026-11-25T14:00:14Z",
+      "lease": null,
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -4066,7 +4052,7 @@
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
@@ -4158,24 +4144,22 @@
           "remote_bytes_sha256_verified": true,
           "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
         },
-        "production_ready": false
+        "production_ready": false,
+        "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+        "latest_transform_fixture_at": "2026-11-25T14:00:14Z"
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "2026-11-24T13:05:00Z: 666 connected alpha components, 0 touch edge, 6 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md",
         "2026-11-25T07:04:00Z: P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released. docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
-        "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md"
+        "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md",
+        "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
       ],
       "queue_order": 42,
       "attempts": 4,
-      "updated_at": "2026-11-25T13:56:11Z",
-      "lease": {
-        "run_id": "wallpapers-20261125T1356Z-atlas-transform-fixture",
-        "started_at": "2026-11-25T13:56:11Z",
-        "heartbeat_at": "2026-11-25T13:56:11Z",
-        "expires_at": "2026-11-25T14:46:11Z"
-      },
+      "updated_at": "2026-11-25T14:00:14Z",
+      "lease": null,
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -4278,7 +4262,7 @@
       "id": "shared:LEAF_PARTICLES",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/leaf_particles.png",
@@ -4476,24 +4460,22 @@
           "new_done": 0,
           "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
           "resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion."
-        }
+        },
+        "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+        "latest_transform_fixture_at": "2026-11-25T14:00:14Z"
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
         "2026-11-22: 32 leaf sprites committed, alpha-gutter edges repaired after failed QA; final re-read and sha256 verified. No separate imagegen pixels are claimed for the stored file.",
         "2026-11-24T17:12:00Z: 32 native cells checked, 22 with disconnected alpha components (481 pixels). Cell 7 original/one largest-component candidate visually compared on two actual BASE fixtures, thin broken lines beyond blade and flat stylization. Original retained, REWORK. docs/wallpapers/audit/2026-11-24/p0-leaf-atlas-topology.md",
-        "2026-11-25T12:08:00Z: 24 actual ImageGen leaf sprites, one fringe correction, 24/24 single strong-alpha components (v1 7/24), 72/72 occupied atlas cells, zero gutter contamination; 12 local native composites v2, 21/21 file checks, 8914 material-order tests zero leakage; full 72x48 candidate PNG remote exact SHA-256; native master/atlas remain local. REWORK. docs/wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md"
+        "2026-11-25T12:08:00Z: 24 actual ImageGen leaf sprites, one fringe correction, 24/24 single strong-alpha components (v1 7/24), 72/72 occupied atlas cells, zero gutter contamination; 12 local native composites v2, 21/21 file checks, 8914 material-order tests zero leakage; full 72x48 candidate PNG remote exact SHA-256; native master/atlas remain local. REWORK. docs/wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md",
+        "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
       ],
       "queue_order": 44,
-      "updated_at": "2026-11-25T13:56:11Z",
+      "updated_at": "2026-11-25T14:00:14Z",
       "attempts": 3,
-      "lease": {
-        "run_id": "wallpapers-20261125T1356Z-atlas-transform-fixture",
-        "started_at": "2026-11-25T13:56:11Z",
-        "heartbeat_at": "2026-11-25T13:56:11Z",
-        "expires_at": "2026-11-25T14:46:11Z"
-      },
+      "lease": null,
       "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
       "resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion."
     },
@@ -23103,7 +23085,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "wallpapers-20261125T1258Z-water-contract: P0 water contract: three candidate BASE manifests, six preflight findings; 8 Python regression tests PASS, 65,536 synthetic alpha pairs, 6/6 actual archived BASE PNGs SHA-256 match and archived check_file PASS. Church water unverified in selected frame; PKiN basin absent in candidate; Mazury visible-water mask cannot prove complete footprint. No native water pixel test, new PNG, composite, generation or DONE; no production approval. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. Native binary transport remains blocked; resume with new correct master and local occlusion evidence. Lease released.",
+  "last_run_note": "wallpapers-20261125T1356Z-atlas-transform-fixture: P0 static atlas transform QA: 11/11 archived source SHA-256 matches; 64 art sprites, 1344 scale/angle cases, tight crop loses nonzero alpha in 864 (291 >1% mass); worst leaf 9.15%, snow 6.36%, hail 2.83%; padded border clear 1344/1344. 14 native diagnostic composites (12 effect, 2 baseline) on two rejected BASE fixtures; 136357 opaque-back test occurrences, zero leaks, 25 local check_file passes, 8458 B lossless IDAT savings. New art/DONE 0; native QA archive local only, no approved DEPTH, app or animation. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full scene QA 0/49, shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released; no schedule change. Do not repeat this static transform QA without changed source, sampling or renderer. Use isolated sprites and padded pivot/bounds. Native transport and approved BASE/DEPTH still required; preserve existing task-specific failure keys.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -23342,5 +23324,64 @@
     "app_integration": false,
     "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
     "resume_condition": "Do not repeat this preflight without new candidate geometry or water/occluder inputs. Hiellego and independent corrected BASE remain priority when full verified master and authorized transfer are available. Church: decide actual water in frozen selected reference. PKiN: include actual basin. Mazury: corrected camera, full neutral water under reeds and local occlusion. No new waivers."
+  },
+  "last_atlas_transform_fixture": {
+    "id": "wallpapers-20261125T1356Z-atlas-transform-fixture",
+    "phase": "P0",
+    "kind": "static_atlas_transform_fixture_qa",
+    "task_ids": [
+      "shared:SNOW_FALL",
+      "shared:HAIL",
+      "shared:LEAF_PARTICLES"
+    ],
+    "scene_ids": [
+      "zyrardow-kosciol",
+      "warszawa-pkin"
+    ],
+    "source_commit": "5e26f607aab6be2152eb3256741df695ed7764bf",
+    "lease_commit": "d36104c094427452970abb752c4002527977b1f8",
+    "created_at": "2026-11-25T14:00:14Z",
+    "status": "REWORK",
+    "candidate_only": true,
+    "production_ready": false,
+    "report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+    "local_archive": {
+      "name": "DriveDeck-P0-atlas-transform-QA.zip",
+      "bytes": 31634290,
+      "sha256": "11b13bda13583ed8e172472d1c5bab32ed74327553dddee539709f49030b436a",
+      "remote": false
+    },
+    "local_report_sha256": "2052247b85072a74a3b9ace793fcf3f3d18e636fceccb0dda8d35027b9febd2d",
+    "local_replay_sha256": "51b7b694edb0d20645abddf62d463a7a21f9d98325f2fd85f9257e24dd1b32dd",
+    "source_hash_matches": 11,
+    "source_hash_breakdown": {
+      "actual_base_layers": 6,
+      "native_atlases": 3,
+      "imagegen_masters": 2
+    },
+    "native_canvas": [
+      1672,
+      941
+    ],
+    "sprites": 64,
+    "transform_cases": 1344,
+    "tight_crop_alpha_loss_cases": 864,
+    "tight_crop_loss_over_1pct_cases": 291,
+    "padded_border_nonzero_cases": 0,
+    "composites": 14,
+    "effect_composites": 12,
+    "opaque_back_test_occurrences": 136357,
+    "leaks": 0,
+    "check_file_pass": 25,
+    "idat_saved_bytes": 8458,
+    "full_audit_executed": false,
+    "full_remote_binary_verified": false,
+    "new_done": 0,
+    "generations_used": 0,
+    "generations_rejected": 0,
+    "app_integration": false,
+    "animation_tested": false,
+    "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
+    "resume_condition": "Do not repeat this static transform QA without changed source, sampling or renderer. Use isolated sprites and padded pivot/bounds. Native transport and approved BASE/DEPTH still required; preserve existing task-specific failure keys."
   }
 }
