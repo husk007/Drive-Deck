@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 62,
-    "REWORK": 27,
+    "REWORK": 25,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,13 +94,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-25T06:09:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
+    "started_at": "2026-11-25T06:57:07Z",
+    "heartbeat_at": "2026-11-25T06:57:07Z",
+    "expires_at": "2026-11-25T07:57:07Z",
+    "task_ids": [
+      "shared:SNOW_FALL",
+      "shared:HAIL"
+    ],
+    "phase": "P0",
+    "source_commit": "b83f4ee69ab8ae65c749ed62edd908e06e02d45c"
+  },
+  "updated_on": "2026-11-25T06:57:07Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "REVIEW": 1,
-    "REWORK": 27,
+    "REWORK": 25,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -3889,7 +3900,7 @@
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
@@ -3955,9 +3966,14 @@
         "2026-11-24T13:05:00Z: 928 connected alpha components, 18 touch edge, 8 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
       ],
       "queue_order": 41,
-      "attempts": 2,
-      "updated_at": "2026-11-24T13:05:00Z",
-      "lease": null,
+      "attempts": 3,
+      "updated_at": "2026-11-25T06:57:07Z",
+      "lease": {
+        "run_id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
+        "started_at": "2026-11-25T06:57:07Z",
+        "heartbeat_at": "2026-11-25T06:57:07Z",
+        "expires_at": "2026-11-25T07:57:07Z"
+      },
       "failure_key": "PRECIPITATION_OVERLAY_NOT_ATLAS_CONTRACT",
       "resume_condition": "Review native isolated sprite atlas with sufficient snow/hail visual distinction (snow soft flakes vs solid ice pellets), approved cell coordinates and intended scale; verify full source SHA-256 and actual BASE + proper DEPTH before promotion. Do not republish overlay as atlas.",
       "last_failed_condition_checked_at": "2026-11-24T13:05:00Z",
@@ -3969,13 +3985,14 @@
           "reason": "Contract requires sprite atlas; canonical source is a full-screen procedural precipitation overlay, no usable per-cell atlas metadata. Isolated sprite candidate exists but visual distinction at scene scale is weak and full source SHA-256 not independently verified this run.",
           "report": "docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
         }
-      ]
+      ],
+      "previous_status": "REWORK"
     },
     {
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
@@ -4046,9 +4063,14 @@
         "2026-11-24T13:05:00Z: 666 connected alpha components, 0 touch edge, 6 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
       ],
       "queue_order": 42,
-      "attempts": 2,
-      "updated_at": "2026-11-24T13:05:00Z",
-      "lease": null,
+      "attempts": 3,
+      "updated_at": "2026-11-25T06:57:07Z",
+      "lease": {
+        "run_id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
+        "started_at": "2026-11-25T06:57:07Z",
+        "heartbeat_at": "2026-11-25T06:57:07Z",
+        "expires_at": "2026-11-25T07:57:07Z"
+      },
       "failure_key": "PRECIPITATION_OVERLAY_NOT_ATLAS_CONTRACT",
       "resume_condition": "Review native isolated sprite atlas with sufficient snow/hail visual distinction (snow soft flakes vs solid ice pellets), approved cell coordinates and intended scale; verify full source SHA-256 and actual BASE + proper DEPTH before promotion. Do not republish overlay as atlas.",
       "last_failed_condition_checked_at": "2026-11-24T13:05:00Z",
@@ -4060,7 +4082,8 @@
           "reason": "Contract requires sprite atlas; canonical source is a full-screen procedural precipitation overlay, no usable per-cell atlas metadata. Isolated sprite candidate exists but visual distinction at scene scale is weak and full source SHA-256 not independently verified this run.",
           "report": "docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
         }
-      ]
+      ],
+      "previous_status": "REWORK"
     },
     {
       "id": "shared:SPLASH",
