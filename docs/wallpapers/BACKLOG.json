@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 62,
-    "REWORK": 27,
+    "REWORK": 25,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,13 +94,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-25T08:06:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261125T0903Z-fixture-render-contract",
+    "started_at": "2026-11-25T09:03:00Z",
+    "heartbeat": "2026-11-25T09:03:00Z",
+    "expires_at": "2026-11-25T09:45:00Z",
+    "phase": "P0",
+    "task_ids": [
+      "zyrardow-kosciol:BASE",
+      "warszawa-pkin:BASE"
+    ],
+    "plan": "Versioned offline render manifest/fixture packaging gate for two exact available BASE candidates, no semantic promotion, no app integration, no repeat native transport or artistic repair. Validate local hashes and common transforms, render from actual source layers, reject candidate in production mode."
+  },
+  "updated_on": "2026-11-25T09:03:00Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "REVIEW": 1,
-    "REWORK": 27,
+    "REWORK": 25,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -2115,7 +2126,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -2285,13 +2296,25 @@
         "2026-11-25T02:05:00Z: P0 church BASE: deterministic solid-interior alpha correction on exact previous native master v1. 456431 alpha values repaired; 456347 background-dependent core pixels -> 0; RGB/zero-alpha footprint unchanged; 9 actual comparison composites, 19 local check_file PASS, 858 B lossless IDAT savings. Full native 1672x941 indexed white binary mask published and read back via Python hashlib, 4543 B. Corrected full master and QA remain local; 40 top-row nonzero pixels and unverified foreground geometry remain; REWORK. 0 new generations/DONE. docs/wallpapers/audit/2026-11-25/p0-church-opacity-repair.md"
       ],
       "queue_order": 14,
-      "updated_at": "2026-11-25T02:05:00Z",
+      "updated_at": "2026-11-25T09:03:00Z",
       "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
       "resume_condition": "Do not repeat interior alpha repair on this master; the known top margin is still unacceptable. Resume church BASE only with a new reference-consistent master with safe margin and documented fixed forecourt/planting/water separation, plus viable complete binary transfer. Switch to another independent P0 task rather than repeat unchanged Hiellego/shared or church blockers.",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261125T0903Z-fixture-render-contract",
+        "started_at": "2026-11-25T09:03:00Z",
+        "heartbeat": "2026-11-25T09:03:00Z",
+        "expires_at": "2026-11-25T09:45:00Z",
+        "phase": "P0",
+        "task_ids": [
+          "zyrardow-kosciol:BASE",
+          "warszawa-pkin:BASE"
+        ],
+        "plan": "Versioned offline render manifest/fixture packaging gate for two exact available BASE candidates, no semantic promotion, no app integration, no repeat native transport or artistic repair. Validate local hashes and common transforms, render from actual source layers, reject candidate in production mode."
+      },
       "attempts": 2,
       "last_failed_condition_checked_at": "2026-11-25T01:05:00Z",
-      "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY"
+      "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY",
+      "previous_status": "REWORK"
     },
     {
       "id": "zyrardow-kosciol:DEPTH",
@@ -5056,7 +5079,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -5183,11 +5206,23 @@
         "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Brak basenu/fontanny z wybranego kadru Parku Swietokrzyskiego; iglica nie jest ucieta w tym kandydacie, ale margines 13 px jest maly. Sasiednia zabudowa do porownania. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval."
       ],
       "attempts": 1,
-      "updated_at": "2026-11-24T04:08:00Z",
+      "updated_at": "2026-11-25T09:03:00Z",
       "queue_order": 48,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261125T0903Z-fixture-render-contract",
+        "started_at": "2026-11-25T09:03:00Z",
+        "heartbeat": "2026-11-25T09:03:00Z",
+        "expires_at": "2026-11-25T09:45:00Z",
+        "phase": "P0",
+        "task_ids": [
+          "zyrardow-kosciol:BASE",
+          "warszawa-pkin:BASE"
+        ],
+        "plan": "Versioned offline render manifest/fixture packaging gate for two exact available BASE candidates, no semantic promotion, no app integration, no repeat native transport or artistic repair. Validate local hashes and common transforms, render from actual source layers, reject candidate in production mode."
+      },
       "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
-      "resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes."
+      "resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes.",
+      "previous_status": "REWORK"
     },
     {
       "id": "warszawa-pkin:DEPTH",
