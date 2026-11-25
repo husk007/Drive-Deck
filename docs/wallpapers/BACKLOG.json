@@ -36,8 +36,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "REVIEW": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
     "REWORK": 27,
     "BLOCKED": 0,
@@ -95,25 +95,22 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": {
-    "run_id": "wallpapers-20261125T0503Z-combined-weather-native",
-    "started_at": "2026-11-25T05:03:00Z",
-    "heartbeat": "2026-11-25T05:03:00Z",
-    "expires_at": "2026-11-25T05:45:00Z",
+    "run_id": "wallpapers-20261125T0604Z-recover-combined-weather",
+    "started_at": "2026-11-25T06:04:05Z",
+    "heartbeat": "2026-11-25T06:04:05Z",
+    "expires_at": "2026-11-25T06:45:00Z",
     "phase": "P0",
     "task_ids": [
-      "shared:FOG_FAR",
-      "shared:FOG_NEAR",
-      "shared:RAIN_FINE",
-      "shared:RAIN_HEAVY",
       "shared:PREVIEW"
     ],
-    "plan": "New exact full source archives from last two runs now mounted; recover verified artistic weather candidates, test combined rain+fog order and contrast against two real rejected BASE fixtures; consolidate source/tiles and QA outside runtime. No production promotion."
+    "plan": "Recover existing completed local combined weather QA archive from expired run, independently rehash and audit archived PNGs, publish recovered diagnostic and evidence without repeating composition or promoting runtime.",
+    "recovered_run": "wallpapers-20261125T0503Z-combined-weather-native"
   },
-  "updated_on": "2026-11-25T05:03:00Z",
+  "updated_on": "2026-11-25T06:04:05Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 0,
-    "REVIEW": 1,
+    "IN_PROGRESS": 1,
+    "REVIEW": 0,
     "REWORK": 27,
     "BLOCKED": 0,
     "DONE": 62,
@@ -4269,7 +4266,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -4806,11 +4803,14 @@
       ],
       "queue_order": 45,
       "attempts": 12,
-      "updated_at": "2026-11-25T00:03:00Z",
+      "updated_at": "2026-11-25T06:04:05Z",
       "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
       "resume_condition": "Do not rescan the same eight archives or retry unchanged binary transfer. Resume on new original archives, working binary checkout/transfer or changed source manifest, and repaired shared prerequisites. Keep actual artistic BASE corrections prioritized; no new crowns on rejected roots.",
       "last_failed_condition_checked_at": "2026-11-24T20:17:12Z",
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261125T0604Z-recover-combined-weather",
+        "expires_at": "2026-11-25T06:45:00Z"
+      }
     },
     {
       "id": "shared:QA",
