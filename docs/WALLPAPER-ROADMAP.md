@@ -278,6 +278,8 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 **Aktualizacja 2026-11-23.** Dodano 14 brakujących podglądów P0. [Śniardwy v2](../assets/wallpapers/candidates/region-mazury-v2/base_manifest.json) mają osobne plany terenu, wodę, maskę i trzciny nad taflą. BASE Mazur jest w REVIEW. **66 DONE, 11 REVIEW, 3 REWORK, 1 BLOCKED, 529 TODO**. Zaakceptowane BASE **0/49**, pełne QA scen **0/49**.
 
 <!-- PROGRESS:START -->
+**Kontrola 2026-11-25T07:04:00Z — P0:** P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released. [Raport](wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md).
+
 **Kontrola 2026-11-25T02:05:00Z — P0:** P0 church BASE: deterministic solid-interior alpha correction on exact previous native master v1. 456431 alpha values repaired; 456347 background-dependent core pixels -> 0; RGB/zero-alpha footprint unchanged; 9 actual comparison composites, 19 local check_file PASS, 858 B lossless IDAT savings. Full native 1672x941 indexed white binary mask published and read back via Python hashlib, 4543 B. Corrected full master and QA remain local; 40 top-row nonzero pixels and unverified foreground geometry remain; REWORK. 0 new generations/DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared PREVIEW REVIEW, QA TODO. [Raport](wallpapers/audit/2026-11-25/p0-church-opacity-repair.md).
 
 
@@ -354,7 +356,7 @@ Stan bieżący 2026-11-24T17:12:00Z: **62 DONE · 1 REVIEW · 27 REWORK · 520 T
 | Dolina Wisły | 1/12 | REF DONE; BASE TODO |
 | Mazowsze | 1/12 | REF DONE; BASE TODO |
 
-Materiały wspólne: **20/22 DONE**, shared PREVIEW REVIEW (pełny natywny odczyt i kompozycja nadal oczekują), QA TODO.
+Materiały wspólne: **13/22 DONE**, 7 REWORK, shared PREVIEW REVIEW, QA TODO. Pełny natywny odczyt i zaakceptowane lokalne przesłony nadal oczekują.
 
 ### 2026-11-23 — REF Kraków i Gdańsk (przegląd rzeczywistych zdjęć)
 

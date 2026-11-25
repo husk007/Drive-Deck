@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 25,
+    "REWORK": 27,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,24 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
-    "started_at": "2026-11-25T06:57:07Z",
-    "heartbeat_at": "2026-11-25T06:57:07Z",
-    "expires_at": "2026-11-25T07:57:07Z",
-    "task_ids": [
-      "shared:SNOW_FALL",
-      "shared:HAIL"
-    ],
-    "phase": "P0",
-    "source_commit": "b83f4ee69ab8ae65c749ed62edd908e06e02d45c"
-  },
-  "updated_on": "2026-11-25T06:57:07Z",
+  "active_run": null,
+  "updated_on": "2026-11-25T07:04:00Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "REVIEW": 1,
-    "REWORK": 25,
+    "REWORK": 27,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -3900,7 +3889,7 @@
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
@@ -3933,7 +3922,7 @@
         }
       ],
       "qa": {
-        "status": "PASS",
+        "status": "REWORK",
         "reviewed_at": "2026-11-22T08:06:00Z",
         "reviewed_by": "actual PNG preview, transparency analysis and GitHub binary readback",
         "checks": [
@@ -3958,25 +3947,50 @@
             "evidence": "No accumulated snow on buildings or terrain; no claim of animated behavior"
           }
         ],
-        "notes": "The asset is a procedural static sprite, not an animated effect. Native 1280x720, no artificial upscaling."
+        "notes": "The asset is a procedural static sprite, not an animated effect. Native 1280x720, no artificial upscaling.",
+        "previous_review_preserved": true,
+        "latest_review_at": "2026-11-25T07:04:00Z",
+        "latest_report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
+        "latest_candidate": {
+          "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
+          "bytes": 1843,
+          "sha256": "50326a9a3abc6a7c787abb6e43cfa6cb723eb6f27c25df74838ee38d8628db63",
+          "git_blob_sha": "dd0f33454c4db32ce428f64ebae4843f1f7b7fa5",
+          "alpha_max": 204,
+          "width": 50,
+          "height": 40,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "media_type": "image/png",
+          "cells": 20,
+          "cell_size": [
+            10,
+            10
+          ],
+          "max_sprite_extent": 8,
+          "candidate": true,
+          "production_ready": false,
+          "verified_at": "2026-11-25T07:04:00Z",
+          "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
+          "remote_bytes_sha256_verified": true,
+          "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
+        },
+        "production_ready": false
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
-        "2026-11-24T13:05:00Z: 928 connected alpha components, 18 touch edge, 8 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
+        "2026-11-24T13:05:00Z: 928 connected alpha components, 18 touch edge, 8 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md",
+        "2026-11-25T07:04:00Z: P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released. docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md"
       ],
       "queue_order": 41,
       "attempts": 3,
-      "updated_at": "2026-11-25T06:57:07Z",
-      "lease": {
-        "run_id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
-        "started_at": "2026-11-25T06:57:07Z",
-        "heartbeat_at": "2026-11-25T06:57:07Z",
-        "expires_at": "2026-11-25T07:57:07Z"
-      },
-      "failure_key": "PRECIPITATION_OVERLAY_NOT_ATLAS_CONTRACT",
-      "resume_condition": "Review native isolated sprite atlas with sufficient snow/hail visual distinction (snow soft flakes vs solid ice pellets), approved cell coordinates and intended scale; verify full source SHA-256 and actual BASE + proper DEPTH before promotion. Do not republish overlay as atlas.",
-      "last_failed_condition_checked_at": "2026-11-24T13:05:00Z",
+      "updated_at": "2026-11-25T07:04:00Z",
+      "lease": null,
+      "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
+      "resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work.",
+      "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
       "qa_history": [
         {
           "at": "2026-11-24T13:05:00Z",
@@ -3984,15 +3998,21 @@
           "new_status": "REWORK",
           "reason": "Contract requires sprite atlas; canonical source is a full-screen procedural precipitation overlay, no usable per-cell atlas metadata. Isolated sprite candidate exists but visual distinction at scene scale is weak and full source SHA-256 not independently verified this run.",
           "report": "docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
+        },
+        {
+          "at": "2026-11-25T07:04:00Z",
+          "previous_status": "REWORK",
+          "new_status": "REWORK",
+          "reason": "Actual artistic atlas candidate replaces old conceptual approach, but canonical overlay remains unapproved. Native snow vs hail clearly distinct; small-scale fixture similarity and unavailable approved depth/native durable master prevent promotion.",
+          "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md"
         }
-      ],
-      "previous_status": "REWORK"
+      ]
     },
     {
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
@@ -4025,7 +4045,7 @@
         }
       ],
       "qa": {
-        "status": "PASS",
+        "status": "REWORK",
         "reviewed_at": "2026-11-22T08:58:11Z",
         "reviewed_by": "Generated indexed PNG previews and full GitHub PNG binary readback with independent CRC32, Adler-32, SHA-256, dimensions and alpha/edge checks",
         "checks": [
@@ -4055,25 +4075,50 @@
             "evidence": "GitHub base64 PNG downloaded; SHA-256 identical to in-repo manifest, PNG CRC for all chunks and Adler-32 valid, decoded full 1280x720 alpha pixels and transparent edges; SPLASH atlas occupancy 32/32 cells."
           }
         ],
-        "notes": "Native palette-with-alpha PNG. Visual QA at preview scale; further composite checks in shared:PREVIEW."
+        "notes": "Native palette-with-alpha PNG. Visual QA at preview scale; further composite checks in shared:PREVIEW.",
+        "previous_review_preserved": true,
+        "latest_review_at": "2026-11-25T07:04:00Z",
+        "latest_report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
+        "latest_candidate": {
+          "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
+          "bytes": 1876,
+          "sha256": "d5a62f6f6700ff93dd49522c6a1fca7150c949541af0a2f2011abe21f6ef71f3",
+          "git_blob_sha": "de4c70e1c92a736df35b4d0d703f0de7442cb303",
+          "alpha_max": 213,
+          "width": 50,
+          "height": 40,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "media_type": "image/png",
+          "cells": 20,
+          "cell_size": [
+            10,
+            10
+          ],
+          "max_sprite_extent": 8,
+          "candidate": true,
+          "production_ready": false,
+          "verified_at": "2026-11-25T07:04:00Z",
+          "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
+          "remote_bytes_sha256_verified": true,
+          "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
+        },
+        "production_ready": false
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
-        "2026-11-24T13:05:00Z: 666 connected alpha components, 0 touch edge, 6 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
+        "2026-11-24T13:05:00Z: 666 connected alpha components, 0 touch edge, 6 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md",
+        "2026-11-25T07:04:00Z: P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released. docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md"
       ],
       "queue_order": 42,
       "attempts": 3,
-      "updated_at": "2026-11-25T06:57:07Z",
-      "lease": {
-        "run_id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
-        "started_at": "2026-11-25T06:57:07Z",
-        "heartbeat_at": "2026-11-25T06:57:07Z",
-        "expires_at": "2026-11-25T07:57:07Z"
-      },
-      "failure_key": "PRECIPITATION_OVERLAY_NOT_ATLAS_CONTRACT",
-      "resume_condition": "Review native isolated sprite atlas with sufficient snow/hail visual distinction (snow soft flakes vs solid ice pellets), approved cell coordinates and intended scale; verify full source SHA-256 and actual BASE + proper DEPTH before promotion. Do not republish overlay as atlas.",
-      "last_failed_condition_checked_at": "2026-11-24T13:05:00Z",
+      "updated_at": "2026-11-25T07:04:00Z",
+      "lease": null,
+      "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
+      "resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work.",
+      "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
       "qa_history": [
         {
           "at": "2026-11-24T13:05:00Z",
@@ -4081,9 +4126,15 @@
           "new_status": "REWORK",
           "reason": "Contract requires sprite atlas; canonical source is a full-screen procedural precipitation overlay, no usable per-cell atlas metadata. Isolated sprite candidate exists but visual distinction at scene scale is weak and full source SHA-256 not independently verified this run.",
           "report": "docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md"
+        },
+        {
+          "at": "2026-11-25T07:04:00Z",
+          "previous_status": "REWORK",
+          "new_status": "REWORK",
+          "reason": "Actual artistic atlas candidate replaces old conceptual approach, but canonical overlay remains unapproved. Native snow vs hail clearly distinct; small-scale fixture similarity and unavailable approved depth/native durable master prevent promotion.",
+          "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md"
         }
-      ],
-      "previous_status": "REWORK"
+      ]
     },
     {
       "id": "shared:SPLASH",
@@ -22757,70 +22808,147 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "id": "wallpapers-20261125T0604Z-recover-combined-weather",
-    "run_id": "wallpapers-20261125T0604Z-recover-combined-weather",
-    "recovered_run": "wallpapers-20261125T0503Z-combined-weather-native",
+    "id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
+    "run_id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
     "task_ids": [
-      "shared:FOG_FAR",
-      "shared:FOG_NEAR",
-      "shared:RAIN_FINE",
-      "shared:RAIN_HEAVY",
-      "shared:PREVIEW"
+      "shared:SNOW_FALL",
+      "shared:HAIL"
     ],
     "scene_ids": [
       "zyrardow-kosciol",
       "warszawa-pkin"
     ],
-    "kind": "recovered_combined_weather_fixture",
-    "status": "REVIEW",
+    "kind": "artistic_precipitation_atlas_fixture",
+    "status": "REWORK",
     "candidate_only": true,
     "production_ready": false,
-    "source_commit": "13bf64f57bb49b282151d2d9d4f54aa47384bbda",
-    "report": "docs/wallpapers/audit/2026-11-25/p0-combined-weather-recovery.md",
-    "local_archive": "DriveDeck-P0-combined-weather-QA.zip",
-    "local_archive_sha256": "1c6d73c63bbabb7a925630538fbfc2a817d9767bdde97b177e583cca8f2de994",
-    "local_archive_bytes": 62614766,
-    "local_source_hash_matches": 12,
-    "local_composites": 32,
-    "local_baselines": 4,
-    "local_single_effects": 12,
-    "local_combined_effects": 16,
-    "local_check_file_pass": 43,
-    "prior_opaque_test_occurrences": 2932342,
-    "prior_leaks": 0,
-    "prior_max_order_delta": 2,
-    "prior_idat_saved_bytes": 66026,
-    "new_composites_this_run": 0,
-    "new_done": 0,
-    "generations_used": 0,
-    "generations_rejected": 0,
-    "full_audit_executed": false,
-    "full_remote_layers_verified": false,
-    "artifacts": [
+    "source_commit": "b83f4ee69ab8ae65c749ed62edd908e06e02d45c",
+    "published_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
+    "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
+    "source_metadata": "assets/wallpapers/candidates/shared-precipitation-art-v1/atlas-fixture.json",
+    "master": {
+      "file": "master.png",
+      "generation_id": "ed5f1693-b2e4-4f12-a107-efb997f3c561",
+      "sha256": "15c55655122a4c8668ea911e777700eab073b53c748726706815b713cd83588c",
+      "bytes": 626999,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "origin": "ImageGen black-background art"
+    },
+    "local_archive": "DriveDeck-P0-precipitation-atlas-QA.zip",
+    "local_archive_bytes": 23037333,
+    "local_archive_sha256": "eec09aa494c98ded2037269daa0c0c196236f69bd8631d689e8692ea604adfc4",
+    "local_atlases": 6,
+    "native_atlases": [
       {
-        "path": "assets/wallpapers/candidates/shared-combined-weather-v1/weather-order-native-crop-fixture.png",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fcbb515fe32cbe6437fd41673f67cd9aef6b43cc/assets/wallpapers/candidates/shared-combined-weather-v1/weather-order-native-crop-fixture.png",
-        "sha256": "404de09c276f5c33ac2315e33f43419b9e2746fe07a190d9f0de46086df13daa",
-        "bytes": 811,
-        "media_type": "image/png",
-        "git_blob_sha": "0f5b11c22d56f6d6dc420d2525f5fa8924fe6a69",
-        "width": 32,
-        "height": 16,
-        "mode": "RGBA",
-        "alpha_min": 255,
-        "alpha_max": 255,
-        "candidate": true,
-        "production_ready": false,
-        "verified_at": "2026-11-25T06:09:00Z",
-        "verified_commit": "fcbb515fe32cbe6437fd41673f67cd9aef6b43cc",
-        "remote_bytes_sha256_verified": true,
-        "verification": "Full remote base64 decoded in Python, exact bytes equal archived crop, hashlib SHA-256 match."
+        "kind": "snow",
+        "size": [
+          800,
+          640
+        ],
+        "bytes": 97926,
+        "sha256": "fd9c0ba6f508c00e4bda3f8a7125dd4eaa1acb711d778293c9105268c5fccf30"
+      },
+      {
+        "kind": "hail",
+        "size": [
+          800,
+          640
+        ],
+        "bytes": 67274,
+        "sha256": "18c842cd87033c074fd9362d4fc2c96f437bb7cfa4f6d176342152fa50be78f1"
       }
     ],
-    "failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
-    "resume_condition": "Do not repeat combined blend-order QA or identical transfer attempts. Resume on accepted BASE and documented local DEPTH/occluders, improved daytime fine-rain visibility, and full native binary transfer. Independently continue another ready P0 task.",
-    "created_at": "2026-11-25T06:09:00Z",
-    "published_commit": "fcbb515fe32cbe6437fd41673f67cd9aef6b43cc"
+    "local_display_atlases": [
+      {
+        "kind": "snow",
+        "size": [
+          120,
+          96
+        ],
+        "sha256": "1de17f5f150ff162100636c992ec038e682fbfe70960f2af5d4975b3b1be09b7"
+      },
+      {
+        "kind": "hail",
+        "size": [
+          120,
+          96
+        ],
+        "sha256": "a8f3ef40f658d708f86a527f4a0bae1fd0ae5c65e045a06e1abd547de045db2e"
+      }
+    ],
+    "unique_sprites": 40,
+    "occupied_cells_across_scale_variants": 120,
+    "nonzero_gutter_pixels": 0,
+    "local_composites": 12,
+    "local_baselines": 4,
+    "local_effect_composites": 8,
+    "local_check_file_pass": 18,
+    "opaque_material_order_test_occurrences": 12832,
+    "leaks": 0,
+    "idat_saved_bytes": 5731,
+    "source_base_files": 6,
+    "generations_used": 1,
+    "generations_rejected": 0,
+    "new_done": 0,
+    "full_audit_executed": false,
+    "full_remote_native_sources_verified": false,
+    "artifacts": [
+      {
+        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
+        "bytes": 1843,
+        "sha256": "50326a9a3abc6a7c787abb6e43cfa6cb723eb6f27c25df74838ee38d8628db63",
+        "git_blob_sha": "dd0f33454c4db32ce428f64ebae4843f1f7b7fa5",
+        "alpha_max": 204,
+        "width": 50,
+        "height": 40,
+        "mode": "RGBA",
+        "alpha_min": 0,
+        "media_type": "image/png",
+        "cells": 20,
+        "cell_size": [
+          10,
+          10
+        ],
+        "max_sprite_extent": 8,
+        "candidate": true,
+        "production_ready": false,
+        "verified_at": "2026-11-25T07:04:00Z",
+        "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
+        "remote_bytes_sha256_verified": true,
+        "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
+      },
+      {
+        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
+        "bytes": 1876,
+        "sha256": "d5a62f6f6700ff93dd49522c6a1fca7150c949541af0a2f2011abe21f6ef71f3",
+        "git_blob_sha": "de4c70e1c92a736df35b4d0d703f0de7442cb303",
+        "alpha_max": 213,
+        "width": 50,
+        "height": 40,
+        "mode": "RGBA",
+        "alpha_min": 0,
+        "media_type": "image/png",
+        "cells": 20,
+        "cell_size": [
+          10,
+          10
+        ],
+        "max_sprite_extent": 8,
+        "candidate": true,
+        "production_ready": false,
+        "verified_at": "2026-11-25T07:04:00Z",
+        "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
+        "remote_bytes_sha256_verified": true,
+        "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
+      }
+    ],
+    "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
+    "resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work.",
+    "created_at": "2026-11-25T07:04:00Z"
   },
-  "last_run_note": "wallpapers-20261125T0604Z-recover-combined-weather: P0 recovered interrupted combined weather run: 12/12 source hashes, 43/43 archived PNG checks, 32 previously created actual BASE fixture composites (4 baseline, 12 single effect, 16 combined); 811 B diagnostic published and independently read back using Python hashlib. No new generation/composite/DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, accepted BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, QA TODO. Lease released."
+  "last_run_note": "wallpapers-20261125T0657Z-precipitation-art-atlas: P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released."
 }
