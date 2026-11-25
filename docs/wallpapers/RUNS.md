@@ -798,3 +798,9 @@ P0 lunar alpha: 905933 core pixels alpha 248–254 -> 255, 71 detached pixels re
 ## 2026-11-25T21:00:39.689Z — wallpapers-20261125-backlog-read-recovery
 
 - P0 maintenance only: Contents fetch for BACKLOG returned empty content with a valid blob SHA at main and pinned HEAD; line-range fetch was also empty. Full Git blob read and JSON parse succeeded. UTF-8 bytes 1062913 -> 845772 by whitespace-only formatting, 610 task records preserved; parsed documents exactly equal. No active lease or IN_PROGRESS; no asset task started, no new art/composite/DONE, no candidate change. Documented blob fallback in RUNBOOK. Atomic fast-forward expected HEAD only; full native asset transport, approved BASE/DEPTH and shared preview gates unchanged. Counts 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; schedule unchanged.
+
+
+## 2026-11-25T22:04:30.831Z — wallpapers-20261125-hiellego-status-reconciliation
+
+- P0 metadata-only: reconciled four Hiellego current JSONs and task/candidate metadata to existing production rejection. Native master, masks, geometry, anchors and source hashes unchanged; no new reference review, PNG, composite, generation, device test or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO. REF 49/49; BASE 0/49; QA 0/49; shared 13/22 DONE.
+- [Report](audit/2026-11-25/p0-hiellego-status-reconciliation.json). Existing semantic failure key preserved; native transfer and corrected art remain required. Lease released; schedule unchanged.

@@ -275,3 +275,6 @@ Kontrola 2026-11-23T12:07:57.545Z: 3 REF DONE (Białystok, Olsztyn, Opole). 39/6
 
 
 **Kontrola 2026-11-25T20:01:00Z — P0:** P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json Lease released; automation unchanged.
+
+
+**Kontrola 2026-11-25T22:04:30.831Z — P0:** Hiellego metadata-only: four current JSONs reconcile v7 BASE to REWORK (fixture only), REF remains DONE; no change to native canvas, source layers or anchors. 4/4 exact local Python hashlib metadata digests; new PNG/composite/generation/DONE 0. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, scene QA 0/49, shared 13/22 DONE. Existing failure key/resume condition retained; corrected native master and full authorized transfer still required. [Raport](docs/wallpapers/audit/2026-11-25/p0-hiellego-status-reconciliation.json). Lease released.
