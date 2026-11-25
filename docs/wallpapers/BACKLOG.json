@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 24,
+    "REWORK": 27,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,30 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261125T1258Z-water-contract",
-    "started_at": "2026-11-25T12:58:07Z",
-    "heartbeat_at": "2026-11-25T12:58:07Z",
-    "expires_at": "2026-11-25T13:45:00Z",
-    "phase": "P0",
-    "task_ids": [
-      "zyrardow-kosciol:BASE",
-      "warszawa-pkin:BASE",
-      "region-mazury:BASE"
-    ],
-    "purpose": "Water footprint versus visible surface contract preflight, three documented water scenes; metadata gate only, no new art or production QA.",
-    "previous_statuses": {
-      "zyrardow-kosciol:BASE": "REWORK",
-      "warszawa-pkin:BASE": "REWORK",
-      "region-mazury:BASE": "REWORK"
-    }
-  },
-  "updated_on": "2026-11-25T12:58:07Z",
+  "active_run": null,
+  "updated_on": "2026-11-25T13:01:21Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 3,
+    "IN_PROGRESS": 0,
     "REVIEW": 1,
-    "REWORK": 24,
+    "REWORK": 27,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -2134,7 +2117,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -2303,6 +2286,18 @@
           "center_roi_loss_cases": 4,
           "adaptive_roi_loss_cases": 0,
           "note": "No new master/DEPTH. Diagnostic framing only; no production approval."
+        },
+        "last_water_contract_preflight": {
+          "report": "docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json",
+          "findings": [
+            "SELECTED_FRAME_WATER_UNVERIFIED"
+          ],
+          "water_inventory": {
+            "state": "unverified",
+            "evidence": "assets/wallpapers/scenes/zyrardow-kosciol/camera.json: inspected 2011 source records trees and lamps, not water; docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json: supplementary 2024 forecourt has fountain. Freeze selected wide frame before deciding; no waiver."
+          },
+          "native_water_pixels_checked": 0,
+          "production_ready": false
         }
       },
       "notes": [
@@ -2313,18 +2308,14 @@
         "2026-11-24: independent visual review of actual repository candidate and documented reference confirms semantic defects; REWORK, not production. The candidate facade is much wider relative to its height; central gable is triangular instead of stepped and green copper spires are dark grey. The documented 2024 forecourt has vegetation, fountain and multi-head lamps; the candidate depicts a bare paved square with different adjoining wings. The 2011 photograph also shows vegetation and lamps. Evidence: docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json",
         "2026-11-25T01:05:00Z: P0 church BASE: two ImageGen originals assessed, both rejected for production. v1 closer proportions/forecourt but spires touch top and 456347/456431 near-opaque interior pixels change on dark vs white; v2 embeds sky/clouds/seasonal foliage, alpha 1..253. 6 new native composites + 3 baselines, 4 exact source SHA-256 matches, 19/19 local file checks, 87764 B lossless savings; one exact 270x3 diagnostic PNG published and fully verified; full native masters local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. docs/wallpapers/audit/2026-11-25/p0-church-corrective-master.md",
         "2026-11-25T02:05:00Z: P0 church BASE: deterministic solid-interior alpha correction on exact previous native master v1. 456431 alpha values repaired; 456347 background-dependent core pixels -> 0; RGB/zero-alpha footprint unchanged; 9 actual comparison composites, 19 local check_file PASS, 858 B lossless IDAT savings. Full native 1672x941 indexed white binary mask published and read back via Python hashlib, 4543 B. Corrected full master and QA remain local; 40 top-row nonzero pixels and unverified foreground geometry remain; REWORK. 0 new generations/DONE. docs/wallpapers/audit/2026-11-25/p0-church-opacity-repair.md",
-        "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md"
+        "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md",
+        "2026-11-25T13:01:21Z: P0 water footprint metadata preflight: SELECTED_FRAME_WATER_UNVERIFIED. Prior visual evidence, no new master or water pixel checks. docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json. Existing failure_key/resumption condition unchanged; do not repeat until changed inputs."
       ],
       "queue_order": 14,
-      "updated_at": "2026-11-25T12:58:07Z",
+      "updated_at": "2026-11-25T13:01:21Z",
       "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
       "resume_condition": "Do not repeat interior alpha repair on this master; the known top margin is still unacceptable. Resume church BASE only with a new reference-consistent master with safe margin and documented fixed forecourt/planting/water separation, plus viable complete binary transfer. Switch to another independent P0 task rather than repeat unchanged Hiellego/shared or church blockers.",
-      "lease": {
-        "run_id": "wallpapers-20261125T1258Z-water-contract",
-        "started_at": "2026-11-25T12:58:07Z",
-        "heartbeat_at": "2026-11-25T12:58:07Z",
-        "expires_at": "2026-11-25T13:45:00Z"
-      },
+      "lease": null,
       "attempts": 4,
       "last_failed_condition_checked_at": "2026-11-25T01:05:00Z",
       "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY"
@@ -5199,7 +5190,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -5326,6 +5317,20 @@
           "center_roi_loss_cases": 4,
           "adaptive_roi_loss_cases": 0,
           "note": "No new master/DEPTH. Diagnostic framing only; no production approval."
+        },
+        "last_water_contract_preflight": {
+          "report": "docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json",
+          "findings": [
+            "INDEPENDENT_WATER_ART_MISSING",
+            "WATER_MASK_MISSING",
+            "LOCAL_WATER_OCCLUSION_NOT_ESTABLISHED"
+          ],
+          "water_inventory": {
+            "state": "present",
+            "evidence": "assets/wallpapers/scenes/warszawa-pkin/reference.json: inventory.water=true and selected primary photograph observed shallow basin/fountain; assets/wallpapers/scenes/warszawa-pkin/camera.json: basin_center provisional."
+          },
+          "native_water_pixels_checked": 0,
+          "production_ready": false
         }
       },
       "notes": [
@@ -5335,17 +5340,13 @@
         "Ucięty czubek iglicy; trzeba oddalić kadr z bezpiecznym marginesem. Krawędzie alfa wymagają kontroli.",
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
         "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Brak basenu/fontanny z wybranego kadru Parku Swietokrzyskiego; iglica nie jest ucieta w tym kandydacie, ale margines 13 px jest maly. Sasiednia zabudowa do porownania. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval.",
-        "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md"
+        "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md",
+        "2026-11-25T13:01:21Z: P0 water footprint metadata preflight: INDEPENDENT_WATER_ART_MISSING, WATER_MASK_MISSING, LOCAL_WATER_OCCLUSION_NOT_ESTABLISHED. Prior visual evidence, no new master or water pixel checks. docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json. Existing failure_key/resumption condition unchanged; do not repeat until changed inputs."
       ],
       "attempts": 3,
-      "updated_at": "2026-11-25T12:58:07Z",
+      "updated_at": "2026-11-25T13:01:21Z",
       "queue_order": 48,
-      "lease": {
-        "run_id": "wallpapers-20261125T1258Z-water-contract",
-        "started_at": "2026-11-25T12:58:07Z",
-        "heartbeat_at": "2026-11-25T12:58:07Z",
-        "expires_at": "2026-11-25T13:45:00Z"
-      },
+      "lease": null,
       "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
       "resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes."
     },
@@ -19393,7 +19394,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -19537,7 +19538,20 @@
             "result": "PENDING",
             "evidence": "Zgodność wysokości kamery oraz brzegu z referencją Folwarku Łuknajno. Cienkie łodygi mogą wymagać ręcznej korekty maski. Rośliny poniżej linii wody są częścią warstwy brzegu i wymagają dalszego rozdzielenia przed zmianą sezonów. Test na ekranie auta i odbiór sceny. Po wyłączeniu trzcin nad wodą miejscami nadal widać zarysy łodyg."
           }
-        ]
+        ],
+        "last_water_contract_preflight": {
+          "report": "docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json",
+          "findings": [
+            "COMPLETE_FOOTPRINT_NOT_ESTABLISHED",
+            "LOCAL_WATER_OCCLUSION_NOT_ESTABLISHED"
+          ],
+          "water_inventory": {
+            "state": "present",
+            "evidence": "assets/wallpapers/scenes/region-mazury/reference.json: inventory.water=true, primary viewed thumbnail Sniardwy; assets/wallpapers/scenes/region-mazury/camera.json: water_mid and independent water in layer plan."
+          },
+          "native_water_pixels_checked": 0,
+          "production_ready": false
+        }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -19545,19 +19559,15 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-11-23 generated one new native real-image candidate; source remains local attachment, not a repo PNG. Full independent water/vegetation separation, correct material alpha and remote readback required.",
         "Kandydat v2 z osobną wodą, maską wody i trzcinami nad taflą zapisany w repozytorium. Brzegi kępek i część roślin na piasku wymagają wydzielenia.",
-        "2026-11-24: independent visual review of actual repository candidate and documented reference confirms semantic defects; REWORK, not production. The selected reference looks down on an irregular shoreline; the candidate is a low beach-level view with an almost straight near shore and an uninterrupted tree belt. The lower-left reeds-off composite and the isolated water PNG visibly retain reed-shaped ghosts at both edges; the isolated terrain_near PNG contains reed roots and stalks baked into sand. The existing mask represents only exposed water. It must not be reused as a complete water footprint after changing the reeds without a matching vegetation occlusion mask. Evidence: docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json"
+        "2026-11-24: independent visual review of actual repository candidate and documented reference confirms semantic defects; REWORK, not production. The selected reference looks down on an irregular shoreline; the candidate is a low beach-level view with an almost straight near shore and an uninterrupted tree belt. The lower-left reeds-off composite and the isolated water PNG visibly retain reed-shaped ghosts at both edges; the isolated terrain_near PNG contains reed roots and stalks baked into sand. The existing mask represents only exposed water. It must not be reused as a complete water footprint after changing the reeds without a matching vegetation occlusion mask. Evidence: docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json",
+        "2026-11-25T13:01:21Z: P0 water footprint metadata preflight: COMPLETE_FOOTPRINT_NOT_ESTABLISHED, LOCAL_WATER_OCCLUSION_NOT_ESTABLISHED. Prior visual evidence, no new master or water pixel checks. docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json. Existing failure_key/resumption condition unchanged; do not repeat until changed inputs."
       ],
       "queue_order": 504,
-      "updated_at": "2026-11-25T12:58:07Z",
+      "updated_at": "2026-11-25T13:01:21Z",
       "attempts": 3,
       "failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
       "resume_condition": "Approve a reference-consistent camera first; then clean the independent water and ground under vegetation, retain matched complete water footprint and vegetation occlusion, and inspect reeds-on/off composites at native size.",
-      "lease": {
-        "run_id": "wallpapers-20261125T1258Z-water-contract",
-        "started_at": "2026-11-25T12:58:07Z",
-        "heartbeat_at": "2026-11-25T12:58:07Z",
-        "expires_at": "2026-11-25T13:45:00Z"
-      }
+      "lease": null
     },
     {
       "id": "region-mazury:DEPTH",
@@ -23066,7 +23076,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "wallpapers-20261125T1204Z-leaf-art: P0 artistic leaf atlas: 1 ImageGen master, 24 actual leaves, v1 pale fringe -> v2 24/24 strong-alpha single components (7/24 before), 72/72 occupied atlas cells in 3 scales with zero gutter pixels; 12 v2 native composites on 2 real rejected BASE fixtures, 6/6 input SHA-256, 21/21 archived check_file PASS per trial, 8914 opaque material-order test occurrences and zero leaks; 823179 B lossless IDAT savings v2. Full 72x48 1715 B far atlas persisted, post-publication Python hashlib exact byte readback. Native source/full atlases remain local, no semantic DEPTH, runtime, app or animation QA. LEAF_PARTICLES REWORK, new DONE 0; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE; PREVIEW REVIEW, QA TODO. Lease released.",
+  "last_run_note": "wallpapers-20261125T1258Z-water-contract: P0 water contract: three candidate BASE manifests, six preflight findings; 8 Python regression tests PASS, 65,536 synthetic alpha pairs, 6/6 actual archived BASE PNGs SHA-256 match and archived check_file PASS. Church water unverified in selected frame; PKiN basin absent in candidate; Mazury visible-water mask cannot prove complete footprint. No native water pixel test, new PNG, composite, generation or DONE; no production approval. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. Native binary transport remains blocked; resume with new correct master and local occlusion evidence. Lease released.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -23264,5 +23274,46 @@
     "new_done": 0,
     "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
     "resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion."
+  },
+  "last_water_contract_preflight": {
+    "id": "wallpapers-20261125T1258Z-water-contract",
+    "phase": "P0",
+    "kind": "water_footprint_contract_preflight",
+    "task_ids": [
+      "zyrardow-kosciol:BASE",
+      "warszawa-pkin:BASE",
+      "region-mazury:BASE"
+    ],
+    "scene_ids": [
+      "zyrardow-kosciol",
+      "warszawa-pkin",
+      "region-mazury"
+    ],
+    "source_commit": "c845031882a955e03a80625771394ed5973bcf82",
+    "artifact_commit": "6a1923432d15b16fd5fc7a9144bfe06f2c6d43d4",
+    "report": "docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json",
+    "script": "scripts/wallpapers/check_water_contract.py",
+    "tests": "scripts/wallpapers/test_water_contract.py",
+    "created_at": "2026-11-25T13:01:21Z",
+    "status": "REWORK",
+    "candidate_only": true,
+    "production_ready": false,
+    "source_text_readback_exact": true,
+    "metadata_findings": 6,
+    "local_archive_hash_matches": 6,
+    "archived_check_file_pass": 6,
+    "python_tests_passed": 8,
+    "synthetic_alpha_pairs_checked": 65536,
+    "native_water_pixels_checked": 0,
+    "new_png": 0,
+    "new_composites": 0,
+    "generations_used": 0,
+    "generations_rejected": 0,
+    "new_done": 0,
+    "full_remote_binary_verified": false,
+    "full_audit_executed": false,
+    "app_integration": false,
+    "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
+    "resume_condition": "Do not repeat this preflight without new candidate geometry or water/occluder inputs. Hiellego and independent corrected BASE remain priority when full verified master and authorized transfer are available. Church: decide actual water in frozen selected reference. PKiN: include actual basin. Mazury: corrected camera, full neutral water under reeds and local occlusion. No new waivers."
   }
 }

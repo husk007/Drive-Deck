@@ -272,6 +272,8 @@ Dopiero wtedy aktualizujemy completion i wyłączamy właściwe zadanie produkcj
 
 ## 9. Bieżący postęp
 
+**Kontrola 2026-11-25T13:01:21Z — P0:** P0 water contract: three candidate BASE manifests, six preflight findings; 8 Python regression tests PASS, 65,536 synthetic alpha pairs, 6/6 actual archived BASE PNGs SHA-256 match and archived check_file PASS. Church water unverified in selected frame; PKiN basin absent in candidate; Mazury visible-water mask cannot prove complete footprint. No native water pixel test, new PNG, composite, generation or DONE; no production approval. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. Native binary transport remains blocked; resume with new correct master and local occlusion evidence. [Raport](wallpapers/audit/2026-11-25/p0-water-footprint-contract.json).
+
 **2026-11-24 21:05Z — P0 shared preflight:** 20/20 metadata SHA-256 declarations match BACKLOG, 18/20 lengths declared, 64 atlas cell rectangles valid; 13/20 shared sources DONE, 7 REWORK. New read-only preflight checked 2 exact local PNG+JSON pairs, 8 regression assertions PASS; strict native export gate correctly fails. No new PNG, generation or DONE; REF 49/49, BASE 0/49, full scene QA 0/49; 62 DONE, 1 REVIEW, 27 REWORK, 520 TODO. [Report](wallpapers/audit/2026-11-24/p0-shared-contract-preflight.md).
 
 

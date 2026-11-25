@@ -68,6 +68,8 @@ Kontrola 2026-11-23T13:10Z: fotograficzne REF Kielce, Radom i Częstochowa DONE;
 
 ## Aktualny priorytet — M0 i poprawa pilota równolegle (22 listopada 2026)
 
+**Kontrola 2026-11-25T13:01:21Z — P0:** P0 water contract: three candidate BASE manifests, six preflight findings; 8 Python regression tests PASS, 65,536 synthetic alpha pairs, 6/6 actual archived BASE PNGs SHA-256 match and archived check_file PASS. Church water unverified in selected frame; PKiN basin absent in candidate; Mazury visible-water mask cannot prove complete footprint. No native water pixel test, new PNG, composite, generation or DONE; no production approval. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. Native binary transport remains blocked; resume with new correct master and local occlusion evidence. [Raport](docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json).
+
 **Kontrola 2026-11-25T01:05:00Z — P0:** P0 church BASE: two ImageGen originals assessed, both rejected for production. v1 closer proportions/forecourt but spires touch top and 456347/456431 near-opaque interior pixels change on dark vs white; v2 embeds sky/clouds/seasonal foliage, alpha 1..253. 6 new native composites + 3 baselines, 4 exact source SHA-256 matches, 19/19 local file checks, 87764 B lossless savings; one exact 270x3 diagnostic PNG published and fully verified; full native masters local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. [Raport](docs/wallpapers/audit/2026-11-25/p0-church-corrective-master.md).
 
 
