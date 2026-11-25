@@ -1,0 +1,211 @@
+{
+  "id": "wallpapers-20261125-color-space-fixture",
+  "created_at": "2026-11-25T18:03:04.228Z",
+  "phase": "P0",
+  "task_ids": [
+    "shared:FOG_FAR",
+    "shared:FOG_NEAR"
+  ],
+  "scene_ids": [
+    "zyrardow-kosciol",
+    "warszawa-pkin"
+  ],
+  "source_commit": "f17cf8e8ae30e3a3d1faced63fb496f9e87e39cd",
+  "lease_commit": "23132c29013090fa86b7edd103c246a476fee9b6",
+  "kind": "native_color_space_compositing_fixture",
+  "status": "REWORK",
+  "candidate_only": true,
+  "production_ready": false,
+  "report": "docs/wallpapers/audit/2026-11-25/p0-color-space-fixture.json",
+  "local_archive": {
+    "name": "DriveDeck-P0-color-space-QA.zip",
+    "bytes": 54689550,
+    "sha256": "501ec714c3051e8543e2762d0d6c9e56321828bc17379efb0ddbe8292d071645",
+    "remote": false
+  },
+  "local_full_report_sha256": "c9ef86950cb48e559c95d9fa2a54fbfe595ff9039113e49184187ed138c3f9b5",
+  "local_replay_sha256": "b8290cf35e1fb51c81f127d061573c238d3f7c6f570e2f2e8b174536e48b4666",
+  "local_contact_sha256": "3689efa0080fd12527e6d1e4336d1cbf6a3acf340e9da6b4a8e3c3e09bf8a8a8",
+  "native_canvas": [
+    1672,
+    941
+  ],
+  "source_hash_matches": 10,
+  "source_png_check_file_pass": 9,
+  "master_hash_matches": 1,
+  "cases": 12,
+  "composites": 32,
+  "baseline_composites": 8,
+  "effect_composites": 24,
+  "local_check_file_pass": 41,
+  "local_idat_saved_bytes": 8117,
+  "incremental_diff_ge3_occurrences": 4057843,
+  "incremental_diff_ge8_occurrences": 2940404,
+  "incremental_diff_max": 66,
+  "opaque_far_test_occurrences": 4898032,
+  "far_leaks": 0,
+  "new_generations": 0,
+  "generations_rejected": 0,
+  "new_done": 0,
+  "new_production_png": 0,
+  "full_remote_binary_verified": false,
+  "full_audit_executed": false,
+  "app_integration": false,
+  "animation_tested": false,
+  "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
+  "resume_condition": "Do not repeat color-space comparison, fog generation, alpha gains or native transfer tests without changed inputs. Freeze an explicit reference blending mode only after approved BASE/DEPTH and actual renderer comparison; do not retune fog solely to compensate for an unknown blend space. Preserve task-specific failure keys.",
+  "method": "Compare straight RGBA source-over in encoded sRGB versus linear-light sRGB using standard sRGB transfer functions and subtract each mode's own BASE-only baseline. Use same native 1672x941 layers. Two rejected BASE fixtures, two opaque diagnostic background colors, three effect cases (far fog, near fog, both plus the previously selected gain150 rain). Far before architecture and terrain_near; near and rain in front. This is material ordering, not approved semantic depth; background night does not relight BASE. Local audit check_file from archive compared to current repository function; archived optimize_png_idat core; no full audit. SHA256 via Python hashlib on final local bytes. No new source texture or art.",
+  "inputs": {
+    "base_source_hashes": [
+      "66054a24842b1209a836454be38647919b1038f0528d0d13dfa465aee31628a0",
+      "83f48c2d04b0cf4b14f91b0cc39bcce2da9d2c96edf2b6ea87c1eaef00ccab99",
+      "36ec6e0de67feb46e6f80049d95c7098212a70267fb5fbb614de8739b9685f82",
+      "ac11b107329b5aec4244c516cb27776f30da215783f444c76c054c6ad27f6f2a",
+      "5bf0cabf396fad498313f673b64dcb1e15e07ea1a92286dfcff902b1132d6081",
+      "56b6b55377d5af3e1dc7a6422fa87005dbbae6406d9216b16851c0b1f35a6026"
+    ],
+    "fog_master_sha256": "7a6d8b6daf07613e7c6c500e7daa5de4f093e24418932ca3a027cb7aa6b9d8cb",
+    "fog_far_sha256": "f0ab83bcd799675d1220792eb0758dbaf86cc1f5a8b8b4421b70aa316805fbbe",
+    "fog_near_sha256": "cb0f000ea4e7d3716a2bf3669f40145db52ffb64edd51bdca66d2ddf5b5e138d",
+    "gain150_rain_sha256": "b27c3efc98b36f269b4f7840a76eef779496cb8d56741d9eedaad17e4ce4fd09",
+    "source_archives": [
+      "DriveDeck-P0-artistic-fog-QA.zip",
+      "DriveDeck-P0-fine-visibility-QA.zip"
+    ]
+  },
+  "case_columns": [
+    "scene",
+    "background",
+    "effect",
+    "incremental_diff_ge3",
+    "incremental_diff_ge8",
+    "max_abs_diff",
+    "srgb_visible_ge3",
+    "linear_visible_ge3"
+  ],
+  "case_rows": [
+    [
+      "zyrardow-kosciol",
+      "day",
+      "far",
+      361,
+      0,
+      5,
+      112731,
+      120352
+    ],
+    [
+      "zyrardow-kosciol",
+      "day",
+      "near",
+      388243,
+      283835,
+      66,
+      450527,
+      469269
+    ],
+    [
+      "zyrardow-kosciol",
+      "day",
+      "combined",
+      395747,
+      288896,
+      66,
+      554927,
+      580564
+    ],
+    [
+      "zyrardow-kosciol",
+      "night",
+      "far",
+      173068,
+      159078,
+      51,
+      145555,
+      173216
+    ],
+    [
+      "zyrardow-kosciol",
+      "night",
+      "near",
+      439046,
+      331416,
+      66,
+      466455,
+      492935
+    ],
+    [
+      "zyrardow-kosciol",
+      "night",
+      "combined",
+      594202,
+      472358,
+      66,
+      600155,
+      648180
+    ],
+    [
+      "warszawa-pkin",
+      "day",
+      "far",
+      48124,
+      33387,
+      57,
+      131399,
+      143498
+    ],
+    [
+      "warszawa-pkin",
+      "day",
+      "near",
+      400353,
+      253212,
+      65,
+      455098,
+      472719
+    ],
+    [
+      "warszawa-pkin",
+      "day",
+      "combined",
+      406125,
+      256815,
+      65,
+      538740,
+      567392
+    ],
+    [
+      "warszawa-pkin",
+      "night",
+      "far",
+      206498,
+      173696,
+      57,
+      182676,
+      221273
+    ],
+    [
+      "warszawa-pkin",
+      "night",
+      "near",
+      414658,
+      265507,
+      65,
+      460553,
+      482463
+    ],
+    [
+      "warszawa-pkin",
+      "night",
+      "combined",
+      591418,
+      422204,
+      65,
+      601914,
+      659520
+    ]
+  ],
+  "visual_review": "Contact sheet inspected. Linear-light far fog is noticeably brighter on dark sky; near fog more luminous across church portal and PKiN lawn. Day far fog weak. Near still crosses portal. No approved local occlusion. No visual acceptance.",
+  "recommendation": "Declare blending space in reference composition settings; compare actual renderer with same inputs; do not select a physically or visually preferred mode merely from this fixture. Store straight alpha. No API, animation, APK, or accepted asset change.",
+  "binary_transfer": "Native source and composite binaries remain local; ordinary git unavailable and previous authorized transfer failure unchanged. No repeated crop or large transfer attempt; no claim of full remote native binary readback."
+}
