@@ -793,3 +793,8 @@ P0 lunar alpha: 905933 core pixels alpha 248–254 -> 255, 71 detached pixels re
 
 - P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json
 - [Report](audit/2026-11-25/p0-native-candidate-handoff.json). Local archive only; lease released, schedule unchanged.
+
+
+## 2026-11-25T21:00:39.689Z — wallpapers-20261125-backlog-read-recovery
+
+- P0 maintenance only: Contents fetch for BACKLOG returned empty content with a valid blob SHA at main and pinned HEAD; line-range fetch was also empty. Full Git blob read and JSON parse succeeded. UTF-8 bytes 1062913 -> 845772 by whitespace-only formatting, 610 task records preserved; parsed documents exactly equal. No active lease or IN_PROGRESS; no asset task started, no new art/composite/DONE, no candidate change. Documented blob fallback in RUNBOOK. Atomic fast-forward expected HEAD only; full native asset transport, approved BASE/DEPTH and shared preview gates unchanged. Counts 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; schedule unchanged.

@@ -108,3 +108,8 @@ W RUNS zapisuj identyfikator, start/koniec, obsłużone zadania, rzeczywiste now
 Zakres kończy się, gdy wszystkie 610 rekordów ma DONE albo uzasadnione N_A, wszystkie 49 scen i shared mają końcowe QA=DONE, a trwały katalog, raport i paczki zostały ponownie odczytane i sprawdzone. Nie może zostać nierozwiązana wymagana praca, niespójność hashów ani brak dowodu odbioru.
 
 Wtedy zapisz `overall_status: COMPLETE`, datę i raport zbiorczy. Wyłącz wyłącznie właściwy harmonogram przez `automations.update(is_enabled=false)`, używając istniejącego ID z AUTOMATION lub kontekstu uruchomienia. Zgłoś potwierdzony wynik. Jeśli wyłączenie nie powiedzie się, zapisz to; następne uruchomienie ponawia wyłączenie bez nowych generacji. Zamknięcie materiałów nie zalicza automatycznie kamieni milowych aplikacji.
+
+
+## Odczyt i zapis dużego BACKLOG
+
+Gdy `fetch_file` zwraca pustą treść z niepustym SHA (m.in. plik powyżej 1 MiB), nie traktuj kolejki jako pustej. Pobierz pełną treść przez Git blob o zwróconym SHA, przypiętym do bieżącego HEAD; sparsuj JSON i sprawdź 610 unikalnych ID, zależności, statusy i dzierżawę. Odczyt zakresów linii nie przywraca treści, jeżeli endpoint Contents jej nie dostarczył. Przy zapisie utrzymuj czytelny format: jeden rekord w wierszu w tablicach `tasks` i `scenes`, pozostałe pola po jednym wierszu na klucz główny. Nie usuwaj historii ani dowodów w celu zmniejszenia pliku. Jeżeli ponownie przekroczy 1 MiB, użyj pełnego blobu, nie obcinaj danych. Przed aktualizacją ref sprawdź HEAD i użyj wyłącznie fast-forward z expected SHA; po publikacji odczytaj pełny BACKLOG i zweryfikuj zachowanie wszystkich rekordów. Zmiana formatowania nie jest postępem produkcji ani etapem DONE.
