@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 25,
+    "REWORK": 27,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,24 +94,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261125T0903Z-fixture-render-contract",
-    "started_at": "2026-11-25T09:03:00Z",
-    "heartbeat": "2026-11-25T09:03:00Z",
-    "expires_at": "2026-11-25T09:45:00Z",
-    "phase": "P0",
-    "task_ids": [
-      "zyrardow-kosciol:BASE",
-      "warszawa-pkin:BASE"
-    ],
-    "plan": "Versioned offline render manifest/fixture packaging gate for two exact available BASE candidates, no semantic promotion, no app integration, no repeat native transport or artistic repair. Validate local hashes and common transforms, render from actual source layers, reject candidate in production mode."
-  },
-  "updated_on": "2026-11-25T09:03:00Z",
+  "active_run": null,
+  "updated_on": "2026-11-25T09:06:00Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "REVIEW": 1,
-    "REWORK": 25,
+    "REWORK": 27,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -2126,7 +2115,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -2293,28 +2282,17 @@
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
         "2026-11-24: independent visual review of actual repository candidate and documented reference confirms semantic defects; REWORK, not production. The candidate facade is much wider relative to its height; central gable is triangular instead of stepped and green copper spires are dark grey. The documented 2024 forecourt has vegetation, fountain and multi-head lamps; the candidate depicts a bare paved square with different adjoining wings. The 2011 photograph also shows vegetation and lamps. Evidence: docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json",
         "2026-11-25T01:05:00Z: P0 church BASE: two ImageGen originals assessed, both rejected for production. v1 closer proportions/forecourt but spires touch top and 456347/456431 near-opaque interior pixels change on dark vs white; v2 embeds sky/clouds/seasonal foliage, alpha 1..253. 6 new native composites + 3 baselines, 4 exact source SHA-256 matches, 19/19 local file checks, 87764 B lossless savings; one exact 270x3 diagnostic PNG published and fully verified; full native masters local only. 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. docs/wallpapers/audit/2026-11-25/p0-church-corrective-master.md",
-        "2026-11-25T02:05:00Z: P0 church BASE: deterministic solid-interior alpha correction on exact previous native master v1. 456431 alpha values repaired; 456347 background-dependent core pixels -> 0; RGB/zero-alpha footprint unchanged; 9 actual comparison composites, 19 local check_file PASS, 858 B lossless IDAT savings. Full native 1672x941 indexed white binary mask published and read back via Python hashlib, 4543 B. Corrected full master and QA remain local; 40 top-row nonzero pixels and unverified foreground geometry remain; REWORK. 0 new generations/DONE. docs/wallpapers/audit/2026-11-25/p0-church-opacity-repair.md"
+        "2026-11-25T02:05:00Z: P0 church BASE: deterministic solid-interior alpha correction on exact previous native master v1. 456431 alpha values repaired; 456347 background-dependent core pixels -> 0; RGB/zero-alpha footprint unchanged; 9 actual comparison composites, 19 local check_file PASS, 858 B lossless IDAT savings. Full native 1672x941 indexed white binary mask published and read back via Python hashlib, 4543 B. Corrected full master and QA remain local; 40 top-row nonzero pixels and unverified foreground geometry remain; REWORK. 0 new generations/DONE. docs/wallpapers/audit/2026-11-25/p0-church-opacity-repair.md",
+        "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md"
       ],
       "queue_order": 14,
-      "updated_at": "2026-11-25T09:03:00Z",
+      "updated_at": "2026-11-25T09:06:00Z",
       "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
       "resume_condition": "Do not repeat interior alpha repair on this master; the known top margin is still unacceptable. Resume church BASE only with a new reference-consistent master with safe margin and documented fixed forecourt/planting/water separation, plus viable complete binary transfer. Switch to another independent P0 task rather than repeat unchanged Hiellego/shared or church blockers.",
-      "lease": {
-        "run_id": "wallpapers-20261125T0903Z-fixture-render-contract",
-        "started_at": "2026-11-25T09:03:00Z",
-        "heartbeat": "2026-11-25T09:03:00Z",
-        "expires_at": "2026-11-25T09:45:00Z",
-        "phase": "P0",
-        "task_ids": [
-          "zyrardow-kosciol:BASE",
-          "warszawa-pkin:BASE"
-        ],
-        "plan": "Versioned offline render manifest/fixture packaging gate for two exact available BASE candidates, no semantic promotion, no app integration, no repeat native transport or artistic repair. Validate local hashes and common transforms, render from actual source layers, reject candidate in production mode."
-      },
+      "lease": null,
       "attempts": 2,
       "last_failed_condition_checked_at": "2026-11-25T01:05:00Z",
-      "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY",
-      "previous_status": "REWORK"
+      "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY"
     },
     {
       "id": "zyrardow-kosciol:DEPTH",
@@ -5079,7 +5057,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -5203,26 +5181,15 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Ucięty czubek iglicy; trzeba oddalić kadr z bezpiecznym marginesem. Krawędzie alfa wymagają kontroli.",
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
-        "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Brak basenu/fontanny z wybranego kadru Parku Swietokrzyskiego; iglica nie jest ucieta w tym kandydacie, ale margines 13 px jest maly. Sasiednia zabudowa do porownania. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval."
+        "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Brak basenu/fontanny z wybranego kadru Parku Swietokrzyskiego; iglica nie jest ucieta w tym kandydacie, ale margines 13 px jest maly. Sasiednia zabudowa do porownania. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval.",
+        "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md"
       ],
       "attempts": 1,
-      "updated_at": "2026-11-25T09:03:00Z",
+      "updated_at": "2026-11-25T09:06:00Z",
       "queue_order": 48,
-      "lease": {
-        "run_id": "wallpapers-20261125T0903Z-fixture-render-contract",
-        "started_at": "2026-11-25T09:03:00Z",
-        "heartbeat": "2026-11-25T09:03:00Z",
-        "expires_at": "2026-11-25T09:45:00Z",
-        "phase": "P0",
-        "task_ids": [
-          "zyrardow-kosciol:BASE",
-          "warszawa-pkin:BASE"
-        ],
-        "plan": "Versioned offline render manifest/fixture packaging gate for two exact available BASE candidates, no semantic promotion, no app integration, no repeat native transport or artistic repair. Validate local hashes and common transforms, render from actual source layers, reject candidate in production mode."
-      },
+      "lease": null,
       "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
-      "resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes.",
-      "previous_status": "REWORK"
+      "resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes."
     },
     {
       "id": "warszawa-pkin:DEPTH",
@@ -22855,147 +22822,83 @@
     "base_qa_complete": 0
   },
   "last_technical_fixture": {
-    "id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
-    "run_id": "wallpapers-20261125T0657Z-precipitation-art-atlas",
+    "id": "wallpapers-20261125T0903Z-fixture-render-contract",
+    "run_id": "wallpapers-20261125T0903Z-fixture-render-contract",
     "task_ids": [
-      "shared:SNOW_FALL",
-      "shared:HAIL"
+      "zyrardow-kosciol:BASE",
+      "warszawa-pkin:BASE"
     ],
     "scene_ids": [
       "zyrardow-kosciol",
       "warszawa-pkin"
     ],
-    "kind": "artistic_precipitation_atlas_fixture",
+    "kind": "actual_candidate_render_contract_replay",
     "status": "REWORK",
     "candidate_only": true,
     "production_ready": false,
-    "source_commit": "b83f4ee69ab8ae65c749ed62edd908e06e02d45c",
-    "published_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
-    "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
-    "source_metadata": "assets/wallpapers/candidates/shared-precipitation-art-v1/atlas-fixture.json",
-    "master": {
-      "file": "master.png",
-      "generation_id": "ed5f1693-b2e4-4f12-a107-efb997f3c561",
-      "sha256": "15c55655122a4c8668ea911e777700eab073b53c748726706815b713cd83588c",
-      "bytes": 626999,
-      "width": 1672,
-      "height": 941,
-      "mode": "RGB",
-      "origin": "ImageGen black-background art"
-    },
-    "local_archive": "DriveDeck-P0-precipitation-atlas-QA.zip",
-    "local_archive_bytes": 23037333,
-    "local_archive_sha256": "eec09aa494c98ded2037269daa0c0c196236f69bd8631d689e8692ea604adfc4",
-    "local_atlases": 6,
-    "native_atlases": [
-      {
-        "kind": "snow",
-        "size": [
-          800,
-          640
-        ],
-        "bytes": 97926,
-        "sha256": "fd9c0ba6f508c00e4bda3f8a7125dd4eaa1acb711d778293c9105268c5fccf30"
-      },
-      {
-        "kind": "hail",
-        "size": [
-          800,
-          640
-        ],
-        "bytes": 67274,
-        "sha256": "18c842cd87033c074fd9362d4fc2c96f437bb7cfa4f6d176342152fa50be78f1"
-      }
-    ],
-    "local_display_atlases": [
-      {
-        "kind": "snow",
-        "size": [
-          120,
-          96
-        ],
-        "sha256": "1de17f5f150ff162100636c992ec038e682fbfe70960f2af5d4975b3b1be09b7"
-      },
-      {
-        "kind": "hail",
-        "size": [
-          120,
-          96
-        ],
-        "sha256": "a8f3ef40f658d708f86a527f4a0bae1fd0ae5c65e045a06e1abd547de045db2e"
-      }
-    ],
-    "unique_sprites": 40,
-    "occupied_cells_across_scale_variants": 120,
-    "nonzero_gutter_pixels": 0,
-    "local_composites": 12,
-    "local_baselines": 4,
-    "local_effect_composites": 8,
-    "local_check_file_pass": 18,
-    "opaque_material_order_test_occurrences": 12832,
-    "leaks": 0,
-    "idat_saved_bytes": 5731,
-    "source_base_files": 6,
-    "generations_used": 1,
-    "generations_rejected": 0,
-    "new_done": 0,
+    "source_commit": "04d55640132aa6bab82286c9c547bfb9e950ba48",
+    "published_commit": "b73493fada1782633ac0f85747e5c16330b4a259",
+    "report": "docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md",
+    "local_archive": "DriveDeck-P0-render-contract-replay-QA.zip",
+    "local_archive_bytes": 15978790,
+    "local_archive_sha256": "7df70699a1569a3738b47a1983f88f2093bff200e614dc2bfb649986e1204ccc",
+    "local_native_source_hash_matches": 6,
+    "local_native_manifest_replays": 2,
+    "local_png_checks_pass": 14,
+    "local_output_pngs": 8,
+    "previous_light_baselines_matched": 2,
+    "local_negative_tests_pass": 12,
+    "local_idat_saved_bytes": 500173,
+    "shared_sky_tested": false,
     "full_audit_executed": false,
     "full_remote_native_sources_verified": false,
+    "app_integration": false,
+    "animation_tested": false,
+    "generations_used": 0,
+    "generations_rejected": 0,
+    "new_done": 0,
     "artifacts": [
       {
-        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
-        "bytes": 1843,
-        "sha256": "50326a9a3abc6a7c787abb6e43cfa6cb723eb6f27c25df74838ee38d8628db63",
-        "git_blob_sha": "dd0f33454c4db32ce428f64ebae4843f1f7b7fa5",
-        "alpha_max": 204,
-        "width": 50,
-        "height": 40,
-        "mode": "RGBA",
-        "alpha_min": 0,
-        "media_type": "image/png",
-        "cells": 20,
-        "cell_size": [
-          10,
-          10
-        ],
-        "max_sprite_extent": 8,
+        "path": "scripts/wallpapers/replay_candidate_fixture.py",
+        "bytes": 2784,
+        "sha256": "95b5a78cccf310d84718b652c19b435f0bacab8fd244a49857906b4f91bc9b50",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b73493fada1782633ac0f85747e5c16330b4a259/scripts/wallpapers/replay_candidate_fixture.py",
+        "verified_commit": "b73493fada1782633ac0f85747e5c16330b4a259",
+        "verified_at": "2026-11-25T09:06:00Z",
+        "remote_bytes_sha256_verified": true,
         "candidate": true,
         "production_ready": false,
-        "verified_at": "2026-11-25T07:04:00Z",
-        "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
-        "remote_bytes_sha256_verified": true,
-        "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
+        "media_type": "text/x-python"
       },
       {
-        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
-        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
-        "bytes": 1876,
-        "sha256": "d5a62f6f6700ff93dd49522c6a1fca7150c949541af0a2f2011abe21f6ef71f3",
-        "git_blob_sha": "de4c70e1c92a736df35b4d0d703f0de7442cb303",
-        "alpha_max": 213,
-        "width": 50,
-        "height": 40,
-        "mode": "RGBA",
-        "alpha_min": 0,
-        "media_type": "image/png",
-        "cells": 20,
-        "cell_size": [
-          10,
-          10
-        ],
-        "max_sprite_extent": 8,
+        "path": "assets/wallpapers/fixtures/zyrardow-kosciol/render_manifest.json",
+        "bytes": 2201,
+        "sha256": "2dbc029981da8fe59f9226d055328e6444fe5ea123088183f2cddd0da8289a50",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b73493fada1782633ac0f85747e5c16330b4a259/assets/wallpapers/fixtures/zyrardow-kosciol/render_manifest.json",
+        "verified_commit": "b73493fada1782633ac0f85747e5c16330b4a259",
+        "verified_at": "2026-11-25T09:06:00Z",
+        "remote_bytes_sha256_verified": true,
         "candidate": true,
         "production_ready": false,
-        "verified_at": "2026-11-25T07:04:00Z",
-        "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
+        "media_type": "application/json"
+      },
+      {
+        "path": "assets/wallpapers/fixtures/warszawa-pkin/render_manifest.json",
+        "bytes": 2180,
+        "sha256": "303a44d81b9840322e16d857602227a4e3c72dcbc1066e5260c7641c26b2c55e",
+        "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b73493fada1782633ac0f85747e5c16330b4a259/assets/wallpapers/fixtures/warszawa-pkin/render_manifest.json",
+        "verified_commit": "b73493fada1782633ac0f85747e5c16330b4a259",
+        "verified_at": "2026-11-25T09:06:00Z",
         "remote_bytes_sha256_verified": true,
-        "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
+        "candidate": true,
+        "production_ready": false,
+        "media_type": "application/json"
       }
     ],
-    "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
-    "resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work.",
-    "created_at": "2026-11-25T07:04:00Z"
+    "report_text_readback_equal": true,
+    "failure_key": "HIELLEGO_ACTUAL_FOUR_LAYER_REPLAY_INPUTS_UNAVAILABLE",
+    "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
+    "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "wallpapers-20261125T0803Z-native-transport-gate: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. Lease released."
+  "last_run_note": "wallpapers-20261125T0903Z-fixture-render-contract: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released."
 }
