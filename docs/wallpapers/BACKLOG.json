@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 62,
-    "REWORK": 27,
+    "REWORK": 25,
     "BLOCKED": 0,
     "TODO": 520,
     "N_A": 0
@@ -94,13 +94,29 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-11-25T11:07:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261125T1157Z-viewport-fixture",
+    "started_at": "2026-11-25T11:57:00Z",
+    "heartbeat_at": "2026-11-25T11:57:00Z",
+    "expires_at": "2026-11-25T13:27:00Z",
+    "task_ids": [
+      "zyrardow-kosciol:BASE",
+      "warszawa-pkin:BASE"
+    ],
+    "phase": "P0",
+    "source_commit": "4ddba4f72859c04a30762de8afa54eeec5a88b41",
+    "previous_statuses": {
+      "zyrardow-kosciol:BASE": "REWORK",
+      "warszawa-pkin:BASE": "REWORK"
+    },
+    "purpose": "Native fixture framing / safe crop QA on two actual BASEs; no production promotion or binary transport retry"
+  },
+  "updated_on": "2026-11-25T11:57:00Z",
   "status_counts": {
     "TODO": 520,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "REVIEW": 1,
-    "REWORK": 27,
+    "REWORK": 25,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -2117,7 +2133,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -2288,11 +2304,16 @@
         "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md"
       ],
       "queue_order": 14,
-      "updated_at": "2026-11-25T09:06:00Z",
+      "updated_at": "2026-11-25T11:57:00Z",
       "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
       "resume_condition": "Do not repeat interior alpha repair on this master; the known top margin is still unacceptable. Resume church BASE only with a new reference-consistent master with safe margin and documented fixed forecourt/planting/water separation, plus viable complete binary transfer. Switch to another independent P0 task rather than repeat unchanged Hiellego/shared or church blockers.",
-      "lease": null,
-      "attempts": 2,
+      "lease": {
+        "run_id": "wallpapers-20261125T1157Z-viewport-fixture",
+        "started_at": "2026-11-25T11:57:00Z",
+        "heartbeat_at": "2026-11-25T11:57:00Z",
+        "expires_at": "2026-11-25T13:27:00Z"
+      },
+      "attempts": 3,
       "last_failed_condition_checked_at": "2026-11-25T01:05:00Z",
       "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY"
     },
@@ -5060,7 +5081,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -5187,10 +5208,15 @@
         "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Brak basenu/fontanny z wybranego kadru Parku Swietokrzyskiego; iglica nie jest ucieta w tym kandydacie, ale margines 13 px jest maly. Sasiednia zabudowa do porownania. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval.",
         "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md"
       ],
-      "attempts": 1,
-      "updated_at": "2026-11-25T09:06:00Z",
+      "attempts": 2,
+      "updated_at": "2026-11-25T11:57:00Z",
       "queue_order": 48,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261125T1157Z-viewport-fixture",
+        "started_at": "2026-11-25T11:57:00Z",
+        "heartbeat_at": "2026-11-25T11:57:00Z",
+        "expires_at": "2026-11-25T13:27:00Z"
+      },
       "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
       "resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes."
     },
