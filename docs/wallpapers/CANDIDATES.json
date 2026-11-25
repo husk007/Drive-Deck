@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-25T22:04:30.831Z",
+  "updated_on": "2026-11-25T23:09:00Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -2483,6 +2483,72 @@
       "new_done": 0,
       "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
       "resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion."
+    },
+    {
+      "id": "wallpapers-20261125T2305Z-mazury-native-water-evidence",
+      "run_id": "wallpapers-20261125T2305Z-mazury-native-water-evidence",
+      "phase": "P0",
+      "task_ids": [
+        "region-mazury:BASE"
+      ],
+      "scene_ids": [
+        "region-mazury"
+      ],
+      "kind": "native_candidate_water_alpha_diagnostic",
+      "status": "REWORK",
+      "candidate_only": true,
+      "production_ready": false,
+      "source_commit": "ca4caa11b330fc734856ebbd38c60b030870c542",
+      "lease_commit": "dce21d104cd6a4a141b3db95d2f4dcfd35bf937a",
+      "published_commit": "fec5d9808683734e43ddafeb90ff7cb28e9572c2",
+      "report": "docs/wallpapers/audit/2026-11-25/p0-mazury-native-water-evidence.json",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/region-mazury-water-evidence-v1/water-footprint-alpha-fixture.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fec5d9808683734e43ddafeb90ff7cb28e9572c2/assets/wallpapers/candidates/region-mazury-water-evidence-v1/water-footprint-alpha-fixture.png",
+          "sha256": "d6324634e8644102a8243546a199b8da9253ad0840e7ce5f673f7d8242adeff5",
+          "bytes": 655,
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "P",
+          "palette_trns": true,
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 911127,
+          "opaque_pixels": 662225,
+          "partial_alpha_pixels": 0,
+          "candidate": true,
+          "production_ready": false,
+          "verified_at": "2026-11-25T23:09:00Z",
+          "published_commit": "fec5d9808683734e43ddafeb90ff7cb28e9572c2",
+          "source_alpha_sha256": "ee36384aa65f4a6b0139de60109c79390bffcad4522e94db83c0e5e3f3ec3151",
+          "remote_readback": "PASS byte-identical and Python hashlib SHA-256"
+        }
+      ],
+      "created_at": "2026-11-25T23:09:00Z",
+      "metrics": {
+        "native_pixels": 1573352,
+        "water_alpha_nonzero": 662225,
+        "visible_mask_nonzero": 536936,
+        "reeds_nonzero": 125289,
+        "water_vs_visible_mask_alpha_mismatch": 125289,
+        "water_under_reeds": 125289,
+        "opaque_reeds_with_water": 125289,
+        "opaque_reeds_with_visible_mask": 0,
+        "visible_formula_mismatch": 0,
+        "water_hidden_by_near_ground": 0,
+        "mask_nonwhite": 0,
+        "water_partial_alpha": 0,
+        "mask_partial_alpha": 0,
+        "reeds_partial_alpha": 0,
+        "reeds_on_off_rgb_changed": 125289
+      },
+      "generations_used": 0,
+      "generations_rejected": 0,
+      "new_done": 0,
+      "failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
+      "resume_condition": "No repeat of v2 water alpha checks: native evidence establishes the candidate water alpha footprint and visible-only mask relationship, not correct camera/shoreline or clean water. Resume with new reference-consistent elevated camera/master, corrected water and ground under reeds, local occlusion and full native binary persistence; then inspect actual native reeds on/off."
     }
   ],
   "last_reference_batch": {

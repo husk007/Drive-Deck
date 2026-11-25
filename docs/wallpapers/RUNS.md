@@ -804,3 +804,9 @@ P0 lunar alpha: 905933 core pixels alpha 248–254 -> 255, 71 detached pixels re
 
 - P0 metadata-only: reconciled four Hiellego current JSONs and task/candidate metadata to existing production rejection. Native master, masks, geometry, anchors and source hashes unchanged; no new reference review, PNG, composite, generation, device test or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO. REF 49/49; BASE 0/49; QA 0/49; shared 13/22 DONE.
 - [Report](audit/2026-11-25/p0-hiellego-status-reconciliation.json). Existing semantic failure key preserved; native transfer and corrected art remain required. Lease released; schedule unchanged.
+
+
+## 2026-11-25T23:09:00Z — wallpapers-20261125T2305Z-mazury-native-water-evidence
+
+- P0 Mazury native water evidence: 5 complete source PNGs SHA-256 checked in JS, 1,573,352 native pixels; water footprint 662,225, visible mask 536,936, 125,289 opaque reed-over-water pixels, zero visible-alpha formula mismatches. Actual reeds on/off confirms baked ghosts and foreground residue; 1 full-native binary diagnostic footprint mask, 655 B, Python hashlib exact remote byte readback; no new durable full-color composite or art. REWORK, no new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. No repeat without corrected camera/master.
+- [Report](audit/2026-11-25/p0-mazury-native-water-evidence.json), native candidate mask commit fec5d9808683734e43ddafeb90ff7cb28e9572c2. No full audit, no APK/animation, schedule unchanged; lease released.
