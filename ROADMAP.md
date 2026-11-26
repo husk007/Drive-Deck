@@ -284,3 +284,8 @@ Kontrola 2026-11-23T12:07:57.545Z: 3 REF DONE (Białystok, Olsztyn, Opole). 39/6
 
 
 **Kontrola 2026-11-26T00:06:00Z — P0:** P0 M0 offline fixture contract enforcement: existing compositor silently accepted 20/20 invalid declarations across church/PKiN real BASE fixtures; fixed code rejects 20/20, correct native decoded RGBA exactly unchanged in both cases and equal to direct source-over; 6/6 source SHA-256 checks, 8/8 archived check_file passes, 3 synthetic sky opacity cases. 3 scripts exact remote readback, local PNGs not remote, no actual shared sky, device or animation QA. New art/DONE 0; original BASE REWORK and failure keys retained. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-26/p0-fixture-contract-enforcement.md. [Raport](docs/wallpapers/audit/2026-11-26/p0-fixture-contract-enforcement.md). Lease released.
+
+
+## 2026-11-26T01:02:00Z — regional disposition reconciliation
+
+P0 metadata-only regional disposition: Tatry artificial light inventory corrected (absent in selected reference; no waiver); Tatry, Bieszczady and Roztocze candidate manifests REVIEW -> REWORK, explicit no runtime, three scene-specific failure keys and resume conditions. Four metadata files hashed locally with Python hashlib and exact Git blob readback; existing master/layer bytes and evidence unchanged. No new visual review, PNG, composition, generation, full audit or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. [Report](docs/wallpapers/audit/2026-11-26/p0-regional-disposition-reconciliation.json). Lease released; schedule unchanged.
