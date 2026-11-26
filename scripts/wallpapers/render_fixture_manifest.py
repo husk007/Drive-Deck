@@ -9,8 +9,9 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, PngImagePlugin
 from fixture_contract_guard import validate, validate_sky
+from png_encoding_contract import inspect_scene_color
 
 DEFAULT_MANIFEST = "assets/wallpapers/fixtures/zyrardow-hiellego/render_manifest.json"
 
@@ -55,6 +56,7 @@ def compose(root: Path, manifest: dict) -> tuple[Image.Image, dict]:
         digest = sha256(raw)
         if digest != layer["sha256"] or len(raw) != layer["bytes"]:
             raise ValueError(f"Source SHA-256 or length mismatch: {relative}")
+        encoding = inspect_scene_color(raw) if layer["transform"] == "identity" else None
         with Image.open(path) as probe:
             if probe.format != "PNG":
                 raise ValueError(f"Not a PNG: {relative}")
@@ -81,13 +83,24 @@ def compose(root: Path, manifest: dict) -> tuple[Image.Image, dict]:
         dst.alpha_composite(sprite)
         results.append({"z": layer["z"], "role": layer["role"], "path": relative,
                         "sha256": digest, "bytes": len(raw), "size": layer["source_size"],
-                        "transform": layer["transform"]})
+                        "transform": layer["transform"], "native_png_encoding": encoding})
     return dst, {"status": "FIXTURE_ONLY", "production_ready": False,
                  "scene_id": manifest["scene_id"], "canvas": [width, height],
                  "verified_sources": results, "source_count": len(results),
                  "pixel_composition": "Pillow alpha_composite, ordered by z",
                  "visual_semantic_qa": "NOT_AUTOMATICALLY_VERIFIED",
                  "runtime_package": False, "animation_tested": False}
+
+
+def save_preview(preview, report, path):
+    # Do not assert sRGB for an untagged scene or an unchecked sky.
+    encodings = [row.get("native_png_encoding") for row in report["verified_sources"]]
+    explicit = bool(encodings) and all(e and e["profile_state"] == "EXPLICIT_SRGB" for e in encodings)
+    info = PngImagePlugin.PngInfo()
+    if explicit:
+        info.add(b"sRGB", b"\x00")
+    preview.save(path, "PNG", compress_level=9, pnginfo=info)
+    return "EXPLICIT_SRGB" if explicit else "UNVERIFIED_UNTAGGED"
 
 
 def main() -> None:
@@ -102,12 +115,12 @@ def main() -> None:
     preview, report = compose(root, manifest)
     if args.preview:
         args.preview.parent.mkdir(parents=True, exist_ok=True)
-        preview.save(args.preview, "PNG", compress_level=9)
+        profile_state = save_preview(preview, report, args.preview)
         by = args.preview.read_bytes()
         with Image.open(args.preview) as verify:
             verify.verify()
         report["preview"] = {"path": str(args.preview), "sha256": sha256(by),
-                             "bytes": len(by), "size": list(preview.size)}
+                             "bytes": len(by), "size": list(preview.size), "profile_state": profile_state}
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
