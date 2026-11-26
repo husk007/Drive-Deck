@@ -1,0 +1,121 @@
+{
+  "id": "wallpapers-20261126T0257Z-splash-contact-fixture",
+  "run_id": "wallpapers-20261126T0257Z-splash-contact-fixture",
+  "phase": "P0",
+  "kind": "actual_atlas_ground_contact_fixture",
+  "task_ids": [
+    "shared:PREVIEW"
+  ],
+  "source_task": "shared:SPLASH",
+  "scene_ids": [
+    "zyrardow-kosciol",
+    "warszawa-pkin"
+  ],
+  "created_at": "2026-11-26T03:10:00Z",
+  "source_commit": "2021887ea0e1d7ce06992102ff6327eada2f891a",
+  "lease_commit": "4808a755c370cc0b5c767d5acfc29f17c3da9578",
+  "artifact_commit": "e74ce8f28e83c7888f9990026f0b147395e59344",
+  "report": "docs/wallpapers/audit/2026-11-26/p0-splash-contact-fixture.json",
+  "status": "REVIEW",
+  "candidate_only": true,
+  "production_ready": false,
+  "runtime_files": [],
+  "source_atlas": {
+    "path": "assets/wallpapers/shared/splash_particles.png",
+    "bytes": 923506,
+    "sha256": "3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01",
+    "verification": "Full pinned base64 decoded, SHA-256 in JS, stored zlib Adler validated. Full atlas not copied to Python.",
+    "method": "Existing procedural atlas, no new art. Cell 23 exact RGBA from indexed constant RGB and tRNS identity. Alpha checked independently using hashlib."
+  },
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/candidates/shared-splash-contact-v1/splash-23-fixture.png",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/e74ce8f28e83c7888f9990026f0b147395e59344/assets/wallpapers/candidates/shared-splash-contact-v1/splash-23-fixture.png",
+      "bytes": 1465,
+      "sha256": "ffdaaa8767287dcffe5b02d55bb6305ac5262b0573c6244476db48a44e6cf118",
+      "media_type": "image/png",
+      "width": 160,
+      "height": 180,
+      "mode": "RGBA8 sRGB",
+      "alpha_min": 0,
+      "alpha_max": 183,
+      "partial_alpha_pixels": 475,
+      "transparent_pixels": 28325,
+      "opaque_pixels": 0,
+      "candidate": true,
+      "production_ready": false,
+      "verified_commit": "e74ce8f28e83c7888f9990026f0b147395e59344",
+      "verified_at": "2026-11-26T03:10:00Z",
+      "remote_bytes_sha256_verified": true,
+      "git_blob_sha": "2980d6d375613746333015ddc831984044e1a807"
+    }
+  ],
+  "cell": {
+    "id": "splash_23",
+    "atlas_crop": [
+      960,
+      360,
+      160,
+      180
+    ],
+    "alpha_sha256": "4bfd0786cc2a16e7781876093d52201e87c6d9ba329bdca09e5498e7fdedd52c",
+    "bbox": [
+      60,
+      90,
+      108,
+      129
+    ],
+    "impact_pivot": [
+      84,
+      124
+    ],
+    "pivot_method": "Approximate visual centre of ripple in isolated cell, not a universal atlas pivot."
+  },
+  "metrics": {
+    "atlas_cells_scanned": 32,
+    "atlas_cells_with_internal_edge_support": 0,
+    "source_atlas_nontransparent": 21816,
+    "base_source_hash_matches": 6,
+    "native_canvas": [
+      1672,
+      941
+    ],
+    "local_png_outputs": 11,
+    "local_composites": 6,
+    "local_overlay_pngs": 4,
+    "source_cell_exports": 1,
+    "local_check_file_pass": 17,
+    "local_idat_saved_bytes": 225,
+    "anchor_cases": 8,
+    "placement_cases": 16,
+    "invalid_anchors_rejected": 4,
+    "valid_anchors_kept": 4,
+    "naive_cell_centre_delta": [
+      4,
+      34
+    ],
+    "naive_near_bottom_lost_alpha_support": 319,
+    "corrected_valid_support_loss": 0,
+    "new_done": 0,
+    "new_generations": 0,
+    "generations_rejected": 0,
+    "new_durable_candidate_png": 1,
+    "new_production_png": 0
+  },
+  "local_archive": {
+    "name": "DriveDeck-P0-splash-contact-QA.zip",
+    "bytes": 12709040,
+    "sha256": "d97be9bab9eb499021d601db7a3f6b1e92891f594a971f5c37f2e81f0d7057ed",
+    "remote": false
+  },
+  "local_full_report_sha256": "c58c0d8c2160a2b9e67501e775d7c06f3051563d7b53cb4285e44dc631d23680",
+  "method": "Two manually selected paving points and two invalid facade/sky points per actual rejected BASE, actual source-over with archived native terrain_far, terrain_near, architecture on diagnostic flat sky. Compare naive cell-centre placement without surface gate to approximate ripple pivot and manual gate. Material roles are NOT semantic DEPTH. Visual review: aligned contact; naive near-bottom splash clipped. Effect subtle at overview. First transfer failed length check, corrected and actual complete readback exact in Python hashlib.",
+  "limitations": [
+    "Not approved BASE, DEPTH, wet SURFACE or actual shared sky; full-colour composites local only.",
+    "Only cell 23 visual composition, not full atlas or animation; no APK.",
+    "Archive audit_assets.py check_file core and optimize_png_idat.py applied; full canonical audit unavailable.",
+    "No new art or DONE."
+  ],
+  "failure_key": "SPLASH_CONTACT_NEEDS_WET_SURFACE_AND_LOCAL_DEPTH",
+  "resume_condition": "Do not repeat this contact-pivot experiment on unchanged fixtures. Resume with approved wet-surface mask, local depth/occlusion, per-cell pivots and actual target scale. Existing PREVIEW failure key and native full-colour transport block remain."
+}
