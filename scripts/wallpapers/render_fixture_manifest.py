@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 from PIL import Image, ImageOps
+from fixture_contract_guard import validate, validate_sky
 
 DEFAULT_MANIFEST = "assets/wallpapers/fixtures/zyrardow-hiellego/render_manifest.json"
 
@@ -33,6 +34,7 @@ def compose(root: Path, manifest: dict) -> tuple[Image.Image, dict]:
         raise ValueError("Only explicitly non-production fixtures are supported")
     if manifest.get("schema_version") != "drivedeck.fixture.render.v1":
         raise ValueError("Unknown render manifest schema")
+    validate(manifest)
     canvas = manifest["canvas"]
     width, height = canvas["width"], canvas["height"]
     if not all(isinstance(x, int) and not isinstance(x, bool) and x > 0 for x in (width, height)):
@@ -74,6 +76,8 @@ def compose(root: Path, manifest: dict) -> tuple[Image.Image, dict]:
                                       centering=(0.5, 0.5))
             else:
                 raise ValueError(f"Unsupported transform: {layer['transform']}")
+        if layer["role"] == "sky":
+            validate_sky(sprite)
         dst.alpha_composite(sprite)
         results.append({"z": layer["z"], "role": layer["role"], "path": relative,
                         "sha256": digest, "bytes": len(raw), "size": layer["source_size"],
