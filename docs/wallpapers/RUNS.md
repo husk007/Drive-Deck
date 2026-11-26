@@ -821,3 +821,8 @@ P0 lunar alpha: 905933 core pixels alpha 248–254 -> 255, 71 detached pixels re
 ## 2026-11-26T01:02:00Z — regional disposition reconciliation
 
 P0 metadata-only regional disposition: Tatry artificial light inventory corrected (absent in selected reference; no waiver); Tatry, Bieszczady and Roztocze candidate manifests REVIEW -> REWORK, explicit no runtime, three scene-specific failure keys and resume conditions. Four metadata files hashed locally with Python hashlib and exact Git blob readback; existing master/layer bytes and evidence unchanged. No new visual review, PNG, composition, generation, full audit or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. [Report](audit/2026-11-26/p0-regional-disposition-reconciliation.json). Lease released; schedule unchanged.
+
+
+## 2026-11-26T01:59:00Z — wallpapers-20261126T0155Z-png-contract-gate
+
+P0 native PNG encoding gate: 6/6 exact archived native source SHA-256 matches and explicit RGBA8/sRGB; previous Pillow compositor accepted 6/6 incompatible encoded inputs (RGBA16, conflicting gamma/chromaticity), new rejects 6/6 and labels 2 untagged inputs unverified. Two native fixture composites with explicit sRGB and exactly unchanged RGBA, 8/8 archived check_file passes, lossless IDAT unchanged; 3 unit methods PASS and 20/20 earlier guard cases still rejected. 3 scripts exact UTF-8 remote readback. No full native PNG publication, art, approved BASE, device or animation, new DONE 0. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, full scene QA 0/49, shared 13/22 DONE. Preserve failure keys; no repeat without changed inputs. Lease released; schedule unchanged. [Report](audit/2026-11-26/p0-native-png-encoding-gate.json).
