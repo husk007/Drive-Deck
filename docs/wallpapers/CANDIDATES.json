@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-25T23:09:00Z",
+  "updated_on": "2026-11-26T00:06:00Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -5164,6 +5164,67 @@
           "remote_verified": false
         }
       ]
+    },
+    {
+      "id": "wallpapers-20261126T0003Z-fixture-contract-enforcement",
+      "kind": "offline_fixture_manifest_enforcement",
+      "phase": "P0",
+      "task_ids": [
+        "zyrardow-kosciol:BASE",
+        "warszawa-pkin:BASE"
+      ],
+      "source_commit": "3fe5cd4dd38fce6a3f652f3945b584d9a607b7f2",
+      "script_commit": "c0261148911a61ea548d6585c7859eaf983d5a3d",
+      "report": "docs/wallpapers/audit/2026-11-26/p0-fixture-contract-enforcement.md",
+      "created_at": "2026-11-26T00:06:00Z",
+      "production_ready": false,
+      "runtime_files": [],
+      "native_canvas": [
+        1672,
+        941
+      ],
+      "source_hash_matches": 6,
+      "actual_native_composites": 2,
+      "exact_rgba_old_new_and_direct": 2,
+      "old_invalid_cases_accepted": 20,
+      "new_invalid_cases_rejected": 20,
+      "synthetic_sky_alpha_cases": 3,
+      "local_check_file_pass": 8,
+      "local_idat_saved_bytes": 0,
+      "full_audit_executed": false,
+      "shared_sky_tested": false,
+      "app_integration": false,
+      "animation_tested": false,
+      "full_remote_native_outputs_verified": false,
+      "new_art": 0,
+      "new_done": 0,
+      "generations_used": 0,
+      "generations_rejected": 0,
+      "local_archive": "DriveDeck-P0-fixture-contract-enforcement-QA.zip",
+      "local_archive_bytes": 6440990,
+      "local_archive_sha256": "515c708202e83290525ea4d96a9a9a894bfd60110306e1bde5d8685275019098",
+      "local_report_sha256": "ca24916da682d7a5889ee98c8df3e28efe89b0f67991e8df29cc26ac7cb3af8e",
+      "scripts": [
+        {
+          "path": "scripts/wallpapers/fixture_contract_guard.py",
+          "bytes": 2052,
+          "sha256": "88bf6300f2a1206139ccb777a2976cc3f33c6b74672fd3c8f9f07edd5e648864"
+        },
+        {
+          "path": "scripts/wallpapers/render_fixture_manifest.py",
+          "bytes": 5665,
+          "sha256": "d6e70fdde3d7844cb2c5ea3cab41d5bc353f1f94a6913e9d9c87f87f01eb419a"
+        },
+        {
+          "path": "scripts/wallpapers/test_fixture_contract_guard.py",
+          "bytes": 3658,
+          "sha256": "e169561d66a6b00e2bc3d988906916275a9b8789e15385a22d4addfead4d609c"
+        }
+      ],
+      "script_exact_remote_readback": true,
+      "resume_condition": "Do not repeat manifest mutations with unchanged compositor. Resume artistic BASE only after reference-consistent masters and authorized full native binary persistence; actual Hiellego sky replay and device QA still unexecuted.",
+      "qa_status": "REWORK_SOURCE_BASE",
+      "candidate_only": true
     }
   ]
 }
