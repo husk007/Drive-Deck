@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-26T23:59:00Z",
+  "updated_on": "2026-11-27T01:04:00Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -5859,6 +5859,92 @@
         "zyrardow-kosciol:BASE": "REWORK: master v1 remains clipped at top (40 nonzero pixels) and unapproved forecourt geometry; v2 has no transparent pixels and embedded sky/foliage. Exact opacity repair is now reproducible using repository sources; no new corrected geometry and no new roots/crowns. Full independent readback of two large masters remains unavailable via connector."
       },
       "new_done": 0
+    },
+    {
+      "id": "wallpapers-20261127T0102Z-recovered-weather-qa-runner",
+      "run_id": "wallpapers-20261127T0102Z-recovered-weather-qa-runner",
+      "phase": "P0",
+      "task_ids": [
+        "shared:PREVIEW"
+      ],
+      "scene_ids": [
+        "zyrardow-hiellego"
+      ],
+      "kind": "native_checkout_fixture_runner_attempt",
+      "source_commit": "d8c66a2fb38b202f4e9d559eda81d51b68613ba7",
+      "lease_commit": "d35670149ea7f3e40e120b8484b64b30c4e6ad0a",
+      "tool_commit": "fd2bd4c3fdd24bc4bf4e63221c3e943fc339253d",
+      "created_at": "2026-11-27T01:04:00Z",
+      "status": "BLOCKED",
+      "candidate_only": true,
+      "production_ready": false,
+      "runtime_files": [],
+      "report": "docs/wallpapers/audit/2026-11-27/p0-recovered-weather-qa-runner.json",
+      "script": {
+        "path": "scripts/wallpapers/build_recovered_weather_qa.py",
+        "sha256_local_hashlib": "d35c0f12b0845f794937ef4bfa8691bb3b5cb39fd0bd99e922b39ac48651874a",
+        "git_blob_sha": "f7d860084f46c876bbb07b0a9b038af2be08fa22",
+        "remote_text_readback": true,
+        "local_compile": "PASS",
+        "synthetic_assertions_pass": 10,
+        "synthetic_cases": [
+          "exact eight expected manifest paths",
+          "duplicate/missing/unknown/invalid hash rejected",
+          "rear effect behind opaque architecture, front effect changes it, rear effect visible in open pixel",
+          "mismatched canvas or RGB effect rejected"
+        ],
+        "synthetic_tests_are_not_material_qa": true
+      },
+      "workflow": {
+        "path": ".github/workflows/recovered-weather-native-qa.yml",
+        "git_blob_sha": "fe2fcbb1d5dfba8386abaf9cd854c7328e52f609",
+        "remote_text_readback": true,
+        "run_id": 45920293970,
+        "job_id": 140249145107,
+        "url": "https://github.com/husk007/AA-launcher-/actions/runs/45920293970",
+        "status": "completed",
+        "conclusion": "failure",
+        "recorded_steps": 0,
+        "artifacts": 0,
+        "logs": "404 BlobNotFound; cause unverified",
+        "runner_permissions": "contents:read; no commit or runtime deployment"
+      },
+      "planned_not_executed": {
+        "recovered_png_source_count": 8,
+        "registered_base_layers": 3,
+        "base_reference_master_count": 1,
+        "canonical_sky_count": 2,
+        "baseline_composites": 2,
+        "weather_composites": 8,
+        "contact_sheets": 1,
+        "checks": "hashlib source verification, audit_assets.check_file, optimize_png_idat and output hash readback"
+      },
+      "observed": {
+        "new_png": 0,
+        "new_composites": 0,
+        "new_done": 0,
+        "new_generations": 0,
+        "generations_rejected": 0,
+        "actual_audit_executed": false,
+        "actual_optimizer_executed": false,
+        "full_binary_readback": false,
+        "app_integration": false,
+        "animation_tested": false
+      },
+      "failure_key": "NATIVE_QA_RUNNER_NO_EXECUTION_EVIDENCE",
+      "resume_condition": "Do not rerun this unchanged workflow or duplicate the connector binary attempt until a runner executes steps with readable logs/artifact or an authorized complete checkout is available. Reuse the new exporter and existing verified source files. Keep shared:PREVIEW REVIEW (existing partial evidence); no acceptance before approved BASE and local DEPTH plus repaired shared sources. Hiellego geometry, local planter occlusion and root anchors remain independent REWORK; no new crowns.",
+      "prior_failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
+      "counts": {
+        "DONE": 62,
+        "REVIEW": 1,
+        "REWORK": 27,
+        "TODO": 520,
+        "N_A": 0,
+        "accepted_base": 0,
+        "full_scene_qa": 0,
+        "ref_done": 49,
+        "shared_done": 13
+      }
     }
   ],
   "last_regional_disposition_reconciliation": {
