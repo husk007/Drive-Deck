@@ -401,6 +401,8 @@ W P0 wybrano trzy niezależne zadania z gotowymi zależnościami, bez ponownego 
 
 **Kontrola 2026-11-27T01:04:00Z — P0:** P0: added a read-only native-checkout QA exporter and workflow for the 8 recovered candidates, real registered Hiellego BASE and canonical day/night skies. Local compile and 10/10 synthetic assertions PASS; workflow run 45920293970 completed failure, 0 recorded steps, 0 artifacts, logs 404 BlobNotFound. Thus no actual PNG/composite/hash readback or DONE; shared PREVIEW stays REVIEW; no new generation, APK/animation or production approval. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. No unchanged runner retry; resume on working authorized checkout or runner evidence. Lease released; schedule unchanged. [Raport](wallpapers/audit/2026-11-27/p0-recovered-weather-qa-runner.json).
 
+**Kontrola 2026-11-27T02:08:00Z — P0:** P0 native Termux handoff: published separate authorized checkout wrapper, 10/10 local synthetic/ mocked tests PASS, script full text readback exact and local hashlib SHA-256. Native execution still pending; no new PNG/composites/DONE, no full material audit or animation/APK. Wrapper uses existing exporter, candidate-only branch and exact remote byte/SHA-256 checks before opening PR; no main writes from phone. No unchanged Actions retry. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. [Raport](wallpapers/audit/2026-11-27/p0-native-termux-handoff.json).
+
 <!-- PROGRESS:END -->
 
 ### 2026-11-23T00:01 — P0: cztery materiały atmosferyczne, dwa nowe kompozyty QA
