@@ -8,6 +8,7 @@ from PIL import Image, ImageChops, ImageOps, ImageDraw
 from audit_assets import check_file
 from optimize_png_idat import optimize
 from verify_base_layers import compose_verified_base, LAYERS
+from validate_native_preview_receipt import validate_native_receipt
 
 PREFIX = 'assets/wallpapers/candidates/recovered-qa-2026-11-27/'
 OUT = 'assets/wallpapers/candidates/recovered-weather-hiellego-qa/previews'
@@ -129,6 +130,7 @@ def run(root):
               'base': base_info, 'sources': sources, 'outputs': outputs, 'contact_sheet': sheet_info,
               'method': 'Native registered BASE; actual canonical skies fitted to canvas; unresampled recovered weather; far fog behind architecture/near terrain, other effects in front. Material order only, not local semantic depth or scene lighting.',
               'generations': 0, 'new_done': 0, 'app_integration': False, 'animation_tested': False}
+    report['independent_receipt_gate'] = validate_native_receipt(root, report)
     (out / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'sources': len(sources), 'outputs': len(outputs), 'report': str(out / 'report.json'), 'production_ready': False}))
     return report
