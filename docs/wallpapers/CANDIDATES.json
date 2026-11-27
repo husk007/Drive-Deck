@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-27T03:00:00Z",
+  "updated_on": "2026-11-27T05:08:00Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -6197,6 +6197,155 @@
       "animation_tested": false,
       "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
       "resume_condition": "Do not repeat unchanged RGB or alpha variants. Resume on approved BASE and documented local DEPTH, actual display viewport and consistent fine/heavy day contrast; source transport for imported originals resolved. Use authorized native checkout for actual full candidate bytes; Termux run remains pending (no open PR at source HEAD). Continue independent P0 work."
+    },
+    {
+      "id": "wallpapers-20261127T0501Z-native-handoff-integrity",
+      "created_at": "2026-11-27T05:08:00Z",
+      "phase": "P0",
+      "task_ids": [
+        "shared:PREVIEW"
+      ],
+      "source_commit": "86dbd98313a61e627372fe33a2131720799da78b",
+      "lease_commit": "c5e76912538880b475e6aad7fbb9d48a8b285097",
+      "code_commit": "df473b9eaedb0394d2c431324d947baf663ba90e",
+      "kind": "independent_native_preview_receipt_gate",
+      "candidate_only": true,
+      "production_ready": false,
+      "qa_status": "REVIEW",
+      "report": "docs/wallpapers/audit/2026-11-27/p0-native-handoff-integrity.json",
+      "gate": {
+        "path": "scripts/wallpapers/validate_native_preview_receipt.py",
+        "bytes": 5594,
+        "sha256": "781f0d997fea7225f63ecd0bedf6dd6326ebe383101d947d5a18bf7ef90d2225",
+        "git_blob_sha": "8f55bd263ccd133e7d09d7cfa9a396f1da8af8e7",
+        "full_utf8_remote_readback_equal": true,
+        "integrated_into": "scripts/wallpapers/build_recovered_weather_qa.py"
+      },
+      "source_archive": {
+        "name": "DriveDeck-P0-fine-rain-contrast-QA.zip",
+        "bytes": 59843322,
+        "sha256": "cbec3b401463418f5ec301a35b34c3f382120b5affdf231b1a5623e1345bf678",
+        "embedded_report_sha256": "9f55e4b48d3084348d3f5a8825ca06f0cdc13b437a3aeed0dc3b0680c378f702",
+        "verified_with": "Python hashlib; matched previous pinned repository report"
+      },
+      "archive_checks": {
+        "native_composites": 36,
+        "bytes": 58560832,
+        "canvas": [
+          1672,
+          941
+        ],
+        "png_decode_and_opaque_rgba": 36,
+        "hash_size_matches": 36,
+        "audit_assets_archived_core_pass": 36,
+        "independent_native_delta_ge3_numpy_matches": 36,
+        "delta_range": [
+          0,
+          109932
+        ],
+        "zero_delta_baselines": 4,
+        "scope": "Existing actual rejected church/PKiN fixture composites; not Hiellego and not a new render.",
+        "receipt_sha256": "2e846a2138dec3f94b313c9f0209ed8ea9eafe2a0447edbd6174dab0a0696e52",
+        "native_delta_ge3_order": [
+          "baseline",
+          "behind-original",
+          "behind-tint-mid",
+          "behind-tint-dark",
+          "behind-heavy",
+          "front-original",
+          "front-tint-mid",
+          "front-tint-dark",
+          "front-heavy"
+        ],
+        "native_delta_ge3": {
+          "church_day": [
+            0,
+            1762,
+            14799,
+            19410,
+            9243,
+            19569,
+            27111,
+            31401,
+            54468
+          ],
+          "church_night": [
+            0,
+            23358,
+            17769,
+            11459,
+            64910,
+            41112,
+            30114,
+            23467,
+            109932
+          ],
+          "pkin_day": [
+            0,
+            1815,
+            15504,
+            20238,
+            9833,
+            17217,
+            25304,
+            30929,
+            49341
+          ],
+          "pkin_night": [
+            0,
+            24215,
+            18542,
+            12051,
+            67893,
+            39560,
+            28334,
+            22725,
+            107249
+          ]
+        }
+      },
+      "regression": {
+        "archive_negative_cases_rejected": [
+          "wrong_hash",
+          "wrong_size",
+          "wrong_declared_width",
+          "wrong_canvas",
+          "path_traversal",
+          "hash_consistent_miniature",
+          "hash_consistent_nonopaque"
+        ],
+        "integration_fixture": {
+          "synthetic_source_registry": true,
+          "actual_archived_pkin_preview_pixels": true,
+          "source_receipts": 14,
+          "composites": 10,
+          "metric_matches": 10,
+          "contact_panel_matches": 10,
+          "negative_cases_rejected": [
+            "duplicate_source",
+            "source_hash",
+            "wrong_master",
+            "wrong_canvas",
+            "wrong_metric",
+            "wrong_effect",
+            "hash_consistent_wrong_panel"
+          ],
+          "receipt_sha256": "bb8721923b4f491cc0a3e22f25ab93296bb4d2bddee6d080b4d29a8adf73144d",
+          "scope": "Structural gate test only. Inputs intentionally synthetic and outputs relabeled archived PKiN fixture, not evidence for Hiellego/weather composition."
+        }
+      },
+      "new_png": 0,
+      "new_composites": 0,
+      "full_repo_audit": false,
+      "full_native_hiellego_execution": false,
+      "full_remote_native_png_readback": false,
+      "app_integration": false,
+      "animation_tested": false,
+      "generations_used": 0,
+      "generations_rejected": 0,
+      "new_done": 0,
+      "failure_key": "NATIVE_QA_RUNNER_NO_EXECUTION_EVIDENCE",
+      "resume_condition": "Next actual authorized checkout execution must pass the new receipt gate. Do not repeat identical weather tint, receipt regression, or runner setup. Hiellego approved geometry and semantic local DEPTH remain missing. No open native QA PR at source HEAD."
     }
   ],
   "last_regional_disposition_reconciliation": {
