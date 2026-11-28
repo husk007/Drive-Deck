@@ -193,8 +193,10 @@ class ProjectionService : Service() {
 }
 
 /**
- * Invisible 1x1 overlay with FLAG_KEEP_SCREEN_ON: while the car shows the mirrored phone, the
- * phone screen must not time out and lock. Needs "display over other apps". The transparent
+ * Invisible 1x1 overlay, present only while the phone screen is shown in the car: it keeps the
+ * screen on (FLAG_KEEP_SCREEN_ON, no timeout or lock) and asks for landscape orientation (either
+ * way up, also with auto-rotate off), so the mirror fills the wide car screen. Removing it gives
+ * the phone back its normal sleep and rotation. Needs "display over other apps". The transparent
  * pixel sits in the camera cut-out (the screen shows nothing there) and follows it when the
  * phone rotates; without a cut-out it goes to the top-left corner.
  */
@@ -215,6 +217,8 @@ object KeepAwakeOverlay {
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = android.view.Gravity.TOP or android.view.Gravity.START
+            // Overlay windows may request an orientation; the system applies it while shown.
+            screenOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             // Allowed to sit inside the cut-out area itself.
             if (Build.VERSION.SDK_INT >= 30) {
                 layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
