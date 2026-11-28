@@ -19,6 +19,14 @@ class WallpaperEnvironmentTest {
         assertEquals(SkyCondition.RAIN, WallpaperEnvironmentResolver.fromWmoCode(63))
         assertEquals(SkyCondition.SNOW, WallpaperEnvironmentResolver.fromWmoCode(75))
         assertEquals(SkyCondition.STORM, WallpaperEnvironmentResolver.fromWmoCode(95))
+        assertEquals(SkyCondition.DRIZZLE, WallpaperEnvironmentResolver.fromWmoCode(53))
+        assertEquals(SkyCondition.CLOUDY, WallpaperEnvironmentResolver.fromWmoCode(3))
+    }
+
+    @Test fun missingOrUnknownWeatherIsNeverClear() {
+        assertEquals(SkyCondition.UNKNOWN, WallpaperEnvironmentResolver.fromWmoCode(null))
+        assertEquals(SkyCondition.UNKNOWN, WallpaperEnvironmentResolver.fromWmoCode(42))
+        assertEquals(SkyCondition.UNKNOWN, WallpaperEnvironmentResolver.resolve(Instant.EPOCH, ZoneId.of("UTC"), null).sky)
     }
 
     @Test fun moonIlluminationIsBounded() {

@@ -31,6 +31,11 @@ Dodatkowo po połączeniu z autem warto sprawdzić: rzeczywiste wymiary okna,
 obecność systemowego paska Android Auto, możliwość obsługi dotykiem,
 odległość przycisków od krawędzi, widoczność w dzień/noc i orientację.
 
+**Od 28.11.2026:** DriveDeck jest aplikacją Android Auto (Car App Library). Rzeczywisty
+rozmiar i DPI ekranu Corolli zapisze się w logcat jako **DriveDeck/CarViewport** po otwarciu
+DriveDeck w Android Auto (`adb logcat -s DriveDeck/CarViewport`). Pulpit w aucie rysowany jest
+w tym rozmiarze, a tekst mieści się w obszarze stabilnym podanym przez hosta.
+
 **Ważne:** AA Anything to nieoficjalna metoda projekcji. Ani projekt, ani
 przechodzące testy jednostkowe nie potwierdzają zgodności z fabryczną Corollą.
 Test wyłącznie podczas postoju.
