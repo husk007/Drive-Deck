@@ -58,16 +58,29 @@ SCENES: dict[str, dict] = {
 # Landscapes without genuinely violet objects: foliage gaps get the stronger key removal.
 NATURAL = {"BALTIC", "KASZUBY", "MASURIA", "JURA", "TATRY", "BIESZCZADY", "ROZTOCZE"}
 
-# Żyrardów, Hiellego: base v7 + corrected trunks + seasonal crowns (winter = bare trunks).
+# Żyrardów, Hiellego: base v7 + trees planted in every concrete planter of the left row.
+# Planter openings measured on the v7 base (1672x941): centre of the soil opening and the outer
+# width of the planter, nearest first. Width shrinks with distance, so it sets the tree scale.
 HIELLEGO_BASE = [f"scenes/zyrardow-hiellego/{n}" for n in CITY_LAYERS]
-HIELLEGO_SEASONS = {}
-for season in ("spring", "summer", "autumn", "winter"):
-    crowns = season != "winter"
-    HIELLEGO_SEASONS[season] = HIELLEGO_BASE + [f"{FB}/zyrardow-hiellego/trunks_back.png"] + (
-        [f"{FB}/zyrardow-hiellego/crowns_{season}_back.png"] if crowns else []
-    ) + [f"{FB}/zyrardow-hiellego/trunks_front.png"] + (
-        [f"{FB}/zyrardow-hiellego/crowns_{season}_front.png"] if crowns else []
-    )
+HIELLEGO_PLANTERS = [  # (centre x, centre y, outer width)
+    (150, 876, 300),
+    (333, 750, 190),
+    (380, 718, 125),
+    (404, 707, 90),
+    (416, 698, 70),
+    (427, 691, 57),
+    (436, 685, 47),
+    (443, 680, 39),
+    (450, 675, 33),
+]
+# Tree height (trunk root to crown top) as a multiple of the planter width.
+TREE_HEIGHT_PER_PLANTER_WIDTH = 0.8
+# Two drawn tree designs with their root anchors (vegetation_anchors.json).
+HIELLEGO_TREES = [
+    {"trunk": f"{FB}/zyrardow-hiellego/trunks_front.png", "crown": f"{FB}/zyrardow-hiellego/crowns_{{season}}_front.png", "root": (240, 873)},
+    {"trunk": f"{FB}/zyrardow-hiellego/trunks_back.png", "crown": f"{FB}/zyrardow-hiellego/crowns_{{season}}_back.png", "root": (350, 747)},
+]
+SEASONS = ("spring", "summer", "autumn", "winter")
 
 SKIES = {phase: f"shared/sky_{phase}.png" for phase in ("dawn", "day", "dusk", "night")}
 # Celestial textures: neutral full lunar disc (phase is drawn by the app) and its soft halo.
@@ -201,6 +214,55 @@ def status_of(rel_dir: str) -> str:
     return "UNKNOWN"
 
 
+def tree_sprite(design: dict, season: str, crop_box=None) -> tuple[Image.Image, list[dict], tuple[int, int, int, int]]:
+    """Trunk + (seasonal) crown of one drawn tree, cropped to the summer silhouette."""
+    trunk, trunk_info = load_layer(design["trunk"])
+    layer = trunk.copy()
+    sources = [trunk_info]
+    if season != "winter":
+        crown, crown_info = load_layer(design["crown"].format(season=season))
+        layer.alpha_composite(crown)
+        sources.append(crown_info)
+    if crop_box is None:
+        summer = trunk.copy()
+        summer.alpha_composite(load_layer(design["crown"].format(season="summer"))[0])
+        crop_box = summer.getbbox()
+    return layer.crop(crop_box), sources, crop_box
+
+
+def plant_hiellego(season: str) -> tuple[Image.Image, list[dict]]:
+    """Plants one tree in the middle of every planter opening, scaled by perspective.
+
+    Height = TREE_HEIGHT_PER_PLANTER_WIDTH x planter width, measured on the summer silhouette so
+    every season has the same tree size; the two designs alternate and every other tree is
+    mirrored. Drawn from the farthest planter to the nearest, so nearer crowns overlap.
+    """
+    layer = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
+    sources: dict[str, dict] = {}
+    sprites = []
+    for design in HIELLEGO_TREES:
+        sprite, src, box = tree_sprite(design, season)
+        for item in src:
+            sources[item["path"]] = item
+        root_in_sprite = (design["root"][0] - box[0], design["root"][1] - box[1])
+        sprites.append((sprite, root_in_sprite))
+    for index in reversed(range(len(HIELLEGO_PLANTERS))):
+        cx, cy, width = HIELLEGO_PLANTERS[index]
+        sprite, (rx, ry) = sprites[index % 2]
+        mirrored = index % 4 in (2, 3)
+        if mirrored:
+            sprite = sprite.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            rx = sprite.width - 1 - rx
+        scale = TREE_HEIGHT_PER_PLANTER_WIDTH * width / ry  # ry = root depth below the crown top
+        w = max(1, round(sprite.width * scale))
+        h = max(1, round(sprite.height * scale))
+        resized = sprite.resize((w, h), Image.LANCZOS)
+        left = round(cx - rx * scale)
+        top = round(cy - ry * scale)
+        layer.alpha_composite(resized, (max(left, 0), max(top, 0)), (max(-left, 0), max(-top, 0)))
+    return layer, list(sources.values())
+
+
 def build() -> tuple[dict, dict[str, bytes]]:
     files: dict[str, bytes] = {}
     index = {
@@ -245,8 +307,18 @@ def build() -> tuple[dict, dict[str, bytes]]:
         index["scenes"][scene_id] = {"default": entry}
 
     hiellego = {}
-    for season, layers in HIELLEGO_SEASONS.items():
-        hiellego[season] = add("ZYRARDOW", f"zyrardow_{season}", layers, status_of("scenes/zyrardow-hiellego"))
+    base, base_sources, base_report = composite(HIELLEGO_BASE)
+    for season in SEASONS:
+        trees, tree_sources = plant_hiellego(season)
+        im = base.copy()
+        im.alpha_composite(trees)
+        data = encode(im, WEBP_FOREGROUND)
+        name = f"scenes/zyrardow_{season}.webp"
+        files[name] = data
+        hiellego[season] = {"file": name, "sha256": sha256(data), "bytes": len(data), "top": groundline_top(im),
+                            "source_status": status_of("scenes/zyrardow-hiellego"),
+                            "sources": base_sources + tree_sources, "despill": base_report,
+                            "planting": {"planters": len(HIELLEGO_PLANTERS), "height_per_width": TREE_HEIGHT_PER_PLANTER_WIDTH}}
     index["scenes"]["ZYRARDOW"] = {"default": hiellego["summer"], **hiellego}
     return index, files
 

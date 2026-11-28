@@ -34,6 +34,8 @@ import org.opencarproject.launcher.presentation.background.SceneArtRepository
 import org.opencarproject.launcher.presentation.background.WallpaperEngine
 import org.opencarproject.launcher.presentation.background.WallpaperFrame
 import org.opencarproject.launcher.presentation.background.drawWallpaper
+import org.opencarproject.launcher.data.source.LauncherNotificationListener
+import org.opencarproject.launcher.data.source.MediaSessionSource
 import org.opencarproject.launcher.shizuku.IDriveDeckShell
 import org.opencarproject.launcher.shizuku.ShellResult
 import org.opencarproject.launcher.shizuku.ShizukuBridge
@@ -44,7 +46,9 @@ import kotlin.math.roundToInt
 
 /**
  * Draws DriveDeck on the Android Auto surface: the same wallpaper as the phone (same engine and
- * painter), the clock, date, weather with its freshness and the scene name. Static, redrawn when
+ * painter), the notification bar, the clock, date, weather with its freshness and the scene
+ * name, the navigation card (Maps/Waze guidance) and the next notifications. Media controls are
+ * left to Android Auto's own rail. Static, redrawn when
  * the minute or the state changes. While a phone app is shown ([startMirror]) the surface belongs
  * to a Shizuku virtual display and taps are forwarded to it.
  */
@@ -67,17 +71,32 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     private var pendingScrollY = 0f
     private var scrollJob: Job? = null
 
+    private var panels = CarPanels.EMPTY
+    private var targets = CarHitTargets()
+
     val currentSettings: DriveDeckSettings get() = settings
+    val currentPanels: CarPanels get() = panels
     val isMirroring: Boolean get() = mirrorDisplay >= 0
+
+    /** Set by the dashboard screen: open the notification list / refresh its action strip. */
+    var onOpenNotifications: (() -> Unit)? = null
+    var onPlaybackChanged: (() -> Unit)? = null
 
     fun start() {
         carContext.getCarService(AppManager::class.java).setSurfaceCallback(this)
+        // The launcher's own sources: media session (via notification access) and notifications.
+        MediaSessionSource.start(carContext.applicationContext)
+        LauncherNotificationListener.ensureBound(carContext.applicationContext)
+        jobs += scope.launch { MediaSessionSource.nowPlaying.collect { updatePanels() } }
+        jobs += scope.launch { LauncherNotificationListener.notifications.collect { updatePanels() } }
+        jobs += scope.launch { LauncherNotificationListener.navigation.collect { updatePanels() } }
         jobs += scope.launch { prefs.flow.collect { settings = it; refresh() } }
         jobs += scope.launch { DriveDeckWeather.state.collect { refresh() } }
         jobs += scope.launch {
             while (isActive) {
                 withContext(Dispatchers.IO) { engine.updateLocation() }
                 DriveDeckWeather.refreshIfOld(carContext)
+                MediaSessionSource.resync()
                 refresh()
                 // Wake at the next minute so the clock is exact.
                 delay(60_000L - System.currentTimeMillis() % 60_000L + 50L)
@@ -88,7 +107,20 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     fun stop() {
         jobs.forEach { it.cancel() }
         jobs.clear()
+        MediaSessionSource.stop()
         if (isMirroring) releaseMirrorNow()
+    }
+
+    private fun updatePanels() {
+        val wasPlaying = panels.media?.playing
+        panels = CarPanels.snapshot(carContext)
+        if (panels.media?.playing != wasPlaying) onPlaybackChanged?.invoke()
+        render()
+    }
+
+    fun togglePlayback() {
+        val controls = MediaSessionSource.controller?.transportControls
+        if (panels.media?.playing == true) controls?.pause() else MediaSessionSource.play(carContext.applicationContext)
     }
 
     private suspend fun refresh() {
@@ -130,7 +162,17 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     }
 
     override fun onClick(x: Float, y: Float) {
-        if (!isMirroring) return
+        if (!isMirroring) {
+            // Dashboard: media buttons and the notifications card are tappable.
+            val controls = MediaSessionSource.controller?.transportControls
+            when {
+                targets.previous?.contains(x, y) == true -> controls?.skipToPrevious()
+                targets.playPause?.contains(x, y) == true -> togglePlayback()
+                targets.next?.contains(x, y) == true -> controls?.skipToNext()
+                targets.notices?.contains(x, y) == true -> onOpenNotifications?.invoke()
+            }
+            return
+        }
         shellAsync("input -d $mirrorDisplay tap ${x.roundToInt()} ${y.roundToInt()}")
     }
 
@@ -232,7 +274,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         val canvas = runCatching { surface.lockHardwareCanvas() }.getOrNull() ?: return
         try {
             val weather = DriveDeckWeather.state.value?.weather?.celsius
-            painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather)
+            targets = painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather, panels)
         } finally {
             runCatching { surface.unlockCanvasAndPost(canvas) }
         }
@@ -242,6 +284,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 /** Draws the car dashboard into any Android canvas (the car surface, or a bitmap in tests). */
 class CarDashboardPainter(private val context: android.content.Context) {
     private val drawScope = CanvasDrawScope()
+    private val panelPainter = CarPanelPainter(context)
 
     fun draw(
         canvas: android.graphics.Canvas,
@@ -252,7 +295,8 @@ class CarDashboardPainter(private val context: android.content.Context) {
         frame: WallpaperFrame,
         art: PreparedArt?,
         celsius: Double?,
-    ) {
+        panels: CarPanels = CarPanels.EMPTY,
+    ): CarHitTargets {
         val density = (dpi / 160f).coerceAtLeast(0.5f)
         val spec = ViewportRules.fromPixels(width, height, dpi)
         drawScope.draw(
@@ -270,7 +314,12 @@ class CarDashboardPainter(private val context: android.content.Context) {
             )
         }
         canvas.drawRect(0f, 0f, width * 0.55f, height.toFloat(), shade)
-        drawInfo(canvas, frame, stableArea ?: Rect(0, 0, width, height), density, celsius)
+        val area = stableArea ?: Rect(0, 0, width, height)
+        val targets = panelPainter.draw(canvas, area, panels)
+        // The clock column starts below the notification bar.
+        val below = Rect(area.left, area.top + panelPainter.barHeight(area).toInt(), area.right, area.bottom)
+        drawInfo(canvas, frame, below, density, celsius)
+        return targets
     }
 
     private val shadow = 0x99000000.toInt()
@@ -298,7 +347,9 @@ class CarDashboardPainter(private val context: android.content.Context) {
         val clock = now.format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm"))
         canvas.drawText(clock, left, y, clockPaint)
         y += unit * 0.09f
-        canvas.drawText(now.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)), left, y, textPaint)
+        val maxWidth = area.width() * 0.5f - unit * 0.1f
+        fun fit(text: String, paint: Paint) = android.text.TextUtils.ellipsize(text, android.text.TextPaint(paint), maxWidth, android.text.TextUtils.TruncateAt.END).toString()
+        canvas.drawText(fit(now.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)), textPaint), left, y, textPaint)
 
         val state = current.state
         y += unit * 0.085f
@@ -309,9 +360,9 @@ class CarDashboardPainter(private val context: android.content.Context) {
         } else {
             sky + " (" + freshness + ")"
         }
-        canvas.drawText(line, left, y, textPaint)
+        canvas.drawText(fit(line, textPaint), left, y, textPaint)
         y += unit * 0.075f
-        canvas.drawText(SceneNames.of(state.scene.id), left, y, textPaint)
+        canvas.drawText(fit(SceneNames.of(state.scene.id), textPaint), left, y, textPaint)
         if (state.isDemo) {
             y += unit * 0.075f
             canvas.drawText(context.getString(R.string.drivedeck_demo_badge), left, y, badgePaint)

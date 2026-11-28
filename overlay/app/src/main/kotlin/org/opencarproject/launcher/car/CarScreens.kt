@@ -10,6 +10,8 @@ import androidx.car.app.model.CarIcon
 import androidx.car.app.model.GridItem
 import androidx.car.app.model.GridTemplate
 import androidx.car.app.model.ItemList
+import androidx.car.app.model.ListTemplate
+import androidx.car.app.model.Row
 import androidx.car.app.model.MessageTemplate
 import androidx.car.app.model.Template
 import androidx.car.app.navigation.model.NavigationTemplate
@@ -22,19 +24,60 @@ import org.opencarproject.launcher.R
 import org.opencarproject.launcher.shizuku.ShizukuBridge
 import org.opencarproject.launcher.shizuku.ShizukuStatus
 
+@Suppress("DEPRECATION")
 private fun CarContext.icon(res: Int): CarIcon = CarIcon.Builder(IconCompat.createWithResource(this, res)).build()
 
-/** Home on the car screen: wallpaper dashboard on the surface, the app list in the action strip. */
+/**
+ * Home on the car screen: wallpaper dashboard with the notification bar, clock, weather,
+ * navigation and notifications on the surface; Apps and Notifications in the host's action strip
+ * (they work even on hosts that do not forward taps on the surface; the host hides the strip
+ * after a few seconds and shows it again on a tap). Media controls are Android Auto's own.
+ */
 class DashboardScreen(carContext: CarContext, private val renderer: CarSurfaceRenderer) : Screen(carContext) {
+    init {
+        renderer.onOpenNotifications = { screenManager.push(NotificationsScreen(carContext, renderer)) }
+    }
+
     override fun onGetTemplate(): Template {
         val apps = Action.Builder()
             .setTitle(carContext.getString(R.string.drivedeck_car_apps))
             .setIcon(carContext.icon(R.drawable.drivedeck_ic_apps))
             .setOnClickListener { screenManager.push(AppsScreen(carContext, renderer)) }
             .build()
-        return NavigationTemplate.Builder()
-            .setActionStrip(ActionStrip.Builder().addAction(apps).build())
+        val notices = Action.Builder()
+            .setTitle(carContext.getString(R.string.notifications))
+            .setOnClickListener { screenManager.push(NotificationsScreen(carContext, renderer)) }
             .build()
+        return NavigationTemplate.Builder()
+            .setActionStrip(ActionStrip.Builder().addAction(apps).addAction(notices).build())
+            .build()
+    }
+}
+
+/** Latest notifications as a list (read-only: replying and opening stay on the phone or AA). */
+@Suppress("DEPRECATION")
+class NotificationsScreen(carContext: CarContext, private val renderer: CarSurfaceRenderer) : Screen(carContext) {
+    override fun onGetTemplate(): Template {
+        val panels = renderer.currentPanels
+        val title = carContext.getString(R.string.notifications)
+        if (!panels.noticeAccess || panels.notices.isEmpty()) {
+            val message = carContext.getString(if (!panels.noticeAccess) R.string.notifications_access_prompt else R.string.notifications_empty)
+            return MessageTemplate.Builder(message).setTitle(title).setHeaderAction(Action.BACK).build()
+        }
+        val limit = if (carContext.carAppApiLevel >= 2) {
+            runCatching {
+                carContext.getCarService(ConstraintManager::class.java).getContentLimit(ConstraintManager.CONTENT_LIMIT_TYPE_LIST)
+            }.getOrDefault(6)
+        } else {
+            6
+        }
+        val list = ItemList.Builder()
+        panels.notices.take(limit).forEach { n ->
+            val row = Row.Builder().setTitle(n.app + ": " + n.title.ifBlank { n.text })
+            if (n.title.isNotBlank() && n.text.isNotBlank()) row.addText(n.text)
+            list.addItem(row.build())
+        }
+        return ListTemplate.Builder().setTitle(title).setHeaderAction(Action.BACK).setSingleList(list.build()).build()
     }
 }
 

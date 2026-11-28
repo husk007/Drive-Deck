@@ -12,7 +12,7 @@ Podgląd pochodzi z Robolectric na JVM, a nie z telefonu. Ustawienia: [preview-s
 | Funkcja | Stan |
 | --- | --- |
 | **Aplikacja Android Auto** | Manifest deklaruje DriveDeck jako aplikację Android Auto: `com.google.android.gms.car.application` → `automotive_app_desc.xml` oraz usługę `CarAppService` w kategorii **NAVIGATION**. Tylko ta kategoria daje pełną powierzchnię do rysowania. Nie trzeba AA Anything. |
-| Ekran DriveDeck w aucie | Tapeta (ta sama co w telefonie), duży zegar, data, pogoda z jej stanem, nazwa miejsca, plakietka DEMO. Przycisk **Aplikacje** w pasku akcji |
+| Ekran DriveDeck w aucie | Tapeta (ta sama co w telefonie). U góry **belka powiadomień**: dzwonek z liczbą i najnowsze powiadomienie (dotknięcie otwiera listę). Po lewej duży zegar, data, pogoda z jej stanem i nazwa miejsca. Po prawej **karta nawigacji** (gdy Mapy Google lub Waze prowadzą) i kolejne powiadomienia. Przyciski **Aplikacje** i **Powiadomienia** w pasku akcji Android Auto (host chowa go po kilku sekundach, pokazuje po dotknięciu ekranu). Muzykę obsługuje dolny pasek Android Auto. Podgląd: [preview-car-panels.jpg](preview-car-panels.jpg) |
 | Aplikacje z telefonu w aucie | Wybierasz je w telefonie (Ustawienia → Android Auto → Aplikacje na ekranie auta). W aucie: siatka ikon. Po dotknięciu aplikacja uruchamia się na wirtualnym ekranie rysowanym w oknie Android Auto, przez **Shizuku**. Dotyk przekazywany jest jako tap; przewijanie działa w trybie przesuwania (ikona dłoni) |
 | Shizuku | Status i nadanie zgody, przycisk „Nadaj uprawnienia DriveDeck” (lokalizacja, stan telefonu, powiadomienia, dostęp do powiadomień, wyświetlanie nad aplikacjami, bez optymalizacji baterii) oraz opcjonalnie „Pokaż w Android Auto bez Nieznanych źródeł” |
 | **Tapety graficzne** | 18 scen z wygenerowanych warstw: Żyrardów (Hiellego w 4 porach roku, kościół), Warszawa, Kraków, Gdańsk, Gdynia, Wrocław, Poznań, Łódź, Katowice, Szczecin, Bałtyk, Kaszuby, Mazury, Jura, Tatry, Bieszczady, Roztocze. Niebo ma 4 wersje (świt, dzień, zmierzch, noc). Pogoda i pora dnia zmieniają oświetlenie sceny. Pozostałe miejsca mają krajobraz wektorowy. Przełącznik „Tapety graficzne” |
@@ -75,11 +75,12 @@ Jak to działa: Shizuku tworzy w procesie z prawami `adb shell` zaufany wirtualn
 | DD-M0-01 | Instalacja i start na telefonie | Brak crasha, pulpit i dock |
 | DD-ART-01 | Settings → Background → Krajobraz zależny od lokalizacji; scena ręczna „Kraków” | Malowane Sukiennice; diagnostyka: „Scena malowana” |
 | DD-ART-02 | Demo: pora dnia Noc, pogoda Deszcz, potem Mgła | Scena przyciemniona, deszcz lub mgła na obrazie, plakietka DEMO |
-| DD-ART-03 | Scena „Żyrardów – Hiellego”, pora roku Wiosna/Lato/Jesień/Zima | Inne korony drzew, zimą gołe pnie; budynki bez zmian |
+| DD-ART-03 | Scena „Żyrardów – Hiellego”, pora roku Wiosna/Lato/Jesień/Zima | Drzewo w każdej z 9 donic, pośrodku otworu, coraz mniejsze w głąb ulicy; inne korony w każdej porze roku, zimą gołe pnie; budynki bez zmian. Podgląd: [preview-hiellego-trees.jpg](preview-hiellego-trees.jpg) |
 | DD-ART-04 | Przełącznik „Tapety graficzne” wył. | Wraca krajobraz wektorowy |
 | DD-SC-01 | Scena „Automatycznie”, zgoda na lokalizację | Miasto/region z lokalizacji; jeśli ma grafikę, to malowana |
 | DD-AA-01 | Android Auto z „Nieznanymi źródłami” (lub B) | DriveDeck widoczny w menu aplikacji Android Auto |
-| DD-AA-02 | Otwórz DriveDeck w aucie | Tapeta, zegar, data, pogoda, nazwa miejsca; przyciski hosta po prawej nie zasłaniają tekstu |
+| DD-AA-02 | Otwórz DriveDeck w aucie | Belka powiadomień, zegar, data, pogoda, nazwa miejsca, karta nawigacji przy aktywnej trasie, lista powiadomień; nic nie nachodzi na siebie ani na pasek Android Auto |
+| DD-AA-08 | Dotknij belki powiadomień albo przycisku „Powiadomienia” | Lista ostatnich powiadomień w aucie (tylko odczyt); bez dostępu do powiadomień jawny komunikat |
 | DD-AA-03 | „Aplikacje” bez wybranych | Komunikat, jak wybrać aplikacje w telefonie |
 | DD-AA-04 | Wybrane aplikacje, Shizuku **wyłączone**, dotknij ikonę | Komunikat o Shizuku, brak crasha |
 | DD-AA-05 | Shizuku **gotowe**, dotknij np. Spotify | Spotify na ekranie auta, tap działa, „Wstecz” cofa w aplikacji, „Zamknij” wraca do siatki |
