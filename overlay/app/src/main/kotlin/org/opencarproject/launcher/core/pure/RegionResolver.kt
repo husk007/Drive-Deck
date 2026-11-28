@@ -15,6 +15,15 @@ object RegionResolver {
     val DEFAULT = RegionalScene("POLAND", LandscapeKind.FIELDS)
 
     private data class City(val id: String, val latitude: Double, val longitude: Double, val radiusKm: Double)
+
+    /** Landscape regions used outside city geofences (same IDs as [resolve] returns). */
+    val REGIONS: List<RegionalScene> = listOf(
+        RegionalScene("SOUTHERN_MOUNTAINS", LandscapeKind.MOUNTAINS),
+        RegionalScene("SUDETES", LandscapeKind.MOUNTAINS),
+        RegionalScene("BALTIC", LandscapeKind.SEA),
+        RegionalScene("MASURIA", LandscapeKind.LAKES),
+        RegionalScene("MAZOVIA", LandscapeKind.FIELDS),
+    )
     private val cities = listOf(
         City("ZYRARDOW", 52.0488, 20.4459, 10.0),
         City("WARSAW", 52.2297, 21.0122, 28.0),
@@ -46,6 +55,15 @@ object RegionResolver {
         City("ZIELONA_GORA", 51.9356, 15.5062, 12.0)
     )
 
+    /** Every scene the vector renderer can show, for manual selection: cities, regions, fallback. */
+    val ALL_SCENES: List<RegionalScene> by lazy {
+        cities.map { RegionalScene(it.id, LandscapeKind.CITY) } + REGIONS + DEFAULT
+    }
+
+    /** Scene for a manually chosen ID; `null` for an empty or unknown ID (then automatic wins). */
+    fun byId(id: String?): RegionalScene? =
+        id?.takeIf { it.isNotBlank() }?.let { wanted -> ALL_SCENES.firstOrNull { it.id == wanted } }
+
     fun resolve(latitude: Double?, longitude: Double?): RegionalScene {
         if (latitude == null || longitude == null ||
             !latitude.isFinite() || !longitude.isFinite() ||
@@ -56,19 +74,16 @@ object RegionResolver {
         }?.let { return RegionalScene(it.id, LandscapeKind.CITY) }
 
         return when {
-            latitude in 49.0..49.65 && longitude in 19.1..23.1 ->
-                RegionalScene("SOUTHERN_MOUNTAINS", LandscapeKind.MOUNTAINS)
-            latitude in 50.0..50.95 && longitude in 15.0..16.8 ->
-                RegionalScene("SUDETES", LandscapeKind.MOUNTAINS)
-            latitude >= 54.22 && longitude in 14.0..19.8 ->
-                RegionalScene("BALTIC", LandscapeKind.SEA)
-            latitude in 53.5..54.35 && longitude in 20.1..22.35 ->
-                RegionalScene("MASURIA", LandscapeKind.LAKES)
-            latitude in 51.5..53.25 && longitude in 19.5..22.1 ->
-                RegionalScene("MAZOVIA", LandscapeKind.FIELDS)
+            latitude in 49.0..49.65 && longitude in 19.1..23.1 -> region("SOUTHERN_MOUNTAINS")
+            latitude in 50.0..50.95 && longitude in 15.0..16.8 -> region("SUDETES")
+            latitude >= 54.22 && longitude in 14.0..19.8 -> region("BALTIC")
+            latitude in 53.5..54.35 && longitude in 20.1..22.35 -> region("MASURIA")
+            latitude in 51.5..53.25 && longitude in 19.5..22.1 -> region("MAZOVIA")
             else -> DEFAULT
         }
     }
+
+    private fun region(id: String): RegionalScene = REGIONS.first { it.id == id }
 
     private fun distanceKm(latA: Double, lonA: Double, latB: Double, lonB: Double): Double {
         val dLat = Math.toRadians(latB - latA)

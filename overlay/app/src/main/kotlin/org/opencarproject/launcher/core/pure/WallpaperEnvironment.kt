@@ -10,7 +10,11 @@ import kotlin.math.cos
 import kotlin.math.floor
 
 enum class Season { SPRING, SUMMER, AUTUMN, WINTER }
-enum class SkyCondition { CLEAR, CLOUDY, RAIN, SNOW, FOG, STORM }
+/**
+ * Sky state used by the wallpaper. [UNKNOWN] means "no usable observation" (no permission,
+ * no network, stale data, unsupported code) and must never be drawn as a sunny sky.
+ */
+enum class SkyCondition { CLEAR, PARTLY_CLOUDY, CLOUDY, FOG, DRIZZLE, RAIN, SNOW, STORM, UNKNOWN }
 enum class LunarPhase { NEW, WAXING_CRESCENT, FIRST_QUARTER, WAXING_GIBBOUS, FULL, WANING_GIBBOUS, LAST_QUARTER, WANING_CRESCENT }
 
 data class WallpaperEnvironment(
@@ -57,12 +61,14 @@ object WallpaperEnvironmentResolver {
 
     fun fromWmoCode(code: Int?): SkyCondition = when (code) {
         0, 1 -> SkyCondition.CLEAR
-        2, 3 -> SkyCondition.CLOUDY
+        2 -> SkyCondition.PARTLY_CLOUDY
+        3 -> SkyCondition.CLOUDY
         45, 48 -> SkyCondition.FOG
-        51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82 -> SkyCondition.RAIN
+        51, 53, 55, 56, 57 -> SkyCondition.DRIZZLE
+        61, 63, 65, 66, 67, 80, 81, 82 -> SkyCondition.RAIN
         71, 73, 75, 77, 85, 86 -> SkyCondition.SNOW
         95, 96, 99 -> SkyCondition.STORM
-        else -> SkyCondition.CLEAR // fallback only, not a claim about observed weather
+        else -> SkyCondition.UNKNOWN // missing or unsupported code is not a claim of clear sky
     }
 
     fun resolve(now: Instant, zone: ZoneId, wmoCode: Int?): WallpaperEnvironment {

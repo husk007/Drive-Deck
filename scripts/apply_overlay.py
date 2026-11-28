@@ -40,6 +40,28 @@ def apply(upstream: Path) -> None:
         "                    BackgroundStyle.GRADIENT to stringResource(R.string.background_gradient),\n"
         "                    BackgroundStyle.REGIONAL to stringResource(R.string.background_regional),\n",
     )
+    replace_once(
+        prefix / "presentation/settings/SettingsSheet.kt",
+        "            // Only applies to the gradient.\n",
+        "            // DriveDeck: scene choice, demo overrides and diagnostics for the regional wallpaper.\n"
+        "            AnimatedVisibility(settings.background == BackgroundStyle.REGIONAL) {\n"
+        "                DriveDeckSettingsSection()\n"
+        "            }\n"
+        "            // Only applies to the gradient.\n",
+    )
+    # Upstream releases are another app (different package and signature): never offer them.
+    replace_once(
+        prefix / "data/source/UpdateSource.kt",
+        "    suspend fun latest(): AppRelease? = withContext(Dispatchers.IO) {\n",
+        "    suspend fun latest(): AppRelease? = if (DRIVEDECK_NO_UPSTREAM_UPDATES) null else withContext(Dispatchers.IO) {\n",
+    )
+    replace_once(
+        prefix / "data/source/UpdateSource.kt",
+        "    const val ACTION_STATUS = ",
+        "    /** DriveDeck has no release channel yet; upstream APKs cannot update this package. */\n"
+        "    private const val DRIVEDECK_NO_UPSTREAM_UPDATES = true\n"
+        "    const val ACTION_STATUS = ",
+    )
     screen = prefix / "presentation/launcher/LauncherScreen.kt"
     replace_once(
         screen,

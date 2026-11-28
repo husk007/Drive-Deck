@@ -3,11 +3,12 @@ name: Build DriveDeck APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    # Every branch: a pushed overlay change always gets a tested APK to install.
     paths:
       - ".github/workflows/build-drivedeck.yml"
       - "overlay/**"
-      - "scripts/**"
+      - "scripts/apply_overlay.py"
+      - "scripts/build_apk.sh"
 
 permissions:
   contents: read
@@ -51,10 +52,32 @@ jobs:
           chmod +x ./gradlew
           ./gradlew testDebugUnitTest assembleDebug --no-daemon --stacktrace
 
+      - name: Name the APK and record its SHA-256
+        run: |
+          mkdir -p dist
+          cp upstream/app/build/outputs/apk/debug/app-debug.apk dist/drivedeck-debug.apk
+          (cd dist && sha256sum drivedeck-debug.apk | tee drivedeck-debug.apk.sha256)
+          {
+            echo "### DriveDeck debug APK"
+            echo "Upstream: maldos23/open-car-project@8551c3406f597ed87b4b93517a564bfa59bb7aad"
+            echo '```'
+            cat dist/drivedeck-debug.apk.sha256
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drivedeck-unit-test-reports
+          path: upstream/app/build/reports/tests/testDebugUnitTest
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload experimental debug APK
         uses: actions/upload-artifact@v4
         with:
           name: drivedeck-debug-apk
-          path: upstream/app/build/outputs/apk/debug/app-debug.apk
+          path: dist/
           if-no-files-found: error
           retention-days: 21

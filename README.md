@@ -2,6 +2,11 @@
 
 Prywatny projekt eksperymentalnego pulpitu samochodowego na Androida dla testów z Android Auto w Toyocie Corolli E210 (2019).
 
+## Uruchom i przetestuj
+
+- [Instalacja APK i lista testów na telefonie](docs/app/TESTING.md) — co działa w tej wersji, jak zainstalować na Xiaomi, scenariusze testów i logi.
+- Lokalny build jednym poleceniem: `scripts/build_apk.sh` (wynik `build/drivedeck-debug.apk` + SHA-256).
+
 ## Dokumentacja produktu i produkcji
 
 - [Szczegółowa specyfikacja produktu i architektury](docs/PRODUCT-SPEC.md) — funkcje, ekrany, źródła materiałów, aplikacje zewnętrzne, renderer, bezpieczeństwo, integracje i testy.
@@ -12,25 +17,22 @@ Prywatny projekt eksperymentalnego pulpitu samochodowego na Androida dla testów
 
 ## Stan prac
 
-- **Baza:** [Open Car Project](https://github.com/maldos23/open-car-project), Apache License 2.0. GitHub Actions pobiera bazę w ustalonej wersji i nakłada nasze zmiany. Oryginalny kod nie jest jeszcze skopiowany do tego repozytorium.
-- **Własne dodatki:** rozpoznawanie wybranych miast i regionów Polski, lokalne krajobrazy wektorowe, reakcja na porę dnia, automatyczne skalowanie do rzeczywistego rozmiaru okna.
-- **Dostępne tryby:** po nałożeniu zmian w ustawieniach tapety pojawia się nowy tryb „Krajobraz zależny od lokalizacji”.
-- **Dostępność:** APK będzie widoczne w standardowym selektorze aplikacji. Nie zapewnia to automatycznie działania przez AA Anything.
-- **Weryfikacja:** brak jeszcze potwierdzonego sukcesu kompilacji CI oraz testu w samochodzie.
+- **Baza:** [Open Car Project](https://github.com/maldos23/open-car-project), Apache License 2.0. Build pobiera bazę w ustalonej wersji i nakłada nasze zmiany. Oryginalny kod nie jest skopiowany do tego repozytorium.
+- **Własne dodatki:** tło „Krajobraz zależny od lokalizacji” (28 miast, 5 regionów, ogólna Polska), pora dnia ze wschodu/zachodu słońca, pora roku, pogoda Open-Meteo z jawnym statusem aktualności (brak danych ≠ słońce), statyczne efekty pogody, ręczny wybór sceny, tryb demo oznaczony na ekranie, diagnostyka, automatyczne skalowanie do rzeczywistego okna. Aktualizacje z GitHub upstream są wyłączone (inna aplikacja).
+- **Dostępność:** APK `pl.drivedeck.launcher` jest widoczne w standardowym selektorze aplikacji. Nie zapewnia to automatycznie działania przez AA Anything.
+- **Weryfikacja (28.11.2026):** lokalny build z przypiętym upstream zakończony sukcesem: `testDebugUnitTest` (144 testy, 0 błędów) i `assembleDebug`. Podgląd renderera: [docs/app/renderer-preview-2026-11-28.jpg](docs/app/renderer-preview-2026-11-28.jpg). Brak jeszcze testu na telefonie i w samochodzie.
 
 ## Budowanie na GitHubie
 
-Otwórz zakładkę **Actions → Build DriveDeck APK → Run workflow**. Po udanym zakończeniu pobierz artefakt `drivedeck-debug-apk` ze szczegółów uruchomienia.
+Otwórz zakładkę **Actions → Build DriveDeck APK → Run workflow** (dowolna gałąź; push zmian w `overlay/` uruchamia build automatycznie). Po udanym zakończeniu pobierz artefakt `drivedeck-debug-apk` (APK + `.sha256`) ze szczegółów uruchomienia.
 
 Workflow pobiera commit `8551c3406f597ed87b4b93517a564bfa59bb7aad` repozytorium Open Car Project, kopiuje `overlay/`, uruchamia `scripts/apply_overlay.py`, kompiluje kod i wykonuje testy jednostkowe.
 
-Możliwe jest też zbudowanie lokalne (Python 3, JDK 21, Android SDK 37):
+Możliwe jest też zbudowanie lokalne (Python 3, JDK 21, Android SDK z `platforms;android-37.0` i `build-tools;37.0.0`):
 
 ```sh
-git clone https://github.com/maldos23/open-car-project.git upstream
-cd upstream && git checkout 8551c3406f597ed87b4b93517a564bfa59bb7aad && cd ..
-python3 scripts/apply_overlay.py upstream
-cd upstream && ./gradlew testDebugUnitTest assembleDebug
+export ANDROID_HOME=~/Android/Sdk
+scripts/build_apk.sh
 ```
 
 ## Ekran Corolli
