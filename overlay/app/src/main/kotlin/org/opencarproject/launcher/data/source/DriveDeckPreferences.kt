@@ -36,6 +36,9 @@ class DriveDeckPreferences(context: Context) {
             prefs[seasonKey] = next.demoSeason?.name.orEmpty()
             prefs[skyKey] = next.demoSky?.name.orEmpty()
             prefs[diagnosticsKey] = next.showDiagnostics
+            prefs[artworkKey] = next.useArtwork
+            // Newline-separated keeps the user's order (a string set would not).
+            prefs[carAppsKey] = next.carApps.joinToString("\n")
         }
     }
 
@@ -45,6 +48,8 @@ class DriveDeckPreferences(context: Context) {
         demoSeason = DriveDeckRules.parse<Season>(this[seasonKey]),
         demoSky = DriveDeckRules.parse<SkyCondition>(this[skyKey]),
         showDiagnostics = this[diagnosticsKey] ?: false,
+        useArtwork = this[artworkKey] ?: true,
+        carApps = this[carAppsKey].orEmpty().split('\n').map { it.trim() }.filter { it.contains('/') }.distinct(),
     )
 
     private companion object {
@@ -53,5 +58,7 @@ class DriveDeckPreferences(context: Context) {
         val seasonKey = stringPreferencesKey("demo_season")
         val skyKey = stringPreferencesKey("demo_sky")
         val diagnosticsKey = booleanPreferencesKey("show_diagnostics")
+        val artworkKey = booleanPreferencesKey("use_artwork")
+        val carAppsKey = stringPreferencesKey("car_apps")
     }
 }

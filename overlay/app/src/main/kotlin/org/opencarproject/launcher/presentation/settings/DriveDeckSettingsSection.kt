@@ -65,6 +65,11 @@ fun DriveDeckSettingsSection() {
             update { it.copy(manualSceneId = id) }
         }
         Hint(stringResource(R.string.drivedeck_scene_desc))
+        SwitchLine(
+            stringResource(R.string.drivedeck_artwork),
+            stringResource(R.string.drivedeck_artwork_desc),
+            settings.useArtwork,
+        ) { v -> update { it.copy(useArtwork = v) } }
 
         Text(stringResource(R.string.drivedeck_demo_title), style = MaterialTheme.typography.titleSmall)
         Hint(stringResource(R.string.drivedeck_demo_desc))
@@ -90,20 +95,29 @@ fun DriveDeckSettingsSection() {
             }
         }
 
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .toggleable(value = settings.showDiagnostics, role = Role.Switch) { v -> update { it.copy(showDiagnostics = v) } },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.drivedeck_diagnostics), style = MaterialTheme.typography.bodyLarge)
-                Hint(stringResource(R.string.drivedeck_diagnostics_desc))
-            }
-            Switch(checked = settings.showDiagnostics, onCheckedChange = null)
-        }
+        SwitchLine(
+            stringResource(R.string.drivedeck_diagnostics),
+            stringResource(R.string.drivedeck_diagnostics_desc),
+            settings.showDiagnostics,
+        ) { v -> update { it.copy(showDiagnostics = v) } }
         HorizontalDivider()
+    }
+}
+
+@Composable
+private fun SwitchLine(title: String, subtitle: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Hint(subtitle)
+        }
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

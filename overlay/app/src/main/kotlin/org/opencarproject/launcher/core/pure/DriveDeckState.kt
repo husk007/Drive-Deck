@@ -20,6 +20,10 @@ data class DriveDeckSettings(
     val demoSeason: Season? = null,
     val demoSky: SkyCondition? = null,
     val showDiagnostics: Boolean = false,
+    /** Painted scenes from assets/drivedeck when available; off = vector scenes only. */
+    val useArtwork: Boolean = true,
+    /** Launchable components ("package/class") shown on the car screen, in this order. */
+    val carApps: List<String> = emptyList(),
 ) {
     val isDemo: Boolean get() = demoDayPhase != null || demoSeason != null || demoSky != null
 

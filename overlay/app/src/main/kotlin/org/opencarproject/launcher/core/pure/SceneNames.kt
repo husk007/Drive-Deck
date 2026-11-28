@@ -6,7 +6,8 @@ package org.opencarproject.launcher.core.pure
  */
 object SceneNames {
     private val names = mapOf(
-        "ZYRARDOW" to "Żyrardów",
+        "ZYRARDOW" to "Żyrardów – Hiellego",
+        "ZYRARDOW_KOSCIOL" to "Żyrardów – kościół",
         "WARSAW" to "Warszawa",
         "KRAKOW" to "Kraków",
         "GDANSK" to "Gdańsk",
@@ -34,6 +35,11 @@ object SceneNames {
         "KALISZ" to "Kalisz",
         "GORZOW" to "Gorzów Wielkopolski",
         "ZIELONA_GORA" to "Zielona Góra",
+        "TATRY" to "Tatry",
+        "BIESZCZADY" to "Bieszczady",
+        "JURA" to "Jura Krakowsko-Częstochowska",
+        "KASZUBY" to "Kaszuby",
+        "ROZTOCZE" to "Roztocze",
         "SOUTHERN_MOUNTAINS" to "Karpaty",
         "SUDETES" to "Sudety",
         "BALTIC" to "Bałtyk",

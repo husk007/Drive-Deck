@@ -4,8 +4,9 @@ Prywatny projekt eksperymentalnego pulpitu samochodowego na Androida dla testów
 
 ## Uruchom i przetestuj
 
-- [Instalacja APK i lista testów na telefonie](docs/app/TESTING.md) — co działa w tej wersji, jak zainstalować na Xiaomi, scenariusze testów i logi.
-- Lokalny build jednym poleceniem: `scripts/build_apk.sh` (wynik `build/drivedeck-debug.apk` + SHA-256).
+- [Instalacja, Android Auto, Shizuku i lista testów](docs/app/TESTING.md).
+- Lokalny build jednym poleceniem: `scripts/build_apk.sh` (wynik `build/drivedeck-debug.apk` + SHA-256, zawsze ten sam podpis DriveDeck).
+- Tapety w APK: `python3 scripts/build_runtime_wallpapers.py` składa warstwy z `assets/wallpapers` do `overlay/app/src/main/assets/drivedeck` (`--check` sprawdza, czy źródła się nie zmieniły).
 
 ## Dokumentacja produktu i produkcji
 
@@ -18,9 +19,9 @@ Prywatny projekt eksperymentalnego pulpitu samochodowego na Androida dla testów
 ## Stan prac
 
 - **Baza:** [Open Car Project](https://github.com/maldos23/open-car-project), Apache License 2.0. Build pobiera bazę w ustalonej wersji i nakłada nasze zmiany. Oryginalny kod nie jest skopiowany do tego repozytorium.
-- **Własne dodatki:** tło „Krajobraz zależny od lokalizacji” (28 miast, 5 regionów, ogólna Polska), pora dnia ze wschodu/zachodu słońca, pora roku, pogoda Open-Meteo z jawnym statusem aktualności (brak danych ≠ słońce), statyczne efekty pogody, ręczny wybór sceny, tryb demo oznaczony na ekranie, diagnostyka, automatyczne skalowanie do rzeczywistego okna. Aktualizacje z GitHub upstream są wyłączone (inna aplikacja).
-- **Dostępność:** APK `pl.drivedeck.launcher` jest widoczne w standardowym selektorze aplikacji. Nie zapewnia to automatycznie działania przez AA Anything.
-- **Weryfikacja (28.11.2026):** lokalny build z przypiętym upstream zakończony sukcesem: `testDebugUnitTest` (144 testy, 0 błędów) i `assembleDebug`. Podgląd renderera: [docs/app/renderer-preview-2026-11-28.jpg](docs/app/renderer-preview-2026-11-28.jpg). Brak jeszcze testu na telefonie i w samochodzie.
+- **Własne dodatki:** aplikacja **Android Auto** (Car App Library, kategoria nawigacja, deklaracja w manifeście, bez AA Anything): na ekranie auta tapeta, zegar, data i pogoda oraz siatka aplikacji wybranych w telefonie, uruchamianych na ekranie auta przez **Shizuku**. Do tego konfiguracja uprawnień przez Shizuku i opcjonalna instalacja z oznaczeniem Sklepu Play. **18 tapet graficznych** z wygenerowanych warstw (10 miast, 7 regionów, Żyrardów w 4 porach roku) z porą dnia i pogodą; poza nimi krajobraz wektorowy. Pogoda Open-Meteo ze stanem aktualności (brak danych ≠ słońce), ręczny wybór sceny, tryb demo, diagnostyka, stały podpis APK. Aktualizacje z GitHub upstream są wyłączone.
+- **Dostępność:** APK `pl.drivedeck.launcher` działa jako launcher na telefonie i jako aplikacja Android Auto. Spoza Sklepu Play pokazuje się po włączeniu „Nieznanych źródeł” w ustawieniach dewelopera Android Auto (szczegóły w instrukcji).
+- **Weryfikacja (28.11.2026):** build z przypiętym upstream zakończony sukcesem: `testDebugUnitTest` (152 testy, 0 błędów) i `assembleDebug`. Podgląd telefonu i ekranu auta z Robolectric: [docs/app/preview-painted-and-car.jpg](docs/app/preview-painted-and-car.jpg). Brak jeszcze testu na telefonie, z Shizuku i w samochodzie.
 
 ## Budowanie na GitHubie
 

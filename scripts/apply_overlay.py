@@ -62,6 +62,81 @@ def apply(upstream: Path) -> None:
         "    private const val DRIVEDECK_NO_UPSTREAM_UPDATES = true\n"
         "    const val ACTION_STATUS = ",
     )
+    # Android Auto + Shizuku settings, always visible (not tied to the background choice).
+    replace_once(
+        prefix / "presentation/settings/SettingsSheet.kt",
+        "            // Only applies to the gradient.\n",
+        "            DriveDeckCarSettingsSection()\n"
+        "            // Only applies to the gradient.\n",
+    )
+    gradle = upstream / "app/build.gradle.kts"
+    replace_once(
+        gradle,
+        '    implementation("dev.mobile:dadb:1.2.10")\n',
+        '    implementation("dev.mobile:dadb:1.2.10")\n\n'
+        '    // DriveDeck: Android Auto (Car App Library), Shizuku (shell rights without root).\n'
+        '    implementation("androidx.car.app:app:1.7.0")\n'
+        '    implementation("dev.rikka.shizuku:api:13.1.5")\n'
+        '    implementation("dev.rikka.shizuku:provider:13.1.5")\n'
+        '    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.1")\n',
+    )
+    replace_once(gradle, "        compose = true\n", "        compose = true\n        aidl = true\n")
+    # One stable DriveDeck signature for every build (local and CI), so updates install in place.
+    replace_once(
+        gradle,
+        "    signingConfigs {\n",
+        "    signingConfigs {\n"
+        '        create("drivedeckDev") {\n'
+        '            storeFile = rootProject.file("signing/drivedeck-dev.jks")\n'
+        '            storePassword = "drivedeck-dev"\n'
+        '            keyAlias = "drivedeck"\n'
+        '            keyPassword = "drivedeck-dev"\n'
+        "        }\n",
+    )
+    replace_once(
+        gradle,
+        "    buildTypes {\n        release {\n"
+        '            signingConfigs.findByName("release")?.let { signingConfig = it }\n',
+        "    buildTypes {\n"
+        '        debug { signingConfig = signingConfigs.getByName("drivedeckDev") }\n'
+        "        release {\n"
+        '            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("drivedeckDev")\n',
+    )
+    manifest = upstream / "app/src/main/AndroidManifest.xml"
+    replace_once(
+        manifest,
+        "    <application\n",
+        "    <!-- DriveDeck: Android Auto navigation-category app with its own drawing surface. -->\n"
+        '    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />\n'
+        '    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />\n\n'
+        "    <application\n",
+    )
+    replace_once(
+        manifest,
+        "    </application>\n\n</manifest>",
+        "        <!-- DriveDeck: Android Auto app (Car App Library). -->\n"
+        '        <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />\n'
+        '        <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="1" />\n'
+        "        <service\n"
+        '            android:name="org.opencarproject.launcher.car.DriveDeckCarAppService"\n'
+        '            android:exported="true"\n'
+        '            android:icon="@mipmap/ic_launcher"\n'
+        '            android:label="@string/app_name">\n'
+        "            <intent-filter>\n"
+        '                <action android:name="androidx.car.app.CarAppService" />\n'
+        '                <category android:name="androidx.car.app.category.NAVIGATION" />\n'
+        "            </intent-filter>\n"
+        "        </service>\n"
+        "        <!-- DriveDeck: Shizuku hands its binder to DriveDeck through this provider. -->\n"
+        "        <provider\n"
+        '            android:name="rikka.shizuku.ShizukuProvider"\n'
+        '            android:authorities="${applicationId}.shizuku"\n'
+        '            android:enabled="true"\n'
+        '            android:exported="true"\n'
+        '            android:multiprocess="false"\n'
+        '            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />\n'
+        "    </application>\n\n</manifest>",
+    )
     screen = prefix / "presentation/launcher/LauncherScreen.kt"
     replace_once(
         screen,

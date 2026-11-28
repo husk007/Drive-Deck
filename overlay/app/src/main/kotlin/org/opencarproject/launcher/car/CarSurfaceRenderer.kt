@@ -1,0 +1,320 @@
+package org.opencarproject.launcher.car
+
+import android.content.ComponentName
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.Typeface
+import android.text.format.DateFormat
+import android.util.Log
+import androidx.car.app.AppManager
+import androidx.car.app.CarContext
+import androidx.car.app.SurfaceCallback
+import androidx.car.app.SurfaceContainer
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.opencarproject.launcher.R
+import org.opencarproject.launcher.core.pure.DriveDeckSettings
+import org.opencarproject.launcher.core.pure.SceneNames
+import org.opencarproject.launcher.core.pure.ViewportRules
+import org.opencarproject.launcher.core.pure.WeatherFreshness
+import org.opencarproject.launcher.data.source.DriveDeckPreferences
+import org.opencarproject.launcher.presentation.background.DriveDeckLabels
+import org.opencarproject.launcher.presentation.background.DriveDeckWeather
+import org.opencarproject.launcher.presentation.background.PreparedArt
+import org.opencarproject.launcher.presentation.background.SceneArtRepository
+import org.opencarproject.launcher.presentation.background.WallpaperEngine
+import org.opencarproject.launcher.presentation.background.WallpaperFrame
+import org.opencarproject.launcher.presentation.background.drawWallpaper
+import org.opencarproject.launcher.shizuku.IDriveDeckShell
+import org.opencarproject.launcher.shizuku.ShellResult
+import org.opencarproject.launcher.shizuku.ShizukuBridge
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import kotlin.math.roundToInt
+
+/**
+ * Draws DriveDeck on the Android Auto surface: the same wallpaper as the phone (same engine and
+ * painter), the clock, date, weather with its freshness and the scene name. Static, redrawn when
+ * the minute or the state changes. While a phone app is shown ([startMirror]) the surface belongs
+ * to a Shizuku virtual display and taps are forwarded to it.
+ */
+class CarSurfaceRenderer(private val carContext: CarContext, private val scope: CoroutineScope) : SurfaceCallback {
+    private val engine = WallpaperEngine(carContext)
+    private val prefs = DriveDeckPreferences(carContext)
+    private val painter = CarDashboardPainter(carContext)
+    private val jobs = mutableListOf<Job>()
+
+    private var container: SurfaceContainer? = null
+    private var stableArea: Rect? = null
+    private var settings = DriveDeckSettings()
+    private var frame: WallpaperFrame? = null
+    private var art: PreparedArt? = null
+    private var artKey: String? = null
+
+    private var mirrorDisplay: Int = -1
+    private var mirrorShell: IDriveDeckShell? = null
+    private var pendingScrollX = 0f
+    private var pendingScrollY = 0f
+    private var scrollJob: Job? = null
+
+    val currentSettings: DriveDeckSettings get() = settings
+    val isMirroring: Boolean get() = mirrorDisplay >= 0
+
+    fun start() {
+        carContext.getCarService(AppManager::class.java).setSurfaceCallback(this)
+        jobs += scope.launch { prefs.flow.collect { settings = it; refresh() } }
+        jobs += scope.launch { DriveDeckWeather.state.collect { refresh() } }
+        jobs += scope.launch {
+            while (isActive) {
+                withContext(Dispatchers.IO) { engine.updateLocation() }
+                DriveDeckWeather.refreshIfOld(carContext)
+                refresh()
+                // Wake at the next minute so the clock is exact.
+                delay(60_000L - System.currentTimeMillis() % 60_000L + 50L)
+            }
+        }
+    }
+
+    fun stop() {
+        jobs.forEach { it.cancel() }
+        jobs.clear()
+        if (isMirroring) releaseMirrorNow()
+    }
+
+    private suspend fun refresh() {
+        val next = engine.frame(settings, DriveDeckWeather.state.value, System.currentTimeMillis())
+        frame = next
+        val state = next.state
+        val key = state.scene.id + "|" + state.season + "|" + state.dayPhase + "|" + settings.useArtwork
+        if (key != artKey) {
+            artKey = key
+            art = if (!settings.useArtwork) null else withContext(Dispatchers.IO) {
+                val loaded = SceneArtRepository.load(carContext, state.scene.id, state.season, state.dayPhase)
+                PreparedArt(loaded.sky, loaded.foreground).takeIf { loaded.sky != null || loaded.foreground != null }
+            }
+        }
+        render()
+    }
+
+    // ---------------------------------------------------------------- SurfaceCallback
+
+    override fun onSurfaceAvailable(surfaceContainer: SurfaceContainer) {
+        container = surfaceContainer
+        Log.i(
+            "DriveDeck/CarViewport",
+            "Android Auto surface " + surfaceContainer.width + "x" + surfaceContainer.height + " px, dpi=" + surfaceContainer.dpi,
+        )
+        render()
+    }
+
+    override fun onVisibleAreaChanged(visibleArea: Rect) = render()
+
+    override fun onStableAreaChanged(stableArea: Rect) {
+        this.stableArea = stableArea
+        render()
+    }
+
+    override fun onSurfaceDestroyed(surfaceContainer: SurfaceContainer) {
+        if (isMirroring) releaseMirrorNow()
+        container = null
+    }
+
+    override fun onClick(x: Float, y: Float) {
+        if (!isMirroring) return
+        shellAsync("input -d $mirrorDisplay tap ${x.roundToInt()} ${y.roundToInt()}")
+    }
+
+    override fun onScroll(distanceX: Float, distanceY: Float) {
+        if (!isMirroring) return
+        // Scroll events arrive in small steps: merge them into one swipe.
+        pendingScrollX += distanceX
+        pendingScrollY += distanceY
+        if (scrollJob?.isActive == true) return
+        scrollJob = scope.launch {
+            delay(120)
+            val c = container ?: return@launch
+            val cx = c.width / 2
+            val cy = c.height / 2
+            val tx = (cx - pendingScrollX).roundToInt().coerceIn(0, c.width - 1)
+            val ty = (cy - pendingScrollY).roundToInt().coerceIn(0, c.height - 1)
+            pendingScrollX = 0f
+            pendingScrollY = 0f
+            shellAsync("input -d $mirrorDisplay swipe $cx $cy $tx $ty 150")
+        }
+    }
+
+    override fun onFling(velocityX: Float, velocityY: Float) {
+        if (!isMirroring) return
+        val c = container ?: return
+        val cx = c.width / 2
+        val cy = c.height / 2
+        val tx = (cx + velocityX * 0.08f).roundToInt().coerceIn(0, c.width - 1)
+        val ty = (cy + velocityY * 0.08f).roundToInt().coerceIn(0, c.height - 1)
+        shellAsync("input -d $mirrorDisplay swipe $cx $cy $tx $ty 80")
+    }
+
+    // ---------------------------------------------------------------- phone app on the car screen
+
+    /** Returns `null` on success, otherwise a message for the driver. */
+    suspend fun startMirror(component: ComponentName): String? {
+        val c = container ?: return carContext.getString(R.string.drivedeck_car_no_surface)
+        val surface = c.surface ?: return carContext.getString(R.string.drivedeck_car_no_surface)
+        val shell = ShizukuBridge.shell(carContext) ?: return carContext.getString(R.string.drivedeck_car_need_shizuku)
+        if (isMirroring) stopMirror()
+        val id = withContext(Dispatchers.IO) { runCatching { shell.createDisplay(surface, c.width, c.height, c.dpi) }.getOrDefault(-1) }
+        if (id < 0) {
+            val why = runCatching { shell.lastError() }.getOrDefault("")
+            Log.w("DriveDeck/Mirror", "createDisplay failed: $why")
+            render()
+            return carContext.getString(R.string.drivedeck_car_display_failed, why.take(120))
+        }
+        mirrorDisplay = id
+        mirrorShell = shell
+        val result = withContext(Dispatchers.IO) {
+            ShellResult.parse(
+                runCatching {
+                    shell.exec("am start --display $id --windowingMode 1 -f 0x18000000 -n " + component.flattenToShortString())
+                }.getOrNull(),
+            )
+        }
+        Log.i("DriveDeck/Mirror", "display=$id start ${component.flattenToShortString()} -> ${result.exitCode} ${result.output.take(200)}")
+        if (!result.ok || result.output.contains("Error", ignoreCase = true)) {
+            stopMirror()
+            return carContext.getString(R.string.drivedeck_car_launch_failed, result.output.trim().take(120))
+        }
+        return null
+    }
+
+    suspend fun stopMirror() {
+        val id = mirrorDisplay
+        val shell = mirrorShell
+        mirrorDisplay = -1
+        mirrorShell = null
+        if (id >= 0 && shell != null) {
+            withContext(Dispatchers.IO) { runCatching { shell.releaseDisplay(id) } }
+        }
+        render()
+    }
+
+    private fun releaseMirrorNow() {
+        val id = mirrorDisplay
+        val shell = mirrorShell
+        mirrorDisplay = -1
+        mirrorShell = null
+        if (id >= 0 && shell != null) scope.launch(Dispatchers.IO) { runCatching { shell.releaseDisplay(id) } }
+    }
+
+    fun sendBack() = shellAsync("input -d $mirrorDisplay keyevent KEYCODE_BACK")
+
+    private fun shellAsync(command: String) {
+        val shell = mirrorShell ?: return
+        scope.launch(Dispatchers.IO) { runCatching { shell.exec(command) } }
+    }
+
+    // ---------------------------------------------------------------- drawing
+
+    fun render() {
+        if (isMirroring) return
+        val c = container ?: return
+        val surface = c.surface ?: return
+        if (!surface.isValid || c.width <= 0 || c.height <= 0) return
+        val current = frame ?: return
+        val canvas = runCatching { surface.lockHardwareCanvas() }.getOrNull() ?: return
+        try {
+            val weather = DriveDeckWeather.state.value?.weather?.celsius
+            painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather)
+        } finally {
+            runCatching { surface.unlockCanvasAndPost(canvas) }
+        }
+    }
+}
+
+/** Draws the car dashboard into any Android canvas (the car surface, or a bitmap in tests). */
+class CarDashboardPainter(private val context: android.content.Context) {
+    private val drawScope = CanvasDrawScope()
+
+    fun draw(
+        canvas: android.graphics.Canvas,
+        width: Int,
+        height: Int,
+        dpi: Int,
+        stableArea: Rect?,
+        frame: WallpaperFrame,
+        art: PreparedArt?,
+        celsius: Double?,
+    ) {
+        val density = (dpi / 160f).coerceAtLeast(0.5f)
+        val spec = ViewportRules.fromPixels(width, height, dpi)
+        drawScope.draw(
+            Density(density),
+            LayoutDirection.Ltr,
+            androidx.compose.ui.graphics.Canvas(canvas),
+            Size(width.toFloat(), height.toFloat()),
+        ) {
+            drawWallpaper(frame.state, frame.environment, spec.horizonFraction, art)
+        }
+        // Soft shade behind the text column so it stays readable on bright scenes.
+        val shade = android.graphics.Paint().apply {
+            shader = android.graphics.LinearGradient(
+                0f, 0f, width * 0.55f, 0f, 0x73000000, 0x00000000, android.graphics.Shader.TileMode.CLAMP,
+            )
+        }
+        canvas.drawRect(0f, 0f, width * 0.55f, height.toFloat(), shade)
+        drawInfo(canvas, frame, stableArea ?: Rect(0, 0, width, height), density, celsius)
+    }
+
+    private val shadow = 0x99000000.toInt()
+    private val clockPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFFFFFFFF.toInt()
+        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+    }
+    private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFF2F2F2.toInt() }
+    private val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFFFFC857.toInt()
+        typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+    }
+
+    /** Clock, date, weather and place on the left of the stable area (the host's buttons are right). */
+    private fun drawInfo(canvas: android.graphics.Canvas, current: WallpaperFrame, area: Rect, density: Float, celsius: Double?) {
+        val unit = minOf(area.width(), area.height()).toFloat()
+        val left = area.left + unit * 0.06f
+        var y = area.top + unit * 0.24f
+        clockPaint.textSize = unit * 0.2f
+        textPaint.textSize = unit * 0.06f
+        badgePaint.textSize = unit * 0.05f
+        listOf(clockPaint, textPaint, badgePaint).forEach { it.setShadowLayer(4f * density, 0f, 1f * density, shadow) }
+
+        val now = ZonedDateTime.now()
+        val clock = now.format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm"))
+        canvas.drawText(clock, left, y, clockPaint)
+        y += unit * 0.09f
+        canvas.drawText(now.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)), left, y, textPaint)
+
+        val state = current.state
+        y += unit * 0.085f
+        val sky = context.getString(DriveDeckLabels.of(state.sky))
+        val freshness = context.getString(DriveDeckLabels.of(state.weatherFreshness))
+        val line = if (celsius != null && state.weatherFreshness != WeatherFreshness.UNAVAILABLE && state.weatherFreshness != WeatherFreshness.DEMO) {
+            celsius.roundToInt().toString() + "°C  " + sky + " (" + freshness + ")"
+        } else {
+            sky + " (" + freshness + ")"
+        }
+        canvas.drawText(line, left, y, textPaint)
+        y += unit * 0.075f
+        canvas.drawText(SceneNames.of(state.scene.id), left, y, textPaint)
+        if (state.isDemo) {
+            y += unit * 0.075f
+            canvas.drawText(context.getString(R.string.drivedeck_demo_badge), left, y, badgePaint)
+        }
+    }
+}
