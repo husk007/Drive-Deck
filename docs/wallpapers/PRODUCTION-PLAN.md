@@ -1,37 +1,30 @@
-# DriveDeck — plan produkcji grafik i wcześniejszego wejścia w kod
+# DriveDeck — równoległy plan produkcji i odblokowanie środowiska
 
-Wersja: 2026-11-22, po [audycie rzeczywistych plików](AUDIT-2026-11-22.md). Zakres końcowy pozostaje `assets-v1`: 49 scen, 610 rekordów odbioru. Ten dokument określa kolejność produkcji; wymagania warstw i końcowego QA pozostają obowiązujące.
+Wersja: 2026-11-28, po audycie 22.11.2026 i stagnacji 27.11.2026. Zastępuje wcześniejszą sekwencyjną bramkę katalogu. Zakres assets-v1 pozostaje 34 miasta, 35 scen miejskich, 14 regionów, 49 scen, 610 rekordów. Żadne zależności, wymagane wyjścia ani kryteria QA nie są usuwane. [Specyfikacja produktu](../PRODUCT-SPEC.md), [środowisko wykonawcze](EXECUTION-ENVIRONMENT.md).
 
-## 1. Cel najbliższej pracy
+## 1. Cel i równoległe tory
 
-Uzyskać pierwszą poprawnie złożoną scenę i działający odczyt jej warstw w aplikacji. Nie czekać z CI, kontraktem plików i próbą wyświetlania na ukończenie całej biblioteki. Obecny BASE Hiellego może służyć jako jawnie oznaczony materiał testowy, podczas gdy jego zgodność wyposażenia ulicy z referencją przechodzi ponowny przegląd. Użycie testowe nie nadaje statusu produkcyjnego.
+Uzyskać pierwsze zaakceptowane BASE i pełny pilot, równolegle przywrócić niezawodny natywny eksport, odczyt/zapis i kompozycje. Jednocześnie rozpocząć REF+BASE wszystkich 49 scen, w ramach istniejącego zakresu, gdy własne zależności i wejścia są gotowe. **Nie czekamy na pełny odbiór Hiellego, shared QA ani działający APK, aby wykonać i ocenić niezależny BASE.** Wspólny format, pojedynczy kadr, referencja, styl i kontrakt etapu nadal obowiązują. Pełne QA scen i runtime mają swoje dotychczasowe bramki.
 
-Trzy osobne wyniki muszą być raportowane oddzielnie: poprawny technicznie plik, zaakceptowana scena oraz funkcja działająca w APK. Wzrost liczby plików lub commitów nie zastępuje żadnego z dwóch ostatnich wyników.
+| Tor równoległy | Praca | Warunek odbioru |
+| --- | --- | --- |
+| P0 pilot / kontrakt | Hiellego: kadr, wyposażenie, nasadzenia, lokalne DEPTH i korzenie; prawdziwy kompozyt | Każdy etap z kompletem wyjść i oceną, bez koron na odrzuconych korzeniach |
+| Katalog REF+BASE (dotychczas P3, od teraz równolegle z P0/P1) | Wszystkie istniejące 49 scen; naprawy 18 BASE REWORK po nowym wejściu, 31 BASE TODO po preflight; kościół i Mazury jako istniejące odrębne przypadki | Własna referencja, master, geometria, neutralne warstwy, kompozyt, pełny readback i QA etapu |
+| Native export / shared | Eksport i QA z dostępnych źródeł, poprawione warstwy wspólne, testy widoczności i lokalnego zasłaniania | Pełne bajty, kompozycje i istniejące zależności; fixture nie zalicza produkcji, shared może użyć dowolnej właściwej zaakceptowanej sceny z DEPTH |
+| P1/P4 dalsze warstwy | TRUNKS, sezony, LIGHT/SURFACE, PREVIEW/QA na gotowych zależnościach dowolnej sceny | Odbiór per etap; bez pełnego shared QA nie ma końcowego PREVIEW scen według BACKLOG |
+| M0–M5 kod (osobny plan) | Najpierw CI/APK i PNG/manifest, ręczny wybór, viewport, pamięć; następnie rzeczywiste dane i integracja | Logi, uruchomienie, testy i screeny z aplikacji; nie liczone jako nowe rekordy grafiki |
 
-## 2. Fazy i bramki
+Oznaczenia historycznych faz P0–P4 są identyfikatorami w starszych raportach; nie dodajemy P2 ani nowych lokalizacji. Dotychczasowy etap sprawdzenia różnych typów (kościół/Mazury) jest częścią istniejącego katalogu i testów kontraktu, nie globalną bramką. Produkcja, techniczny eksport, ocena sceny i integracja APK to osobne dowody. Pierwsza pełna scena i działający manifest pozostają istotnymi kamieniami milowymi integracji, nie blokadą niezależnego wytwarzania materiałów.
 
-| Faza | Tor grafik | Równoległy tor kodu | Warunek przejścia |
-|---|---|---|---|
-| P0 — odblokowanie i kontrakt | Zweryfikować elementy i nasadzenia Hiellego, poprawić opis DEPTH i korzenie; wykonać rzeczywisty kompozyt. Domknąć shared PREVIEW/QA. | M0: rozpoznać przyczynę failure CI, zbudować APK, wczytać 3 istniejące warstwy BASE i 1 niebo jako oznaczony fixture. | Odtwarzalny eksport, podgląd i odczyt plików; jednoznaczny schemat renderowania; istnieje pierwszy wiarygodny wynik budowy. |
-| P1 — pierwszy zaakceptowany pilot | Doprowadzić Hiellego do pełnego QA; stany sezonowe, światło, mokrość, śnieg i przesłony oceniane na faktycznych złożeniach. | Ręczny wybór dnia/nocy, jednego efektu i warstw; wspólny transform kadru; pomiar pamięci. | Jedna scena przechodzi odbiór; zrzut z renderera odpowiada kompozytowi referencyjnemu. |
-| P2 — sprawdzenie różnych typów | BASE kościoła oraz `region-mazury`, zgodnie z istniejącą listą; zweryfikować szczególne potrzeby: wieże/prześwity oraz woda/brzegi. | Sprawdzić ponowne użycie tego samego kontraktu, ładowanie pakietu i jawne braki możliwości. | Nowa scena nie wymaga ręcznej przeróbki całego silnika ani zmiany schematu każdej warstwy. |
-| P3 — katalog podstawowy 49 scen | Partiami REF+BASE pozostałych scen; jedno zatwierdzone neutralne ujęcie na scenę. Zaakceptowane kadry można udostępniać jako podstawowe tapety. | Katalog, ręczny wybór, cache i pakowanie tylko używanych zasobów. | Liczba zaakceptowanych BASE rośnie; każda tapeta ma jawnie opisane obsługiwane stany. Brak sezonów nie jest ukrywany ani liczony jako pełne QA. |
-| P4 — pełna biblioteka | Uzupełniać maski, sezonowe różnice i oświetlenie w partiach według cech scen. Odbierać każdą scenę oddzielnie. | Integracja gotowych pakietów na bieżąco; następnie prawdziwa pogoda, astronomia, lokalizacja i animacje. | 49 scen QA DONE, shared QA DONE, wszystkie pozostałe etapy DONE lub uzasadnione N_A; komplet paczek i raport końcowy. |
+## 2. Wybór pracy
 
-P0 i P1 nie są obietnicą terminu. Faktyczny postęp kodu musi wynikać z uruchomienia, logów i zrzutów, a postęp grafik z zapisanych i obejrzanych plików. Przejście do P3 nie pozwala oznaczać niepełnych scen jako w pełni gotowych.
+Jeden koordynator, jeden aktywny zapis do main, bez force i z expected HEAD. Odczytać aktualny BACKLOG, odzyskać przerwaną pracę, sprawdzić lease, wykonalność i potwierdzone wejścia. Zależności DONE lub uzasadnione N_A obowiązują bez wyjątków. W ramach równoległych torów queue_order rozstrzyga wybór spośród faktycznie wykonalnych zadań, a nie spośród wszystkich formalnie gotowych. Utrwalić IN_PROGRESS i lease przed kosztowną pracą. Nie rezerwować pustego pakietu.
 
-## 3. Wybór pracy przez zadanie godzinne
+Hiellego ma pierwszeństwo po spełnieniu konkretnego warunku wznowienia, ale nie monopolizuje czasu. Wybierać 2–4 niezależne sceny lub konkretną bramkę pilota. Gdy ImageGen nie działa, wykonać techniczną pracę na istniejących oryginałach (jeżeli da się uzyskać i utrwalić pełne bajty); gdy transport natywny nie działa, rozważyć autoryzowany natywny checkout lub odzysk istniejących plików, a nie powtarzać identyczne warianty. Przy nowej ilustracji zapewnić dostęp do wynikowych natywnych bajtów i realne złożenie. Utrata narzędzia nie jest zgodą na zaniżenie jakości.
 
-Zachować jeden aktywny przebieg zapisujący `main` i obecną częstotliwość. Wewnątrz przebiegu można równolegle przygotowywać niezależne referencje, materiały różnych scen i ich kontrolę; publikacja jest spójna i wykonywana przez jednego koordynatora.
+## 3. Ochrona przed stagnacją
 
-1. Odzyskać przerwaną pracę i sprawdzić dzierżawę. Czytać bieżący BACKLOG, nie odtwarzać stanu z historii rozmowy.
-2. Wybrać aktualną fazę z tego planu. Zależności DONE lub uzasadnione N_A są obowiązkowe; `queue_order` rozstrzyga kolejność w obrębie tej samej fazy, a nie wymusza ukończenia wszystkich 12 etapów miasta przed kolejnym miastem.
-3. W P0 priorytet mają przegląd BASE Hiellego i niezależne shared PREVIEW/QA. Gdy decyzja o scenie jest zablokowana, przejść do referencji/BASE kościoła lub przygotowania istniejącej sceny regionalnej. Nie tworzyć dalszych koron na błędnych korzeniach.
-4. Przy produkcji seryjnej celem organizacyjnym jest pakiet 2–4 niezależnych scen albo domknięcie konkretnej bramki pilota. To nie jest gwarancja ukończenia 2–4 scen w godzinę ani nakaz wykonania tylu wywołań generatora.
-5. Z jednego zaakceptowanego źródła można wyeksportować wiele wymaganych masek i podglądów w jednym przebiegu. Nie ograniczać technicznego eksportu do arbitralnych 1–4 PNG.
-6. Maksymalnie dwie celowane korekty tej samej wady w jednym przebiegu. Po trzech powrotach do tej samej przeszkody bez nowych danych zapisać identyfikator problemu, przyczynę i warunek wznowienia; wybrać inne gotowe zadanie. Known visual defect pozostaje REWORK; rzeczywisty brak dostępu lub niezbędnego wejścia ma BLOCKED. Nie ukrywać stagnacji przez kolejne numery wersji.
-
-Po zmianie warunku wejściowego można wznowić zadanie. Sama nowa generacja bez sprawdzenia kompozytu nie jest zmianą warunku wejściowego.
+Read-only selektor scripts/wallpapers/select_work.py rozdziela formalną gotowość od możliwości środowiska, uwzględnia stan lease i istniejące failure_key, przyjmuje udokumentowane nowe wejścia, nie modyfikuje BACKLOG. Wykonawca weryfikuje konkretne dowody i wynik selektora. Dwie celowane korekty na wadę w przebiegu; po trzech powrotach do niezmienionej przyczyny kwarantanna do czasu nowego wejścia. REWORK zachowuje znaną wadę, BLOCKED brak niezbędnego wejścia. Nie resetować historii przy zmianie wersji. Odczyt stanu bez nowej pracy nie tworzy nowego commitu ani kolejnego identycznego raportu. Jeżeli brak możliwych działań, harmonogram pozostaje aktywny, informuje tylko o zmianie dostępu/blokady lub istotnym wyniku. Nie wyłączać przed COMPLETE.
 
 ## 4. Co generować, a co wyprowadzać z gotowych materiałów
 

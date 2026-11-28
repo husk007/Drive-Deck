@@ -869,3 +869,10 @@ P0 release archive recovery: 2/2 newly uploaded QA ZIPs (104,386,085 B) exist in
 ## 2026-11-27T15:02:14Z — wallpapers-20261127T1501Z-hiellego-corrective-master
 
 P0 Hiellego corrective master: inspected the selected Onet reference preview; retained right-side planting/left railing inventory and noted near root contact not fully visible in cropped preview. One imagegen invocation did not start; zero generations/PNG/composites/new DONE. Native Git DNS and full master download unavailable. Existing REWORK and dependent root/crown/DEPTH gates retained, no P2, no changed production assets. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. Preserve HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY; record HIELLEGO_CORRECTIVE_IMAGEGEN_NOT_STARTED; resume only on changed generator/output access. Lease released; schedule unchanged. [Report](audit/2026-11-27/p0-hiellego-corrective-master-preflight.json).
+
+
+## 2026-11-28 — parallel production replan
+
+**Aktualizacja 28.11.2026 — plan równoległy:** 610 ID, zależności, kontrakty i statusy bez zmian. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, pełne QA 0/49, shared 13/22 DONE. 56 formalnie gotowych: 31 BASE TODO, 18 BASE REWORK, 7 shared REWORK. Usunięto globalną bramkę produkcji BASE; odrębne tory art/export/QA i M0. Nowy read-only selektor przeszedł 12 lokalnych syntetycznych asercji; brak nowej grafiki, kompozytu, odbioru lub dowodu działania APK. Git DNS nadal nie działa. Zmieniono instrukcję repo; aktualizacja usługi harmonogramu wymaga potwierdzenia. [Raport](audit/2026-11-28/parallel-production-replan.json).
+
+Zmieniono politykę wyboru, specyfikację produktu i instrukcję natywnego środowiska. CANDIDATES pozostaje bez zmian, ponieważ nie ma nowego materiału. Nie nadano IN_PROGRESS zadaniu graficznemu; publikacja dotyczy dokumentacji i narzędzia planowania. Brak aktywnej dzierżawy na wejściu. Bez force; zachowanie rekordów sprawdzone programowo.

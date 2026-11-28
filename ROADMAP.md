@@ -91,6 +91,8 @@ Wersja 1.1 • 22.11.2026 • status: skorygowany plan produktu i wykonania
 Kontrola 2026-11-23T09:03:41.687Z: REF Gdynia, Szczecin i Bydgoszcz DONE; **33/610 etapów DONE**; zaakceptowanych BASE **0/49**, pełnych QA **0/49**. Sześć JSON referencyjnych potwierdzono odczytem i SHA-256 z repo; bez nowych PNG. Hiellego, shared PREVIEW i BASE Mazur pozostają do poprawy/odblokowania. Szczegóły w docs/WALLPAPER-ROADMAP.md i RUNS.md.
 Kontrola 2026-11-23T10:09:00Z: 3 kolejne źródłowe etapy REF (Toruń, Lublin, Rzeszów) DONE; 36/610 etapów DONE, 0/49 zaakceptowanych BASE i 0/49 pełnych QA scen. Dodano 6 plików JSON, 0 nowych PNG; szczegóły w WALLPAPER-ROADMAP i RUNS.
 
+**Aktualny plan 28.11.2026:** [specyfikacja produktu](docs/PRODUCT-SPEC.md), [równoległa produkcja](docs/wallpapers/PRODUCTION-PLAN.md). Katalog BASE wszystkich 49 scen może być wytwarzany i odbierany niezależnie od Hiellego i M0, na własnych zależnościach oraz przy zachowaniu kontraktu, pełnego odczytu i QA. Pilot/renderer pozostaje bramką integracji, nie blokadą produkcji. Historyczne wpisy pozostają dowodami poprzednich przebiegów.
+
 ## 1. Wizja i granice
 DriveDeck to własny, minimalistyczny pulpit samochodowy działający jako aplikacja na telefonie Android i — po potwierdzeniu zgodności — wyświetlany na ekranie Android Auto. Projekt nie zastępuje firmware samochodu ani systemowego launchera Android Auto. Priorytety: czytelność w ruchu, bezpieczeństwo, wydajność, offline-first, prostota i estetyka. Docelowe środowisko testowe: Xiaomi 13T Pro / Android 16, Toyota Corolla E210 2019, AA Anything, Shizuku (opcjonalnie). Pierwsze testy tylko na postoju.
 
@@ -159,7 +161,7 @@ Poniższy kierunek wdrożenia wymaga konfrontacji z istniejącym kodem w M0; sam
 
 ## 6. Etapy i kryteria odbioru
 
-Etapy opisują osobne odbiory, nie jeden sztywny łańcuch. M0 biegnie równolegle z poprawą grafiki pilota. Po dowodzie działania pilota i kontraktu fala podstawowych tapet w M2 może ruszyć równolegle z domykaniem pełnej sceny M1. Wybór prac wynika z fazy PRODUCTION-PLAN i gotowych zależności; `queue_order` rozstrzyga remisy. 49/49 QA zamyka zakres grafik, nie jest warunkiem rozpoczęcia integracji.
+Etapy opisują osobne odbiory, nie jeden sztywny łańcuch. M0 biegnie równolegle z poprawą grafiki pilota. Fala REF+BASE w M2 rusza równolegle z M0/M1 na własnych gotowych wejściach, bez globalnej bramki pilota. Integracja katalogu w aplikacji wymaga sprawdzonego kontraktu. Wybór prac wynika z fazy PRODUCTION-PLAN i gotowych zależności; `queue_order` rozstrzyga remisy. 49/49 QA zamyka zakres grafik, nie jest warunkiem rozpoczęcia integracji.
 
 ### M0 — CI, APK i odtwarzacz testowy
 
@@ -179,7 +181,7 @@ Etapy opisują osobne odbiory, nie jeden sztywny łańcuch. M0 biegnie równoleg
 ### M2 — rozszerzanie biblioteki assets-v1
 
 - [ ] Kościół w Żyrardowie i `region-mazury` sprawdzają kontrakt na innych typach scen w istniejącym zakresie.
-- [ ] Po dowodzie pilota i kontraktu: fala REF+BASE wszystkich 49 scen, bez dopisywania P2. Katalog podstawowych tapet jawnie wskazuje brak sezonów/efektów i nie przyznaje pełnego QA scen.
+- [ ] Równolegle od P0: fala REF+BASE wszystkich 49 scen, bez dopisywania P2. Katalog podstawowych tapet jawnie wskazuje brak sezonów/efektów i nie przyznaje pełnego QA scen.
 - [ ] DEPTH, roślinność, sezony, LIGHT i SURFACE rozwijane partiami według gotowości oraz cech kadru, zamiast kończenia wszystkich 12 etapów jednego miasta przed rozpoczęciem następnego.
 - [ ] Przyjęte materiały i podstawowe tapety są integrowane przyrostowo. Odbiór etapu, pełne QA sceny, test wyświetlania w aplikacji i raport biblioteki są rozdzielone.
 - [ ] Pobieranie paczek, cache, fallback offline i budżet pamięci sprawdzone na rzeczywistych plikach.
@@ -230,7 +232,7 @@ R6 Średnie: bateria/temperatura telefonu; mitigacja: redukcja FPS, pauzowanie, 
 1. W M0 sprawdzić budowanie i uruchomienie APK, następnie wczytanie manifestu oraz PNG; istniejące kandydatury wykorzystać tylko jako oznaczone materiały testowe.
 2. Równolegle poprawić pilota według audytu: potwierdzić źródło, kadr i styl BASE, naprawić metadane oraz semantykę DEPTH i wykonać rzeczywiste kompozycje z drzewami oraz donicami.
 3. Potwierdzić działanie pilota i kontraktu; kościół oraz Mazury wykorzystać do sprawdzenia innych typów scen. Domykać materiały wspólne i pierwszą pełną scenę, z oddzielnym odbiorem integracji.
-4. Po tym dowodzie uruchomić falę REF+BASE 49 scen jako podstawowy katalog, a kolejne warstwy dodawać partiami według cech i zależności. Nie zaliczać brakujących sezonów/efektów ani pełnego QA sceny. Liczbę wyników i tempo raportować po wykonaniu, bez obietnicy określonej przepustowości.
+4. Równolegle z pilotem uruchomić falę REF+BASE 49 scen jako podstawowy katalog, a kolejne warstwy dodawać partiami według cech i zależności. Nie zaliczać brakujących sezonów/efektów ani pełnego QA sceny. Liczbę wyników i tempo raportować po wykonaniu, bez obietnicy określonej przepustowości.
 5. Po sprawdzeniu renderera dołączać GPS, pogodę, astronomię i animacje oraz rozwijać pulpit. Te prace nie wymagają gotowości całego katalogu.
 6. Po końcowym odbiorze 49 scen i shared QA zamknąć `assets-v1` i jego zadanie produkcyjne. Stabilizację aplikacji oraz integrację samochodową rozliczyć według odrębnych kryteriów M5.
 
@@ -317,3 +319,5 @@ P0 native PNG encoding gate: 6/6 exact archived native source SHA-256 matches an
 **Kontrola 2026-11-27T06:57:07Z — P0:** P0 release archive recovery: 2/2 newly uploaded QA ZIPs (104,386,085 B) exist in GitHub Releases; local Python SHA-256 and sizes match server digest, 2/2 CRC PASS, 68/68 archived PNG check_file PASS, 56/56 existing opaque native composites (1672x941). No new PNG, generation, production approval, full remote ZIP download, APK or animation. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. Existing failure keys preserved; lease released; schedule unchanged. [Raport](docs/wallpapers/audit/2026-11-27/p0-release-archive-recovery.json).
 
 **Kontrola 2026-11-27T15:02:14Z — P0:** P0 Hiellego corrective master: inspected the selected Onet reference preview; retained right-side planting/left railing inventory and noted near root contact not fully visible in cropped preview. One imagegen invocation did not start; zero generations/PNG/composites/new DONE. Native Git DNS and full master download unavailable. Existing REWORK and dependent root/crown/DEPTH gates retained, no P2, no changed production assets. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. Preserve HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY; record HIELLEGO_CORRECTIVE_IMAGEGEN_NOT_STARTED; resume only on changed generator/output access. Lease released; schedule unchanged. [Raport](docs/wallpapers/audit/2026-11-27/p0-hiellego-corrective-master-preflight.json).
+
+**Aktualizacja 28.11.2026 — plan równoległy:** 610 ID, zależności, kontrakty i statusy bez zmian. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, pełne QA 0/49, shared 13/22 DONE. 56 formalnie gotowych: 31 BASE TODO, 18 BASE REWORK, 7 shared REWORK. Usunięto globalną bramkę produkcji BASE; odrębne tory art/export/QA i M0. Nowy read-only selektor przeszedł 12 lokalnych syntetycznych asercji; brak nowej grafiki, kompozytu, odbioru lub dowodu działania APK. Git DNS nadal nie działa. Zmieniono instrukcję repo; aktualizacja usługi harmonogramu wymaga potwierdzenia. [Raport](docs/wallpapers/audit/2026-11-28/parallel-production-replan.json).

@@ -60,6 +60,8 @@ Aktualizacja planu: **22 listopada 2026**. Zakres `assets-v1` pozostaje zamknię
 
 Dokumenty powiązane: [audyt](wallpapers/AUDIT-2026-11-22.md), [strategia produkcji](wallpapers/PRODUCTION-PLAN.md), [plan aplikacji](../ROADMAP.md), [BACKLOG.json](wallpapers/BACKLOG.json), [specyfikacja warstw](LAYERED-WALLPAPERS.md), [kontrakty wyników](wallpapers/OUTPUT-CONTRACTS.json) i [RUNBOOK.md](wallpapers/RUNBOOK.md).
 
+**Aktualizacja planu 28.11.2026:** [równoległe tory produkcji](wallpapers/PRODUCTION-PLAN.md). Hiellego jest ważnym pilotem, ale niezależne REF+BASE wszystkich 49 scen nie czekają na jego pełny odbiór. Każda scena ma własną bramkę jakości, a dalsze warstwy zachowują zależności. [Dokumentacja produktu](PRODUCT-SPEC.md). Bez nowych P2 i bez zaliczenia fixture jako produkcji.
+
 ## 1. Co robimy teraz
 
 **M0 kodu i poprawa pilota biegną równolegle.** M0 obejmuje odtwarzalne CI/APK oraz prosty odtwarzacz PNG i manifestu z ręcznym wyborem warstw. Nie czeka na 49 gotowych scen. Test budowania, uruchomienie APK i pomiary renderera wymagają własnych dowodów; zapis planu nie potwierdza ich wykonania.
@@ -71,14 +73,14 @@ Audyt Hiellego wymaga ponownego odbioru dwóch etapów:
 
 Obecne pliki mogą służyć M0 jako jawne materiały testowe (`fixtures`), z podaną wersją, hashem i ograniczeniami. Nie są zatwierdzoną sceną produkcyjną ani wzorcem prawidłowej głębi. Zależnych etapów nie odbieramy na podstawie unieważnionej kontroli. Szczegóły i dowody opisuje raport audytu; liczniki po korekcie statusów pochodzą z BACKLOG.
 
-Przed seryjną produkcją pozostałych **48 scen** potwierdzamy źródło, kadr i docelowy styl pierwszego pilota. Referencje i inwentaryzację niezależnych lokalizacji można zbierać wcześniej. Własności techniczne mastera, zgodność z rzeczywistym miejscem i wygląd artystyczny mają odrębne dowody.
+Dla każdej z 49 scen potwierdzamy własne źródło, kadr i docelowy styl zgodny z kontraktem. Pozostałe BASE można wykonywać równolegle z korektą pilota, jeżeli są gotowe wejścia i natywna ścieżka QA. Własności techniczne mastera, zgodność z rzeczywistym miejscem i wygląd artystyczny mają odrębne dowody.
 
 ## 2. Kolejność i osobne odbiory
 
 | Etap pracy | Wynik | Warunek przejścia |
 |---|---|---|
 | M0, równolegle z grafiką | CI/APK, lokalny odtwarzacz PNG/manifestu, ręczne sterowanie, jawne fixtures | Faktyczny build i uruchomienie; kontrola kadru, alfy i podstawowych kosztów renderowania |
-| Dowód pilota i kontraktu | Potwierdzony kadr/styl, poprawione BASE/DEPTH, działający odczyt i złożenie; kościół oraz `region-mazury` sprawdzają inne typy scen | Dowody źródła, bajtów, semantyki i integracji wymaganych do seryjnej pracy |
+| Dowód pilota i kontraktu | Potwierdzony kadr/styl, poprawione BASE/DEPTH, działający odczyt i złożenie; kościół oraz `region-mazury` sprawdzają inne typy scen | Dowody źródła, bajtów, semantyki i integracji wymagane do pełnego pilota; niezależne BASE bez czekania |
 | Katalog podstawowych tapet | Fala REF+BASE wszystkich 49 scen, przyrostowo pokazywana w aplikacji | Jawny brak sezonów/efektów; odbiór REF/BASE nie oznacza pełnego QA sceny |
 | Pierwsza pełna scena | Dokończone pnie, sezony, LIGHT/SURFACE, shared QA, pełne PREVIEW/QA pilota i jego integracja | Osobny odbiór materiałów i aplikacji; praca może biec równolegle z katalogiem podstawowym |
 | Rozwijanie pozostałych warstw | Pakiety według gotowości i cech kadru, przyrostowa integracja | Nie kończymy automatycznie 12 etapów jednego miasta przed pokazaniem następnego; cel 49/49 QA pozostaje |
@@ -490,3 +492,5 @@ P0 native PNG encoding gate: 6/6 exact archived native source SHA-256 matches an
 **Kontrola 2026-11-27T06:57:07Z — P0:** P0 release archive recovery: 2/2 newly uploaded QA ZIPs (104,386,085 B) exist in GitHub Releases; local Python SHA-256 and sizes match server digest, 2/2 CRC PASS, 68/68 archived PNG check_file PASS, 56/56 existing opaque native composites (1672x941). No new PNG, generation, production approval, full remote ZIP download, APK or animation. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. Existing failure keys preserved; lease released; schedule unchanged. [Raport](wallpapers/audit/2026-11-27/p0-release-archive-recovery.json).
 
 **Kontrola 2026-11-27T15:02:14Z — P0:** P0 Hiellego corrective master: inspected the selected Onet reference preview; retained right-side planting/left railing inventory and noted near root contact not fully visible in cropped preview. One imagegen invocation did not start; zero generations/PNG/composites/new DONE. Native Git DNS and full master download unavailable. Existing REWORK and dependent root/crown/DEPTH gates retained, no P2, no changed production assets. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. Preserve HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY; record HIELLEGO_CORRECTIVE_IMAGEGEN_NOT_STARTED; resume only on changed generator/output access. Lease released; schedule unchanged. [Raport](wallpapers/audit/2026-11-27/p0-hiellego-corrective-master-preflight.json).
+
+**Aktualizacja 28.11.2026 — plan równoległy:** 610 ID, zależności, kontrakty i statusy bez zmian. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, pełne QA 0/49, shared 13/22 DONE. 56 formalnie gotowych: 31 BASE TODO, 18 BASE REWORK, 7 shared REWORK. Usunięto globalną bramkę produkcji BASE; odrębne tory art/export/QA i M0. Nowy read-only selektor przeszedł 12 lokalnych syntetycznych asercji; brak nowej grafiki, kompozytu, odbioru lub dowodu działania APK. Git DNS nadal nie działa. Zmieniono instrukcję repo; aktualizacja usługi harmonogramu wymaga potwierdzenia. [Raport](wallpapers/audit/2026-11-28/parallel-production-replan.json).

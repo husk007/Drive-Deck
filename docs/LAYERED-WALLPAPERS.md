@@ -6,6 +6,8 @@ Każda lokalizacja ma być sceną złożoną z osobnych materiałów. Ten sam ka
 
 **Ten dokument określa wymagania toru materiałów graficznych.** Zgodnie z [planem produkcji](wallpapers/PRODUCTION-PLAN.md) prosty odtwarzacz PNG/manifestu i CI/APK powstają równolegle z pilotem. Nie czekają na 49 scen. Pobieranie pogody, obliczenia astronomiczne, GPS i pełne animacje następują po dowodzie poprawności kontraktu. Ten dokument nie potwierdza istnienia plików ani wykonania testów. Wygenerowany obraz jest materiałem koncepcyjnym, dopóki nie przejdzie kontroli geometrii, przezroczystości i dopasowania warstw.
 
+**Aktualizacja 28.11.2026:** niezależny katalog REF+BASE wszystkich 49 scen może powstawać równolegle z pilotem na własnych zaakceptowanych zależnościach. Nie zmieniono kontraktu materiałów ani końcowego QA. Zobacz [plan](wallpapers/PRODUCTION-PLAN.md) i [specyfikację produktu](PRODUCT-SPEC.md).
+
 ## 1. Wspólny kadr i format
 
 Preferowany format główny: **2048 × 1152 px, proporcje 16:9, PNG RGBA, 8 bitów na kanał, sRGB, zwykły kanał alfa bez premultiplikacji**. Faktyczny natywny rozmiar odczytujemy z pliku i zapisujemy w camera.json. Inny natywny rozmiar, np. 1672 × 941, jest dopuszczalny; wszystkie warstwy tej samej sceny muszą później zachować identyczne wymiary i kadr. Nie powiększamy materiału, aby pozornie spełnić deklarację 4K. Jest to format materiałów, a nie deklaracja rozdzielczości ekranu Toyoty. Docelowy kadr dla samochodu wymaga później sprawdzenia rzeczywistego obszaru wyświetlania.

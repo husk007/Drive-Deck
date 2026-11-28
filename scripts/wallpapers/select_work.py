@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Read-only queue planner; explicit capabilities and changed-input evidence."""
+import argparse
+import collections
+import json
+from pathlib import Path
+
+
+ACCEPTED = {'DONE', 'N_A'}
+PENDING = {'TODO', 'REWORK', 'BLOCKED', 'REVIEW'}
+MANDATORY = {'REF', 'BASE', 'DEPTH', 'PREVIEW', 'QA'}
+
+
+def plan(backlog, capabilities, changed, masters=None, inputs=None):
+    masters, inputs = masters or {}, inputs or {}
+    tasks = backlog['tasks']
+    by_id = {t['id']: t for t in tasks}
+    if len(tasks) != 610 or len(by_id) != 610 or len(backlog['scenes']) != 49:
+        raise ValueError('assets-v1 scope mismatch')
+    if any(d not in by_id for t in tasks for d in t['dependencies']):
+        raise ValueError('unknown dependency')
+    if any(t['stage'] in MANDATORY and t['status'] == 'N_A' for t in tasks):
+        raise ValueError('mandatory stage cannot be N_A')
+    for evidence in (changed, masters, inputs):
+        if set(evidence) - set(by_id) or any(not v.strip() for v in evidence.values()):
+            raise ValueError('evidence must name a task and nonempty evidence')
+    if any(by_id[tid]['stage'] != 'BASE' for tid in masters):
+        raise ValueError('master evidence only applies to BASE')
+    counts = collections.Counter(t['status'] for t in tasks)
+    report = {'counts': dict(counts), 'active_run': backlog.get('active_run'),
+              'formally_ready': 0, 'eligible': [], 'holds': {},
+              'capabilities': sorted(capabilities), 'changed_evidence': changed,
+              'master_evidence': masters, 'input_evidence': inputs}
+    for t in sorted(tasks, key=lambda x: (x['queue_order'], x['id'])):
+        if t['status'] not in PENDING:
+            continue
+        if any(by_id[d]['status'] not in ACCEPTED for d in t['dependencies']):
+            continue
+        report['formally_ready'] += 1
+        stage, tid = t['stage'], t['id']
+        # Existing failures remain quarantined until actual evidence changes.
+        if (t.get('failure_key') or t.get('resume_condition') or t['status'] in {'REWORK', 'BLOCKED'}) and tid not in changed:
+            reason = 'unchanged_failure'
+        elif report['active_run'] or counts['IN_PROGRESS']:
+            reason = 'lease_or_recovery_required'
+        elif stage == 'REF' and 'reference' not in capabilities:
+            reason = 'reference_access_required'
+        elif stage == 'BASE' and (not {'reference', 'native_io', 'compose'} <= capabilities
+                                  or ('imagegen' not in capabilities and tid not in masters)):
+            reason = 'base_capabilities_required'
+        elif stage != 'REF' and not {'native_io', 'compose'} <= capabilities:
+            reason = 'native_io_and_compose_required'
+        elif stage not in {'REF', 'BASE', 'DEPTH', 'PREVIEW', 'QA'} and tid not in inputs:
+            # Some art or technical work is possible, but confirm specific inputs/method first.
+            reason = 'specific_inputs_and_method_required'
+        else:
+            lane = 'catalog' if stage in {'REF', 'BASE'} else 'layers_and_qa'
+            report['eligible'].append({'id': tid, 'lane': lane, 'queue_order': t['queue_order']})
+            continue
+        report['holds'].setdefault(reason, []).append(tid)
+    report['eligible_count'] = len(report['eligible'])
+    report['note'] = 'Planning only; evidence and capabilities must be independently verified. No lease, write, or acceptance.'
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=Path('.'))
+    parser.add_argument('--capability', action='append', choices=['reference', 'imagegen', 'native_io', 'compose'], default=[])
+    parser.add_argument('--changed', action='append', default=[], metavar='TASK_ID=EVIDENCE')
+    parser.add_argument('--master', action='append', default=[], metavar='BASE_ID=EVIDENCE')
+    parser.add_argument('--input', action='append', default=[], metavar='TASK_ID=EVIDENCE')
+    args = parser.parse_args()
+
+    def evidence_map(entries):
+        result = {}
+        for entry in entries:
+            tid, sep, evidence = entry.partition('=')
+            if not sep or tid in result:
+                parser.error('use one TASK_ID=EVIDENCE per option and task')
+            result[tid] = evidence
+        return result
+
+    report = plan(json.loads((args.root / 'docs/wallpapers/BACKLOG.json').read_text(encoding='utf-8')),
+                  set(args.capability), evidence_map(args.changed), evidence_map(args.master), evidence_map(args.input))
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    main()
