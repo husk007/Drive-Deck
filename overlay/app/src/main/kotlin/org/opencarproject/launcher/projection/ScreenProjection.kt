@@ -194,29 +194,82 @@ class ProjectionService : Service() {
 
 /**
  * Invisible 1x1 overlay with FLAG_KEEP_SCREEN_ON: while the car shows the mirrored phone, the
- * phone screen must not time out and lock. Needs "display over other apps".
+ * phone screen must not time out and lock. Needs "display over other apps". The transparent
+ * pixel sits in the camera cut-out (the screen shows nothing there) and follows it when the
+ * phone rotates; without a cut-out it goes to the top-left corner.
  */
 object KeepAwakeOverlay {
     private var view: View? = null
+    private var params: WindowManager.LayoutParams? = null
+    private var callbacks: android.content.ComponentCallbacks? = null
 
     fun show(context: Context) {
         if (view != null || !Settings.canDrawOverlays(context)) return
         val app = context.applicationContext
-        val params = WindowManager.LayoutParams(
+        val layout = WindowManager.LayoutParams(
             1, 1,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-                WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
-        )
+        ).apply {
+            gravity = android.view.Gravity.TOP or android.view.Gravity.START
+            // Allowed to sit inside the cut-out area itself.
+            if (Build.VERSION.SDK_INT >= 30) {
+                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            } else if (Build.VERSION.SDK_INT >= 28) {
+                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        place(app, layout)
         val pixel = View(app).apply { alpha = 0f }
-        runCatching { app.getSystemService(WindowManager::class.java).addView(pixel, params) }
-            .onSuccess { view = pixel }
+        runCatching { app.getSystemService(WindowManager::class.java).addView(pixel, layout) }
+            .onSuccess {
+                view = pixel
+                params = layout
+                val listener = object : android.content.ComponentCallbacks {
+                    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) = reposition(app)
+                    @Deprecated("Deprecated in Java")
+                    override fun onLowMemory() = Unit
+                }
+                app.registerComponentCallbacks(listener)
+                callbacks = listener
+            }
     }
 
     fun hide(context: Context) {
         val current = view ?: return
-        runCatching { context.applicationContext.getSystemService(WindowManager::class.java).removeView(current) }
+        val app = context.applicationContext
+        runCatching { app.getSystemService(WindowManager::class.java).removeView(current) }
+        callbacks?.let { app.unregisterComponentCallbacks(it) }
+        callbacks = null
         view = null
+        params = null
+    }
+
+    /** Rotation changed: the cut-out is now elsewhere. */
+    private fun reposition(app: Context) {
+        val current = view ?: return
+        val layout = params ?: return
+        place(app, layout)
+        runCatching { app.getSystemService(WindowManager::class.java).updateViewLayout(current, layout) }
+    }
+
+    private fun place(app: Context, layout: WindowManager.LayoutParams) {
+        val (x, y) = org.opencarproject.launcher.core.pure.MirrorMapping.hiddenPixelSpot(cutoutRects(app))
+        layout.x = x
+        layout.y = y
+    }
+
+    private fun cutoutRects(app: Context): List<IntArray> {
+        val cutout = when {
+            Build.VERSION.SDK_INT >= 30 ->
+                app.getSystemService(WindowManager::class.java).maximumWindowMetrics.windowInsets.displayCutout
+            Build.VERSION.SDK_INT >= 29 ->
+                app.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)?.cutout
+            else -> null
+        } ?: return emptyList()
+        return cutout.boundingRects.map { intArrayOf(it.left, it.top, it.right, it.bottom) }
     }
 }

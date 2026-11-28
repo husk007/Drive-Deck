@@ -21,4 +21,16 @@ object MirrorMapping {
         if (px < 0f || py < 0f || px > phoneWidth || py > phoneHeight) return null
         return px to py
     }
+
+    /**
+     * Where to put the 1x1 keep-awake pixel so nobody can see it: the centre of the camera
+     * cut-out (the screen shows nothing there), the largest one if several; without a cut-out
+     * the top-left corner (under the status bar and the rounded screen corner).
+     * Rects are [left, top, right, bottom] in screen pixels of the current rotation.
+     */
+    fun hiddenPixelSpot(cutouts: List<IntArray>): Pair<Int, Int> {
+        val rect = cutouts.filter { it.size == 4 && it[2] > it[0] && it[3] > it[1] }
+            .maxByOrNull { (it[2] - it[0]) * (it[3] - it[1]) } ?: return 0 to 0
+        return (rect[0] + rect[2]) / 2 to (rect[1] + rect[3]) / 2
+    }
 }
