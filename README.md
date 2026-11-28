@@ -5,6 +5,8 @@ Prywatny projekt eksperymentalnego pulpitu samochodowego na Androida dla testów
 ## Dokumentacja produktu i produkcji
 
 - [Szczegółowa specyfikacja produktu i architektury](docs/PRODUCT-SPEC.md) — funkcje, ekrany, źródła materiałów, aplikacje zewnętrzne, renderer, bezpieczeństwo, integracje i testy.
+- [Kontrakty implementacyjne i plan testów](docs/IMPLEMENTATION-CONTRACT.md) — źródła danych, aplikacje, renderer, scenariusze odbioru.
+- [Pełny katalog 49 lokalizacji i 22 shared](docs/wallpapers/CATALOG.md) — wykaz motywów i statusów.
 - [Równoległy plan produkcji tapet](docs/wallpapers/PRODUCTION-PLAN.md) i [środowisko wykonawcze](docs/wallpapers/EXECUTION-ENVIRONMENT.md) — niezależny katalog BASE, pilot, eksport i QA, bez zmiany kryteriów 610 rekordów.
 - [ROADMAP](ROADMAP.md) · [Kontrakt materiałów](docs/LAYERED-WALLPAPERS.md) · [Backlog](docs/wallpapers/BACKLOG.json).
 
