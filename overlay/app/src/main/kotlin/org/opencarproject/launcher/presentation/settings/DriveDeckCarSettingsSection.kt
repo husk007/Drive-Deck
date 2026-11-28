@@ -156,6 +156,7 @@ fun DriveDeckCarSettingsSection() {
             Hint(stringResource(R.string.drivedeck_shizuku_play_desc))
         }
         message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
+        Hint(stringResource(R.string.drivedeck_origin))
         HorizontalDivider()
     }
 

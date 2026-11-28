@@ -175,7 +175,7 @@ def apply(upstream: Path) -> None:
         '        </activity>',
         '                <category android:name="android.intent.category.DEFAULT" />\n'
         '            </intent-filter>\n'
-        '            <!-- Show DriveDeck in app pickers such as AA Anything. -->\n'
+        '            <!-- DriveDeck: also listed as a normal app in the phone app drawer. -->\n'
         '            <intent-filter>\n'
         '                <action android:name="android.intent.action.MAIN" />\n'
         '                <category android:name="android.intent.category.LAUNCHER" />\n'

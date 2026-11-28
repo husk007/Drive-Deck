@@ -9,8 +9,8 @@ konkretnego egzemplarza nie potwierdzono.
 - Żadnych założonych na sztywno 800×480 ani 1280×720 jako rozdzielczości auta.
 - Dla natywnego Androida: Compose Canvas wypełnia **rzeczywisty obszar widoku**,
   także wtedy, gdy interfejs Android Auto zajmuje część ekranu.
-- Dla potencjalnej integracji AA Suite: SurfaceContainer dostarcza szerokość,
-  wysokość i DPI. Adapter musi używać tych wartości, a nie rozmiaru telefonu.
+- W Android Auto: SurfaceContainer dostarcza szerokość, wysokość i DPI;
+  ekran auta DriveDeck używa tych wartości, a nie rozmiaru telefonu.
 - Widżety o minimalnym celu dotykowym 48 dp; priorytet ma czytelność.
 - Tapeta bez płynnych efektów rozpraszających; regionalna scena obliczana w locie
   w proporcjach do rozmiaru Canvas (rysunek wektorowy, nie bitmapa).
@@ -36,6 +36,6 @@ rozmiar i DPI ekranu Corolli zapisze się w logcat jako **DriveDeck/CarViewport*
 DriveDeck w Android Auto (`adb logcat -s DriveDeck/CarViewport`). Pulpit w aucie rysowany jest
 w tym rozmiarze, a tekst mieści się w obszarze stabilnym podanym przez hosta.
 
-**Ważne:** AA Anything to nieoficjalna metoda projekcji. Ani projekt, ani
-przechodzące testy jednostkowe nie potwierdzają zgodności z fabryczną Corollą.
+**Ważne:** przechodzące testy jednostkowe nie potwierdzają zgodności z fabryczną
+Corollą; rozstrzyga test w aucie.
 Test wyłącznie podczas postoju.
