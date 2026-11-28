@@ -499,3 +499,5 @@ P0 native PNG encoding gate: 6/6 exact archived native source SHA-256 matches an
 
 
 **Uzupełnienie weryfikacji 28.11.2026:** niezależny odczyt usługi potwierdził pełną treść TASK-PROMPT.md (SHA-256 z pełnych bajtów przez Python hashlib), aktywność i niezmienioną częstotliwość. Zachowano poprzedni dowód błędu odczytu get; nie oznacza on już braku potwierdzenia konfiguracji. Nie potwierdzono jeszcze wykonania pracy graficznej z nową instrukcją. Bez zmiany liczników i zależności.
+
+**Kontrola 2026-11-28 — Toruń (istniejący Gamma pilot):** niezależna ocena wizualna attempt2 i wybranej referencji potwierdza REWORK; rejestracja istniejącego kandydata, 0 nowych PNG/generacji/kompozytów/DONE. 62 DONE / 1 REVIEW / 28 REWORK / 519 TODO; REF 49/49, zaakceptowane BASE 0/49, pełne QA 0/49, shared 13/22. [Raport](wallpapers/audit/2026-11-28/torun-gamma-intake-review.json).
