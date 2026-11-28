@@ -21,8 +21,6 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import org.opencarproject.launcher.R
-import org.opencarproject.launcher.shizuku.ShizukuBridge
-import org.opencarproject.launcher.shizuku.ShizukuStatus
 
 @Suppress("DEPRECATION")
 private fun CarContext.icon(res: Int): CarIcon = CarIcon.Builder(IconCompat.createWithResource(this, res)).build()
@@ -128,11 +126,8 @@ class AppsScreen(carContext: CarContext, private val renderer: CarSurfaceRendere
             .build()
     }
 
+    /** With Shizuku: the app on its own car display. Without: the phone screen is mirrored (fallback). */
     private fun open(app: CarApp) {
-        if (ShizukuBridge.status() != ShizukuStatus.READY) {
-            CarToast.makeText(carContext, carContext.getString(R.string.drivedeck_car_need_shizuku), CarToast.LENGTH_LONG).show()
-            return
-        }
         screenManager.push(MirrorScreen(carContext, renderer, app))
     }
 }
@@ -143,6 +138,7 @@ class AppsScreen(carContext: CarContext, private val renderer: CarSurfaceRendere
  */
 class MirrorScreen(carContext: CarContext, private val renderer: CarSurfaceRenderer, private val app: CarApp) : Screen(carContext) {
     init {
+        renderer.onMirrorEnded = { screenManager.pop() }
         lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 lifecycleScope.launch {

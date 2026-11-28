@@ -108,7 +108,10 @@ def apply(upstream: Path) -> None:
         "    <application\n",
         "    <!-- DriveDeck: Android Auto navigation-category app with its own drawing surface. -->\n"
         '    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />\n'
-        '    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />\n\n'
+        '    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />\n'
+        "    <!-- DriveDeck: phone screen in the car without Shizuku (MediaProjection fallback). -->\n"
+        '    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n'
+        '    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />\n\n'
         "    <application\n",
     )
     replace_once(
@@ -126,6 +129,30 @@ def apply(upstream: Path) -> None:
         '                <action android:name="androidx.car.app.CarAppService" />\n'
         '                <category android:name="androidx.car.app.category.NAVIGATION" />\n'
         "            </intent-filter>\n"
+        "        </service>\n"
+        "        <!-- DriveDeck: fallback without Shizuku - screen-recording consent, projection service, touch. -->\n"
+        "        <activity\n"
+        '            android:name="org.opencarproject.launcher.projection.ProjectionConsentActivity"\n'
+        '            android:excludeFromRecents="true"\n'
+        '            android:exported="false"\n'
+        '            android:launchMode="singleTop"\n'
+        '            android:taskAffinity=""\n'
+        '            android:theme="@android:style/Theme.Translucent.NoTitleBar" />\n'
+        "        <service\n"
+        '            android:name="org.opencarproject.launcher.projection.ProjectionService"\n'
+        '            android:exported="false"\n'
+        '            android:foregroundServiceType="mediaProjection" />\n'
+        "        <service\n"
+        '            android:name="org.opencarproject.launcher.projection.DriveDeckTouchService"\n'
+        '            android:exported="true"\n'
+        '            android:label="@string/drivedeck_touch_service_label"\n'
+        '            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">\n'
+        "            <intent-filter>\n"
+        '                <action android:name="android.accessibilityservice.AccessibilityService" />\n'
+        "            </intent-filter>\n"
+        "            <meta-data\n"
+        '                android:name="android.accessibilityservice"\n'
+        '                android:resource="@xml/drivedeck_touch_service" />\n'
         "        </service>\n"
         "        <!-- DriveDeck: Shizuku hands its binder to DriveDeck through this provider. -->\n"
         "        <provider\n"

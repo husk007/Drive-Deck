@@ -36,6 +36,16 @@ import org.opencarproject.launcher.presentation.background.WallpaperFrame
 import org.opencarproject.launcher.presentation.background.drawWallpaper
 import org.opencarproject.launcher.data.source.LauncherNotificationListener
 import org.opencarproject.launcher.data.source.MediaSessionSource
+import android.content.Intent
+import androidx.car.app.CarToast
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import org.opencarproject.launcher.core.pure.MirrorMapping
+import org.opencarproject.launcher.projection.DriveDeckTouchService
+import org.opencarproject.launcher.projection.KeepAwakeOverlay
+import org.opencarproject.launcher.projection.ScreenProjection
+import org.opencarproject.launcher.shizuku.ShizukuStatus
 import org.opencarproject.launcher.shizuku.IDriveDeckShell
 import org.opencarproject.launcher.shizuku.ShellResult
 import org.opencarproject.launcher.shizuku.ShizukuBridge
@@ -66,6 +76,8 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     private var artKey: String? = null
 
     private var mirrorDisplay: Int = -1
+    private var projecting = false
+    private var pipe: MirrorPipe? = null
     private var mirrorShell: IDriveDeckShell? = null
     private var pendingScrollX = 0f
     private var pendingScrollY = 0f
@@ -76,7 +88,10 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 
     val currentSettings: DriveDeckSettings get() = settings
     val currentPanels: CarPanels get() = panels
-    val isMirroring: Boolean get() = mirrorDisplay >= 0
+    val isMirroring: Boolean get() = mirrorDisplay >= 0 || projecting
+
+    /** Called when the phone-screen mirror ends on its own (projection stopped on the phone). */
+    var onMirrorEnded: (() -> Unit)? = null
 
     /** Set by the dashboard screen: open the notification list / refresh its action strip. */
     var onOpenNotifications: (() -> Unit)? = null
@@ -93,6 +108,17 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         jobs += scope.launch { MediaSessionSource.nowPlaying.collect { updatePanels() } }
         jobs += scope.launch { LauncherNotificationListener.notifications.collect { updatePanels() } }
         jobs += scope.launch { LauncherNotificationListener.navigation.collect { updatePanels() } }
+        jobs += scope.launch {
+            ScreenProjection.projection.collect { projection ->
+                if (projection == null && projecting) {
+                    projecting = false
+                    KeepAwakeOverlay.hide(carContext)
+                    closePipe()
+                    render()
+                    onMirrorEnded?.invoke()
+                }
+            }
+        }
         jobs += scope.launch {
             prefs.flow.collect {
                 val appsChanged = it.carApps != settings.carApps
@@ -118,6 +144,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         jobs.forEach { it.cancel() }
         jobs.clear()
         MediaSessionSource.stop()
+        ScreenProjection.stop(carContext.applicationContext)
         if (isMirroring) releaseMirrorNow()
     }
 
@@ -173,7 +200,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 
     override fun onClick(x: Float, y: Float) {
         if (!isMirroring) {
-            // Dashboard: media buttons and the notifications card are tappable.
+            // Dashboard: the notification bar/card is tappable.
             val controls = MediaSessionSource.controller?.transportControls
             when {
                 targets.previous?.contains(x, y) == true -> controls?.skipToPrevious()
@@ -183,7 +210,11 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
             }
             return
         }
-        shellAsync("input -d $mirrorDisplay tap ${x.roundToInt()} ${y.roundToInt()}")
+        if (projecting) {
+            toPhone(x, y)?.let { (px, py) -> DriveDeckTouchService.tap(px, py) }
+        } else {
+            shellAsync("input -d $mirrorDisplay tap ${x.roundToInt()} ${y.roundToInt()}")
+        }
     }
 
     override fun onScroll(distanceX: Float, distanceY: Float) {
@@ -195,36 +226,69 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         scrollJob = scope.launch {
             delay(120)
             val c = container ?: return@launch
-            val cx = c.width / 2
-            val cy = c.height / 2
-            val tx = (cx - pendingScrollX).roundToInt().coerceIn(0, c.width - 1)
-            val ty = (cy - pendingScrollY).roundToInt().coerceIn(0, c.height - 1)
+            val cx = c.width / 2f
+            val cy = c.height / 2f
+            val tx = (cx - pendingScrollX).coerceIn(0f, c.width - 1f)
+            val ty = (cy - pendingScrollY).coerceIn(0f, c.height - 1f)
             pendingScrollX = 0f
             pendingScrollY = 0f
-            shellAsync("input -d $mirrorDisplay swipe $cx $cy $tx $ty 150")
+            swipe(cx, cy, tx, ty, 150)
         }
     }
 
     override fun onFling(velocityX: Float, velocityY: Float) {
         if (!isMirroring) return
         val c = container ?: return
-        val cx = c.width / 2
-        val cy = c.height / 2
-        val tx = (cx + velocityX * 0.08f).roundToInt().coerceIn(0, c.width - 1)
-        val ty = (cy + velocityY * 0.08f).roundToInt().coerceIn(0, c.height - 1)
-        shellAsync("input -d $mirrorDisplay swipe $cx $cy $tx $ty 80")
+        val cx = c.width / 2f
+        val cy = c.height / 2f
+        val tx = (cx + velocityX * 0.08f).coerceIn(0f, c.width - 1f)
+        val ty = (cy + velocityY * 0.08f).coerceIn(0f, c.height - 1f)
+        swipe(cx, cy, tx, ty, 80)
+    }
+
+    private fun swipe(fromX: Float, fromY: Float, toX: Float, toY: Float, durationMs: Long) {
+        if (projecting) {
+            val from = toPhone(fromX, fromY) ?: return
+            val to = toPhone(toX, toY) ?: return
+            DriveDeckTouchService.swipe(from.first, from.second, to.first, to.second, durationMs)
+        } else {
+            shellAsync(
+                "input -d $mirrorDisplay swipe ${fromX.roundToInt()} ${fromY.roundToInt()} ${toX.roundToInt()} ${toY.roundToInt()} $durationMs",
+            )
+        }
+    }
+
+    /** Car surface point -> phone screen point for the mirrored (letterboxed) phone screen. */
+    private fun toPhone(x: Float, y: Float): Pair<Float, Float>? {
+        val c = container ?: return null
+        val phone = ScreenProjection.phoneSize(carContext)
+        return MirrorMapping.toPhone(x, y, c.width, c.height, phone.x, phone.y)
     }
 
     // ---------------------------------------------------------------- phone app on the car screen
 
-    /** Returns `null` on success, otherwise a message for the driver. */
+    /**
+     * Shows [component] on the car screen. With Shizuku: the app runs on its own virtual display.
+     * Without Shizuku: fallback — the app opens on the phone and the whole phone screen is
+     * mirrored with MediaProjection (needs "display over other apps"; touch needs the DriveDeck
+     * accessibility service). Returns `null` on success, otherwise a message for the driver.
+     */
     suspend fun startMirror(component: ComponentName): String? {
+        if (ShizukuBridge.status() == ShizukuStatus.READY) return startShizukuMirror(component)
+        return startProjectionMirror(component)
+    }
+
+    private suspend fun startShizukuMirror(component: ComponentName): String? {
         val c = container ?: return carContext.getString(R.string.drivedeck_car_no_surface)
         val surface = c.surface ?: return carContext.getString(R.string.drivedeck_car_no_surface)
         val shell = ShizukuBridge.shell(carContext) ?: return carContext.getString(R.string.drivedeck_car_need_shizuku)
         if (isMirroring) stopMirror()
-        val id = withContext(Dispatchers.IO) { runCatching { shell.createDisplay(surface, c.width, c.height, c.dpi) }.getOrDefault(-1) }
+        val newPipe = MirrorPipe(c.width, c.height, surface)
+        val id = withContext(Dispatchers.IO) {
+            runCatching { shell.createDisplay(newPipe.inputSurface, c.width, c.height, c.dpi) }.getOrDefault(-1)
+        }
         if (id < 0) {
+            newPipe.close()
             val why = runCatching { shell.lastError() }.getOrDefault("")
             Log.w("DriveDeck/Mirror", "createDisplay failed: $why")
             render()
@@ -232,6 +296,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         }
         mirrorDisplay = id
         mirrorShell = shell
+        pipe = newPipe
         val result = withContext(Dispatchers.IO) {
             ShellResult.parse(
                 runCatching {
@@ -247,7 +312,51 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         return null
     }
 
+    private suspend fun startProjectionMirror(component: ComponentName): String? {
+        val app = carContext.applicationContext
+        if (!ScreenProjection.canDrawOverlays(app)) return carContext.getString(R.string.drivedeck_car_need_overlay)
+        val c = container ?: return carContext.getString(R.string.drivedeck_car_no_surface)
+        val surface = c.surface ?: return carContext.getString(R.string.drivedeck_car_no_surface)
+        if (isMirroring) stopMirror()
+        if (ScreenProjection.projection.value == null) {
+            ScreenProjection.requestConsent(app)
+            CarToast.makeText(carContext, carContext.getString(R.string.drivedeck_car_confirm_on_phone), CarToast.LENGTH_LONG).show()
+            withTimeoutOrNull(90_000) { ScreenProjection.projection.filterNotNull().first() }
+                ?: return carContext.getString(R.string.drivedeck_car_consent_timeout)
+        }
+        // Keep the phone awake, open the chosen app on the phone, then mirror the phone screen.
+        KeepAwakeOverlay.show(app)
+        runCatching {
+            app.startActivity(
+                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(component)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED),
+            )
+        }.onFailure { Log.w("DriveDeck/Projection", "cannot open ${component.flattenToShortString()}", it) }
+        val newPipe = MirrorPipe(c.width, c.height, surface)
+        if (!ScreenProjection.attach(newPipe.inputSurface, c.width, c.height, c.dpi)) {
+            newPipe.close()
+            KeepAwakeOverlay.hide(app)
+            render()
+            return carContext.getString(R.string.drivedeck_car_display_failed, "MediaProjection")
+        }
+        projecting = true
+        pipe = newPipe
+        if (!DriveDeckTouchService.isActive) {
+            CarToast.makeText(carContext, carContext.getString(R.string.drivedeck_car_view_only), CarToast.LENGTH_LONG).show()
+        }
+        Log.i("DriveDeck/Projection", "mirroring phone screen for ${component.flattenToShortString()}")
+        return null
+    }
+
     suspend fun stopMirror() {
+        if (projecting) {
+            projecting = false
+            ScreenProjection.detach()
+            KeepAwakeOverlay.hide(carContext)
+            closePipe()
+            render()
+            return
+        }
         val id = mirrorDisplay
         val shell = mirrorShell
         mirrorDisplay = -1
@@ -255,10 +364,22 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         if (id >= 0 && shell != null) {
             withContext(Dispatchers.IO) { runCatching { shell.releaseDisplay(id) } }
         }
+        closePipe()
         render()
     }
 
+    private fun closePipe() {
+        pipe?.close()
+        pipe = null
+    }
+
     private fun releaseMirrorNow() {
+        if (projecting) {
+            projecting = false
+            ScreenProjection.detach()
+            KeepAwakeOverlay.hide(carContext)
+        }
+        closePipe()
         val id = mirrorDisplay
         val shell = mirrorShell
         mirrorDisplay = -1
@@ -266,7 +387,9 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         if (id >= 0 && shell != null) scope.launch(Dispatchers.IO) { runCatching { shell.releaseDisplay(id) } }
     }
 
-    fun sendBack() = shellAsync("input -d $mirrorDisplay keyevent KEYCODE_BACK")
+    fun sendBack() {
+        if (projecting) DriveDeckTouchService.back() else shellAsync("input -d $mirrorDisplay keyevent KEYCODE_BACK")
+    }
 
     private fun shellAsync(command: String) {
         val shell = mirrorShell ?: return
