@@ -25,7 +25,7 @@ Kod DriveDeck korzysta z siedmiu klas Open Car Project: `WeatherSource` i `Curre
 | Program lub usługa | Potrzebny? | Do czego |
 | --- | --- | --- |
 | Android Auto (Google) | **Tak, w aucie** | To sama projekcja na ekran samochodu; DriveDeck jest zwykłą aplikacją Android Auto. Telefon działa bez niego. |
-| Shizuku | **Opcjonalnie** | Aplikacje z telefonu na ekranie auta, nadawanie uprawnień jednym przyciskiem, oznaczenie instalacji jako ze Sklepu Play |
+| Shizuku | **Opcjonalnie** | Uruchamianie aplikacji z telefonu na ekranie auta, nadawanie uprawnień jednym przyciskiem, oznaczenie instalacji jako ze Sklepu Play. Bez Shizuku lista wybranych aplikacji nadal jest widoczna w aucie, ale nie da się ich na nim uruchomić: Android pozwala na to tylko z uprawnieniami poziomu `adb shell` |
 | Open-Meteo (usługa sieciowa) | Opcjonalnie | Pogoda; bez sieci tapeta pokazuje „brak danych” |
 
 ## 4. Czego DriveDeck nie używa

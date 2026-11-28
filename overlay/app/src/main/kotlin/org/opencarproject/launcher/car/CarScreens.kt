@@ -29,28 +29,36 @@ private fun CarContext.icon(res: Int): CarIcon = CarIcon.Builder(IconCompat.crea
 
 /**
  * Home on the car screen: wallpaper dashboard with the notification bar, clock, weather,
- * navigation and notifications on the surface; Apps and Notifications in the host's action strip
+ * navigation and notifications on the surface; Apps (only when some are chosen) and Notifications
+ * in the host's action strip
  * (they work even on hosts that do not forward taps on the surface; the host hides the strip
  * after a few seconds and shows it again on a tap). Media controls are Android Auto's own.
  */
 class DashboardScreen(carContext: CarContext, private val renderer: CarSurfaceRenderer) : Screen(carContext) {
     init {
         renderer.onOpenNotifications = { screenManager.push(NotificationsScreen(carContext, renderer)) }
+        renderer.onAppsChanged = { invalidate() }
     }
 
     override fun onGetTemplate(): Template {
-        val apps = Action.Builder()
-            .setTitle(carContext.getString(R.string.drivedeck_car_apps))
-            .setIcon(carContext.icon(R.drawable.drivedeck_ic_apps))
-            .setOnClickListener { screenManager.push(AppsScreen(carContext, renderer)) }
-            .build()
-        val notices = Action.Builder()
-            .setTitle(carContext.getString(R.string.notifications))
-            .setOnClickListener { screenManager.push(NotificationsScreen(carContext, renderer)) }
-            .build()
-        return NavigationTemplate.Builder()
-            .setActionStrip(ActionStrip.Builder().addAction(apps).addAction(notices).build())
-            .build()
+        val strip = ActionStrip.Builder()
+        // "Apps" only when at least one chosen app is still installed on the phone.
+        if (CarApps.resolve(carContext, renderer.currentSettings.carApps).isNotEmpty()) {
+            strip.addAction(
+                Action.Builder()
+                    .setTitle(carContext.getString(R.string.drivedeck_car_apps))
+                    .setIcon(carContext.icon(R.drawable.drivedeck_ic_apps))
+                    .setOnClickListener { screenManager.push(AppsScreen(carContext, renderer)) }
+                    .build(),
+            )
+        }
+        strip.addAction(
+            Action.Builder()
+                .setTitle(carContext.getString(R.string.notifications))
+                .setOnClickListener { screenManager.push(NotificationsScreen(carContext, renderer)) }
+                .build(),
+        )
+        return NavigationTemplate.Builder().setActionStrip(strip.build()).build()
     }
 }
 

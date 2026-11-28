@@ -82,6 +82,9 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     var onOpenNotifications: (() -> Unit)? = null
     var onPlaybackChanged: (() -> Unit)? = null
 
+    /** Called when the list of apps chosen for the car changes (shows/hides the Apps button). */
+    var onAppsChanged: (() -> Unit)? = null
+
     fun start() {
         carContext.getCarService(AppManager::class.java).setSurfaceCallback(this)
         // The launcher's own sources: media session (via notification access) and notifications.
@@ -90,7 +93,14 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         jobs += scope.launch { MediaSessionSource.nowPlaying.collect { updatePanels() } }
         jobs += scope.launch { LauncherNotificationListener.notifications.collect { updatePanels() } }
         jobs += scope.launch { LauncherNotificationListener.navigation.collect { updatePanels() } }
-        jobs += scope.launch { prefs.flow.collect { settings = it; refresh() } }
+        jobs += scope.launch {
+            prefs.flow.collect {
+                val appsChanged = it.carApps != settings.carApps
+                settings = it
+                if (appsChanged) onAppsChanged?.invoke()
+                refresh()
+            }
+        }
         jobs += scope.launch { DriveDeckWeather.state.collect { refresh() } }
         jobs += scope.launch {
             while (isActive) {
