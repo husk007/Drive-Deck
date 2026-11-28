@@ -16,9 +16,12 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.rotate
+import org.opencarproject.launcher.core.pure.Astronomy
 import org.opencarproject.launcher.core.pure.DayPhase
+import org.opencarproject.launcher.core.pure.SkyPoint
 import org.opencarproject.launcher.core.pure.LandscapeKind
-import org.opencarproject.launcher.core.pure.LunarPhase
 import org.opencarproject.launcher.core.pure.Placement
 import org.opencarproject.launcher.core.pure.SceneArt
 import org.opencarproject.launcher.core.pure.Season
@@ -28,9 +31,62 @@ import org.opencarproject.launcher.core.pure.WallpaperState
 import kotlin.random.Random
 
 /** Bitmaps converted once for Compose drawing. */
-class PreparedArt(sky: Bitmap?, foreground: Bitmap?) {
+class PreparedArt(sky: Bitmap?, foreground: Bitmap?, moon: Bitmap? = null, moonHalo: Bitmap? = null) {
     val sky: ImageBitmap? = sky?.asImageBitmap()
     val foreground: ImageBitmap? = foreground?.asImageBitmap()
+    val moon: ImageBitmap? = moon?.asImageBitmap()
+    val moonHalo: ImageBitmap? = moonHalo?.asImageBitmap()
+
+    /** Per column (96 across), the first opaque row of the foreground as a fraction of its height. */
+    val skyline: FloatArray? = foreground?.let(::skylineOf)
+}
+
+/** Where the painted foreground starts in each column: the open sky lies above it. */
+private fun skylineOf(bitmap: Bitmap): FloatArray {
+    val w = 96
+    val h = 54
+    val small = Bitmap.createScaledBitmap(bitmap, w, h, true)
+    val pixels = IntArray(w * h)
+    small.getPixels(pixels, 0, w, 0, 0, w, h)
+    return FloatArray(w) { x ->
+        var y = 0
+        while (y < h && (pixels[y * w + x] ushr 24) < 128) y++
+        y.toFloat() / h
+    }
+}
+
+/**
+ * Places a sky body of [radius] in the open sky of the current scene. Its direction comes from
+ * [point] (east left, west right); the altitude is scaled into the sky above the local skyline,
+ * moving up to ±12% sideways to clear buildings or peaks. `null` if there is no open sky there.
+ * Without a painted foreground the plain horizon mapping of [point] is used.
+ */
+private fun DrawScope.placeInSky(point: SkyPoint, altitude: Double, art: PreparedArt?, radius: Float): Offset? {
+    val foreground = art?.foreground
+    val skyline = art?.skyline
+    if (foreground == null || skyline == null) return Offset(point.x * size.width, point.y * size.height)
+    val p = SceneArt.coverBottom(foreground.width, foreground.height, size.width, size.height)
+    fun skyBottom(x: Float): Float {
+        val column = ((x - p.left) / p.width * skyline.size).toInt().coerceIn(0, skyline.size - 1)
+        return p.top + skyline[column] * p.height
+    }
+    val margin = radius * 1.5f
+    val baseX = (point.x * size.width).coerceIn(margin, size.width - margin)
+    var bestX = baseX
+    var best = Float.NEGATIVE_INFINITY
+    for (step in -12..12) {
+        val x = (baseX + step * 0.01f * size.width).coerceIn(margin, size.width - margin)
+        val score = minOf(skyBottom(x - radius), skyBottom(x), skyBottom(x + radius)) - kotlin.math.abs(x - baseX) * 0.6f
+        if (score > best) {
+            best = score
+            bestX = x
+        }
+    }
+    val bottom = minOf(skyBottom(bestX - radius), skyBottom(bestX), skyBottom(bestX + radius)) - radius * 1.3f
+    val top = radius * 1.6f
+    if (bottom - top < radius) return null
+    val y = bottom - (bottom - top) * (altitude.coerceIn(0.0, 75.0) / 75.0).toFloat()
+    return Offset(bestX, y)
 }
 
 private data class SceneryColors(val skyTop: Color, val skyBottom: Color, val land: Color, val accent: Color)
@@ -92,12 +148,9 @@ internal fun DrawScope.drawWallpaper(
     }
 
     if (state.sky.isClearish) {
-        if (state.dayPhase == DayPhase.NIGHT) {
-            drawStars(horizon)
-            if (env.phase != LunarPhase.NEW) drawMoon(env)
-        } else {
-            drawSun(state.dayPhase, horizon)
-        }
+        if (state.dayPhase == DayPhase.NIGHT) drawStars(horizon) else drawSun(state, env, horizonFraction, art)
+        // The Moon also shows by day; drawn before the foreground, so buildings and hills hide it.
+        drawMoon(state, env, horizonFraction, art)
     }
     drawClouds(state.sky, state.dayPhase, horizon)
 
@@ -161,20 +214,30 @@ private fun DrawScope.drawStars(horizon: Float) {
     }
 }
 
-/** Approximate sun placement by phase (not an ephemeris): low-left at dawn, high at day, low-right at dusk. */
-private fun DrawScope.drawSun(phase: DayPhase, horizon: Float) {
-    val (fx, fy, tint) = when (phase) {
-        DayPhase.DAWN -> Triple(0.18f, 0.82f, Color(0xFFFFC9A0))
-        DayPhase.DUSK -> Triple(0.80f, 0.80f, Color(0xFFFFB38A))
-        else -> Triple(0.70f, 0.28f, Color(0xFFFFF1C8))
+/** Sun at its real position (south-facing view); demo day without a visible Sun gets a fixed one. */
+private fun DrawScope.drawSun(state: WallpaperState, env: WallpaperEnvironment, horizonFraction: Float, art: PreparedArt?) {
+    val bodies = env.bodies
+    val point = bodies?.let { Astronomy.toScreen(it.sunAltitude, it.sunAzimuth, horizonFraction) }
+        ?: if (state.isDemo) demoSunPoint(state.dayPhase, horizonFraction) else return
+    val altitude = bodies?.sunAltitude ?: 20.0
+    val tint = when {
+        altitude < 3.0 -> Color(0xFFFFB38A)
+        altitude < 12.0 -> Color(0xFFFFD2A6)
+        else -> Color(0xFFFFF1C8)
     }
-    val center = Offset(size.width * fx, horizon * fy)
     val radius = minOf(size.width, size.height) * 0.05f
+    val center = placeInSky(point, altitude, art, radius) ?: return
     drawCircle(
         Brush.radialGradient(listOf(tint.copy(alpha = 0.35f), Color.Transparent), center, radius * 4f),
         radius * 4f, center,
     )
     drawCircle(tint.copy(alpha = 0.9f), radius, center)
+}
+
+private fun demoSunPoint(phase: DayPhase, horizonFraction: Float): SkyPoint = when (phase) {
+    DayPhase.DAWN -> SkyPoint(0.18f, horizonFraction * 0.82f)
+    DayPhase.DUSK -> SkyPoint(0.80f, horizonFraction * 0.80f)
+    else -> SkyPoint(0.62f, horizonFraction * 0.28f)
 }
 
 private fun DrawScope.drawClouds(sky: SkyCondition, phase: DayPhase, horizon: Float) {
@@ -378,28 +441,78 @@ private fun seasonalColors(base: SceneryColors, season: Season): SceneryColors =
     Season.WINTER -> base.copy(land = Color(0xFF4A5B68), accent = Color(0xFFB5CAD5))
 }
 
-/** Approximate illuminated disk, clipped to the circular Moon silhouette. */
-private fun DrawScope.drawMoon(env: WallpaperEnvironment) {
+/**
+ * The Moon at its real position with its real phase: lit part bounded by the terminator ellipse
+ * and turned towards the Sun (bright limb). Uses the shared lunar texture when packaged; the dark
+ * part keeps a faint earthshine. Demo night without a visible Moon gets a fixed position.
+ */
+private fun DrawScope.drawMoon(state: WallpaperState, env: WallpaperEnvironment, horizonFraction: Float, art: PreparedArt?) {
+    val bodies = env.bodies ?: return
+    val lit = bodies.moonIllumination.toFloat().coerceIn(0f, 1f)
+    if (lit < 0.02f) return
+    val point = Astronomy.toScreen(bodies.moonAltitude, bodies.moonAzimuth, horizonFraction)
+        ?: if (state.isDemo && state.dayPhase == DayPhase.NIGHT) SkyPoint(0.78f, horizonFraction * 0.3f) else return
+    val alpha = when (state.dayPhase) {
+        DayPhase.NIGHT -> 1f
+        DayPhase.DAWN, DayPhase.DUSK -> 0.85f
+        DayPhase.DAY -> 0.5f
+    }
     val radius = minOf(size.width, size.height) * 0.045f
-    val center = Offset(size.width * 0.83f, size.height * 0.17f)
-    drawCircle(Color(0xFF36445B), radius, center)
-    val waxing = env.phase == LunarPhase.WAXING_CRESCENT ||
-        env.phase == LunarPhase.FIRST_QUARTER || env.phase == LunarPhase.WAXING_GIBBOUS
-    val illumination = env.illuminatedFraction.toFloat().coerceIn(0f, 1f)
-    val lit = Color(0xFFE2DCC9)
-    // Simple clipped vertical strips produce a recognisable phase without bitmap assets.
-    val slices = 64
-    for (i in 0 until slices) {
-        val x = -radius + 2f * radius * (i + 0.5f) / slices
-        val norm = x / radius
-        val edge = kotlin.math.sqrt((1f - norm * norm).coerceAtLeast(0f)) * radius
-        val litSide = if (waxing) norm > 1f - 2f * illumination else norm < 2f * illumination - 1f
-        if (litSide) {
-            drawLine(
-                lit, Offset(center.x + x, center.y - edge),
-                // Slightly wider than a slice so neighbours overlap: no visible gaps between strips.
-                Offset(center.x + x, center.y + edge), strokeWidth = radius * 2f / slices + 1.5f,
+    val altitude = if (bodies.moonAltitude > -0.5) bodies.moonAltitude else 35.0
+    val center = placeInSky(point, altitude, art, radius) ?: return
+    val texture = art?.moon
+
+    if (state.dayPhase != DayPhase.DAY) {
+        val halo = art?.moonHalo
+        val haloRadius = radius * 4.5f
+        if (halo != null) {
+            drawImage(
+                halo, IntOffset.Zero, IntSize(halo.width, halo.height),
+                IntOffset((center.x - haloRadius).toInt(), (center.y - haloRadius).toInt()),
+                IntSize((haloRadius * 2).toInt(), (haloRadius * 2).toInt()),
+                alpha = 0.6f * lit * alpha,
             )
+        } else {
+            drawCircle(
+                Brush.radialGradient(listOf(Color(0x40DDE6F2), Color.Transparent), center, haloRadius),
+                haloRadius, center, alpha = lit * alpha,
+            )
+        }
+    }
+
+    // Lit shape in a frame where the bright limb points to +x; rotated onto the real direction.
+    val k = lit
+    val rx = radius * kotlin.math.abs(2f * k - 1f)
+    val disc = androidx.compose.ui.geometry.Rect(center.x - radius, center.y - radius, center.x + radius, center.y + radius)
+    val terminator = androidx.compose.ui.geometry.Rect(center.x - rx, center.y - radius, center.x + rx, center.y + radius)
+    val litPath = Path().apply {
+        moveTo(center.x, center.y - radius)
+        arcTo(disc, -90f, 180f, false)
+        if (k < 0.5f) arcTo(terminator, 90f, -180f, false) else arcTo(terminator, 90f, 180f, false)
+        close()
+    }
+    val angle = bodies.moonBrightLimbScreenAngle.toFloat()
+
+    fun drawDisc(a: Float) {
+        if (texture != null) {
+            drawImage(
+                texture, IntOffset.Zero, IntSize(texture.width, texture.height),
+                IntOffset(disc.left.toInt(), disc.top.toInt()), IntSize((radius * 2).toInt(), (radius * 2).toInt()),
+                alpha = a, filterQuality = FilterQuality.Medium,
+            )
+        } else {
+            drawCircle(Color(0xFFE2DCC9), radius, center, alpha = a)
+        }
+    }
+
+    // The dark side hides the stars behind it and keeps a faint earthshine.
+    if (state.dayPhase != DayPhase.DAY) {
+        drawCircle(Color(0xFF0A1222), radius * 0.99f, center, alpha = 0.92f * alpha)
+        drawDisc(0.12f * alpha)
+    }
+    rotate(angle, center) {
+        clipPath(litPath) {
+            rotate(-angle, center) { drawDisc(alpha) }
         }
     }
 }

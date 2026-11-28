@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
+import org.opencarproject.launcher.core.pure.Astronomy
 import org.opencarproject.launcher.core.pure.DriveDeckRules
 import org.opencarproject.launcher.core.pure.DriveDeckSettings
 import org.opencarproject.launcher.core.pure.RegionResolver
@@ -30,19 +31,30 @@ class WallpaperEngine(context: Context) {
 
     val located: RegionalScene? get() = stabilizer.current
 
+    // Observer for the Sun/Moon, rounded to ~10 km and kept in memory only (never stored or logged).
+    private var observerLat = Astronomy.DEFAULT_LATITUDE
+    private var observerLon = Astronomy.DEFAULT_LONGITUDE
+
     /** Blocking; call off the main thread. */
     fun updateLocation() {
         val location = recentLocation() ?: return
         stabilizer.offer(RegionResolver.resolve(location.latitude, location.longitude))
+        observerLat = Math.round(location.latitude * 10.0) / 10.0
+        observerLon = Math.round(location.longitude * 10.0) / 10.0
     }
 
     fun frame(settings: DriveDeckSettings, weather: TimedWeather?, nowMs: Long): WallpaperFrame {
-        val environment = WallpaperEnvironmentResolver.resolve(Instant.ofEpochMilli(nowMs), ZoneId.systemDefault(), null)
+        val environment = WallpaperEnvironmentResolver.resolve(
+            Instant.ofEpochMilli(nowMs), ZoneId.systemDefault(), null, observerLat, observerLon,
+        )
         val w = weather?.weather
+        val bodies = environment.bodies
         val state = DriveDeckRules.resolve(
             settings = settings,
             located = stabilizer.current,
-            automaticPhase = DriveDeckRules.dayPhase(nowMs / 1000, w?.sunriseSeconds, w?.sunsetSeconds, environment.hour),
+            // From the Sun's altitude (offline, any day); Open-Meteo sun times only as a fallback.
+            automaticPhase = bodies?.let(Astronomy::dayPhase)
+                ?: DriveDeckRules.dayPhase(nowMs / 1000, w?.sunriseSeconds, w?.sunsetSeconds, environment.hour),
             automaticSeason = environment.season,
             observedSky = DriveDeckRules.sky(w?.condition),
             freshness = DriveDeckRules.freshness(weather?.receivedAtMs, nowMs),

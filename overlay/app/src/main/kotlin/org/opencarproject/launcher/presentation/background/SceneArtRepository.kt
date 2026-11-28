@@ -13,7 +13,16 @@ import org.opencarproject.launcher.core.pure.Season
 import java.security.MessageDigest
 
 /** Sky and foreground bitmaps for one wallpaper state (either may be missing). */
-class SceneBitmaps(val sky: Bitmap?, val foreground: Bitmap?, val sceneId: String?)
+class SceneBitmaps(
+    val sky: Bitmap?,
+    val foreground: Bitmap?,
+    val sceneId: String?,
+    val moon: Bitmap? = null,
+    val moonHalo: Bitmap? = null,
+) {
+    fun prepare(): PreparedArt? =
+        PreparedArt(sky, foreground, moon, moonHalo).takeIf { sky != null || foreground != null || moon != null }
+}
 
 /**
  * Painted scenes packaged in assets/drivedeck (see scripts/build_runtime_wallpapers.py).
@@ -53,7 +62,9 @@ object SceneArtRepository {
         val index = index(context) ?: return SceneBitmaps(null, null, null)
         val foreground = SceneArt.foreground(index, sceneId, season)?.let { bitmap(context, it) }
         val sky = SceneArt.sky(index, phase)?.let { bitmap(context, it) }
-        return SceneBitmaps(sky, foreground, if (foreground != null) sceneId else null)
+        val moon = SceneArt.body(index, "moon")?.let { bitmap(context, it) }
+        val halo = SceneArt.body(index, "moon_halo")?.let { bitmap(context, it) }
+        return SceneBitmaps(sky, foreground, if (foreground != null) sceneId else null, moon, halo)
     }
 
     private fun bitmap(context: Context, art: ArtFile): Bitmap? {

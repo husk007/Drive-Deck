@@ -100,7 +100,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
             artKey = key
             art = if (!settings.useArtwork) null else withContext(Dispatchers.IO) {
                 val loaded = SceneArtRepository.load(carContext, state.scene.id, state.season, state.dayPhase)
-                PreparedArt(loaded.sky, loaded.foreground).takeIf { loaded.sky != null || loaded.foreground != null }
+                loaded.prepare()
             }
         }
         render()

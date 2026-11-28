@@ -137,6 +137,14 @@ def apply(upstream: Path) -> None:
         '            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />\n'
         "    </application>\n\n</manifest>",
     )
+    # Polish in the in-app language picker (translations: overlay res/values-pl/strings.xml).
+    replace_once(prefix / "core/model/Enums.kt", '    FR("fr"),\n}', '    FR("fr"),\n    PL("pl"),\n}')
+    replace_once(
+        prefix / "presentation/settings/SettingsSheet.kt",
+        "                    AppLanguage.FR to stringResource(R.string.language_fr),\n",
+        "                    AppLanguage.FR to stringResource(R.string.language_fr),\n"
+        "                    AppLanguage.PL to stringResource(R.string.language_pl),\n",
+    )
     screen = prefix / "presentation/launcher/LauncherScreen.kt"
     replace_once(
         screen,

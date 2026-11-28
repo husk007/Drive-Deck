@@ -89,10 +89,9 @@ fun RegionalWallpaper() {
         art = if (!settings.useArtwork) {
             null
         } else {
-            val loaded = withContext(Dispatchers.IO) {
-                SceneArtRepository.load(context, state.scene.id, state.season, state.dayPhase)
+            withContext(Dispatchers.IO) {
+                SceneArtRepository.load(context, state.scene.id, state.season, state.dayPhase).prepare()
             }
-            PreparedArt(loaded.sky, loaded.foreground).takeIf { loaded.sky != null || loaded.foreground != null }
         }
     }
 

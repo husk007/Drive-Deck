@@ -5,7 +5,7 @@ Stan na 28.11.2026. Dotyczy APK `pl.drivedeck.launcher` zbudowanego z przypięte
 
 ![Tapety graficzne na telefonie i ekran Android Auto](preview-painted-and-car.jpg)
 
-Podgląd pochodzi z Robolectric na JVM, a nie z telefonu. Ustawienia: [preview-settings.jpg](preview-settings.jpg).
+Podgląd pochodzi z Robolectric na JVM, a nie z telefonu. Ustawienia: [preview-settings.jpg](preview-settings.jpg). Księżyc (kwadra, pełnia, sierp z 2024 r.): [preview-moon.jpg](preview-moon.jpg).
 
 ## Co jest w tej wersji
 
@@ -19,7 +19,24 @@ Podgląd pochodzi z Robolectric na JVM, a nie z telefonu. Ustawienia: [preview-s
 | **Podpis** | Każdy build (lokalny i z CI) podpisany tym samym kluczem DriveDeck, więc kolejne wersje instalują się na poprzednie bez odinstalowania |
 | Poprzednie funkcje | Pogoda Open-Meteo ze stanem aktualności, ręczna scena, tryb demo, diagnostyka, pulpit Open Car Project |
 
-Czego nie ma: dźwięku z aplikacji wyświetlanych w aucie (idzie jak zwykle z telefonu przez Android Auto), klawiatury w aucie, lewego panelu ze specyfikacji, efemerydy Słońca i Księżyca.
+Czego nie ma: dźwięku z aplikacji wyświetlanych w aucie (idzie jak zwykle z telefonu przez Android Auto), klawiatury w aucie, lewego panelu ze specyfikacji, sezonowych warstw dla scen innych niż Hiellego, animacji.
+
+## Na co reaguje tapeta
+
+| Wejście | Co się dzieje | Źródło i ograniczenia |
+| --- | --- | --- |
+| **Lokalizacja** | Scena miasta (28 stref) albo regionu (10), poza nimi ogólna Polska. Zmiana po dwóch zgodnych odczytach co minutę | Przybliżona lokalizacja telefonu, bez historii i bez wysyłania. Malowane: 10 miast i 7 regionów, reszta wektorowa. Ręczny wybór sceny ma pierwszeństwo |
+| **Pora dnia** | Świt, dzień, zmierzch i noc: inne niebo i oświetlenie sceny, gwiazdy w nocy | Z wysokości Słońca liczonej w telefonie (offline): powyżej 6° dzień, poniżej −6° noc, pomiędzy świt lub zmierzch |
+| **Słońce** | Tarcza w prawdziwym kierunku i na prawdziwej wysokości, nisko pomarańczowa | Efemeryda (dokładność ok. 0,01°). Widok jak na południe: wschód po lewej, zachód po prawej. Wysokość przeskalowana do wolnego nieba nad budynkami i górami |
+| **Księżyc** | Prawdziwa faza i oświetlona część; cień (terminator) skierowany od Słońca; słaba poświata ciemnej części; widoczny też w dzień (bledszy); niewidoczny pod horyzontem | Efemeryda (kilka minut kątowych), sprawdzona w testach na zaćmieniach i pełniach z 2000–2024. Tarcza z materiałów `shared/moon_disc`. Gdy nad danym miejscem kadru nie ma nieba (np. Tatry wypełniają kadr), Księżyc jest zasłonięty |
+| **Pogoda** | Bezchmurnie, częściowe zachmurzenie, pochmurno (chmury, szare niebo, ciemniejsza scena), mżawka, deszcz, burza (opady), śnieg, mgła. Słońce, Księżyc i gwiazdy tylko przy bezchmurnym lub częściowo zachmurzonym niebie | Open-Meteo co 15–20 min. Stan „aktualna” do 45 min, „nieaktualna” do 6 h, potem brak danych, czyli neutralne niebo (nigdy udawane słońce) |
+| **Pora roku** | Żyrardów (Hiellego): inne korony drzew w każdej porze roku, zimą gołe pnie. Sceny wektorowe: kolor terenu, zimą ośnieżone szczyty | Pozostałe malowane sceny nie mają jeszcze warstw sezonowych ani śniegu na ziemi |
+
+Ruch: brak. Tapeta jest statyczna i odświeża się co minutę (zegar, Słońce, Księżyc), przy zmianie pogody i przy zmianie miejsca.
+
+## Język
+
+Cała aplikacja jest po polsku: 301 tekstów Open Car Project i wszystkie teksty DriveDeck. Polski działa automatycznie przy polskim języku telefonu, można go też wybrać w Ustawienia → Język → **Polski**. Ekran w aucie używa języka telefonu.
 
 ## 1. Instalacja
 
@@ -69,6 +86,8 @@ Jak to działa: Shizuku tworzy w procesie z prawami `adb shell` zaufany wirtualn
 | DD-AA-06 | Przewijanie listy w aplikacji: ikona dłoni (pan) i przeciągnięcie | Lista się przewija (z opóźnieniem ok. 0,2–0,5 s) |
 | DD-AA-07 | Logcat `DriveDeck/CarViewport` | Rzeczywista rozdzielczość i DPI ekranu Corolli |
 | DD-SH-01 | „Nadaj uprawnienia DriveDeck” | „udane kroki X z 8”, pogoda i powiadomienia działają bez pytań |
+| DD-AST-01 | Bezchmurna noc z Księżycem nad horyzontem, scena z dużym fragmentem nieba (np. Bałtyk, Mazury) | Tarcza z fazą zgodną z kalendarzem, oświetlona od strony Słońca, po lewej, gdy Księżyc jest na wschodzie |
+| DD-LANG-01 | Telefon po polsku albo Ustawienia → Język → Polski | Wszystkie ekrany i ustawienia po polsku |
 | DD-UPD-01 | Zainstaluj kolejny build tej samej gałęzi | Instaluje się na poprzedni (ten sam podpis), ustawienia zostają |
 
 ## 5. Logi (ADB)

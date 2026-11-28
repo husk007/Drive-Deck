@@ -22,7 +22,9 @@ data class WallpaperEnvironment(
     val sky: SkyCondition,
     val phase: LunarPhase,
     val illuminatedFraction: Double,
-    val hour: Int
+    val hour: Int,
+    /** Sun and Moon positions for the observer (ephemeris, see [Astronomy]). */
+    val bodies: SkyBodies? = null,
 )
 
 object WallpaperEnvironmentResolver {
@@ -71,11 +73,18 @@ object WallpaperEnvironmentResolver {
         else -> SkyCondition.UNKNOWN // missing or unsupported code is not a claim of clear sky
     }
 
-    fun resolve(now: Instant, zone: ZoneId, wmoCode: Int?): WallpaperEnvironment {
+    fun resolve(
+        now: Instant,
+        zone: ZoneId,
+        wmoCode: Int?,
+        latitude: Double = Astronomy.DEFAULT_LATITUDE,
+        longitude: Double = Astronomy.DEFAULT_LONGITUDE,
+    ): WallpaperEnvironment {
         val local = ZonedDateTime.ofInstant(now, zone)
+        val bodies = Astronomy.compute(now, latitude, longitude)
         return WallpaperEnvironment(
             season(local.toLocalDate()), fromWmoCode(wmoCode),
-            lunarPhase(now), illumination(now), local.hour
+            Astronomy.phase(bodies), bodies.moonIllumination, local.hour, bodies,
         )
     }
 }

@@ -20,6 +20,8 @@ data class ArtIndex(
     val schema: Int,
     val canvas: List<Int> = listOf(1672, 941),
     val skies: Map<String, ArtFile> = emptyMap(),
+    /** Celestial textures: "moon" (full neutral disc), "moon_halo". */
+    val bodies: Map<String, ArtFile> = emptyMap(),
     /** Scene ID -> variant ("default", "spring", "summer", "autumn", "winter") -> file. */
     val scenes: Map<String, Map<String, ArtFile>> = emptyMap(),
 )
@@ -45,6 +47,8 @@ object SceneArt {
     }
 
     fun sky(index: ArtIndex, phase: DayPhase): ArtFile? = index.skies[phase.name.lowercase()]
+
+    fun body(index: ArtIndex, key: String): ArtFile? = index.bodies[key]
 
     /** Path stays inside assets/drivedeck/: no absolute paths, no "..", only expected types. */
     fun isSafePath(file: String): Boolean =
