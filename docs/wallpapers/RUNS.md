@@ -880,3 +880,6 @@ Zmieniono politykę wyboru, specyfikację produktu i instrukcję natywnego środ
 ## 2026-11-28 — parallel policy service sync and implementation contract
 
 Parallel production policy is on main; service update returned success with exact new prompt, same automation ID, enabled and hourly cadence unchanged. Independent get returned 404; worker execution not established. Product implementation/integration contracts and full 49-scene catalog added. All 610 tasks, dependencies, scene records and output contract unchanged; no new art, PNG, composites, DONE, full asset audit or APK. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22. Native Git DNS still unavailable. No active lease. [Report](audit/2026-11-28/parallel-policy-service-sync.json).
+
+
+**Uzupełnienie weryfikacji 28.11.2026:** niezależny odczyt usługi potwierdził pełną treść TASK-PROMPT.md (SHA-256 z pełnych bajtów przez Python hashlib), aktywność i niezmienioną częstotliwość. Zachowano poprzedni dowód błędu odczytu get; nie oznacza on już braku potwierdzenia konfiguracji. Nie potwierdzono jeszcze wykonania pracy graficznej z nową instrukcją. Bez zmiany liczników i zależności.
