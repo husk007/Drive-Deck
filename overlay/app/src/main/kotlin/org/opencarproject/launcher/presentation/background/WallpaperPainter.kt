@@ -55,38 +55,45 @@ private fun skylineOf(bitmap: Bitmap): FloatArray {
     }
 }
 
+/** Where and how large a sky body is drawn. */
+private data class SkySpot(val center: Offset, val radius: Float)
+
 /**
- * Places a sky body of [radius] in the open sky of the current scene. Its direction comes from
- * [point] (east left, west right); the altitude is scaled into the sky above the local skyline,
- * moving up to ±12% sideways to clear buildings or peaks. `null` if there is no open sky there.
- * Without a painted foreground the plain horizon mapping of [point] is used.
+ * Places a sky body in the open sky of the current scene. Its direction comes from [point] (east
+ * left, west right) and the altitude is scaled into the sky above the local skyline. First it
+ * looks up to ±12% sideways; if there is no room there (e.g. Tatry, where the peaks fill most of
+ * the frame) it moves to the nearest place across the whole width where the sky is visible,
+ * shrinking the disc to at most 70% when the sky band is narrow. `null` only if the scene shows
+ * no usable sky at all. Without a painted foreground the plain horizon mapping is used.
  */
-private fun DrawScope.placeInSky(point: SkyPoint, altitude: Double, art: PreparedArt?, radius: Float): Offset? {
+private fun DrawScope.placeInSky(point: SkyPoint, altitude: Double, art: PreparedArt?, radius: Float): SkySpot? {
     val foreground = art?.foreground
     val skyline = art?.skyline
-    if (foreground == null || skyline == null) return Offset(point.x * size.width, point.y * size.height)
+    if (foreground == null || skyline == null) return SkySpot(Offset(point.x * size.width, point.y * size.height), radius)
     val p = SceneArt.coverBottom(foreground.width, foreground.height, size.width, size.height)
     fun skyBottom(x: Float): Float {
         val column = ((x - p.left) / p.width * skyline.size).toInt().coerceIn(0, skyline.size - 1)
         return p.top + skyline[column] * p.height
     }
-    val margin = radius * 1.5f
-    val baseX = (point.x * size.width).coerceIn(margin, size.width - margin)
-    var bestX = baseX
-    var best = Float.NEGATIVE_INFINITY
-    for (step in -12..12) {
-        val x = (baseX + step * 0.01f * size.width).coerceIn(margin, size.width - margin)
-        val score = minOf(skyBottom(x - radius), skyBottom(x), skyBottom(x + radius)) - kotlin.math.abs(x - baseX) * 0.6f
-        if (score > best) {
-            best = score
-            bestX = x
-        }
+    fun clearance(x: Float, r: Float) = minOf(skyBottom(x - r), skyBottom(x), skyBottom(x + r)) - r * 1.3f
+    fun fits(x: Float, r: Float) = clearance(x, r) - r * 1.3f >= r * 0.8f
+
+    val baseX = point.x * size.width
+    for (scale in floatArrayOf(1f, 0.85f, 0.7f)) {
+        val r = radius * scale
+        val margin = r * 1.5f
+        // Nearby first (keeps the real direction), then the closest open sky anywhere.
+        val candidates = (-12..12).map { baseX + it * 0.01f * size.width } + (0..100).map { it * 0.01f * size.width }
+        val x = candidates
+            .map { it.coerceIn(margin, size.width - margin) }
+            .filter { fits(it, r) }
+            .minByOrNull { kotlin.math.abs(it - baseX) - clearance(it, r) * 0.25f } ?: continue
+        val bottom = clearance(x, r)
+        val top = r * 1.3f
+        val y = bottom - (bottom - top) * (altitude.coerceIn(0.0, 75.0) / 75.0).toFloat()
+        return SkySpot(Offset(x, y), r)
     }
-    val bottom = minOf(skyBottom(bestX - radius), skyBottom(bestX), skyBottom(bestX + radius)) - radius * 1.3f
-    val top = radius * 1.6f
-    if (bottom - top < radius) return null
-    val y = bottom - (bottom - top) * (altitude.coerceIn(0.0, 75.0) / 75.0).toFloat()
-    return Offset(bestX, y)
+    return null
 }
 
 private data class SceneryColors(val skyTop: Color, val skyBottom: Color, val land: Color, val accent: Color)
@@ -225,8 +232,9 @@ private fun DrawScope.drawSun(state: WallpaperState, env: WallpaperEnvironment, 
         altitude < 12.0 -> Color(0xFFFFD2A6)
         else -> Color(0xFFFFF1C8)
     }
-    val radius = minOf(size.width, size.height) * 0.05f
-    val center = placeInSky(point, altitude, art, radius) ?: return
+    val spot = placeInSky(point, altitude, art, minOf(size.width, size.height) * 0.05f) ?: return
+    val center = spot.center
+    val radius = spot.radius
     drawCircle(
         Brush.radialGradient(listOf(tint.copy(alpha = 0.35f), Color.Transparent), center, radius * 4f),
         radius * 4f, center,
@@ -457,9 +465,10 @@ private fun DrawScope.drawMoon(state: WallpaperState, env: WallpaperEnvironment,
         DayPhase.DAWN, DayPhase.DUSK -> 0.85f
         DayPhase.DAY -> 0.5f
     }
-    val radius = minOf(size.width, size.height) * 0.045f
     val altitude = if (bodies.moonAltitude > -0.5) bodies.moonAltitude else 35.0
-    val center = placeInSky(point, altitude, art, radius) ?: return
+    val spot = placeInSky(point, altitude, art, minOf(size.width, size.height) * 0.045f) ?: return
+    val center = spot.center
+    val radius = spot.radius
     val texture = art?.moon
 
     if (state.dayPhase != DayPhase.DAY) {

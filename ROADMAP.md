@@ -1,3 +1,5 @@
+**Aplikacja 2026-11-28 — stan po pracach nad APK (gałąź `ccr-0d7711c7-s5xo69`):** lokalny build przypiętego Open Car Project + overlay przechodzi (`testDebugUnitTest` 160/160, `assembleDebug`); APK `pl.drivedeck.launcher` podpisany stałym kluczem deweloperskim. Zrobione: (1) **Android Auto** — Car App Library 1.7.0, `CarAppService` w kategorii NAVIGATION i `automotive_app_desc` w manifeście, bez AA Anything; na ekranie auta tapeta, zegar, data, pogoda i siatka aplikacji wybranych w telefonie; (2) **Shizuku** 13.1.5 — wirtualny ekran na powierzchni Android Auto z wybraną aplikacją i przekazywaniem dotyku, nadawanie uprawnień DriveDeck, opcjonalna reinstalacja ze Sklepem Play jako źródłem instalacji; (3) **18 malowanych scen w runtime** (10 miast, 7 regionów, Hiellego ×4 pory roku) z kandydatów REVIEW/REWORK, decyzją właściciela — `scripts/build_runtime_wallpapers.py` spłaszcza warstwy BASE, usuwa resztki klucza chroma, zapisuje WebP + SHA-256 w `index.json`; aplikacja weryfikuje hash przed dekodowaniem; (4) **efemeryda Słońca i Księżyca offline** (pozycja, faza, oświetlenie, kierunek jasnego brzegu; testy na zaćmieniach 2000/2017 i fazach 2024), pora dnia z wysokości Słońca, ciała niebieskie w wolnym fragmencie nieba nad linią horyzontu każdej sceny (także Tatry); (5) pogoda Open-Meteo ze stanem aktualności, ręczny wybór sceny, tryb demo, diagnostyka; (6) **pełny język polski** (301 tekstów upstream + DriveDeck, wybór „Polski”). **Liczniki 610 rekordów grafik bez zmian** (62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; BASE 0/49): użycie kandydatów w APK nie jest odbiorem. Pozostałe 31 scen: pilot narzędziem Gamma (Toruń, 2 próby, 140 kredytów) dał rozpoznawalny ratusz, ale styl niezgodny z zestawem (twarde słońce, brak otoczenia) — `assets/wallpapers/candidates/gamma-pilot-torun-v1/`, nie w APK; seria czeka na decyzję właściciela. Nie sprawdzono jeszcze: APK na telefonie, Shizuku na Androidzie 16, Android Auto w Corolli, CI na GitHubie. Instrukcja i lista testów: [docs/app/TESTING.md](docs/app/TESTING.md).
+
 **Kontrola 2026-11-25T12:00:00Z — P0:** P0 native fixture viewport QA: 6/6 archived source SHA-256 matches against fixture manifests, 10 cases (5 ratios x 2 scenes), 20 static diagnostic PNGs, center cover loses protected rectangle area in 8/10 cases; protected cover possible 3/10, contain fallback 7/10, adaptive ROI loss 0/10. Both contact sheets visually inspected: center crop cuts church crosses/towers and PKiN spire; contain margins conspicuous. 26/26 archived check_file checks PASS, 5249 B lossless IDAT savings. No new art, remote native PNG, full audit, app test or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, full scene QA 0/49, shared 13/22 DONE, PREVIEW REVIEW, QA TODO. [Raport](docs/wallpapers/audit/2026-11-25/p0-native-viewport-fixture.md).
 
 **Kontrola 2026-11-25T08:06:00Z — P0:** P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. [Raport](docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md).
@@ -143,6 +145,7 @@ Każdy pakiet lokalizacji ma: ID, współrzędne/obszar, nazwę, źródła refer
 - Osobna analiza kodu, licencji, zależności, kompatybilności z Android 16 i polityk Android Auto.
 - Nie przenosimy pakietów ani uprawnień 1:1. Tworzymy adapter interfejsu i niezależne moduły, które można uruchamiać w trybie demonstracyjnym na telefonie.
 - Open Car Project pozostaje obecną bazą eksperymentalną; AnyAuto i AA Anything są źródłami pomysłów/ewentualnych legalnie dostępnych integracji.
+- Stan 28.11.2026: DriveDeck jest natywną aplikacją Android Auto (Car App Library), więc AA Anything nie jest potrzebne. Wzorem AnyAuto aplikacje wybrane w telefonie mogą być uruchamiane na ekranie auta przez Shizuku (wirtualny ekran z prawami shell, `am start --display`, `input -d`). Nie skopiowano kodu ani zasobów AnyAuto.
 - Ryzyko krytyczne: Android Auto może nie zezwolić na pełnoekranowy, swobodny launcher, uruchamianie dowolnych aplikacji i osadzanie ich widoków. Shizuku nie gwarantuje obejścia ograniczeń hosta. Zapewniamy tryb telefonu i testowy tryb projekcji bez obietnicy zgodności.
 
 ## 5. Architektura techniczna
@@ -165,11 +168,11 @@ Etapy opisują osobne odbiory, nie jeden sztywny łańcuch. M0 biegnie równoleg
 
 ### M0 — CI, APK i odtwarzacz testowy
 
-- [ ] Audyt istniejącego kodu, zależności, licencji i konfiguracji budowania; odtwarzalna kompilacja APK w GitHub Actions oraz właściwe testy.
+- [x] Audyt istniejącego kodu, zależności, licencji i konfiguracji budowania; odtwarzalna kompilacja APK oraz właściwe testy. *(28.11.2026: lokalnie `scripts/build_apk.sh`, 160 testów; workflow GitHub Actions zaktualizowany, ale jego przebieg nie został jeszcze potwierdzony.)*
 - [ ] APK uruchamia się na Xiaomi 13T Pro; zapisany wynik uruchomienia i znane ograniczenia.
-- [ ] Prosty odtwarzacz wczytuje lokalny manifest i PNG, respektuje kolejność warstw, natywny kadr, przezroczystość i brakujące pliki. Sterowanie warstwami i sceną odbywa się ręcznie.
-- [ ] Kandydaci użyci do testów są oznaczeni jako `fixtures`; ekran testowy i raport wskazują, że ich geometria i przesłony nie zostały przyjęte do produkcji.
-- [ ] Zrzuty dla testowych obszarów 800×480, 1024×600, 1280×720 i 1920×720; pomiar kadru, pamięci i czasu renderowania. Rozdzielczość Corolli zostaje ustalona z rzeczywistego pomiaru.
+- [x] Prosty odtwarzacz wczytuje lokalny manifest i PNG, respektuje kolejność warstw, natywny kadr, przezroczystość i brakujące pliki. Sterowanie warstwami i sceną odbywa się ręcznie. *(28.11.2026: `assets/drivedeck/index.json`, warstwy BASE spłaszczone przy pakowaniu, SHA-256 sprawdzany przed dekodowaniem, brak/niezgodny plik = scena wektorowa; ręczna scena i tryb demo.)*
+- [ ] Kandydaci użyci do testów są oznaczeni jako `fixtures`; ekran testowy i raport wskazują, że ich geometria i przesłony nie zostały przyjęte do produkcji. *(Zmiana decyzji 28.11.2026: właściciel zdecydował o użyciu kandydatów REVIEW/REWORK w zwykłym trybie; status źródła zapisany w `index.json` (`source_status`), liczniki BACKLOG bez zmian.)*
+- [ ] Zrzuty dla testowych obszarów 800×480, 1024×600, 1280×720 i 1920×720; pomiar kadru, pamięci i czasu renderowania. Rozdzielczość Corolli zostaje ustalona z rzeczywistego pomiaru. *(Częściowo: zrzuty Robolectric dla tych rozmiarów w `docs/app/`; brak pomiaru pamięci i czasu na telefonie; log `DriveDeck/CarViewport` czeka na test w aucie.)*
 
 ### M1 — pierwsza pełna scena i podstawa pulpitu
 
@@ -189,16 +192,16 @@ Etapy opisują osobne odbiory, nie jeden sztywny łańcuch. M0 biegnie równoleg
 
 ### M3 — dane i zachowanie adaptacyjne
 
-- [ ] Po sprawdzeniu renderera: lokalizacja/geofencing z histerezą, ręczny wybór miasta, regiony i fallback.
-- [ ] Wiarygodne dane pogodowe z API, jawny stan „brak danych”, czas aktualizacji i cache offline.
-- [ ] Astronomiczny wschód/zachód, faza i pozycja Księżyca z osobno zweryfikowanych obliczeń.
+- [x] Po sprawdzeniu renderera: lokalizacja/geofencing z histerezą, ręczny wybór miasta, regiony i fallback. *(28 miast, 10 regionów, Polska; dwa zgodne odczyty; ręczna scena ma pierwszeństwo.)*
+- [ ] Wiarygodne dane pogodowe z API, jawny stan „brak danych”, czas aktualizacji i cache offline. *(Częściowo: Open-Meteo, stany aktualna ≤45 min / nieaktualna ≤6 h / brak danych; cache tylko w pamięci, bez trwałego cache offline.)*
+- [x] Astronomiczny wschód/zachód, faza i pozycja Księżyca z osobno zweryfikowanych obliczeń. *(`Astronomy.kt`, testy na zaćmieniach 2000-01-21 i 2017-08-21, fazach ze stycznia 2024 i wysokości Słońca w przesileniach.)*
 - [ ] Animacje z redukcją ruchu, pauzowaniem poza widocznością i pomiarami wydajności; mokrość i zalegający śnieg niezależne od aktualnego opadu.
 
 ### M4 — pełny panel, widżety i integracje
 
 - [ ] Lewy pasek i podmenu: Aplikacje, Nawigacja, Media, Pogoda, Ustawienia; obsługa Wstecz, panel adaptive/overlay i zapamiętywanie wyboru.
 - [ ] Sterowanie mediami i status odtwarzania, pogoda dziś/godzinowo oraz ostrzeżenia.
-- [ ] Skróty nawigacji i aplikacji dostępnych w środowisku; konfigurowalne kafelki i ustawienia na telefonie, bez martwych przycisków.
+- [ ] Skróty nawigacji i aplikacji dostępnych w środowisku; konfigurowalne kafelki i ustawienia na telefonie, bez martwych przycisków. *(Częściowo: lista aplikacji dla ekranu Android Auto wybierana w telefonie; uruchamianie w aucie przez Shizuku — niesprawdzone na urządzeniu.)*
 - [ ] Audyt AnyAuto, AA Anything i połączenia z hostem zakończony dowodem zakresu legalnie i technicznie dostępnych funkcji.
 
 ### M5 — integracja samochodowa i stabilizacja
@@ -212,7 +215,7 @@ Etapy opisują osobne odbiory, nie jeden sztywny łańcuch. M0 biegnie równoleg
 MUST: stabilne uruchomienie, ekran główny, lewe menu, poprawny layout, lokalizacja/fallback, podstawowe tapety, tryb offline, bezpieczne sterowanie.
 SHOULD: pogoda na żywo, faza Księżyca, sezony, 10 lokalizacji, media, ustawienia.
 COULD: dodatkowe miasta, subtelne animacje, własne paczki tapet, kalendarz, diagnostyka.
-WON'T w pierwszej wersji: odtwarzanie wideo podczas jazdy, obchodzenie blokad Android Auto, uruchamianie dowolnych aplikacji z gwarancją działania, własny system nawigacji.
+WON'T w pierwszej wersji: odtwarzanie wideo podczas jazdy, uruchamianie dowolnych aplikacji z gwarancją działania, własny system nawigacji. *(Zmiana 28.11.2026, decyzja właściciela: aplikacje z telefonu na ekranie Android Auto przez Shizuku oraz opcjonalne oznaczenie instalacji jako ze Sklepu Play są wdrożone jako funkcje eksperymentalne na własnym urządzeniu; zalecaną drogą pozostają „Nieznane źródła” w ustawieniach dewelopera Android Auto.)*
 
 ## 8. Definicja ukończenia
 Funkcja jest „gotowa” dopiero gdy kod jest w repo, CI przechodzi, istnieją testy/QA, UI działa na telefonie, brak krytycznych błędów i opisano ograniczenia Android Auto. Sam commit nie oznacza ukończonego etapu.
@@ -220,7 +223,7 @@ Funkcja jest „gotowa” dopiero gdy kod jest w repo, CI przechodzi, istnieją 
 Materiał graficzny otrzymuje DONE osobno: po ocenie referencji, wyglądu, rejestracji i właściwych przesłon, sprawdzeniu formatów oraz SHA-256 obliczonym z rzeczywistych bajtów i potwierdzonym zdalnym odczytem. Git blob SHA-1 lub zerowy błąd ponownego złożenia dowodzą ograniczonej własności technicznej, a nie zgodności sceny z miejscem. Przejście testu na materiale `fixture` nie zatwierdza tego materiału do katalogu produkcyjnego.
 
 ## 9. Rejestr ryzyk
-R1 Krytyczne: restrykcje Android Auto i brak zgodnej projekcji; mitigacja: prototyp i test M0/M5, fallback telefon.
+R1 Krytyczne: restrykcje Android Auto i brak zgodnej projekcji; mitigacja: natywna aplikacja Car App Library (kategoria NAVIGATION), test M5, fallback telefon. Wirtualny ekran Shizuku korzysta z ukrytych API i może przestać działać po aktualizacji Androida lub Android Auto.
 R2 Wysokie: niezgodne zależności upstream / CI; mitigacja: przypięty commit i szybkie poprawki.
 R3 Średnie: nieaktualna pogoda/GPS; mitigacja: cache, timestamp, ręczne miasto.
 R4 Średnie: rozproszenie kierowcy; mitigacja: mały ruch, prosty UI, duże cele, brak błysków.

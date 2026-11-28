@@ -883,3 +883,7 @@ Parallel production policy is on main; service update returned success with exac
 
 
 **Uzupełnienie weryfikacji 28.11.2026:** niezależny odczyt usługi potwierdził pełną treść TASK-PROMPT.md (SHA-256 z pełnych bajtów przez Python hashlib), aktywność i niezmienioną częstotliwość. Zachowano poprzedni dowód błędu odczytu get; nie oznacza on już braku potwierdzenia konfiguracji. Nie potwierdzono jeszcze wykonania pracy graficznej z nową instrukcją. Bez zmiany liczników i zależności.
+
+
+**2026-11-28 — runtime APK i pilot Gamma (sesja aplikacji, poza harmonogramem):** (1) 18 scen z kandydatów REVIEW/REWORK spakowano do APK decyzją właściciela (`scripts/build_runtime_wallpapers.py`; spłaszczenie BASE, usunięcie klucza chroma, w tym w koronach Roztocza; WebP + SHA-256 w `overlay/app/src/main/assets/drivedeck/index.json`; tarcza i poświata Księżyca z `shared/`). (2) Pilot generacji brakującej sceny `torun-ratusz` narzędziem Gamma (nie ChatGPT ImageGen): 2 próby, 140 kredytów, wynik w `assets/wallpapers/candidates/gamma-pilot-torun-v1/` — rozpoznawalny ratusz i użyteczny klucz, ale twarde słońce mimo zakazu i odosobniona bryła bez pierzei; nie włączono do APK. Pozostałe 31 scen czeka na decyzję. **Liczniki 610 rekordów bez zmian**: 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; BASE 0/49, QA 0/49.
+
