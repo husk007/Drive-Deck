@@ -2877,6 +2877,114 @@
       "new_done": 0,
       "failure_key": "LUBLIN_CROPPED_FINIAL_CAMERA_AND_ALPHA",
       "resume_condition": "Use an independent generation based on the inspected Szater alternative or re-observed pinned primary, full monument with safe top margin, broader square and correct oblique perspective, correct right facade/shop openings and fixed bollards; avoid using rejected output as edit input. Neutral matte architecture and pavement, separate sky; correct alpha; no invented seasonal canopy. No transfer or layer export from these rejected masters."
+    },
+    {
+      "id": "wallpapers-20261129T1200Z-rzeszow-master",
+      "run_id": "wallpapers-20261129T1200Z-rzeszow-master",
+      "task_ids": [
+        "rzeszow-ratusz:BASE"
+      ],
+      "scene_ids": [
+        "rzeszow-ratusz"
+      ],
+      "kind": "autonomous_master_review",
+      "status": "REWORK",
+      "candidate_only": true,
+      "production_ready": false,
+      "source_commit": "2f74e0e203f94f91845df38dd184a63b8855501e",
+      "lease_commit": "27025422ae94d67aad420bf1f77df0f795e80066",
+      "report": "docs/wallpapers/audit/2026-11-29/rzeszow-master-pilot.json",
+      "created_on": "2026-11-29",
+      "source_artifacts": [
+        {
+          "candidate_id": "rzeszow-ratusz-20261129T1200Z-v1",
+          "generation_id": "9c2e2fb8-a37e-4fe7-8596-74d3df5f9102",
+          "conversation_file_id": "file_000000005f8481f7a6269055bb9b8358",
+          "local_name": "a_crisp_detailed_high_resolution_photoreal_styl.png",
+          "bytes": 2199922,
+          "sha256": "13003ed8cebc4f227d14e88a739579688c144347ba3e33edf65be059f0264a98",
+          "dimensions": [
+            1672,
+            941
+          ],
+          "mode": "RGB",
+          "alpha_counts": {
+            "transparent": 0,
+            "partial": 0,
+            "opaque": 1573352
+          },
+          "alpha_range": [
+            255,
+            255
+          ],
+          "magenta_key_pixels_threshold": 711733,
+          "top_left_rgba": [
+            242,
+            11,
+            242,
+            255
+          ],
+          "reason": "Opaque RGB with approximately uniform magenta sky is an improvement over invalid generated alpha. However, the monument dominates the frame, much larger than the viewed wide market reference; foreground paving is compressed; actual flat-topped square lantern replaced by dome and side round windows missing; left facade geometry, lamp and planting footprint shifted. Not acceptable as reference-consistent master.",
+          "visual_disposition": "REJECTED",
+          "png_verify": "PASS_LOCAL_PILLOW",
+          "local_sha256_verified": true,
+          "remote_binary_verified": false,
+          "production_ready": false
+        },
+        {
+          "candidate_id": "rzeszow-ratusz-20261129T1200Z-v2",
+          "generation_id": "47b6ec1d-8ba5-48bc-a461-2916e1d6251e",
+          "conversation_file_id": "file_0000000064208212bd49a76971d97878",
+          "local_name": "a_highly_detailed_realistic_wide_angle_ground_l.png",
+          "bytes": 2060007,
+          "sha256": "dd99d45e91c39c4cc806bd208cd756f4465303b0d29309be4f4c1bab7b025d09",
+          "dimensions": [
+            1672,
+            941
+          ],
+          "mode": "RGB",
+          "alpha_counts": {
+            "transparent": 0,
+            "partial": 0,
+            "opaque": 1573352
+          },
+          "alpha_range": [
+            255,
+            255
+          ],
+          "sky_samples_rgba": [
+            [
+              253,
+              254,
+              254,
+              255
+            ],
+            [
+              247,
+              247,
+              247,
+              255
+            ],
+            [
+              254,
+              254,
+              254,
+              255
+            ]
+          ],
+          "reason": "Correction retained same incorrect scale, camera and altered tower, and rendered an opaque white/gray checkerboard rather than real alpha or flat chroma key. Not a transparent PNG despite visual convention.",
+          "visual_disposition": "REJECTED",
+          "png_verify": "PASS_LOCAL_PILLOW",
+          "local_sha256_verified": true,
+          "remote_binary_verified": false,
+          "production_ready": false
+        }
+      ],
+      "generations_used": 2,
+      "generations_rejected": 2,
+      "new_done": 0,
+      "failure_key": "RZESZOW_CAMERA_SCALE_AND_FALSE_TRANSPARENCY",
+      "resume_condition": "Do not edit either rejected output again. Use genuinely independent reference-aware generation from the viewed Agawa288 wide market perspective: hall front much narrower, square occupies substantial bottom third, eagle and actual flat-topped square lantern with safe margins, side-wall round windows, real left frontage and original double lamp/tree placement. Keep an opaque RGB flat chroma-key source (first pilot technically improved the generated alpha issue), then deterministically remove key and verify actual mask/edge composites after visual acceptance; never treat painted checkerboard as alpha. No layer export or manual handoff of these rejected candidates."
     }
   ],
   "last_reference_batch": {
