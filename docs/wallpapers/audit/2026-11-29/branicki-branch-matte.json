@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261129T1600Z-branch-matte",
+  "source_commit": "fdd528b79ba60973aee9d55002b1a1f6daec510c",
+  "lease_commit": "48f38e86678e0abe21ab8ffb239a8e6a1fc77822",
+  "scene_id": "bialystok-palac-branickich",
+  "source_candidate": "bialystok-palac-branickich-20261129T1300Z-v1",
+  "handoff_id": "bialystok-palac-branickich-20261129T1500Z-recovery",
+  "source_sha256": "bb5c599a3584ba3d1de4e05bd4c8e1eb9f008c10a76c5d76de5c083c0ecaf3e8",
+  "source_bytes": 2903778,
+  "native_canvas": [
+    1672,
+    941
+  ],
+  "method": "Targeted fractional coverage estimation with observed magenta RGB [251,2,252] and nearest observed clean foreground. Two local passes: direct unmix within 14px (green/purple halos), clean-neighbor RGB within 40px (less saturated purple but visibly soft branches). This is a technical pilot, not a substitute for the earlier full repair.",
+  "pilot_1": {
+    "changed_pixels": 47249,
+    "partial_alpha_roi": 43594,
+    "visible_purple_binary_baseline": 30668,
+    "visible_purple_candidate": 4572,
+    "output_sha256": "c5138a87cecfbce7491c6cb484448e6f091c0737db9f496b02e8fe8d0f9ebd7b",
+    "disposition": "REJECTED_AS_PRODUCTION_MATTE"
+  },
+  "pilot_2": {
+    "changed_pixels": 54718,
+    "partial_alpha_roi": 51370,
+    "visible_purple_binary_baseline": 30668,
+    "visible_purple_candidate": 0,
+    "unchanged_outside_roi_relative_to_binary_baseline": true,
+    "output_sha256": "cfac1f32a5df4723321c09b0b37f0a68881d6947614b98e3defaf315b1aecb86",
+    "output_bytes": 2419050,
+    "comparison_sha256": "e89fba19e87627b77fd8842fc365f4d7f8a91a6c941ab21feab405d09dd33cce",
+    "png_verify": "PASS_LOCAL_PILLOW",
+    "comparison_file_id": "file_00000000860881f5b2780522828d44fc",
+    "full_composite_file_id": "file_0000000068fc81f5af492ba9a2ed5217",
+    "visual": "Inspected crop on both light and dark backgrounds and full night-color composite. Strong magenta threshold eliminated in tested ROI relative to binary baseline, but soft branch halos and reddish tint still visible. No guarantee versus prior fractional repair (prior repaired PNG bytes unavailable). Palace roof and surrounding distant trees are outside this local correction; remaining tint there visible.",
+    "disposition": "TECHNICAL_FIXTURE_ONLY_NOT_PROMOTED"
+  },
+  "reproduction_script": "scripts/wallpapers/repair_branicki_branch_matte_pilot.py",
+  "script_requirements": "Python, Pillow, NumPy, SciPy on a suitable native runner; no changes to Termux or agent dependencies.",
+  "next": "Keep exact accepted-for-repair original; after verified intake, correct excess arcades and basin first, then work on revised tree geometry using explicit branch/sky trimap with local matting or targeted art. Do not repeat these two unchanged keyer variants. No new handoff, no additional package.",
+  "open_intake_prs": 0,
+  "active_handoffs": 4,
+  "zip_checks": {
+    "both_existing_zips_crc_pass": true,
+    "all_four_manifest_entry_sizes_and_sha256_match": true
+  },
+  "new_generations": 0,
+  "new_accepted_base": 0,
+  "new_scene_qa": 0,
+  "production_ready": false,
+  "remote_binary_verified": false,
+  "lease_released": true,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 32,
+    "TODO": 515,
+    "REVIEW": 1
+  }
+}
