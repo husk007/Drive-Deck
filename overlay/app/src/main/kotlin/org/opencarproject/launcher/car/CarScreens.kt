@@ -35,13 +35,16 @@ private fun CarContext.icon(res: Int): CarIcon = CarIcon.Builder(IconCompat.crea
 class DashboardScreen(carContext: CarContext, private val renderer: CarSurfaceRenderer) : Screen(carContext) {
     init {
         renderer.onOpenNotifications = { screenManager.push(NotificationsScreen(carContext, renderer)) }
-        renderer.onAppsChanged = { invalidate() }
+        renderer.onAppsChanged = { invalidate(); renderer.render() }
+        renderer.onOpenApps = { screenManager.push(AppsScreen(carContext, renderer)) }
     }
 
     override fun onGetTemplate(): Template {
         val strip = ActionStrip.Builder()
-        // "Apps" only when at least one chosen app is still installed on the phone.
-        if (CarApps.resolve(carContext, renderer.currentSettings.carApps).isNotEmpty()) {
+        // Main buttons are DriveDeck's own rail on the left (next to the driver). The host's strip
+        // (always on the right, required) keeps just the bell; "Apps" only on hosts that do not
+        // forward surface taps, and only when at least one chosen app is still installed.
+        if (!renderer.surfaceTaps && CarApps.resolve(carContext, renderer.currentSettings.carApps).isNotEmpty()) {
             strip.addAction(
                 Action.Builder()
                     .setIcon(carContext.icon(R.drawable.drivedeck_ic_apps))
@@ -139,6 +142,7 @@ class AppsScreen(carContext: CarContext, private val renderer: CarSurfaceRendere
 class MirrorScreen(carContext: CarContext, private val renderer: CarSurfaceRenderer, private val app: CarApp) : Screen(carContext) {
     init {
         renderer.onMirrorEnded = { screenManager.pop() }
+        renderer.onCloseMirror = { screenManager.pop() }
         lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 lifecycleScope.launch {
@@ -166,8 +170,13 @@ class MirrorScreen(carContext: CarContext, private val renderer: CarSurfaceRende
             .setIcon(carContext.icon(R.drawable.drivedeck_ic_close))
             .setOnClickListener { screenManager.pop() }
             .build()
+        // Back/Close are on DriveDeck's rail on the left; the host's strip keeps only Close
+        // (plus Back on hosts that do not forward surface taps).
+        val strip = ActionStrip.Builder()
+        if (!renderer.surfaceTaps) strip.addAction(back)
+        strip.addAction(close)
         val builder = NavigationTemplate.Builder()
-            .setActionStrip(ActionStrip.Builder().addAction(back).addAction(close).build())
+            .setActionStrip(strip.build())
         if (carContext.carAppApiLevel >= 2) {
             builder.setMapActionStrip(ActionStrip.Builder().addAction(Action.PAN).build())
         }

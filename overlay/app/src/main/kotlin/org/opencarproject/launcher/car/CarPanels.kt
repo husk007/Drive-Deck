@@ -64,6 +64,8 @@ data class CarHitTargets(
     val playPause: RectF? = null,
     val next: RectF? = null,
     val notices: RectF? = null,
+    /** DriveDeck's own buttons on the left (see [CarRailPainter]). */
+    val rail: List<Pair<RailAction, RectF>> = emptyList(),
 )
 
 /**

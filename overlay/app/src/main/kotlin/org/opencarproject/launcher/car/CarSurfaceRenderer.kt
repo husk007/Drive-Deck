@@ -81,11 +81,32 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     private var pipe: MirrorPipe? = null
     private var mirrorDest = Rect()
 
-    /** Width the host's action strip may cover on the right (icon buttons), from the car dpi. */
-    private fun reservedRight(c: SurfaceContainer): Int = carReservedRight(c.width, c.dpi)
+    private val railPainter = CarRailPainter(carContext)
+    private var mirrorRail: List<Pair<RailAction, RectF>> = emptyList()
 
-    /** Where a phone app is drawn: full height, left of the band under the host's buttons. */
-    private fun mirrorArea(c: SurfaceContainer): Rect = Rect(0, 0, c.width - reservedRight(c), c.height)
+    /** Older hosts do not forward taps on the surface: they keep more buttons in their strip. */
+    val surfaceTaps: Boolean get() = carContext.carAppApiLevel >= 5
+    private val hostActions: Int get() = if (surfaceTaps) 1 else 2
+
+    /** Width the host's action strip may cover on the right (icon buttons), from the car dpi. */
+    private fun reservedRight(c: SurfaceContainer): Int = carReservedRight(c.width, c.dpi, hostActions)
+
+    /** Where a phone app is drawn: between DriveDeck's rail (left) and the host's buttons (right). */
+    private fun mirrorArea(c: SurfaceContainer): Rect =
+        Rect(if (surfaceTaps) railPainter.width(c.dpi).toInt() else 0, 0, c.width - reservedRight(c), c.height)
+
+    /** MirrorPipe that also paints the Back/Close rail on every frame. */
+    private fun pipeFor(c: SurfaceContainer, dest: Rect, surface: android.view.Surface): MirrorPipe {
+        mirrorRail = if (surfaceTaps) railPainter.layout(c.height, c.dpi, listOf(RailAction.BACK, RailAction.CLOSE)) else emptyList()
+        val rail = mirrorRail
+        val painter = CarRailPainter(carContext)
+        return MirrorPipe(dest, surface) { canvas -> painter.draw(canvas, c.height, c.dpi, rail) }
+    }
+
+    private fun railHit(buttons: List<Pair<RailAction, RectF>>, x: Float, y: Float): RailAction? {
+        val slack = 8f * (container?.dpi ?: 160) / 160f
+        return buttons.firstOrNull { (_, r) -> RectF(r).apply { inset(-slack, -slack) }.contains(x, y) }?.first
+    }
     private var mirrorShell: IDriveDeckShell? = null
     private var pendingScrollX = 0f
     private var pendingScrollY = 0f
@@ -100,6 +121,10 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 
     /** Called when the phone-screen mirror ends on its own (projection stopped on the phone). */
     var onMirrorEnded: (() -> Unit)? = null
+
+    /** Rail buttons: set by the dashboard (Apps) and by the app view (Close). */
+    var onOpenApps: (() -> Unit)? = null
+    var onCloseMirror: (() -> Unit)? = null
 
     /** Set by the dashboard screen: open the notification list / refresh its action strip. */
     var onOpenNotifications: (() -> Unit)? = null
@@ -211,6 +236,11 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 
     override fun onClick(x: Float, y: Float) {
         if (!isMirroring) {
+            when (railHit(targets.rail, x, y)) {
+                RailAction.APPS -> return run { onOpenApps?.invoke() }
+                RailAction.NOTIFICATIONS -> return run { onOpenNotifications?.invoke() }
+                else -> Unit
+            }
             // Dashboard: the notification bar/card is tappable.
             val controls = MediaSessionSource.controller?.transportControls
             when {
@@ -220,6 +250,11 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
                 targets.notices?.contains(x, y) == true -> onOpenNotifications?.invoke()
             }
             return
+        }
+        when (railHit(mirrorRail, x, y)) {
+            RailAction.BACK -> return sendBack()
+            RailAction.CLOSE -> return run { onCloseMirror?.invoke() }
+            else -> Unit
         }
         if (!mirrorDest.contains(x.roundToInt(), y.roundToInt())) return
         val lx = x - mirrorDest.left
@@ -297,7 +332,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         val shell = ShizukuBridge.shell(carContext) ?: return carContext.getString(R.string.drivedeck_car_need_shizuku)
         if (isMirroring) stopMirror()
         val dest = mirrorArea(c)
-        val newPipe = MirrorPipe(dest, surface)
+        val newPipe = pipeFor(c, dest, surface)
         val id = withContext(Dispatchers.IO) {
             runCatching { shell.createDisplay(newPipe.inputSurface, dest.width(), dest.height(), c.dpi) }.getOrDefault(-1)
         }
@@ -348,7 +383,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
             )
         }.onFailure { Log.w("DriveDeck/Projection", "cannot open ${component.flattenToShortString()}", it) }
         val dest = mirrorArea(c)
-        val newPipe = MirrorPipe(dest, surface)
+        val newPipe = pipeFor(c, dest, surface)
         if (!ScreenProjection.attach(newPipe.inputSurface, dest.width(), dest.height(), c.dpi)) {
             newPipe.close()
             KeepAwakeOverlay.hide(app)
@@ -424,7 +459,15 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         val canvas = runCatching { surface.lockHardwareCanvas() }.getOrNull() ?: return
         try {
             val weather = DriveDeckWeather.state.value?.weather?.celsius
-            targets = painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather, panels)
+            val rail = if (!surfaceTaps) {
+                emptyList()
+            } else {
+                listOfNotNull(
+                    RailAction.APPS.takeIf { CarApps.resolve(carContext, settings.carApps).isNotEmpty() },
+                    RailAction.NOTIFICATIONS,
+                )
+            }
+            targets = painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather, panels, rail, hostActions)
         } finally {
             runCatching { surface.unlockCanvasAndPost(canvas) }
         }
@@ -435,6 +478,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 class CarDashboardPainter(private val context: android.content.Context) {
     private val drawScope = CanvasDrawScope()
     private val panelPainter = CarPanelPainter(context)
+    private val railPainter = CarRailPainter(context)
 
     fun draw(
         canvas: android.graphics.Canvas,
@@ -446,6 +490,8 @@ class CarDashboardPainter(private val context: android.content.Context) {
         art: PreparedArt?,
         celsius: Double?,
         panels: CarPanels = CarPanels.EMPTY,
+        rail: List<RailAction> = emptyList(),
+        hostActions: Int = 1,
     ): CarHitTargets {
         val density = (dpi / 160f).coerceAtLeast(0.5f)
         val spec = ViewportRules.fromPixels(width, height, dpi)
@@ -465,13 +511,17 @@ class CarDashboardPainter(private val context: android.content.Context) {
         }
         canvas.drawRect(0f, 0f, width * 0.55f, height.toFloat(), shade)
 
-        val area = stableArea ?: Rect(0, 0, width, height)
+        // DriveDeck's own buttons on the left, next to the driver; content starts right of them.
+        val railButtons = railPainter.layout(height, dpi, rail)
+        railPainter.draw(canvas, height, dpi, railButtons)
+        val full = stableArea ?: Rect(0, 0, width, height)
+        val area = if (railButtons.isEmpty()) full else Rect(maxOf(full.left, railPainter.width(dpi).toInt()), full.top, full.right, full.bottom)
         val unit = minOf(area.width(), area.height()).toFloat()
         val margin = unit * 0.035f
         // Split-screen card (narrower than ~7:4): one column instead of two.
         val compact = area.width().toFloat() / area.height() < 1.75f
         // Top-right corner stays free for Android Auto's floating icon buttons.
-        val reserveRight = carReservedRight(width, dpi).toFloat()
+        val reserveRight = carReservedRight(width, dpi, hostActions).toFloat()
         val reserveBottom = area.top + 76f * density
         val bar = panelPainter.drawBar(canvas, area.left + margin, area.top + margin * 0.6f, area.right - reserveRight, unit, panels)
         val infoMax = if (compact) area.width() - 2 * margin else area.width() * 0.5f - unit * 0.1f
@@ -482,7 +532,7 @@ class CarDashboardPainter(private val context: android.content.Context) {
             RectF(area.left + area.width() * 0.52f, maxOf(bar.bottom, reserveBottom) + margin, area.right - margin, area.bottom - margin)
         }
         val list = panelPainter.drawColumn(canvas, column, unit, panels)
-        return CarHitTargets(notices = list?.let { RectF(it).apply { union(bar) } } ?: bar)
+        return CarHitTargets(notices = list?.let { RectF(it).apply { union(bar) } } ?: bar, rail = railButtons)
     }
 
     private val shadow = 0x99000000.toInt()
@@ -545,9 +595,9 @@ class CarDashboardPainter(private val context: android.content.Context) {
 
 /**
  * Width of the band on the right that Android Auto may cover with its floating action strip
- * (DriveDeck uses icon-only buttons: about 150 dp including margins). The host's reported stable
+ * (DriveDeck keeps one icon there, two on hosts without surface taps; ~64 dp each + margins). The host's reported stable
  * area did not exclude it in the Corolla test, so DriveDeck keeps this band free itself.
  */
-internal fun carReservedRight(width: Int, dpi: Int): Int =
-    (152f * dpi.coerceAtLeast(120) / 160f).toInt().coerceAtMost(width / 4)
+internal fun carReservedRight(width: Int, dpi: Int, hostActions: Int = 1): Int =
+    ((hostActions * 64f + 32f) * dpi.coerceAtLeast(120) / 160f).toInt().coerceAtMost(width / 4)
 

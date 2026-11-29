@@ -80,7 +80,8 @@ Jak to działa: Shizuku tworzy w procesie z prawami `adb shell` zaufany wirtualn
 | DD-SC-01 | Scena „Automatycznie”, zgoda na lokalizację | Miasto/region z lokalizacji; jeśli ma grafikę, to malowana |
 | DD-AA-01 | Android Auto z „Nieznanymi źródłami” (lub B) | DriveDeck widoczny w menu aplikacji Android Auto |
 | DD-AA-02 | Otwórz DriveDeck w aucie | Belka powiadomień, zegar, data, pogoda, nazwa miejsca, karta nawigacji przy aktywnej trasie, lista powiadomień; nic nie nachodzi na siebie ani na pasek Android Auto |
-| DD-AA-09 | Otwórz aplikację z telefonu (z Shizuku i bez) i pokaż przyciski Android Auto (dotknij ekranu) | Przyciski to same ikony (wstecz, zamknij) w pasie po prawej; obraz aplikacji jest po lewej od nich i nic go nie zasłania |
+| DD-AA-09 | Otwórz aplikację z telefonu (z Shizuku i bez) | Przyciski **Wstecz** i **Zamknij** DriveDeck w kolumnie po lewej (przy kierowcy); systemowy pasek Android Auto po prawej ma tylko ✕ na czarnym pasie; obraz aplikacji między nimi, nic go nie zasłania |
+| DD-AA-13 | Pulpit w aucie | Po lewej kolumna DriveDeck: **Aplikacje** (gdy wybrano aplikacje) i **Powiadomienia**; po prawej systemowy pasek tylko z dzwonkiem |
 | DD-AA-10 | Z Shizuku: aplikacja tylko pionowa (np. Messenger) | Pokazuje się prosto, w pionowym pasie pośrodku, nie bokiem |
 | DD-AA-11 | Z Shizuku: dotknij pola tekstowego | Klawiatura pokazuje się na ekranie auta (Android 13+ z Shizuku); pisanie stukaniem działa |
 | DD-AA-12 | Podziel ekran Android Auto (pulpit DriveDeck w węższej karcie) | Jedna kolumna: belka, zegar, data, pogoda, miejsce, pod spodem powiadomienia; nic nie ucięte w połowie słowa ani pod ikonami. Podgląd: [preview-car-layouts.jpg](preview-car-layouts.jpg) |
