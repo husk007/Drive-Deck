@@ -1,3 +1,5 @@
+**29.11.2026 — autonomiczny pilot Bydgoszcz:** 4 faktyczne mastery z trzech wywołań (dwie rundy korekt), 4 odrzucone samodzielnie po obejrzeniu referencji i analizie pełnych lokalnych PNG. Błędna perspektywa i brak obiektów referencyjnych, nieprawidłowa alfa, wmalowana pogoda. Bydgoszcz BASE → REWORK; 62 DONE / 29 REWORK / 1 REVIEW / 518 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22. Nowy fakt: złącze Drive odmawia egress dla plików wygenerowanych przez ImageGen (4/4, BLOCKED_FILE_REFERENCE); nie mylić z problemem OAuth telefonu, nie obchodzić. Brak plików w archiwum Drive, brak intake PR, nie zmieniono APK. Dzierżawa zwolniona. Nie powtarzać tej samej serii korekt; pozostałe sceny niezależne. [Raport](docs/wallpapers/audit/2026-11-29/bydgoszcz-master-and-drive-egress.json).
+
 ## 29.11.2026 — aktualny kod, autonomiczny odbiór i produkcja przez Termux
 
 Stan wejściowy: main `521a8ca7b751fa1826a9be6467d519f43f7654e4`, po merge PR #2. Przegląd kodu i dokumentacji, nie nowy test APK.
