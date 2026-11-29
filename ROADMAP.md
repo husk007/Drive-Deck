@@ -88,6 +88,15 @@ Szczegóły: [procedura i importer](docs/wallpapers/TERMUX-HANDOFF.md), [rejestr
 **Kontrola 2026-11-23T17:05:14Z:** 3 nowe fotograficzne REF Gorzów, Zielona Góra, Płock DONE, **51/610 DONE**, pozostałe 10 REVIEW, 3 REWORK, 2 BLOCKED, 544 TODO. Wszystkie 6 JSON sprawdzone SHA-256 przez `hashlib` i ponownie pobrane z GitHub; BASE 0/49, kompletne QA 0/49, 0 PNG. [Raport](docs/wallpapers/audit/2026-11-23/ref-batch-gorzow-zielona-plock.json).
 
 # AA Launcher / DriveDeck — szczegółowa ROADMAP
+
+## 29.11.2026 — produkcja iteracyjna i odzyskanie kandydatow
+
+Decyzja wlasciciela: nie wymagamy idealnej fotografii na etapie mastera. Najpierw rozpoznawalne miejsce i atrakcyjny, czytelny kadr, pozniej miejscowe poprawki artystyczne, usuniecie tla i naprawa alfa, warstwy i odbior koncowy. Drobne roznice detali otoczenia, kolorystyki, perspektywy przed zamrozeniem kadru i liczby malych okien sa dopuszczalne, jesli nie zacieraja tozsamosci miejsca ani funkcji warstwy. Wady naprawialne nie sa powodem wyrzucenia calego obrazu. Zachowuj najlepsza wersje i porownuj wersje przed/po. Napraw istniejace pliki zamiast generowac od nowa, gdy to wykonalne.
+
+Stan po migracji: 62 DONE, 28 REWORK, 1 REVIEW, 519 TODO; 49 scen / 610 rekordow. 4 niedostarczone BASE ponownie TODO, 19 istniejacych BASE REWORK do naprawy, 10 etapow warstw/shared QA do wznowienia zgodnie z zaleznosciami. 26 pozostalych BASE TODO bez dotychczasowego mastera. Zadnego nowego DONE.
+
+Nowe zasady nadrzedne: [ITERATIVE-QA.md](docs/wallpapers/ITERATIVE-QA.md). Rozdziel decyzje artystyczna (przydatny master do naprawy) od technicznego BASE DONE i pelnego QA. Polityka otwiera ponowna prace z konkretnym planem, ale nie uniewaznia usterek, zaleznosci ani wymogu faktycznych bajtow i kompozytow. Nie odrzucaj z powodu braku transportu. Podstawowy transport: LOCAL-HANDOFF.md, lokalny agent Termux; bez rclone i lokalnego Git. Nie wymieniaj gotowego runtime, dopoki poprawiona wersja nie jest sprawdzona.
+
 Kontrola P0 2026-11-23T16:15Z: dodatkowy bezpośredni przegląd zdjęcia Onet nr 1 i istniejącego kompozytu Hiellego v7 potwierdził błąd wyposażenia: kadr referencyjny ma drzewa po prawej i balustradę po lewej, a BASE pokazuje puste duże donice po lewej, bez odpowiadającego rzędu drzew po prawej. **Hiellego BASE REVIEW → REWORK** (zgodność pikselowa pozostaje tylko technicznym fixture). Nowe PNG 0, generacje 0, zaakceptowane BASE 0/49, pełne QA 0/49. Dowód: [raport](docs/wallpapers/audit/2026-11-23/hiellego-planting-reference-v1.json).
 
 

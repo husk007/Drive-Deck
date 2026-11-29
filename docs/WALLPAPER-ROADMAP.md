@@ -78,6 +78,15 @@ Szczegóły: [procedura i importer](wallpapers/TERMUX-HANDOFF.md), [rejestr prze
 **Kontrola 2026-11-23T17:05:14Z:** 3 fotoreferencje REF Gorzów, Zielona Góra, Płock ukończone; 6 JSON na main, ponownie odczytanych i porównanych z SHA-256 Python hashlib i Git blob. **51/610 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 544 TODO**. BASE **0/49**, pełne QA **0/49**; nowe PNG/generacje **0**. [Raport](docs/wallpapers/audit/2026-11-23/ref-batch-gorzow-zielona-plock.json). Hiellego/shared/Mazury bez zmian.
 
 # DriveDeck — plan wykonania biblioteki tapet warstwowych
+
+## 29.11.2026 — produkcja iteracyjna i odzyskanie kandydatow
+
+Decyzja wlasciciela: nie wymagamy idealnej fotografii na etapie mastera. Najpierw rozpoznawalne miejsce i atrakcyjny, czytelny kadr, pozniej miejscowe poprawki artystyczne, usuniecie tla i naprawa alfa, warstwy i odbior koncowy. Drobne roznice detali otoczenia, kolorystyki, perspektywy przed zamrozeniem kadru i liczby malych okien sa dopuszczalne, jesli nie zacieraja tozsamosci miejsca ani funkcji warstwy. Wady naprawialne nie sa powodem wyrzucenia calego obrazu. Zachowuj najlepsza wersje i porownuj wersje przed/po. Napraw istniejace pliki zamiast generowac od nowa, gdy to wykonalne.
+
+Stan po migracji: 62 DONE, 28 REWORK, 1 REVIEW, 519 TODO; 49 scen / 610 rekordow. 4 niedostarczone BASE ponownie TODO, 19 istniejacych BASE REWORK do naprawy, 10 etapow warstw/shared QA do wznowienia zgodnie z zaleznosciami. 26 pozostalych BASE TODO bez dotychczasowego mastera. Zadnego nowego DONE.
+
+Nowe zasady nadrzedne: [ITERATIVE-QA.md](wallpapers/ITERATIVE-QA.md). Rozdziel decyzje artystyczna (przydatny master do naprawy) od technicznego BASE DONE i pelnego QA. Polityka otwiera ponowna prace z konkretnym planem, ale nie uniewaznia usterek, zaleznosci ani wymogu faktycznych bajtow i kompozytow. Nie odrzucaj z powodu braku transportu. Podstawowy transport: LOCAL-HANDOFF.md, lokalny agent Termux; bez rclone i lokalnego Git. Nie wymieniaj gotowego runtime, dopoki poprawiona wersja nie jest sprawdzona.
+
 **QA 2026-11-23T16:15Z:** Bezpośrednie porównanie wybranego kadru Onet nr 1 z rzeczywistym kompozytem audytu Hiellego v7 wykazało konkretną niezgodność wyposażenia/nasadzeń: lewe puste donice w BASE przy lewym railing i prawych drzewach na fotografii. Etap `zyrardow-hiellego:BASE` zmieniono z REVIEW na **REWORK**. Bez nowych grafik i bez zatwierdzania korzeni. **48 DONE, 10 REVIEW, 3 REWORK, 2 BLOCKED, 547 TODO = 610; BASE 0/49, QA 0/49.** [Dowód](wallpapers/audit/2026-11-23/hiellego-planting-reference-v1.json). Historyczny opis niżej pozostaje bez zmian.
 
 

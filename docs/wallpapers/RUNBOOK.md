@@ -1,5 +1,13 @@
 # Produkcja biblioteki tapet — instrukcja wykonania
 
+## 29.11.2026 — produkcja iteracyjna i odzyskanie kandydatow
+
+Decyzja wlasciciela: nie wymagamy idealnej fotografii na etapie mastera. Najpierw rozpoznawalne miejsce i atrakcyjny, czytelny kadr, pozniej miejscowe poprawki artystyczne, usuniecie tla i naprawa alfa, warstwy i odbior koncowy. Drobne roznice detali otoczenia, kolorystyki, perspektywy przed zamrozeniem kadru i liczby malych okien sa dopuszczalne, jesli nie zacieraja tozsamosci miejsca ani funkcji warstwy. Wady naprawialne nie sa powodem wyrzucenia calego obrazu. Zachowuj najlepsza wersje i porownuj wersje przed/po. Napraw istniejace pliki zamiast generowac od nowa, gdy to wykonalne.
+
+Stan po migracji: 62 DONE, 28 REWORK, 1 REVIEW, 519 TODO; 49 scen / 610 rekordow. 4 niedostarczone BASE ponownie TODO, 19 istniejacych BASE REWORK do naprawy, 10 etapow warstw/shared QA do wznowienia zgodnie z zaleznosciami. 26 pozostalych BASE TODO bez dotychczasowego mastera. Zadnego nowego DONE.
+
+Nowe zasady nadrzedne: [ITERATIVE-QA.md](ITERATIVE-QA.md). Rozdziel decyzje artystyczna (przydatny master do naprawy) od technicznego BASE DONE i pelnego QA. Polityka otwiera ponowna prace z konkretnym planem, ale nie uniewaznia usterek, zaleznosci ani wymogu faktycznych bajtow i kompozytow. Nie odrzucaj z powodu braku transportu. Podstawowy transport: LOCAL-HANDOFF.md, lokalny agent Termux; bez rclone i lokalnego Git. Nie wymieniaj gotowego runtime, dopoki poprawiona wersja nie jest sprawdzona.
+
 ## 29.11.2026 — podstawowy transport: ręczne pobranie + lokalny agent
 
 Decyzja właściciela: po BLOCKED_FILE_REFERENCE dla wygenerowanych grafik Google Drive nie jest wymogiem produkcji. Nie ponawiaj tego samego nieudanego uploadu i nie obchodź ograniczenia. Użytkownik pobiera wyłącznie pozytywnie ocenione, faktycznie dostępne oryginały (najlepiej jeden ZIP na 1–4 mastery) i zapisuje je w /storage/emulated/0/Download/DriveDeck/. Agent DriveDeck-Agent-local.py monitoruje tylko ten folder, weryfikuje pozytywny wpis WAITING_UPLOAD z HANDOFF.json, pełne bajty i pochodzenie, zachowuje oryginał w $HOME/repos/DriveDeck/_lokalne/inbox/, uruchamia przypięty importer gh REST, otwiera draft PR i weryfikuje ponowny pełny odczyt. Nie potrzebuje rclone ani lokalnego Git. Użytkownik nie wykonuje ręcznej oceny, podziału, wysyłki ani akceptacji QA. Google Drive może nadal służyć do raportów, ale nie wymagać jego konfiguracji.

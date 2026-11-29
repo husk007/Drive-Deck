@@ -912,3 +912,7 @@ Dwa rzeczywiste mastery Rzeszowa (1672×941, RGB) oceniono względem obejrzanego
 ## 29.11.2026 — Białystok, niezależny pilot BASE
 
 29.11.2026 — Białystok / Pałac Branickich: 2 rzeczywiste mastery odrzucone. Pierwszy poprawnie używa prawie jednolitego klucza magenta, lecz rozbudowuje boczne arkady, powiększa pałac i basen oraz zmienia układ ogrodu względem obejrzanego zdjęcia szlaku miejskiego. Drugi zachowuje błędy i ma wmalowaną szachownicę RGB, nie alfę. Pełne lokalne SHA-256 i Pillow PASS, bez eksportu, paczki, uploadu Drive lub zmian runtime. Białystok BASE TODO → REWORK. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; BASE 0/49, QA 0/49, shared 13/22. Dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json.
+
+## 29.11.2026 — iterative QA replan and recovery queue
+
+Owner-approved policy change; input 27be5ff4fbf1d7999c8280eeeee05850d3c43e88. Stan po migracji: 62 DONE, 28 REWORK, 1 REVIEW, 519 TODO; 49 scen / 610 rekordow. 4 niedostarczone BASE ponownie TODO, 19 istniejacych BASE REWORK do naprawy, 10 etapow warstw/shared QA do wznowienia zgodnie z zaleznosciami. 26 pozostalych BASE TODO bez dotychczasowego mastera. Zadnego nowego DONE. All 610 tasks, dependencies, expected outputs, artifact records, previous DONE and candidate dispositions retained. Four previous rejected handoffs stay historical; new versions must get fresh IDs. 33 tasks with explicit iteration route and prior defect evidence. No new generation, full binary QA, import, approval, runtime or APK change. Live prompt sync separate.

@@ -38,8 +38,12 @@ def plan(backlog, capabilities, changed, masters=None, inputs=None):
             continue
         report['formally_ready'] += 1
         stage, tid = t['stage'], t['id']
-        # Existing failures remain quarantined until actual evidence changes.
-        if (t.get('failure_key') or t.get('resume_condition') or t['status'] in {'REWORK', 'BLOCKED'}) and tid not in changed:
+        # An owner-approved queued recovery needs specific, verified source/method evidence.
+        # QUEUED is consumed as ACTIVE by the publisher before execution; HOLD is not an override.
+        iteration = t.get('iteration') or {}
+        planned_repair = (iteration.get('policy_version') == '2026-11-29-iterative-qa-v3'
+                          and iteration.get('state') == 'QUEUED' and tid in inputs)
+        if (t.get('failure_key') or t.get('resume_condition') or t['status'] in {'REWORK', 'BLOCKED'}) and tid not in changed and not planned_repair:
             reason = 'unchanged_failure'
         elif report['active_run'] or counts['IN_PROGRESS']:
             reason = 'lease_or_recovery_required'
@@ -55,7 +59,8 @@ def plan(backlog, capabilities, changed, masters=None, inputs=None):
             reason = 'specific_inputs_and_method_required'
         else:
             lane = 'catalog' if stage in {'REF', 'BASE'} else 'layers_and_qa'
-            report['eligible'].append({'id': tid, 'lane': lane, 'queue_order': t['queue_order']})
+            report['eligible'].append({'id': tid, 'lane': lane, 'queue_order': t['queue_order'],
+                                       'iteration_route': iteration.get('route'), 'planned_repair': planned_repair})
             continue
         report['holds'].setdefault(reason, []).append(tid)
     report['eligible_count'] = len(report['eligible'])

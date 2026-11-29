@@ -1,5 +1,13 @@
 # DriveDeck — ręczne pobranie, automatyczny lokalny import
 
+## 29.11.2026 — produkcja iteracyjna i odzyskanie kandydatow
+
+Decyzja wlasciciela: nie wymagamy idealnej fotografii na etapie mastera. Najpierw rozpoznawalne miejsce i atrakcyjny, czytelny kadr, pozniej miejscowe poprawki artystyczne, usuniecie tla i naprawa alfa, warstwy i odbior koncowy. Drobne roznice detali otoczenia, kolorystyki, perspektywy przed zamrozeniem kadru i liczby malych okien sa dopuszczalne, jesli nie zacieraja tozsamosci miejsca ani funkcji warstwy. Wady naprawialne nie sa powodem wyrzucenia calego obrazu. Zachowuj najlepsza wersje i porownuj wersje przed/po. Napraw istniejace pliki zamiast generowac od nowa, gdy to wykonalne.
+
+Stan po migracji: 62 DONE, 28 REWORK, 1 REVIEW, 519 TODO; 49 scen / 610 rekordow. 4 niedostarczone BASE ponownie TODO, 19 istniejacych BASE REWORK do naprawy, 10 etapow warstw/shared QA do wznowienia zgodnie z zaleznosciami. 26 pozostalych BASE TODO bez dotychczasowego mastera. Zadnego nowego DONE.
+
+Nowe zasady nadrzedne: [ITERATIVE-QA.md](ITERATIVE-QA.md). Rozdziel decyzje artystyczna (przydatny master do naprawy) od technicznego BASE DONE i pelnego QA. Polityka otwiera ponowna prace z konkretnym planem, ale nie uniewaznia usterek, zaleznosci ani wymogu faktycznych bajtow i kompozytow. Nie odrzucaj z powodu braku transportu. Podstawowy transport: LOCAL-HANDOFF.md, lokalny agent Termux; bez rclone i lokalnego Git. Nie wymieniaj gotowego runtime, dopoki poprawiona wersja nie jest sprawdzona.
+
 Wersja 2026-11-29-autonomous-qa-local-drop-v2. Właściciel zatwierdził zmianę po BLOCKED_FILE_REFERENCE w 15f7ce9. Google Drive nie jest niezbędny; nie powtarzać niezmienionego błędu ani nie obchodzić restrykcji eksportu. Dotychczasowy tryb A (pełne oryginały/transport/kompozytor) pozostaje. W trybie B użytkownik wykonuje jedynie fizyczny transfer rzeczywiście dostępnego pliku; wszystkie decyzje QA należą do koordynatora.
 
 ## Instalacja (Telefon / Termux)
