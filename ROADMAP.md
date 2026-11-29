@@ -1,3 +1,7 @@
+## Aktualizacja 29.11.2026 — rzeczywisty preflight paczek agenta
+
+Dwa istniejace ZIP przeszly `prepare_items` aktualnego, lokalnie odczytanego agenta (zgodny Git blob i SHA-256): 4/4 `authorize` PASS, 4/4 hash oryginalu oraz paczki, 8/8 REF/camera bez zmian od przypietych rewizji, przypiety importer zgodny. Brak otwartych PR i galezi intake, brak lease, cztery WAITING_UPLOAD. Nie zweryfikowano telefonu ani zdalnego receipt. Zero nowej sztuki i DONE; bez powielania paczek. Raport: docs/wallpapers/audit/2026-11-29/agent-existing-package-preflight.json.
+
 ## Aktualizacja 29.11.2026 — odzysk Lublina i Białegostoku
 
 29.11.2026 — odzyskano Lublin (Brama Krakowska) i Białystok (Pałac Branickich) z wcześniejszych oryginałów. Oba ACCEPT_FOR_REPAIR: Lublin +795208 nieprzezroczystych pikseli i korekta 2075 pikseli obwódki; Białystok 598840 pikseli przezroczystych po usunięciu magenty oraz druga korekta krawędzi 25553 pikseli. Wciąż konieczne lokalne poprawki finialu Lublina, arkad/basenu Białegostoku i gałęzi. Zweryfikowany ZIP DriveDeck-20261129T1500Z-recovery.zip zawiera dwa niezmienione oryginały. Cztery aktywne WAITING_UPLOAD (w tym poprzednie Bydgoszcz/Rzeszów); żadnego nowego DONE, PR intake ani receipt. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; BASE 0/49, QA 0/49. Bez zmian runtime. Dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-11-29/iterative-master-recovery-1500.json.

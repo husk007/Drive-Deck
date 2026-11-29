@@ -951,3 +951,8 @@ Na przypiętym oryginale RGB wykonano nową metodę odwracania mieszania z rzecz
 ## 29.11.2026 — Białystok: wnętrze basenu
 
 Na oryginale RGB oczekującym na import wyznaczono konserwatywną maskę 17 638 pikseli wnętrza tafli. Test rozdzielnych warstw odtwarza źródło bez różnic RGB; test koloru zmienia tylko maskę (0 pikseli poza nią). Obejrzano podgląd: kamienny rant zachowany, cienki pas przy krawędzi wymaga dopracowania, a basen wciąż ma nieprawidłowy rozmiar i otoczenie. Maska i skrypt to fixture, nie gotowy SURFACE/BASE. Pełny odczyt binarny maski z przypiętego commitu identyczny z lokalnym plikiem. 4/4 WAITING_UPLOAD, brak PR intake, 62/610 DONE, 32 REWORK, 1 REVIEW, 515 TODO; brak nowych generacji/paczek i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/branicki-basin-ownership.json.
+
+
+## Aktualizacja 29.11.2026 — rzeczywisty preflight paczek agenta
+
+Dwa istniejace ZIP przeszly `prepare_items` aktualnego, lokalnie odczytanego agenta (zgodny Git blob i SHA-256): 4/4 `authorize` PASS, 4/4 hash oryginalu oraz paczki, 8/8 REF/camera bez zmian od przypietych rewizji, przypiety importer zgodny. Brak otwartych PR i galezi intake, brak lease, cztery WAITING_UPLOAD. Nie zweryfikowano telefonu ani zdalnego receipt. Zero nowej sztuki i DONE; bez powielania paczek. Raport: docs/wallpapers/audit/2026-11-29/agent-existing-package-preflight.json.
