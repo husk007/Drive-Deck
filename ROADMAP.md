@@ -387,3 +387,7 @@ Dwa rzeczywiste mastery Rzeszowa (1672×941, RGB) oceniono względem obejrzanego
 ## 29.11.2026 — pilot maski gałęzi Pałacu Branickich
 
 Na istniejącym oryginale, bez nowej generacji, wykonano dwie lokalne próby mattingu. W drugiej silna magenta w badanym obszarze spadła z 30 668 do 0 pikseli względem binarnego klucza, ale pozostały rozmyte gałęzie i zabarwienie w kompozycie; nie promowano wyniku ani nie porównywano liczbowo z wcześniejszą naprawą (brak jej pełnych bajtów). Zachowano oryginał ACCEPT_FOR_REPAIR, zadanie REWORK/HOLD dla tej metody. Skrypt i wyniki: docs/wallpapers/audit/2026-11-29/branicki-branch-matte.json. Kolejka 4/4 WAITING_UPLOAD, bez otwartych PR intake. Oba dotychczasowe ZIP przechodzą CRC oraz weryfikację wszystkich czterech hashy z manifestów. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; 0/49 BASE DONE, 0/49 QA DONE. Brak nowej paczki i zmian runtime.
+
+## 29.11.2026 — Bydgoszcz: wydzielenie widocznej wody (pilot)
+
+Na rzeczywistym masterze oczekujacym na import wyznaczono maske Brdy (242340 pikseli). Pelna rekompozycja widocznych pikseli bez roznic po korekcie alfy wody; zero zmian poza maska w tescie niezaleznej barwy. Maska i skrypt utrwalone jako fixture, nie gotowa neutralna woda ani zaakceptowany BASE. Odbicia i roslinnosc pozostaja do naprawy, kamera niezamrozona. 4/4 handoffy bez zmian; 62/610 DONE. Raport: docs/wallpapers/audit/2026-11-29/brda-water-footprint.json.
