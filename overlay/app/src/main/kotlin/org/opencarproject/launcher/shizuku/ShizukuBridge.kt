@@ -38,7 +38,8 @@ data class ShellResult(val exitCode: Int, val output: String) {
 object ShizukuBridge {
     private const val TAG = "DriveDeck/Shizuku"
     private const val REQUEST_CODE = 4711
-    private const val SERVICE_VERSION = 1
+    // Bump whenever ShellUserService changes, so Shizuku restarts it with the new code.
+    private const val SERVICE_VERSION = 2
 
     @Volatile private var shell: IDriveDeckShell? = null
 

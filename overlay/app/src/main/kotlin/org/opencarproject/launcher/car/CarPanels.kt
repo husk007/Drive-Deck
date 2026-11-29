@@ -67,10 +67,10 @@ data class CarHitTargets(
 )
 
 /**
- * Draws the notification bar across the top and, in the right column, the navigation card
- * (Maps/Waze guidance) and the next notifications, inside the host's stable area. The left
- * column stays for the clock and weather. Android Auto already shows its own media controls in
- * its bottom rail, so DriveDeck does not duplicate them here.
+ * Draws the notification bar and the column with the navigation card and the next notifications.
+ * Layout decisions (wide vs. split-screen card, the corner kept free for Android Auto's buttons)
+ * are made by [CarDashboardPainter]; this class only paints into the rectangles it gets.
+ * Android Auto already shows its own media controls, so DriveDeck does not duplicate them.
  */
 internal class CarPanelPainter(private val context: Context) {
     private val card = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x99000000.toInt() }
@@ -83,21 +83,19 @@ internal class CarPanelPainter(private val context: Context) {
     private val body = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFE6E6E6.toInt() }
     private val dim = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFB8C4D0.toInt() }
 
-    /** Height of the top bar for this area (the clock column starts below it). */
-    fun barHeight(area: Rect): Float = minOf(area.width(), area.height()) * 0.12f
-
-    fun draw(canvas: Canvas, area: Rect, panels: CarPanels): CarHitTargets {
-        val unit = minOf(area.width(), area.height()).toFloat()
-        val margin = unit * 0.035f
-        val radius = unit * 0.03f
+    private fun sizes(unit: Float) {
         title.textSize = unit * 0.052f
         body.textSize = unit * 0.046f
         dim.textSize = unit * 0.042f
-        val pad = unit * 0.03f
+    }
 
-        // ---- notification bar (top, full width)
-        val barH = barHeight(area)
-        val bar = RectF(area.left + margin, area.top + margin * 0.6f, area.right - margin, area.top + margin * 0.6f + barH)
+    /** Notification bar: bell with the count and the latest notification, from [left] to [right]. */
+    fun drawBar(canvas: Canvas, left: Float, top: Float, right: Float, unit: Float, panels: CarPanels): RectF {
+        sizes(unit)
+        val radius = unit * 0.03f
+        val pad = unit * 0.03f
+        val barH = unit * 0.12f
+        val bar = RectF(left, top, right, top + barH)
         canvas.drawRoundRect(bar, radius, radius, card)
         val bellSize = barH * 0.42f
         val bellX = bar.left + pad + bellSize * 0.5f
@@ -118,37 +116,39 @@ internal class CarPanelPainter(private val context: Context) {
             else -> latest.app + ": " + listOf(latest.title, latest.text).filter { it.isNotBlank() }.joinToString(" – ")
         }
         line(canvas, barText, if (latest != null) body else dim, textLeft, bar.centerY() + body.textSize * 0.35f, bar.right - pad)
+        return bar
+    }
 
-        // ---- right column: navigation, then the next notifications
-        val columnLeft = area.left + area.width() * 0.52f
-        val columnRight = area.right - margin
-        var top = bar.bottom + margin
-        val bottomLimit = area.bottom - margin
+    /** Navigation card (if guiding) and the next notifications, inside [box]; returns the list card. */
+    fun drawColumn(canvas: Canvas, box: RectF, unit: Float, panels: CarPanels): RectF? {
+        sizes(unit)
+        val radius = unit * 0.03f
+        val pad = unit * 0.03f
+        val gap = unit * 0.025f
         val rowHeight = unit * 0.08f
+        var top = box.top
         panels.navigation?.let { nav ->
-            val box = RectF(columnLeft, top, columnRight, top + rowHeight * 2.3f)
-            canvas.drawRoundRect(box, radius, radius, card)
-            line(canvas, nav.title.ifBlank { nav.app }, title, box.left + pad, box.top + rowHeight * 0.95f, box.right - pad)
-            line(canvas, nav.text, body, box.left + pad, box.top + rowHeight * 1.9f, box.right - pad)
-            top = box.bottom + margin * 0.6f
+            if (box.bottom - top < rowHeight * 2.3f) return null
+            val navBox = RectF(box.left, top, box.right, top + rowHeight * 2.3f)
+            canvas.drawRoundRect(navBox, radius, radius, card)
+            line(canvas, nav.title.ifBlank { nav.app }, title, navBox.left + pad, navBox.top + rowHeight * 0.95f, navBox.right - pad)
+            line(canvas, nav.text, body, navBox.left + pad, navBox.top + rowHeight * 1.9f, navBox.right - pad)
+            top = navBox.bottom + gap
         }
-        var listBox: RectF? = null
         val more = panels.notices.drop(1)
-        val available = bottomLimit - top
-        if (panels.noticeAccess && more.isNotEmpty() && available > rowHeight * 1.5f) {
-            val rows = ((available - rowHeight * 0.5f) / rowHeight).toInt().coerceIn(1, 4)
-            val shown = more.take(rows)
-            val box = RectF(columnLeft, top, columnRight, top + rowHeight * (shown.size + 0.5f))
-            canvas.drawRoundRect(box, radius, radius, card)
-            var y = box.top + rowHeight * 0.85f
-            shown.forEach { n ->
-                val label = n.app + ": " + listOf(n.title, n.text).filter { it.isNotBlank() }.joinToString(" – ")
-                line(canvas, label, body, box.left + pad, y, box.right - pad)
-                y += rowHeight
-            }
-            listBox = box
+        val available = box.bottom - top
+        if (!panels.noticeAccess || more.isEmpty() || available < rowHeight * 1.5f) return null
+        val rows = ((available - rowHeight * 0.5f) / rowHeight).toInt().coerceIn(1, 4)
+        val shown = more.take(rows)
+        val listBox = RectF(box.left, top, box.right, top + rowHeight * (shown.size + 0.5f))
+        canvas.drawRoundRect(listBox, radius, radius, card)
+        var y = listBox.top + rowHeight * 0.85f
+        shown.forEach { n ->
+            val label = n.app + ": " + listOf(n.title, n.text).filter { it.isNotBlank() }.joinToString(" – ")
+            line(canvas, label, body, listBox.left + pad, y, listBox.right - pad)
+            y += rowHeight
         }
-        return CarHitTargets(notices = listBox?.let { RectF(it).apply { union(bar) } } ?: bar)
+        return listBox
     }
 
     private fun drawBell(canvas: Canvas, cx: Float, cy: Float, s: Float) {
@@ -168,9 +168,4 @@ internal class CarPanelPainter(private val context: Context) {
         val fitted = TextUtils.ellipsize(text, paint, right - x, TextUtils.TruncateAt.END)
         canvas.drawText(fitted, 0, fitted.length, x, baseline, paint)
     }
-
-
-
-
-
 }

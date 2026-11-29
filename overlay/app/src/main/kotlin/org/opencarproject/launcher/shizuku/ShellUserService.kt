@@ -55,6 +55,7 @@ class ShellUserService() : IDriveDeckShell.Stub() {
             ?: throw IllegalStateException("createVirtualDisplay returned null")
         val id = display.display.displayId
         displays[id] = display
+        keyboardOnDisplay(id)
         error = ""
         id
     } catch (t: Throwable) {
@@ -77,11 +78,36 @@ class ShellUserService() : IDriveDeckShell.Stub() {
     }
 
     private fun flags(): Int {
-        // Public, own content only, touch, rotates with content, destroyed with its content.
-        var flags = PUBLIC or OWN_CONTENT_ONLY or SUPPORTS_TOUCH or ROTATES_WITH_CONTENT or DESTROY_CONTENT_ON_REMOVAL
-        // Android 13+: trusted (other apps' activities may be launched there), own focus and group.
+        // Public, own content only, touch, destroyed with its content. Deliberately NOT
+        // "rotates with content": a portrait-only app (Messenger) would rotate the display and
+        // reach the landscape car screen sideways; fixed rotation shows it upright, pillarboxed.
+        var flags = PUBLIC or OWN_CONTENT_ONLY or SUPPORTS_TOUCH or DESTROY_CONTENT_ON_REMOVAL
+        // Android 13+: trusted (other apps' activities may be launched there), own group.
         if (Build.VERSION.SDK_INT >= 33) flags = flags or TRUSTED or OWN_DISPLAY_GROUP or ALWAYS_UNLOCKED or TOUCH_FEEDBACK_DISABLED
+        // Android 14+: own input focus, so text fields and the keyboard work on the car display.
+        if (Build.VERSION.SDK_INT >= 34) flags = flags or OWN_FOCUS
         return flags
+    }
+
+    /**
+     * Shows the on-screen keyboard on the car display instead of the phone (IME policy LOCAL).
+     * Hidden IWindowManager API, allowed for the shell user; failure leaves the keyboard on the phone.
+     */
+    private fun keyboardOnDisplay(displayId: Int) {
+        runCatching {
+            val binder = Class.forName("android.os.ServiceManager")
+                .getMethod("getService", String::class.java).invoke(null, "window") as android.os.IBinder
+            val wm = Class.forName("android.view.IWindowManager\$Stub")
+                .getMethod("asInterface", android.os.IBinder::class.java).invoke(null, binder)
+            val local = 0 // WindowManager.DISPLAY_IME_POLICY_LOCAL
+            runCatching {
+                wm.javaClass.getMethod("setDisplayImePolicy", Int::class.javaPrimitiveType, Int::class.javaPrimitiveType)
+                    .invoke(wm, displayId, local)
+            }.recoverCatching {
+                wm.javaClass.getMethod("setShouldShowIme", Int::class.javaPrimitiveType, Boolean::class.javaPrimitiveType)
+                    .invoke(wm, displayId, true)
+            }.getOrThrow()
+        }.onFailure { error = "IME policy: $it" }
     }
 
     private class ShellContext(base: Context) : ContextWrapper(base) {
@@ -98,11 +124,11 @@ class ShellUserService() : IDriveDeckShell.Stub() {
         const val PUBLIC = 1
         const val OWN_CONTENT_ONLY = 1 shl 3
         const val SUPPORTS_TOUCH = 1 shl 6
-        const val ROTATES_WITH_CONTENT = 1 shl 7
         const val DESTROY_CONTENT_ON_REMOVAL = 1 shl 8
         const val TRUSTED = 1 shl 10
         const val OWN_DISPLAY_GROUP = 1 shl 11
         const val ALWAYS_UNLOCKED = 1 shl 12
         const val TOUCH_FEEDBACK_DISABLED = 1 shl 13
+        const val OWN_FOCUS = 1 shl 14
     }
 }

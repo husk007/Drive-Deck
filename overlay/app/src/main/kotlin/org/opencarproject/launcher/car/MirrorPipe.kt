@@ -16,7 +16,9 @@ import android.view.Surface
  * The car surface therefore always has exactly one producer (DriveDeck): a BufferQueue accepts
  * only one connected producer, and DriveDeck has already drawn its dashboard there.
  */
-class MirrorPipe(private val width: Int, private val height: Int, private val target: Surface) {
+class MirrorPipe(private val dest: android.graphics.Rect, private val target: Surface) {
+    private val width = dest.width()
+    private val height = dest.height()
     private val thread = HandlerThread("DriveDeck-mirror").apply { start() }
     private val handler = Handler(thread.looper)
     private val reader: ImageReader = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -48,9 +50,9 @@ class MirrorPipe(private val width: Int, private val height: Int, private val ta
             } ?: return
             val canvas = runCatching { target.lockHardwareCanvas() }.getOrNull() ?: return
             try {
+                // The app goes into [dest]; the rest (under the host's buttons) stays black.
                 canvas.drawColor(android.graphics.Color.BLACK)
-                val area = android.graphics.Rect(0, 0, width, height)
-                canvas.drawBitmap(bitmap, area, area, null)
+                canvas.drawBitmap(bitmap, android.graphics.Rect(0, 0, width, height), dest, null)
             } finally {
                 runCatching { target.unlockCanvasAndPost(canvas) }
             }

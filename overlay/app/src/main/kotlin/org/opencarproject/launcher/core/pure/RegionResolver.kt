@@ -99,6 +99,20 @@ object RegionResolver {
 
     private fun region(id: String): RegionalScene = REGIONS.first { it.id == id }
 
+    private val regionCentres = mapOf(
+        "TATRY" to (49.23 to 20.0), "BIESZCZADY" to (49.2 to 22.5), "JURA" to (50.55 to 19.5),
+        "KASZUBY" to (54.25 to 17.95), "ROZTOCZE" to (50.5 to 23.1), "SOUTHERN_MOUNTAINS" to (49.45 to 20.4),
+        "SUDETES" to (50.7 to 15.9), "BALTIC" to (54.6 to 17.4), "MASURIA" to (53.85 to 21.5),
+        "MAZOVIA" to (52.3 to 20.8), "POLAND" to (52.0 to 19.4), "ZYRARDOW_KOSCIOL" to (52.0488 to 20.4459),
+    )
+
+    /** Approximate centre of a scene (city centre or region), e.g. for weather without a location fix. */
+    fun centreOf(id: String?): Pair<Double, Double>? {
+        if (id == null) return null
+        cities.firstOrNull { it.id == id }?.let { return it.latitude to it.longitude }
+        return regionCentres[id]
+    }
+
     private fun distanceKm(latA: Double, lonA: Double, latB: Double, lonB: Double): Double {
         val dLat = Math.toRadians(latB - latA)
         val dLon = Math.toRadians(lonB - lonA)

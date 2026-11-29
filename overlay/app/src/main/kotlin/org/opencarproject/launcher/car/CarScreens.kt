@@ -44,15 +44,15 @@ class DashboardScreen(carContext: CarContext, private val renderer: CarSurfaceRe
         if (CarApps.resolve(carContext, renderer.currentSettings.carApps).isNotEmpty()) {
             strip.addAction(
                 Action.Builder()
-                    .setTitle(carContext.getString(R.string.drivedeck_car_apps))
                     .setIcon(carContext.icon(R.drawable.drivedeck_ic_apps))
                     .setOnClickListener { screenManager.push(AppsScreen(carContext, renderer)) }
                     .build(),
             )
         }
+        // Icons only: the strip floats over the top-right corner, which the dashboard keeps free.
         strip.addAction(
             Action.Builder()
-                .setTitle(carContext.getString(R.string.notifications))
+                .setIcon(carContext.icon(R.drawable.drivedeck_ic_bell))
                 .setOnClickListener { screenManager.push(NotificationsScreen(carContext, renderer)) }
                 .build(),
         )
@@ -157,12 +157,13 @@ class MirrorScreen(carContext: CarContext, private val renderer: CarSurfaceRende
     }
 
     override fun onGetTemplate(): Template {
+        // Icons only; the phone app is drawn inside the stable area, so they never cover it.
         val back = Action.Builder()
-            .setTitle(carContext.getString(R.string.drivedeck_car_back))
+            .setIcon(carContext.icon(R.drawable.drivedeck_ic_back))
             .setOnClickListener { renderer.sendBack() }
             .build()
         val close = Action.Builder()
-            .setTitle(carContext.getString(R.string.drivedeck_car_close))
+            .setIcon(carContext.icon(R.drawable.drivedeck_ic_close))
             .setOnClickListener { screenManager.pop() }
             .build()
         val builder = NavigationTemplate.Builder()

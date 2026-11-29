@@ -3,6 +3,7 @@ package org.opencarproject.launcher.car
 import android.content.ComponentName
 import android.graphics.Paint
 import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.text.format.DateFormat
 import android.util.Log
@@ -78,6 +79,13 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     private var mirrorDisplay: Int = -1
     private var projecting = false
     private var pipe: MirrorPipe? = null
+    private var mirrorDest = Rect()
+
+    /** Width the host's action strip may cover on the right (icon buttons), from the car dpi. */
+    private fun reservedRight(c: SurfaceContainer): Int = carReservedRight(c.width, c.dpi)
+
+    /** Where a phone app is drawn: full height, left of the band under the host's buttons. */
+    private fun mirrorArea(c: SurfaceContainer): Rect = Rect(0, 0, c.width - reservedRight(c), c.height)
     private var mirrorShell: IDriveDeckShell? = null
     private var pendingScrollX = 0f
     private var pendingScrollY = 0f
@@ -131,7 +139,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         jobs += scope.launch {
             while (isActive) {
                 withContext(Dispatchers.IO) { engine.updateLocation() }
-                DriveDeckWeather.refreshIfOld(carContext)
+                DriveDeckWeather.refreshIfOld(carContext, frame?.state?.scene?.id ?: engine.located?.id)
                 MediaSessionSource.resync()
                 refresh()
                 // Wake at the next minute so the clock is exact.
@@ -194,8 +202,11 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     }
 
     override fun onSurfaceDestroyed(surfaceContainer: SurfaceContainer) {
-        if (isMirroring) releaseMirrorNow()
+        val wasMirroring = isMirroring
+        if (wasMirroring) releaseMirrorNow()
         container = null
+        // The surface changes size e.g. when the Android Auto screen is split: leave the app view.
+        if (wasMirroring) onMirrorEnded?.invoke()
     }
 
     override fun onClick(x: Float, y: Float) {
@@ -210,10 +221,13 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
             }
             return
         }
+        if (!mirrorDest.contains(x.roundToInt(), y.roundToInt())) return
+        val lx = x - mirrorDest.left
+        val ly = y - mirrorDest.top
         if (projecting) {
-            toPhone(x, y)?.let { (px, py) -> DriveDeckTouchService.tap(px, py) }
+            toPhone(lx, ly)?.let { (px, py) -> DriveDeckTouchService.tap(px, py) }
         } else {
-            shellAsync("input -d $mirrorDisplay tap ${x.roundToInt()} ${y.roundToInt()}")
+            shellAsync("input -d $mirrorDisplay tap ${lx.roundToInt()} ${ly.roundToInt()}")
         }
     }
 
@@ -225,11 +239,11 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         if (scrollJob?.isActive == true) return
         scrollJob = scope.launch {
             delay(120)
-            val c = container ?: return@launch
-            val cx = c.width / 2f
-            val cy = c.height / 2f
-            val tx = (cx - pendingScrollX).coerceIn(0f, c.width - 1f)
-            val ty = (cy - pendingScrollY).coerceIn(0f, c.height - 1f)
+            val d = mirrorDest
+            val cx = d.width() / 2f
+            val cy = d.height() / 2f
+            val tx = (cx - pendingScrollX).coerceIn(0f, d.width() - 1f)
+            val ty = (cy - pendingScrollY).coerceIn(0f, d.height() - 1f)
             pendingScrollX = 0f
             pendingScrollY = 0f
             swipe(cx, cy, tx, ty, 150)
@@ -238,11 +252,11 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 
     override fun onFling(velocityX: Float, velocityY: Float) {
         if (!isMirroring) return
-        val c = container ?: return
-        val cx = c.width / 2f
-        val cy = c.height / 2f
-        val tx = (cx + velocityX * 0.08f).coerceIn(0f, c.width - 1f)
-        val ty = (cy + velocityY * 0.08f).coerceIn(0f, c.height - 1f)
+        val d = mirrorDest
+        val cx = d.width() / 2f
+        val cy = d.height() / 2f
+        val tx = (cx + velocityX * 0.08f).coerceIn(0f, d.width() - 1f)
+        val ty = (cy + velocityY * 0.08f).coerceIn(0f, d.height() - 1f)
         swipe(cx, cy, tx, ty, 80)
     }
 
@@ -258,11 +272,10 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         }
     }
 
-    /** Car surface point -> phone screen point for the mirrored (letterboxed) phone screen. */
+    /** Point inside the mirror area -> phone screen point (the phone screen is letterboxed). */
     private fun toPhone(x: Float, y: Float): Pair<Float, Float>? {
-        val c = container ?: return null
         val phone = ScreenProjection.phoneSize(carContext)
-        return MirrorMapping.toPhone(x, y, c.width, c.height, phone.x, phone.y)
+        return MirrorMapping.toPhone(x, y, mirrorDest.width(), mirrorDest.height(), phone.x, phone.y)
     }
 
     // ---------------------------------------------------------------- phone app on the car screen
@@ -283,9 +296,10 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         val surface = c.surface ?: return carContext.getString(R.string.drivedeck_car_no_surface)
         val shell = ShizukuBridge.shell(carContext) ?: return carContext.getString(R.string.drivedeck_car_need_shizuku)
         if (isMirroring) stopMirror()
-        val newPipe = MirrorPipe(c.width, c.height, surface)
+        val dest = mirrorArea(c)
+        val newPipe = MirrorPipe(dest, surface)
         val id = withContext(Dispatchers.IO) {
-            runCatching { shell.createDisplay(newPipe.inputSurface, c.width, c.height, c.dpi) }.getOrDefault(-1)
+            runCatching { shell.createDisplay(newPipe.inputSurface, dest.width(), dest.height(), c.dpi) }.getOrDefault(-1)
         }
         if (id < 0) {
             newPipe.close()
@@ -297,6 +311,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         mirrorDisplay = id
         mirrorShell = shell
         pipe = newPipe
+        mirrorDest = dest
         val result = withContext(Dispatchers.IO) {
             ShellResult.parse(
                 runCatching {
@@ -332,8 +347,9 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED),
             )
         }.onFailure { Log.w("DriveDeck/Projection", "cannot open ${component.flattenToShortString()}", it) }
-        val newPipe = MirrorPipe(c.width, c.height, surface)
-        if (!ScreenProjection.attach(newPipe.inputSurface, c.width, c.height, c.dpi)) {
+        val dest = mirrorArea(c)
+        val newPipe = MirrorPipe(dest, surface)
+        if (!ScreenProjection.attach(newPipe.inputSurface, dest.width(), dest.height(), c.dpi)) {
             newPipe.close()
             KeepAwakeOverlay.hide(app)
             render()
@@ -341,6 +357,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         }
         projecting = true
         pipe = newPipe
+        mirrorDest = dest
         if (!DriveDeckTouchService.isActive) {
             CarToast.makeText(carContext, carContext.getString(R.string.drivedeck_car_view_only), CarToast.LENGTH_LONG).show()
         }
@@ -447,12 +464,25 @@ class CarDashboardPainter(private val context: android.content.Context) {
             )
         }
         canvas.drawRect(0f, 0f, width * 0.55f, height.toFloat(), shade)
+
         val area = stableArea ?: Rect(0, 0, width, height)
-        val targets = panelPainter.draw(canvas, area, panels)
-        // The clock column starts below the notification bar.
-        val below = Rect(area.left, area.top + panelPainter.barHeight(area).toInt(), area.right, area.bottom)
-        drawInfo(canvas, frame, below, density, celsius)
-        return targets
+        val unit = minOf(area.width(), area.height()).toFloat()
+        val margin = unit * 0.035f
+        // Split-screen card (narrower than ~7:4): one column instead of two.
+        val compact = area.width().toFloat() / area.height() < 1.75f
+        // Top-right corner stays free for Android Auto's floating icon buttons.
+        val reserveRight = carReservedRight(width, dpi).toFloat()
+        val reserveBottom = area.top + 76f * density
+        val bar = panelPainter.drawBar(canvas, area.left + margin, area.top + margin * 0.6f, area.right - reserveRight, unit, panels)
+        val infoMax = if (compact) area.width() - 2 * margin else area.width() * 0.5f - unit * 0.1f
+        val infoBottom = drawInfo(canvas, frame, area.left + unit * 0.06f, bar.bottom, unit, infoMax, density, celsius)
+        val column = if (compact) {
+            RectF(area.left + margin, infoBottom + margin, area.right - margin, area.bottom - margin)
+        } else {
+            RectF(area.left + area.width() * 0.52f, maxOf(bar.bottom, reserveBottom) + margin, area.right - margin, area.bottom - margin)
+        }
+        val list = panelPainter.drawColumn(canvas, column, unit, panels)
+        return CarHitTargets(notices = list?.let { RectF(it).apply { union(bar) } } ?: bar)
     }
 
     private val shadow = 0x99000000.toInt()
@@ -466,32 +496,41 @@ class CarDashboardPainter(private val context: android.content.Context) {
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
 
-    /** Clock, date, weather and place on the left of the stable area (the host's buttons are right). */
-    private fun drawInfo(canvas: android.graphics.Canvas, current: WallpaperFrame, area: Rect, density: Float, celsius: Double?) {
-        val unit = minOf(area.width(), area.height()).toFloat()
-        val left = area.left + unit * 0.06f
-        var y = area.top + unit * 0.24f
+    /** Clock, date, weather and place from ([left], [top]); returns the bottom of the block. */
+    private fun drawInfo(
+        canvas: android.graphics.Canvas,
+        current: WallpaperFrame,
+        left: Float,
+        top: Float,
+        unit: Float,
+        maxWidth: Float,
+        density: Float,
+        celsius: Double?,
+    ): Float {
+        var y = top + unit * 0.24f
         clockPaint.textSize = unit * 0.2f
         textPaint.textSize = unit * 0.06f
         badgePaint.textSize = unit * 0.05f
         listOf(clockPaint, textPaint, badgePaint).forEach { it.setShadowLayer(4f * density, 0f, 1f * density, shadow) }
+        fun fit(text: String, paint: Paint) =
+            android.text.TextUtils.ellipsize(text, android.text.TextPaint(paint), maxWidth, android.text.TextUtils.TruncateAt.END).toString()
 
         val now = ZonedDateTime.now()
         val clock = now.format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm"))
         canvas.drawText(clock, left, y, clockPaint)
         y += unit * 0.09f
-        val maxWidth = area.width() * 0.5f - unit * 0.1f
-        fun fit(text: String, paint: Paint) = android.text.TextUtils.ellipsize(text, android.text.TextPaint(paint), maxWidth, android.text.TextUtils.TruncateAt.END).toString()
         canvas.drawText(fit(now.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)), textPaint), left, y, textPaint)
 
         val state = current.state
         y += unit * 0.085f
         val sky = context.getString(DriveDeckLabels.of(state.sky))
         val freshness = context.getString(DriveDeckLabels.of(state.weatherFreshness))
-        val line = if (celsius != null && state.weatherFreshness != WeatherFreshness.UNAVAILABLE && state.weatherFreshness != WeatherFreshness.DEMO) {
-            celsius.roundToInt().toString() + "°C  " + sky + " (" + freshness + ")"
-        } else {
-            sky + " (" + freshness + ")"
+        val line = when {
+            state.weatherFreshness == WeatherFreshness.UNAVAILABLE ->
+                context.getString(R.string.drivedeck_weather) + ": " + freshness
+            celsius != null && state.weatherFreshness != WeatherFreshness.DEMO ->
+                celsius.roundToInt().toString() + "°C  " + sky + " (" + freshness + ")"
+            else -> "$sky ($freshness)"
         }
         canvas.drawText(fit(line, textPaint), left, y, textPaint)
         y += unit * 0.075f
@@ -500,5 +539,15 @@ class CarDashboardPainter(private val context: android.content.Context) {
             y += unit * 0.075f
             canvas.drawText(context.getString(R.string.drivedeck_demo_badge), left, y, badgePaint)
         }
+        return y + unit * 0.03f
     }
 }
+
+/**
+ * Width of the band on the right that Android Auto may cover with its floating action strip
+ * (DriveDeck uses icon-only buttons: about 150 dp including margins). The host's reported stable
+ * area did not exclude it in the Corolla test, so DriveDeck keeps this band free itself.
+ */
+internal fun carReservedRight(width: Int, dpi: Int): Int =
+    (152f * dpi.coerceAtLeast(120) / 160f).toInt().coerceAtMost(width / 4)
+
