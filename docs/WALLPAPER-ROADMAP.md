@@ -1,3 +1,8 @@
+
+## 30.11.2026 — autonomiczny odbiór czterech intake
+
+PR #3–#6: cztery rzeczywiste oryginały (Bydgoszcz, Rzeszów, Lublin, Białystok) odczytane lokalnie z istniejących ZIP i zweryfikowane hashlib SHA-256; zgodność z pełnym natywnym readback Termux, blobami w przypiętych commitach oraz REF/camera. Obejrzano oryginały i porównano cechy z referencjami. Cztery ACCEPT_FOR_REPAIR, HANDOFF REVIEWED, iteracje QUEUED; kandydaci zachowani bez zmiany bajtów. Brak niezależnego pełnego pobrania binarnego w chmurze; natywny receipt dotyczy intake, nie finalnego main. 0/4 aktywnych handoffów; 62/610 DONE, 0 BASE DONE, brak nowych generacji i runtime. Następne działania: celowane korekty bryły/zwieńczeń/otoczenia. Raport: docs/wallpapers/audit/2026-11-30/intake-reconciliation.json.
+
 ## Aktualizacja 29.11.2026 — rzeczywisty preflight paczek agenta
 
 Dwa istniejace ZIP przeszly `prepare_items` aktualnego, lokalnie odczytanego agenta (zgodny Git blob i SHA-256): 4/4 `authorize` PASS, 4/4 hash oryginalu oraz paczki, 8/8 REF/camera bez zmian od przypietych rewizji, przypiety importer zgodny. Brak otwartych PR i galezi intake, brak lease, cztery WAITING_UPLOAD. Nie zweryfikowano telefonu ani zdalnego receipt. Zero nowej sztuki i DONE; bez powielania paczek. Raport: docs/wallpapers/audit/2026-11-29/agent-existing-package-preflight.json.
