@@ -900,3 +900,7 @@ Actual selected Wikimedia preview inspected. Three generation requests / two cor
 ## 2026-11-29 — local download agent policy
 
 Input 15f7ce90aedba4946b133010bf74758e33cdf152. Owner approved manual download + local agent, after BLOCKED_FILE_REFERENCE. 19 local tests PASS, existing rejected PNG used only as transport fixture, simulated PR/readback; no new graph, actual phone upload, generation, composite, BASE or DONE. Updated local handoff contract, registry, roadmap and task prompt. Existing 610 statuses unchanged. No runtime, app, workflow or secrets changes. Live automation update separate.
+
+## 29.11.2026 — Lublin, niezależny pilot BASE
+
+Dwa faktycznie wygenerowane mastery Bramy Krakowskiej odrzucone po porównaniu z obejrzanym alternatywnym kadrem Szatera (Commons 2009, CC BY-SA 3.0). Pierwotna strona Onet dostępna, jej fotografia nie dała się ponownie pobrać. Wady: obcięty finiał, za ciasna perspektywa i zmieniona pierzeja; alfa niepoprawna. Drugi obraz także z wmalowanym niebem i sezonowymi liśćmi. Oba PNG 1672×941 zweryfikowane lokalnie (pełne SHA-256 i Pillow); żadnego nie przekazano użytkownikowi, nie publikowano binariów ani runtime. Brak nowych PR intake/ przed próbą, zwolniona dzierżawa, Lublin TODO → REWORK. Stan: 62 DONE / 30 REWORK / 1 REVIEW / 517 TODO, REF 49/49, BASE 0/49, QA 0/49. Nie ponawiać tej samej edycji; następne niezależne sceny pozostają wykonalne. Raport: docs/wallpapers/audit/2026-11-29/lublin-master-pilot.json.
