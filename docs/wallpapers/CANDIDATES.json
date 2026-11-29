@@ -3185,7 +3185,25 @@
       "notes": "Receive original via Termux, verify receipt/full bytes, reproduce chroma repair, locally correct lantern and top margin and inventory ground/planting, then freeze only approved geometry.",
       "local_original_hash_verified": true,
       "remote_binary_verified": false,
-      "created_on": "2026-11-29"
+      "created_on": "2026-11-29",
+      "latest_local_edge_matte": {
+        "report": "docs/wallpapers/audit/2026-11-29/rzeszow-edge-matte.json",
+        "source_sha256": "13003ed8cebc4f227d14e88a739579688c144347ba3e33edf65be059f0264a98",
+        "local_candidate_sha256": "b3c8b0675ff149479fe82d5822617ae0f3d07dec782a5a709f197843c2630a53",
+        "local_candidate_bytes": 1742912,
+        "script_path": "scripts/wallpapers/repair_rzeszow_edge_matte.py",
+        "residual_magenta_gt25": [
+          368,
+          75
+        ],
+        "source_key_reconstruction_mae": [
+          14.832000732421875,
+          2.3340187072753906
+        ],
+        "partial_recovered": 5433,
+        "disposition": "PASS_CANDIDATE_EDGE_MATTE_IMPROVEMENT_ONLY",
+        "remote_binary_verified": false
+      }
     },
     {
       "id": "lublin-brama-krakowska-20261129T1500Z-recovery-original",
@@ -7566,6 +7584,20 @@
       "mask_path": "assets/wallpapers/fixtures/rzeszow-ratusz-recovery/lamp-glass-mask.png",
       "script_path": "scripts/wallpapers/repair_rzeszow_lamp_glazing.py",
       "outcome": "1459 selected glass pixels corrected; 3059 independently switchable glass pixels; zero changed pixels outside mask. Metal fringe and architecture remain unresolved."
+    },
+    {
+      "id": "rzeszow-edge-matte-20261129T2000Z-local",
+      "kind": "candidate_edge_matte_repair",
+      "source_task": "rzeszow-ratusz:BASE",
+      "source_candidate": "rzeszow-ratusz-20261129T1400Z-recovery-original",
+      "source_sha256": "13003ed8cebc4f227d14e88a739579688c144347ba3e33edf65be059f0264a98",
+      "production_ready": false,
+      "qa_status": "FIXTURE_ONLY",
+      "report": "docs/wallpapers/audit/2026-11-29/rzeszow-edge-matte.json",
+      "script_path": "scripts/wallpapers/repair_rzeszow_edge_matte.py",
+      "local_output_sha256": "b3c8b0675ff149479fe82d5822617ae0f3d07dec782a5a709f197843c2630a53",
+      "remote_binary_verified": false,
+      "outcome": "Recovered 5433 partial pixels from comparator zero-alpha; 368 -> 75 strong magenta residuals; same edge support key recomposition MAE 14.832 -> 2.334. Geometry unchanged, visual residuals remain."
     }
   ],
   "last_regional_disposition_reconciliation": {

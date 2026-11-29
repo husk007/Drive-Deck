@@ -942,3 +942,7 @@ Na rzeczywistym, zweryfikowanym SHA-256 oryginale wydzielono 2033 piksele tylnej
 ## 29.11.2026 — Rzeszów: pilot szyb latarni
 
 29.11.2026 — Rzeszów: na dokładnym oryginale oczekującym na import wyznaczono sześć szyb latarni (3059 pikseli), skorygowano 1459 pikseli z nadmiarem magenty; w teście lokalnym włączenie światła zmienia tylko maskę szyb. Pozostały obwódki magenty na metalu, zwieńczenie ratusza i finalne warstwy. Maska i skrypt jako fixture, nie gotowe LIGHT/BASE. 4/4 WAITING_UPLOAD, brak nowych PR, 62/610 DONE, żadnych nowych generacji/paczek i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/rzeszow-lamp-glazing.json.
+
+## 29.11.2026 — Rzeszów: naprawa maty krawędziowej
+
+Na przypiętym oryginale RGB wykonano nową metodę odwracania mieszania z rzeczywistym kluczem magenta. Względem odtworzonego porównania progowego odzyskano 5433 piksele częściowej alfy, liczba silnie magentowych pikseli krawędzi spadła 368 → 75, błąd ponownego złożenia z kluczem 14,832 → 2,334. Zachowano 837497 pikseli wnętrza i wcześniejszą maskę szyb. Obejrzano pełne kompozyty i detale; pozostają kolorowe obwódki, geometria wieży, kadr i roślinność. Lepszy kandydat techniczny lokalnie, odtwarzalny skrypt i raport na main; nie BASE DONE, brak pełnego zdalnego odczytu PNG. 4/4 WAITING_UPLOAD, brak nowych PR; 62/610 DONE, 32 REWORK, 1 REVIEW, 515 TODO. Bez nowych generacji/paczek i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/rzeszow-edge-matte.json.
