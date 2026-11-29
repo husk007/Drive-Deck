@@ -1,5 +1,11 @@
 # Produkcja biblioteki tapet — instrukcja wykonania
 
+## Obowiązująca decyzja 29.11.2026: autonomiczna ocena i handoff
+
+Stosuj [TERMUX-HANDOFF.md](TERMUX-HANDOFF.md), [HANDOFF.json](HANDOFF.json). Reguły tego uzupełnienia mają pierwszeństwo przed historycznymi instrukcjami transportu/oczekiwania na akceptację. Koordynator podejmuje decyzję sam po porównaniu realnej grafiki z referencją, stylem i kontraktem. **Nie proś właściciela o zgodę na zwykłą ocenę, wybór kandydata, odrzucenie lub DONE po spełnieniu QA.** REVIEW nie jest stanem oczekiwania na użytkownika. Przyjmij dobry master do następnej pracy (to jeszcze nie BASE DONE), odrzuć wadliwy i zapisz konkretną wadę oraz warunek poprawy, albo oznacz brak niezbędnego dowodu. Gdy komplet wymaganych wyjść i wszystkie kryteria spełnione, od razu DONE. Nie usuwaj historycznych plików i dowodów; odrzucone wyłącz z nowych paczek. Nie promuj istniejących eksperymentalnych WebP do produkcyjnego DONE tylko dlatego, że są w APK. Priorytet: rozpatrz nowe/oczekujące kandydatury z dostępnym dowodem, następnie nowa artystyczna praca. Nie zatrzymuj całego katalogu przez odrzucenie jednej sceny.
+
+Tryb A: pełny transport i kompozytor dostępne — zwykły odbiór z pełnymi bajtami. Tryb B: DNS/transport niedostępny, ale generator zwraca rzeczywisty master możliwy do ręcznego przekazania — można go wykonać jako kandydat przed pełnym eksportem, bez zmiany definicji DONE. Oceniaj od razu to, co rzeczywiście widzisz; wyślij do importu tylko materiał uznany za wartościowy. Brak pliku/generatora nie jest wynikiem. Limit 4 aktywnych przekazań, oddzielny rejestr, odzyskanie dzierżawy, brak duplikatów. Termux bez lokalnego Git; projekt $HOME/repos/DriveDeck, globalny Python/Pillow/gh, _lokalne na pliki i logi, bezwzględne ścieżki, dev porzadek DriveDeck. Użytkownik może być potrzebny do zapisania pliku lub logowania, nie do QA. Nie zmieniaj dev, sekretów, kluczy, Shizuku, workflow ani innych projektów.
+
 ## Cel i granice
 
 Realizuj zamknięty zakres `assets-v1`: **49 scen, 12 etapów na scenę i 22 zadania wspólne, łącznie 610 rekordów**. Przygotowuj rzeczywiste materiały, maski, metadane, podglądy i paczki zgodnie z [WALLPAPER-ROADMAP.md](../WALLPAPER-ROADMAP.md), [PRODUCTION-PLAN.md](PRODUCTION-PLAN.md) oraz [BACKLOG.json](BACKLOG.json). P2 i nowe warianty nie dochodzą do zakresu automatycznie.

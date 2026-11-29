@@ -1,5 +1,7 @@
 # DriveDeck / AA Launcher — specyfikacja produktu i architektury
 
+**Aktualizacja 29.11.2026:** [Termux handoff](wallpapers/TERMUX-HANDOFF.md) i autonomiczny odbiór zastępują oczekiwanie na decyzję o każdym obrazie. W aktualnym main istnieje 18 ID scen / 21 WebP foreground, 4 nieba, 2 tekstury Księżyca; spłaszczony runtime schema 1 to eksperyment, nie pełny renderer produkcyjny. APK i rzeczywista projekcja mają osobne testy. Globalny Python/Pillow/gh, bez lokalnego Git na telefonie. Nie zmieniono kodu aplikacji. Patrz [ROADMAP](../ROADMAP.md).
+
 Wersja 1.0, 28.11.2026. Stan techniczny sprawdzono względem [a29449cca27a](https://github.com/husk007/AA-launcher-/commit/a29449cca27a6085b4010b22d0b836848092b3fb) oraz przypiętej wersji Open Car Project. Dokument jest wymaganiem i mapą realizacji, nie deklaracją działających funkcji. Plan kodu: [ROADMAP](../ROADMAP.md). Produkcja grafik: [PRODUCTION-PLAN](wallpapers/PRODUCTION-PLAN.md). Kontrakt materiałów: [LAYERED-WALLPAPERS](LAYERED-WALLPAPERS.md). Aktualny stan zawsze w BACKLOG i wynikach testów. Szczegółowe kontrakty danych, integracje i 22 przypadki testowe: [IMPLEMENTATION-CONTRACT](IMPLEMENTATION-CONTRACT.md). Pełny wykaz scen i materiałów wspólnych: [CATALOG](wallpapers/CATALOG.md).
 
 ## 1. Po co powstaje DriveDeck

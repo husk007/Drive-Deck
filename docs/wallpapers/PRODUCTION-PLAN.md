@@ -1,5 +1,11 @@
 # DriveDeck — równoległy plan produkcji i odblokowanie środowiska
 
+## Obowiązująca decyzja 29.11.2026: autonomiczna ocena i handoff
+
+Stosuj [TERMUX-HANDOFF.md](TERMUX-HANDOFF.md), [HANDOFF.json](HANDOFF.json). Reguły tego uzupełnienia mają pierwszeństwo przed historycznymi instrukcjami transportu/oczekiwania na akceptację. Koordynator podejmuje decyzję sam po porównaniu realnej grafiki z referencją, stylem i kontraktem. **Nie proś właściciela o zgodę na zwykłą ocenę, wybór kandydata, odrzucenie lub DONE po spełnieniu QA.** REVIEW nie jest stanem oczekiwania na użytkownika. Przyjmij dobry master do następnej pracy (to jeszcze nie BASE DONE), odrzuć wadliwy i zapisz konkretną wadę oraz warunek poprawy, albo oznacz brak niezbędnego dowodu. Gdy komplet wymaganych wyjść i wszystkie kryteria spełnione, od razu DONE. Nie usuwaj historycznych plików i dowodów; odrzucone wyłącz z nowych paczek. Nie promuj istniejących eksperymentalnych WebP do produkcyjnego DONE tylko dlatego, że są w APK. Priorytet: rozpatrz nowe/oczekujące kandydatury z dostępnym dowodem, następnie nowa artystyczna praca. Nie zatrzymuj całego katalogu przez odrzucenie jednej sceny.
+
+Tryb A: pełny transport i kompozytor dostępne — zwykły odbiór z pełnymi bajtami. Tryb B: DNS/transport niedostępny, ale generator zwraca rzeczywisty master możliwy do ręcznego przekazania — można go wykonać jako kandydat przed pełnym eksportem, bez zmiany definicji DONE. Oceniaj od razu to, co rzeczywiście widzisz; wyślij do importu tylko materiał uznany za wartościowy. Brak pliku/generatora nie jest wynikiem. Limit 4 aktywnych przekazań, oddzielny rejestr, odzyskanie dzierżawy, brak duplikatów. Termux bez lokalnego Git; projekt $HOME/repos/DriveDeck, globalny Python/Pillow/gh, _lokalne na pliki i logi, bezwzględne ścieżki, dev porzadek DriveDeck. Użytkownik może być potrzebny do zapisania pliku lub logowania, nie do QA. Nie zmieniaj dev, sekretów, kluczy, Shizuku, workflow ani innych projektów.
+
 Wersja: 2026-11-28, po audycie 22.11.2026 i stagnacji 27.11.2026. Zastępuje wcześniejszą sekwencyjną bramkę katalogu. Zakres assets-v1 pozostaje 34 miasta, 35 scen miejskich, 14 regionów, 49 scen, 610 rekordów. Żadne zależności, wymagane wyjścia ani kryteria QA nie są usuwane. [Specyfikacja produktu](../PRODUCT-SPEC.md), [środowisko wykonawcze](EXECUTION-ENVIRONMENT.md).
 
 ## 1. Cel i równoległe tory
@@ -9,7 +15,7 @@ Uzyskać pierwsze zaakceptowane BASE i pełny pilot, równolegle przywrócić ni
 | Tor równoległy | Praca | Warunek odbioru |
 | --- | --- | --- |
 | P0 pilot / kontrakt | Hiellego: kadr, wyposażenie, nasadzenia, lokalne DEPTH i korzenie; prawdziwy kompozyt | Każdy etap z kompletem wyjść i oceną, bez koron na odrzuconych korzeniach |
-| Katalog REF+BASE (dotychczas P3, od teraz równolegle z P0/P1) | Wszystkie istniejące 49 scen; naprawy 18 BASE REWORK po nowym wejściu, 31 BASE TODO po preflight; kościół i Mazury jako istniejące odrębne przypadki | Własna referencja, master, geometria, neutralne warstwy, kompozyt, pełny readback i QA etapu |
+| Katalog REF+BASE (dotychczas P3, od teraz równolegle z P0/P1) | Wszystkie istniejące 49 scen; naprawy 19 BASE REWORK po nowym wejściu, 30 BASE TODO po preflight; kościół i Mazury jako istniejące odrębne przypadki | Własna referencja, master, geometria, neutralne warstwy, kompozyt, pełny readback i QA etapu |
 | Native export / shared | Eksport i QA z dostępnych źródeł, poprawione warstwy wspólne, testy widoczności i lokalnego zasłaniania | Pełne bajty, kompozycje i istniejące zależności; fixture nie zalicza produkcji, shared może użyć dowolnej właściwej zaakceptowanej sceny z DEPTH |
 | P1/P4 dalsze warstwy | TRUNKS, sezony, LIGHT/SURFACE, PREVIEW/QA na gotowych zależnościach dowolnej sceny | Odbiór per etap; bez pełnego shared QA nie ma końcowego PREVIEW scen według BACKLOG |
 | M0–M5 kod (osobny plan) | Najpierw CI/APK i PNG/manifest, ręczny wybór, viewport, pamięć; następnie rzeczywiste dane i integracja | Logi, uruchomienie, testy i screeny z aplikacji; nie liczone jako nowe rekordy grafiki |
