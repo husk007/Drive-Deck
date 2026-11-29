@@ -13,7 +13,7 @@
   ],
   "state_note": "Auxiliary registry only; no extra backlog tasks. Autonomous visual decision. No owner approval. Do not invent file evidence. Release lease before waiting for physical transfer.",
   "importer_path": "scripts/wallpapers/DriveDeck-Termux-intake.py",
-  "importer_sha256": "b9a76e0aef14310be3307f94a0a6263f2e91ac82e34c08549d419b750cc53258",
+  "importer_sha256": "cd285c8e27b2a9e9bfad2367a7a51f0c64c7d54e249b7e8f2338e8855e8d74b5",
   "transport_probe": "PENDING_ON_OWNER_PHONE",
   "first_real_upload": "PENDING",
   "entries": [
@@ -378,19 +378,19 @@
     "next_condition": "Do not retry unchanged BLOCKED_FILE_REFERENCE; primary route is manually downloaded original + local agent. Only use Drive for generated binaries when supported capability genuinely changes."
   },
   "local_agent": {
-    "status": "READY_LOCAL_TESTS_PENDING_PHONE",
+    "status": "V3_LOCAL_TESTS_PASS_PHONE_RETRY_PENDING",
     "mode": "manual_download_local_agent",
     "download_dir": "/storage/emulated/0/Download/DriveDeck/",
     "script_filename": "DriveDeck-Agent-local.py",
-    "script_sha256": "7bb1c8e71cf2deab08c0704f5bd24d6153a58703863a4975471a0177b74b022f",
-    "script_bytes": 23443,
+    "script_sha256": "abbc3bb998cc671d9b92a2e71824b268706374818cc0e792fa22b70286cdfb0f",
+    "script_bytes": 27502,
     "contract": "docs/wallpapers/LOCAL-HANDOFF.md",
     "test_count": 19,
     "phone_probe": "PENDING",
     "first_real_upload": "PENDING",
     "google_drive_required": false,
     "script_path": "scripts/wallpapers/DriveDeck-Agent-local.py",
-    "previous_script_sha256": "02a013b1f658d342299f0f359b2ed4406a966b43e23edf0a3eefa5cf7089fe30",
+    "previous_script_sha256": "7bb1c8e71cf2deab08c0704f5bd24d6153a58703863a4975471a0177b74b022f",
     "compatibility_fix": {
       "version": "v2",
       "date": "2026-11-29",
@@ -399,6 +399,21 @@
       "local_tests": "9/9 PASS, including absent os.link, archived real PNG, duplicate, competing creation, symlink, simulated fsync failure and receipt",
       "phone_test": "PENDING",
       "limitation": "Abrupt process termination may leave incomplete immutable file; fail closed, inspect rather than overwrite."
+    },
+    "readback_fix": {
+      "version": "v3",
+      "date": "2026-11-29",
+      "cause": "Owner logs confirm two candidate branches and successful intake.json readback; CLI exit 1 during subsequent master read. HTTP cause not recorded.",
+      "read_method": "Commit-pinned parent directory metadata + Git blob JSON/Base64, size and Git SHA-1 verification; unchanged SHA-256 and exact bytes gates.",
+      "importer_git_blob": "cfa244202f1ce88f2582627675e3f13ff85c36e4",
+      "importer_sha256": "cd285c8e27b2a9e9bfad2367a7a51f0c64c7d54e249b7e8f2338e8855e8d74b5",
+      "local_tests": "13/13 PASS with real archived 2152431-byte PNG and mocked GitHub, including resumable branch, receipt, draft PR, duplicate, corruption, secure upgrade and per-item continuation.",
+      "phone_test": "PENDING",
+      "existing_partial_branches": [
+        "intake/bydgoszcz-spichrze-31f1e1c76755cf3e",
+        "intake/lublin-brama-krakowska-7fc2289c2241bb1b"
+      ],
+      "note": "No production acceptance; keep original downloads, branches and handoff states."
     }
   },
   "iterative_quality": {
@@ -417,5 +432,6 @@
     "active_handoffs": 4,
     "new_done": 0,
     "phone_transfer_verified": false
-  }
+  },
+  "previous_importer_sha256": "b9a76e0aef14310be3307f94a0a6263f2e91ac82e34c08549d419b750cc53258"
 }

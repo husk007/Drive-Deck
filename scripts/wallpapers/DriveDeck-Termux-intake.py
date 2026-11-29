@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """DriveDeck: native candidate intake via authenticated GitHub CLI.
 No main changes, no force push, no automatic QA acceptance. Requires Pillow.
+Readback via pinned Git blobs (Base64) instead of raw Contents responses.
 Local data: $HOME/repos/DriveDeck/_lokalne/{inbox,staging,logs}. No local Git.
 Use probe first; upload preserves the exact original bytes and opens a draft PR
 only after independent SHA-256 readback from the candidate commit.
@@ -51,25 +52,72 @@ def encode(obj):
     return (json.dumps(obj, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
 
 
-def gh(*args, raw=False, data=None):
-    cmd = ['gh', *args]
-    result = subprocess.run(cmd, input=data, stdout=subprocess.PIPE, check=True)
-    return result.stdout if raw else result.stdout.decode('utf-8')
+def gh_failure(method, path, result):
+    err = result.stderr.decode('utf-8', 'replace')
+    http = re.search(r'\bHTTP(?:/\d(?:\.\d)?)?\s+([1-5]\d{2})\b', err, re.I)
+    lower = err.lower()
+    reasons = [('rate limit', 'API rate limit'), ('resource not accessible', 'permission denied'),
+               ('not found', 'not found'), ('could not resolve', 'DNS failure'),
+               ('no such host', 'DNS failure'), ('certificate', 'TLS certificate error'),
+               ('timeout', 'timeout'), ('connection reset', 'connection reset'),
+               ('unauthorized', 'authentication failed'), ('forbidden', 'forbidden')]
+    reason = next((label for key, label in reasons if key in lower), 'unclassified CLI error')
+    status = ('; HTTP ' + http.group(1)) if http else ''
+    return 'GitHub ' + method + ' ' + path + ': exit ' + str(result.returncode) + status + '; ' + reason
 
 
-def api(path, method='GET', obj=None, binary=False):
-    args = ['api', '--hostname', 'github.com', '--method', method]
-    args += ['-H', 'Accept: application/vnd.github.raw+json' if binary else 'Accept: application/vnd.github+json']
+def api(path, method='GET', obj=None):
+    args = ['gh', 'api', '--hostname', 'github.com', '--method', method,
+            '-H', 'Accept: application/vnd.github+json']
     if obj is not None:
         args += ['--input', '-']
     args += [API + '/' + path.lstrip('/')]
-    raw = gh(*args, raw=True, data=encode(obj) if obj is not None else None)
-    return raw if binary else json.loads(raw)
+    try:
+        result = subprocess.run(args, input=encode(obj) if obj is not None else None,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=180)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError('GitHub ' + method + ' ' + path + ': timeout') from None
+    if result.returncode:
+        raise RuntimeError(gh_failure(method, path, result))
+    return json.loads(result.stdout)
+
+
+read_json = api
+
+
+def blob_bytes(blob_sha, expected_size=None):
+    if not isinstance(blob_sha, str) or not re.fullmatch(r'[0-9a-f]{40}', blob_sha):
+        raise ValueError('Invalid Git blob SHA')
+    record = read_json('git/blobs/' + blob_sha)
+    size = record.get('size')
+    if (record.get('sha') != blob_sha or record.get('encoding') != 'base64'
+            or type(size) is not int or not 0 <= size <= MAX_FILE
+            or (expected_size is not None and size != expected_size)):
+        raise ValueError('Unexpected Git blob metadata: ' + blob_sha)
+    content = record.get('content')
+    if not isinstance(content, str):
+        raise ValueError('Missing Git blob content: ' + blob_sha)
+    data = base64.b64decode(''.join(content.split()), validate=True)
+    if len(data) != size or hashlib.sha1(b'blob ' + str(size).encode() + b'\0' + data).hexdigest() != blob_sha:
+        raise ValueError('Git blob bytes/identity mismatch: ' + blob_sha)
+    return data
 
 
 def contents(path, commit):
-    return api('contents/' + quote(path, safe='/') + '?ref=' + quote(commit, safe=''), binary=True)
-
+    if not re.fullmatch(r'[0-9a-f]{40}', commit):
+        raise ValueError('File read requires an immutable commit SHA')
+    parent, _, name = path.rpartition('/')
+    listing = read_json('contents/' + quote(parent, safe='/') + '?ref=' + quote(commit, safe=''))
+    if not isinstance(listing, list):
+        raise ValueError('Expected directory metadata: ' + parent)
+    matches = [item for item in listing if item.get('path') == path and item.get('name') == name]
+    if len(matches) != 1 or matches[0].get('type') != 'file':
+        raise ValueError('Regular file missing or ambiguous: ' + path)
+    item = matches[0]
+    size = item.get('size')
+    if type(size) is not int or not 0 <= size <= MAX_FILE:
+        raise ValueError('Invalid or oversized remote file: ' + path)
+    return blob_bytes(item['sha'], size)
 
 def head():
     return api('git/ref/heads/main')['object']['sha']
@@ -173,6 +221,7 @@ def create_commit(parent, files, message):
 def readback(commit, files):
     observed = {}
     for path, local in sorted(files.items()):
+        print('READBACK START', path, flush=True)
         remote = contents(path, commit)
         observed[path] = fp(remote)
         if remote != local or observed[path] != fp(local):
@@ -226,6 +275,12 @@ def upload(args):
         old = json.loads(contents(manifest_path, branch_head))
         if old.get('task_id') != task_id or old.get('master', {}).get('path') != master_path or old['master']['sha256'] != sha(raw):
             raise ValueError('Existing branch does not match this candidate; no overwrite')
+        if (old.get('source_reference', {}).get('path') != 'assets/wallpapers/scenes/' + args.scene + '/reference.json'
+                or old.get('source_camera', {}).get('path') != 'assets/wallpapers/scenes/' + args.scene + '/camera.json'):
+            raise ValueError('Existing candidate has invalid source paths')
+        if any(fp(contents(old[k]['path'], main)) != {field: old[k][field] for field in ('bytes', 'sha256')}
+               for k in ('source_reference', 'source_camera')):
+            raise ValueError('Existing candidate reference/camera differs from current main; reassess')
         if old.get('origin') != args.origin or old.get('note') != args.note:
             raise ValueError('Existing candidate has different provenance; use original arguments or inspect branch')
         saved_preview = contents(preview_path, branch_head)
@@ -290,7 +345,7 @@ def upload(args):
     else:
         # The receipt refers to the immutable commit containing the verified files.
         receipt = encode({'schema_version': 1, 'verified_at': utc(), 'task_id': task_id,
-                          'verified_commit': commit, 'method': 'Termux gh api raw contents; hashlib.sha256 and exact byte comparison',
+                          'verified_commit': commit, 'method': 'Termux Git directory metadata + Git blob Base64; verified blob identity, hashlib.sha256 and exact byte comparison',
                           'candidate_only': True, 'production_ready': False, 'files': observed,
                           'visual_review': 'PENDING', 'new_done': 0})
         final = create_commit(commit, {receipt_path: receipt}, 'qa: record full candidate readback for ' + args.scene)

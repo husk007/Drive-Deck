@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""DriveDeck local handoff agent (Termux compatibility fix). No rclone, git checkout, remote shell or main writes."""
+"""DriveDeck local handoff agent v3: pinned Git-blob readback and safe importer upgrade."""
 from __future__ import annotations
 
 import argparse
+import base64
 import fcntl
 import hashlib
 import io
@@ -13,6 +14,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 from datetime import datetime, timezone
@@ -21,9 +23,9 @@ from urllib.parse import quote
 
 REPO = 'husk007/AA-launcher-'
 API = 'repos/' + REPO
-PIN = '15f7ce90aedba4946b133010bf74758e33cdf152'
-IMPORTER_PATH = 'scripts/wallpapers/DriveDeck-Termux-intake.py'
-IMPORTER_SHA = 'b9a76e0aef14310be3307f94a0a6263f2e91ac82e34c08549d419b750cc53258'
+IMPORTER_SHA = 'cd285c8e27b2a9e9bfad2367a7a51f0c64c7d54e249b7e8f2338e8855e8d74b5'
+IMPORTER_BLOB = 'cfa244202f1ce88f2582627675e3f13ff85c36e4'
+PREVIOUS_IMPORTER_SHA = 'b9a76e0aef14310be3307f94a0a6263f2e91ac82e34c08549d419b750cc53258'
 ROOT = Path.home().resolve() / 'repos' / 'DriveDeck'
 LOCAL = ROOT / '_lokalne'
 DROP = Path('/storage/emulated/0/Download/DriveDeck')
@@ -114,26 +116,68 @@ def once_write(p, raw):
         raise ValueError('Local readback mismatch; inspect file: ' + p.name)
 
 
-def gh_raw(path):
-    args = ['gh', 'api', '--hostname', 'github.com', '--method', 'GET', '-H',
-            'Accept: application/vnd.github.raw+json', API + '/' + path.lstrip('/')]
-    result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=180)
-    if result.returncode:
-        raise RuntimeError('GitHub read failed; check gh auth/network (code %s)' % result.returncode)
-    return result.stdout
+def gh_failure(method, path, result):
+    err = result.stderr.decode('utf-8', 'replace')
+    http = re.search(r'\bHTTP(?:/\d(?:\.\d)?)?\s+([1-5]\d{2})\b', err, re.I)
+    lower = err.lower()
+    reasons = [('rate limit', 'API rate limit'), ('resource not accessible', 'permission denied'),
+               ('not found', 'not found'), ('could not resolve', 'DNS failure'),
+               ('no such host', 'DNS failure'), ('certificate', 'TLS certificate error'),
+               ('timeout', 'timeout'), ('connection reset', 'connection reset'),
+               ('unauthorized', 'authentication failed'), ('forbidden', 'forbidden')]
+    reason = next((label for key, label in reasons if key in lower), 'unclassified CLI error')
+    status = ('; HTTP ' + http.group(1)) if http else ''
+    return 'GitHub ' + method + ' ' + path + ': exit ' + str(result.returncode) + status + '; ' + reason
 
 
 def gh_json(path):
-    args = ['gh', 'api', '--hostname', 'github.com', '--method', 'GET', API + '/' + path.lstrip('/')]
-    result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=180)
+    args = ['gh', 'api', '--hostname', 'github.com', '--method', 'GET', '-H',
+            'Accept: application/vnd.github+json', API + '/' + path.lstrip('/')]
+    try:
+        result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=180)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError('GitHub GET ' + path + ': timeout') from None
     if result.returncode:
-        raise RuntimeError('GitHub metadata read failed (code %s)' % result.returncode)
+        raise RuntimeError(gh_failure('GET', path, result))
     return strict_json(result.stdout)
 
 
-def contents(path, ref):
-    return gh_raw('contents/' + quote(path, safe='/') + '?ref=' + quote(ref, safe=''))
+read_json = gh_json
 
+
+def blob_bytes(blob_sha, expected_size=None):
+    if not isinstance(blob_sha, str) or not re.fullmatch(r'[0-9a-f]{40}', blob_sha):
+        raise ValueError('Invalid Git blob SHA')
+    record = read_json('git/blobs/' + blob_sha)
+    size = record.get('size')
+    if (record.get('sha') != blob_sha or record.get('encoding') != 'base64'
+            or type(size) is not int or not 0 <= size <= MAX_FILE
+            or (expected_size is not None and size != expected_size)):
+        raise ValueError('Unexpected Git blob metadata: ' + blob_sha)
+    content = record.get('content')
+    if not isinstance(content, str):
+        raise ValueError('Missing Git blob content: ' + blob_sha)
+    data = base64.b64decode(''.join(content.split()), validate=True)
+    if len(data) != size or hashlib.sha1(b'blob ' + str(size).encode() + b'\0' + data).hexdigest() != blob_sha:
+        raise ValueError('Git blob bytes/identity mismatch: ' + blob_sha)
+    return data
+
+
+def contents(path, commit):
+    if not re.fullmatch(r'[0-9a-f]{40}', commit):
+        raise ValueError('File read requires an immutable commit SHA')
+    parent, _, name = path.rpartition('/')
+    listing = read_json('contents/' + quote(parent, safe='/') + '?ref=' + quote(commit, safe=''))
+    if not isinstance(listing, list):
+        raise ValueError('Expected directory metadata: ' + parent)
+    matches = [item for item in listing if item.get('path') == path and item.get('name') == name]
+    if len(matches) != 1 or matches[0].get('type') != 'file':
+        raise ValueError('Regular file missing or ambiguous: ' + path)
+    item = matches[0]
+    size = item.get('size')
+    if type(size) is not int or not 0 <= size <= MAX_FILE:
+        raise ValueError('Invalid or oversized remote file: ' + path)
+    return blob_bytes(item['sha'], size)
 
 def main_head():
     head = gh_json('git/ref/heads/main')['object']['sha']
@@ -170,18 +214,39 @@ def setup():
 
 def install():
     dependencies()
-    if IMPORTER.exists():
+    if IMPORTER.resolve() != IMPORTER or IMPORTER.is_symlink():
+        raise ValueError('Unsafe importer path')
+    old = IMPORTER.read_bytes() if IMPORTER.exists() else None
+    if old is not None and digest(old) == IMPORTER_SHA:
         importer_ok()
     else:
-        raw = contents(IMPORTER_PATH, PIN)
+        if old is not None and digest(old) != PREVIOUS_IMPORTER_SHA:
+            raise ValueError('Unknown importer version; refusing replacement')
+        raw = blob_bytes(IMPORTER_BLOB)
         if digest(raw) != IMPORTER_SHA:
             raise ValueError('Pinned importer SHA-256 mismatch; not installed')
         compile(raw, str(IMPORTER), 'exec')
-        once_write(IMPORTER, raw)
+        if old is None:
+            once_write(IMPORTER, raw)
+        else:
+            backup = directory(LOCAL / 'backups') / ('DriveDeck-Termux-intake-' + PREVIOUS_IMPORTER_SHA[:16] + '.py')
+            once_write(backup, old)
+            fd, tmp_name = tempfile.mkstemp(prefix='.DriveDeck-intake-', suffix='.tmp', dir=IMPORTER.parent)
+            tmp = Path(tmp_name)
+            try:
+                with os.fdopen(fd, 'wb') as f:
+                    f.write(raw)
+                    f.flush()
+                    os.fsync(f.fileno())
+                if IMPORTER.is_symlink() or IMPORTER.read_bytes() != old:
+                    raise ValueError('Importer changed during upgrade; no replacement')
+                os.replace(tmp, IMPORTER)
+            finally:
+                if tmp.exists():
+                    tmp.unlink()
+            log('Previous verified importer backed up: ' + str(backup))
         importer_ok()
-    log('INSTALL OK: verified importer; Download/DriveDeck ready. No local Git or rclone changes.')
-    log('Run probe, then dev porzadek DriveDeck, then watch from the actual scripts path.')
-
+    log('INSTALL OK: verified v3 importer; Git blob readback; Download/DriveDeck ready.')
 
 def snapshot():
     h = main_head()
@@ -383,7 +448,8 @@ def upload(entry, scene, name, data, preverified, bundled):
     output = r.stdout.decode('utf-8','replace')
     # Importer logs its own detailed output; local agent logs only evidence and exit status.
     if r.returncode:
-        raise RuntimeError('Importer failed (code %s); inspect newest DriveDeck-intake log' % r.returncode)
+        detail = next((line[6:].strip() for line in reversed(output.splitlines()) if line.startswith('STOP: ')), '')
+        raise RuntimeError('Importer failed (code %s); %s' % (r.returncode, detail or 'inspect newest DriveDeck-intake log'))
     prs = PR.findall(output)
     commits = re.findall(r'Commit:\s+([0-9a-f]{40})', output)
     if not prs or not commits or 'READBACK PASS' not in output:
@@ -438,9 +504,16 @@ def cycle(cache):
     for p, sig in due:
         try:
             items = prepare_items(p, entries)
+            failed = False
             for args in items:
-                upload(*args)
-            cache[str(p)] = (sig, float('inf'))
+                try:
+                    upload(*args)
+                except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as e:
+                    failed = True
+                    errors += 1
+                    detail = str(e) if not isinstance(e, subprocess.SubprocessError) else 'Subprocess failed'
+                    log(args[0]['handoff_id'] + ': ' + detail)
+            cache[str(p)] = (sig, time.monotonic() + 300 if failed else float('inf'))
         except (OSError, ValueError, KeyError, TypeError, RuntimeError, zipfile.BadZipFile, subprocess.SubprocessError) as e:
             # Unchanged errors are throttled, not repeated each scan; original stays in Download.
             errors += 1
@@ -484,7 +557,7 @@ def run():
             log('PROBE OK: read-only, real write still requires an accepted master')
             return 0
         cache = {}
-        log(('Single scan of ' if a.mode == 'once' else 'Watching ') + str(DROP) + ' (no deletion; candidate branches only; hardlink-free)')
+        log(('Single scan of ' if a.mode == 'once' else 'Watching ') + str(DROP) + ' (no deletion; candidate branches only; v3 Git blob readback)')
         while True:
             try:
                 errs = cycle(cache)
