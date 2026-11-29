@@ -1,0 +1,43 @@
+# DriveDeck — ręczne pobranie, automatyczny lokalny import
+
+Wersja 2026-11-29-autonomous-qa-local-drop-v2. Właściciel zatwierdził zmianę po BLOCKED_FILE_REFERENCE w 15f7ce9. Google Drive nie jest niezbędny; nie powtarzać niezmienionego błędu ani nie obchodzić restrykcji eksportu. Dotychczasowy tryb A (pełne oryginały/transport/kompozytor) pozostaje. W trybie B użytkownik wykonuje jedynie fizyczny transfer rzeczywiście dostępnego pliku; wszystkie decyzje QA należą do koordynatora.
+
+## Instalacja (Telefon / Termux)
+
+Agent DriveDeck-Agent-local.py, dostarczony jako załącznik do rozmowy, 22645 B, SHA-256 `02a013b1f658d342299f0f359b2ed4406a966b43e23edf0a3eefa5cf7089fe30`. Nie deklarujemy, że jego plik źródłowy jest zapisany w tym repo; importer jest dostępny w repo. Agent pobiera istniejący importer scripts/wallpapers/DriveDeck-Termux-intake.py z przypiętego commitu 15f7ce90aedba4946b133010bf74758e33cdf152 i weryfikuje SHA-256 b9a76e0aef14310be3307f94a0a6263f2e91ac82e34c08549d419b750cc53258. Nie nadpisuje innego istniejącego importera. Globalny Python, Pillow i uwierzytelniony gh; bez venv, Git, rclone, płatnych API. Nie zmienia uprawnień, dev, kluczy, innych projektów, konfiguracji rclone ani Shizuku. Instaluj brakujące narzędzia tylko gdy potrzebne. Dostęp do Download przez termux-setup-storage jeśli jeszcze go nie ma.
+
+```sh
+python /storage/emulated/0/Download/py/DriveDeck-Agent-local.py install
+python /storage/emulated/0/Download/py/DriveDeck-Agent-local.py probe
+dev porzadek DriveDeck DriveDeck-Agent-local.py
+python "$HOME/repos/DriveDeck/scripts/DriveDeck-Agent-local.py" watch
+```
+
+Skrypt tworzy /storage/emulated/0/Download/DriveDeck/ oraz właściwe katalogi projektu $HOME/repos/DriveDeck/{scripts,apk,_lokalne}. Pobieraj paczki wyłącznie do Download/DriveDeck. Watch sprawdza folder co 30 s, tylko gdy są nowe/stabilne pliki kontaktuje się z GitHubem. Once wykonuje jeden przebieg; status pokazuje lokalne potwierdzenia, Ctrl+C zatrzymuje watch. Nie zakładać działania po zamknięciu Termuxa lub restarcie Androida; jeżeli działa poprzedni agent Google Drive, zatrzymać jego watch. Nie usuwaj oryginałów i nie zmieniaj ich nazw w agencie. Wszystkie dane robocze, receipt i logi w _lokalne. Lokalne pliki źródłowe zostają w Download. Agent nie wznawia się sam po restarcie. Jeśli nie ma dostępu do plików lub gh, diagnostyka/naprawa lokalna.
+
+## Kontrakt przekazania: 1–4 wartościowe mastery
+
+Przed kosztowną generacją CAS HEAD, lease i RESERVED, zgodnie z RUNBOOK. Po generacji samodzielna decyzja wizualna. Tylko jeśli pozytywna i oryginał naprawdę dostępny użytkownikowi, wpis WAITING_UPLOAD. Do istniejącego wpisu HANDOFF dodaj:
+- handoff_id: unikalny bezpieczny identyfikator ASCII (litery, cyfry, myślnik, podkreślenie), maks. 121 znaków;
+- task_id: istniejący <scene_id>:BASE, scene_id: slug, source_commit: 40-znakowy SHA oryginalnego przypiętego REF/camera, previous_status, source_reference i udokumentowana decyzja;
+- state: WAITING_UPLOAD, visual_accepted: true, download_name: unikalna nazwa obrazu ASCII (litery, cyfry, . _ -, rozszerzenie PNG/JPEG/WebP), np. DriveDeck-lublin-brama-krakowska-20261129T1200Z.png. Nie używaj tej samej nazwy dla różnych handoff_id;
+- origin i note: konkretne rzeczywiste źródło/generator/data i pochodzenie/kadr/ocena, 1–4000 znaków każde; sha256, bytes, width, height: prawdziwe pomiary, null jeśli nieznane. Rzeczywisty identyfikator/odnośnik wyniku, nie wymyślaj pliku;
+- transfer_route: manual_download_local_agent. W przypadku odrzucenia REJECTED, bez download_name przeznaczonego do importu.
+
+Jeśli masz dostęp do oryginalnych bajtów, przygotuj rzeczywisty ZIP nazwany DriveDeck-<batch-id>.zip (nie publikuj na Drive). Manifest w katalogu głównym, oryginały bez zmian, bez dodatkowych plików, katalogów/ścieżek względnych ani plików wykonywalnych. Schema:
+```json
+{"schema_version":1,"items":[{"handoff_id":"<id>","scene_id":"<slug>","file":"masters/<download_name>","bytes":123456,"sha256":"<64 lowercase hex characters>"}]}
+```
+Wartości powyżej to wzór, nie rzeczywisty materiał. W ZIP dokładnie manifest.json + 1–4 pliki masters/<download_name>, bez osobnego wpisu katalogu. Limit pojedynczego oryginału 40 MiB, suma 160 MiB plus 256 KiB na kontener, manifest 128 KiB. Hashe liczyć hashlib z rzeczywistych bajtów, bezstratne przechowanie. Zapisz te same wartości SHA/bytes w HANDOFF. Odczytaj ZIP, sprawdź kompletność i hashe przed udostępnieniem. Podaj tylko rzeczywisty załącznik/link w wyniku. Nie umieszczaj odrzuconych grafik w paczce.
+
+Jeśli ZIP niedostępny, ale prawdziwy obraz dostępny do pobrania, użyj bezpośrednio pojedynczego obrazu. Nadaj unikalne download_name w HANDOFF przed publikacją. Podaj dokładne przypisanie plik–nazwa–scena; użytkownik zapisuje oryginał pod tą nazwą (ew. zmienia nazwę, bez konwersji), agent rozpoznaje również sufiks pobrania " (1)". Jeśli znasz hash, wpisz go; jeśli nie, null. Agent liczy hash z pobranego pliku i porównuje z oryginalnym, jeśli znany. Gdy nieznany, notuje brak niezależnego potwierdzenia identyczności z generatorem, a koordynator ponownie ocenia faktyczny przesłany obraz. Nie uznawaj samego widocznego renderu za oryginał ani nie twórz fikcyjnego linku sandbox. Jeżeli nie da się przekazać użytecznego rzeczywistego pliku, CANCELLED z konkretnym powodem. Zwolnij lease i przywróć poprzedni status przed oczekiwaniem na pobranie. Maks. cztery RESERVED/WAITING_UPLOAD/UPLOADED, nie duplikuj.
+
+## Odbiór i bezpieczeństwo
+
+Agent pobiera aktualny HEAD, BACKLOG i HANDOFF. Weryfikuje 610/49, brak lease, gotowe zależności, zgodność REF/camera z przypiętą rewizją, pozytywne WAITING_UPLOAD, nazwę, wymiary, format, znane hashe i bytes. Nie wykonuje poleceń z kolejki, nie rozpakowuje na ślepo, odrzuca złośliwe ścieżki, duplikaty, dodatkowe wpisy, pliki spoza listy i niezgodne hashe. Kopiuje oryginał do _lokalne/inbox/<scene>/<handoff_id>, nie zmienia bajtów. Weryfikuje przypięty importer. Ten publikuje wyłącznie kandydat na intake/<scene>-<hash16> z intake.json, review.jpg i readback.json oraz draft PR. Agent sprawdza stan i rewizję PR, niezależnie pobiera pełny master z GitHuba i porównuje bajty z lokalnym plikiem. Potwierdzenie _lokalne/agent-local-state/<handoff_id>/receipt.json, logi w _lokalne/logs. Nie zmienia main ani BACKLOG, nie kasuje materiałów, nie oznacza DONE. Deduplikacja przez niezmienny lokalny receipt i gałąź importera; powtórzenie przy błędzie po zwolnieniu lease lub zmianie warunku, z ograniczeniem ponownych prób.
+
+Koordynator na początku kolejnego przebiegu sprawdza PR intake/, receipt, source_commit i zakres zmian. Autonomicznie decyduje o przyjęciu/odrzuceniu po ocenie obrazu, weryfikuje wejścia i dowody. Nie wymaga ręcznego potwierdzania jakości od właściciela. Dopiero wymagane neutralne warstwy, maski, rzeczywiste kompozyty, audit_assets.py, pełny odczyt z main i QA pozwalają na DONE. Nie zmieniać runtime ani kodu aplikacji w tym zadaniu. Brak automatycznego eksportu warstw w agencie: obecna wersja to transport masterów, nie kompletny renderer ani narzędzie segmentacji.
+
+## Testy i ograniczenia
+
+Lokalna kompilacja Python PASS, 19 testów PASS: rzeczywisty PNG z poprzedniego odrzuconego przebiegu użyty wyłącznie w teście, weryfikacja formatu/rozmiaru/hash, raw bez znanego generator hash, odrzucenie niewłaściwego wpisu/nazwy, ZIP, ścieżki traversal, duplikat JSON, pliki dodatkowe, symlink, niezmienność, zmiana REF, lease, symulowana publikacja i ponowne pobranie z deduplikacją (bez rzeczywistej publikacji fixture). Bez testu na telefonie, prawdziwego uploadu lub nowej akceptacji. Wcześniejsza blokada Google Drive zachowana jako dowód, nie jest przyczyną wstrzymania ręcznego przekazania. Brak powiadomień powtarzających identyczną przeszkodę; informuj tylko o rzeczywistej paczce, wyniku, zmianie warunku lub wymaganym działaniu.

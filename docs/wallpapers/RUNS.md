@@ -896,3 +896,7 @@ Reviewed current runtime, source code, index, docs, backlog and workflow metadat
 ## 2026-11-29 — Bydgoszcz autonomous BASE pilot and generated-file transport
 
 Actual selected Wikimedia preview inspected. Three generation requests / two correction rounds returned four real PNGs, local Pillow verify and SHA-256 4/4. All four rejected immediately: incorrect frontal camera, missing persistent skyline landmarks/terrace/sculpture, invalid partial-alpha surfaces, and baked skies/reflections on v2–v4. No owner approval, no candidate sent to runtime, no new DONE or composition. Drive rejected archive created, but all four generated-file upload requests returned BLOCKED_FILE_REFERENCE; archive remains empty. Phone OAuth/Termux unverified, no intake PR. No bypass attempted. Bydgoszcz TODO → REWORK, 62 DONE / 29 REWORK / 1 REVIEW / 518 TODO; 49 REF, 0 accepted BASE, 0 full QA, shared 13/22. Lease released. Continue independent scenes only with changed applicable conditions. [Report](audit/2026-11-29/bydgoszcz-master-and-drive-egress.json).
+
+## 2026-11-29 — local download agent policy
+
+Input 15f7ce90aedba4946b133010bf74758e33cdf152. Owner approved manual download + local agent, after BLOCKED_FILE_REFERENCE. 19 local tests PASS, existing rejected PNG used only as transport fixture, simulated PR/readback; no new graph, actual phone upload, generation, composite, BASE or DONE. Updated local handoff contract, registry, roadmap and task prompt. Existing 610 statuses unchanged. No runtime, app, workflow or secrets changes. Live automation update separate.

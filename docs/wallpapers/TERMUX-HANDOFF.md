@@ -1,5 +1,15 @@
 # DriveDeck — autonomiczna produkcja i przekazanie masterów przez Termux
 
+## 29.11.2026 — podstawowy transport: ręczne pobranie + lokalny agent
+
+Decyzja właściciela: po BLOCKED_FILE_REFERENCE dla wygenerowanych grafik Google Drive nie jest wymogiem produkcji. Nie ponawiaj tego samego nieudanego uploadu i nie obchodź ograniczenia. Użytkownik pobiera wyłącznie pozytywnie ocenione, faktycznie dostępne oryginały (najlepiej jeden ZIP na 1–4 mastery) i zapisuje je w /storage/emulated/0/Download/DriveDeck/. Agent DriveDeck-Agent-local.py monitoruje tylko ten folder, weryfikuje pozytywny wpis WAITING_UPLOAD z HANDOFF.json, pełne bajty i pochodzenie, zachowuje oryginał w $HOME/repos/DriveDeck/_lokalne/inbox/, uruchamia przypięty importer gh REST, otwiera draft PR i weryfikuje ponowny pełny odczyt. Nie potrzebuje rclone ani lokalnego Git. Użytkownik nie wykonuje ręcznej oceny, podziału, wysyłki ani akceptacji QA. Google Drive może nadal służyć do raportów, ale nie wymagać jego konfiguracji.
+
+Format paczki, obowiązkowe pola rejestru, tryb pojedynczego obrazu i warunki odbioru opisuje [LOCAL-HANDOFF.md](LOCAL-HANDOFF.md). Jeżeli narzędzie nie udostępnia oryginału do pobrania, nie twórz fikcyjnych linków/ZIP ani WAITING_UPLOAD. Jeśli oryginał dostępny, ale nie da się utworzyć ZIP, podaj faktyczny plik obrazu i dokładną unikalną nazwę z rejestru; użytkownik zapisuje go bez konwersji. Oceniaj sam, nie wysyłaj odrzuconych plików. Nie blokuj produkcji innych gotowych BASE. Maks. 4 aktywne przekazania. Gdy limit zajęty, najpierw obsłuż nowe PR/QA, bez duplikatów. Nie dodawaj nowego zadania do 610.
+
+Stan wejściowy 15f7ce90aedba4946b133010bf74758e33cdf152: 62 DONE / 29 REWORK / 1 REVIEW / 518 TODO; BASE 0/49, QA 0/49, shared 13/22. Formalnie gotowe: 56; Bydgoszcz pozostaje REWORK po odrzuceniu 4 generacji. Brak nowego odbioru graficznego w aktualizacji. Agent lokalnie sprawdzony: 19 testów PASS, w tym rzeczywisty historyczny odrzucony PNG wyłącznie jako fixture i symulowana publikacja/readback. Pierwszy rzeczywisty upload z telefonu pozostaje do weryfikacji. Nie zmieniaj kluczy, dev, Shizuku, workflow, runtime ani zakresu aplikacji.
+
+W przypadku sprzeczności z wcześniejszymi opisami Google Drive/rclone lub ręcznego uruchamiania importera obowiązuje powyższa ścieżka lokalna. Pozostałe historyczne zasady QA i publikacji zachowano.
+
 Wersja 2026-11-29-autonomous-qa-termux-v1. Obowiązuje wraz z PRODUCTION-PLAN, RUNBOOK i OUTPUT-CONTRACTS. 49 scen / 610 rekordów bez zmian.
 
 ## Odbiór bez czekania na właściciela

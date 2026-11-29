@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy_version": "2026-11-29-autonomous-qa-termux-v1",
+  "policy_version": "2026-11-29-autonomous-qa-local-drop-v2",
   "asset_version": "assets-v1",
   "max_outstanding_masters": 4,
   "states": [
@@ -55,6 +55,19 @@
     "success": 0,
     "report": "docs/wallpapers/audit/2026-11-29/bydgoszcz-master-and-drive-egress.json",
     "archive_folder_id": "133WlxxE8nqvqSIc6heKqtMzIFyeHKpXW",
-    "next_condition": "Only recheck when supported egress capability or authorized original transfer changes."
+    "next_condition": "Do not retry unchanged BLOCKED_FILE_REFERENCE; primary route is manually downloaded original + local agent. Only use Drive for generated binaries when supported capability genuinely changes."
+  },
+  "local_agent": {
+    "status": "READY_LOCAL_TESTS_PENDING_PHONE",
+    "mode": "manual_download_local_agent",
+    "download_dir": "/storage/emulated/0/Download/DriveDeck/",
+    "script_filename": "DriveDeck-Agent-local.py",
+    "script_sha256": "02a013b1f658d342299f0f359b2ed4406a966b43e23edf0a3eefa5cf7089fe30",
+    "script_bytes": 22645,
+    "contract": "docs/wallpapers/LOCAL-HANDOFF.md",
+    "test_count": 19,
+    "phone_probe": "PENDING",
+    "first_real_upload": "PENDING",
+    "google_drive_required": false
   }
 }
