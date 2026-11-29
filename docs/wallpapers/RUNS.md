@@ -908,3 +908,7 @@ Dwa faktycznie wygenerowane mastery Bramy Krakowskiej odrzucone po porównaniu z
 ## 29.11.2026 — Rzeszów, niezależny pilot BASE
 
 Dwa rzeczywiste mastery Rzeszowa (1672×941, RGB) oceniono względem obejrzanego szerokiego kadru Agawa288 (Commons, CC BY-SA 4.0). Pierwszy z płaskim kluczem magenta eliminuje wcześniejszy problem wadliwej alfy źródła, ale skala ratusza jest za duża, plac za płytki, zwieńczenie i boczne okna zmienione, przesunięte wyposażenie. Drugi zachowuje błędny kadr i ma wmalowaną szachownicę, nie przezroczystość. Oba odrzucono, pełne lokalne SHA-256 i Pillow PASS, bez eksportu, paczki, uploadu Drive lub zmian runtime. Rzeszów BASE TODO → REWORK, 62 DONE / 31 REWORK / 1 REVIEW / 516 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22. Dzierżawa zwolniona. Nie ponawiać edycji tych obrazów. Raport: docs/wallpapers/audit/2026-11-29/rzeszow-master-pilot.json.
+
+## 29.11.2026 — Białystok, niezależny pilot BASE
+
+29.11.2026 — Białystok / Pałac Branickich: 2 rzeczywiste mastery odrzucone. Pierwszy poprawnie używa prawie jednolitego klucza magenta, lecz rozbudowuje boczne arkady, powiększa pałac i basen oraz zmienia układ ogrodu względem obejrzanego zdjęcia szlaku miejskiego. Drugi zachowuje błędy i ma wmalowaną szachownicę RGB, nie alfę. Pełne lokalne SHA-256 i Pillow PASS, bez eksportu, paczki, uploadu Drive lub zmian runtime. Białystok BASE TODO → REWORK. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; BASE 0/49, QA 0/49, shared 13/22. Dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json.
