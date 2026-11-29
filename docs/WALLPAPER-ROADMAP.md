@@ -1,3 +1,7 @@
+## Aktualizacja 29.11.2026 — odzysk masterów
+
+29.11.2026 — odzyskano dwa wcześniejsze oryginały (Bydgoszcz i Rzeszów) i przyjęto je do dalszej naprawy w trybie ACCEPT_FOR_REPAIR. Sprawdzono rzeczywiste SHA-256, referencje oraz lokalne kompozyty przed/po; przywrócono 978995 pikseli nieprzezroczystych w Bydgoszczy, usunięto 716194 piksele klucza w Rzeszowie. Oryginały w sprawdzonym ZIP DriveDeck-20261129T1400Z-recovery.zip, dwa nowe WAITING_UPLOAD, bez ponownej generacji i bez nowego DONE. Pozostałe wady architektury/warstw i pełny readback pozostają do naprawy. 62 DONE / 30 REWORK / 1 REVIEW / 517 TODO; 0/49 BASE DONE, 0/49 QA DONE. Handoff nie jest odbiorem produkcyjnym. Dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-11-29/iterative-master-recovery.json.
+
 ## Aktualizacja 29.11.2026 — Białystok BASE
 
 29.11.2026 — Białystok / Pałac Branickich: 2 rzeczywiste mastery odrzucone. Pierwszy poprawnie używa prawie jednolitego klucza magenta, lecz rozbudowuje boczne arkady, powiększa pałac i basen oraz zmienia układ ogrodu względem obejrzanego zdjęcia szlaku miejskiego. Drugi zachowuje błędy i ma wmalowaną szachownicę RGB, nie alfę. Pełne lokalne SHA-256 i Pillow PASS, bez eksportu, paczki, uploadu Drive lub zmian runtime. Białystok BASE TODO → REWORK. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; BASE 0/49, QA 0/49, shared 13/22. Dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json.
