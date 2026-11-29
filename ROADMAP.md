@@ -391,3 +391,7 @@ Na istniejącym oryginale, bez nowej generacji, wykonano dwie lokalne próby mat
 ## 29.11.2026 — Bydgoszcz: wydzielenie widocznej wody (pilot)
 
 Na rzeczywistym masterze oczekujacym na import wyznaczono maske Brdy (242340 pikseli). Pelna rekompozycja widocznych pikseli bez roznic po korekcie alfy wody; zero zmian poza maska w tescie niezaleznej barwy. Maska i skrypt utrwalone jako fixture, nie gotowa neutralna woda ani zaakceptowany BASE. Odbicia i roslinnosc pozostaja do naprawy, kamera niezamrozona. 4/4 handoffy bez zmian; 62/610 DONE. Raport: docs/wallpapers/audit/2026-11-29/brda-water-footprint.json.
+
+## 29.11.2026 — Lublin: widoczna głębia przejazdu Bramy Krakowskiej (pilot)
+
+Na rzeczywistym, zweryfikowanym SHA-256 oryginale wydzielono 2033 piksele tylnej elewacji widocznej przez przejazd i 1453 piksele posadzki. Bez nakładania masek; dokładne złożenie warstw i kompozycja RGBA; niezależne oświetlenie tylnej elewacji zmienia wyłącznie 2033 piksele, bez zmian w murze i posadzce. Dwie maski i skrypt utrwalone jako fixture, nie gotowy DEPTH ani BASE. Zwieńczenie wieży, pełna geometria i przesłony nadal do poprawy. 4/4 WAITING_UPLOAD bez nowych PR, oba ZIP zweryfikowane. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; BASE 0/49, QA 0/49. Bez nowej generacji, paczki i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/lublin-portal-ownership.json.
