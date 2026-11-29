@@ -916,3 +916,5 @@ Dwa rzeczywiste mastery Rzeszowa (1672×941, RGB) oceniono względem obejrzanego
 ## 29.11.2026 — iterative QA replan and recovery queue
 
 Owner-approved policy change; input 27be5ff4fbf1d7999c8280eeeee05850d3c43e88. Stan po migracji: 62 DONE, 28 REWORK, 1 REVIEW, 519 TODO; 49 scen / 610 rekordow. 4 niedostarczone BASE ponownie TODO, 19 istniejacych BASE REWORK do naprawy, 10 etapow warstw/shared QA do wznowienia zgodnie z zaleznosciami. 26 pozostalych BASE TODO bez dotychczasowego mastera. Zadnego nowego DONE. All 610 tasks, dependencies, expected outputs, artifact records, previous DONE and candidate dispositions retained. Four previous rejected handoffs stay historical; new versions must get fresh IDs. 33 tasks with explicit iteration route and prior defect evidence. No new generation, full binary QA, import, approval, runtime or APK change. Live prompt sync separate.
+
+Independent automation readback: iterative TASK-PROMPT.md exactly matches live prompt (SHA-256 eac50d8583d71334c4d1beb719d535bbfe99da19a8a2afa93e036b051923f391); enabled, existing hourly schedule unchanged. This confirms configuration only, not a new successful art run or phone import.
