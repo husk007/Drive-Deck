@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261129T1500Z-recovery",
+  "source_commit": "bf9c7d868d928ed3eb1f81bc09790a9d8b380289",
+  "lease_commit": "50f698d81fae184c3e244a1269b15d0bb73073cb",
+  "policy": "2026-11-29-iterative-qa-v3",
+  "date": "2026-11-29",
+  "open_intake_prs_at_start": 0,
+  "source_bytes_match_prior_candidate_records": true,
+  "reference_inspection": "Pinned REF/camera records read; fresh images from dzieje.pl, Onet and Brate visually compared; no photograph pixels copied. References confirm landmark identity; exact camera not asserted. Hiellego native input not locally available, deferred without new generation.",
+  "source_artifacts": [
+    {
+      "scene": "lublin-brama-krakowska",
+      "old": "lublin-brama-krakowska-20261129T1100Z-v1",
+      "file_id": "file_00000000151c81f4bf0f7ddfa92d251e",
+      "generation_id": "cae615fa-f93a-40a0-9e6b-5250f0c7318c",
+      "source_name": "historic_gate_square_on_green_screen.png",
+      "sha": "7fc2289c2241bb1bf1ecbb6723a1d03ed12dde1dcb0208a2dc83ca5eb4f1d7bb",
+      "bytes": 1970611,
+      "mode": "RGBA",
+      "before": {
+        "transparent": 750586,
+        "partial": 822099,
+        "opaque": 667
+      },
+      "after": {
+        "transparent": 750586,
+        "partial": 26891,
+        "opaque": 795875
+      },
+      "method": "Restore opacity only for original alpha >=225 more than 3 px inside foreground; replace intense red fringe only within 3 px of boundary with nearest solid original RGB; zero RGB at alpha=0. Native geometry retained.",
+      "metrics": {
+        "newly_opaque": 795208,
+        "edge_pixels_corrected": 2075,
+        "top_nonzero_before": 13,
+        "top_nonzero_after": 13
+      },
+      "fixed_sha": "61956e4c0cf4837878737d36b6f46da2f01ab136b4c99665e8a11ce3294dfbec",
+      "fixed_bytes": 1814137,
+      "preview_sha": "fa155ec523e36ec8c357bbd3eb350a20c79a15d939c938a039ec4a44398a52de",
+      "preview_bytes": 544590,
+      "preview_file_id": "file_00000000fcc081f6a41ba4e5ce7ae844",
+      "observed_reference": "https://dzieje.pl/wiadomosci/nowe-zegary-na-xiv-wiecznej-bramie-krakowskiej-w-lublinie",
+      "decision": "Recognizable Krakowska Gate, white clock stage, copper lantern, brick foregate and open arch with appropriate adjacent historic frontage. Actual reference confirms essential silhouette. Some crenellations, stone buttress proportions, windows and square depth differ. Finial reaches top edge (13 nonzero pixels); must reconstruct tip and allow safe margin with targeted outpainting/reframing before camera freeze. Narrower plaza and secondary details tolerable as working artwork. Local opacity repair verified, no final BASE approval.",
+      "next": "Receive exact original, verify receipt/full bytes, reproduce localized opacity/fringe repair. Correct finial and top margin plus overly prominent foregate buttresses as needed using targeted art edit; inventory fixed lamps/ground and split architecture from paving; check arch depth. No water in reference; final N_A only on evidence.",
+      "width": 1672,
+      "height": 941,
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "local_png_verified": true,
+      "local_preview_inspected": true,
+      "local_preview_layout": "left before/right after, upper light solid background/lower dark solid background; not production day/night render",
+      "remote_binary_verified": false
+    },
+    {
+      "scene": "bialystok-palac-branickich",
+      "old": "bialystok-palac-branickich-20261129T1300Z-v1",
+      "file_id": "file_0000000085e481f7bc7a567f61d6622b",
+      "generation_id": "65787cd0-2d75-4b4c-8289-216adc1c8947",
+      "source_name": "branicki_palace_formal_garden_under_magenta_sky.png",
+      "sha": "bb5c599a3584ba3d1de4e05bd4c8e1eb9f008c10a76c5d76de5c083c0ecaf3e8",
+      "bytes": 2903778,
+      "mode": "RGB",
+      "before": {
+        "transparent": 0,
+        "partial": 0,
+        "opaque": 1573352
+      },
+      "after": {
+        "transparent": 598840,
+        "partial": 27465,
+        "opaque": 947047
+      },
+      "method": "Strong magenta sky and small bright key holes above y=590; fractional two-pixel edge band with nearest non-key RGB; second targeted key unmix of residual purple within 8 px of sky, above y=590. Zero RGB at alpha=0. Preserve unmodified solid foreground. Fine branch edges require final QA.",
+      "metrics": {
+        "sky_pixels": 596840,
+        "key_holes": 2000,
+        "edge_pixels_corrected": 11985,
+        "second_pass_residual_pixels": 25553
+      },
+      "fixed_sha": "779aff608e4d8edf79290b44da3290ae7b98a41b01c84c50303de3b435a7c5f3",
+      "fixed_bytes": 2417870,
+      "preview_sha": "a07beeb98675ac7d0791d71fc8c374e0b9191c6742b2c90ec11c72747b5519ab",
+      "preview_bytes": 707466,
+      "preview_file_id": "file_000000000d9c81f69868d19b08b811b2",
+      "observed_reference": "https://podroze.onet.pl/polska/podlaskie/palac-branickich-w-bialymstoku-czyli-polski-wersal-na-podlasiu/mx1tzj8",
+      "second_observed_reference": "https://brate.com/europe/poland/bialystok/",
+      "decision": "Recognizable garden facade with central pediment, paired green cupolas, sculptures, clipped parterres and basin. Actual alternative photos confirm key identity. Lateral arcades are materially too long, basin too wide and should be within grass rather than gravel. Correct those localized regions while preserving main palace; no exact photo-position requirement. Local key removal verified; second despill improves branches but residual magenta remains in dense twigs. Not production BASE.",
+      "next": "Receive exact original, verify receipt/full bytes, reproduce local chroma repair. Shorten excess lateral arcades with targeted art edit, correct basin footprint and grass surround; finish branch decontamination, separate vegetation/ground and water, inspect registered compositions before camera freeze.",
+      "width": 1672,
+      "height": 941,
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "local_png_verified": true,
+      "local_preview_inspected": true,
+      "local_preview_layout": "left before/right after, upper light solid background/lower dark solid background; not production day/night render",
+      "remote_binary_verified": false
+    }
+  ],
+  "zip": {
+    "name": "DriveDeck-20261129T1500Z-recovery.zip",
+    "bytes": 4687252,
+    "sha256": "33c08afc889f7806607485e38bf8dfd88864b34f9ba4d0a4909c3ced7a66f663",
+    "entries": 3,
+    "verified": true,
+    "delivery": "conversation sandbox attachment; contains exact original bytes, not local derivatives"
+  },
+  "local_repairs": 2,
+  "new_generations": 0,
+  "rejected_new": 0,
+  "accepted_for_repair": 2,
+  "full_base_done": 0,
+  "scene_qa_done": 0,
+  "shared_done": 0,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 32,
+    "TODO": 515,
+    "REVIEW": 1
+  },
+  "lease_released": true,
+  "limitations": "Four active handoffs including prior Bydgoszcz/Rzeszow; no intake PR or receipt yet. No duplicate generation, Drive transfer, final layer export, or runtime changes. Remaining branch magenta and architecture defects require localized repair. No audit_assets final production pass claimed."
+}
