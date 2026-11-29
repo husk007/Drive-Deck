@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DriveDeck local handoff agent. No rclone, git checkout, remote shell or main writes."""
+"""DriveDeck local handoff agent (Termux compatibility fix). No rclone, git checkout, remote shell or main writes."""
 from __future__ import annotations
 
 import argparse
@@ -79,26 +79,39 @@ def directory(p):
 
 
 def once_write(p, raw):
+    """Publish immutable local data without hard links (Android/Termux)."""
     if p.resolve() != p or p.is_symlink():
         raise ValueError('Unsafe file path')
     directory(p.parent)
-    if p.exists():
-        if not p.is_file() or p.read_bytes() != raw:
+    # Every agent writer holds agent-local.lock. Exclusive creation also
+    # protects an existing destination from concurrent non-agent writers.
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_NOFOLLOW', 0)
+    try:
+        fd = os.open(p, flags, 0o600)
+    except FileExistsError:
+        if p.is_symlink() or not p.is_file() or p.read_bytes() != raw:
             raise ValueError('Existing file differs; no overwrite: ' + p.name)
         return
-    # Atomic, durable publication of new local file; never overwrite another file.
-    tmp = p.with_name('.' + p.name + '.' + str(os.getpid()) + '.' + str(time.time_ns()) + '.tmp')
-    with tmp.open('xb') as f:
-        f.write(raw)
-        f.flush()
-        os.fsync(f.fileno())
+    identity = os.fstat(fd)
     try:
-        os.link(tmp, p)
-    except FileExistsError:
-        if p.read_bytes() != raw:
-            raise ValueError('Concurrent local file differs; no overwrite')
-    finally:
-        tmp.unlink()
+        with os.fdopen(fd, 'wb') as f:
+            f.write(raw)
+            f.flush()
+            os.fsync(f.fileno())
+    except BaseException:
+        # A normal failed write must not leave a partial immutable record.
+        # Never delete a replacement created by another process.
+        try:
+            current = p.lstat()
+            if (current.st_dev, current.st_ino) == (identity.st_dev, identity.st_ino):
+                p.unlink()
+        except FileNotFoundError:
+            pass
+        raise
+    # Abrupt process termination (SIGKILL/power loss) may leave a partial
+    # destination. The next run fails closed rather than overwriting it.
+    if p.is_symlink() or p.read_bytes() != raw:
+        raise ValueError('Local readback mismatch; inspect file: ' + p.name)
 
 
 def gh_raw(path):
@@ -471,7 +484,7 @@ def run():
             log('PROBE OK: read-only, real write still requires an accepted master')
             return 0
         cache = {}
-        log('Watching ' + str(DROP) + ' (no deletion; candidate branches only)')
+        log(('Single scan of ' if a.mode == 'once' else 'Watching ') + str(DROP) + ' (no deletion; candidate branches only; hardlink-free)')
         while True:
             try:
                 errs = cycle(cache)

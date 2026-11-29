@@ -382,19 +382,40 @@
     "mode": "manual_download_local_agent",
     "download_dir": "/storage/emulated/0/Download/DriveDeck/",
     "script_filename": "DriveDeck-Agent-local.py",
-    "script_sha256": "02a013b1f658d342299f0f359b2ed4406a966b43e23edf0a3eefa5cf7089fe30",
-    "script_bytes": 22645,
+    "script_sha256": "7bb1c8e71cf2deab08c0704f5bd24d6153a58703863a4975471a0177b74b022f",
+    "script_bytes": 23443,
     "contract": "docs/wallpapers/LOCAL-HANDOFF.md",
     "test_count": 19,
     "phone_probe": "PENDING",
     "first_real_upload": "PENDING",
     "google_drive_required": false,
-    "script_path": "scripts/wallpapers/DriveDeck-Agent-local.py"
+    "script_path": "scripts/wallpapers/DriveDeck-Agent-local.py",
+    "previous_script_sha256": "02a013b1f658d342299f0f359b2ed4406a966b43e23edf0a3eefa5cf7089fe30",
+    "compatibility_fix": {
+      "version": "v2",
+      "date": "2026-11-29",
+      "cause": "Owner observed AttributeError: os.link unavailable on Termux Python; failed before importer invocation.",
+      "change": "Exclusive O_CREAT|O_EXCL file creation, fsync, exact local readback; existing identical files retained, mismatches never overwritten.",
+      "local_tests": "9/9 PASS, including absent os.link, archived real PNG, duplicate, competing creation, symlink, simulated fsync failure and receipt",
+      "phone_test": "PENDING",
+      "limitation": "Abrupt process termination may leave incomplete immutable file; fail closed, inspect rather than overwrite."
+    }
   },
   "iterative_quality": {
     "contract": "docs/wallpapers/ITERATIVE-QA.md",
     "visual_accepted_means": "Useful artistic master approved for repair/export, not BASE DONE.",
     "previous_rejections_preserved": true
   },
-"last_existing_agent_package_preflight":{"report":"docs/wallpapers/audit/2026-11-29/agent-existing-package-preflight.json","source_commit":"8a6cc73b4c1cd9b02655a7a1bf06b954820f3547","actual_agent_authorize_pass":4,"package_pass":2,"source_pin_comparisons_pass":8,"importer_pin_verified":true,"open_intake_prs":0,"active_handoffs":4,"new_done":0,"phone_transfer_verified":false}
+  "last_existing_agent_package_preflight": {
+    "report": "docs/wallpapers/audit/2026-11-29/agent-existing-package-preflight.json",
+    "source_commit": "8a6cc73b4c1cd9b02655a7a1bf06b954820f3547",
+    "actual_agent_authorize_pass": 4,
+    "package_pass": 2,
+    "source_pin_comparisons_pass": 8,
+    "importer_pin_verified": true,
+    "open_intake_prs": 0,
+    "active_handoffs": 4,
+    "new_done": 0,
+    "phone_transfer_verified": false
+  }
 }
