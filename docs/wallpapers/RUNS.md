@@ -946,3 +946,8 @@ Na rzeczywistym, zweryfikowanym SHA-256 oryginale wydzielono 2033 piksele tylnej
 ## 29.11.2026 — Rzeszów: naprawa maty krawędziowej
 
 Na przypiętym oryginale RGB wykonano nową metodę odwracania mieszania z rzeczywistym kluczem magenta. Względem odtworzonego porównania progowego odzyskano 5433 piksele częściowej alfy, liczba silnie magentowych pikseli krawędzi spadła 368 → 75, błąd ponownego złożenia z kluczem 14,832 → 2,334. Zachowano 837497 pikseli wnętrza i wcześniejszą maskę szyb. Obejrzano pełne kompozyty i detale; pozostają kolorowe obwódki, geometria wieży, kadr i roślinność. Lepszy kandydat techniczny lokalnie, odtwarzalny skrypt i raport na main; nie BASE DONE, brak pełnego zdalnego odczytu PNG. 4/4 WAITING_UPLOAD, brak nowych PR; 62/610 DONE, 32 REWORK, 1 REVIEW, 515 TODO. Bez nowych generacji/paczek i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/rzeszow-edge-matte.json.
+
+
+## 29.11.2026 — Białystok: wnętrze basenu
+
+Na oryginale RGB oczekującym na import wyznaczono konserwatywną maskę 17 638 pikseli wnętrza tafli. Test rozdzielnych warstw odtwarza źródło bez różnic RGB; test koloru zmienia tylko maskę (0 pikseli poza nią). Obejrzano podgląd: kamienny rant zachowany, cienki pas przy krawędzi wymaga dopracowania, a basen wciąż ma nieprawidłowy rozmiar i otoczenie. Maska i skrypt to fixture, nie gotowy SURFACE/BASE. Pełny odczyt binarny maski z przypiętego commitu identyczny z lokalnym plikiem. 4/4 WAITING_UPLOAD, brak PR intake, 62/610 DONE, 32 REWORK, 1 REVIEW, 515 TODO; brak nowych generacji/paczek i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/branicki-basin-ownership.json.
