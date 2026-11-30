@@ -477,3 +477,7 @@ PR intake #9/#10: oba oryginalne mastery RGB 1672×941 obejrzane z poprzednio za
 ### 2026-11-30 — odbiór oryginału Radom
 
 PR intake #11: dokładny oryginał RGB 1672×941, 2220016 B, SHA-256 z lokalnego ZIP zgodne z receipt Termux i identycznym Git blobem w rewizji receipt i PR. Obejrzano oryginał oraz miniaturę PR, ponownie porównano fotografię Voytek S i kadr z 2021 r. REF/camera bez zmian w trzech rewizjach; tylko cztery pliki kandydata, bez runtime. ACCEPT_FOR_REPAIR / REWORK / QUEUED; zachowano oryginał i wcześniejszy pilot maski. Korekta artystyczna wieży, herbu, prawej attyki i nasadzeń pozostaje. Niezależny pełny odczyt binarny z main wymagany przed DONE. WAITING_UPLOAD 0/4, 62 DONE / 36 REWORK / 1 REVIEW / 511 TODO, BASE i QA 0/49. Bez nowych generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-radom.json.
+
+
+## 30.11.2026 — Częstochowa: pierwszy master
+Czestochowa-jasna-gora:BASE — jeden rzeczywisty RGB PNG 1672×941, ACCEPT_FOR_REPAIR / REWORK / QUEUED; rozpoznawalna Brama Lubomirskich, wieża i przedpole, brak wady krytycznej. Korekta położenia wieży, górnego marginesu, detalu bramy i nasadzeń; nie zamrożono kamery. ZIP DriveDeck-20261130T1700Z-czestochowa.zip i pełny odczyt oryginału PASS. 62 DONE / 37 REWORK / 1 REVIEW / 510 TODO, 0 BASE DONE, 1/4 aktywne przekazania, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/czestochowa-first-master.json.
