@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261129T1900Z-rzeszow-lamp-glazing",
+  "source_commit": "d69716d5a1845508a068621e65e2e5f757ff5990",
+  "lease_commit": "92418a002a34f09aefdd977acaac3636333c9108",
+  "scene_id": "rzeszow-ratusz",
+  "handoff_id": "rzeszow-ratusz-20261129T1400Z-recovery",
+  "source_candidate": "rzeszow-ratusz-20261129T1400Z-recovery-original",
+  "source_sha256": "13003ed8cebc4f227d14e88a739579688c144347ba3e33edf65be059f0264a98",
+  "source_bytes": 2199922,
+  "native_canvas": [
+    1672,
+    941
+  ],
+  "polygons": [
+    [
+      [
+        378,
+        385
+      ],
+      [
+        387,
+        380
+      ],
+      [
+        392,
+        428
+      ],
+      [
+        388,
+        430
+      ]
+    ],
+    [
+      [
+        392,
+        379
+      ],
+      [
+        411,
+        378
+      ],
+      [
+        408,
+        427
+      ],
+      [
+        396,
+        427
+      ]
+    ],
+    [
+      [
+        416,
+        380
+      ],
+      [
+        426,
+        385
+      ],
+      [
+        418,
+        428
+      ],
+      [
+        412,
+        427
+      ]
+    ],
+    [
+      [
+        494,
+        404
+      ],
+      [
+        503,
+        400
+      ],
+      [
+        507,
+        444
+      ],
+      [
+        503,
+        446
+      ]
+    ],
+    [
+      [
+        508,
+        398
+      ],
+      [
+        526,
+        398
+      ],
+      [
+        522,
+        443
+      ],
+      [
+        511,
+        443
+      ]
+    ],
+    [
+      [
+        530,
+        401
+      ],
+      [
+        540,
+        405
+      ],
+      [
+        532,
+        445
+      ],
+      [
+        526,
+        443
+      ]
+    ]
+  ],
+  "glass_pixels": 3059,
+  "magenta_excess_gt3_before": 1459,
+  "magenta_excess_gt3_after": 0,
+  "corrected_pixels": 1459,
+  "changed_outside_mask": 0,
+  "night_on_changed_pixels": 3059,
+  "night_on_changes_outside_mask": 0,
+  "method": "Six conservatively traced interior glass panes, source-pinned RGB correction lifts green only on positive excess of min(R,B)-G above 3; actual source crop composed against separate diagnostic day/night sky and lamp-off/on states. No sky/metal repair or physically modeled illumination claimed.",
+  "reference": "Actual pinned alternative Agawa288 photo viewed again: https://commons.wikimedia.org/wiki/File:Ratusz_i_Rynek_w_Rzeszowie.jpg ; corroborates two-headed fixed lantern on left, tree with guard, characteristic cream gable, square tower with eagle, paved market. Source pixels not copied. Candidate has narrower plaza and oversized dome instead of square tower, already recorded as repair requirements. No water. Camera not frozen.",
+  "visual_check": "Inspected source and five crop composites. Green overlay fits conservative inner glass areas without masking dark metal bars, local correction suppresses pink tint in glass, night-on changes only traced interiors. Residual magenta still visible around metal, gaps at conservative pane edges and artificial flat emission; mask useful as source-specific repair evidence, not finished emissive light layer. No production BASE/LIGHT approval.",
+  "outputs": {
+    "lamp-glass-mask.png": {
+      "path": "assets/wallpapers/fixtures/rzeszow-ratusz-recovery/lamp-glass-mask.png",
+      "bytes": 1951,
+      "sha256": "eeebfdbb0b9347f5391dc5b4065cb9f56117c1f9cdbebb492bab69dfbc984298",
+      "git_blob": "8c7f251e77128b3b6ebd5cb534f36f54482a3ee9",
+      "persistence": "fixture; blob matches locally hashed bytes"
+    },
+    "corrected-rgb-candidate.png": {
+      "bytes": 1949406,
+      "sha256": "50abd352081fc5ba51517796007974040e540af7afddb1ca42f0a0ae3e3d7782",
+      "persistence": "local-only; reproducible with script and exact source"
+    },
+    "lamp-comparison.jpg": {
+      "bytes": 192514,
+      "sha256": "eb4635a3288c8afab696481b242ef2892b115567ece17f1a0f4e49b62c3d9b3f",
+      "persistence": "local visual evidence"
+    }
+  },
+  "script": {
+    "path": "scripts/wallpapers/repair_rzeszow_lamp_glazing.py",
+    "sha256": "fe389663013c2b475e3a1f5be2f503070aff4cca20f748c9ee64c84ba3f1f785",
+    "git_blob": "b3d2311edb9836b01504730ecd8becc5bc52f047"
+  },
+  "disposition": "PASS_CANDIDATE_GLASS_OWNERSHIP_ONLY",
+  "production_ready": false,
+  "local_png_verified": true,
+  "full_source_remote_binary_verified": false,
+  "production_audit": "Not applicable to candidate fixture; required full production outputs absent, no DONE.",
+  "new_generations": 0,
+  "rejected_new": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "open_intake_prs_at_start": 0,
+  "active_handoffs": 4,
+  "previous_zip_crc_and_manifest_hashes_verified": true,
+  "next": "After verified exact original intake, correct the town hall tower/finial and safe framing, confirm fixed lamp position, then re-trace glass mask if its geometry changes. Reuse conservative glazing mask on this exact source only; remove residual magenta around metalwork and inspect anti-aliased edges, produce registered light emission and spill separately after BASE/DEPTH. No repeat of this identical local pilot.",
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 32,
+    "TODO": 515,
+    "REVIEW": 1
+  },
+  "lease_released": true
+}

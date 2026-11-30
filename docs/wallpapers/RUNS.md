@@ -889,3 +889,151 @@ Parallel production policy is on main; service update returned success with exac
 
 **2026-11-28 — Hiellego w runtime: nasadzenia w każdej donicy (decyzja właściciela po teście w aucie):** zamiast dwóch drzew o zbliżonej wielkości (przednie przy rogu donicy) skrypt `scripts/build_runtime_wallpapers.py` sadzi drzewo w środku otworu każdej z 9 zmierzonych donic na bazie v7, wysokość 0,8 × szerokość donicy, dwa wzory na przemian z odbiciem lustrzanym, rysowane od najdalszej; zima — same pnie. Dotyczy tylko pakietu APK (`zyrardow_*.webp`); rekordy TRUNKS/sezonów w BACKLOG bez zmian (62 DONE / 1 REVIEW / 27 REWORK / 520 TODO).
 
+
+**2026-11-28 — Toruń: odbiór istniejącego zewnętrznego pilota (REWORK).** Obejrzano wybraną fotografię Commons i pełnowymiarowy podgląd attempt2 z istniejącego Gamma mastera. Wieża przeniesiona na lewą stronę, brak pierzei i kontekstu placu, twarde wmalowane światło; wcześniejszy attempt1 pozostaje odrzucony według raportu autora (odczyt base64 pusty). Nie wykonywano nowych generacji, kompozytów ani wydatków; brak pełnego natywnego readback/hashlib. Zarejestrowano istniejących kandydatów i zmieniono torun-ratusz:BASE z TODO na REWORK, bez zmiany zależności lub odbioru. 62 DONE / 1 REVIEW / 28 REWORK / 519 TODO; REF 49/49, BASE 0/49, pełne QA 0/49, shared 13/22. [Raport](audit/2026-11-28/torun-gamma-intake-review.json).
+
+## 2026-11-29 — autonomous QA and Termux production handoff
+
+Reviewed current runtime, source code, index, docs, backlog and workflow metadata at 521a8ca7b751fa1826a9be6467d519f43f7654e4. Owner authorizes autonomous decisions: no waiting for approval of individual images, accept fully verified stages immediately, reject defective candidates while preserving evidence, distinct manual byte transfer. Added bounded HANDOFF registry and corrected importer; locally verified importer SHA-256 and Python compilation. 62 DONE/28 REWORK/1 REVIEW/519 TODO, 0/49 BASE, 0/49 full QA, shared 13/22. No new generation, composite, acceptance or app build. Native phone read/write not yet verified. Live automation update separate. No app, workflow, signing, Shizuku or BACKLOG changes.
+
+## 2026-11-29 — Bydgoszcz autonomous BASE pilot and generated-file transport
+
+Actual selected Wikimedia preview inspected. Three generation requests / two correction rounds returned four real PNGs, local Pillow verify and SHA-256 4/4. All four rejected immediately: incorrect frontal camera, missing persistent skyline landmarks/terrace/sculpture, invalid partial-alpha surfaces, and baked skies/reflections on v2–v4. No owner approval, no candidate sent to runtime, no new DONE or composition. Drive rejected archive created, but all four generated-file upload requests returned BLOCKED_FILE_REFERENCE; archive remains empty. Phone OAuth/Termux unverified, no intake PR. No bypass attempted. Bydgoszcz TODO → REWORK, 62 DONE / 29 REWORK / 1 REVIEW / 518 TODO; 49 REF, 0 accepted BASE, 0 full QA, shared 13/22. Lease released. Continue independent scenes only with changed applicable conditions. [Report](audit/2026-11-29/bydgoszcz-master-and-drive-egress.json).
+
+## 2026-11-29 — local download agent policy
+
+Input 15f7ce90aedba4946b133010bf74758e33cdf152. Owner approved manual download + local agent, after BLOCKED_FILE_REFERENCE. 19 local tests PASS, existing rejected PNG used only as transport fixture, simulated PR/readback; no new graph, actual phone upload, generation, composite, BASE or DONE. Updated local handoff contract, registry, roadmap and task prompt. Existing 610 statuses unchanged. No runtime, app, workflow or secrets changes. Live automation update separate.
+
+## 29.11.2026 — Lublin, niezależny pilot BASE
+
+Dwa faktycznie wygenerowane mastery Bramy Krakowskiej odrzucone po porównaniu z obejrzanym alternatywnym kadrem Szatera (Commons 2009, CC BY-SA 3.0). Pierwotna strona Onet dostępna, jej fotografia nie dała się ponownie pobrać. Wady: obcięty finiał, za ciasna perspektywa i zmieniona pierzeja; alfa niepoprawna. Drugi obraz także z wmalowanym niebem i sezonowymi liśćmi. Oba PNG 1672×941 zweryfikowane lokalnie (pełne SHA-256 i Pillow); żadnego nie przekazano użytkownikowi, nie publikowano binariów ani runtime. Brak nowych PR intake/ przed próbą, zwolniona dzierżawa, Lublin TODO → REWORK. Stan: 62 DONE / 30 REWORK / 1 REVIEW / 517 TODO, REF 49/49, BASE 0/49, QA 0/49. Nie ponawiać tej samej edycji; następne niezależne sceny pozostają wykonalne. Raport: docs/wallpapers/audit/2026-11-29/lublin-master-pilot.json.
+
+## 29.11.2026 — Rzeszów, niezależny pilot BASE
+
+Dwa rzeczywiste mastery Rzeszowa (1672×941, RGB) oceniono względem obejrzanego szerokiego kadru Agawa288 (Commons, CC BY-SA 4.0). Pierwszy z płaskim kluczem magenta eliminuje wcześniejszy problem wadliwej alfy źródła, ale skala ratusza jest za duża, plac za płytki, zwieńczenie i boczne okna zmienione, przesunięte wyposażenie. Drugi zachowuje błędny kadr i ma wmalowaną szachownicę, nie przezroczystość. Oba odrzucono, pełne lokalne SHA-256 i Pillow PASS, bez eksportu, paczki, uploadu Drive lub zmian runtime. Rzeszów BASE TODO → REWORK, 62 DONE / 31 REWORK / 1 REVIEW / 516 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22. Dzierżawa zwolniona. Nie ponawiać edycji tych obrazów. Raport: docs/wallpapers/audit/2026-11-29/rzeszow-master-pilot.json.
+
+## 29.11.2026 — Białystok, niezależny pilot BASE
+
+29.11.2026 — Białystok / Pałac Branickich: 2 rzeczywiste mastery odrzucone. Pierwszy poprawnie używa prawie jednolitego klucza magenta, lecz rozbudowuje boczne arkady, powiększa pałac i basen oraz zmienia układ ogrodu względem obejrzanego zdjęcia szlaku miejskiego. Drugi zachowuje błędy i ma wmalowaną szachownicę RGB, nie alfę. Pełne lokalne SHA-256 i Pillow PASS, bez eksportu, paczki, uploadu Drive lub zmian runtime. Białystok BASE TODO → REWORK. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; BASE 0/49, QA 0/49, shared 13/22. Dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json.
+
+## 29.11.2026 — iterative QA replan and recovery queue
+
+Owner-approved policy change; input 27be5ff4fbf1d7999c8280eeeee05850d3c43e88. Stan po migracji: 62 DONE, 28 REWORK, 1 REVIEW, 519 TODO; 49 scen / 610 rekordow. 4 niedostarczone BASE ponownie TODO, 19 istniejacych BASE REWORK do naprawy, 10 etapow warstw/shared QA do wznowienia zgodnie z zaleznosciami. 26 pozostalych BASE TODO bez dotychczasowego mastera. Zadnego nowego DONE. All 610 tasks, dependencies, expected outputs, artifact records, previous DONE and candidate dispositions retained. Four previous rejected handoffs stay historical; new versions must get fresh IDs. 33 tasks with explicit iteration route and prior defect evidence. No new generation, full binary QA, import, approval, runtime or APK change. Live prompt sync separate.
+
+Independent automation readback: iterative TASK-PROMPT.md exactly matches live prompt (SHA-256 eac50d8583d71334c4d1beb719d535bbfe99da19a8a2afa93e036b051923f391); enabled, existing hourly schedule unchanged. This confirms configuration only, not a new successful art run or phone import.
+
+## 29.11.2026 — iteracyjny odzysk dwóch masterów
+
+29.11.2026 — odzyskano dwa wcześniejsze oryginały (Bydgoszcz i Rzeszów) i przyjęto je do dalszej naprawy w trybie ACCEPT_FOR_REPAIR. Sprawdzono rzeczywiste SHA-256, referencje oraz lokalne kompozyty przed/po; przywrócono 978995 pikseli nieprzezroczystych w Bydgoszczy, usunięto 716194 piksele klucza w Rzeszowie. Oryginały w sprawdzonym ZIP DriveDeck-20261129T1400Z-recovery.zip, dwa nowe WAITING_UPLOAD, bez ponownej generacji i bez nowego DONE. Pozostałe wady architektury/warstw i pełny readback pozostają do naprawy. 62 DONE / 30 REWORK / 1 REVIEW / 517 TODO; 0/49 BASE DONE, 0/49 QA DONE. Handoff nie jest odbiorem produkcyjnym. Dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-11-29/iterative-master-recovery.json.
+
+## 29.11.2026 — drugi pakiet iteracyjnego odzysku masterów
+
+29.11.2026 — odzyskano Lublin (Brama Krakowska) i Białystok (Pałac Branickich) z wcześniejszych oryginałów. Oba ACCEPT_FOR_REPAIR: Lublin +795208 nieprzezroczystych pikseli i korekta 2075 pikseli obwódki; Białystok 598840 pikseli przezroczystych po usunięciu magenty oraz druga korekta krawędzi 25553 pikseli. Wciąż konieczne lokalne poprawki finialu Lublina, arkad/basenu Białegostoku i gałęzi. Zweryfikowany ZIP DriveDeck-20261129T1500Z-recovery.zip zawiera dwa niezmienione oryginały. Cztery aktywne WAITING_UPLOAD (w tym poprzednie Bydgoszcz/Rzeszów); żadnego nowego DONE, PR intake ani receipt. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; BASE 0/49, QA 0/49. Bez zmian runtime. Dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-11-29/iterative-master-recovery-1500.json.
+
+## 29.11.2026 — pilot maski gałęzi Pałacu Branickich
+
+Na istniejącym oryginale, bez nowej generacji, wykonano dwie lokalne próby mattingu. W drugiej silna magenta w badanym obszarze spadła z 30 668 do 0 pikseli względem binarnego klucza, ale pozostały rozmyte gałęzie i zabarwienie w kompozycie; nie promowano wyniku ani nie porównywano liczbowo z wcześniejszą naprawą (brak jej pełnych bajtów). Zachowano oryginał ACCEPT_FOR_REPAIR, zadanie REWORK/HOLD dla tej metody. Skrypt i wyniki: docs/wallpapers/audit/2026-11-29/branicki-branch-matte.json. Kolejka 4/4 WAITING_UPLOAD, bez otwartych PR intake. Oba dotychczasowe ZIP przechodzą CRC oraz weryfikację wszystkich czterech hashy z manifestów. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; 0/49 BASE DONE, 0/49 QA DONE. Brak nowej paczki i zmian runtime.
+
+## 29.11.2026 — Bydgoszcz: wydzielenie widocznej wody (pilot)
+
+Na rzeczywistym masterze oczekujacym na import wyznaczono maske Brdy (242340 pikseli). Pelna rekompozycja widocznych pikseli bez roznic po korekcie alfy wody; zero zmian poza maska w tescie niezaleznej barwy. Maska i skrypt utrwalone jako fixture, nie gotowa neutralna woda ani zaakceptowany BASE. Odbicia i roslinnosc pozostaja do naprawy, kamera niezamrozona. 4/4 handoffy bez zmian; 62/610 DONE. Raport: docs/wallpapers/audit/2026-11-29/brda-water-footprint.json.
+
+## 29.11.2026 — Lublin: widoczna głębia przejazdu Bramy Krakowskiej (pilot)
+
+Na rzeczywistym, zweryfikowanym SHA-256 oryginale wydzielono 2033 piksele tylnej elewacji widocznej przez przejazd i 1453 piksele posadzki. Bez nakładania masek; dokładne złożenie warstw i kompozycja RGBA; niezależne oświetlenie tylnej elewacji zmienia wyłącznie 2033 piksele, bez zmian w murze i posadzce. Dwie maski i skrypt utrwalone jako fixture, nie gotowy DEPTH ani BASE. Zwieńczenie wieży, pełna geometria i przesłony nadal do poprawy. 4/4 WAITING_UPLOAD bez nowych PR, oba ZIP zweryfikowane. 62 DONE / 32 REWORK / 1 REVIEW / 515 TODO; BASE 0/49, QA 0/49. Bez nowej generacji, paczki i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/lublin-portal-ownership.json.
+
+## 29.11.2026 — Rzeszów: pilot szyb latarni
+
+29.11.2026 — Rzeszów: na dokładnym oryginale oczekującym na import wyznaczono sześć szyb latarni (3059 pikseli), skorygowano 1459 pikseli z nadmiarem magenty; w teście lokalnym włączenie światła zmienia tylko maskę szyb. Pozostały obwódki magenty na metalu, zwieńczenie ratusza i finalne warstwy. Maska i skrypt jako fixture, nie gotowe LIGHT/BASE. 4/4 WAITING_UPLOAD, brak nowych PR, 62/610 DONE, żadnych nowych generacji/paczek i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/rzeszow-lamp-glazing.json.
+
+## 29.11.2026 — Rzeszów: naprawa maty krawędziowej
+
+Na przypiętym oryginale RGB wykonano nową metodę odwracania mieszania z rzeczywistym kluczem magenta. Względem odtworzonego porównania progowego odzyskano 5433 piksele częściowej alfy, liczba silnie magentowych pikseli krawędzi spadła 368 → 75, błąd ponownego złożenia z kluczem 14,832 → 2,334. Zachowano 837497 pikseli wnętrza i wcześniejszą maskę szyb. Obejrzano pełne kompozyty i detale; pozostają kolorowe obwódki, geometria wieży, kadr i roślinność. Lepszy kandydat techniczny lokalnie, odtwarzalny skrypt i raport na main; nie BASE DONE, brak pełnego zdalnego odczytu PNG. 4/4 WAITING_UPLOAD, brak nowych PR; 62/610 DONE, 32 REWORK, 1 REVIEW, 515 TODO. Bez nowych generacji/paczek i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/rzeszow-edge-matte.json.
+
+
+## 29.11.2026 — Białystok: wnętrze basenu
+
+Na oryginale RGB oczekującym na import wyznaczono konserwatywną maskę 17 638 pikseli wnętrza tafli. Test rozdzielnych warstw odtwarza źródło bez różnic RGB; test koloru zmienia tylko maskę (0 pikseli poza nią). Obejrzano podgląd: kamienny rant zachowany, cienki pas przy krawędzi wymaga dopracowania, a basen wciąż ma nieprawidłowy rozmiar i otoczenie. Maska i skrypt to fixture, nie gotowy SURFACE/BASE. Pełny odczyt binarny maski z przypiętego commitu identyczny z lokalnym plikiem. 4/4 WAITING_UPLOAD, brak PR intake, 62/610 DONE, 32 REWORK, 1 REVIEW, 515 TODO; brak nowych generacji/paczek i zmian runtime. Raport: docs/wallpapers/audit/2026-11-29/branicki-basin-ownership.json.
+
+
+## Aktualizacja 29.11.2026 — rzeczywisty preflight paczek agenta
+
+Dwa istniejace ZIP przeszly `prepare_items` aktualnego, lokalnie odczytanego agenta (zgodny Git blob i SHA-256): 4/4 `authorize` PASS, 4/4 hash oryginalu oraz paczki, 8/8 REF/camera bez zmian od przypietych rewizji, przypiety importer zgodny. Brak otwartych PR i galezi intake, brak lease, cztery WAITING_UPLOAD. Nie zweryfikowano telefonu ani zdalnego receipt. Zero nowej sztuki i DONE; bez powielania paczek. Raport: docs/wallpapers/audit/2026-11-29/agent-existing-package-preflight.json.
+
+## 30.11.2026 — autonomiczny odbiór czterech intake
+
+PR #3–#6: cztery rzeczywiste oryginały (Bydgoszcz, Rzeszów, Lublin, Białystok) odczytane lokalnie z istniejących ZIP i zweryfikowane hashlib SHA-256; zgodność z pełnym natywnym readback Termux, blobami w przypiętych commitach oraz REF/camera. Obejrzano oryginały i porównano cechy z referencjami. Cztery ACCEPT_FOR_REPAIR, HANDOFF REVIEWED, iteracje QUEUED; kandydaci zachowani bez zmiany bajtów. Brak niezależnego pełnego pobrania binarnego w chmurze; natywny receipt dotyczy intake, nie finalnego main. 0/4 aktywnych handoffów; 62/610 DONE, 0 BASE DONE, brak nowych generacji i runtime. Następne działania: celowane korekty bryły/zwieńczeń/otoczenia. Raport: docs/wallpapers/audit/2026-11-30/intake-reconciliation.json.
+
+## 30.11.2026 — korekta Hiellego i pilot Olsztyna
+
+Odzyskano i zweryfikowano oryginał v2 Hiellego (SHA-256 zgodny z rejestrem), obejrzano zdjęcie Onet oraz referencję Olsztyna. Dwie rzeczywiste generacje: Hiellego alternatywny master RGB z lewą balustradą i prawymi misami drzew — ACCEPT_FOR_REPAIR, bez zamrożenia kamery; nadal korekta jasnej lewej elewacji i skali łącznika. Drugi wynik zamiast zamku w Olsztynie pokazał Hiellego — REJECTED, Olsztyn TODO/HOLD do niezależnego kontekstu. Jeden rzeczywisty ZIP z oryginalnym PNG, pełny lokalny readback i zgodny SHA-256, 1/4 WAITING_UPLOAD, lease zwolniony. 62/610 DONE, 0 BASE DONE, brak zmian runtime. Raport: docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json.
+
+
+## wallpapers-20261130T0059Z-hiellego-matte-pilot
+2026-11-30: alternate RGB source hash verified from actual ZIP; local soft matte v2 removes strong measured magenta spill in test day/night composites (1150 -> 0), 7232 fractional alpha pixels, 1430107 protected pixels unchanged; v1 rejected for increased spill. V2 slightly softens distant roofline; fixture only. No production BASE/camera freeze; same original handoff. docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json
+- 0 new generations; 0 new DONE; active handoffs 1/4; no runtime/agent/workflow/automation changes. Source and existing history unchanged. Lease released.
+
+
+## 30.11.2026 — Olsztyn: niezależna generacja mastera
+Olsztyn-zamek:BASE: poprawne miejsce po wcześniejszym błędzie kontekstu. 1 realny RGB PNG 1672×941, ACCEPT_FOR_REPAIR, nowy ZIP DriveDeck-20261130T0202Z-olsztyn.zip ze zweryfikowanym manifestem i pełnym odczytem. Dalsze miejscowe korekty: górny margines szczytu, proporcje mostu/progu, miejsca nasadzeń wierzby, oddzielenie wody i alfy. Hiellego bez duplikatu, poprzedni handoff nadal oczekuje. 62/610 DONE, 0 BASE DONE, 2/4 aktywnych przekazań, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/olsztyn-independent-master.json.
+
+## 30.11.2026 — Olsztyn: podział wody (pilot)
+Odzyskano wygasłą dzierżawę i zweryfikowano oryginał z istniejącego ZIP (dokładne bajty, SHA-256, CRC), przypięte REF/camera bez zmian. Trzy osobne maski wody: Łyna w pierwszym planie 178 379 px, woda nad progiem 7 290 px, kaskada z pianą 17 497 px. Razem 203 166 px, 0 nakładających się pikseli, 0 błędów rekonstrukcji RGB, 0 zmian poza maskami. Cztery maski i skrypt odczytano w pełni z main, zgodne SHA-256. Wizualnie zachowano most i brzegi; pozostały wąskie strefy przejściowe, wmalowane odbicia i piana. To fixture źródłowy, nie gotowa warstwa; po korekcie geometrii ponownie zarejestrować granice. Olsztyn REWORK/QUEUED, najlepszy master bez zmian; 62/610 DONE, 0/49 BASE, 2/4 WAITING_UPLOAD, 0 generacji, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/olsztyn-water-ownership.json.
+
+
+## 30.11.2026 — odbiór oryginałów Hiellego i Olsztyna
+PR #7 i #8: dwa mastery RGB 1672×941, lokalne SHA-256 i Git blob identity zgodne z receipt Termux, przypięte REF/camera bez zmian. ACCEPT_FOR_REPAIR; REWORK / QUEUED, oba przekazania REVIEWED. Oryginały kandydatów zachowane bez konwersji, nie w runtime. Niezależny pełny odczyt binarny z main nadal wymagany przed DONE. Hiellego: jasna lewa elewacja i proporcje łącznika; Olsztyn: górny margines, nasadzenia, most i woda. 62/610 DONE, 0 BASE DONE, 0/4 aktywnych przekazań, 0 generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-hiellego-olsztyn.json.
+
+
+## 30.11.2026 — Olsztyn: piana u podstawy kaskady (pilot)
+2026-11-30: source-pinned Olsztyn waterfall pilot isolated contact foam (3412 px) from falling curtain (14085 px), exact parent mask SHA-256, 0 overlaps/missing/outside changes/restore errors. Approximate foam-off luminance 202.39 -> 112.94; visual crop shows substantially reduced white contact band, residual fringe remains. Two masks and replay script full readback verified. Fixture only; do not freeze camera or mark BASE/SURFACE DONE. docs/wallpapers/audit/2026-11-30/olsztyn-foam-contact.json 62/610 DONE, 33 REWORK, 1 REVIEW, 514 TODO, 0/49 BASE, 0/4 aktywnych przekazań, 0 generacji. Nowy dowód: dwa PNG i skrypt, pełny odczyt 3/3. Następna praca: korekta geometrii i ponowna rejestracja, bez duplikacji oryginału.
+
+
+## 30.11.2026 — Opole: pierwszy master, Hiellego: izolacja kontekstu
+Opole: rzeczywisty PNG RGB 1672×941, ACCEPT_FOR_REPAIR, 2 267 184 B, SHA-256 3e193d704a07a88942dccc73f5a5e2ce6b3842f150156744533acec81d0d908b. Własny ZIP z oryginałem i zweryfikowanym manifestem, WAITING_UPLOAD 1/4. Wymaga miejscowej korekty zegara i cylindrycznej kondygnacji wieży, zwieńczenia, marginesu i pomnika, nie gotowego BASE. Hiellego: próba edycji zwróciła ponownie ratusz zamiast ulicy; odrzucono wynik, zachowano najlepszy master, HOLD do niezależnego kontekstu edycji. 2 generacje, 1 przyjęta do naprawy, 1 odrzucona; 62/610 DONE, 0/49 BASE, 0/49 QA, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/opole-first-master-and-hiellego-context.json.
+
+
+## 30.11.2026 — Opole: pilot maski nieba i krawędzi wieży
+Opole: rzeczywisty master RGB z istniejącego ZIP zweryfikowany; miękka maska i korekta chroma z wyizolowaną 40-pikselową kieszenią. Silny spill w obszarze pomiaru 3852 → 0, 8497 pikseli częściowej alfy, 815421 chronionych pikseli RGB bez zmian. Pięć lokalnych wyników odtworzono bajt w bajt. Na main skrypt odtwarzający i raport; PNG pozostają lokalne. Geometria i zegar wymagają poprawy, BASE REWORK / QUEUED, pierwotny handoff WAITING_UPLOAD 1/4. Brak nowych PR intake i generacji. Pełny odczyt binarny dużych masterów z main nadal niedostępny przez złącze. 62/610 DONE, 0/49 BASE, 0/49 QA, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/opole-silhouette-matte.json.
+
+
+## 30.11.2026 — Kielce: pierwszy master dziedzińca
+Kielce, Pałac Biskupów Krakowskich: pierwszy rzeczywisty master RGB 1672×941, ACCEPT_FOR_REPAIR, 2 250 919 B, SHA-256 04a0dad205b33eed9fd3032772d1230d1adfd971c53368e13e0ba9cfd7a41244. Rozpoznawalny korpus, trzy arkady loggii, trzy lukarny, zielone hełmy i skrzydła. Do korekty margines iglicy, proporcje latarni, balustrady i ornament loggii, rytm okien i ściany parawanowe. ZIP z oryginałem i zweryfikowanym manifestem; WAITING_UPLOAD 2/4 (Opole i Kielce). Brak nowego PR intake, Hiellego HOLD do izolowanej edycji, 1 generacja przyjęta do naprawy, 0 odrzuconych. 62 DONE / 35 REWORK / 1 REVIEW / 512 TODO, BASE 0/49, QA 0/49; lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/kielce-first-master.json.
+
+
+## 30.11.2026 — Kielce: prześwity latarni, podwójny klucz
+Kielce: lokalny pilot na zweryfikowanym oryginale RGB z ZIP. Zidentyfikowano 15 oddzielnych składowych magenta (660 px) i białe fragmenty nieba w trzech latarniach; w obrębie 379 pikseli białych seed liczba z alfą >20 zmalała z 379 do 5. 883275 chronionych pikseli bez zmian, 9941 częściowej alfy, 5/5 wyników odtworzono bajt w bajt. Wersja v2 lepsza wizualnie, pozostają drobne obwódki i konieczne korekty artystyczne. Skrypt i raport na main, PNG lokalne; oryginalny handoff bez zmian. REWORK / QUEUED, 62 DONE / 35 REWORK / 1 REVIEW / 512 TODO, BASE 0/49, QA 0/49, WAITING_UPLOAD 2/4, brak nowych PR i generacji. Raport: docs/wallpapers/audit/2026-11-30/kielce-lantern-matte.json.
+
+### 2026-11-30 — Olsztyn: reversible frame pilot
+
+2026-11-30: Olsztyn reversible frame pilot: upper clearance 13 -> 61 px, native 1672x941, 1493096 retained pixels unchanged, 80256 lower foreground pixels cropped and retained as reversible strip, exact original reconstruction (0 errors), six local files replay byte-identical. Actual day/dark comparison shows improved clearance at cost of reduced river foreground. Original remains best canonical master, optional reframe only; no camera freeze, new BASE DONE or handoff. docs/wallpapers/audit/2026-11-30/olsztyn-reversible-frame.json
+
+
+## 30.11.2026 — Radom: pierwszy master
+`radom-ratusz:BASE` — 1 oryginalny RGB PNG 1672×941, ACCEPT_FOR_REPAIR, DriveDeck-20261130T1300Z-radom.zip z manifestem, pełnym odczytem ZIP i SHA-256. Korekty: szerokość wieży i zegara, herb, rozmieszczenie nasadzeń, kadr placu. REWORK/QUEUED, 62/610 DONE, 36 REWORK, 1 REVIEW, 511 TODO, 0 BASE DONE, 3/4 aktywne przekazania. Lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/radom-first-master.json.
+
+
+## 30.11.2026 — Radom: miękka maska nieba
+`radom-ratusz:BASE` — zweryfikowany oryginał z istniejącego ZIP, 2 lokalne iteracje mattingu. Silne przebarwienia w mierzonym obszarze: 2209 (twarda maska) → 239 (v1) → 0 (v2); 4588 pikseli częściowej alfy, 942320 chronionych pikseli bez zmian. V2 preferowana wizualnie mimo większego błędu rekonstrukcji chroma na części krawędzi (MAE 1,925/255). 5/5 plików odtworzono bajt w bajt. Skrypt i raport, PNG robocze lokalnie. Oryginał nadal najlepszy master, wymaga korekty wieży/herbu/nasadzeń i kadru; ponowna rejestracja po korekcie. REWORK/QUEUED, 62 DONE / 36 REWORK / 1 REVIEW / 511 TODO, BASE i QA 0/49, WAITING_UPLOAD 3/4, bez nowych generacji, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/radom-silhouette-matte.json.
+
+
+### 2026-11-30 — odbiór oryginałów Opole i Kielce
+
+PR intake #9/#10: oba oryginalne mastery RGB 1672×941 obejrzane z poprzednio zaakceptowanych ZIP; SHA-256, rozmiary, Git blob identity oraz pełne readback receipts Termux zgodne; 4/4 przypięte REF/camera bez zmian. Zakres każdego PR tylko cztery pliki kandydata, bez runtime. Oryginały zachowane na main jako kandydaci do naprawy. ACCEPT_FOR_REPAIR / REWORK / QUEUED; geometria nadal wymaga korekt. Niezależny pełny odczyt binarny z main pozostaje warunkiem produkcyjnego DONE. WAITING_UPLOAD 1/4 (Radom); 62 DONE / 36 REWORK / 1 REVIEW / 511 TODO, BASE i QA 0/49; bez nowych generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-opole-kielce.json.
+
+
+### 2026-11-30 — odbiór oryginału Radom
+
+PR intake #11: dokładny oryginał RGB 1672×941, 2220016 B, SHA-256 z lokalnego ZIP zgodne z receipt Termux i identycznym Git blobem w rewizji receipt i PR. Obejrzano oryginał oraz miniaturę PR, ponownie porównano fotografię Voytek S i kadr z 2021 r. REF/camera bez zmian w trzech rewizjach; tylko cztery pliki kandydata, bez runtime. ACCEPT_FOR_REPAIR / REWORK / QUEUED; zachowano oryginał i wcześniejszy pilot maski. Korekta artystyczna wieży, herbu, prawej attyki i nasadzeń pozostaje. Niezależny pełny odczyt binarny z main wymagany przed DONE. WAITING_UPLOAD 0/4, 62 DONE / 36 REWORK / 1 REVIEW / 511 TODO, BASE i QA 0/49. Bez nowych generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-radom.json.
+
+
+## 30.11.2026 — Częstochowa: pierwszy master
+Czestochowa-jasna-gora:BASE — jeden rzeczywisty RGB PNG 1672×941, ACCEPT_FOR_REPAIR / REWORK / QUEUED; rozpoznawalna Brama Lubomirskich, wieża i przedpole, brak wady krytycznej. Korekta położenia wieży, górnego marginesu, detalu bramy i nasadzeń; nie zamrożono kamery. ZIP DriveDeck-20261130T1700Z-czestochowa.zip i pełny odczyt oryginału PASS. 62 DONE / 37 REWORK / 1 REVIEW / 510 TODO, 0 BASE DONE, 1/4 aktywne przekazania, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/czestochowa-first-master.json.
+
+
+## 30.11.2026 — Częstochowa: odbiór intake #12
+Czestochowa-jasna-gora:BASE — oryginał RGB 1672×941, 2 240 910 B, SHA-256 i Git blob z lokalnego ZIP zgodne z PR i natywnym receipt Termux. REF/camera bez zmian; tylko 4 pliki kandydata. Obejrzano oryginał i miniaturę oraz porównano rzeczywiste kadry bramy. ACCEPT_FOR_REPAIR / REWORK / QUEUED; poprawić miecz, mozaikę, położenie wieży, górny margines i prawy punkt nasadzenia. Pełny odczyt binarny z main i produkcyjny QA nadal wymagane. 62 DONE / 37 REWORK / 1 REVIEW / 510 TODO, BASE i QA 0/49, aktywne przekazania 0/4. Brak nowych generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-czestochowa.json.
+
+
+## 30.11.2026 — Częstochowa: pilot prześwitów i ogrodzenia
+Czestochowa-jasna-gora:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał RGB 1672×941 (SHA-256 bf5db20f…; lokalna tożsamość blob zgodna z intake). V2 maski ograniczył silną magentę w widocznych pikselach z 187 do 23 względem v1, zachował 687909 chronionych pikseli i 11928 częściowo przezroczystych; 5/5 plików powtarzalnych. Obejrzano krzyż, miecz, prześwity wieży, łuk i ogrodzenie oraz kompozyty z jasnym i ciemnym tłem. Pozostały lokalne różowe/zielone obwódki i poprawki artystyczne. Oryginał zachowany, wyłącznie fixture, bez BASE DONE i bez runtime. 62/610 DONE, 0/49 BASE, 0/49 QA, 0/4 aktywnych handoffów. Raport: docs/wallpapers/audit/2026-11-30/czestochowa-ironwork-matte.json.

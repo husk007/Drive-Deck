@@ -1,5 +1,9 @@
 # AA Launcher / DriveDeck
 
+**Transport grafik 29.11.2026:** [lokalny agent Termux](docs/wallpapers/LOCAL-HANDOFF.md). Pobieraj tylko pozytywnie ocenione oryginały do Download/DriveDeck. Bez rclone i lokalnego Git. Agent weryfikuje i publikuje kandydatów na osobnej gałęzi; odbiór jakościowy autonomiczny.
+
+**Produkcja 29.11.2026:** [autonomiczny odbiór i Termux handoff](docs/wallpapers/TERMUX-HANDOFF.md), [importer](scripts/wallpapers/DriveDeck-Termux-intake.py), [rejestr](docs/wallpapers/HANDOFF.json). Telefon: $HOME/repos/DriveDeck, globalny Python/Pillow/gh, bez lokalnego Git. Właściciel nie musi zatwierdzać pojedynczych grafik; koordynator rozstrzyga jakość. Pełny odbiór materiałów odrębny od eksperymentalnego runtime WebP.
+
 Prywatny projekt eksperymentalnego pulpitu samochodowego na Androida dla testów z Android Auto w Toyocie Corolli E210 (2019).
 
 ## Uruchom i przetestuj

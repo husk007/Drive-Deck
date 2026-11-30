@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261129T2000Z-rzeszow-edge-matte",
+  "source_commit": "8bbf0b3a3741b3dd18deee5b261d007c9ce92e5b",
+  "lease_commit": "88b22ea238cd129d02b6cd82cd88934a660f01eb",
+  "scene_id": "rzeszow-ratusz",
+  "task_id": "rzeszow-ratusz:BASE",
+  "handoff_id": "rzeszow-ratusz-20261129T1400Z-recovery",
+  "source_candidate": "rzeszow-ratusz-20261129T1400Z-recovery-original",
+  "source_sha256": "13003ed8cebc4f227d14e88a739579688c144347ba3e33edf65be059f0264a98",
+  "source_bytes": 2199922,
+  "native_canvas": [
+    1672,
+    941
+  ],
+  "source_mode": "RGB",
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:Ratusz_i_Rynek_w_Rzeszowie.jpg",
+    "author": "Agawa288",
+    "date": "2023-09-26",
+    "license": "CC BY-SA 4.0",
+    "observed_preview": "960x640",
+    "review": "Actually viewed photograph and original candidate. Recognizable cream historic hall, gable, red niches, clock, balcony, arcades, double-headed fixed lamp, planting guard and paved market. Source has oversized dome vs square tower, tighter plaza; no water. No photo pixels reused; no geometry change."
+  },
+  "method": "Measured deep chroma key median [252,2,251], narrow 2.25px inside/3.25px outside edge support, nearest low-chroma foreground prior, partial coverage estimated by chroma mixture, regularized inverse and residual despill. Existing six glass polygons protected and prior correction applied. No generated art, no resampling.",
+  "comparison": "Comparator reconstructed from prior reported threshold/nearest-color approach on exact RGB original with same glass correction; it is not the historical PNG or hash. Same measured edge support and background for both; source-key RGB residual is not ground-truth alpha.",
+  "key_rgb": [
+    252,
+    2,
+    251
+  ],
+  "prior_alpha": {
+    "transparent": 716344,
+    "partial": 6551,
+    "opaque": 850457
+  },
+  "candidate_alpha": {
+    "transparent": 710911,
+    "partial": 11131,
+    "opaque": 851310
+  },
+  "glass_protected_pixels": 3059,
+  "glass_color_corrected_pixels": 1459,
+  "adjusted_edge_pixels": 11131,
+  "recovered_partial_from_prior_zero": 5433,
+  "edge_support_pixels": 28479,
+  "comparison_support_pixels": 21885,
+  "prior_residual_magenta_gt25": 368,
+  "candidate_residual_magenta_gt25": 75,
+  "prior_key_reconstruction_mae": 14.832000732421875,
+  "candidate_key_reconstruction_mae": 2.3340187072753906,
+  "unchanged_opaque_interior": 837497,
+  "visual_check": "Inspected source, actual reference, full day/dark composites and native crop sheet (lantern, eagle and gable). Fewer conspicuous purple edge dots, finer partial silhouette; no visible major geometry or foreground regression. Some colored metalwork, magenta spots on distant roof and exaggerated gold highlights remain; dark background is diagnostic, not night lighting. Prefer local edge candidate for repair, not finished BASE.",
+  "technical_checks": {
+    "local_png_decoded": 5,
+    "crc_scanline_non_idat_rgba_identical": 5,
+    "idat_dry_run": "Equivalent core checks of pinned optimizer, not full checkout or actual production audit. Dry-run only; candidate already optimized, L diagnostic mask could save 40 bytes. All recorded hashes correspond to original final local outputs, not dry-run bytes.",
+    "alpha_mask": "L channel data, not RGBA production layer",
+    "full_audit_assets": "NOT_RUN: required production files and full checkout absent; no production output claimed.",
+    "environment": "Python 3.13.5, numpy 2.3.5, scipy 1.17.0, Pillow 12.3.0, zlib 1.3.1"
+  },
+  "outputs": {
+    "baseline.png": {
+      "bytes": 1717132,
+      "sha256": "4665c885327ff829af65e6ee48fdc538607bf53e185b4938ce31efd95a184311",
+      "persistence": "local candidate only; not a new handoff or runtime asset"
+    },
+    "edge-matte-candidate.png": {
+      "bytes": 1742912,
+      "sha256": "b3c8b0675ff149479fe82d5822617ae0f3d07dec782a5a709f197843c2630a53",
+      "persistence": "local candidate only; not a new handoff or runtime asset"
+    },
+    "edge-comparison.jpg": {
+      "bytes": 272418,
+      "sha256": "a189309bee9540dfd6ff1c69f22a5543497e901a34cb46d6dcc84904782e7a8d",
+      "conversation_file_id": "file_0000000008088212bca8e2ec7e5f01d6",
+      "persistence": "local candidate only; not a new handoff or runtime asset"
+    },
+    "sky-alpha-candidate.png": {
+      "bytes": 27033,
+      "sha256": "83d3df37ad4a88d04c30160a4b48f5e2c4d6508cd38b7b0c09779a6bc9ae0822",
+      "persistence": "local candidate only; not a new handoff or runtime asset"
+    },
+    "dark-composite.png": {
+      "bytes": 1526936,
+      "sha256": "0fd7086a966bd10ecc174f13b02005cfd711dbd450edbba9695b2854d51d9673",
+      "conversation_file_id": "file_0000000075c0821282867954582ed0d1",
+      "persistence": "local candidate only; not a new handoff or runtime asset"
+    },
+    "day-composite.png": {
+      "bytes": 1529932,
+      "sha256": "9cccf1ed49e1f6ee6e4cc81d9ac19f359774159186a07a8db6a32aef6d515a5a",
+      "conversation_file_id": "file_00000000faf481f79f338aa51a54fc9b",
+      "persistence": "local candidate only; not a new handoff or runtime asset"
+    }
+  },
+  "script": {
+    "path": "scripts/wallpapers/repair_rzeszow_edge_matte.py",
+    "bytes": 8078,
+    "sha256": "8703200fdf4a262aafd374b8e9b700f1952c74c7f18f0a573d47a9f5a25e5d2e",
+    "git_blob": "db38a9a29e15af1ae927c7189e055923d0c96253",
+    "readback_expected": "Exact script blob and full UTF-8 readback; full binary derivatives local."
+  },
+  "hiellego": "Priority preflight: base_reference.png fetch returned empty content, fetch_blob UnicodeDecodeError, Git data JSON fetch rejected non-UTF-8; actual native master cannot be inspected/repaired here. No historical report substituted for image.",
+  "disposition": "PASS_CANDIDATE_EDGE_MATTE_IMPROVEMENT_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "full_source_remote_binary_verified": false,
+  "new_generations": 0,
+  "rejected_new": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "open_intake_prs_at_start": 0,
+  "active_handoffs": 4,
+  "previous_zip_crc_and_manifest_hashes_verified": true,
+  "next": "After actual verified receipt of exact original, use source-pinned unmix script as preferred technical edge candidate; perform targeted artistic correction of square lantern tower/finial, framing and real planting/equipment before camera freeze, then re-trace affected alpha and glass. Residual colored metalwork and distant roof spots require local review. Do not repeat threshold-vs-unmix test absent changed geometry or method. No new handoff while 4 slots occupied.",
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 32,
+    "TODO": 515,
+    "REVIEW": 1
+  },
+  "lease_released": true
+}

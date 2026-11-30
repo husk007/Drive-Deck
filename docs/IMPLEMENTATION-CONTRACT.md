@@ -1,5 +1,7 @@
 # DriveDeck — kontrakty wykonawcze, integracje i plan testów
 
+**Aktualizacja 29.11.2026:** istniejący schema 1 WebP (SceneArtRepository, WallpaperEngine/Painter) nie jest docelowym render_manifest. Packer wymaga 1672×941; zachowujemy natywny master i udokumentowany wspólny transform, bez niezależnego rozciągania warstw. [TERMUX-HANDOFF](wallpapers/TERMUX-HANDOFF.md): import BASE przez gh REST bez lokalnego Git na telefonie. Koordynator autonomicznie przyjmuje/odrzuca i nadaje DONE po pełnym QA, bez akceptacji użytkownika. Receipt nie zastępuje kontroli wizualnej, kompozytu ani animacji.
+
 Wersja 1.0, 28.11.2026. Uzupełnienie [PRODUCT-SPEC](PRODUCT-SPEC.md), stan odniesienia 8a1a67a0e1e42debce61812a1071e943dbac1ce0. To szczegółowy plan realizacji i odbioru, nie dokumentacja działających nowych API. Nazwy nowych modułów, struktury i proponowane progi należy potwierdzić w kodzie i pomiarach. Wszystkie prace APK są odrębne od 610 zadań materiałów.
 
 ## 1. Architektura i odpowiedzialności

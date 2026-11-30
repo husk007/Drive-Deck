@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261129T1400Z-recovery",
+  "source_commit": "9349ca2e25ca2cb70e756b6037ada7447a674e2e",
+  "lease_commit": "96051587f8dede2c8c5b68d96a14fbc2e7d132b5",
+  "policy": "2026-11-29-iterative-qa-v3",
+  "date": "2026-11-29",
+  "open_intake_prs_at_start": 0,
+  "source_bytes_match_prior_candidate_records": true,
+  "reference_inspection": "Previously pinned reference/camera metadata read; fresh images of actual landmarks visually compared (Bydgoszcz alternative frontal view and Rzeszow pinned ArrivalGuides view). No reference pixels copied.",
+  "source_artifacts": [
+    {
+      "scene": "bydgoszcz-spichrze",
+      "old": "bydgoszcz-spichrze-20261129T1000Z-v1",
+      "file_id": "file_00000000973481f78d38755e7137be73",
+      "generation_id": "25e87f6b-6baa-45e2-b9bf-ae9e94abd871",
+      "source_name": "bydgoszcz_granaries_along_the_brda.png",
+      "sha": "31f1e1c76755cf3e88d0ed82c7ba5b07dca38cf289a14ca3c122c8f7d6d9e2e2",
+      "bytes": 2438024,
+      "mode": "RGBA",
+      "before": {
+        "transparent": 566287,
+        "partial": 1006873,
+        "opaque": 192
+      },
+      "after": {
+        "transparent": 566287,
+        "partial": 27878,
+        "opaque": 979187
+      },
+      "method": "Restore opacity 255 only where original alpha >=225 and distance from uncertain pixel >3 px; nearest solid RGB for strongly red outer fringe only; clear RGB at alpha=0. 978995 newly opaque pixels, 1377 edge pixels corrected, solid interior RGB unchanged.",
+      "fixed_sha": "f5ea95d6e3073bbd5fe801fda166d113d196fec4534502181689ce65ee929be7",
+      "fixed_bytes": 2203449,
+      "preview_sha": "9b09bc723fd7c2da968ddab3ade14ba91d0c7412acbc251d7ecdc03ef6d5463d",
+      "preview_bytes": 417044,
+      "preview_file_id": "file_00000000a378821295140cb101b684f6",
+      "observed_reference": "https://motowhizzer.com/gallery/place/image_5b069b34234de.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Spichrze-Brda_edit.png",
+      "decision": "Three distinct recognizable timbered granaries, middle tallest, river and fixed quay; alternative frontal/oblique composition is a useful original starting point, not exact camera reproduction. Right granary should have its distinctive curved gable rather than straight triangular roof; correct locally, then assess waterfront/left skyline, remove baked seasonal foliage and prepare independent water/reflection. Small differences in windows and crop tolerable. Alpha and red spill demonstrably repairable. Not production BASE.",
+      "next": "Receive original via Termux, verify receipt and full bytes, reproduce localized alpha/despill correction, edit right granary's curved gable and separate trees/river; re-inspect before camera freeze.",
+      "width": 1672,
+      "height": 941,
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "local_png_verified": true,
+      "local_preview_inspected": true,
+      "local_preview_layout": "left before/right after, upper light solid background/lower dark solid background; not production day/night render",
+      "remote_binary_verified": false
+    },
+    {
+      "scene": "rzeszow-ratusz",
+      "old": "rzeszow-ratusz-20261129T1200Z-v1",
+      "file_id": "file_000000005f8481f7a6269055bb9b8358",
+      "generation_id": "9c2e2fb8-a37e-4fe7-8596-74d3df5f9102",
+      "source_name": "magenta_sky_rzeszów_town_square.png",
+      "sha": "13003ed8cebc4f227d14e88a739579688c144347ba3e33edf65be059f0264a98",
+      "bytes": 2199922,
+      "mode": "RGB",
+      "before": {
+        "transparent": 0,
+        "partial": 0,
+        "opaque": 1573352
+      },
+      "after": {
+        "transparent": 716194,
+        "partial": 5641,
+        "opaque": 851517
+      },
+      "method": "Select chroma min(R,B)-G>120 and min(R,B)>155. Retain sky-connected components and small key holes (<5000 px, y<700, chroma>165); 715269 sky pixels, 925 key holes. 2px adjacent band alpha=clip(255-1.3*excess,1,254) and nearest solid foreground RGB (5641 pixels), clear RGB at alpha=0. Solid RGB unchanged.",
+      "fixed_sha": "867f2e103af5e0d8718e4d26cb9e2255fe7af6680ef4613666b721d7bfa00950",
+      "fixed_bytes": 1718171,
+      "preview_sha": "a30fd1f2dad21aa2f578f646f998b6919e469b65bd165a138bee013971660ec5",
+      "preview_bytes": 362369,
+      "preview_file_id": "file_00000000d78081f78c418a4233d32daa",
+      "observed_reference": "https://image.arrivalguides.com/1230x800/06/f19693e2a96a351951bb7ee0789af646.jpg",
+      "source_page": "https://www.arrivalguides.com/en/Travelguide/RZESZOW/doandsee/city-hall-120777",
+      "decision": "Recognizable cream historic hall, scroll-edged gable, central clock, red niches, round windows, arcade/balcony, eagle and side wing. Tighter framing and smaller plaza tolerated as working alternative; correct the square flat-topped lantern instead of generated dome, increase top margin if needed, verify lamp/planting and side windows. Key is removable without changing solid interior. No baked sky in local repair. Not production BASE.",
+      "next": "Receive original via Termux, verify receipt/full bytes, reproduce chroma repair, locally correct lantern and top margin and inventory ground/planting, then freeze only approved geometry.",
+      "width": 1672,
+      "height": 941,
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "local_png_verified": true,
+      "local_preview_inspected": true,
+      "local_preview_layout": "left before/right after, upper light solid background/lower dark solid background; not production day/night render",
+      "remote_binary_verified": false
+    }
+  ],
+  "zip": {
+    "name": "DriveDeck-20261129T1400Z-recovery.zip",
+    "bytes": 4482206,
+    "sha256": "f68b9019e228b5f8178f73cf5c27032e08ce0abec5a464560efdcdc4340ac1ca",
+    "entries": 3,
+    "verified": true,
+    "delivery": "conversation sandbox attachment; contains exact original bytes, not local derivatives"
+  },
+  "local_repairs": 2,
+  "new_generations": 0,
+  "rejected_new": 0,
+  "accepted_for_repair": 2,
+  "full_base_done": 0,
+  "scene_qa_done": 0,
+  "shared_done": 0,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 30,
+    "TODO": 517,
+    "REVIEW": 1
+  },
+  "lease_released": true,
+  "limitations": "No new image generation because original bytes from earlier runs recovered and useful under revised policy; no full layered output, runtime, native Git transfer, remote original readback or verified receipt. Hiellego full native master not available as local bytes in this run; no attempt to overwrite or regenerate. No Drive transfer."
+}

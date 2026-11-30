@@ -20,7 +20,7 @@ Każdy wpis ma własny reference.json i camera.json; przed rozpoczęciem grafiki
 | gdynia-dar-pomorza | Gdynia | Dar Pomorza przy Nabrzeżu Pomorskim, trzy maszty i zwinięte żagle | DONE | REWORK | tak |
 | szczecin-waly-chrobrego | Szczecin | Centralna część Wałów Chrobrego z tarasami i gmachem muzeum | DONE | REWORK | tak |
 | bydgoszcz-spichrze | Bydgoszcz | Trzy spichrze przy Grodzkiej oglądane przez Brdę | DONE | TODO | nie: własna strefa, krajobraz wektorowy |
-| torun-ratusz | Toruń | Ratusz Staromiejski z ceglaną wieżą o płaskim zwieńczeniu | DONE | TODO | nie: własna strefa, krajobraz wektorowy |
+| torun-ratusz | Toruń | Ratusz Staromiejski z ceglaną wieżą o płaskim zwieńczeniu | DONE | REWORK | nie: własna strefa, krajobraz wektorowy |
 | lublin-brama-krakowska | Lublin | Brama Krakowska oglądana od placu Łokietka | DONE | TODO | nie: własna strefa, krajobraz wektorowy |
 | rzeszow-ratusz | Rzeszów | Ratusz od strony rynku, ozdobne szczyty i wieżyczki | DONE | TODO | nie: własna strefa, krajobraz wektorowy |
 | bialystok-palac-branickich | Białystok | Pałac Branickich od francuskiego ogrodu | DONE | TODO | nie: własna strefa, krajobraz wektorowy |
@@ -92,3 +92,5 @@ Dokładne źródła i prawa: [REFERENCES](REFERENCES.md) i pliki scen. Dokładne
 ## Otwarte wejścia po zmianie planu
 
 REF 49/49. BASE: 31 TODO, 18 REWORK. Shared: 13 DONE, 7 REWORK, PREVIEW REVIEW, QA TODO. Wśród BASE TODO pierwsze według queue_order są bydgoszcz-spichrze:BASE, torun-ratusz:BASE, lublin-brama-krakowska:BASE, rzeszow-ratusz:BASE. To kolejność planistyczna, nie deklaracja działającego generatora, pełnego transportu lub wykonania. REWORK Hiellego i pozostałe poprawki wznawiamy tylko po nowym konkretnym wejściu. [Środowisko wykonawcze](EXECUTION-ENVIRONMENT.md).
+
+Aktualizacja 2026-11-28: torun-ratusz:BASE REWORK (zewnętrzny Gamma pilot; bez odbioru). 19 BASE REWORK, 30 BASE TODO, 0 BASE DONE. [Raport](audit/2026-11-28/torun-gamma-intake-review.json).

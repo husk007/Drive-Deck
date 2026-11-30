@@ -1,5 +1,17 @@
 # Środowisko wykonawcze fabryki tapet — rozdzielenie odpowiedzialności
 
+## 29.11.2026 — podstawowy transport: ręczne pobranie + lokalny agent
+
+Decyzja właściciela: po BLOCKED_FILE_REFERENCE dla wygenerowanych grafik Google Drive nie jest wymogiem produkcji. Nie ponawiaj tego samego nieudanego uploadu i nie obchodź ograniczenia. Użytkownik pobiera wyłącznie pozytywnie ocenione, faktycznie dostępne oryginały (najlepiej jeden ZIP na 1–4 mastery) i zapisuje je w /storage/emulated/0/Download/DriveDeck/. Agent DriveDeck-Agent-local.py monitoruje tylko ten folder, weryfikuje pozytywny wpis WAITING_UPLOAD z HANDOFF.json, pełne bajty i pochodzenie, zachowuje oryginał w $HOME/repos/DriveDeck/_lokalne/inbox/, uruchamia przypięty importer gh REST, otwiera draft PR i weryfikuje ponowny pełny odczyt. Nie potrzebuje rclone ani lokalnego Git. Użytkownik nie wykonuje ręcznej oceny, podziału, wysyłki ani akceptacji QA. Google Drive może nadal służyć do raportów, ale nie wymagać jego konfiguracji.
+
+Format paczki, obowiązkowe pola rejestru, tryb pojedynczego obrazu i warunki odbioru opisuje [LOCAL-HANDOFF.md](LOCAL-HANDOFF.md). Jeżeli narzędzie nie udostępnia oryginału do pobrania, nie twórz fikcyjnych linków/ZIP ani WAITING_UPLOAD. Jeśli oryginał dostępny, ale nie da się utworzyć ZIP, podaj faktyczny plik obrazu i dokładną unikalną nazwę z rejestru; użytkownik zapisuje go bez konwersji. Oceniaj sam, nie wysyłaj odrzuconych plików. Nie blokuj produkcji innych gotowych BASE. Maks. 4 aktywne przekazania. Gdy limit zajęty, najpierw obsłuż nowe PR/QA, bez duplikatów. Nie dodawaj nowego zadania do 610.
+
+Stan wejściowy 15f7ce90aedba4946b133010bf74758e33cdf152: 62 DONE / 29 REWORK / 1 REVIEW / 518 TODO; BASE 0/49, QA 0/49, shared 13/22. Formalnie gotowe: 56; Bydgoszcz pozostaje REWORK po odrzuceniu 4 generacji. Brak nowego odbioru graficznego w aktualizacji. Agent lokalnie sprawdzony: 19 testów PASS, w tym rzeczywisty historyczny odrzucony PNG wyłącznie jako fixture i symulowana publikacja/readback. Pierwszy rzeczywisty upload z telefonu pozostaje do weryfikacji. Nie zmieniaj kluczy, dev, Shizuku, workflow, runtime ani zakresu aplikacji.
+
+W przypadku sprzeczności z wcześniejszymi opisami Google Drive/rclone lub ręcznego uruchamiania importera obowiązuje powyższa ścieżka lokalna. Pozostałe historyczne zasady QA i publikacji zachowano.
+
+**Aktualizacja 29.11.2026:** nowa ścieżka importu Termux i autonomiczna ocena. Poniższe historyczne liczby opisują poprzedni przebieg; aktualny stan w BACKLOG i ROADMAP.
+
 Aktualizacja 28.11.2026. Właściciel publikacji: jeden koordynator harmonogramu na main. Zakres 610 rekordów bez zmian. Ten dokument nie ustanawia nowych etapów odbioru i nie dodaje zewnętrznych usług płatnych.
 
 ## Diagnoza potwierdzona
@@ -25,25 +37,17 @@ Z podanymi wyłącznie rzeczywiście potwierdzonymi możliwościami, np. --capab
 
 Wybieraj między torami, najpierw użyteczny niezależny pakiet, następnie queue_order wśród faktycznie wykonalnych zadań. Nieznane możliwości = brak potwierdzenia, nie automatyczny sukces. Przy gotowych wejściach 2–4 sceny lub konkretny pilot; po trzech powrotach bez zmiany warunku blokada pozostaje w kwarantannie. Zależności DONE/N_A i pełna ocena pozostają. Jeżeli nie ma żadnego możliwego działania, po sprawdzeniu nie zmieniaj BACKLOG ani RUNS dla samego heartbeat, nie publikuj powtarzającego się raportu. Zgłoś tylko nową przyczynę, odzyskany dostęp albo realny wynik. Nie wyłączaj harmonogramu z powodu przejściowego problemu.
 
-## Ścieżka natywna — autoryzowany komputer / Termux
+## Ścieżka natywna — Termux bez lokalnego Git
 
-Preferowane niezależne środowisko: Linux z Git, Python 3, Pillow i GitHub CLI, pełny dostęp do repozytorium i archiwów. Na telefonie Termux może być stanowiskiem eksportu, ale nie generatorem artystycznym. Warunki: sieć, miejsce na dysku, właściciel zalogowany do GitHub. Nie umieszczaj tokenów w plikach/raportach i nie wysyłaj ich do czatu. Jeżeli środowisko wymaga logowania, zrób to samodzielnie na urządzeniu zgodnie z oficjalnym procesem. Przykład przygotowania, nie potwierdzenie wykonania:
-```sh
-pkg update
-pkg install git gh python python-pillow
-gh auth status -h github.com
-# Gdy nie zalogowano: gh auth login (interaktywnie, przez wlasciciela)
-gh repo clone husk007/AA-launcher-
-cd AA-launcher-
-git switch main
-git pull --ff-only
-git rev-parse HEAD
-python3 scripts/wallpapers/select_work.py --root .
-python3 scripts/wallpapers/audit_assets.py --root . --output /tmp/wallpaper-audit.json
-```
-W Termux ścieżka /tmp może nie istnieć; w takim razie użyć "$TMPDIR/wallpaper-audit.json". Pełny odczyt/zapis i porównanie hashów wymagają rzeczywistych plików, nie samej instalacji. Używać wyłącznie zakresu dostępu nadanego przez właściciela. W osobnym terminalu roboczym i bez aktywnego innego publikującego zachować snapshot HEAD i sprawdzić wszystkie źródła. Nie wykonywać force push. Dla istniejącego odzyskanego QA jest gotowy skrypt scripts/wallpapers/termux_native_weather_qa.py, który wymaga git/gh/Pillow, klonuje main do katalogu roboczego, uruchamia build_recovered_weather_qa.py, waliduje 10 kompozytów/arkusz/raport, tworzy oddzielną gałąź i PR jako **fixture** i ponownie odczytuje bajty. Nie aktualizuje statusów produkcji. Nie uruchamiać go ponownie na identycznych plikach jeśli gałąź lub dowód istnieją; koordynator weryfikuje PR przed ewentualnym włączeniem. Ścieżka PR stanowi jawny handoff, wyłącznie koordynator publikuje kanoniczne main. Nie uruchomiono tej procedury w tym przebiegu.
+## Obowiązująca decyzja 29.11.2026: autonomiczna ocena i handoff
 
-Można użyć autoryzowanego GitHub Actions runnera, ale dopiero po potwierdzonym wykonaniu kroków i czytelnych logach/artefaktach. Stary recovered-weather-native-qa nie będzie automatycznie ponawiany. Dla handoff ZIP pobierz pełne bajty przez dozwolone narzędzie, sprawdź SHA-256, manifest, bezpieczne ścieżki, PNG i archiwum, a nie sam digest z metadanych Release. Nie przenoś kandydatów do runtime.
+Stosuj [TERMUX-HANDOFF.md](TERMUX-HANDOFF.md), [HANDOFF.json](HANDOFF.json). Reguły tego uzupełnienia mają pierwszeństwo przed historycznymi instrukcjami transportu/oczekiwania na akceptację. Koordynator podejmuje decyzję sam po porównaniu realnej grafiki z referencją, stylem i kontraktem. **Nie proś właściciela o zgodę na zwykłą ocenę, wybór kandydata, odrzucenie lub DONE po spełnieniu QA.** REVIEW nie jest stanem oczekiwania na użytkownika. Przyjmij dobry master do następnej pracy (to jeszcze nie BASE DONE), odrzuć wadliwy i zapisz konkretną wadę oraz warunek poprawy, albo oznacz brak niezbędnego dowodu. Gdy komplet wymaganych wyjść i wszystkie kryteria spełnione, od razu DONE. Nie usuwaj historycznych plików i dowodów; odrzucone wyłącz z nowych paczek. Nie promuj istniejących eksperymentalnych WebP do produkcyjnego DONE tylko dlatego, że są w APK. Priorytet: rozpatrz nowe/oczekujące kandydatury z dostępnym dowodem, następnie nowa artystyczna praca. Nie zatrzymuj całego katalogu przez odrzucenie jednej sceny.
+
+Tryb A: pełny transport i kompozytor dostępne — zwykły odbiór z pełnymi bajtami. Tryb B: DNS/transport niedostępny, ale generator zwraca rzeczywisty master możliwy do ręcznego przekazania — można go wykonać jako kandydat przed pełnym eksportem, bez zmiany definicji DONE. Oceniaj od razu to, co rzeczywiście widzisz; wyślij do importu tylko materiał uznany za wartościowy. Brak pliku/generatora nie jest wynikiem. Limit 4 aktywnych przekazań, oddzielny rejestr, odzyskanie dzierżawy, brak duplikatów. Termux bez lokalnego Git; projekt $HOME/repos/DriveDeck, globalny Python/Pillow/gh, _lokalne na pliki i logi, bezwzględne ścieżki, dev porzadek DriveDeck. Użytkownik może być potrzebny do zapisania pliku lub logowania, nie do QA. Nie zmieniaj dev, sekretów, kluczy, Shizuku, workflow ani innych projektów.
+
+
+
+Aktualny importer BASE: [DriveDeck-Termux-intake.py](../../scripts/wallpapers/DriveDeck-Termux-intake.py). Probe weryfikuje pełny odczyt historycznego pliku; nie dowodzi zapisu. Upload rzeczywistego mastera przez gh REST tworzy osobny kandydat, draft PR i receipt z odczytu pełnych bajtów. Wszelkie decyzje o jakości podejmuje koordynator, nie importer i nie właściciel. Autoryzowany Linux/runner z pełnym checkoutem nadal możliwy poza telefonem, jeśli potwierdzono działanie. Starych wrapperów wymagających git clone nie uruchamiać na telefonie. Instrukcja i ograniczenia: TERMUX-HANDOFF.
 
 ## Kryteria i dowody
 
