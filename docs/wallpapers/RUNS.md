@@ -1030,3 +1030,7 @@ Czestochowa-jasna-gora:BASE — jeden rzeczywisty RGB PNG 1672×941, ACCEPT_FOR_
 
 ## 30.11.2026 — Częstochowa: odbiór intake #12
 Czestochowa-jasna-gora:BASE — oryginał RGB 1672×941, 2 240 910 B, SHA-256 i Git blob z lokalnego ZIP zgodne z PR i natywnym receipt Termux. REF/camera bez zmian; tylko 4 pliki kandydata. Obejrzano oryginał i miniaturę oraz porównano rzeczywiste kadry bramy. ACCEPT_FOR_REPAIR / REWORK / QUEUED; poprawić miecz, mozaikę, położenie wieży, górny margines i prawy punkt nasadzenia. Pełny odczyt binarny z main i produkcyjny QA nadal wymagane. 62 DONE / 37 REWORK / 1 REVIEW / 510 TODO, BASE i QA 0/49, aktywne przekazania 0/4. Brak nowych generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-czestochowa.json.
+
+
+## 30.11.2026 — Częstochowa: pilot prześwitów i ogrodzenia
+Czestochowa-jasna-gora:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał RGB 1672×941 (SHA-256 bf5db20f…; lokalna tożsamość blob zgodna z intake). V2 maski ograniczył silną magentę w widocznych pikselach z 187 do 23 względem v1, zachował 687909 chronionych pikseli i 11928 częściowo przezroczystych; 5/5 plików powtarzalnych. Obejrzano krzyż, miecz, prześwity wieży, łuk i ogrodzenie oraz kompozyty z jasnym i ciemnym tłem. Pozostały lokalne różowe/zielone obwódki i poprawki artystyczne. Oryginał zachowany, wyłącznie fixture, bez BASE DONE i bez runtime. 62/610 DONE, 0/49 BASE, 0/49 QA, 0/4 aktywnych handoffów. Raport: docs/wallpapers/audit/2026-11-30/czestochowa-ironwork-matte.json.
