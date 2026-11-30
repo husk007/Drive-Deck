@@ -1,0 +1,108 @@
+{
+  "id": "radom-silhouette-matte-20261130T1404Z",
+  "kind": "candidate_sky_matte_fixture",
+  "source_task": "radom-ratusz:BASE",
+  "source_candidate": "radom-ratusz-20261130T1300Z-master-v1",
+  "source_sha256": "c38a8adce93a2df2631db6cf661fdac97cc82bf631ad3a36e71e8fb3aaa1cf6a",
+  "source_bytes": 2220016,
+  "source_dimensions": [
+    1672,
+    941
+  ],
+  "report": "docs/wallpapers/audit/2026-11-30/radom-silhouette-matte.json",
+  "script_path": "scripts/wallpapers/pilot_radom_matte.py",
+  "script_sha256": "107608793bfe7792f3476e70f3a6e84c88d65ea136d33d2973e36f8a86711617",
+  "script_git_blob": "bd4b5ec11ecf7549f67fc330bbd7a389b524fdec",
+  "script_bytes": 5228,
+  "decision": "PASS_LOCAL_SOURCE_SPECIFIC_MATTE_FIXTURE_ONLY",
+  "production_ready": false,
+  "qa_status": "FIXTURE_ONLY",
+  "metrics": {
+    "key_rgb": [
+      252,
+      2,
+      252
+    ],
+    "sky_connected_pixels": 631032,
+    "disconnected_eligible_pixels_protected": 6,
+    "transparent_pixels": 626403,
+    "partial_alpha_pixels": 4588,
+    "opaque_pixels": 942361,
+    "protected_pixels": 942320,
+    "protected_rgb_changes": 0,
+    "strong_visible_spill_hard": 2209,
+    "strong_visible_spill_soft": 0,
+    "local_chroma_repair_pixels": 23,
+    "partial_reconstruction_mae": 1.9254286289215088,
+    "partial_reconstruction_max": 134.58038330078125,
+    "v1_strong_visible_spill_soft": 239,
+    "v1_partial_reconstruction_mae": 0.10786548256874084
+  },
+  "local_outputs": [
+    {
+      "name": "sky-alpha-candidate.png",
+      "bytes": 10430,
+      "sha256": "e2831e2b909c55ffc1ed0b7fb6fc55f7ca02193f6a2ca47bf25a9ee053b7eab1"
+    },
+    {
+      "name": "foreground-candidate.png",
+      "bytes": 1831825,
+      "sha256": "535bc40a3e106e0b8caef2b9a085014b198ceba36075ec406d0e4b377c89eef5"
+    },
+    {
+      "name": "day-composite.png",
+      "bytes": 1627070,
+      "sha256": "78860b1dcdf1b3599e6c5d499e5149216fa20f4d0c6752584d178a535b2c8d68"
+    },
+    {
+      "name": "night-composite.png",
+      "bytes": 1626599,
+      "sha256": "d36133bca075a0eb93436d5cfc72bf24f5a56c17b87152795c25c9ea99c9ab16"
+    },
+    {
+      "name": "edge-comparison.jpg",
+      "bytes": 181053,
+      "sha256": "b4d4a92ea98f236d0647030230cd5ac32d95d3ef902e63af1f21fdfec39b89c0"
+    }
+  ],
+  "local_replay_byte_identical": 5,
+  "local_png_reopen_verified": true,
+  "local_alpha_exactly_matches_rgba": true,
+  "transparent_rgb_zero": true,
+  "remote_binary_verified": false,
+  "scope": "Local output only; script/report durable. No production audit claim, no production BASE export, no replacement of original or new handoff. PNG verify and replay done; audit_assets.py is for registered production outputs and does not accept this unregistered fixture.",
+  "run_id": "wallpapers-20261130T1404Z-radom-matte",
+  "preferred": "v2",
+  "lease_released": true,
+  "new_done": 0,
+  "new_generations": 0,
+  "active_handoffs": 3,
+  "input_head": "937d45f1291ef4ea01d8ca78aa7aa291c75d4980",
+  "lease_commit": "676fa7f605d9a6fd6c763db8572ba881193f3b9e",
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:Radom_-_City_Hall.JPG",
+    "author": "Voytek S",
+    "date": "2006-05-03",
+    "license": "CC BY-SA 2.5",
+    "viewed_this_run": true,
+    "alternate": "https://www.staedte-fotos.de/bild/polen~woiwodschaft-masowien-mazowiecki~radom/90410/radom-rathaus-am-rynek-platz-erbaut.html"
+  },
+  "source_zip": {
+    "name": "DriveDeck-20261130T1300Z-radom.zip",
+    "sha256": "624435bb4b2f59ce1e3839373debe7844e92a53b54b4d9b03829f7a571cadcdf",
+    "testzip_pass": true,
+    "original_equal": true
+  },
+  "visual_review": "Compared native crops and composited actual day/night pixels. V2 removes prominent magenta strokes on tower cap and facade parapet; minor green/dark edge tint remains. Recognizable architecture is preserved; actual tower and clock too wide, colored heraldic plaque, simplified parapet and planting beds need artistic work. No geometry change. No final production approval.",
+  "next_action": "Correct tower width/clock and heraldic relief, restore parapet rhythm and facade proportions where necessary; restore one planting site left of tower, one right, in documented front strip and extend foreground/context with coherent framing. Keep good architecture, entrance, balcony, neutral paving and original; re-register all layers, separate chroma sky, terrain, architecture and window lights. Confirm tree anchors before trunks/crowns. No water/lamp waiver without evidence; full final QA required.",
+  "active_prs": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "new_intake_prs": 0,
+  "notes": "Recovered former four undelivered masters are already REWORK/REPAIR_EXISTING, not TODO at current HEAD. Hiellego best original unavailable locally; prior hold remains. No unrelated generation. Full final source and layer readback remains required."
+}

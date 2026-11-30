@@ -463,3 +463,7 @@ Kielce: lokalny pilot na zweryfikowanym oryginale RGB z ZIP. Zidentyfikowano 15 
 
 ## 30.11.2026 — Radom: pierwszy master
 `radom-ratusz:BASE` — 1 oryginalny RGB PNG 1672×941, ACCEPT_FOR_REPAIR, DriveDeck-20261130T1300Z-radom.zip z manifestem, pełnym odczytem ZIP i SHA-256. Korekty: szerokość wieży i zegara, herb, rozmieszczenie nasadzeń, kadr placu. REWORK/QUEUED, 62/610 DONE, 36 REWORK, 1 REVIEW, 511 TODO, 0 BASE DONE, 3/4 aktywne przekazania. Lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/radom-first-master.json.
+
+
+## 30.11.2026 — Radom: miękka maska nieba
+`radom-ratusz:BASE` — zweryfikowany oryginał z istniejącego ZIP, 2 lokalne iteracje mattingu. Silne przebarwienia w mierzonym obszarze: 2209 (twarda maska) → 239 (v1) → 0 (v2); 4588 pikseli częściowej alfy, 942320 chronionych pikseli bez zmian. V2 preferowana wizualnie mimo większego błędu rekonstrukcji chroma na części krawędzi (MAE 1,925/255). 5/5 plików odtworzono bajt w bajt. Skrypt i raport, PNG robocze lokalnie. Oryginał nadal najlepszy master, wymaga korekty wieży/herbu/nasadzeń i kadru; ponowna rejestracja po korekcie. REWORK/QUEUED, 62 DONE / 36 REWORK / 1 REVIEW / 511 TODO, BASE i QA 0/49, WAITING_UPLOAD 3/4, bez nowych generacji, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/radom-silhouette-matte.json.
