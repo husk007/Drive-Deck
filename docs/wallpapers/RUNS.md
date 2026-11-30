@@ -988,3 +988,7 @@ PR #7 i #8: dwa mastery RGB 1672×941, lokalne SHA-256 i Git blob identity zgodn
 
 ## 30.11.2026 — Opole: pierwszy master, Hiellego: izolacja kontekstu
 Opole: rzeczywisty PNG RGB 1672×941, ACCEPT_FOR_REPAIR, 2 267 184 B, SHA-256 3e193d704a07a88942dccc73f5a5e2ce6b3842f150156744533acec81d0d908b. Własny ZIP z oryginałem i zweryfikowanym manifestem, WAITING_UPLOAD 1/4. Wymaga miejscowej korekty zegara i cylindrycznej kondygnacji wieży, zwieńczenia, marginesu i pomnika, nie gotowego BASE. Hiellego: próba edycji zwróciła ponownie ratusz zamiast ulicy; odrzucono wynik, zachowano najlepszy master, HOLD do niezależnego kontekstu edycji. 2 generacje, 1 przyjęta do naprawy, 1 odrzucona; 62/610 DONE, 0/49 BASE, 0/49 QA, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/opole-first-master-and-hiellego-context.json.
+
+
+## 30.11.2026 — Opole: pilot maski nieba i krawędzi wieży
+Opole: rzeczywisty master RGB z istniejącego ZIP zweryfikowany; miękka maska i korekta chroma z wyizolowaną 40-pikselową kieszenią. Silny spill w obszarze pomiaru 3852 → 0, 8497 pikseli częściowej alfy, 815421 chronionych pikseli RGB bez zmian. Pięć lokalnych wyników odtworzono bajt w bajt. Na main skrypt odtwarzający i raport; PNG pozostają lokalne. Geometria i zegar wymagają poprawy, BASE REWORK / QUEUED, pierwotny handoff WAITING_UPLOAD 1/4. Brak nowych PR intake i generacji. Pełny odczyt binarny dużych masterów z main nadal niedostępny przez złącze. 62/610 DONE, 0/49 BASE, 0/49 QA, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/opole-silhouette-matte.json.

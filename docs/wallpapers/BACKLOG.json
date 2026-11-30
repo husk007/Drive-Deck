@@ -97,25 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261130T0800Z-opole-silhouette-pilot",
-    "acquired_at": "2026-11-30T08:00:13Z",
-    "heartbeat_at": "2026-11-30T08:00:13Z",
-    "expires_at": "2026-11-30T08:50:13Z",
-    "source_commit": "aeacdb9a615650d63b119dc770ee3e2581e9dbb9",
-    "task_ids": [
-      "opole-ratusz:BASE"
-    ],
-    "mode": "local_candidate_fixture",
-    "purpose": "Source-pinned candidate pilot: sky segmentation with finial edge preservation, neutral sky composites; original unchanged, no new handoff, no camera freeze."
-  },
+  "active_run": null,
   "updated_on": "2026-11-30",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 33,
+    "REWORK": 34,
     "TODO": 513,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -13046,7 +13034,7 @@
       "id": "opole-ratusz:BASE",
       "scene_id": "opole-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "opole-ratusz:REF"
       ],
@@ -13061,29 +13049,19 @@
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
+        "2026-11-30: source-pinned Opole soft matte pilot, 3852 -> 0 strong spill pixels in measured region, 8497 fractional alpha, 815421 protected RGB unchanged; observed isolated 40-pixel pocket included. Five local outputs replay byte-identical; script and report only published. No new handoff, no BASE approval. docs/wallpapers/audit/2026-11-30/opole-silhouette-matte.json"
       ],
       "queue_order": 228,
       "attempts": 1,
       "updated_at": "2026-11-30T08:00:13Z",
-      "lease": {
-        "run_id": "wallpapers-20261130T0800Z-opole-silhouette-pilot",
-        "acquired_at": "2026-11-30T08:00:13Z",
-        "heartbeat_at": "2026-11-30T08:00:13Z",
-        "expires_at": "2026-11-30T08:50:13Z",
-        "source_commit": "aeacdb9a615650d63b119dc770ee3e2581e9dbb9",
-        "task_ids": [
-          "opole-ratusz:BASE"
-        ],
-        "mode": "local_candidate_fixture",
-        "purpose": "Source-pinned candidate pilot: sky segmentation with finial edge preservation, neutral sky composites; original unchanged, no new handoff, no camera freeze."
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "After intake restore the recognizable clock face(s) and the cylindrical clock tier above the square machicolated gallery; correct the upper octagonal/cylindrical tier and more slender spire, add generous clearance above spire by one common reframing/outpainting, adjust the raised end wing and main facade/cornice to the selected documented side, correct the horse direction, raised lance and rider/pedestal silhouette from municipal photo. Preserve good warm pale arcades, plaza and coherent neutral rendering. Small furniture/window differences tolerable. Re-register after art correction, isolate sky/architecture/ground, local lights; no tree/water N_A before evidence and normal QA.",
+        "next_action": "After original intake, correct clock/cylindrical tier, upper clearance, facade and statue geometry; re-register and regenerate the matte for the new source. Do not iterate this source-specific mask further without new evidence.",
         "best_version": "opole-ratusz-20261130T0700Z-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "accepted_for_repair": true,
@@ -13105,7 +13083,70 @@
           "production_ready": false,
           "progress": "First real catalog master accepted for repair; local package verified; transfer pending"
         },
-        "active_method": "Source-pinned candidate pilot: sky segmentation with finial edge preservation, neutral sky composites; original unchanged, no new handoff, no camera freeze."
+        "active_method": null,
+        "latest_technical_fixture": {
+          "id": "opole-silhouette-matte-20261130T0800Z",
+          "kind": "candidate_sky_matte_fixture",
+          "source_task": "opole-ratusz:BASE",
+          "source_candidate": "opole-ratusz-20261130T0700Z-master-v1",
+          "source_sha256": "3e193d704a07a88942dccc73f5a5e2ce6b3842f150156744533acec81d0d908b",
+          "source_bytes": 2267184,
+          "source_dimensions": [
+            1672,
+            941
+          ],
+          "report": "docs/wallpapers/audit/2026-11-30/opole-silhouette-matte.json",
+          "script_path": "scripts/wallpapers/pilot_opole_matte.py",
+          "script_sha256": "06640bb52d4e3c4483cadeae356a40e688b6b4509bf656e46b2d155f1152a414",
+          "script_git_blob": "381721eef50db121d1f8cd842137e0f69f16cd73",
+          "script_bytes": 4653,
+          "decision": "PASS_SOURCE_SPECIFIC_MATTE_FIXTURE_ONLY",
+          "production_ready": false,
+          "qa_status": "FIXTURE_ONLY",
+          "metrics": {
+            "transparent_pixels": 749434,
+            "partial_alpha_pixels": 8497,
+            "opaque_pixels": 815421,
+            "protected_rgb_changes": 0,
+            "disconnected_pocket_pixels": 40,
+            "strong_visible_spill_hard": 3852,
+            "strong_visible_spill_soft": 0,
+            "finial_crop_hard_visible_pixels": 2336,
+            "finial_crop_soft_visible_pixels": 2534,
+            "finial_crop_soft_partial_pixels": 504
+          },
+          "local_outputs": [
+            {
+              "name": "sky-alpha-candidate.png",
+              "bytes": 20574,
+              "sha256": "e338784a076706c3d8d4b2dda18951ff6ccea5a655249e72fa5590c8ccf6bd3a"
+            },
+            {
+              "name": "foreground-candidate.png",
+              "bytes": 1771698,
+              "sha256": "0a45e4409c38ac7d444d319feeed6ddee69180064a9b43f68667780183720d46"
+            },
+            {
+              "name": "day-composite.png",
+              "bytes": 1562453,
+              "sha256": "2f07310a0b410e3ecdcfe8a843803524d80ec5fa2346576dea6c3d237dfbbdd0"
+            },
+            {
+              "name": "night-composite.png",
+              "bytes": 1563029,
+              "sha256": "35a7c467abe4668daa1c8f89d3b4ee904448dd6108c7f6d73b61eb8b2b5e175e"
+            },
+            {
+              "name": "edge-comparison.jpg",
+              "bytes": 199103,
+              "sha256": "5c328af33c2617f28fbceed971dff90610d83587d50d80d65548244781db5907"
+            }
+          ],
+          "local_replay_byte_identical": 5,
+          "local_png_reopen_verified": true,
+          "remote_binary_verified": false,
+          "scope": "Local outputs are not uploaded to runtime or main. Reproducible script and report only. RGB original pending Termux import; no duplicate handoff."
+        }
       }
     },
     {
@@ -27037,5 +27078,68 @@
       8
     ],
     "new_intake_prs": 0
+  },
+  "last_opole_silhouette_matte": {
+    "id": "opole-silhouette-matte-20261130T0800Z",
+    "kind": "candidate_sky_matte_fixture",
+    "source_task": "opole-ratusz:BASE",
+    "source_candidate": "opole-ratusz-20261130T0700Z-master-v1",
+    "source_sha256": "3e193d704a07a88942dccc73f5a5e2ce6b3842f150156744533acec81d0d908b",
+    "source_bytes": 2267184,
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "report": "docs/wallpapers/audit/2026-11-30/opole-silhouette-matte.json",
+    "script_path": "scripts/wallpapers/pilot_opole_matte.py",
+    "script_sha256": "06640bb52d4e3c4483cadeae356a40e688b6b4509bf656e46b2d155f1152a414",
+    "script_git_blob": "381721eef50db121d1f8cd842137e0f69f16cd73",
+    "script_bytes": 4653,
+    "decision": "PASS_SOURCE_SPECIFIC_MATTE_FIXTURE_ONLY",
+    "production_ready": false,
+    "qa_status": "FIXTURE_ONLY",
+    "metrics": {
+      "transparent_pixels": 749434,
+      "partial_alpha_pixels": 8497,
+      "opaque_pixels": 815421,
+      "protected_rgb_changes": 0,
+      "disconnected_pocket_pixels": 40,
+      "strong_visible_spill_hard": 3852,
+      "strong_visible_spill_soft": 0,
+      "finial_crop_hard_visible_pixels": 2336,
+      "finial_crop_soft_visible_pixels": 2534,
+      "finial_crop_soft_partial_pixels": 504
+    },
+    "local_outputs": [
+      {
+        "name": "sky-alpha-candidate.png",
+        "bytes": 20574,
+        "sha256": "e338784a076706c3d8d4b2dda18951ff6ccea5a655249e72fa5590c8ccf6bd3a"
+      },
+      {
+        "name": "foreground-candidate.png",
+        "bytes": 1771698,
+        "sha256": "0a45e4409c38ac7d444d319feeed6ddee69180064a9b43f68667780183720d46"
+      },
+      {
+        "name": "day-composite.png",
+        "bytes": 1562453,
+        "sha256": "2f07310a0b410e3ecdcfe8a843803524d80ec5fa2346576dea6c3d237dfbbdd0"
+      },
+      {
+        "name": "night-composite.png",
+        "bytes": 1563029,
+        "sha256": "35a7c467abe4668daa1c8f89d3b4ee904448dd6108c7f6d73b61eb8b2b5e175e"
+      },
+      {
+        "name": "edge-comparison.jpg",
+        "bytes": 199103,
+        "sha256": "5c328af33c2617f28fbceed971dff90610d83587d50d80d65548244781db5907"
+      }
+    ],
+    "local_replay_byte_identical": 5,
+    "local_png_reopen_verified": true,
+    "remote_binary_verified": false,
+    "scope": "Local outputs are not uploaded to runtime or main. Reproducible script and report only. RGB original pending Termux import; no duplicate handoff."
   }
 }
