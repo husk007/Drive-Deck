@@ -976,3 +976,7 @@ Olsztyn-zamek:BASE: poprawne miejsce po wcześniejszym błędzie kontekstu. 1 re
 
 ## 30.11.2026 — Olsztyn: podział wody (pilot)
 Odzyskano wygasłą dzierżawę i zweryfikowano oryginał z istniejącego ZIP (dokładne bajty, SHA-256, CRC), przypięte REF/camera bez zmian. Trzy osobne maski wody: Łyna w pierwszym planie 178 379 px, woda nad progiem 7 290 px, kaskada z pianą 17 497 px. Razem 203 166 px, 0 nakładających się pikseli, 0 błędów rekonstrukcji RGB, 0 zmian poza maskami. Cztery maski i skrypt odczytano w pełni z main, zgodne SHA-256. Wizualnie zachowano most i brzegi; pozostały wąskie strefy przejściowe, wmalowane odbicia i piana. To fixture źródłowy, nie gotowa warstwa; po korekcie geometrii ponownie zarejestrować granice. Olsztyn REWORK/QUEUED, najlepszy master bez zmian; 62/610 DONE, 0/49 BASE, 2/4 WAITING_UPLOAD, 0 generacji, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/olsztyn-water-ownership.json.
+
+
+## 30.11.2026 — odbiór oryginałów Hiellego i Olsztyna
+PR #7 i #8: dwa mastery RGB 1672×941, lokalne SHA-256 i Git blob identity zgodne z receipt Termux, przypięte REF/camera bez zmian. ACCEPT_FOR_REPAIR; REWORK / QUEUED, oba przekazania REVIEWED. Oryginały kandydatów zachowane bez konwersji, nie w runtime. Niezależny pełny odczyt binarny z main nadal wymagany przed DONE. Hiellego: jasna lewa elewacja i proporcje łącznika; Olsztyn: górny margines, nasadzenia, most i woda. 62/610 DONE, 0 BASE DONE, 0/4 aktywnych przekazań, 0 generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-hiellego-olsztyn.json.
