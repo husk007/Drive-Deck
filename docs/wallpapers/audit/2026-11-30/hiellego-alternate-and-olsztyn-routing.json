@@ -1,0 +1,106 @@
+{
+  "id": "wallpapers-20261130T0001Z-hiellego-corrective",
+  "date": "2026-11-30",
+  "report": "docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json",
+  "input_head": "bfa7fd3b05170ea59e22edcc6ee7b7839f60b92c",
+  "reservation_head": "fef1211e341b8424e163b046c346b1e4b073b5f7",
+  "new_generations": 2,
+  "accepted_for_repair": 1,
+  "rejected_wrong_object": 1,
+  "new_done": 0,
+  "active_handoffs": 1,
+  "lease_released": true,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 32,
+    "TODO": 515,
+    "REVIEW": 1
+  },
+  "scene_count": 49,
+  "task_count": 610,
+  "accepted_base": 0,
+  "qa_done": 0,
+  "checked_open_prs": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "new_intake_prs": 0,
+  "previous_intake_already_reviewed": true,
+  "source_recovery": {
+    "file_id": "file_0000000007588210b3a0ad457395f85d",
+    "sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+    "bytes": 2955266,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "matches_registered_original": true
+  },
+  "decisions": [
+    {
+      "task_id": "zyrardow-hiellego:BASE",
+      "candidate_id": "zyrardow-hiellego-20261130T0001Z-corrective-v1",
+      "generation_id": "abad0860-41c0-4da4-8f82-934c1f334edb",
+      "file_id": "file_00000000d31881f5b6c1da5ee9309268",
+      "sha256": "65584e320d3fcd250416148be0fbf483c3554bdd434eb48e9e17f2bb1136b5f9",
+      "bytes": 3209822,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "alpha_present": false,
+      "provisional_chroma_key_pixels": 137087,
+      "reference": "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+      "reference_blob": "761a4de3fc3130c4af15274d300c785933108559",
+      "camera_blob": "9a1d0f8cb60f4149326da89e227095dd1254a9a0",
+      "comparison_file_id": "file_00000000f38481fb9fcede617718e913",
+      "visual_decision": "ACCEPT_FOR_REPAIR. Visually inspected original and historic Onet photo. Left large concrete planters removed, continuous dark railing added; visible right-side rectangular tree wells; no baked foliage, no luminous lamps. Characteristic two unequal skybridge arches and red-brick industrial corridor remain recognizable. New camera is substantially nearer and more centered than v2 and left facade lost its distinctive pale vertical framing; bridge glazing is too tall relative to reference. This is an alternate working master, not a local pixel-preserving correction or approved camera. Small furniture/window differences tolerable. The prior v2 remains best geometry reference. Raw RGB chroma is valid and original bytes preserved.",
+      "next_action": "After intake, compare both masters and restore the pale-and-brick left facade and shallower, less dominant skybridge by a targeted edit; keep corrected left railing and right tree wells. Do not reuse v7 masks/roots on changed geometry. Freeze only after visual review; re-register camera and export alpha/BASE layers and composites."
+    },
+    {
+      "task_id": "olsztyn-zamek:BASE",
+      "candidate_id": "olsztyn-zamek-20261130T0001Z-wrong-scene",
+      "generation_id": "3a341c1a-ea6a-4edb-a5d3-75b60e9ced02",
+      "file_id": "file_000000001c8c81f5aa635470bc68a8ec",
+      "sha256": "b9ee0967d1fde800478159c1ac9d60899cfbc366b02ae63d081f9bb86ea8e022",
+      "bytes": 3208521,
+      "dimensions": [
+        1671,
+        941
+      ],
+      "mode": "RGB",
+      "reference": "https://visit.olsztyn.eu/place/855/park-podzamcze",
+      "reference_blob": "be97fcc00aa6ef5066839d5bd6bde1a901475e77",
+      "camera_blob": "91c913b1cd4aee5ea8417da6887698b00ecba752",
+      "visual_decision": "Actual second ImageGen result depicts the same Żyrardów industrial street, not the Olsztyn castle or Łyna weir. Wrong object is a hard rejection. No Olsztyn master exists from this attempt; no handoff. Do not retry with the previous image context; use independent Olsztyn-only generation with inspected official river viewpoint and verify castle gable, round tower, bridge and weir."
+    }
+  ],
+  "zip": {
+    "filename": "DriveDeck-20261130T0001Z-hiellego.zip",
+    "bytes": 3157572,
+    "sha256": "fa4c4b21860a1af4210a62902022657f7a55b00698f4b5bcd6eae5f5230892ac",
+    "manifest": {
+      "schema_version": 1,
+      "items": [
+        {
+          "handoff_id": "zyrardow-hiellego-20261130T0001Z-corrective",
+          "scene_id": "zyrardow-hiellego",
+          "file": "masters/DriveDeck-zyrardow-hiellego-20261130T0001Z-corrective.png",
+          "bytes": 3209822,
+          "sha256": "65584e320d3fcd250416148be0fbf483c3554bdd434eb48e9e17f2bb1136b5f9"
+        }
+      ]
+    },
+    "local_zip_full_readback": true,
+    "original_unchanged": true,
+    "crc_verified": true
+  },
+  "limitations": [
+    "Cloud DNS still fails; connector binary fetch unsupported; no new final layer exports or full native main readback claimed.",
+    "The Hiellego review composite uses provisional binary chroma threshold only, not production alpha. No final audit_assets/optimize_png_idat pass claimed; candidate RGB only.",
+    "No runtime, agent, workflow, automation or secret changes."
+  ]
+}

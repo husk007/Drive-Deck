@@ -1,4 +1,9 @@
 
+## 30.11.2026 — korekta Hiellego i pilot Olsztyna
+
+Odzyskano i zweryfikowano oryginał v2 Hiellego (SHA-256 zgodny z rejestrem), obejrzano zdjęcie Onet oraz referencję Olsztyna. Dwie rzeczywiste generacje: Hiellego alternatywny master RGB z lewą balustradą i prawymi misami drzew — ACCEPT_FOR_REPAIR, bez zamrożenia kamery; nadal korekta jasnej lewej elewacji i skali łącznika. Drugi wynik zamiast zamku w Olsztynie pokazał Hiellego — REJECTED, Olsztyn TODO/HOLD do niezależnego kontekstu. Jeden rzeczywisty ZIP z oryginalnym PNG, pełny lokalny readback i zgodny SHA-256, 1/4 WAITING_UPLOAD, lease zwolniony. 62/610 DONE, 0 BASE DONE, brak zmian runtime. Raport: docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json.
+
+
 ## 30.11.2026 — autonomiczny odbiór czterech intake
 
 PR #3–#6: cztery rzeczywiste oryginały (Bydgoszcz, Rzeszów, Lublin, Białystok) odczytane lokalnie z istniejących ZIP i zweryfikowane hashlib SHA-256; zgodność z pełnym natywnym readback Termux, blobami w przypiętych commitach oraz REF/camera. Obejrzano oryginały i porównano cechy z referencjami. Cztery ACCEPT_FOR_REPAIR, HANDOFF REVIEWED, iteracje QUEUED; kandydaci zachowani bez zmiany bajtów. Brak niezależnego pełnego pobrania binarnego w chmurze; natywny receipt dotyczy intake, nie finalnego main. 0/4 aktywnych handoffów; 62/610 DONE, 0 BASE DONE, brak nowych generacji i runtime. Następne działania: celowane korekty bryły/zwieńczeń/otoczenia. Raport: docs/wallpapers/audit/2026-11-30/intake-reconciliation.json.

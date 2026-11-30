@@ -97,26 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261130T0001Z-hiellego-corrective",
-    "acquired_at": "2026-11-30T00:01:00Z",
-    "heartbeat_at": "2026-11-30T00:05:00Z",
-    "expires_at": "2026-11-30T00:50:00Z",
-    "source_commit": "bfa7fd3b05170ea59e22edcc6ee7b7839f60b92c",
-    "task_ids": [
-      "zyrardow-hiellego:BASE",
-      "olsztyn-zamek:BASE"
-    ],
-    "mode": "manual_download_local_agent",
-    "purpose": "Targeted Hiellego corrective master pilot; original v2 fully recovered from library, source SHA256 verified locally and actual selected Onet gallery photo viewed; preserve recognizable geometry, replace wrong planter inventory."
-  },
+  "active_run": null,
   "updated_on": "2026-11-30",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 31,
-    "TODO": 514,
-    "REVIEW": 1,
-    "IN_PROGRESS": 2
+    "REWORK": 32,
+    "TODO": 515,
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -716,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -994,19 +981,14 @@
         "2026-11-24T04:08:00Z: inspected additional historical NID photo and another same-direction street photo; support right-side planted trees, do not establish repeated left planter row in chosen frame. Library illustration has alpha 10..253, not a valid replacement. No corrected master, no new roots or crowns. docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json",
         "2026-11-25T10:00:00Z: New independent street photographs (3) and actual historical QA sheet reviewed; docs/wallpapers/audit/2026-11-25/p0-hiellego-independent-inventory.json. No new master; retain REWORK.",
         "2026-11-25T22:04:30.831Z: Current BASE/camera/REF/fixture metadata reconciled to already documented REWORK; no new master, no new visual review or PNG audit. docs/wallpapers/audit/2026-11-25/p0-hiellego-status-reconciliation.json",
-        "2026-11-27T15:02:14Z: Fresh reference-consistent corrective-master attempt returned not-started; no image bytes or candidate. No repeated invocation. Keep prior BASE REWORK and root/crown gates. docs/wallpapers/audit/2026-11-27/p0-hiellego-corrective-master-preflight.json"
+        "2026-11-27T15:02:14Z: Fresh reference-consistent corrective-master attempt returned not-started; no image bytes or candidate. No repeated invocation. Keep prior BASE REWORK and root/crown gates. docs/wallpapers/audit/2026-11-27/p0-hiellego-corrective-master-preflight.json",
+        "2026-11-30: alternate neutral RGB master corrected left railing/planters and right-side wells; changed framing/left facade, not final BASE. Existing v2/v7 preserved, pending handoff and re-registration. docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json"
       ],
       "attempts": 6,
-      "updated_at": "2026-11-30T00:01:00Z",
+      "updated_at": "2026-11-30T00:10:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": {
-        "run_id": "wallpapers-20261130T0001Z-hiellego-corrective",
-        "acquired_at": "2026-11-30T00:01:00Z",
-        "heartbeat_at": "2026-11-30T00:01:00Z",
-        "expires_at": "2026-11-30T00:50:00Z",
-        "source_commit": "bfa7fd3b05170ea59e22edcc6ee7b7839f60b92c"
-      },
+      "lease": null,
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1337,12 +1319,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "After intake, compare both masters and restore the pale-and-brick left facade and shallower, less dominant skybridge by a targeted edit; keep corrected left railing and right tree wells. Do not reuse v7 masks/roots on changed geometry. Freeze only after visual review; re-register camera and export alpha/BASE layers and composites.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1353,8 +1335,8 @@
           "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "zyrardow-hiellego-20261130T0001Z-corrective-v1",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
         "active_source": {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1364,7 +1346,19 @@
           "height": 941,
           "source_commit": "bfa7fd3b05170ea59e22edcc6ee7b7839f60b92c"
         },
-        "active_method": "Localized artistic edit of verified original v2 (not a fresh full scene); remove false left concrete planter row, replace solid left wall with documented low dark metal railing where appropriate, preserve road and bridge and actual right-side tree wells; leave foliage and roots separate; flat key sky or clean sky for later alpha; retain all unaltered geometry where possible. New candidate, re-register before production."
+        "active_method": "Localized artistic edit of verified original v2 (not a fresh full scene); remove false left concrete planter row, replace solid left wall with documented low dark metal railing where appropriate, preserve road and bridge and actual right-side tree wells; leave foliage and roots separate; flat key sky or clean sky for later alpha; retain all unaltered geometry where possible. New candidate, re-register before production.",
+        "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "last_result": {
+          "report": "docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json",
+          "candidate_id": "zyrardow-hiellego-20261130T0001Z-corrective-v1",
+          "handoff_id": "zyrardow-hiellego-20261130T0001Z-corrective",
+          "sha256": "65584e320d3fcd250416148be0fbf483c3554bdd434eb48e9e17f2bb1136b5f9",
+          "geometry_changed": true,
+          "production_ready": false,
+          "visual_decision": "ACCEPT_FOR_REPAIR. Visually inspected original and historic Onet photo. Left large concrete planters removed, continuous dark railing added; visible right-side rectangular tree wells; no baked foliage, no luminous lamps. Characteristic two unequal skybridge arches and red-brick industrial corridor remain recognizable. New camera is substantially nearer and more centered than v2 and left facade lost its distinctive pale vertical framing; bridge glazing is too tall relative to reference. This is an alternate working master, not a local pixel-preserving correction or approved camera. Small furniture/window differences tolerable. The prior v2 remains best geometry reference. Raw RGB chroma is valid and original bytes preserved.",
+          "progress": "Equipment/planting inventory improved; architecture requires restoration"
+        }
       }
     },
     {
@@ -12439,7 +12433,7 @@
       "id": "olsztyn-zamek:BASE",
       "scene_id": "olsztyn-zamek",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "TODO",
       "dependencies": [
         "olsztyn-zamek:REF"
       ],
@@ -12454,25 +12448,33 @@
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
+        "2026-11-30: actual generator result wrong object (Hiellego instead of Olsztyn); no useful master; retain TODO, require independent new method. docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json"
       ],
       "queue_order": 216,
-      "lease": {
-        "run_id": "wallpapers-20261130T0001Z-hiellego-corrective",
-        "acquired_at": "2026-11-30T00:05:00Z",
-        "heartbeat_at": "2026-11-30T00:05:00Z",
-        "expires_at": "2026-11-30T00:50:00Z",
-        "source_commit": "4043d16f3bfe19fc76566d911b06600c8684f4cd"
-      },
-      "updated_at": "2026-11-30T00:05:00Z",
+      "lease": null,
+      "updated_at": "2026-11-30T00:10:00Z",
       "attempts": 1,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "NEW_BASE",
+        "state": "HOLD",
+        "route": "REGENERATE_UNDELIVERED",
         "previous_status": "TODO",
-        "active_method": "Independent neutral RGB Olsztyn castle from official Park Podzamcze reference viewed in this run; actual river-level gable block left, wall and round conical tower right, real bridge/weir in foreground, willow planting sites and river independent. Wide 16:9 without horizontal stretching. No new sky effects, no people, no permanent foam or seasonal leaves; flat chroma key sky."
-      }
+        "active_method": "Independent neutral RGB Olsztyn castle from official Park Podzamcze reference viewed in this run; actual river-level gable block left, wall and round conical tower right, real bridge/weir in foreground, willow planting sites and river independent. Wide 16:9 without horizontal stretching. No new sky effects, no people, no permanent foam or seasonal leaves; flat chroma key sky.",
+        "quality_gate": "REGENERATE_REQUIRED",
+        "accepted_for_repair": false,
+        "best_version": null,
+        "next_action": "Independent scene-specific Olsztyn generation with no inherited Hiellego image context; inspected castle/Łyna reference and explicit correct scene verification.",
+        "last_result": {
+          "report": "docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json",
+          "candidate_id": "olsztyn-zamek-20261130T0001Z-wrong-scene",
+          "decision": "REJECTED_WRONG_SCENE",
+          "sha256": "b9ee0967d1fde800478159c1ac9d60899cfbc366b02ae63d081f9bb86ea8e022",
+          "production_ready": false
+        }
+      },
+      "failure_key": "OLSZTYN_WRONG_SCENE_CONTEXT_INHERITANCE",
+      "resume_condition": "Independent scene-specific Olsztyn generation with no inherited Hiellego image context; inspected castle/Łyna reference and explicit correct scene verification."
     },
     {
       "id": "olsztyn-zamek:DEPTH",
@@ -26601,5 +26603,25 @@
     "active_handoffs": 4,
     "new_done": 0,
     "phone_transfer_verified": false
+  },
+  "last_hiellego_corrective_alternate": {
+    "id": "wallpapers-20261130T0001Z-hiellego-corrective",
+    "date": "2026-11-30",
+    "report": "docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json",
+    "input_head": "bfa7fd3b05170ea59e22edcc6ee7b7839f60b92c",
+    "reservation_head": "fef1211e341b8424e163b046c346b1e4b073b5f7",
+    "new_generations": 2,
+    "accepted_for_repair": 1,
+    "rejected_wrong_object": 1,
+    "new_done": 0,
+    "active_handoffs": 1,
+    "lease_released": true,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 32,
+      "TODO": 515,
+      "REVIEW": 1
+    }
   }
 }
