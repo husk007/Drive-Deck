@@ -472,3 +472,8 @@ Kielce: lokalny pilot na zweryfikowanym oryginale RGB z ZIP. Zidentyfikowano 15 
 ### 2026-11-30 — odbiór oryginałów Opole i Kielce
 
 PR intake #9/#10: oba oryginalne mastery RGB 1672×941 obejrzane z poprzednio zaakceptowanych ZIP; SHA-256, rozmiary, Git blob identity oraz pełne readback receipts Termux zgodne; 4/4 przypięte REF/camera bez zmian. Zakres każdego PR tylko cztery pliki kandydata, bez runtime. Oryginały zachowane na main jako kandydaci do naprawy. ACCEPT_FOR_REPAIR / REWORK / QUEUED; geometria nadal wymaga korekt. Niezależny pełny odczyt binarny z main pozostaje warunkiem produkcyjnego DONE. WAITING_UPLOAD 1/4 (Radom); 62 DONE / 36 REWORK / 1 REVIEW / 511 TODO, BASE i QA 0/49; bez nowych generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-opole-kielce.json.
+
+
+### 2026-11-30 — odbiór oryginału Radom
+
+PR intake #11: dokładny oryginał RGB 1672×941, 2220016 B, SHA-256 z lokalnego ZIP zgodne z receipt Termux i identycznym Git blobem w rewizji receipt i PR. Obejrzano oryginał oraz miniaturę PR, ponownie porównano fotografię Voytek S i kadr z 2021 r. REF/camera bez zmian w trzech rewizjach; tylko cztery pliki kandydata, bez runtime. ACCEPT_FOR_REPAIR / REWORK / QUEUED; zachowano oryginał i wcześniejszy pilot maski. Korekta artystyczna wieży, herbu, prawej attyki i nasadzeń pozostaje. Niezależny pełny odczyt binarny z main wymagany przed DONE. WAITING_UPLOAD 0/4, 62 DONE / 36 REWORK / 1 REVIEW / 511 TODO, BASE i QA 0/49. Bez nowych generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-radom.json.
