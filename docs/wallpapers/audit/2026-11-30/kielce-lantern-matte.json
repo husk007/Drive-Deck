@@ -1,0 +1,91 @@
+{
+  "run_id": "wallpapers-20261130T1004Z-kielce-lantern-matte",
+  "report": "docs/wallpapers/audit/2026-11-30/kielce-lantern-matte.json",
+  "source_candidate": "kielce-palac-biskupow-20261130T0901Z-master-v1",
+  "source_sha256": "04a0dad205b33eed9fd3032772d1230d1adfd971c53368e13e0ba9cfd7a41244",
+  "script_path": "scripts/wallpapers/pilot_kielce_lantern_matte.py",
+  "decision": "PASS_LOCAL_SOURCE_SPECIFIC_FIXTURE_ONLY",
+  "metrics": {
+    "sky_hard_pixels": 684184,
+    "disconnected_magenta_components": 15,
+    "disconnected_magenta_pixels": 660,
+    "white_seed_pixels": 379,
+    "white_seed_visible_chroma_only": 379,
+    "white_seed_visible_combined": 5,
+    "white_alpha_changed_pixels": 539,
+    "partial_alpha_pixels": 9941,
+    "protected_pixels": 883275,
+    "protected_rgb_changes": 0,
+    "transparent_pixels": 680126
+  },
+  "local_replay_byte_identical": 5,
+  "new_generations": 0,
+  "new_done": 0,
+  "active_handoffs": 2,
+  "production_ready": false,
+  "lease_released": true,
+  "kind": "candidate_sky_aperture_fixture",
+  "source_task": "kielce-palac-biskupow:BASE",
+  "input_head": "c44997371843b65102ccab120e382d0d66e79b6c",
+  "lease_commit": "8653aebaa68282b6c0b203ad5ea505840f7a5657",
+  "source_bytes": 2250919,
+  "source_dimensions": [
+    1672,
+    941
+  ],
+  "source_mode": "RGB",
+  "reference_blob": "86196ea977b235f4267be734a97d26e2d170b511",
+  "camera_blob": "815d911a1785878025dd0cf568618b374db48cdc",
+  "reference_urls": [
+    "https://marcinkarpinski.pl/palac-biskupow-krakowskich-w-kielcach/",
+    "https://zabytek.pl/pl/obiekty/kielce-kielce-dawny-palac-biskupow-i-katedra-2",
+    "https://pawelpierscinski.pl/obiekty/the-national-museum-former-bishops-palace-in-kielce/?lang=en"
+  ],
+  "original_zip_verified": true,
+  "original_unchanged": true,
+  "script_sha256": "04b6f8e9cb063dda0de54c76264a32717981c6236c262a52a3fa45fc4976f76a",
+  "script_git_blob": "39c3cb21a335f9caca6c641d3a3d0c02daaa6975",
+  "script_bytes": 5502,
+  "local_outputs": [
+    {
+      "name": "alpha.png",
+      "bytes": 24827,
+      "sha256": "6e68b8e09f021ee27aa707d4cea2d27a5076a3fca6cd3b508e5eb2ce85d735aa"
+    },
+    {
+      "name": "day-composite.png",
+      "bytes": 1606953,
+      "sha256": "3c509a297f1cd4ec65d0987b62b7ad7df30d442ca99403303833f69adb811f1f"
+    },
+    {
+      "name": "foreground-candidate.png",
+      "bytes": 1829769,
+      "sha256": "3ed6fcd71d4f06af44c34b8d5d3d7ffce9e511a6c1285378ada8072b8874a727"
+    },
+    {
+      "name": "lantern-comparison.jpg",
+      "bytes": 253261,
+      "sha256": "3667e9c8597fe30e5ed94264187738b48771244e68ba497752f8be4bff54527c"
+    },
+    {
+      "name": "night-composite.png",
+      "bytes": 1606732,
+      "sha256": "b529a231c827273fb3a86d834b7d51b830355a300fb51015450e1c7549532075"
+    }
+  ],
+  "comparison": "Actual original, chroma-only and combined key comparison on dark background; day composite. First approach left white openings and darker magenta; second uses local chromaticity and distinct white key. 379 to 5 pixels refers only to the 379 observed white seed pixels with alpha >20, not complete image. Checked four tower lantern crops and full day/night-background composite. Small residual fringes/bright bits and over-softening possible; railings and dark structural interiors require re-inspection after art correction.",
+  "visual_review": "Recognizable palace; reference has taller open lanterns, triple loggia side balustrades, nine axes; original still accepted for repair. Right spire margin and architecture not corrected. No new master; no photo pixels copied. Do not treat white threshold as global mask or use current registration after artwork changes.",
+  "open_pr_numbers_checked": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "new_intake_prs": 0,
+  "remote_binary_verified": false,
+  "full_production_audit_run": false,
+  "scope": "Local preview and repeatable fixture script only, no final BASE output or runtime publication. Audit/optimizer code read; no final production assets to audit. Packer 1672x941 schema 1 and runtime SHA-256 checks inspected.",
+  "next_action": "Perform art corrections (spire clearance, lantern proportions, nine window axes, loggia balustrades and screen walls) on original after intake; then re-register and validate sky/openings. Preserve original master. Avoid further source-specific polish before geometry changes."
+}
