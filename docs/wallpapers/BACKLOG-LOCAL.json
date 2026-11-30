@@ -1,1442 +1,1459 @@
 {
- "schema_version": "1.0",
- "extends": "assets-v1",
- "created_on": "2026-11-30",
- "updated_on": "2026-11-30",
- "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
- "owner_decision": {
-  "date": "2026-11-30",
-  "priority": "FIRST",
-  "reason": "Właściciel testuje aplikację w okolicy Żyrardowa i chce od razu widzieć różnice między sąsiednimi miastami.",
-  "scope": "49 scen assets-v1 + 4 sceny lokalne = 53; 610 + 48 rekordów."
- },
- "scene_stages": [
-  "REF",
-  "BASE",
-  "DEPTH",
-  "TRUNKS",
-  "SPRING",
-  "SUMMER",
-  "AUTUMN",
-  "WINTER",
-  "LIGHT",
-  "SURFACE",
-  "PREVIEW",
-  "QA"
- ],
- "counts": {
-  "scenes": 4,
-  "scene_tasks": 48,
-  "tasks": 48,
-  "DONE": 4,
-  "TODO": 44
- },
- "status_counts": {
-  "DONE": 4,
-  "TODO": 44
- },
- "scenes": [
-  {
-   "id": "wiskitki-kosciol",
-   "name": "Wiskitki",
-   "city": "Wiskitki",
-   "motif": "Neogotycki kościół Wszystkich Świętych z dwiema wieżami i wolnostojącą dzwonnicą",
-   "order": 50,
-   "priority": "LOCAL",
-   "kind": "city",
-   "notes": "Decyzja właściciela 2026-11-30: lokalna scena w pobliżu Żyrardowa, generowana przed resztą kolejki. Region w aplikacji: WISKITKI."
+  "schema_version": "1.0",
+  "extends": "assets-v1",
+  "created_on": "2026-11-30",
+  "updated_on": "2026-11-30",
+  "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
+  "owner_decision": {
+    "date": "2026-11-30",
+    "priority": "FIRST",
+    "reason": "Właściciel testuje aplikację w okolicy Żyrardowa i chce od razu widzieć różnice między sąsiednimi miastami.",
+    "scope": "49 scen assets-v1 + 4 sceny lokalne = 53; 610 + 48 rekordów."
   },
-  {
-   "id": "mszczonow-kosciol",
-   "name": "Mszczonów",
-   "city": "Mszczonów",
-   "motif": "Klasycystyczny kościół św. Jana Chrzciciela z wieżą nad frontonem i ogrodzeniem z urnami",
-   "order": 51,
-   "priority": "LOCAL",
-   "kind": "city",
-   "notes": "Decyzja właściciela 2026-11-30: lokalna scena w pobliżu Żyrardowa, generowana przed resztą kolejki. Region w aplikacji: MSZCZONOW."
+  "scene_stages": [
+    "REF",
+    "BASE",
+    "DEPTH",
+    "TRUNKS",
+    "SPRING",
+    "SUMMER",
+    "AUTUMN",
+    "WINTER",
+    "LIGHT",
+    "SURFACE",
+    "PREVIEW",
+    "QA"
+  ],
+  "counts": {
+    "scenes": 4,
+    "scene_tasks": 48,
+    "tasks": 48,
+    "DONE": 4,
+    "TODO": 44
   },
-  {
-   "id": "grodzisk-mazowiecki-kosciol",
-   "name": "Grodzisk Mazowiecki",
-   "city": "Grodzisk Mazowiecki",
-   "motif": "Biały kościół św. Anny z wieżą o ciemnym barokowym hełmie na brukowanym placu",
-   "order": 52,
-   "priority": "LOCAL",
-   "kind": "city",
-   "notes": "Decyzja właściciela 2026-11-30: lokalna scena w pobliżu Żyrardowa, generowana przed resztą kolejki. Region w aplikacji: GRODZISK_MAZOWIECKI."
+  "status_counts": {
+    "DONE": 4,
+    "IN_PROGRESS": 1,
+    "TODO": 43
   },
-  {
-   "id": "skierniewice-palac-prymasowski",
-   "name": "Skierniewice",
-   "city": "Skierniewice",
-   "motif": "Pałac Prymasowski z zielonym dachem, balkonem i wieżą-pawilonem, trawnik i brukowany podjazd",
-   "order": 53,
-   "priority": "LOCAL",
-   "kind": "city",
-   "notes": "Decyzja właściciela 2026-11-30: lokalna scena w pobliżu Żyrardowa, generowana przed resztą kolejki. Region w aplikacji: SKIERNIEWICE."
-  }
- ],
- "tasks": [
-  {
-   "id": "wiskitki-kosciol:REF",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "REF",
-   "status": "DONE",
-   "dependencies": [],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
-    "assets/wallpapers/scenes/wiskitki-kosciol/camera.json"
-   ],
-   "artifacts": [
+  "scenes": [
     {
-     "path": "assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
-     "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
-     "bytes": 4140,
-     "sha256": "ab2fe87f471d6d318d05fd7261deaf9b1db5663209fa34c01e7a7b4ae84c963c",
-     "git_blob_sha": "f67675bb50ba24c733ef8e19949b423da580ce89",
-     "media_type": "application/json",
-     "verified_at": "2026-11-30T20:00:00Z",
-     "candidate": false
+      "id": "wiskitki-kosciol",
+      "name": "Wiskitki",
+      "city": "Wiskitki",
+      "motif": "Neogotycki kościół Wszystkich Świętych z dwiema wieżami i wolnostojącą dzwonnicą",
+      "order": 50,
+      "priority": "LOCAL",
+      "kind": "city",
+      "notes": "Decyzja właściciela 2026-11-30: lokalna scena w pobliżu Żyrardowa, generowana przed resztą kolejki. Region w aplikacji: WISKITKI."
     },
     {
-     "path": "assets/wallpapers/scenes/wiskitki-kosciol/camera.json",
-     "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/wiskitki-kosciol/camera.json",
-     "bytes": 3130,
-     "sha256": "f6e5cfe001ee9c88f20bdf30dfcc3243990414a4a6bc19be8e6a3d3b154dcec3",
-     "git_blob_sha": "a31bc11ea2a0b079dc9a60acf414f71ebeb6975b",
-     "media_type": "application/json",
-     "verified_at": "2026-11-30T20:00:00Z",
-     "candidate": false
-    }
-   ],
-   "qa": {
-    "status": "PASS",
-    "reviewed_at": "2026-11-30T20:00:00Z",
-    "reviewed_by": "source-image visual inspection + repository JSON readback",
-    "checks": [
-     {
-      "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
-      "result": "PASS"
-     },
-     {
-      "name": "Both REF files parsed and read back from pinned Git commit",
-      "result": "PASS"
-     },
-     {
-      "name": "SHA-256 from complete UTF-8 content and byte count recorded (Python hashlib)",
-      "result": "PASS"
-     },
-     {
-      "name": "Master camera pixels verified",
-      "result": "NOT_APPLICABLE_TO_REF; pending BASE"
-     }
-    ],
-    "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
-    "base_geometry_frozen": false,
-    "base_geometry_approved": false
-   },
-   "notes": [
-    "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-    "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
-    "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
-   ],
-   "queue_order": -1000,
-   "attempts": 1,
-   "lease": null,
-   "updated_at": "2026-11-30T20:00:00Z"
-  },
-  {
-   "id": "mszczonow-kosciol:REF",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "REF",
-   "status": "DONE",
-   "dependencies": [],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/reference.json",
-    "assets/wallpapers/scenes/mszczonow-kosciol/camera.json"
-   ],
-   "artifacts": [
-    {
-     "path": "assets/wallpapers/scenes/mszczonow-kosciol/reference.json",
-     "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/mszczonow-kosciol/reference.json",
-     "bytes": 3667,
-     "sha256": "c5a2a3ab9f4c995a302145e8232b5d4107a833969f212e730c0f2f291cbe3d96",
-     "git_blob_sha": "4a3ff44d94939fb617fe05d9f335d4844fa20f86",
-     "media_type": "application/json",
-     "verified_at": "2026-11-30T20:00:00Z",
-     "candidate": false
+      "id": "mszczonow-kosciol",
+      "name": "Mszczonów",
+      "city": "Mszczonów",
+      "motif": "Klasycystyczny kościół św. Jana Chrzciciela z wieżą nad frontonem i ogrodzeniem z urnami",
+      "order": 51,
+      "priority": "LOCAL",
+      "kind": "city",
+      "notes": "Decyzja właściciela 2026-11-30: lokalna scena w pobliżu Żyrardowa, generowana przed resztą kolejki. Region w aplikacji: MSZCZONOW."
     },
     {
-     "path": "assets/wallpapers/scenes/mszczonow-kosciol/camera.json",
-     "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/mszczonow-kosciol/camera.json",
-     "bytes": 3061,
-     "sha256": "954afa0f080efa26813f01b791c535f6890f4b89dea73d7d20bcc0265823faa9",
-     "git_blob_sha": "1658e0aa9a22dd01d2eb4dd73df6152c5829279e",
-     "media_type": "application/json",
-     "verified_at": "2026-11-30T20:00:00Z",
-     "candidate": false
-    }
-   ],
-   "qa": {
-    "status": "PASS",
-    "reviewed_at": "2026-11-30T20:00:00Z",
-    "reviewed_by": "source-image visual inspection + repository JSON readback",
-    "checks": [
-     {
-      "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
-      "result": "PASS"
-     },
-     {
-      "name": "Both REF files parsed and read back from pinned Git commit",
-      "result": "PASS"
-     },
-     {
-      "name": "SHA-256 from complete UTF-8 content and byte count recorded (Python hashlib)",
-      "result": "PASS"
-     },
-     {
-      "name": "Master camera pixels verified",
-      "result": "NOT_APPLICABLE_TO_REF; pending BASE"
-     }
-    ],
-    "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
-    "base_geometry_frozen": false,
-    "base_geometry_approved": false
-   },
-   "notes": [
-    "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-    "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
-    "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
-   ],
-   "queue_order": -999,
-   "attempts": 1,
-   "lease": null,
-   "updated_at": "2026-11-30T20:00:00Z"
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:REF",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "REF",
-   "status": "DONE",
-   "dependencies": [],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/reference.json",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/camera.json"
-   ],
-   "artifacts": [
-    {
-     "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/reference.json",
-     "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/reference.json",
-     "bytes": 3822,
-     "sha256": "747717051980d9c715c2d655bc2dc76d4d83db3e4bbc91f3741ae7257d22fa6d",
-     "git_blob_sha": "b4322447bd317554065164db3794e161f18f8c32",
-     "media_type": "application/json",
-     "verified_at": "2026-11-30T20:00:00Z",
-     "candidate": false
+      "id": "grodzisk-mazowiecki-kosciol",
+      "name": "Grodzisk Mazowiecki",
+      "city": "Grodzisk Mazowiecki",
+      "motif": "Biały kościół św. Anny z wieżą o ciemnym barokowym hełmie na brukowanym placu",
+      "order": 52,
+      "priority": "LOCAL",
+      "kind": "city",
+      "notes": "Decyzja właściciela 2026-11-30: lokalna scena w pobliżu Żyrardowa, generowana przed resztą kolejki. Region w aplikacji: GRODZISK_MAZOWIECKI."
     },
     {
-     "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/camera.json",
-     "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/camera.json",
-     "bytes": 2849,
-     "sha256": "8b58168efc9d1e8be36747cb1bd4f204ec58e22ca87b216002456679272bd1ed",
-     "git_blob_sha": "b7c9de612d91d13e57948ec341e1147c1aae27d2",
-     "media_type": "application/json",
-     "verified_at": "2026-11-30T20:00:00Z",
-     "candidate": false
+      "id": "skierniewice-palac-prymasowski",
+      "name": "Skierniewice",
+      "city": "Skierniewice",
+      "motif": "Pałac Prymasowski z zielonym dachem, balkonem i wieżą-pawilonem, trawnik i brukowany podjazd",
+      "order": 53,
+      "priority": "LOCAL",
+      "kind": "city",
+      "notes": "Decyzja właściciela 2026-11-30: lokalna scena w pobliżu Żyrardowa, generowana przed resztą kolejki. Region w aplikacji: SKIERNIEWICE."
     }
-   ],
-   "qa": {
-    "status": "PASS",
-    "reviewed_at": "2026-11-30T20:00:00Z",
-    "reviewed_by": "source-image visual inspection + repository JSON readback",
-    "checks": [
-     {
-      "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
-      "result": "PASS"
-     },
-     {
-      "name": "Both REF files parsed and read back from pinned Git commit",
-      "result": "PASS"
-     },
-     {
-      "name": "SHA-256 from complete UTF-8 content and byte count recorded (Python hashlib)",
-      "result": "PASS"
-     },
-     {
-      "name": "Master camera pixels verified",
-      "result": "NOT_APPLICABLE_TO_REF; pending BASE"
-     }
-    ],
-    "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
-    "base_geometry_frozen": false,
-    "base_geometry_approved": false
-   },
-   "notes": [
-    "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-    "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
-    "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
-   ],
-   "queue_order": -998,
-   "attempts": 1,
-   "lease": null,
-   "updated_at": "2026-11-30T20:00:00Z"
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:REF",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "REF",
-   "status": "DONE",
-   "dependencies": [],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/reference.json",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/camera.json"
-   ],
-   "artifacts": [
+  ],
+  "tasks": [
     {
-     "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/reference.json",
-     "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/skierniewice-palac-prymasowski/reference.json",
-     "bytes": 3768,
-     "sha256": "2b171e835b51737609f4755f8bd124a2c3333e03013221e0f49247c77526f79e",
-     "git_blob_sha": "f79505e440cc0805192e53eb0f0c0a42f536b302",
-     "media_type": "application/json",
-     "verified_at": "2026-11-30T20:00:00Z",
-     "candidate": false
+      "id": "wiskitki-kosciol:REF",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "REF",
+      "status": "DONE",
+      "dependencies": [],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
+        "assets/wallpapers/scenes/wiskitki-kosciol/camera.json"
+      ],
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
+          "bytes": 4140,
+          "sha256": "ab2fe87f471d6d318d05fd7261deaf9b1db5663209fa34c01e7a7b4ae84c963c",
+          "git_blob_sha": "f67675bb50ba24c733ef8e19949b423da580ce89",
+          "media_type": "application/json",
+          "verified_at": "2026-11-30T20:00:00Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/wiskitki-kosciol/camera.json",
+          "bytes": 3130,
+          "sha256": "f6e5cfe001ee9c88f20bdf30dfcc3243990414a4a6bc19be8e6a3d3b154dcec3",
+          "git_blob_sha": "a31bc11ea2a0b079dc9a60acf414f71ebeb6975b",
+          "media_type": "application/json",
+          "verified_at": "2026-11-30T20:00:00Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-30T20:00:00Z",
+        "reviewed_by": "source-image visual inspection + repository JSON readback",
+        "checks": [
+          {
+            "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Both REF files parsed and read back from pinned Git commit",
+            "result": "PASS"
+          },
+          {
+            "name": "SHA-256 from complete UTF-8 content and byte count recorded (Python hashlib)",
+            "result": "PASS"
+          },
+          {
+            "name": "Master camera pixels verified",
+            "result": "NOT_APPLICABLE_TO_REF; pending BASE"
+          }
+        ],
+        "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
+      "notes": [
+        "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
+      ],
+      "queue_order": -1000,
+      "attempts": 1,
+      "lease": null,
+      "updated_at": "2026-11-30T20:00:00Z"
     },
     {
-     "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/camera.json",
-     "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/skierniewice-palac-prymasowski/camera.json",
-     "bytes": 3006,
-     "sha256": "be27a33433a7c50b10a922ddf0c3527de85e9424950736d0f8c3fbc47a794e28",
-     "git_blob_sha": "9f3cc0fe52113b1ec357bc7159d14f125e4abe95",
-     "media_type": "application/json",
-     "verified_at": "2026-11-30T20:00:00Z",
-     "candidate": false
+      "id": "mszczonow-kosciol:REF",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "REF",
+      "status": "DONE",
+      "dependencies": [],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/reference.json",
+        "assets/wallpapers/scenes/mszczonow-kosciol/camera.json"
+      ],
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/mszczonow-kosciol/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/mszczonow-kosciol/reference.json",
+          "bytes": 3667,
+          "sha256": "c5a2a3ab9f4c995a302145e8232b5d4107a833969f212e730c0f2f291cbe3d96",
+          "git_blob_sha": "4a3ff44d94939fb617fe05d9f335d4844fa20f86",
+          "media_type": "application/json",
+          "verified_at": "2026-11-30T20:00:00Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/mszczonow-kosciol/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/mszczonow-kosciol/camera.json",
+          "bytes": 3061,
+          "sha256": "954afa0f080efa26813f01b791c535f6890f4b89dea73d7d20bcc0265823faa9",
+          "git_blob_sha": "1658e0aa9a22dd01d2eb4dd73df6152c5829279e",
+          "media_type": "application/json",
+          "verified_at": "2026-11-30T20:00:00Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-30T20:00:00Z",
+        "reviewed_by": "source-image visual inspection + repository JSON readback",
+        "checks": [
+          {
+            "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Both REF files parsed and read back from pinned Git commit",
+            "result": "PASS"
+          },
+          {
+            "name": "SHA-256 from complete UTF-8 content and byte count recorded (Python hashlib)",
+            "result": "PASS"
+          },
+          {
+            "name": "Master camera pixels verified",
+            "result": "NOT_APPLICABLE_TO_REF; pending BASE"
+          }
+        ],
+        "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
+      "notes": [
+        "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
+      ],
+      "queue_order": -999,
+      "attempts": 1,
+      "lease": null,
+      "updated_at": "2026-11-30T20:00:00Z"
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:REF",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "REF",
+      "status": "DONE",
+      "dependencies": [],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/reference.json",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/camera.json"
+      ],
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/reference.json",
+          "bytes": 3822,
+          "sha256": "747717051980d9c715c2d655bc2dc76d4d83db3e4bbc91f3741ae7257d22fa6d",
+          "git_blob_sha": "b4322447bd317554065164db3794e161f18f8c32",
+          "media_type": "application/json",
+          "verified_at": "2026-11-30T20:00:00Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/camera.json",
+          "bytes": 2849,
+          "sha256": "8b58168efc9d1e8be36747cb1bd4f204ec58e22ca87b216002456679272bd1ed",
+          "git_blob_sha": "b7c9de612d91d13e57948ec341e1147c1aae27d2",
+          "media_type": "application/json",
+          "verified_at": "2026-11-30T20:00:00Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-30T20:00:00Z",
+        "reviewed_by": "source-image visual inspection + repository JSON readback",
+        "checks": [
+          {
+            "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Both REF files parsed and read back from pinned Git commit",
+            "result": "PASS"
+          },
+          {
+            "name": "SHA-256 from complete UTF-8 content and byte count recorded (Python hashlib)",
+            "result": "PASS"
+          },
+          {
+            "name": "Master camera pixels verified",
+            "result": "NOT_APPLICABLE_TO_REF; pending BASE"
+          }
+        ],
+        "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
+      "notes": [
+        "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
+      ],
+      "queue_order": -998,
+      "attempts": 1,
+      "lease": null,
+      "updated_at": "2026-11-30T20:00:00Z"
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:REF",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "REF",
+      "status": "DONE",
+      "dependencies": [],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/reference.json",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/camera.json"
+      ],
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/reference.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/skierniewice-palac-prymasowski/reference.json",
+          "bytes": 3768,
+          "sha256": "2b171e835b51737609f4755f8bd124a2c3333e03013221e0f49247c77526f79e",
+          "git_blob_sha": "f79505e440cc0805192e53eb0f0c0a42f536b302",
+          "media_type": "application/json",
+          "verified_at": "2026-11-30T20:00:00Z",
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/camera.json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/skierniewice-palac-prymasowski/camera.json",
+          "bytes": 3006,
+          "sha256": "be27a33433a7c50b10a922ddf0c3527de85e9424950736d0f8c3fbc47a794e28",
+          "git_blob_sha": "9f3cc0fe52113b1ec357bc7159d14f125e4abe95",
+          "media_type": "application/json",
+          "verified_at": "2026-11-30T20:00:00Z",
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "reviewed_at": "2026-11-30T20:00:00Z",
+        "reviewed_by": "source-image visual inspection + repository JSON readback",
+        "checks": [
+          {
+            "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
+            "result": "PASS"
+          },
+          {
+            "name": "Both REF files parsed and read back from pinned Git commit",
+            "result": "PASS"
+          },
+          {
+            "name": "SHA-256 from complete UTF-8 content and byte count recorded (Python hashlib)",
+            "result": "PASS"
+          },
+          {
+            "name": "Master camera pixels verified",
+            "result": "NOT_APPLICABLE_TO_REF; pending BASE"
+          }
+        ],
+        "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
+        "base_geometry_frozen": false,
+        "base_geometry_approved": false
+      },
+      "notes": [
+        "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
+      ],
+      "queue_order": -997,
+      "attempts": 1,
+      "lease": null,
+      "updated_at": "2026-11-30T20:00:00Z"
+    },
+    {
+      "id": "wiskitki-kosciol:BASE",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "BASE",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "wiskitki-kosciol:REF"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/terrain_far.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/terrain_near.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/architecture.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/base_manifest.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
+        "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+      ],
+      "queue_order": -996,
+      "lease": {
+        "run_id": "wallpapers-20261130T2200Z-wiskitki-first-master",
+        "started_at": "2026-11-30T21:56:16Z",
+        "heartbeat_at": "2026-11-30T21:56:16Z",
+        "expires_at": "2026-11-30T22:55:00Z",
+        "previous_status": "TODO",
+        "source_commit": "b54e877df2c3db195993d0c9d4a90a0e014a5670"
+      },
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "GENERATE_NEW",
+        "previous_status": "TODO",
+        "next_action": "Create neutral original RGB master: pale yellow twin unequal towers, detached left belfry, brick-post fence and documented planting sites. Inspect against photographs before any handoff.",
+        "progress_evidence_required": true
+      }
+    },
+    {
+      "id": "mszczonow-kosciol:BASE",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "BASE",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:REF"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/terrain_far.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/terrain_near.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/architecture.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/base_manifest.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
+        "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+      ],
+      "queue_order": -995
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:BASE",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "BASE",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:REF"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/terrain_far.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/terrain_near.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/architecture.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/base_manifest.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
+        "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+      ],
+      "queue_order": -994
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:BASE",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "BASE",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:REF"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/terrain_far.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/terrain_near.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/architecture.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/base_manifest.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
+        "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+      ],
+      "queue_order": -993
+    },
+    {
+      "id": "wiskitki-kosciol:DEPTH",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "DEPTH",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:BASE"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_back.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_main.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_front.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/depth.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [],
+      "queue_order": -992
+    },
+    {
+      "id": "mszczonow-kosciol:DEPTH",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "DEPTH",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:BASE"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/occlusion_back.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/occlusion_main.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/occlusion_front.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/depth.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [],
+      "queue_order": -991
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:DEPTH",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "DEPTH",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:BASE"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/occlusion_back.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/occlusion_main.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/occlusion_front.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/depth.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [],
+      "queue_order": -990
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:DEPTH",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "DEPTH",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:BASE"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/occlusion_back.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/occlusion_main.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/occlusion_front.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/depth.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [],
+      "queue_order": -989
+    },
+    {
+      "id": "wiskitki-kosciol:TRUNKS",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "TRUNKS",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:BASE",
+        "wiskitki-kosciol:DEPTH"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/trunks_back.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/trunks_front.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/vegetation_anchors.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+      ],
+      "queue_order": -988
+    },
+    {
+      "id": "mszczonow-kosciol:TRUNKS",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "TRUNKS",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:BASE",
+        "mszczonow-kosciol:DEPTH"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/trunks_back.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/trunks_front.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/vegetation_anchors.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+      ],
+      "queue_order": -987
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:TRUNKS",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "TRUNKS",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:BASE",
+        "grodzisk-mazowiecki-kosciol:DEPTH"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/trunks_back.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/trunks_front.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/vegetation_anchors.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+      ],
+      "queue_order": -986
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:TRUNKS",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "TRUNKS",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:BASE",
+        "skierniewice-palac-prymasowski:DEPTH"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/trunks_back.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/trunks_front.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/vegetation_anchors.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+      ],
+      "queue_order": -985
+    },
+    {
+      "id": "wiskitki-kosciol:SPRING",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "SPRING",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:BASE",
+        "wiskitki-kosciol:DEPTH",
+        "wiskitki-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/crowns_spring_back.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/crowns_spring_front.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/ground_spring.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/season_spring.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -984
+    },
+    {
+      "id": "mszczonow-kosciol:SPRING",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "SPRING",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:BASE",
+        "mszczonow-kosciol:DEPTH",
+        "mszczonow-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/crowns_spring_back.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/crowns_spring_front.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/ground_spring.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/season_spring.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -983
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:SPRING",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "SPRING",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:BASE",
+        "grodzisk-mazowiecki-kosciol:DEPTH",
+        "grodzisk-mazowiecki-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_spring_back.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_spring_front.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/ground_spring.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/season_spring.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -982
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:SPRING",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "SPRING",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:BASE",
+        "skierniewice-palac-prymasowski:DEPTH",
+        "skierniewice-palac-prymasowski:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_spring_back.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_spring_front.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_spring.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_spring.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -981
+    },
+    {
+      "id": "wiskitki-kosciol:SUMMER",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "SUMMER",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:BASE",
+        "wiskitki-kosciol:DEPTH",
+        "wiskitki-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/crowns_summer_back.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/crowns_summer_front.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/ground_summer.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/season_summer.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -980
+    },
+    {
+      "id": "mszczonow-kosciol:SUMMER",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "SUMMER",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:BASE",
+        "mszczonow-kosciol:DEPTH",
+        "mszczonow-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/crowns_summer_back.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/crowns_summer_front.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/ground_summer.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/season_summer.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -979
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:SUMMER",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "SUMMER",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:BASE",
+        "grodzisk-mazowiecki-kosciol:DEPTH",
+        "grodzisk-mazowiecki-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_summer_back.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_summer_front.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/ground_summer.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/season_summer.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -978
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:SUMMER",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "SUMMER",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:BASE",
+        "skierniewice-palac-prymasowski:DEPTH",
+        "skierniewice-palac-prymasowski:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_summer_back.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_summer_front.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_summer.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_summer.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -977
+    },
+    {
+      "id": "wiskitki-kosciol:AUTUMN",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "AUTUMN",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:BASE",
+        "wiskitki-kosciol:DEPTH",
+        "wiskitki-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/ground_autumn.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/season_autumn.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -976
+    },
+    {
+      "id": "mszczonow-kosciol:AUTUMN",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "AUTUMN",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:BASE",
+        "mszczonow-kosciol:DEPTH",
+        "mszczonow-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/ground_autumn.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/season_autumn.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -975
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:AUTUMN",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "AUTUMN",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:BASE",
+        "grodzisk-mazowiecki-kosciol:DEPTH",
+        "grodzisk-mazowiecki-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/ground_autumn.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/season_autumn.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -974
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:AUTUMN",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "AUTUMN",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:BASE",
+        "skierniewice-palac-prymasowski:DEPTH",
+        "skierniewice-palac-prymasowski:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_autumn.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_autumn.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -973
+    },
+    {
+      "id": "wiskitki-kosciol:WINTER",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "WINTER",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:BASE",
+        "wiskitki-kosciol:DEPTH",
+        "wiskitki-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/crowns_winter_back.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/crowns_winter_front.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/ground_winter.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/season_winter.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -972
+    },
+    {
+      "id": "mszczonow-kosciol:WINTER",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "WINTER",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:BASE",
+        "mszczonow-kosciol:DEPTH",
+        "mszczonow-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/crowns_winter_back.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/crowns_winter_front.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/ground_winter.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/season_winter.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -971
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:WINTER",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "WINTER",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:BASE",
+        "grodzisk-mazowiecki-kosciol:DEPTH",
+        "grodzisk-mazowiecki-kosciol:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_winter_back.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_winter_front.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/ground_winter.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/season_winter.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -970
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:WINTER",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "WINTER",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:BASE",
+        "skierniewice-palac-prymasowski:DEPTH",
+        "skierniewice-palac-prymasowski:TRUNKS"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_winter_back.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_winter_front.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_winter.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_winter.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
+        "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+      ],
+      "queue_order": -969
+    },
+    {
+      "id": "wiskitki-kosciol:LIGHT",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "LIGHT",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:BASE",
+        "wiskitki-kosciol:DEPTH"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/windows_mask.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/lamps_mask.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/light_on_surfaces.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/light_glow.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/lighting.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+      ],
+      "queue_order": -968
+    },
+    {
+      "id": "mszczonow-kosciol:LIGHT",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "LIGHT",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:BASE",
+        "mszczonow-kosciol:DEPTH"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/windows_mask.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/lamps_mask.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/light_on_surfaces.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/light_glow.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/lighting.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+      ],
+      "queue_order": -967
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:LIGHT",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "LIGHT",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:BASE",
+        "grodzisk-mazowiecki-kosciol:DEPTH"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/windows_mask.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/lamps_mask.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/light_on_surfaces.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/light_glow.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/lighting.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+      ],
+      "queue_order": -966
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:LIGHT",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "LIGHT",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:BASE",
+        "skierniewice-palac-prymasowski:DEPTH"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/windows_mask.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/lamps_mask.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/light_on_surfaces.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/light_glow.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/lighting.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+      ],
+      "queue_order": -965
+    },
+    {
+      "id": "wiskitki-kosciol:SURFACE",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "SURFACE",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:BASE",
+        "wiskitki-kosciol:DEPTH",
+        "wiskitki-kosciol:TRUNKS",
+        "wiskitki-kosciol:SPRING",
+        "wiskitki-kosciol:SUMMER",
+        "wiskitki-kosciol:AUTUMN",
+        "wiskitki-kosciol:WINTER"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/wetness_mask.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/snow_cover_back.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/snow_cover_front.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/water_mask.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/surfaces.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+      ],
+      "queue_order": -964
+    },
+    {
+      "id": "mszczonow-kosciol:SURFACE",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "SURFACE",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:BASE",
+        "mszczonow-kosciol:DEPTH",
+        "mszczonow-kosciol:TRUNKS",
+        "mszczonow-kosciol:SPRING",
+        "mszczonow-kosciol:SUMMER",
+        "mszczonow-kosciol:AUTUMN",
+        "mszczonow-kosciol:WINTER"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/wetness_mask.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/snow_cover_back.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/snow_cover_front.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/water_mask.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/surfaces.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+      ],
+      "queue_order": -963
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:SURFACE",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "SURFACE",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:BASE",
+        "grodzisk-mazowiecki-kosciol:DEPTH",
+        "grodzisk-mazowiecki-kosciol:TRUNKS",
+        "grodzisk-mazowiecki-kosciol:SPRING",
+        "grodzisk-mazowiecki-kosciol:SUMMER",
+        "grodzisk-mazowiecki-kosciol:AUTUMN",
+        "grodzisk-mazowiecki-kosciol:WINTER"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/wetness_mask.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/snow_cover_back.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/snow_cover_front.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/water_mask.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/surfaces.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+      ],
+      "queue_order": -962
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:SURFACE",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "SURFACE",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:BASE",
+        "skierniewice-palac-prymasowski:DEPTH",
+        "skierniewice-palac-prymasowski:TRUNKS",
+        "skierniewice-palac-prymasowski:SPRING",
+        "skierniewice-palac-prymasowski:SUMMER",
+        "skierniewice-palac-prymasowski:AUTUMN",
+        "skierniewice-palac-prymasowski:WINTER"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/wetness_mask.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/snow_cover_back.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/snow_cover_front.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/water_mask.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/surfaces.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+      ],
+      "queue_order": -961
+    },
+    {
+      "id": "wiskitki-kosciol:PREVIEW",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "PREVIEW",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:BASE",
+        "wiskitki-kosciol:DEPTH",
+        "wiskitki-kosciol:TRUNKS",
+        "wiskitki-kosciol:SPRING",
+        "wiskitki-kosciol:SUMMER",
+        "wiskitki-kosciol:AUTUMN",
+        "wiskitki-kosciol:WINTER",
+        "wiskitki-kosciol:LIGHT",
+        "wiskitki-kosciol:SURFACE",
+        "shared:QA"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/previews/spring_day.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/previews/summer_day.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/previews/autumn_clear_night.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/previews/autumn_rain_wet.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/previews/winter_clear_snow.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/previews/fog_depth.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/previews/alpha_contact_sheet.png",
+        "assets/wallpapers/scenes/wiskitki-kosciol/previews/compositions.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
+        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+      ],
+      "queue_order": -960
+    },
+    {
+      "id": "mszczonow-kosciol:PREVIEW",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "PREVIEW",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:BASE",
+        "mszczonow-kosciol:DEPTH",
+        "mszczonow-kosciol:TRUNKS",
+        "mszczonow-kosciol:SPRING",
+        "mszczonow-kosciol:SUMMER",
+        "mszczonow-kosciol:AUTUMN",
+        "mszczonow-kosciol:WINTER",
+        "mszczonow-kosciol:LIGHT",
+        "mszczonow-kosciol:SURFACE",
+        "shared:QA"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/previews/spring_day.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/previews/summer_day.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/previews/autumn_clear_night.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/previews/autumn_rain_wet.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/previews/winter_clear_snow.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/previews/fog_depth.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/previews/alpha_contact_sheet.png",
+        "assets/wallpapers/scenes/mszczonow-kosciol/previews/compositions.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
+        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+      ],
+      "queue_order": -959
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:PREVIEW",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "PREVIEW",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:BASE",
+        "grodzisk-mazowiecki-kosciol:DEPTH",
+        "grodzisk-mazowiecki-kosciol:TRUNKS",
+        "grodzisk-mazowiecki-kosciol:SPRING",
+        "grodzisk-mazowiecki-kosciol:SUMMER",
+        "grodzisk-mazowiecki-kosciol:AUTUMN",
+        "grodzisk-mazowiecki-kosciol:WINTER",
+        "grodzisk-mazowiecki-kosciol:LIGHT",
+        "grodzisk-mazowiecki-kosciol:SURFACE",
+        "shared:QA"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/spring_day.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/summer_day.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/autumn_clear_night.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/autumn_rain_wet.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/winter_clear_snow.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/fog_depth.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/alpha_contact_sheet.png",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/compositions.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
+        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+      ],
+      "queue_order": -958
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:PREVIEW",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "PREVIEW",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:BASE",
+        "skierniewice-palac-prymasowski:DEPTH",
+        "skierniewice-palac-prymasowski:TRUNKS",
+        "skierniewice-palac-prymasowski:SPRING",
+        "skierniewice-palac-prymasowski:SUMMER",
+        "skierniewice-palac-prymasowski:AUTUMN",
+        "skierniewice-palac-prymasowski:WINTER",
+        "skierniewice-palac-prymasowski:LIGHT",
+        "skierniewice-palac-prymasowski:SURFACE",
+        "shared:QA"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/spring_day.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/summer_day.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/autumn_clear_night.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/autumn_rain_wet.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/winter_clear_snow.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/fog_depth.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/alpha_contact_sheet.png",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/compositions.json"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
+        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+      ],
+      "queue_order": -957
+    },
+    {
+      "id": "wiskitki-kosciol:QA",
+      "scene_id": "wiskitki-kosciol",
+      "stage": "QA",
+      "status": "TODO",
+      "dependencies": [
+        "wiskitki-kosciol:PREVIEW"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/wiskitki-kosciol/scene_manifest.json",
+        "assets/wallpapers/scenes/wiskitki-kosciol/qa_report.json",
+        "assets/wallpapers/scenes/wiskitki-kosciol/scene.zip"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+      ],
+      "queue_order": -956
+    },
+    {
+      "id": "mszczonow-kosciol:QA",
+      "scene_id": "mszczonow-kosciol",
+      "stage": "QA",
+      "status": "TODO",
+      "dependencies": [
+        "mszczonow-kosciol:PREVIEW"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/mszczonow-kosciol/scene_manifest.json",
+        "assets/wallpapers/scenes/mszczonow-kosciol/qa_report.json",
+        "assets/wallpapers/scenes/mszczonow-kosciol/scene.zip"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+      ],
+      "queue_order": -955
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol:QA",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "stage": "QA",
+      "status": "TODO",
+      "dependencies": [
+        "grodzisk-mazowiecki-kosciol:PREVIEW"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/scene_manifest.json",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/qa_report.json",
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/scene.zip"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+      ],
+      "queue_order": -954
+    },
+    {
+      "id": "skierniewice-palac-prymasowski:QA",
+      "scene_id": "skierniewice-palac-prymasowski",
+      "stage": "QA",
+      "status": "TODO",
+      "dependencies": [
+        "skierniewice-palac-prymasowski:PREVIEW"
+      ],
+      "expected_outputs": [
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/scene_manifest.json",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/qa_report.json",
+        "assets/wallpapers/scenes/skierniewice-palac-prymasowski/scene.zip"
+      ],
+      "artifacts": [],
+      "qa": {},
+      "notes": [
+        "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+      ],
+      "queue_order": -953
     }
-   ],
-   "qa": {
-    "status": "PASS",
-    "reviewed_at": "2026-11-30T20:00:00Z",
-    "reviewed_by": "source-image visual inspection + repository JSON readback",
-    "checks": [
-     {
-      "name": "Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded",
-      "result": "PASS"
-     },
-     {
-      "name": "Both REF files parsed and read back from pinned Git commit",
-      "result": "PASS"
-     },
-     {
-      "name": "SHA-256 from complete UTF-8 content and byte count recorded (Python hashlib)",
-      "result": "PASS"
-     },
-     {
-      "name": "Master camera pixels verified",
-      "result": "NOT_APPLICABLE_TO_REF; pending BASE"
-     }
-    ],
-    "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
-    "base_geometry_frozen": false,
-    "base_geometry_approved": false
-   },
-   "notes": [
-    "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-    "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
-    "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
-   ],
-   "queue_order": -997,
-   "attempts": 1,
-   "lease": null,
-   "updated_at": "2026-11-30T20:00:00Z"
-  },
-  {
-   "id": "wiskitki-kosciol:BASE",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "BASE",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:REF"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/terrain_far.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/terrain_near.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/architecture.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/base_manifest.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
-    "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-    "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
-   ],
-   "queue_order": -996
-  },
-  {
-   "id": "mszczonow-kosciol:BASE",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "BASE",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:REF"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/terrain_far.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/terrain_near.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/architecture.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/base_manifest.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
-    "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-    "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
-   ],
-   "queue_order": -995
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:BASE",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "BASE",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:REF"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/terrain_far.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/terrain_near.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/architecture.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/base_manifest.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
-    "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-    "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
-   ],
-   "queue_order": -994
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:BASE",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "BASE",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:REF"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/terrain_far.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/terrain_near.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/architecture.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/base_manifest.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
-    "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-    "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
-   ],
-   "queue_order": -993
-  },
-  {
-   "id": "wiskitki-kosciol:DEPTH",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "DEPTH",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:BASE"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_back.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_main.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_front.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/depth.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [],
-   "queue_order": -992
-  },
-  {
-   "id": "mszczonow-kosciol:DEPTH",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "DEPTH",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:BASE"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/occlusion_back.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/occlusion_main.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/occlusion_front.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/depth.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [],
-   "queue_order": -991
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:DEPTH",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "DEPTH",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:BASE"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/occlusion_back.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/occlusion_main.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/occlusion_front.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/depth.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [],
-   "queue_order": -990
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:DEPTH",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "DEPTH",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:BASE"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/occlusion_back.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/occlusion_main.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/occlusion_front.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/depth.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [],
-   "queue_order": -989
-  },
-  {
-   "id": "wiskitki-kosciol:TRUNKS",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "TRUNKS",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:BASE",
-    "wiskitki-kosciol:DEPTH"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/trunks_back.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/trunks_front.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/vegetation_anchors.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
-   ],
-   "queue_order": -988
-  },
-  {
-   "id": "mszczonow-kosciol:TRUNKS",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "TRUNKS",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:BASE",
-    "mszczonow-kosciol:DEPTH"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/trunks_back.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/trunks_front.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/vegetation_anchors.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
-   ],
-   "queue_order": -987
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:TRUNKS",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "TRUNKS",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:BASE",
-    "grodzisk-mazowiecki-kosciol:DEPTH"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/trunks_back.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/trunks_front.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/vegetation_anchors.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
-   ],
-   "queue_order": -986
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:TRUNKS",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "TRUNKS",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:BASE",
-    "skierniewice-palac-prymasowski:DEPTH"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/trunks_back.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/trunks_front.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/vegetation_anchors.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
-   ],
-   "queue_order": -985
-  },
-  {
-   "id": "wiskitki-kosciol:SPRING",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "SPRING",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:BASE",
-    "wiskitki-kosciol:DEPTH",
-    "wiskitki-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/crowns_spring_back.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/crowns_spring_front.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/ground_spring.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/season_spring.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -984
-  },
-  {
-   "id": "mszczonow-kosciol:SPRING",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "SPRING",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:BASE",
-    "mszczonow-kosciol:DEPTH",
-    "mszczonow-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/crowns_spring_back.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/crowns_spring_front.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/ground_spring.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/season_spring.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -983
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:SPRING",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "SPRING",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:BASE",
-    "grodzisk-mazowiecki-kosciol:DEPTH",
-    "grodzisk-mazowiecki-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_spring_back.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_spring_front.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/ground_spring.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/season_spring.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -982
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:SPRING",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "SPRING",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:BASE",
-    "skierniewice-palac-prymasowski:DEPTH",
-    "skierniewice-palac-prymasowski:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_spring_back.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_spring_front.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_spring.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_spring.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -981
-  },
-  {
-   "id": "wiskitki-kosciol:SUMMER",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "SUMMER",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:BASE",
-    "wiskitki-kosciol:DEPTH",
-    "wiskitki-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/crowns_summer_back.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/crowns_summer_front.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/ground_summer.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/season_summer.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -980
-  },
-  {
-   "id": "mszczonow-kosciol:SUMMER",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "SUMMER",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:BASE",
-    "mszczonow-kosciol:DEPTH",
-    "mszczonow-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/crowns_summer_back.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/crowns_summer_front.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/ground_summer.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/season_summer.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -979
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:SUMMER",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "SUMMER",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:BASE",
-    "grodzisk-mazowiecki-kosciol:DEPTH",
-    "grodzisk-mazowiecki-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_summer_back.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_summer_front.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/ground_summer.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/season_summer.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -978
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:SUMMER",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "SUMMER",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:BASE",
-    "skierniewice-palac-prymasowski:DEPTH",
-    "skierniewice-palac-prymasowski:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_summer_back.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_summer_front.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_summer.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_summer.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -977
-  },
-  {
-   "id": "wiskitki-kosciol:AUTUMN",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "AUTUMN",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:BASE",
-    "wiskitki-kosciol:DEPTH",
-    "wiskitki-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/crowns_autumn_back.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/crowns_autumn_front.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/ground_autumn.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/season_autumn.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -976
-  },
-  {
-   "id": "mszczonow-kosciol:AUTUMN",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "AUTUMN",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:BASE",
-    "mszczonow-kosciol:DEPTH",
-    "mszczonow-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/crowns_autumn_back.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/crowns_autumn_front.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/ground_autumn.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/season_autumn.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -975
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:AUTUMN",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "AUTUMN",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:BASE",
-    "grodzisk-mazowiecki-kosciol:DEPTH",
-    "grodzisk-mazowiecki-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_autumn_back.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_autumn_front.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/ground_autumn.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/season_autumn.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -974
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:AUTUMN",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "AUTUMN",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:BASE",
-    "skierniewice-palac-prymasowski:DEPTH",
-    "skierniewice-palac-prymasowski:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_autumn_back.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_autumn_front.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_autumn.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_autumn.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -973
-  },
-  {
-   "id": "wiskitki-kosciol:WINTER",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "WINTER",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:BASE",
-    "wiskitki-kosciol:DEPTH",
-    "wiskitki-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/crowns_winter_back.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/crowns_winter_front.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/ground_winter.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/season_winter.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -972
-  },
-  {
-   "id": "mszczonow-kosciol:WINTER",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "WINTER",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:BASE",
-    "mszczonow-kosciol:DEPTH",
-    "mszczonow-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/crowns_winter_back.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/crowns_winter_front.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/ground_winter.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/season_winter.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -971
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:WINTER",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "WINTER",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:BASE",
-    "grodzisk-mazowiecki-kosciol:DEPTH",
-    "grodzisk-mazowiecki-kosciol:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_winter_back.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/crowns_winter_front.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/ground_winter.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/season_winter.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -970
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:WINTER",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "WINTER",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:BASE",
-    "skierniewice-palac-prymasowski:DEPTH",
-    "skierniewice-palac-prymasowski:TRUNKS"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_winter_back.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_winter_front.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_winter.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_winter.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
-    "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-    "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
-   ],
-   "queue_order": -969
-  },
-  {
-   "id": "wiskitki-kosciol:LIGHT",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "LIGHT",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:BASE",
-    "wiskitki-kosciol:DEPTH"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/windows_mask.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/lamps_mask.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/light_on_surfaces.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/light_glow.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/lighting.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-    "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
-   ],
-   "queue_order": -968
-  },
-  {
-   "id": "mszczonow-kosciol:LIGHT",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "LIGHT",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:BASE",
-    "mszczonow-kosciol:DEPTH"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/windows_mask.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/lamps_mask.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/light_on_surfaces.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/light_glow.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/lighting.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-    "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
-   ],
-   "queue_order": -967
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:LIGHT",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "LIGHT",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:BASE",
-    "grodzisk-mazowiecki-kosciol:DEPTH"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/windows_mask.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/lamps_mask.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/light_on_surfaces.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/light_glow.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/lighting.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-    "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
-   ],
-   "queue_order": -966
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:LIGHT",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "LIGHT",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:BASE",
-    "skierniewice-palac-prymasowski:DEPTH"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/windows_mask.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/lamps_mask.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/light_on_surfaces.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/light_glow.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/lighting.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-    "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
-   ],
-   "queue_order": -965
-  },
-  {
-   "id": "wiskitki-kosciol:SURFACE",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "SURFACE",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:BASE",
-    "wiskitki-kosciol:DEPTH",
-    "wiskitki-kosciol:TRUNKS",
-    "wiskitki-kosciol:SPRING",
-    "wiskitki-kosciol:SUMMER",
-    "wiskitki-kosciol:AUTUMN",
-    "wiskitki-kosciol:WINTER"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/wetness_mask.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/snow_cover_back.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/snow_cover_front.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/water_mask.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/surfaces.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-    "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
-   ],
-   "queue_order": -964
-  },
-  {
-   "id": "mszczonow-kosciol:SURFACE",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "SURFACE",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:BASE",
-    "mszczonow-kosciol:DEPTH",
-    "mszczonow-kosciol:TRUNKS",
-    "mszczonow-kosciol:SPRING",
-    "mszczonow-kosciol:SUMMER",
-    "mszczonow-kosciol:AUTUMN",
-    "mszczonow-kosciol:WINTER"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/wetness_mask.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/snow_cover_back.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/snow_cover_front.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/water_mask.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/surfaces.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-    "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
-   ],
-   "queue_order": -963
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:SURFACE",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "SURFACE",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:BASE",
-    "grodzisk-mazowiecki-kosciol:DEPTH",
-    "grodzisk-mazowiecki-kosciol:TRUNKS",
-    "grodzisk-mazowiecki-kosciol:SPRING",
-    "grodzisk-mazowiecki-kosciol:SUMMER",
-    "grodzisk-mazowiecki-kosciol:AUTUMN",
-    "grodzisk-mazowiecki-kosciol:WINTER"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/wetness_mask.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/snow_cover_back.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/snow_cover_front.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/water_mask.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/surfaces.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-    "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
-   ],
-   "queue_order": -962
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:SURFACE",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "SURFACE",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:BASE",
-    "skierniewice-palac-prymasowski:DEPTH",
-    "skierniewice-palac-prymasowski:TRUNKS",
-    "skierniewice-palac-prymasowski:SPRING",
-    "skierniewice-palac-prymasowski:SUMMER",
-    "skierniewice-palac-prymasowski:AUTUMN",
-    "skierniewice-palac-prymasowski:WINTER"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/wetness_mask.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/snow_cover_back.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/snow_cover_front.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/water_mask.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/surfaces.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-    "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
-   ],
-   "queue_order": -961
-  },
-  {
-   "id": "wiskitki-kosciol:PREVIEW",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "PREVIEW",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:BASE",
-    "wiskitki-kosciol:DEPTH",
-    "wiskitki-kosciol:TRUNKS",
-    "wiskitki-kosciol:SPRING",
-    "wiskitki-kosciol:SUMMER",
-    "wiskitki-kosciol:AUTUMN",
-    "wiskitki-kosciol:WINTER",
-    "wiskitki-kosciol:LIGHT",
-    "wiskitki-kosciol:SURFACE",
-    "shared:QA"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/previews/spring_day.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/previews/summer_day.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/previews/autumn_clear_night.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/previews/autumn_rain_wet.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/previews/winter_clear_snow.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/previews/fog_depth.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/previews/alpha_contact_sheet.png",
-    "assets/wallpapers/scenes/wiskitki-kosciol/previews/compositions.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-    "Brak implementacji animacji; podglądy służą kontroli materiałów."
-   ],
-   "queue_order": -960
-  },
-  {
-   "id": "mszczonow-kosciol:PREVIEW",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "PREVIEW",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:BASE",
-    "mszczonow-kosciol:DEPTH",
-    "mszczonow-kosciol:TRUNKS",
-    "mszczonow-kosciol:SPRING",
-    "mszczonow-kosciol:SUMMER",
-    "mszczonow-kosciol:AUTUMN",
-    "mszczonow-kosciol:WINTER",
-    "mszczonow-kosciol:LIGHT",
-    "mszczonow-kosciol:SURFACE",
-    "shared:QA"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/previews/spring_day.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/previews/summer_day.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/previews/autumn_clear_night.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/previews/autumn_rain_wet.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/previews/winter_clear_snow.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/previews/fog_depth.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/previews/alpha_contact_sheet.png",
-    "assets/wallpapers/scenes/mszczonow-kosciol/previews/compositions.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-    "Brak implementacji animacji; podglądy służą kontroli materiałów."
-   ],
-   "queue_order": -959
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:PREVIEW",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "PREVIEW",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:BASE",
-    "grodzisk-mazowiecki-kosciol:DEPTH",
-    "grodzisk-mazowiecki-kosciol:TRUNKS",
-    "grodzisk-mazowiecki-kosciol:SPRING",
-    "grodzisk-mazowiecki-kosciol:SUMMER",
-    "grodzisk-mazowiecki-kosciol:AUTUMN",
-    "grodzisk-mazowiecki-kosciol:WINTER",
-    "grodzisk-mazowiecki-kosciol:LIGHT",
-    "grodzisk-mazowiecki-kosciol:SURFACE",
-    "shared:QA"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/spring_day.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/summer_day.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/autumn_clear_night.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/autumn_rain_wet.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/winter_clear_snow.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/fog_depth.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/alpha_contact_sheet.png",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/previews/compositions.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-    "Brak implementacji animacji; podglądy służą kontroli materiałów."
-   ],
-   "queue_order": -958
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:PREVIEW",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "PREVIEW",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:BASE",
-    "skierniewice-palac-prymasowski:DEPTH",
-    "skierniewice-palac-prymasowski:TRUNKS",
-    "skierniewice-palac-prymasowski:SPRING",
-    "skierniewice-palac-prymasowski:SUMMER",
-    "skierniewice-palac-prymasowski:AUTUMN",
-    "skierniewice-palac-prymasowski:WINTER",
-    "skierniewice-palac-prymasowski:LIGHT",
-    "skierniewice-palac-prymasowski:SURFACE",
-    "shared:QA"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/spring_day.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/summer_day.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/autumn_clear_night.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/autumn_rain_wet.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/winter_clear_snow.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/fog_depth.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/alpha_contact_sheet.png",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/previews/compositions.json"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-    "Brak implementacji animacji; podglądy służą kontroli materiałów."
-   ],
-   "queue_order": -957
-  },
-  {
-   "id": "wiskitki-kosciol:QA",
-   "scene_id": "wiskitki-kosciol",
-   "stage": "QA",
-   "status": "TODO",
-   "dependencies": [
-    "wiskitki-kosciol:PREVIEW"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/wiskitki-kosciol/scene_manifest.json",
-    "assets/wallpapers/scenes/wiskitki-kosciol/qa_report.json",
-    "assets/wallpapers/scenes/wiskitki-kosciol/scene.zip"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-    "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
-   ],
-   "queue_order": -956
-  },
-  {
-   "id": "mszczonow-kosciol:QA",
-   "scene_id": "mszczonow-kosciol",
-   "stage": "QA",
-   "status": "TODO",
-   "dependencies": [
-    "mszczonow-kosciol:PREVIEW"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/mszczonow-kosciol/scene_manifest.json",
-    "assets/wallpapers/scenes/mszczonow-kosciol/qa_report.json",
-    "assets/wallpapers/scenes/mszczonow-kosciol/scene.zip"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-    "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
-   ],
-   "queue_order": -955
-  },
-  {
-   "id": "grodzisk-mazowiecki-kosciol:QA",
-   "scene_id": "grodzisk-mazowiecki-kosciol",
-   "stage": "QA",
-   "status": "TODO",
-   "dependencies": [
-    "grodzisk-mazowiecki-kosciol:PREVIEW"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/scene_manifest.json",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/qa_report.json",
-    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/scene.zip"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-    "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
-   ],
-   "queue_order": -954
-  },
-  {
-   "id": "skierniewice-palac-prymasowski:QA",
-   "scene_id": "skierniewice-palac-prymasowski",
-   "stage": "QA",
-   "status": "TODO",
-   "dependencies": [
-    "skierniewice-palac-prymasowski:PREVIEW"
-   ],
-   "expected_outputs": [
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/scene_manifest.json",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/qa_report.json",
-    "assets/wallpapers/scenes/skierniewice-palac-prymasowski/scene.zip"
-   ],
-   "artifacts": [],
-   "qa": {},
-   "notes": [
-    "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-    "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
-   ],
-   "queue_order": -953
-  }
- ]
+  ]
 }
