@@ -39,9 +39,9 @@
     "REVIEW": 1,
     "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 29,
+    "REWORK": 33,
     "BLOCKED": 0,
-    "TODO": 518,
+    "TODO": 514,
     "N_A": 0
   },
   "format": {
@@ -97,25 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261130T0202Z-olsztyn-independent",
-    "acquired_at": "2026-11-30T02:02:36Z",
-    "heartbeat_at": "2026-11-30T02:02:36Z",
-    "expires_at": "2026-11-30T02:55:00Z",
-    "source_commit": "3005a2966698f9d9cc6c81fe9a9f67bb1a771dfa",
-    "task_ids": [
-      "olsztyn-zamek:BASE"
-    ],
-    "mode": "manual_download_local_agent",
-    "purpose": "New standalone Olsztyn-only text-to-image invocation, first image request in this run, no input image or Hiellego edit. Reference re-inspected: official park-podzamcze.jpg (large brick gable with pale vertical panels on left, round conical tower at right, connecting wall, low pedestrian bridge, blue railings, weir, foreground Lyna, left willow footprint). Wide 16:9 neutral realistically painted RGB; no fixed foliage, light effects or water foam, no people, flat chroma or plain sky. Reject wrong object, preserve usable master for repair."
-  },
+  "active_run": null,
   "updated_on": "2026-11-30",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 32,
+    "REWORK": 33,
     "TODO": 514,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -12455,7 +12443,7 @@
       "id": "olsztyn-zamek:BASE",
       "scene_id": "olsztyn-zamek",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "olsztyn-zamek:REF"
       ],
@@ -12471,33 +12459,30 @@
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "2026-11-30: actual generator result wrong object (Hiellego instead of Olsztyn); no useful master; retain TODO, require independent new method. docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json"
+        "2026-11-30: actual generator result wrong object (Hiellego instead of Olsztyn); no useful master; retain TODO, require independent new method. docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json",
+        "2026-11-30: independent generation returned actual correct Olsztyn master; ACCEPT_FOR_REPAIR, WAITING_UPLOAD. Previous wrong-object rejection preserved. docs/wallpapers/audit/2026-11-30/olsztyn-independent-master.json"
       ],
       "queue_order": 216,
-      "lease": {
-        "run_id": "wallpapers-20261130T0202Z-olsztyn-independent",
-        "acquired_at": "2026-11-30T02:02:36Z",
-        "heartbeat_at": "2026-11-30T02:02:36Z",
-        "expires_at": "2026-11-30T02:55:00Z",
-        "source_commit": "3005a2966698f9d9cc6c81fe9a9f67bb1a771dfa"
-      },
+      "lease": null,
       "updated_at": "2026-11-30T02:02:36Z",
       "attempts": 2,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "REGENERATE_UNDELIVERED",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "active_method": "New standalone Olsztyn-only text-to-image invocation, first image request in this run, no input image or Hiellego edit. Reference re-inspected: official park-podzamcze.jpg (large brick gable with pale vertical panels on left, round conical tower at right, connecting wall, low pedestrian bridge, blue railings, weir, foreground Lyna, left willow footprint). Wide 16:9 neutral realistically painted RGB; no fixed foliage, light effects or water foam, no people, flat chroma or plain sky. Reject wrong object, preserve usable master for repair.",
-        "quality_gate": "REGENERATE_REQUIRED",
-        "accepted_for_repair": false,
-        "best_version": null,
-        "next_action": "Independent scene-specific Olsztyn generation with no inherited Hiellego image context; inspected castle/Łyna reference and explicit correct scene verification.",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "accepted_for_repair": true,
+        "best_version": "olsztyn-zamek-20261130T0202Z-independent-v1",
+        "next_action": "After intake preserve castle silhouette and the correct gable/tower relationship; add top clearance by controlled framing or outpainting, restore documented willow and bank planting footprints (no baked seasonal foliage), correct bridge/weir proportions as needed, then separate water, foam/reflections, architecture, neutral terrain and sky alpha. Validate native composites before camera freeze and BASE acceptance.",
         "last_result": {
-          "report": "docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json",
-          "candidate_id": "olsztyn-zamek-20261130T0001Z-wrong-scene",
-          "decision": "REJECTED_WRONG_SCENE",
-          "sha256": "b9ee0967d1fde800478159c1ac9d60899cfbc366b02ae63d081f9bb86ea8e022",
+          "report": "docs/wallpapers/audit/2026-11-30/olsztyn-independent-master.json",
+          "candidate_id": "olsztyn-zamek-20261130T0202Z-independent-v1",
+          "handoff_id": "olsztyn-zamek-20261130T0202Z-independent",
+          "sha256": "d5f364ad2c8ae066b620257a9a9b60171ab7308c3280639ab27867510d412e82",
+          "decision": "ACCEPT_FOR_REPAIR",
+          "progress": "Correct scene obtained; original PNG measured and ZIP verified",
           "production_ready": false
         },
         "prior_iteration_snapshot": {
@@ -12510,10 +12495,12 @@
             "production_ready": false
           },
           "previous_active_method": "Independent neutral RGB Olsztyn castle from official Park Podzamcze reference viewed in this run; actual river-level gable block left, wall and round conical tower right, real bridge/weir in foreground, willow planting sites and river independent. Wide 16:9 without horizontal stretching. No new sky effects, no people, no permanent foam or seasonal leaves; flat chroma key sky."
-        }
+        },
+        "prior_failure_key": "OLSZTYN_WRONG_SCENE_CONTEXT_INHERITANCE",
+        "prior_resume_condition": "Independent scene-specific Olsztyn generation with no inherited Hiellego image context; inspected castle/Łyna reference and explicit correct scene verification."
       },
-      "failure_key": "OLSZTYN_WRONG_SCENE_CONTEXT_INHERITANCE",
-      "resume_condition": "Independent scene-specific Olsztyn generation with no inherited Hiellego image context; inspected castle/Łyna reference and explicit correct scene verification."
+      "failure_key": null,
+      "resume_condition": "Obtain and verify actual intake/readback for olsztyn-zamek-20261130T0202Z-independent; then After intake preserve castle silhouette and the correct gable/tower relationship; add top clearance by controlled framing or outpainting, restore documented willow and bank planting footprints (no baked seasonal foliage), correct bridge/weir proportions as needed, then separate water, foam/reflections, architecture, neutral terrain and sky alpha. Validate native composites before camera freeze and BASE acceptance."
     },
     {
       "id": "olsztyn-zamek:DEPTH",
@@ -25029,7 +25016,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Bialystok pilot REWORK; 2 actual candidates rejected, no new DONE, lease released.",
+  "last_run_note": "Olsztyn correct scene ACCEPT_FOR_REPAIR; one genuine PNG ZIP WAITING_UPLOAD, Hiellego prior handoff unchanged; lease released.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -26669,6 +26656,22 @@
     "source_sha256": "65584e320d3fcd250416148be0fbf483c3554bdd434eb48e9e17f2bb1136b5f9",
     "preferred": "v2",
     "new_done": 0,
+    "lease_released": true
+  },
+  "last_olsztyn_independent_master": {
+    "run_id": "wallpapers-20261130T0202Z-olsztyn-independent",
+    "source_commit": "3005a2966698f9d9cc6c81fe9a9f67bb1a771dfa",
+    "reservation_commit": "e1297948bfc9d49043e76e3ac71bd506d869e3ad",
+    "task_id": "olsztyn-zamek:BASE",
+    "report": "docs/wallpapers/audit/2026-11-30/olsztyn-independent-master.json",
+    "candidate_id": "olsztyn-zamek-20261130T0202Z-independent-v1",
+    "handoff_id": "olsztyn-zamek-20261130T0202Z-independent",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "sha256": "d5f364ad2c8ae066b620257a9a9b60171ab7308c3280639ab27867510d412e82",
+    "new_generations": 1,
+    "new_done": 0,
+    "active_handoffs": 2,
+    "production_ready": false,
     "lease_released": true
   }
 }

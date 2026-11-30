@@ -969,3 +969,7 @@ Odzyskano i zweryfikowano oryginał v2 Hiellego (SHA-256 zgodny z rejestrem), ob
 ## wallpapers-20261130T0059Z-hiellego-matte-pilot
 2026-11-30: alternate RGB source hash verified from actual ZIP; local soft matte v2 removes strong measured magenta spill in test day/night composites (1150 -> 0), 7232 fractional alpha pixels, 1430107 protected pixels unchanged; v1 rejected for increased spill. V2 slightly softens distant roofline; fixture only. No production BASE/camera freeze; same original handoff. docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json
 - 0 new generations; 0 new DONE; active handoffs 1/4; no runtime/agent/workflow/automation changes. Source and existing history unchanged. Lease released.
+
+
+## 30.11.2026 — Olsztyn: niezależna generacja mastera
+Olsztyn-zamek:BASE: poprawne miejsce po wcześniejszym błędzie kontekstu. 1 realny RGB PNG 1672×941, ACCEPT_FOR_REPAIR, nowy ZIP DriveDeck-20261130T0202Z-olsztyn.zip ze zweryfikowanym manifestem i pełnym odczytem. Dalsze miejscowe korekty: górny margines szczytu, proporcje mostu/progu, miejsca nasadzeń wierzby, oddzielenie wody i alfy. Hiellego bez duplikatu, poprzedni handoff nadal oczekuje. 62/610 DONE, 0 BASE DONE, 2/4 aktywnych przekazań, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/olsztyn-independent-master.json.

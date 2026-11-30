@@ -1,5 +1,9 @@
 
 
+## 30.11.2026 — Olsztyn: niezależna generacja mastera
+Olsztyn-zamek:BASE: poprawne miejsce po wcześniejszym błędzie kontekstu. 1 realny RGB PNG 1672×941, ACCEPT_FOR_REPAIR, nowy ZIP DriveDeck-20261130T0202Z-olsztyn.zip ze zweryfikowanym manifestem i pełnym odczytem. Dalsze miejscowe korekty: górny margines szczytu, proporcje mostu/progu, miejsca nasadzeń wierzby, oddzielenie wody i alfy. Hiellego bez duplikatu, poprzedni handoff nadal oczekuje. 62/610 DONE, 0 BASE DONE, 2/4 aktywnych przekazań, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/olsztyn-independent-master.json.
+
+
 ## 30.11.2026 — Hiellego: pilot miękkiej maski nieba
 Sprawdzono rzeczywisty master RGB z istniejącego ZIP (SHA-256 zgodny). Dwie lokalne metody mattingu: v1 odrzucona z powodu nasilonej magenty; v2 usunęła silne przebarwienia w badanym pasie na dwóch tłach (1150 → 0), 7232 piksele częściowej alfy, 1430107 pikseli ochronionego wnętrza bez zmian. V2 pozostaje fixture, z lekkim zmiękczeniem dalekich dachów; architektura i kadr wymagają dalszej korekty. Skrypt i raport zapisane; PNG lokalne, bez pełnego binarnego readback main. Oryginał oraz 1/4 WAITING_UPLOAD bez zmian. 62/610 DONE, 0 BASE DONE, brak nowych generacji, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json.
 
