@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "run_id": "wallpapers-20261130T1104Z-olsztyn-frame",
+  "report": "docs/wallpapers/audit/2026-11-30/olsztyn-reversible-frame.json",
+  "source_commit": "d89aefd7e003582dd3c0327c0009b223e437f4d4",
+  "source_candidate": "olsztyn-zamek-20261130T0202Z-independent-v1",
+  "source_sha256": "d5f364ad2c8ae066b620257a9a9b60171ab7308c3280639ab27867510d412e82",
+  "script_path": "scripts/wallpapers/pilot_olsztyn_reframe.py",
+  "decision": "PASS_REVERSIBLE_REFRAME_FIXTURE_ONLY",
+  "metrics": {
+    "clearance_before_px": 13,
+    "clearance_after_px": 61,
+    "shift_xy": [
+      0,
+      48
+    ],
+    "retained_pixels": 1493096,
+    "retained_changed_pixels": 0,
+    "discarded_bottom_pixels": 80256,
+    "reconstruction_error_pixels": 0
+  },
+  "local_replay_byte_identical": 6,
+  "new_generations": 0,
+  "new_done": 0,
+  "active_handoffs": 2,
+  "production_ready": false,
+  "lease_released": true,
+  "lease_commit": "b1ad1bbe7f2011d270418aa16636c80fb4a5848c",
+  "source_path": "assets/wallpapers/candidates/olsztyn-zamek-local-intake-d5f364ad2c8ae066/master.png",
+  "reference": {
+    "page": "https://visit.olsztyn.eu/place/855/park-podzamcze",
+    "image": "https://visit.olsztyn.eu/media/1d/8a/2b/1d8a2b3f6689719b73e49d1a7d5daa55/park-podzamcze.jpg",
+    "observed": "Official photo shows castle gable, round tower, smaller bridge/weir and mature willow on left. Viewed in this run; no source photo pixels copied."
+  },
+  "method": "Verify native source SHA-256, RGB 1672x941. Integer translation +48 px vertically with first chroma row extension and bottom crop, preserve removed strip for exact source reconstruction. No interpolation or resynthesis of architecture. Day/dark diagnostic hard-key composite only. Local replay matched all six outputs.",
+  "visual_review": "Compared actual original and reframed day/dark composites. Apex clearance is visibly improved, all architecture, bridge and water contacts remain visible. Tradeoff: less river in lower foreground; magenta fringe on diagnostic hard key is not a production alpha. Keep canonical original until geometry repair; retain reframe as a reproducible optional framing variant.",
+  "local_files": {
+    "comparison.jpg": {
+      "bytes": 207364,
+      "sha256": "a2ace890c20c951d15da3d0193d2e67b7cb1a63a36a33077da11db68ea0634ec"
+    },
+    "day-diagnostic.png": {
+      "bytes": 1876562,
+      "sha256": "2abfd92341f39b1f819f5a649aaae01968be4202097e3f86ce29a600f7fcefbf"
+    },
+    "night-diagnostic.png": {
+      "bytes": 1876836,
+      "sha256": "f5f69988a7cdd185b1cb86a1188072908a453177429b141e2aafeb188e3dfce7"
+    },
+    "original-bottom-strip.png": {
+      "bytes": 130452,
+      "sha256": "2bf92af7281a8ed76439fad55d23c72e010bf7f771b10b87bfb693f16516d219"
+    },
+    "reframed-rgb.png": {
+      "bytes": 2275739,
+      "sha256": "74985f80e3be48644612c1a247406647184d981fdd9bf4780167181301631f88"
+    }
+  },
+  "limitations": [
+    "Local original hash matches recorded intake. Independent large binary readback from main is still not established; native reference download failed DNS, official reference viewed via web image search.",
+    "Existing masks remain registered to original; if this alternative is chosen apply identical y+48 mapping and crop, or retrace on new art geometry. No masks were republished in this pilot.",
+    "No production audit or full BASE acceptance; no final alpha, vegetation or water correction. Local PNGs not promoted to main or runtime."
+  ],
+  "next_action": "Targeted artistic correction of bridge/weir proportions and mature willow planting footprint using original; preserve full river area if possible and choose between original and +48 framing after geometry correction. Re-register layers; do not keep polishing the old frame.",
+  "intake_check": {
+    "open_prs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "new_unreviewed": 0,
+    "waiting_upload": [
+      "opole-ratusz",
+      "kielce-palac-biskupow"
+    ]
+  }
+}

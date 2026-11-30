@@ -625,3 +625,7 @@ Kielce, Pałac Biskupów Krakowskich: pierwszy rzeczywisty master RGB 1672×941,
 
 ## 30.11.2026 — Kielce: prześwity latarni, podwójny klucz
 Kielce: lokalny pilot na zweryfikowanym oryginale RGB z ZIP. Zidentyfikowano 15 oddzielnych składowych magenta (660 px) i białe fragmenty nieba w trzech latarniach; w obrębie 379 pikseli białych seed liczba z alfą >20 zmalała z 379 do 5. 883275 chronionych pikseli bez zmian, 9941 częściowej alfy, 5/5 wyników odtworzono bajt w bajt. Wersja v2 lepsza wizualnie, pozostają drobne obwódki i konieczne korekty artystyczne. Skrypt i raport na main, PNG lokalne; oryginalny handoff bez zmian. REWORK / QUEUED, 62 DONE / 35 REWORK / 1 REVIEW / 512 TODO, BASE 0/49, QA 0/49, WAITING_UPLOAD 2/4, brak nowych PR i generacji. Raport: docs/wallpapers/audit/2026-11-30/kielce-lantern-matte.json.
+
+### 2026-11-30 — Olsztyn: reversible frame pilot
+
+2026-11-30: Olsztyn reversible frame pilot: upper clearance 13 -> 61 px, native 1672x941, 1493096 retained pixels unchanged, 80256 lower foreground pixels cropped and retained as reversible strip, exact original reconstruction (0 errors), six local files replay byte-identical. Actual day/dark comparison shows improved clearance at cost of reduced river foreground. Original remains best canonical master, optional reframe only; no camera freeze, new BASE DONE or handoff. docs/wallpapers/audit/2026-11-30/olsztyn-reversible-frame.json
