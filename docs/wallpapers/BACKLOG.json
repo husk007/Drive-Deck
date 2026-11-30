@@ -100,11 +100,12 @@
   "active_run": {
     "run_id": "wallpapers-20261130T0001Z-hiellego-corrective",
     "acquired_at": "2026-11-30T00:01:00Z",
-    "heartbeat_at": "2026-11-30T00:01:00Z",
+    "heartbeat_at": "2026-11-30T00:05:00Z",
     "expires_at": "2026-11-30T00:50:00Z",
     "source_commit": "bfa7fd3b05170ea59e22edcc6ee7b7839f60b92c",
     "task_ids": [
-      "zyrardow-hiellego:BASE"
+      "zyrardow-hiellego:BASE",
+      "olsztyn-zamek:BASE"
     ],
     "mode": "manual_download_local_agent",
     "purpose": "Targeted Hiellego corrective master pilot; original v2 fully recovered from library, source SHA256 verified locally and actual selected Onet gallery photo viewed; preserve recognizable geometry, replace wrong planter inventory."
@@ -113,9 +114,9 @@
   "status_counts": {
     "DONE": 62,
     "REWORK": 31,
-    "TODO": 515,
+    "TODO": 514,
     "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -12438,7 +12439,7 @@
       "id": "olsztyn-zamek:BASE",
       "scene_id": "olsztyn-zamek",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "olsztyn-zamek:REF"
       ],
@@ -12455,7 +12456,23 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
-      "queue_order": 216
+      "queue_order": 216,
+      "lease": {
+        "run_id": "wallpapers-20261130T0001Z-hiellego-corrective",
+        "acquired_at": "2026-11-30T00:05:00Z",
+        "heartbeat_at": "2026-11-30T00:05:00Z",
+        "expires_at": "2026-11-30T00:50:00Z",
+        "source_commit": "4043d16f3bfe19fc76566d911b06600c8684f4cd"
+      },
+      "updated_at": "2026-11-30T00:05:00Z",
+      "attempts": 1,
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "NEW_BASE",
+        "previous_status": "TODO",
+        "active_method": "Independent neutral RGB Olsztyn castle from official Park Podzamcze reference viewed in this run; actual river-level gable block left, wall and round conical tower right, real bridge/weir in foreground, willow planting sites and river independent. Wide 16:9 without horizontal stretching. No new sky effects, no people, no permanent foam or seasonal leaves; flat chroma key sky."
+      }
     },
     {
       "id": "olsztyn-zamek:DEPTH",
