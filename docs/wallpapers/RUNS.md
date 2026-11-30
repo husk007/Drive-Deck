@@ -1037,3 +1037,7 @@ Czestochowa-jasna-gora:BASE — oryginał RGB 1672×941, 2 240 910 B, SHA-256 i 
 
 ## 30.11.2026 — Częstochowa: pilot prześwitów i ogrodzenia
 Czestochowa-jasna-gora:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał RGB 1672×941 (SHA-256 bf5db20f…; lokalna tożsamość blob zgodna z intake). V2 maski ograniczył silną magentę w widocznych pikselach z 187 do 23 względem v1, zachował 687909 chronionych pikseli i 11928 częściowo przezroczystych; 5/5 plików powtarzalnych. Obejrzano krzyż, miecz, prześwity wieży, łuk i ogrodzenie oraz kompozyty z jasnym i ciemnym tłem. Pozostały lokalne różowe/zielone obwódki i poprawki artystyczne. Oryginał zachowany, wyłącznie fixture, bez BASE DONE i bez runtime. 62/610 DONE, 0/49 BASE, 0/49 QA, 0/4 aktywnych handoffów. Raport: docs/wallpapers/audit/2026-11-30/czestochowa-ironwork-matte.json.
+
+
+## 30.11.2026 — decyzja właściciela: cztery lokalne sceny jako pierwsze
+Dodano Wiskitki, Mszczonów, Grodzisk Mazowiecki i Skierniewice jako sceny rozszerzenia (BACKLOG-LOCAL.json, 48 rekordów, queue_order ujemne). REF 4/4 DONE: obejrzane zdjęcia z Wikimedia Commons, autor/licencja zapisane, pliki reference.json i camera.json w commicie 18c724a, SHA-256 i blob Git zapisane w artifacts. BACKLOG.json bez zmian (62/610 DONE). select_work.py: pierwsze wykonalne zadania to wiskitki-kosciol:BASE, mszczonow-kosciol:BASE, grodzisk-mazowiecki-kosciol:BASE, skierniewice-palac-prymasowski:BASE. Agent Termux/importer v4 przyjmują lokalne BASE (aktualizacja na telefonie oczekuje). Brak generacji, brak nowych PNG.

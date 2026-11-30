@@ -1,5 +1,9 @@
 # Produkcja biblioteki tapet — instrukcja wykonania
 
+## 30.11.2026 — cztery lokalne sceny na początku kolejki
+
+Decyzja właściciela: Wiskitki, Mszczonów, Grodzisk Mazowiecki i Skierniewice (miasta przy Żyrardowie, w których właściciel testuje aplikację) są generowane przed resztą kolejki. Zakres po decyzji: 49 scen assets-v1 (BACKLOG.json, 610 rekordów, bez zmian) + 4 sceny lokalne (BACKLOG-LOCAL.json, 48 rekordów: wiskitki-kosciol, mszczonow-kosciol, grodzisk-mazowiecki-kosciol, skierniewice-palac-prymasowski) = 53 sceny, 658 rekordów. Kolejka rozszerzenia: [BACKLOG-LOCAL.json](BACKLOG-LOCAL.json) — ten sam schemat i kontrakty wyjść co BACKLOG.json, ujemne queue_order. REF 4/4 DONE (Commons, obejrzane miniatury, licencje w reference.json); pierwsze wykonalne zadania to cztery BASE. `select_work.py` dołącza kolejkę automatycznie; agent Termux i importer obsługują ją od 30.11 (wymaga jednorazowej aktualizacji agenta na telefonie). Zadania lokalne zapisuj w BACKLOG-LOCAL.json, nie w BACKLOG.json.
+
 ## 29.11.2026 — produkcja iteracyjna i odzyskanie kandydatow
 
 Decyzja wlasciciela: nie wymagamy idealnej fotografii na etapie mastera. Najpierw rozpoznawalne miejsce i atrakcyjny, czytelny kadr, pozniej miejscowe poprawki artystyczne, usuniecie tla i naprawa alfa, warstwy i odbior koncowy. Drobne roznice detali otoczenia, kolorystyki, perspektywy przed zamrozeniem kadru i liczby malych okien sa dopuszczalne, jesli nie zacieraja tozsamosci miejsca ani funkcji warstwy. Wady naprawialne nie sa powodem wyrzucenia calego obrazu. Zachowuj najlepsza wersje i porownuj wersje przed/po. Napraw istniejace pliki zamiast generowac od nowa, gdy to wykonalne.

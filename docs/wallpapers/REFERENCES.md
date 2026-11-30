@@ -131,3 +131,17 @@ Powyższe źródła sprawdzają tożsamość obiektu i sens geograficzny kadru. 
 ### Hiellego — supplementary photo evidence, 2026-11-25
 
 [Inventory comparison](audit/2026-11-25/p0-hiellego-independent-inventory.json): three supplementary photographs, reverse and entrance views; no change of selected canonical Onet frame or accepted REF artifacts.
+
+
+---
+
+# Sceny lokalne przy Żyrardowie (30.11.2026)
+
+Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozytorium. Szczegóły kadru, inwentarz i zakazy: reference.json każdej sceny.
+
+| Scena | Główne źródło | Autor, data, licencja | Dodatkowe |
+|---|---|---|---|
+| wiskitki-kosciol | https://commons.wikimedia.org/wiki/File:2013_All_Saints_church_in_Wiskitki_-_01.jpg | Jolanta Dyr, 2013-06-02, CC BY-SA 3.0 | MOs810 2021 (CC BY-SA 4.0), Przemysław Jahr 2012 (PD) |
+| mszczonow-kosciol | https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw_Jana_Chrzciciela_w_Mszczonowie.jpg | Przemysław Jahr, 2013-02-15, domena publiczna | Sylwia Botev 2022 (CC BY 3.0 PL) |
+| grodzisk-mazowiecki-kosciol | https://commons.wikimedia.org/wiki/File:Grodzisk_Maz.,_Ko%C5%9Bci%C3%B3%C5%82_p.w._%C5%9Awi%C4%99tej_Anny_03.jpg | Andrzej Błaszczak, 2021-05-13, CC BY-SA 4.0 | to samo 01 (CC BY-SA 4.0), Jan Stradowski 2007 (CC BY 3.0) |
+| skierniewice-palac-prymasowski | https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg | Piotr Kożurno, 2012-05-03, CC BY-SA 3.0 | Pko 2012 (CC BY-SA 4.0), Piotr Cyniak 2015 nocą (CC BY-SA 4.0) |

@@ -58,6 +58,18 @@ Każdy wpis ma własny reference.json i camera.json; przed rozpoczęciem grafiki
 | region-dolina-wisly | Dolina Wisły | Naturalny roztokowy odcinek środkowej Wisły, łachy i wyspy | DONE | TODO | nie: brak strefy, pokazywany region lub „Polska” |
 | region-mazowsze | Mazowsze | Pola, polna droga i głowiaste wierzby na obrzeżach Kampinosu | DONE | TODO | nie: własna strefa, krajobraz wektorowy |
 
+
+## Sceny lokalne (rozszerzenie 30.11.2026, pierwsze w kolejce)
+
+Decyzja właściciela; kolejka [BACKLOG-LOCAL.json](BACKLOG-LOCAL.json), 12 etapów na scenę jak w assets-v1. Region w aplikacji (`RegionResolver`) już istnieje i do czasu gotowych warstw pokazuje scenę wektorową.
+
+| ID | Miasto | Motyw | REF | BASE | Region aplikacji | Główne źródło (Commons) |
+|---|---|---|---|---|---|---|
+| wiskitki-kosciol | Wiskitki | Neogotycki kościół Wszystkich Świętych, dwie wieże i wolnostojąca dzwonnica | DONE | TODO | WISKITKI | Jolanta Dyr, 2013, CC BY-SA 3.0 |
+| mszczonow-kosciol | Mszczonów | Klasycystyczny kościół św. Jana Chrzciciela, wieża nad frontonem z zegarem | DONE | TODO | MSZCZONOW | Przemysław Jahr, 2013, domena publiczna |
+| grodzisk-mazowiecki-kosciol | Grodzisk Mazowiecki | Biały kościół św. Anny, wieża z ciemnym barokowym hełmem | DONE | TODO | GRODZISK_MAZOWIECKI | Andrzej Błaszczak, 2021, CC BY-SA 4.0 |
+| skierniewice-palac-prymasowski | Skierniewice | Pałac Prymasowski, zielony dach, balkon, wieża-pawilon | DONE | TODO | SKIERNIEWICE | Piotr Kożurno, 2012, CC BY-SA 3.0 |
+
 ## Kolejka materiałów i wspólne zasoby
 
 Etapy każdej sceny: REF, BASE, DEPTH, TRUNKS, SPRING, SUMMER, AUTUMN, WINTER, LIGHT, SURFACE, PREVIEW, QA. Nie wymagamy 12 etapów jednego miasta przed rozpoczęciem innego. Kolejne sceny nie muszą oczekiwać na Hiellego, lecz każda zachowuje własne zależności.

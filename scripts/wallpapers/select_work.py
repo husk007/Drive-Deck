@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Read-only queue planner; explicit capabilities and changed-input evidence."""
+"""Read-only queue planner; explicit capabilities and changed-input evidence.
+
+The frozen assets-v1 queue (BACKLOG.json, 49 scenes / 610 records) is checked exactly as before.
+An owner-approved extension queue (BACKLOG-LOCAL.json, same task schema) is appended when it
+exists: its own declared counts must match, IDs must not collide, and its dependencies may point
+to its own tasks or to existing assets-v1 tasks (e.g. shared:QA). Lower queue_order runs first.
+"""
 import argparse
 import collections
 import json
@@ -11,12 +17,32 @@ PENDING = {'TODO', 'REWORK', 'BLOCKED', 'REVIEW'}
 MANDATORY = {'REF', 'BASE', 'DEPTH', 'PREVIEW', 'QA'}
 
 
-def plan(backlog, capabilities, changed, masters=None, inputs=None):
+def merge_extension(backlog, extension):
+    """assets-v1 tasks plus validated extension tasks (the base queue itself is not modified)."""
+    tasks = list(backlog['tasks'])
+    if not extension:
+        return tasks
+    if extension.get('extends') != backlog.get('asset_version'):
+        raise ValueError('extension queue does not extend this asset version')
+    own = extension['tasks']
+    counts = extension.get('counts', {})
+    if len(own) != counts.get('tasks') or len(extension['scenes']) != counts.get('scenes'):
+        raise ValueError('extension scope mismatch')
+    base_ids = {t['id'] for t in tasks}
+    own_ids = {t['id'] for t in own}
+    if len(own_ids) != len(own) or own_ids & base_ids:
+        raise ValueError('extension task IDs must be unique and new')
+    if {t['scene_id'] for t in own} - {s['id'] for s in extension['scenes']}:
+        raise ValueError('extension task for an unknown scene')
+    return tasks + own
+
+
+def plan(backlog, capabilities, changed, masters=None, inputs=None, extension=None):
     masters, inputs = masters or {}, inputs or {}
-    tasks = backlog['tasks']
-    by_id = {t['id']: t for t in tasks}
-    if len(tasks) != 610 or len(by_id) != 610 or len(backlog['scenes']) != 49:
+    if len(backlog['tasks']) != 610 or len({t['id'] for t in backlog['tasks']}) != 610 or len(backlog['scenes']) != 49:
         raise ValueError('assets-v1 scope mismatch')
+    tasks = merge_extension(backlog, extension)
+    by_id = {t['id']: t for t in tasks}
     if any(d not in by_id for t in tasks for d in t['dependencies']):
         raise ValueError('unknown dependency')
     if any(t['stage'] in MANDATORY and t['status'] == 'N_A' for t in tasks):
@@ -30,7 +56,8 @@ def plan(backlog, capabilities, changed, masters=None, inputs=None):
     report = {'counts': dict(counts), 'active_run': backlog.get('active_run'),
               'formally_ready': 0, 'eligible': [], 'holds': {},
               'capabilities': sorted(capabilities), 'changed_evidence': changed,
-              'master_evidence': masters, 'input_evidence': inputs}
+              'master_evidence': masters, 'input_evidence': inputs,
+              'extension_tasks': len(tasks) - len(backlog['tasks'])}
     for t in sorted(tasks, key=lambda x: (x['queue_order'], x['id'])):
         if t['status'] not in PENDING:
             continue
@@ -86,8 +113,11 @@ def main():
             result[tid] = evidence
         return result
 
+    local_path = args.root / 'docs/wallpapers/BACKLOG-LOCAL.json'
+    extension = json.loads(local_path.read_text(encoding='utf-8')) if local_path.is_file() else None
     report = plan(json.loads((args.root / 'docs/wallpapers/BACKLOG.json').read_text(encoding='utf-8')),
-                  set(args.capability), evidence_map(args.changed), evidence_map(args.master), evidence_map(args.input))
+                  set(args.capability), evidence_map(args.changed), evidence_map(args.master), evidence_map(args.input),
+                  extension)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

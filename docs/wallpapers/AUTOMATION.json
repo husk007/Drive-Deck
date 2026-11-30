@@ -5,7 +5,7 @@
   "timezone": "Europe/Warsaw",
   "requested_frequency": "HOURLY",
   "configuration_status": "ENABLED",
-  "stop_condition": "All required tasks DONE; N_A justified; all 49 scene QA stages DONE; overall_status COMPLETE; then disable this automation.",
+  "stop_condition": "All required tasks DONE; N_A justified; all 49 assets-v1 scene QA stages and all 4 local scene QA stages (BACKLOG-LOCAL.json) DONE; overall_status COMPLETE; then disable this automation.",
   "execution_verified": true,
   "last_verified_run": "2026-11-22T22:06:02.098914Z",
   "is_enabled": true,
@@ -62,7 +62,7 @@
     "worker_execution_verified": false
   },
   "local_handoff_contract": "docs/wallpapers/LOCAL-HANDOFF.md",
-  "local_agent_script_sha256": "abbc3bb998cc671d9b92a2e71824b268706374818cc0e792fa22b70286cdfb0f",
+  "local_agent_script_sha256": "97daa7a3fad23312aba1dca024e0f952327f29a269364bdb27c714bb69fba44b",
   "local_agent_path": "scripts/wallpapers/DriveDeck-Agent-local.py",
   "iterative_qa_contract": "docs/wallpapers/ITERATIVE-QA.md",
   "handoff_transport_evidence": {
@@ -76,5 +76,24 @@
     ],
     "report": "docs/wallpapers/audit/2026-11-29/termux-v3-real-upload.json",
     "scope": "Candidate original-byte transport only; not production BASE or native compositor verification."
-  }
+  },
+  "local_backlog": "docs/wallpapers/BACKLOG-LOCAL.json",
+  "owner_priority": {
+    "decided_on": "2026-11-30",
+    "scenes": [
+      "wiskitki-kosciol",
+      "mszczonow-kosciol",
+      "grodzisk-mazowiecki-kosciol",
+      "skierniewice-palac-prymasowski"
+    ],
+    "rule": "Local extension queue first (negative queue_order); assets-v1 scope and counts unchanged."
+  },
+  "pending_prompt_sync": {
+    "prompt_sha256": "f97f20b24c9592e34e4ee882aeceb4b999356c29ed8d70e9b3de2663f9950a5f",
+    "requested_at": "2026-11-30T20:30:00Z",
+    "status": "PENDING_SERVICE_UPDATE",
+    "note": "TASK-PROMPT.md gained the 30.11 owner decision (4 local scenes first). The automation service still holds prompt_sha256 above until it is re-synced from main."
+  },
+  "previous_local_agent_script_sha256": "abbc3bb998cc671d9b92a2e71824b268706374818cc0e792fa22b70286cdfb0f",
+  "local_agent_update_pending": "v4 (local extension queue) must be installed on the phone: stop watch, install, once, watch."
 }
