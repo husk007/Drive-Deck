@@ -1053,3 +1053,8 @@ bielsko-biala-ratusz:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał RGB
 ## 2026-12-01 — odzyskanie wygaslej dzierzawy Wiskitek
 
 - Expired lease; no accessible generated original in conversation/container/library and no intake PR; not an artistic rejection. Recovered before independent new attempt. Nowa rezerwacja wallpapers-20261130T2304Z-wiskitki-recovery.
+
+
+## 2026-12-01 — Wiskitki: pierwszy użyteczny master
+
+- Odzyskano wygasłą dzierżawę bez dostępnego wyniku, zachowano historię. Dwie niezależnie dostępne wersje RGB 1672×941; v2 ACCEPT_FOR_REPAIR, v1 alternatywa bez transferu. Oryginał v2 i manifest ZIP zweryfikowane hashlib i pełnym odczytem. Lokalny BASE REWORK/QUEUED, nie DONE. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 2/4 aktywnych handoffów; dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-12-01/wiskitki-first-master.json.

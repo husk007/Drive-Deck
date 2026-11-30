@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-11-30",
+  "updated_on": "2026-12-01",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -33,7 +33,7 @@
   },
   "status_counts": {
     "DONE": 4,
-    "IN_PROGRESS": 1,
+    "REWORK": 1,
     "TODO": 43
   },
   "scenes": [
@@ -355,7 +355,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -373,22 +373,27 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
       "queue_order": -996,
-      "lease": {
-        "run_id": "wallpapers-20261130T2304Z-wiskitki-recovery",
-        "started_at": "2026-11-30T23:04:00Z",
-        "heartbeat_at": "2026-11-30T23:04:00Z",
-        "expires_at": "2026-11-30T23:55:00Z",
-        "previous_status": "TODO",
-        "source_commit": "22370f08aee7246e821ed7d839a3c950eed14871"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "GENERATE_NEW",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Create neutral original RGB master: pale yellow twin unequal towers, detached left belfry, brick-post fence and documented planting sites. Inspect against photographs before any handoff.",
+        "next_action": "Correct upper spire/tower gables and lower tower lancets locally from actual photos, retain distinct left clock/right oculus, detached bell tower and fence. Verify ground planting footprints behind fence and correct foreground beds as needed; increase safe top clearance. Then mask chroma and fence/bell openings, separate registered terrain and architecture, compare day/night composites; no production DONE or crown export until full QA.",
         "progress_evidence_required": true,
-        "active_method": "Independent new generation with re-observed frontal photo and county square/belfry view; old reservation had no accessible file."
+        "active_method": "Independent new generation with re-observed frontal photo and county square/belfry view; old reservation had no accessible file.",
+        "best_version": "wiskitki-kosciol-20261130T2304Z-v2",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "accepted_for_repair": true,
+        "source_candidates": [
+          "wiskitki-kosciol-20261130T2304Z-v2"
+        ],
+        "last_result": {
+          "report": "docs/wallpapers/audit/2026-12-01/wiskitki-first-master.json",
+          "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
+          "progress": "New recognizable candidate; original ZIP available",
+          "production_ready": false
+        }
       },
       "lease_history": [
         {
@@ -400,9 +405,20 @@
           "source_commit": "b54e877df2c3db195993d0c9d4a90a0e014a5670",
           "ended_at": "2026-11-30T23:04:00Z",
           "outcome": "CANCELLED_NO_FILE"
+        },
+        {
+          "run_id": "wallpapers-20261130T2304Z-wiskitki-recovery",
+          "started_at": "2026-11-30T23:04:00Z",
+          "heartbeat_at": "2026-11-30T23:04:00Z",
+          "expires_at": "2026-11-30T23:55:00Z",
+          "previous_status": "TODO",
+          "source_commit": "22370f08aee7246e821ed7d839a3c950eed14871",
+          "ended_at": "2026-11-30T23:10:00Z",
+          "outcome": "ACCEPT_FOR_REPAIR"
         }
       ],
-      "updated_at": "2026-11-30T23:04:00Z"
+      "updated_at": "2026-11-30T23:10:00Z",
+      "attempts": 1
     },
     {
       "id": "mszczonow-kosciol:BASE",

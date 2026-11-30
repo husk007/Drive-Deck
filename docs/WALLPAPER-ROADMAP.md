@@ -667,3 +667,8 @@ bielsko-biala-ratusz:BASE — jeden rzeczywisty RGB PNG 1672×941, ACCEPT_FOR_RE
 
 ## 30.11.2026 — Bielsko-Biała: pilot prześwitów wieży i balustrad dachu
 bielsko-biala-ratusz:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał RGB 1672×941 (SHA-256 zgodny z manifestem ZIP i HANDOFF); v2 ogranicza silną magentę widoczną w górnej latarni z 113 do 0 pikseli, 12787 częściowej alfy, 746869 pikseli chronionych bez zmian. 5/5 plików powtarzalnych; rzeczywiste kompozyty na jasnym i ciemnym tle obejrzane. Pozostały zielono-niebieskie obwódki cienkich balustrad, korekta tympanonu, skrzydła, nasadzeń i marginesu. Tylko fixture; oryginalny master pozostaje WAITING_UPLOAD (1/4), 62/610 DONE, 0/49 BASE, 0/49 QA, bez runtime i bez nowej generacji. PR #13 scalony: 4 lokalne sceny w osobnym BACKLOG-LOCAL.json mają pierwszeństwo, aktualizacja agenta v4 na telefonie i synchronizacja promptu oczekują. Raport: docs/wallpapers/audit/2026-11-30/bielsko-ironwork-matte.json.
+
+
+## 2026-12-01 — Wiskitki: pierwszy użyteczny master
+
+- Odzyskano wygasłą dzierżawę bez dostępnego wyniku, zachowano historię. Dwie niezależnie dostępne wersje RGB 1672×941; v2 ACCEPT_FOR_REPAIR, v1 alternatywa bez transferu. Oryginał v2 i manifest ZIP zweryfikowane hashlib i pełnym odczytem. Lokalny BASE REWORK/QUEUED, nie DONE. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 2/4 aktywnych handoffów; dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-12-01/wiskitki-first-master.json.
