@@ -97,13 +97,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261130T0001Z-hiellego-corrective",
+    "acquired_at": "2026-11-30T00:01:00Z",
+    "heartbeat_at": "2026-11-30T00:01:00Z",
+    "expires_at": "2026-11-30T00:50:00Z",
+    "source_commit": "bfa7fd3b05170ea59e22edcc6ee7b7839f60b92c",
+    "task_ids": [
+      "zyrardow-hiellego:BASE"
+    ],
+    "mode": "manual_download_local_agent",
+    "purpose": "Targeted Hiellego corrective master pilot; original v2 fully recovered from library, source SHA256 verified locally and actual selected Onet gallery photo viewed; preserve recognizable geometry, replace wrong planter inventory."
+  },
   "updated_on": "2026-11-30",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 32,
+    "REWORK": 31,
     "TODO": 515,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -703,7 +715,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -983,11 +995,17 @@
         "2026-11-25T22:04:30.831Z: Current BASE/camera/REF/fixture metadata reconciled to already documented REWORK; no new master, no new visual review or PNG audit. docs/wallpapers/audit/2026-11-25/p0-hiellego-status-reconciliation.json",
         "2026-11-27T15:02:14Z: Fresh reference-consistent corrective-master attempt returned not-started; no image bytes or candidate. No repeated invocation. Keep prior BASE REWORK and root/crown gates. docs/wallpapers/audit/2026-11-27/p0-hiellego-corrective-master-preflight.json"
       ],
-      "attempts": 5,
-      "updated_at": "2026-11-27T15:02:14Z",
+      "attempts": 6,
+      "updated_at": "2026-11-30T00:01:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261130T0001Z-hiellego-corrective",
+        "acquired_at": "2026-11-30T00:01:00Z",
+        "heartbeat_at": "2026-11-30T00:01:00Z",
+        "expires_at": "2026-11-30T00:50:00Z",
+        "source_commit": "bfa7fd3b05170ea59e22edcc6ee7b7839f60b92c"
+      },
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1318,7 +1336,7 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
@@ -1336,7 +1354,16 @@
         "prior_handoffs": [],
         "best_version": null,
         "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "progress_evidence_required": true,
+        "active_source": {
+          "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+          "sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+          "bytes": 2955266,
+          "width": 1672,
+          "height": 941,
+          "source_commit": "bfa7fd3b05170ea59e22edcc6ee7b7839f60b92c"
+        },
+        "active_method": "Localized artistic edit of verified original v2 (not a fresh full scene); remove false left concrete planter row, replace solid left wall with documented low dark metal railing where appropriate, preserve road and bridge and actual right-side tree wells; leave foliage and roots separate; flat key sky or clean sky for later alpha; retain all unaltered geometry where possible. New candidate, re-register before production."
       }
     },
     {
