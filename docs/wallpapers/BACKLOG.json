@@ -97,23 +97,11 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261130T0059Z-hiellego-matte-pilot",
-    "acquired_at": "2026-11-30T00:59:00Z",
-    "heartbeat_at": "2026-11-30T00:59:00Z",
-    "expires_at": "2026-11-30T01:49:00Z",
-    "source_commit": "ae826d8ad6dd28787557b1d21bc93cfd1cb0c378",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "mode": "local_candidate_fixture",
-    "purpose": "Verified existing alternate RGB only; replace provisional binary sky key with measured soft matte, compare real day/night composites; no camera freeze, new handoff or production approval."
-  },
+  "active_run": null,
   "updated_on": "2026-11-30",
   "status_counts": {
     "DONE": 62,
-    "IN_PROGRESS": 1,
-    "REWORK": 31,
+    "REWORK": 32,
     "TODO": 515,
     "REVIEW": 1
   },
@@ -715,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -994,19 +982,14 @@
         "2026-11-25T10:00:00Z: New independent street photographs (3) and actual historical QA sheet reviewed; docs/wallpapers/audit/2026-11-25/p0-hiellego-independent-inventory.json. No new master; retain REWORK.",
         "2026-11-25T22:04:30.831Z: Current BASE/camera/REF/fixture metadata reconciled to already documented REWORK; no new master, no new visual review or PNG audit. docs/wallpapers/audit/2026-11-25/p0-hiellego-status-reconciliation.json",
         "2026-11-27T15:02:14Z: Fresh reference-consistent corrective-master attempt returned not-started; no image bytes or candidate. No repeated invocation. Keep prior BASE REWORK and root/crown gates. docs/wallpapers/audit/2026-11-27/p0-hiellego-corrective-master-preflight.json",
-        "2026-11-30: alternate neutral RGB master corrected left railing/planters and right-side wells; changed framing/left facade, not final BASE. Existing v2/v7 preserved, pending handoff and re-registration. docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json"
+        "2026-11-30: alternate neutral RGB master corrected left railing/planters and right-side wells; changed framing/left facade, not final BASE. Existing v2/v7 preserved, pending handoff and re-registration. docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json",
+        "2026-11-30: alternate RGB source hash verified from actual ZIP; local soft matte v2 removes strong measured magenta spill in test day/night composites (1150 -> 0), 7232 fractional alpha pixels, 1430107 protected pixels unchanged; v1 rejected for increased spill. V2 slightly softens distant roofline; fixture only. No production BASE/camera freeze; same original handoff. docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json"
       ],
       "attempts": 6,
-      "updated_at": "2026-11-30T00:59:00Z",
+      "updated_at": "2026-11-30T01:00:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": {
-        "run_id": "wallpapers-20261130T0059Z-hiellego-matte-pilot",
-        "acquired_at": "2026-11-30T00:59:00Z",
-        "heartbeat_at": "2026-11-30T00:59:00Z",
-        "expires_at": "2026-11-30T01:49:00Z",
-        "source_commit": "ae826d8ad6dd28787557b1d21bc93cfd1cb0c378"
-      },
+      "lease": null,
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1337,12 +1320,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "After intake, compare both masters and restore the pale-and-brick left facade and shallower, less dominant skybridge by a targeted edit; keep corrected left railing and right tree wells. Do not reuse v7 masks/roots on changed geometry. Freeze only after visual review; re-register camera and export alpha/BASE layers and composites.",
+        "next_action": "After intake restore pale-and-brick left facade and shallower bridge using targeted edit with v2 original geometry; retain corrected equipment. Recompute soft matte on new geometry and visually inspect distant roofline. No v7 roots or production freeze yet.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1376,6 +1359,15 @@
           "production_ready": false,
           "visual_decision": "ACCEPT_FOR_REPAIR. Visually inspected original and historic Onet photo. Left large concrete planters removed, continuous dark railing added; visible right-side rectangular tree wells; no baked foliage, no luminous lamps. Characteristic two unequal skybridge arches and red-brick industrial corridor remain recognizable. New camera is substantially nearer and more centered than v2 and left facade lost its distinctive pale vertical framing; bridge glazing is too tall relative to reference. This is an alternate working master, not a local pixel-preserving correction or approved camera. Small furniture/window differences tolerable. The prior v2 remains best geometry reference. Raw RGB chroma is valid and original bytes preserved.",
           "progress": "Equipment/planting inventory improved; architecture requires restoration"
+        },
+        "latest_technical_fixture": {
+          "report": "docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json",
+          "script": "scripts/wallpapers/pilot_hiellego_alternate_matte.py",
+          "preferred": "v2",
+          "source_sha256": "65584e320d3fcd250416148be0fbf483c3554bdd434eb48e9e17f2bb1136b5f9",
+          "alpha_sha256": "fd7d1d7b6d3f40fb71553e763443028305683edecfc4d04d9b228bcfd111f8d2",
+          "rgba_sha256": "dfc4e11224e4d1ab5ec65f430e3aee3fbd4ce3de8f53c978473a5095c427532d",
+          "production_ready": false
         }
       }
     },
@@ -26641,5 +26633,13 @@
       "TODO": 515,
       "REVIEW": 1
     }
+  },
+  "last_hiellego_alternate_matte": {
+    "id": "wallpapers-20261130T0059Z-hiellego-matte-pilot",
+    "report": "docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json",
+    "source_sha256": "65584e320d3fcd250416148be0fbf483c3554bdd434eb48e9e17f2bb1136b5f9",
+    "preferred": "v2",
+    "new_done": 0,
+    "lease_released": true
   }
 }

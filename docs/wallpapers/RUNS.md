@@ -965,3 +965,7 @@ PR #3–#6: cztery rzeczywiste oryginały (Bydgoszcz, Rzeszów, Lublin, Białyst
 
 Odzyskano i zweryfikowano oryginał v2 Hiellego (SHA-256 zgodny z rejestrem), obejrzano zdjęcie Onet oraz referencję Olsztyna. Dwie rzeczywiste generacje: Hiellego alternatywny master RGB z lewą balustradą i prawymi misami drzew — ACCEPT_FOR_REPAIR, bez zamrożenia kamery; nadal korekta jasnej lewej elewacji i skali łącznika. Drugi wynik zamiast zamku w Olsztynie pokazał Hiellego — REJECTED, Olsztyn TODO/HOLD do niezależnego kontekstu. Jeden rzeczywisty ZIP z oryginalnym PNG, pełny lokalny readback i zgodny SHA-256, 1/4 WAITING_UPLOAD, lease zwolniony. 62/610 DONE, 0 BASE DONE, brak zmian runtime. Raport: docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json.
 
+
+## wallpapers-20261130T0059Z-hiellego-matte-pilot
+2026-11-30: alternate RGB source hash verified from actual ZIP; local soft matte v2 removes strong measured magenta spill in test day/night composites (1150 -> 0), 7232 fractional alpha pixels, 1430107 protected pixels unchanged; v1 rejected for increased spill. V2 slightly softens distant roofline; fixture only. No production BASE/camera freeze; same original handoff. docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json
+- 0 new generations; 0 new DONE; active handoffs 1/4; no runtime/agent/workflow/automation changes. Source and existing history unchanged. Lease released.

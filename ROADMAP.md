@@ -1,4 +1,8 @@
 
+
+## 30.11.2026 — Hiellego: pilot miękkiej maski nieba
+Sprawdzono rzeczywisty master RGB z istniejącego ZIP (SHA-256 zgodny). Dwie lokalne metody mattingu: v1 odrzucona z powodu nasilonej magenty; v2 usunęła silne przebarwienia w badanym pasie na dwóch tłach (1150 → 0), 7232 piksele częściowej alfy, 1430107 pikseli ochronionego wnętrza bez zmian. V2 pozostaje fixture, z lekkim zmiękczeniem dalekich dachów; architektura i kadr wymagają dalszej korekty. Skrypt i raport zapisane; PNG lokalne, bez pełnego binarnego readback main. Oryginał oraz 1/4 WAITING_UPLOAD bez zmian. 62/610 DONE, 0 BASE DONE, brak nowych generacji, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json.
+
 ## 30.11.2026 — korekta Hiellego i pilot Olsztyna
 
 Odzyskano i zweryfikowano oryginał v2 Hiellego (SHA-256 zgodny z rejestrem), obejrzano zdjęcie Onet oraz referencję Olsztyna. Dwie rzeczywiste generacje: Hiellego alternatywny master RGB z lewą balustradą i prawymi misami drzew — ACCEPT_FOR_REPAIR, bez zamrożenia kamery; nadal korekta jasnej lewej elewacji i skali łącznika. Drugi wynik zamiast zamku w Olsztynie pokazał Hiellego — REJECTED, Olsztyn TODO/HOLD do niezależnego kontekstu. Jeden rzeczywisty ZIP z oryginalnym PNG, pełny lokalny readback i zgodny SHA-256, 1/4 WAITING_UPLOAD, lease zwolniony. 62/610 DONE, 0 BASE DONE, brak zmian runtime. Raport: docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json.
