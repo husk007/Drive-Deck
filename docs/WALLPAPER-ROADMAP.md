@@ -629,3 +629,7 @@ Kielce: lokalny pilot na zweryfikowanym oryginale RGB z ZIP. Zidentyfikowano 15 
 ### 2026-11-30 — Olsztyn: reversible frame pilot
 
 2026-11-30: Olsztyn reversible frame pilot: upper clearance 13 -> 61 px, native 1672x941, 1493096 retained pixels unchanged, 80256 lower foreground pixels cropped and retained as reversible strip, exact original reconstruction (0 errors), six local files replay byte-identical. Actual day/dark comparison shows improved clearance at cost of reduced river foreground. Original remains best canonical master, optional reframe only; no camera freeze, new BASE DONE or handoff. docs/wallpapers/audit/2026-11-30/olsztyn-reversible-frame.json
+
+
+## 30.11.2026 — Radom: pierwszy master
+`radom-ratusz:BASE` — 1 oryginalny RGB PNG 1672×941, ACCEPT_FOR_REPAIR, DriveDeck-20261130T1300Z-radom.zip z manifestem, pełnym odczytem ZIP i SHA-256. Korekty: szerokość wieży i zegara, herb, rozmieszczenie nasadzeń, kadr placu. REWORK/QUEUED, 62/610 DONE, 36 REWORK, 1 REVIEW, 511 TODO, 0 BASE DONE, 3/4 aktywne przekazania. Lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/radom-first-master.json.
