@@ -3477,7 +3477,7 @@
       "handoff_id": "olsztyn-zamek-20261130T0202Z-independent",
       "report": "docs/wallpapers/audit/2026-11-30/olsztyn-independent-master.json",
       "visual_decision": "ACCEPT_FOR_REPAIR. Visually inspected actual image and official Park Podzamcze reference plus independent bare-tree view. Correct Olsztyn Gothic castle: large red-brick gabled wing left with pale vertical panels, connected wing and round conical-roof tower right, real river/weir/bridge concept. Neutral daylight, no people, no luminous windows, uniform magenta sky suitable for later segmentation. Recognizable and useful alternative master; upper gable margin is very narrow, perspective is closer and bridge wider than the reference; left willow and established plantings replaced by small staked saplings, bank/railing simplified, foam and reflection still baked into RGB. No fatal identity flaw. Correct these locally, not full regeneration. Raw RGB acceptable, no final alpha or production freeze.",
-      "notes": "After intake preserve castle silhouette and the correct gable/tower relationship; add top clearance by controlled framing or outpainting, restore documented willow and bank planting footprints (no baked seasonal foliage), correct bridge/weir proportions as needed, then separate water, foam/reflections, architecture, neutral terrain and sky alpha. Validate native composites before camera freeze and BASE acceptance.",
+      "notes": "After intake preserve castle silhouette and the correct gable/tower relationship; add top clearance by controlled framing or outpainting, restore documented willow and bank planting footprints (no baked seasonal foliage), correct bridge/weir proportions as needed, then separate water, foam/reflections, architecture, neutral terrain and sky alpha. Validate native composites before camera freeze and BASE acceptance.\n2026-11-30: source-pinned Olsztyn waterfall pilot isolated contact foam (3412 px) from falling curtain (14085 px), exact parent mask SHA-256, 0 overlaps/missing/outside changes/restore errors. Approximate foam-off luminance 202.39 -> 112.94; visual crop shows substantially reduced white contact band, residual fringe remains. Two masks and replay script full readback verified. Fixture only; do not freeze camera or mark BASE/SURFACE DONE. docs/wallpapers/audit/2026-11-30/olsztyn-foam-contact.json",
       "local_original_hash_verified": true,
       "remote_binary_verified": false,
       "created_on": "2026-11-30",
@@ -3510,7 +3510,12 @@
         "main_full_native_readback": "PENDING before production DONE"
       },
       "remote_binary_verification_method": "Native Termux full readback receipt plus independently matched local Git blob identity; independent cloud full-byte main readback pending.",
-      "master_path": "assets/wallpapers/candidates/olsztyn-zamek-local-intake-d5f364ad2c8ae066/master.png"
+      "master_path": "assets/wallpapers/candidates/olsztyn-zamek-local-intake-d5f364ad2c8ae066/master.png",
+      "latest_foam_fixture": {
+        "id": "olsztyn-foam-contact-20261130T0558Z",
+        "report": "docs/wallpapers/audit/2026-11-30/olsztyn-foam-contact.json",
+        "production_ready": false
+      }
     }
   ],
   "last_reference_batch": {
@@ -7935,6 +7940,63 @@
       "remote_binary_verified": true,
       "production_ready": false,
       "qa_status": "FIXTURE_ONLY"
+    },
+    {
+      "id": "olsztyn-foam-contact-20261130T0558Z",
+      "kind": "candidate_foam_contact_ownership",
+      "source_task": "olsztyn-zamek:BASE",
+      "source_candidate": "olsztyn-zamek-20261130T0202Z-independent-v1",
+      "source_sha256": "d5f364ad2c8ae066b620257a9a9b60171ab7308c3280639ab27867510d412e82",
+      "source_bytes": 2784340,
+      "source_dimensions": [
+        1672,
+        941
+      ],
+      "parent_mask_sha256": "f4d48714dfd7ecbc70bd18538f456acdd28da067989129eda57a0411524d82af",
+      "report": "docs/wallpapers/audit/2026-11-30/olsztyn-foam-contact.json",
+      "script_path": "scripts/wallpapers/repair_olsztyn_foam.py",
+      "script_sha256": "6807cffafff90e52275a0df5487a4409099e6b38dddf1efab0d8429696e9d3f1",
+      "script_git_blob": "2e840b6fc602a4c316c8cec32848967e6000624e",
+      "script_bytes": 5005,
+      "artifact_commit": "668d223eeade81c2c9cf518781440961d90e11ca",
+      "masks": [
+        {
+          "role": "foam_contact",
+          "path": "assets/wallpapers/fixtures/olsztyn-zamek-20261130-foam-pilot/foam_contact_mask.png",
+          "pixels": 3412,
+          "bytes": 492,
+          "sha256": "2ccf22218a7ec5eb215f794b0c81ebb6f9db079d47e4665d2b8840e2e816505b",
+          "git_blob_sha": "9c1b76f1b6ca729f5765b30c5f53af85a9602400",
+          "width": 1672,
+          "height": 941,
+          "mode": "1",
+          "remote_sha256_verified": true
+        },
+        {
+          "role": "falling_curtain",
+          "path": "assets/wallpapers/fixtures/olsztyn-zamek-20261130-foam-pilot/falling_curtain_mask.png",
+          "pixels": 14085,
+          "bytes": 544,
+          "sha256": "0f8c5731749f3787c451dcad958ab25f814599a15692c1d5886a184efcf2c1c4",
+          "git_blob_sha": "1d001c77c0bac311fdfc23426c57744c1e41337e",
+          "width": 1672,
+          "height": 941,
+          "mode": "1",
+          "remote_sha256_verified": true
+        }
+      ],
+      "parent_pixels": 17497,
+      "overlap_pixels": 0,
+      "partition_missing_pixels": 0,
+      "outside_foam_changed": 0,
+      "changed_foam_pixels": 3396,
+      "exact_restore_error_pixels": 0,
+      "foam_mean_luminance_before": 202.38827514648438,
+      "foam_mean_luminance_after": 112.93954467773438,
+      "decision": "PASS_SOURCE_SPECIFIC_FOAM_CONTACT_FIXTURE_ONLY",
+      "remote_binary_verified": true,
+      "production_ready": false,
+      "qa_status": "FIXTURE_ONLY"
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -8091,6 +8153,26 @@
     "active_handoffs": 0,
     "production_ready": false,
     "counts": {
+      "DONE": 62,
+      "REWORK": 33,
+      "TODO": 514,
+      "REVIEW": 1
+    }
+  },
+  "last_olsztyn_foam_contact": {
+    "run_id": "wallpapers-20261130T0558Z-olsztyn-foam",
+    "report": "docs/wallpapers/audit/2026-11-30/olsztyn-foam-contact.json",
+    "source_commit": "cbb24794b9536265f25ff8a7cf7a1be3b8afb36c",
+    "artifact_commit": "668d223eeade81c2c9cf518781440961d90e11ca",
+    "foam_pixels": 3412,
+    "curtain_pixels": 14085,
+    "remote_files_verified": 3,
+    "new_generations": 0,
+    "new_done": 0,
+    "active_handoffs": 0,
+    "lease_released": true,
+    "production_ready": false,
+    "status_counts": {
       "DONE": 62,
       "REWORK": 33,
       "TODO": 514,

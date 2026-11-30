@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "run_id": "wallpapers-20261130T0558Z-olsztyn-foam",
+  "source_commit": "cbb24794b9536265f25ff8a7cf7a1be3b8afb36c",
+  "lease_commit": "3f6671073805b9e532397e538b8c6a01cf1de448",
+  "fixture": {
+    "id": "olsztyn-foam-contact-20261130T0558Z",
+    "kind": "candidate_foam_contact_ownership",
+    "source_task": "olsztyn-zamek:BASE",
+    "source_candidate": "olsztyn-zamek-20261130T0202Z-independent-v1",
+    "source_sha256": "d5f364ad2c8ae066b620257a9a9b60171ab7308c3280639ab27867510d412e82",
+    "source_bytes": 2784340,
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "parent_mask_sha256": "f4d48714dfd7ecbc70bd18538f456acdd28da067989129eda57a0411524d82af",
+    "report": "docs/wallpapers/audit/2026-11-30/olsztyn-foam-contact.json",
+    "script_path": "scripts/wallpapers/repair_olsztyn_foam.py",
+    "script_sha256": "6807cffafff90e52275a0df5487a4409099e6b38dddf1efab0d8429696e9d3f1",
+    "script_git_blob": "2e840b6fc602a4c316c8cec32848967e6000624e",
+    "script_bytes": 5005,
+    "artifact_commit": "668d223eeade81c2c9cf518781440961d90e11ca",
+    "masks": [
+      {
+        "role": "foam_contact",
+        "path": "assets/wallpapers/fixtures/olsztyn-zamek-20261130-foam-pilot/foam_contact_mask.png",
+        "pixels": 3412,
+        "bytes": 492,
+        "sha256": "2ccf22218a7ec5eb215f794b0c81ebb6f9db079d47e4665d2b8840e2e816505b",
+        "git_blob_sha": "9c1b76f1b6ca729f5765b30c5f53af85a9602400",
+        "width": 1672,
+        "height": 941,
+        "mode": "1",
+        "remote_sha256_verified": true
+      },
+      {
+        "role": "falling_curtain",
+        "path": "assets/wallpapers/fixtures/olsztyn-zamek-20261130-foam-pilot/falling_curtain_mask.png",
+        "pixels": 14085,
+        "bytes": 544,
+        "sha256": "0f8c5731749f3787c451dcad958ab25f814599a15692c1d5886a184efcf2c1c4",
+        "git_blob_sha": "1d001c77c0bac311fdfc23426c57744c1e41337e",
+        "width": 1672,
+        "height": 941,
+        "mode": "1",
+        "remote_sha256_verified": true
+      }
+    ],
+    "parent_pixels": 17497,
+    "overlap_pixels": 0,
+    "partition_missing_pixels": 0,
+    "outside_foam_changed": 0,
+    "changed_foam_pixels": 3396,
+    "exact_restore_error_pixels": 0,
+    "foam_mean_luminance_before": 202.38827514648438,
+    "foam_mean_luminance_after": 112.93954467773438,
+    "decision": "PASS_SOURCE_SPECIFIC_FOAM_CONTACT_FIXTURE_ONLY",
+    "remote_binary_verified": true,
+    "production_ready": false,
+    "qa_status": "FIXTURE_ONLY"
+  },
+  "reference": {
+    "page": "https://visit.olsztyn.eu/place/855/park-podzamcze",
+    "image": "https://visit.olsztyn.eu/media/1d/8a/2b/1d8a2b3f6689719b73e49d1a7d5daa55/park-podzamcze.jpg",
+    "observed": "Official photo visibly shows large left willow, smaller bridge/weir and foam below it; candidate is recognizable but too close, simplified banks and missing mature plantings. No reference pixels copied."
+  },
+  "method": "Local original RGB hash verified. Existing cascade polygon reproduced to the identical compressed parent SHA-256. Connected brightness excess above nearby median/interpolated colors in y805..811 constrained to parent mask. Binary partition, approximate foam-off local composite, exact restore of original pixels by replacing masked pixels.",
+  "visual_review": "Actual before/mask/after crop inspected. Bright contact ridge largely suppressed without moving bridge or changing unrelated pixels. Slight residual white fringes at both ends and lower margin and a gray contact stripe persist; this is not final neutral water or soft foam alpha.",
+  "limitations": [
+    "Foam-off color is estimated from adjacent water, not observed hidden water.",
+    "Contact band only; residual pale spray and reflected streaks beyond original cascade mask remain.",
+    "Binary mask is an ownership fixture, not final foam alpha or animation.",
+    "Re-register after geometry and weir are corrected.",
+    "No full production audit or BASE/SURFACE acceptance. Large original independent readback remains pending: Contents base64 returned empty data with SHA, fetch_blob UnicodeDecodeError, generic Git data fetch rejects non-UTF-8; container DNS unavailable. Small masks and script fully read back from artifact commit."
+  ],
+  "local_previews": {
+    "foam-comparison.jpg": {
+      "bytes": 205338,
+      "sha256": "0ad1c522fda7920afa621736fe90c63f39ab0f64997d9c56405d3b97eebd5c21"
+    },
+    "foam-off-composite.png": {
+      "bytes": 2402980,
+      "sha256": "39aa31c871f28e02384369602980b563a87b02c484001a6f2d0141dd936e2a37"
+    }
+  },
+  "readback": {
+    "method": "Full commit-pinned Contents base64 decode of both small PNGs and UTF-8 script; SHA-256 computed over returned bytes and compared to local hashlib; standard abc self-test PASS; all three lengths/hash match.",
+    "count": 3,
+    "verified_commit": "668d223eeade81c2c9cf518781440961d90e11ca"
+  },
+  "intake_check": {
+    "new_unreviewed": 0,
+    "existing_reviewed_prs": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "note": "Search returned previously reconciled draft PRs; no new candidate PR, no duplicate imports. Two newest candidate receipts exist on main."
+  },
+  "next_action": "Prioritize actual artistic geometry repair: increase clearance above the gable, correct bridge/weir proportions and mature willow planting footprint. Re-register water/foam masks on the selected final geometry; remove residual spray/reflections and export soft foam alpha. Do not iterate the current contact band further without new evidence.",
+  "summary": {
+    "run_id": "wallpapers-20261130T0558Z-olsztyn-foam",
+    "report": "docs/wallpapers/audit/2026-11-30/olsztyn-foam-contact.json",
+    "source_commit": "cbb24794b9536265f25ff8a7cf7a1be3b8afb36c",
+    "artifact_commit": "668d223eeade81c2c9cf518781440961d90e11ca",
+    "foam_pixels": 3412,
+    "curtain_pixels": 14085,
+    "remote_files_verified": 3,
+    "new_generations": 0,
+    "new_done": 0,
+    "active_handoffs": 0,
+    "lease_released": true,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 33,
+      "TODO": 514,
+      "REVIEW": 1
+    }
+  }
+}

@@ -605,3 +605,7 @@ Odzyskano wygasłą dzierżawę i zweryfikowano oryginał z istniejącego ZIP (d
 
 ## 30.11.2026 — odbiór oryginałów Hiellego i Olsztyna
 PR #7 i #8: dwa mastery RGB 1672×941, lokalne SHA-256 i Git blob identity zgodne z receipt Termux, przypięte REF/camera bez zmian. ACCEPT_FOR_REPAIR; REWORK / QUEUED, oba przekazania REVIEWED. Oryginały kandydatów zachowane bez konwersji, nie w runtime. Niezależny pełny odczyt binarny z main nadal wymagany przed DONE. Hiellego: jasna lewa elewacja i proporcje łącznika; Olsztyn: górny margines, nasadzenia, most i woda. 62/610 DONE, 0 BASE DONE, 0/4 aktywnych przekazań, 0 generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-hiellego-olsztyn.json.
+
+
+## 30.11.2026 — Olsztyn: piana u podstawy kaskady (pilot)
+2026-11-30: source-pinned Olsztyn waterfall pilot isolated contact foam (3412 px) from falling curtain (14085 px), exact parent mask SHA-256, 0 overlaps/missing/outside changes/restore errors. Approximate foam-off luminance 202.39 -> 112.94; visual crop shows substantially reduced white contact band, residual fringe remains. Two masks and replay script full readback verified. Fixture only; do not freeze camera or mark BASE/SURFACE DONE. docs/wallpapers/audit/2026-11-30/olsztyn-foam-contact.json 62/610 DONE, 33 REWORK, 1 REVIEW, 514 TODO, 0/49 BASE, 0/4 aktywnych przekazań, 0 generacji. Nowy dowód: dwa PNG i skrypt, pełny odczyt 3/3. Następna praca: korekta geometrii i ponowna rejestracja, bez duplikacji oryginału.
