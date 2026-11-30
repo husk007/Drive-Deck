@@ -651,3 +651,7 @@ PR intake #11: dokładny oryginał RGB 1672×941, 2220016 B, SHA-256 z lokalnego
 
 ## 30.11.2026 — Częstochowa: pierwszy master
 Czestochowa-jasna-gora:BASE — jeden rzeczywisty RGB PNG 1672×941, ACCEPT_FOR_REPAIR / REWORK / QUEUED; rozpoznawalna Brama Lubomirskich, wieża i przedpole, brak wady krytycznej. Korekta położenia wieży, górnego marginesu, detalu bramy i nasadzeń; nie zamrożono kamery. ZIP DriveDeck-20261130T1700Z-czestochowa.zip i pełny odczyt oryginału PASS. 62 DONE / 37 REWORK / 1 REVIEW / 510 TODO, 0 BASE DONE, 1/4 aktywne przekazania, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/czestochowa-first-master.json.
+
+
+## 30.11.2026 — Częstochowa: odbiór intake #12
+Czestochowa-jasna-gora:BASE — oryginał RGB 1672×941, 2 240 910 B, SHA-256 i Git blob z lokalnego ZIP zgodne z PR i natywnym receipt Termux. REF/camera bez zmian; tylko 4 pliki kandydata. Obejrzano oryginał i miniaturę oraz porównano rzeczywiste kadry bramy. ACCEPT_FOR_REPAIR / REWORK / QUEUED; poprawić miecz, mozaikę, położenie wieży, górny margines i prawy punkt nasadzenia. Pełny odczyt binarny z main i produkcyjny QA nadal wymagane. 62 DONE / 37 REWORK / 1 REVIEW / 510 TODO, BASE i QA 0/49, aktywne przekazania 0/4. Brak nowych generacji. Raport: docs/wallpapers/audit/2026-11-30/intake-czestochowa.json.
