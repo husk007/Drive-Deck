@@ -131,12 +131,34 @@ def exact_ref(branch):
     return exact[0]['object']['sha'] if exact else None
 
 
+LOCAL_QUEUE = 'docs/wallpapers/BACKLOG-LOCAL.json'
+
+
+def with_local_queue(tasks, commit):
+    """assets-v1 tasks plus the owner-approved extension queue (BACKLOG-LOCAL.json), if present."""
+    listing = read_json('contents/docs/wallpapers?ref=' + quote(commit, safe=''))
+    if not isinstance(listing, list) or not any(i.get('path') == LOCAL_QUEUE and i.get('type') == 'file' for i in listing):
+        return tasks
+    ext = json.loads(contents(LOCAL_QUEUE, commit))
+    own = ext['tasks']
+    ids = {t['id'] for t in own}
+    if (ext.get('extends') != 'assets-v1' or len(own) != ext['counts']['tasks'] or len(ids) != len(own)
+            or len(ext['scenes']) != ext['counts']['scenes'] or ids & set(tasks)
+            or {t['scene_id'] for t in own} - {s['id'] for s in ext['scenes']}):
+        raise ValueError('Unexpected extension queue; inspect current repository before continuing')
+    merged = dict(tasks)
+    merged.update({t['id']: t for t in own})
+    if any(d not in merged for t in own for d in t['dependencies']):
+        raise ValueError('Unexpected extension queue dependency')
+    return merged
+
+
 def backlog(commit):
     b = json.loads(contents(BACKLOG, commit))
     tasks = {t['id']: t for t in b['tasks']}
     if len(tasks) != 610 or len(b['tasks']) != 610 or len(b['scenes']) != 49:
         raise ValueError('Unexpected scope; inspect current repository before continuing')
-    return b, tasks
+    return b, with_local_queue(tasks, commit)
 
 
 def login():
@@ -262,7 +284,7 @@ def upload(args):
     task_id = args.scene + ':BASE'
     task = tasks.get(task_id)
     if not task or task['status'] in ('DONE', 'N_A'):
-        raise ValueError('Not an open BASE task in assets-v1')
+        raise ValueError('Not an open BASE task in assets-v1 or the local extension queue')
     if any(tasks.get(k, {}).get('status') not in ('DONE', 'N_A') for k in task['dependencies']):
         raise ValueError('Task dependencies not ready')
     prefix = CANDIDATE_ROOT + args.scene + '-local-intake-' + meta['sha256'][:16]

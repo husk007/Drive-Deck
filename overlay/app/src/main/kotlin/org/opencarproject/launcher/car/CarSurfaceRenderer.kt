@@ -3,6 +3,7 @@ package org.opencarproject.launcher.car
 import android.content.ComponentName
 import android.graphics.Paint
 import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.text.format.DateFormat
 import android.util.Log
@@ -34,6 +35,18 @@ import org.opencarproject.launcher.presentation.background.SceneArtRepository
 import org.opencarproject.launcher.presentation.background.WallpaperEngine
 import org.opencarproject.launcher.presentation.background.WallpaperFrame
 import org.opencarproject.launcher.presentation.background.drawWallpaper
+import org.opencarproject.launcher.data.source.LauncherNotificationListener
+import org.opencarproject.launcher.data.source.MediaSessionSource
+import android.content.Intent
+import androidx.car.app.CarToast
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import org.opencarproject.launcher.core.pure.MirrorMapping
+import org.opencarproject.launcher.projection.DriveDeckTouchService
+import org.opencarproject.launcher.projection.KeepAwakeOverlay
+import org.opencarproject.launcher.projection.ScreenProjection
+import org.opencarproject.launcher.shizuku.ShizukuStatus
 import org.opencarproject.launcher.shizuku.IDriveDeckShell
 import org.opencarproject.launcher.shizuku.ShellResult
 import org.opencarproject.launcher.shizuku.ShizukuBridge
@@ -44,7 +57,9 @@ import kotlin.math.roundToInt
 
 /**
  * Draws DriveDeck on the Android Auto surface: the same wallpaper as the phone (same engine and
- * painter), the clock, date, weather with its freshness and the scene name. Static, redrawn when
+ * painter), the notification bar, the clock, date, weather with its freshness and the scene
+ * name, the navigation card (Maps/Waze guidance) and the next notifications. Media controls are
+ * left to Android Auto's own rail. Static, redrawn when
  * the minute or the state changes. While a phone app is shown ([startMirror]) the surface belongs
  * to a Shizuku virtual display and taps are forwarded to it.
  */
@@ -62,22 +77,95 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     private var artKey: String? = null
 
     private var mirrorDisplay: Int = -1
+    private var projecting = false
+    private var pipe: MirrorPipe? = null
+    private var mirrorDest = Rect()
+
+    private val railPainter = CarRailPainter(carContext)
+    private var mirrorRail: List<Pair<RailAction, RectF>> = emptyList()
+
+    /** Older hosts do not forward taps on the surface: they keep more buttons in their strip. */
+    val surfaceTaps: Boolean get() = carContext.carAppApiLevel >= 5
+    private val hostActions: Int get() = if (surfaceTaps) 1 else 2
+
+    /** Width the host's action strip may cover on the right (icon buttons), from the car dpi. */
+    private fun reservedRight(c: SurfaceContainer): Int = carReservedRight(c.width, c.dpi, hostActions)
+
+    /** Where a phone app is drawn: between DriveDeck's rail (left) and the host's buttons (right). */
+    private fun mirrorArea(c: SurfaceContainer): Rect =
+        Rect(if (surfaceTaps) railPainter.width(c.dpi).toInt() else 0, 0, c.width - reservedRight(c), c.height)
+
+    /** MirrorPipe that also paints the Back/Close rail on every frame. */
+    private fun pipeFor(c: SurfaceContainer, dest: Rect, surface: android.view.Surface): MirrorPipe {
+        mirrorRail = if (surfaceTaps) railPainter.layout(c.height, c.dpi, listOf(RailAction.BACK, RailAction.CLOSE)) else emptyList()
+        val rail = mirrorRail
+        val painter = CarRailPainter(carContext)
+        return MirrorPipe(dest, surface) { canvas -> painter.draw(canvas, c.height, c.dpi, rail) }
+    }
+
+    private fun railHit(buttons: List<Pair<RailAction, RectF>>, x: Float, y: Float): RailAction? {
+        val slack = 8f * (container?.dpi ?: 160) / 160f
+        return buttons.firstOrNull { (_, r) -> RectF(r).apply { inset(-slack, -slack) }.contains(x, y) }?.first
+    }
     private var mirrorShell: IDriveDeckShell? = null
     private var pendingScrollX = 0f
     private var pendingScrollY = 0f
     private var scrollJob: Job? = null
 
+    private var panels = CarPanels.EMPTY
+    private var targets = CarHitTargets()
+
     val currentSettings: DriveDeckSettings get() = settings
-    val isMirroring: Boolean get() = mirrorDisplay >= 0
+    val currentPanels: CarPanels get() = panels
+    val isMirroring: Boolean get() = mirrorDisplay >= 0 || projecting
+
+    /** Called when the phone-screen mirror ends on its own (projection stopped on the phone). */
+    var onMirrorEnded: (() -> Unit)? = null
+
+    /** Rail buttons: set by the dashboard (Apps) and by the app view (Close). */
+    var onOpenApps: (() -> Unit)? = null
+    var onCloseMirror: (() -> Unit)? = null
+
+    /** Set by the dashboard screen: open the notification list / refresh its action strip. */
+    var onOpenNotifications: (() -> Unit)? = null
+    var onPlaybackChanged: (() -> Unit)? = null
+
+    /** Called when the list of apps chosen for the car changes (shows/hides the Apps button). */
+    var onAppsChanged: (() -> Unit)? = null
 
     fun start() {
         carContext.getCarService(AppManager::class.java).setSurfaceCallback(this)
-        jobs += scope.launch { prefs.flow.collect { settings = it; refresh() } }
+        // The launcher's own sources: media session (via notification access) and notifications.
+        MediaSessionSource.start(carContext.applicationContext)
+        LauncherNotificationListener.ensureBound(carContext.applicationContext)
+        jobs += scope.launch { MediaSessionSource.nowPlaying.collect { updatePanels() } }
+        jobs += scope.launch { LauncherNotificationListener.notifications.collect { updatePanels() } }
+        jobs += scope.launch { LauncherNotificationListener.navigation.collect { updatePanels() } }
+        jobs += scope.launch {
+            ScreenProjection.projection.collect { projection ->
+                if (projection == null && projecting) {
+                    projecting = false
+                    KeepAwakeOverlay.hide(carContext)
+                    closePipe()
+                    render()
+                    onMirrorEnded?.invoke()
+                }
+            }
+        }
+        jobs += scope.launch {
+            prefs.flow.collect {
+                val appsChanged = it.carApps != settings.carApps
+                settings = it
+                if (appsChanged) onAppsChanged?.invoke()
+                refresh()
+            }
+        }
         jobs += scope.launch { DriveDeckWeather.state.collect { refresh() } }
         jobs += scope.launch {
             while (isActive) {
                 withContext(Dispatchers.IO) { engine.updateLocation() }
-                DriveDeckWeather.refreshIfOld(carContext)
+                DriveDeckWeather.refreshIfOld(carContext, frame?.state?.scene?.id ?: engine.located?.id)
+                MediaSessionSource.resync()
                 refresh()
                 // Wake at the next minute so the clock is exact.
                 delay(60_000L - System.currentTimeMillis() % 60_000L + 50L)
@@ -88,7 +176,21 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     fun stop() {
         jobs.forEach { it.cancel() }
         jobs.clear()
+        MediaSessionSource.stop()
+        ScreenProjection.stop(carContext.applicationContext)
         if (isMirroring) releaseMirrorNow()
+    }
+
+    private fun updatePanels() {
+        val wasPlaying = panels.media?.playing
+        panels = CarPanels.snapshot(carContext)
+        if (panels.media?.playing != wasPlaying) onPlaybackChanged?.invoke()
+        render()
+    }
+
+    fun togglePlayback() {
+        val controls = MediaSessionSource.controller?.transportControls
+        if (panels.media?.playing == true) controls?.pause() else MediaSessionSource.play(carContext.applicationContext)
     }
 
     private suspend fun refresh() {
@@ -125,13 +227,43 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     }
 
     override fun onSurfaceDestroyed(surfaceContainer: SurfaceContainer) {
-        if (isMirroring) releaseMirrorNow()
+        val wasMirroring = isMirroring
+        if (wasMirroring) releaseMirrorNow()
         container = null
+        // The surface changes size e.g. when the Android Auto screen is split: leave the app view.
+        if (wasMirroring) onMirrorEnded?.invoke()
     }
 
     override fun onClick(x: Float, y: Float) {
-        if (!isMirroring) return
-        shellAsync("input -d $mirrorDisplay tap ${x.roundToInt()} ${y.roundToInt()}")
+        if (!isMirroring) {
+            when (railHit(targets.rail, x, y)) {
+                RailAction.APPS -> return run { onOpenApps?.invoke() }
+                RailAction.NOTIFICATIONS -> return run { onOpenNotifications?.invoke() }
+                else -> Unit
+            }
+            // Dashboard: the notification bar/card is tappable.
+            val controls = MediaSessionSource.controller?.transportControls
+            when {
+                targets.previous?.contains(x, y) == true -> controls?.skipToPrevious()
+                targets.playPause?.contains(x, y) == true -> togglePlayback()
+                targets.next?.contains(x, y) == true -> controls?.skipToNext()
+                targets.notices?.contains(x, y) == true -> onOpenNotifications?.invoke()
+            }
+            return
+        }
+        when (railHit(mirrorRail, x, y)) {
+            RailAction.BACK -> return sendBack()
+            RailAction.CLOSE -> return run { onCloseMirror?.invoke() }
+            else -> Unit
+        }
+        if (!mirrorDest.contains(x.roundToInt(), y.roundToInt())) return
+        val lx = x - mirrorDest.left
+        val ly = y - mirrorDest.top
+        if (projecting) {
+            toPhone(lx, ly)?.let { (px, py) -> DriveDeckTouchService.tap(px, py) }
+        } else {
+            shellAsync("input -d $mirrorDisplay tap ${lx.roundToInt()} ${ly.roundToInt()}")
+        }
     }
 
     override fun onScroll(distanceX: Float, distanceY: Float) {
@@ -142,37 +274,70 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         if (scrollJob?.isActive == true) return
         scrollJob = scope.launch {
             delay(120)
-            val c = container ?: return@launch
-            val cx = c.width / 2
-            val cy = c.height / 2
-            val tx = (cx - pendingScrollX).roundToInt().coerceIn(0, c.width - 1)
-            val ty = (cy - pendingScrollY).roundToInt().coerceIn(0, c.height - 1)
+            val d = mirrorDest
+            val cx = d.width() / 2f
+            val cy = d.height() / 2f
+            val tx = (cx - pendingScrollX).coerceIn(0f, d.width() - 1f)
+            val ty = (cy - pendingScrollY).coerceIn(0f, d.height() - 1f)
             pendingScrollX = 0f
             pendingScrollY = 0f
-            shellAsync("input -d $mirrorDisplay swipe $cx $cy $tx $ty 150")
+            swipe(cx, cy, tx, ty, 150)
         }
     }
 
     override fun onFling(velocityX: Float, velocityY: Float) {
         if (!isMirroring) return
-        val c = container ?: return
-        val cx = c.width / 2
-        val cy = c.height / 2
-        val tx = (cx + velocityX * 0.08f).roundToInt().coerceIn(0, c.width - 1)
-        val ty = (cy + velocityY * 0.08f).roundToInt().coerceIn(0, c.height - 1)
-        shellAsync("input -d $mirrorDisplay swipe $cx $cy $tx $ty 80")
+        val d = mirrorDest
+        val cx = d.width() / 2f
+        val cy = d.height() / 2f
+        val tx = (cx + velocityX * 0.08f).coerceIn(0f, d.width() - 1f)
+        val ty = (cy + velocityY * 0.08f).coerceIn(0f, d.height() - 1f)
+        swipe(cx, cy, tx, ty, 80)
+    }
+
+    private fun swipe(fromX: Float, fromY: Float, toX: Float, toY: Float, durationMs: Long) {
+        if (projecting) {
+            val from = toPhone(fromX, fromY) ?: return
+            val to = toPhone(toX, toY) ?: return
+            DriveDeckTouchService.swipe(from.first, from.second, to.first, to.second, durationMs)
+        } else {
+            shellAsync(
+                "input -d $mirrorDisplay swipe ${fromX.roundToInt()} ${fromY.roundToInt()} ${toX.roundToInt()} ${toY.roundToInt()} $durationMs",
+            )
+        }
+    }
+
+    /** Point inside the mirror area -> phone screen point (the phone screen is letterboxed). */
+    private fun toPhone(x: Float, y: Float): Pair<Float, Float>? {
+        val phone = ScreenProjection.phoneSize(carContext)
+        return MirrorMapping.toPhone(x, y, mirrorDest.width(), mirrorDest.height(), phone.x, phone.y)
     }
 
     // ---------------------------------------------------------------- phone app on the car screen
 
-    /** Returns `null` on success, otherwise a message for the driver. */
+    /**
+     * Shows [component] on the car screen. With Shizuku: the app runs on its own virtual display.
+     * Without Shizuku: fallback — the app opens on the phone and the whole phone screen is
+     * mirrored with MediaProjection (needs "display over other apps"; touch needs the DriveDeck
+     * accessibility service). Returns `null` on success, otherwise a message for the driver.
+     */
     suspend fun startMirror(component: ComponentName): String? {
+        if (ShizukuBridge.status() == ShizukuStatus.READY) return startShizukuMirror(component)
+        return startProjectionMirror(component)
+    }
+
+    private suspend fun startShizukuMirror(component: ComponentName): String? {
         val c = container ?: return carContext.getString(R.string.drivedeck_car_no_surface)
         val surface = c.surface ?: return carContext.getString(R.string.drivedeck_car_no_surface)
         val shell = ShizukuBridge.shell(carContext) ?: return carContext.getString(R.string.drivedeck_car_need_shizuku)
         if (isMirroring) stopMirror()
-        val id = withContext(Dispatchers.IO) { runCatching { shell.createDisplay(surface, c.width, c.height, c.dpi) }.getOrDefault(-1) }
+        val dest = mirrorArea(c)
+        val newPipe = pipeFor(c, dest, surface)
+        val id = withContext(Dispatchers.IO) {
+            runCatching { shell.createDisplay(newPipe.inputSurface, dest.width(), dest.height(), c.dpi) }.getOrDefault(-1)
+        }
         if (id < 0) {
+            newPipe.close()
             val why = runCatching { shell.lastError() }.getOrDefault("")
             Log.w("DriveDeck/Mirror", "createDisplay failed: $why")
             render()
@@ -180,6 +345,8 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         }
         mirrorDisplay = id
         mirrorShell = shell
+        pipe = newPipe
+        mirrorDest = dest
         val result = withContext(Dispatchers.IO) {
             ShellResult.parse(
                 runCatching {
@@ -195,7 +362,53 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         return null
     }
 
+    private suspend fun startProjectionMirror(component: ComponentName): String? {
+        val app = carContext.applicationContext
+        if (!ScreenProjection.canDrawOverlays(app)) return carContext.getString(R.string.drivedeck_car_need_overlay)
+        val c = container ?: return carContext.getString(R.string.drivedeck_car_no_surface)
+        val surface = c.surface ?: return carContext.getString(R.string.drivedeck_car_no_surface)
+        if (isMirroring) stopMirror()
+        if (ScreenProjection.projection.value == null) {
+            ScreenProjection.requestConsent(app)
+            CarToast.makeText(carContext, carContext.getString(R.string.drivedeck_car_confirm_on_phone), CarToast.LENGTH_LONG).show()
+            withTimeoutOrNull(90_000) { ScreenProjection.projection.filterNotNull().first() }
+                ?: return carContext.getString(R.string.drivedeck_car_consent_timeout)
+        }
+        // Keep the phone awake, open the chosen app on the phone, then mirror the phone screen.
+        KeepAwakeOverlay.show(app)
+        runCatching {
+            app.startActivity(
+                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(component)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED),
+            )
+        }.onFailure { Log.w("DriveDeck/Projection", "cannot open ${component.flattenToShortString()}", it) }
+        val dest = mirrorArea(c)
+        val newPipe = pipeFor(c, dest, surface)
+        if (!ScreenProjection.attach(newPipe.inputSurface, dest.width(), dest.height(), c.dpi)) {
+            newPipe.close()
+            KeepAwakeOverlay.hide(app)
+            render()
+            return carContext.getString(R.string.drivedeck_car_display_failed, "MediaProjection")
+        }
+        projecting = true
+        pipe = newPipe
+        mirrorDest = dest
+        if (!DriveDeckTouchService.isActive) {
+            CarToast.makeText(carContext, carContext.getString(R.string.drivedeck_car_view_only), CarToast.LENGTH_LONG).show()
+        }
+        Log.i("DriveDeck/Projection", "mirroring phone screen for ${component.flattenToShortString()}")
+        return null
+    }
+
     suspend fun stopMirror() {
+        if (projecting) {
+            projecting = false
+            ScreenProjection.detach()
+            KeepAwakeOverlay.hide(carContext)
+            closePipe()
+            render()
+            return
+        }
         val id = mirrorDisplay
         val shell = mirrorShell
         mirrorDisplay = -1
@@ -203,10 +416,22 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         if (id >= 0 && shell != null) {
             withContext(Dispatchers.IO) { runCatching { shell.releaseDisplay(id) } }
         }
+        closePipe()
         render()
     }
 
+    private fun closePipe() {
+        pipe?.close()
+        pipe = null
+    }
+
     private fun releaseMirrorNow() {
+        if (projecting) {
+            projecting = false
+            ScreenProjection.detach()
+            KeepAwakeOverlay.hide(carContext)
+        }
+        closePipe()
         val id = mirrorDisplay
         val shell = mirrorShell
         mirrorDisplay = -1
@@ -214,7 +439,9 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         if (id >= 0 && shell != null) scope.launch(Dispatchers.IO) { runCatching { shell.releaseDisplay(id) } }
     }
 
-    fun sendBack() = shellAsync("input -d $mirrorDisplay keyevent KEYCODE_BACK")
+    fun sendBack() {
+        if (projecting) DriveDeckTouchService.back() else shellAsync("input -d $mirrorDisplay keyevent KEYCODE_BACK")
+    }
 
     private fun shellAsync(command: String) {
         val shell = mirrorShell ?: return
@@ -232,7 +459,15 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         val canvas = runCatching { surface.lockHardwareCanvas() }.getOrNull() ?: return
         try {
             val weather = DriveDeckWeather.state.value?.weather?.celsius
-            painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather)
+            val rail = if (!surfaceTaps) {
+                emptyList()
+            } else {
+                listOfNotNull(
+                    RailAction.APPS.takeIf { CarApps.resolve(carContext, settings.carApps).isNotEmpty() },
+                    RailAction.NOTIFICATIONS,
+                )
+            }
+            targets = painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather, panels, rail, hostActions)
         } finally {
             runCatching { surface.unlockCanvasAndPost(canvas) }
         }
@@ -242,6 +477,8 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 /** Draws the car dashboard into any Android canvas (the car surface, or a bitmap in tests). */
 class CarDashboardPainter(private val context: android.content.Context) {
     private val drawScope = CanvasDrawScope()
+    private val panelPainter = CarPanelPainter(context)
+    private val railPainter = CarRailPainter(context)
 
     fun draw(
         canvas: android.graphics.Canvas,
@@ -252,7 +489,10 @@ class CarDashboardPainter(private val context: android.content.Context) {
         frame: WallpaperFrame,
         art: PreparedArt?,
         celsius: Double?,
-    ) {
+        panels: CarPanels = CarPanels.EMPTY,
+        rail: List<RailAction> = emptyList(),
+        hostActions: Int = 1,
+    ): CarHitTargets {
         val density = (dpi / 160f).coerceAtLeast(0.5f)
         val spec = ViewportRules.fromPixels(width, height, dpi)
         drawScope.draw(
@@ -270,7 +510,29 @@ class CarDashboardPainter(private val context: android.content.Context) {
             )
         }
         canvas.drawRect(0f, 0f, width * 0.55f, height.toFloat(), shade)
-        drawInfo(canvas, frame, stableArea ?: Rect(0, 0, width, height), density, celsius)
+
+        // DriveDeck's own buttons on the left, next to the driver; content starts right of them.
+        val railButtons = railPainter.layout(height, dpi, rail)
+        railPainter.draw(canvas, height, dpi, railButtons)
+        val full = stableArea ?: Rect(0, 0, width, height)
+        val area = if (railButtons.isEmpty()) full else Rect(maxOf(full.left, railPainter.width(dpi).toInt()), full.top, full.right, full.bottom)
+        val unit = minOf(area.width(), area.height()).toFloat()
+        val margin = unit * 0.035f
+        // Split-screen card (narrower than ~7:4): one column instead of two.
+        val compact = area.width().toFloat() / area.height() < 1.75f
+        // Top-right corner stays free for Android Auto's floating icon buttons.
+        val reserveRight = carReservedRight(width, dpi, hostActions).toFloat()
+        val reserveBottom = area.top + 76f * density
+        val bar = panelPainter.drawBar(canvas, area.left + margin, area.top + margin * 0.6f, area.right - reserveRight, unit, panels)
+        val infoMax = if (compact) area.width() - 2 * margin else area.width() * 0.5f - unit * 0.1f
+        val infoBottom = drawInfo(canvas, frame, area.left + unit * 0.06f, bar.bottom, unit, infoMax, density, celsius)
+        val column = if (compact) {
+            RectF(area.left + margin, infoBottom + margin, area.right - margin, area.bottom - margin)
+        } else {
+            RectF(area.left + area.width() * 0.52f, maxOf(bar.bottom, reserveBottom) + margin, area.right - margin, area.bottom - margin)
+        }
+        val list = panelPainter.drawColumn(canvas, column, unit, panels)
+        return CarHitTargets(notices = list?.let { RectF(it).apply { union(bar) } } ?: bar, rail = railButtons)
     }
 
     private val shadow = 0x99000000.toInt()
@@ -284,37 +546,58 @@ class CarDashboardPainter(private val context: android.content.Context) {
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
 
-    /** Clock, date, weather and place on the left of the stable area (the host's buttons are right). */
-    private fun drawInfo(canvas: android.graphics.Canvas, current: WallpaperFrame, area: Rect, density: Float, celsius: Double?) {
-        val unit = minOf(area.width(), area.height()).toFloat()
-        val left = area.left + unit * 0.06f
-        var y = area.top + unit * 0.24f
+    /** Clock, date, weather and place from ([left], [top]); returns the bottom of the block. */
+    private fun drawInfo(
+        canvas: android.graphics.Canvas,
+        current: WallpaperFrame,
+        left: Float,
+        top: Float,
+        unit: Float,
+        maxWidth: Float,
+        density: Float,
+        celsius: Double?,
+    ): Float {
+        var y = top + unit * 0.24f
         clockPaint.textSize = unit * 0.2f
         textPaint.textSize = unit * 0.06f
         badgePaint.textSize = unit * 0.05f
         listOf(clockPaint, textPaint, badgePaint).forEach { it.setShadowLayer(4f * density, 0f, 1f * density, shadow) }
+        fun fit(text: String, paint: Paint) =
+            android.text.TextUtils.ellipsize(text, android.text.TextPaint(paint), maxWidth, android.text.TextUtils.TruncateAt.END).toString()
 
         val now = ZonedDateTime.now()
         val clock = now.format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm"))
         canvas.drawText(clock, left, y, clockPaint)
         y += unit * 0.09f
-        canvas.drawText(now.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)), left, y, textPaint)
+        canvas.drawText(fit(now.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)), textPaint), left, y, textPaint)
 
         val state = current.state
         y += unit * 0.085f
         val sky = context.getString(DriveDeckLabels.of(state.sky))
         val freshness = context.getString(DriveDeckLabels.of(state.weatherFreshness))
-        val line = if (celsius != null && state.weatherFreshness != WeatherFreshness.UNAVAILABLE && state.weatherFreshness != WeatherFreshness.DEMO) {
-            celsius.roundToInt().toString() + "°C  " + sky + " (" + freshness + ")"
-        } else {
-            sky + " (" + freshness + ")"
+        val line = when {
+            state.weatherFreshness == WeatherFreshness.UNAVAILABLE ->
+                context.getString(R.string.drivedeck_weather) + ": " + freshness
+            celsius != null && state.weatherFreshness != WeatherFreshness.DEMO ->
+                celsius.roundToInt().toString() + "°C  " + sky + " (" + freshness + ")"
+            else -> "$sky ($freshness)"
         }
-        canvas.drawText(line, left, y, textPaint)
+        canvas.drawText(fit(line, textPaint), left, y, textPaint)
         y += unit * 0.075f
-        canvas.drawText(SceneNames.of(state.scene.id), left, y, textPaint)
+        canvas.drawText(fit(SceneNames.of(state.scene.id), textPaint), left, y, textPaint)
         if (state.isDemo) {
             y += unit * 0.075f
             canvas.drawText(context.getString(R.string.drivedeck_demo_badge), left, y, badgePaint)
         }
+        return y + unit * 0.03f
     }
 }
+
+/**
+ * Width of the band on the right that Android Auto may cover with its floating action strip
+ * (DriveDeck keeps one icon there, two on hosts without surface taps; ~64 dp each + margins). The host's reported stable
+ * area did not exclude it in the Corolla test, so DriveDeck keeps this band free itself.
+ */
+internal fun carReservedRight(width: Int, dpi: Int, hostActions: Int = 1): Int =
+    ((hostActions * 64f + 32f) * dpi.coerceAtLeast(120) / 160f).toInt().coerceAtMost(width / 4)
+

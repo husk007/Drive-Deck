@@ -391,7 +391,11 @@ private fun DrawScope.drawCity(horizon: Float, c: SceneryColors, code: String, l
         "WARSAW" -> listOf(.13f, .19f, .24f, .38f, .29f, .49f, .22f, .34f, .17f, .25f)
         "KRAKOW" -> listOf(.16f, .25f, .19f, .31f, .35f, .25f, .23f, .26f, .17f, .15f)
         "ZYRARDOW" -> listOf(.12f, .17f, .30f, .14f, .21f, .16f, .33f, .15f, .19f, .13f)
-        else -> listOf(.16f, .21f, .28f, .35f, .19f, .26f, .30f, .21f, .24f, .17f)
+        // Any other city: its own skyline from its ID (same city = same picture), small towns lower.
+        else -> Random(code.hashCode() * 31 + 7).let { r ->
+            val scale = SMALL_TOWNS[code] ?: 1f
+            List(10) { (0.10f + r.nextFloat() * 0.24f) * scale }
+        }
     }
     drawRect(
         c.land, topLeft = Offset(0f, horizon + size.height * .13f),
@@ -405,6 +409,7 @@ private fun DrawScope.drawCity(horizon: Float, c: SceneryColors, code: String, l
         val left = idx * cell + cell * .08f
         val width = cell * .86f
         drawRect(c.land, topLeft = Offset(left, top), size = Size(width, size.height - top))
+        if (CHURCH_TOWER[code] == idx) drawChurchTower(left + width / 2f, top, cell, c.land)
         if (lit) {
             // A few warm windows per building; positions fixed per city.
             val w = width * 0.12f
@@ -420,6 +425,33 @@ private fun DrawScope.drawCity(horizon: Float, c: SceneryColors, code: String, l
             }
         }
     }
+}
+
+/** Smaller towns get a lower skyline (fraction of the default building height). */
+private val SMALL_TOWNS = mapOf("WISKITKI" to 0.55f, "MSZCZONOW" to 0.65f, "GRODZISK_MAZOWIECKI" to 0.85f, "SKIERNIEWICE" to 0.9f)
+
+/** Towns near Żyrardów: index of the building that carries a church tower (a landmark to tell them apart). */
+private val CHURCH_TOWER = mapOf("WISKITKI" to 4, "MSZCZONOW" to 6, "GRODZISK_MAZOWIECKI" to 3, "SKIERNIEWICE" to 7)
+
+/** Square tower with a pointed spire and a small cross, standing on a building. */
+private fun DrawScope.drawChurchTower(centreX: Float, baseY: Float, cell: Float, color: Color) {
+    val towerWidth = cell * 0.42f
+    val towerHeight = size.height * 0.16f
+    val towerTop = baseY - towerHeight
+    drawRect(color, topLeft = Offset(centreX - towerWidth / 2f, towerTop), size = Size(towerWidth, towerHeight + 1f))
+    val spireTop = towerTop - size.height * 0.11f
+    drawPath(
+        Path().apply {
+            moveTo(centreX - towerWidth * 0.6f, towerTop)
+            lineTo(centreX, spireTop)
+            lineTo(centreX + towerWidth * 0.6f, towerTop)
+            close()
+        },
+        color,
+    )
+    val stroke = size.height * 0.006f
+    drawLine(color, Offset(centreX, spireTop), Offset(centreX, spireTop - size.height * 0.035f), strokeWidth = stroke)
+    drawLine(color, Offset(centreX - size.height * 0.012f, spireTop - size.height * 0.024f), Offset(centreX + size.height * 0.012f, spireTop - size.height * 0.024f), strokeWidth = stroke)
 }
 
 private fun DrawScope.drawFields(horizon: Float, c: SceneryColors) {

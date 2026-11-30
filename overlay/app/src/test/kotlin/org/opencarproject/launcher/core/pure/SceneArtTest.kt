@@ -87,6 +87,16 @@ class SceneArtTest {
         assertEquals("ZYRARDOW_KOSCIOL", RegionResolver.byId("ZYRARDOW_KOSCIOL")?.id)
     }
 
+    @Test fun everySceneHasCoordinatesForWeather() {
+        RegionResolver.ALL_SCENES.forEach { scene ->
+            val centre = RegionResolver.centreOf(scene.id)
+            assertNotNull(scene.id, centre)
+            assertTrue(scene.id, centre!!.first in 48.9..55.1 && centre.second in 14.0..24.3)
+        }
+        assertNull(RegionResolver.centreOf(null))
+        assertNull(RegionResolver.centreOf("ATLANTIS"))
+    }
+
     /** The packaged index (copied from the overlay) is valid and every scene ID exists in the app. */
     @Test fun packagedIndexMatchesTheSceneCatalog() {
         val file = listOf("src/main/assets/drivedeck/index.json", "app/src/main/assets/drivedeck/index.json")

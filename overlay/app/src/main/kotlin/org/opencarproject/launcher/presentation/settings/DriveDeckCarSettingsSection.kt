@@ -44,6 +44,9 @@ import org.opencarproject.launcher.core.pure.DriveDeckSettings
 import org.opencarproject.launcher.data.source.DriveDeckPreferences
 import org.opencarproject.launcher.shizuku.ShizukuBridge
 import org.opencarproject.launcher.shizuku.ShizukuStatus
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import org.opencarproject.launcher.projection.ScreenProjection
 import rikka.shizuku.Shizuku
 
 private const val ANDROID_AUTO = "com.google.android.projection.gearhead"
@@ -155,7 +158,9 @@ fun DriveDeckCarSettingsSection() {
             }
             Hint(stringResource(R.string.drivedeck_shizuku_play_desc))
         }
+        if (status != ShizukuStatus.READY) MirrorFallbackSettings()
         message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
+        Hint(stringResource(R.string.drivedeck_origin))
         HorizontalDivider()
     }
 
@@ -193,6 +198,55 @@ fun DriveDeckCarSettingsSection() {
                 TextButton(onClick = { confirmReinstall = false }) { Text(stringResource(R.string.drivedeck_cancel)) }
             },
         )
+    }
+}
+
+/**
+ * Shown only while Shizuku is not connected: the fallback that mirrors the phone screen into the
+ * car (MediaProjection). Overlay permission is required, the accessibility service is optional.
+ */
+@Composable
+private fun MirrorFallbackSettings() {
+    val context = LocalContext.current
+    var overlay by remember { mutableStateOf(ScreenProjection.canDrawOverlays(context)) }
+    var touch by remember { mutableStateOf(ScreenProjection.touchEnabled(context)) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        overlay = ScreenProjection.canDrawOverlays(context)
+        touch = ScreenProjection.touchEnabled(context)
+    }
+    Text(stringResource(R.string.drivedeck_mirror_title), style = MaterialTheme.typography.titleSmall)
+    Hint(stringResource(R.string.drivedeck_mirror_desc))
+    PermissionRow(
+        title = stringResource(R.string.drivedeck_mirror_overlay),
+        subtitle = stringResource(R.string.drivedeck_mirror_overlay_desc),
+        granted = overlay,
+    ) {
+        val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}"))
+        runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
+    PermissionRow(
+        title = stringResource(R.string.drivedeck_mirror_touch),
+        subtitle = stringResource(R.string.drivedeck_mirror_touch_desc),
+        granted = touch,
+    ) {
+        runCatching { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
+}
+
+@Composable
+private fun PermissionRow(title: String, subtitle: String, granted: Boolean, onEnable: () -> Unit) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Hint(subtitle)
+        }
+        if (granted) {
+            Text(stringResource(R.string.drivedeck_mirror_on), color = MaterialTheme.colorScheme.primary)
+        } else {
+            OutlinedButton(onClick = onEnable, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.drivedeck_mirror_enable))
+            }
+        }
     }
 }
 

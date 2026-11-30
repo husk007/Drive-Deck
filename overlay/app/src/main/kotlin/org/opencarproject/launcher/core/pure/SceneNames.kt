@@ -8,6 +8,10 @@ object SceneNames {
     private val names = mapOf(
         "ZYRARDOW" to "Żyrardów – Hiellego",
         "ZYRARDOW_KOSCIOL" to "Żyrardów – kościół",
+        "WISKITKI" to "Wiskitki",
+        "MSZCZONOW" to "Mszczonów",
+        "GRODZISK_MAZOWIECKI" to "Grodzisk Mazowiecki",
+        "SKIERNIEWICE" to "Skierniewice",
         "WARSAW" to "Warszawa",
         "KRAKOW" to "Kraków",
         "GDANSK" to "Gdańsk",

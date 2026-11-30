@@ -23,9 +23,9 @@ from urllib.parse import quote
 
 REPO = 'husk007/AA-launcher-'
 API = 'repos/' + REPO
-IMPORTER_SHA = 'cd285c8e27b2a9e9bfad2367a7a51f0c64c7d54e249b7e8f2338e8855e8d74b5'
-IMPORTER_BLOB = 'cfa244202f1ce88f2582627675e3f13ff85c36e4'
-PREVIOUS_IMPORTER_SHA = 'b9a76e0aef14310be3307f94a0a6263f2e91ac82e34c08549d419b750cc53258'
+IMPORTER_SHA = '322e78141e0b7f2deba349e39edad08eddaff54faada9087b27bf27d18530c43'
+IMPORTER_BLOB = 'bd7706f74913f4b106d9bd4453f3f72cc0803550'
+PREVIOUS_IMPORTER_SHA = 'cd285c8e27b2a9e9bfad2367a7a51f0c64c7d54e249b7e8f2338e8855e8d74b5'
 ROOT = Path.home().resolve() / 'repos' / 'DriveDeck'
 LOCAL = ROOT / '_lokalne'
 DROP = Path('/storage/emulated/0/Download/DriveDeck')
@@ -248,6 +248,28 @@ def install():
         importer_ok()
     log('INSTALL OK: verified v3 importer; Git blob readback; Download/DriveDeck ready.')
 
+LOCAL_QUEUE = 'docs/wallpapers/BACKLOG-LOCAL.json'
+
+
+def with_local_queue(tasks, commit):
+    """assets-v1 tasks plus the owner-approved extension queue (BACKLOG-LOCAL.json), if present."""
+    listing = read_json('contents/docs/wallpapers?ref=' + quote(commit, safe=''))
+    if not isinstance(listing, list) or not any(i.get('path') == LOCAL_QUEUE and i.get('type') == 'file' for i in listing):
+        return tasks
+    ext = strict_json(contents(LOCAL_QUEUE, commit))
+    own = ext['tasks']
+    ids = {t['id'] for t in own}
+    if (ext.get('extends') != 'assets-v1' or len(own) != ext['counts']['tasks'] or len(ids) != len(own)
+            or len(ext['scenes']) != ext['counts']['scenes'] or ids & set(tasks)
+            or {t['scene_id'] for t in own} - {s['id'] for s in ext['scenes']}):
+        raise ValueError('Unexpected extension queue; stop for coordinator review')
+    merged = dict(tasks)
+    merged.update({t['id']: t for t in own})
+    if any(d not in merged for t in own for d in t['dependencies']):
+        raise ValueError('Unexpected extension queue dependency')
+    return merged
+
+
 def snapshot():
     h = main_head()
     b = strict_json(contents('docs/wallpapers/BACKLOG.json', h))
@@ -255,6 +277,7 @@ def snapshot():
     tasks = {t['id']: t for t in b['tasks']}
     if len(b['tasks']) != 610 or len(tasks) != 610 or len(b['scenes']) != 49:
         raise ValueError('Scope changed; stop for coordinator review')
+    tasks = with_local_queue(tasks, h)
     if registry.get('asset_version') != 'assets-v1' or registry.get('schema_version') != 1:
         raise ValueError('Unsupported HANDOFF registry')
     entries = registry['entries']

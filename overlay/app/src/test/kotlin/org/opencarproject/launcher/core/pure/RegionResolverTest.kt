@@ -21,4 +21,21 @@ class RegionResolverTest {
         assertEquals(RegionResolver.DEFAULT, RegionResolver.resolve(48.0, 11.0))
         assertEquals(RegionResolver.DEFAULT, RegionResolver.resolve(Double.NaN, 19.0))
     }
+
+    @Test fun townsAroundZyrardowAreSeparateScenes() {
+        assertEquals("ZYRARDOW", RegionResolver.resolve(52.0488, 20.4459).id)
+        assertEquals("WISKITKI", RegionResolver.resolve(52.0880, 20.3897).id)
+        assertEquals("MSZCZONOW", RegionResolver.resolve(51.9737, 20.5221).id)
+        assertEquals("GRODZISK_MAZOWIECKI", RegionResolver.resolve(52.1099, 20.6292).id)
+        assertEquals("SKIERNIEWICE", RegionResolver.resolve(51.9547, 20.1585).id)
+        // Between Żyrardów and Wiskitki the zones touch: the nearer town wins.
+        assertEquals("WISKITKI", RegionResolver.resolve(52.0800, 20.4000).id)
+        assertEquals("ZYRARDOW", RegionResolver.resolve(52.0600, 20.4300).id)
+        // Open country between the towns: Mazowsze, so leaving a town is visible.
+        assertEquals("MAZOVIA", RegionResolver.resolve(52.0790, 20.5400).id)
+        assertEquals("MAZOVIA", RegionResolver.resolve(52.0000, 20.3000).id)
+        // Grodzisk is not swallowed by the large Warsaw zone.
+        assertEquals("GRODZISK_MAZOWIECKI", RegionResolver.resolve(52.1150, 20.6400).id)
+    }
 }
+

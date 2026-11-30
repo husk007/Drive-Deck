@@ -30,7 +30,13 @@ object RegionResolver {
         RegionalScene("MAZOVIA", LandscapeKind.FIELDS),
     )
     private val cities = listOf(
-        City("ZYRARDOW", 52.0488, 20.4459, 10.0),
+        // Żyrardów and its neighbours: radii close to the real town size, so the scene visibly
+        // changes Żyrardów -> Mazowsze -> next town when driving between them.
+        City("ZYRARDOW", 52.0488, 20.4459, 4.5),
+        City("WISKITKI", 52.0880, 20.3897, 2.0),
+        City("MSZCZONOW", 51.9737, 20.5221, 3.0),
+        City("GRODZISK_MAZOWIECKI", 52.1099, 20.6292, 4.5),
+        City("SKIERNIEWICE", 51.9547, 20.1585, 5.5),
         City("WARSAW", 52.2297, 21.0122, 28.0),
         City("KRAKOW", 50.0647, 19.9450, 24.0),
         City("GDANSK", 54.3520, 18.6466, 22.0),
@@ -77,9 +83,11 @@ object RegionResolver {
             !latitude.isFinite() || !longitude.isFinite() ||
             latitude !in 48.9..55.1 || longitude !in 14.0..24.3) return DEFAULT
 
-        cities.firstOrNull {
-            distanceKm(latitude, longitude, it.latitude, it.longitude) <= it.radiusKm
-        }?.let { return RegionalScene(it.id, LandscapeKind.CITY) }
+        // Nearest city whose zone contains the point (zones of neighbouring towns may overlap).
+        cities.map { it to distanceKm(latitude, longitude, it.latitude, it.longitude) }
+            .filter { (city, distance) -> distance <= city.radiusKm }
+            .minByOrNull { (_, distance) -> distance }
+            ?.let { (city, _) -> return RegionalScene(city.id, LandscapeKind.CITY) }
 
         return when {
             // Specific landscapes first (they have their own artwork), then the broad ones.
@@ -98,6 +106,20 @@ object RegionResolver {
     }
 
     private fun region(id: String): RegionalScene = REGIONS.first { it.id == id }
+
+    private val regionCentres = mapOf(
+        "TATRY" to (49.23 to 20.0), "BIESZCZADY" to (49.2 to 22.5), "JURA" to (50.55 to 19.5),
+        "KASZUBY" to (54.25 to 17.95), "ROZTOCZE" to (50.5 to 23.1), "SOUTHERN_MOUNTAINS" to (49.45 to 20.4),
+        "SUDETES" to (50.7 to 15.9), "BALTIC" to (54.6 to 17.4), "MASURIA" to (53.85 to 21.5),
+        "MAZOVIA" to (52.3 to 20.8), "POLAND" to (52.0 to 19.4), "ZYRARDOW_KOSCIOL" to (52.0488 to 20.4459),
+    )
+
+    /** Approximate centre of a scene (city centre or region), e.g. for weather without a location fix. */
+    fun centreOf(id: String?): Pair<Double, Double>? {
+        if (id == null) return null
+        cities.firstOrNull { it.id == id }?.let { return it.latitude to it.longitude }
+        return regionCentres[id]
+    }
 
     private fun distanceKm(latA: Double, lonA: Double, latB: Double, lonB: Double): Double {
         val dLat = Math.toRadians(latB - latA)

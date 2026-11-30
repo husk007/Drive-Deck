@@ -8,6 +8,8 @@ Prywatny projekt eksperymentalnego pulpitu samochodowego na Androida dla testów
 
 ## Uruchom i przetestuj
 
+- [Pochodzenie kodu i zależności](docs/ORIGIN.md): co pochodzi z Open Car Project, co jest nasze, czego aplikacja potrzebuje.
+
 - [Instalacja, Android Auto, Shizuku i lista testów](docs/app/TESTING.md).
 - Lokalny build jednym poleceniem: `scripts/build_apk.sh` (wynik `build/drivedeck-debug.apk` + SHA-256, zawsze ten sam podpis DriveDeck).
 - Tapety w APK: `python3 scripts/build_runtime_wallpapers.py` składa warstwy z `assets/wallpapers` do `overlay/app/src/main/assets/drivedeck` (`--check` sprawdza, czy źródła się nie zmieniły).
@@ -23,7 +25,7 @@ Prywatny projekt eksperymentalnego pulpitu samochodowego na Androida dla testów
 ## Stan prac
 
 - **Baza:** [Open Car Project](https://github.com/maldos23/open-car-project), Apache License 2.0. Build pobiera bazę w ustalonej wersji i nakłada nasze zmiany. Oryginalny kod nie jest skopiowany do tego repozytorium.
-- **Własne dodatki:** aplikacja **Android Auto** (Car App Library, kategoria nawigacja, deklaracja w manifeście, bez AA Anything): na ekranie auta tapeta, zegar, data i pogoda oraz siatka aplikacji wybranych w telefonie, uruchamianych na ekranie auta przez **Shizuku**. Do tego konfiguracja uprawnień przez Shizuku i opcjonalna instalacja z oznaczeniem Sklepu Play. **18 tapet graficznych** z wygenerowanych warstw (10 miast, 7 regionów, Żyrardów w 4 porach roku) reagujących na lokalizację, porę dnia (wysokość Słońca), pogodę oraz prawdziwe położenie i fazę Księżyca (efemeryda offline); poza nimi krajobraz wektorowy. Pełny język polski (także w wyborze języka). Pogoda Open-Meteo ze stanem aktualności (brak danych ≠ słońce), ręczny wybór sceny, tryb demo, diagnostyka, stały podpis APK. Aktualizacje z GitHub upstream są wyłączone.
+- **Własne dodatki:** aplikacja **Android Auto** (Car App Library, kategoria nawigacja, deklaracja w manifeście): na ekranie auta tapeta, zegar, data i pogoda oraz siatka aplikacji wybranych w telefonie, uruchamianych na ekranie auta przez **Shizuku**. Do tego konfiguracja uprawnień przez Shizuku i opcjonalna instalacja z oznaczeniem Sklepu Play. **18 tapet graficznych** z wygenerowanych warstw (10 miast, 7 regionów, Żyrardów w 4 porach roku) reagujących na lokalizację, porę dnia (wysokość Słońca), pogodę oraz prawdziwe położenie i fazę Księżyca (efemeryda offline); poza nimi krajobraz wektorowy. Pełny język polski (także w wyborze języka). Pogoda Open-Meteo ze stanem aktualności (brak danych ≠ słońce), ręczny wybór sceny, tryb demo, diagnostyka, stały podpis APK. Aktualizacje z GitHub upstream są wyłączone.
 - **Dostępność:** APK `pl.drivedeck.launcher` działa jako launcher na telefonie i jako aplikacja Android Auto. Spoza Sklepu Play pokazuje się po włączeniu „Nieznanych źródeł” w ustawieniach dewelopera Android Auto (szczegóły w instrukcji).
 - **Weryfikacja (28.11.2026):** build z przypiętym upstream zakończony sukcesem: `testDebugUnitTest` (160 testów, 0 błędów) i `assembleDebug`. Podgląd telefonu i ekranu auta z Robolectric: [docs/app/preview-painted-and-car.jpg](docs/app/preview-painted-and-car.jpg). Brak jeszcze testu na telefonie, z Shizuku i w samochodzie.
 
@@ -46,4 +48,4 @@ Toyota potwierdza dla Corolli E210 z 2019 r. przekątną ekranu **8 cali**, lecz
 
 ## Bezpieczeństwo i licencje
 
-DriveDeck nie zastępuje oficjalnego Android Auto. AA Anything jest rozwiązaniem nieoficjalnym; testy wykonuj wyłącznie na postoju. Zachowujemy prawa autorów i warunki Apache-2.0 po pobraniu Open Car Project. Nie kopiujemy zamkniętego kodu AA Anything ani AA Suite.
+DriveDeck jest aplikacją działającą w Android Auto, a nie jego zamiennikiem; testy w aucie wykonuj na postoju. Ekran telefonu pochodzi z [Open Car Project](https://github.com/maldos23/open-car-project) (Apache 2.0); zmienione pliki i biblioteki wymienia [NOTICE](NOTICE). Pełny opis, co jest cudze, co nasze i od czego zależy działanie: [docs/ORIGIN.md](docs/ORIGIN.md). W działaniu DriveDeck potrzebuje tylko Android Auto (w aucie) i opcjonalnie Shizuku; nie używa kodu ani aplikacji AA Anything, AnyAuto, AA Suite ani innych narzędzi do „nieznanych źródeł”.

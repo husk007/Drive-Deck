@@ -1,3 +1,17 @@
+**Tapety 2026-11-30 — cztery lokalne sceny na początku kolejki runnera (decyzja właściciela):** Wiskitki (kościół Wszystkich Świętych), Mszczonów (kościół św. Jana Chrzciciela), Grodzisk Mazowiecki (kościół św. Anny) i Skierniewice (Pałac Prymasowski) dodane jako sceny produkcyjne w osobnej kolejce [docs/wallpapers/BACKLOG-LOCAL.json](docs/wallpapers/BACKLOG-LOCAL.json) (48 rekordów, ujemne queue_order, ten sam schemat co BACKLOG.json — ten nie został rozszerzony, bo przekroczyłby limit 1 MiB odczytu). Zakres: 49 + 4 = 53 sceny, 610 + 48 rekordów. REF 4/4 DONE: obejrzane zdjęcia z Wikimedia Commons, autor i licencja w `reference.json`, plan kadru w `camera.json`. `select_work.py` dołącza kolejkę (testy), prompt runnera, plan produkcji, runbook, katalog i referencje zaktualizowane; agent Termux i importer v4 przyjmują lokalne BASE (aktualizacja na telefonie oczekuje). Runner pracuje na `main` — zmiany zaczną działać po scaleniu gałęzi i ponownej synchronizacji promptu automatyzacji.
+
+**Aplikacja 2026-11-30 — miasta wokół Żyrardowa (do testów w terenie):** dodano strefy Wiskitki, Mszczonów, Grodzisk Mazowiecki i Skierniewice z wektorowymi scenami (własna sylwetka i wieża kościoła); promień Żyrardowa zmniejszony z 10 do 4,5 km, przy nakładaniu stref wygrywa najbliższe miasto, między miastami „Mazowsze”. To strefy aplikacji, nie nowe sceny katalogu `assets-v1` (49 scen i 610 rekordów bez zmian). Testy 165/165.
+
+**Aplikacja 2026-11-29 — przyciski po lewej:** pasek akcji Android Auto zawsze jest po prawej i aplikacja nie może go przenieść, więc DriveDeck rysuje własną kolumnę przycisków przy lewej krawędzi (bliżej kierowcy): na pulpicie Aplikacje i Powiadomienia, przy aplikacji z telefonu Wstecz i Zamknij (rysowane w każdej klatce). Systemowy pasek ma jedną ikonę (dzwonek albo ✕), na hostach bez dotyku powierzchni (Car API < 5) dwie; zarezerwowany pas po prawej odpowiednio węższy.
+
+**Aplikacja 2026-11-29, po drugim teście w Corolli (6 zdjęć właściciela):** działa z Shizuku i bez. Poprawki: (1) przyciski Android Auto zasłaniały treść — teraz same ikony (aplikacje, powiadomienia, wstecz, zamknij), a DriveDeck sam rezerwuje pas po prawej (~150 dp z DPI auta), bo zgłaszany przez hosta stabilny obszar nie wykluczał paska; aplikacja z telefonu jest rysowana po lewej od tego pasa, pulpit zostawia wolny górny prawy róg; (2) Messenger bokiem — wirtualny ekran Shizuku bez ROTATES_WITH_CONTENT (aplikacje pionowe prosto, w pasie); (3) pisanie z Shizuku — klawiatura na ekranie auta (polityka IME LOCAL przez IWindowManager, własny fokus na Androidzie 14+); (4) podzielony ekran AA — układ jednokolumnowy dla karty węższej niż ~7:4; (5) pogoda w aucie — ponowienie po 2 min, bez lokalizacji pobieranie dla środka pokazywanej sceny, napis „Pogoda: brak danych”. Testy 164/164.
+
+**Aplikacja 2026-11-28 — tryb bez Shizuku:** gdy Shizuku nie jest połączone, wybrana aplikacja otwiera się na telefonie, a cały ekran telefonu jest odbijany w aucie (MediaProjection w usłudze pierwszoplanowej; zgoda raz na połączenie; niewidoczne okno 1×1 z FLAG_KEEP_SCREEN_ON przy uprawnieniu do wyświetlania nad aplikacjami, umieszczone w otworze aparatu i przesuwane przy obrocie, wymuszające orientację poziomą — wyłącznie w czasie pokazywania w aucie; dotyk i „Wstecz” przez usługę ułatwień dostępu DriveDeck). Obraz wirtualnego ekranu (Shizuku i odbicie) trafia najpierw do bufora DriveDeck i jest kopiowany na ekran auta, żeby powierzchnia Android Auto miała jednego producenta obrazu. Przycisk „Aplikacje” ukryty przy pustej liście. Testy 162/162; brak testu na telefonie i w aucie.
+
+**Aplikacja 2026-11-28, po teście w Corolli (zrzut ekranu właściciela):** DriveDeck uruchamia się w Android Auto Toyoty z tapetą, zegarem, datą i pogodą. Uzupełniono ekran auta o belkę powiadomień (liczba + najnowsze, dotyk otwiera listę), kartę nawigacji z powiadomień Map Google/Waze i listę kolejnych powiadomień; muzyka zostaje w dolnym pasku Android Auto (bez dublowania). Hiellego: drzewo w każdej z 9 donic, w środku otworu, skala zgodna z perspektywą (wysokość 0,8 × szerokość donicy), te same pozycje we wszystkich porach roku. Testy 160/160. Liczniki 610 rekordów bez zmian.
+
+**Aplikacja 2026-11-28 — stan po pracach nad APK (gałąź `ccr-0d7711c7-s5xo69`):** lokalny build przypiętego Open Car Project + overlay przechodzi (`testDebugUnitTest` 160/160, `assembleDebug`); APK `pl.drivedeck.launcher` podpisany stałym kluczem deweloperskim. Zrobione: (1) **Android Auto** — Car App Library 1.7.0, `CarAppService` w kategorii NAVIGATION i `automotive_app_desc` w manifeście; na ekranie auta tapeta, zegar, data, pogoda i siatka aplikacji wybranych w telefonie; (2) **Shizuku** 13.1.5 — wirtualny ekran na powierzchni Android Auto z wybraną aplikacją i przekazywaniem dotyku, nadawanie uprawnień DriveDeck, opcjonalna reinstalacja ze Sklepem Play jako źródłem instalacji; (3) **18 malowanych scen w runtime** (10 miast, 7 regionów, Hiellego ×4 pory roku) z kandydatów REVIEW/REWORK, decyzją właściciela — `scripts/build_runtime_wallpapers.py` spłaszcza warstwy BASE, usuwa resztki klucza chroma, zapisuje WebP + SHA-256 w `index.json`; aplikacja weryfikuje hash przed dekodowaniem; (4) **efemeryda Słońca i Księżyca offline** (pozycja, faza, oświetlenie, kierunek jasnego brzegu; testy na zaćmieniach 2000/2017 i fazach 2024), pora dnia z wysokości Słońca, ciała niebieskie w wolnym fragmencie nieba nad linią horyzontu każdej sceny (także Tatry); (5) pogoda Open-Meteo ze stanem aktualności, ręczny wybór sceny, tryb demo, diagnostyka; (6) **pełny język polski** (301 tekstów upstream + DriveDeck, wybór „Polski”). **Liczniki 610 rekordów grafik bez zmian** (62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; BASE 0/49): użycie kandydatów w APK nie jest odbiorem. Pozostałe 31 scen: pilot narzędziem Gamma (Toruń, 2 próby, 140 kredytów) dał rozpoznawalny ratusz, ale styl niezgodny z zestawem (twarde słońce, brak otoczenia) — `assets/wallpapers/candidates/gamma-pilot-torun-v1/`, nie w APK; seria czeka na decyzję właściciela. Nie sprawdzono jeszcze: APK na telefonie, Shizuku na Androidzie 16, Android Auto w Corolli, CI na GitHubie. Instrukcja i lista testów: [docs/app/TESTING.md](docs/app/TESTING.md).
+
 
 
 ## 30.11.2026 — Olsztyn: niezależna generacja mastera
@@ -162,7 +176,7 @@ Kontrola 2026-11-23T10:09:00Z: 3 kolejne źródłowe etapy REF (Toruń, Lublin, 
 **Aktualny plan 28.11.2026:** [specyfikacja produktu](docs/PRODUCT-SPEC.md), [równoległa produkcja](docs/wallpapers/PRODUCTION-PLAN.md). Katalog BASE wszystkich 49 scen może być wytwarzany i odbierany niezależnie od Hiellego i M0, na własnych zależnościach oraz przy zachowaniu kontraktu, pełnego odczytu i QA. Pilot/renderer pozostaje bramką integracji, nie blokadą produkcji. Historyczne wpisy pozostają dowodami poprzednich przebiegów.
 
 ## 1. Wizja i granice
-DriveDeck to własny, minimalistyczny pulpit samochodowy działający jako aplikacja na telefonie Android i — po potwierdzeniu zgodności — wyświetlany na ekranie Android Auto. Projekt nie zastępuje firmware samochodu ani systemowego launchera Android Auto. Priorytety: czytelność w ruchu, bezpieczeństwo, wydajność, offline-first, prostota i estetyka. Docelowe środowisko testowe: Xiaomi 13T Pro / Android 16, Toyota Corolla E210 2019, AA Anything, Shizuku (opcjonalnie). Pierwsze testy tylko na postoju.
+DriveDeck to własny, minimalistyczny pulpit samochodowy działający jako aplikacja na telefonie Android i — po potwierdzeniu zgodności — wyświetlany na ekranie Android Auto. Projekt nie zastępuje firmware samochodu ani systemowego launchera Android Auto. Priorytety: czytelność w ruchu, bezpieczeństwo, wydajność, offline-first, prostota i estetyka. Docelowe środowisko testowe: Xiaomi 13T Pro / Android 16, Toyota Corolla E210 2019, Android Auto, Shizuku (opcjonalnie). Pierwsze testy tylko na postoju.
 
 ## 2. Architektura ekranu
 ### 2.1 Ekran główny
@@ -174,7 +188,7 @@ DriveDeck to własny, minimalistyczny pulpit samochodowy działający jako aplik
 - Edytor układu w telefonie: kolejność kafelków, rozmiar, widoczność, liczba kolumn; w samochodzie tylko proste akcje.
 - Brak reklam, agresywnych powiadomień i drobnych elementów dotykowych.
 
-### 2.2 Lewy panel i podmenu (inspiracja AnyAuto)
+### 2.2 Lewy panel i podmenu
 - Aplikacje: przypięte, ostatnie, wszystkie kompatybilne; wyszukiwarka i zmiana kolejności wyłącznie na telefonie/postoju.
 - Nawigacja: skróty do dostępnych aplikacji i zapisanych miejsc; nie obiecujemy osadzania map obcych aplikacji.
 - Media: lista dostępnych aplikacji, sterowanie aktywną sesją.
@@ -206,12 +220,10 @@ Każdy pakiet lokalizacji ma: ID, współrzędne/obszar, nazwę, źródła refer
 ### 3.3 Przykład Żyrardowa
 21 listopada, noc, bezchmurnie: ceglane zakłady, żółto-pomarańczowe drzewa, delikatne światło latarni, niebo i księżyc wyliczony z daty. Przykład nie oznacza, że warunki są aktualnie takie same. Przy deszczu: ciemniejsze niebo i dyskretne krople; zimą: gałęzie bez liści i śnieg, jeśli pogoda go wskazuje.
 
-## 4. Integracja z AnyAuto i projektami bazowymi
-- Inwentaryzacja funkcji AnyAuto: ekran informacyjny, lewy panel, nawigacja po podmenu, przełączanie aplikacji, przekazywanie dotyku, konfiguracja i połączenie z Android Auto.
-- Osobna analiza kodu, licencji, zależności, kompatybilności z Android 16 i polityk Android Auto.
-- Nie przenosimy pakietów ani uprawnień 1:1. Tworzymy adapter interfejsu i niezależne moduły, które można uruchamiać w trybie demonstracyjnym na telefonie.
-- Open Car Project pozostaje obecną bazą eksperymentalną; AnyAuto i AA Anything są źródłami pomysłów/ewentualnych legalnie dostępnych integracji.
-- Stan 28.11.2026: DriveDeck jest natywną aplikacją Android Auto (Car App Library), więc AA Anything nie jest potrzebne. Wzorem AnyAuto aplikacje wybrane w telefonie mogą być uruchamiane na ekranie auta przez Shizuku (wirtualny ekran z prawami shell, `am start --display`, `input -d`). Nie skopiowano kodu ani zasobów AnyAuto.
+## 4. Baza kodu i zależności
+- Ekran telefonu pochodzi z Open Car Project (Apache 2.0, przypięty commit); zmienione pliki w [NOTICE](NOTICE), pełny opis w [ORIGIN](docs/ORIGIN.md). Decyzja właściciela 28.11.2026: baza zostaje i jest jawnie opisana.
+- DriveDeck jest natywną aplikacją Android Auto (Car App Library). W działaniu wymaga tylko Android Auto (w aucie) i opcjonalnie Shizuku: aplikacje wybrane w telefonie mogą być uruchamiane na ekranie auta przez wirtualny ekran z prawami shell (`am start --display`, `input -d`), napisany od zera.
+- Nie używamy kodu ani aplikacji AA Anything, AnyAuto, AA Suite ani narzędzi do „nieznanych źródeł”.
 - Ryzyko krytyczne: Android Auto może nie zezwolić na pełnoekranowy, swobodny launcher, uruchamianie dowolnych aplikacji i osadzanie ich widoków. Shizuku nie gwarantuje obejścia ograniczeń hosta. Zapewniamy tryb telefonu i testowy tryb projekcji bez obietnicy zgodności.
 
 ## 5. Architektura techniczna
@@ -268,7 +280,7 @@ Etapy opisują osobne odbiory, nie jeden sztywny łańcuch. M0 biegnie równoleg
 - [ ] Lewy pasek i podmenu: Aplikacje, Nawigacja, Media, Pogoda, Ustawienia; obsługa Wstecz, panel adaptive/overlay i zapamiętywanie wyboru.
 - [ ] Sterowanie mediami i status odtwarzania, pogoda dziś/godzinowo oraz ostrzeżenia.
 - [ ] Skróty nawigacji i aplikacji dostępnych w środowisku; konfigurowalne kafelki i ustawienia na telefonie, bez martwych przycisków. *(Częściowo: lista aplikacji dla ekranu Android Auto wybierana w telefonie; uruchamianie w aucie przez Shizuku — niesprawdzone na urządzeniu.)*
-- [ ] Audyt AnyAuto, AA Anything i połączenia z hostem zakończony dowodem zakresu legalnie i technicznie dostępnych funkcji.
+- [ ] Test połączenia z hostem Android Auto zakończony dowodem zakresu technicznie dostępnych funkcji (Car App Library, Shizuku).
 
 ### M5 — integracja samochodowa i stabilizacja
 
