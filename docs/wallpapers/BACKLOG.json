@@ -97,13 +97,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261130T1004Z-kielce-lantern-matte",
+    "acquired_at": "2026-11-30T10:04:23Z",
+    "heartbeat_at": "2026-11-30T10:04:23Z",
+    "expires_at": "2026-11-30T10:55:00Z",
+    "source_commit": "c44997371843b65102ccab120e382d0d66e79b6c",
+    "task_ids": [
+      "kielce-palac-biskupow:BASE"
+    ],
+    "mode": "local_candidate_fixture",
+    "purpose": "Verify existing master and pinned reference; test actual open lantern apertures and edge alpha without regenerating or duplicating pending transfer."
+  },
   "updated_on": "2026-11-30",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 35,
+    "REWORK": 34,
     "TODO": 512,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -13466,7 +13478,7 @@
       "id": "kielce-palac-biskupow:BASE",
       "scene_id": "kielce-palac-biskupow",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "kielce-palac-biskupow:REF"
       ],
@@ -13485,12 +13497,23 @@
         "2026-11-30: first RGB master accepted for repair, not BASE DONE; docs/wallpapers/audit/2026-11-30/kielce-first-master.json"
       ],
       "queue_order": 240,
-      "lease": null,
-      "attempts": 1,
-      "updated_at": "2026-11-30T09:05:00Z",
+      "lease": {
+        "run_id": "wallpapers-20261130T1004Z-kielce-lantern-matte",
+        "acquired_at": "2026-11-30T10:04:23Z",
+        "heartbeat_at": "2026-11-30T10:04:23Z",
+        "expires_at": "2026-11-30T10:55:00Z",
+        "source_commit": "c44997371843b65102ccab120e382d0d66e79b6c",
+        "task_ids": [
+          "kielce-palac-biskupow:BASE"
+        ],
+        "mode": "local_candidate_fixture",
+        "purpose": "Verify existing master and pinned reference; test actual open lantern apertures and edge alpha without regenerating or duplicating pending transfer."
+      },
+      "attempts": 2,
+      "updated_at": "2026-11-30T10:04:23Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "After intake, First correct right spire clearance by common framing/outpainting, refine tower lantern proportions, restore triple loggia side balustrades and ornament plus actual facade window rhythm and screen-wall geometry using viewed courtyard reference. Preserve good roof, four-tower silhouette, dry courtyard and lateral wings. Re-register all masks after correction; segment sky including true open lantern apertures, separate architecture and terrain, low planting and lights. Do not copy photo pixels or count BASE DONE before full QA.",
