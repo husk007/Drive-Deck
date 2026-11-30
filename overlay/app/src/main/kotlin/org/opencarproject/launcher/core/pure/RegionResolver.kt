@@ -30,7 +30,13 @@ object RegionResolver {
         RegionalScene("MAZOVIA", LandscapeKind.FIELDS),
     )
     private val cities = listOf(
-        City("ZYRARDOW", 52.0488, 20.4459, 10.0),
+        // Żyrardów and its neighbours: radii close to the real town size, so the scene visibly
+        // changes Żyrardów -> Mazowsze -> next town when driving between them.
+        City("ZYRARDOW", 52.0488, 20.4459, 4.5),
+        City("WISKITKI", 52.0880, 20.3897, 2.0),
+        City("MSZCZONOW", 51.9737, 20.5221, 3.0),
+        City("GRODZISK_MAZOWIECKI", 52.1099, 20.6292, 4.5),
+        City("SKIERNIEWICE", 51.9547, 20.1585, 5.5),
         City("WARSAW", 52.2297, 21.0122, 28.0),
         City("KRAKOW", 50.0647, 19.9450, 24.0),
         City("GDANSK", 54.3520, 18.6466, 22.0),
@@ -77,9 +83,11 @@ object RegionResolver {
             !latitude.isFinite() || !longitude.isFinite() ||
             latitude !in 48.9..55.1 || longitude !in 14.0..24.3) return DEFAULT
 
-        cities.firstOrNull {
-            distanceKm(latitude, longitude, it.latitude, it.longitude) <= it.radiusKm
-        }?.let { return RegionalScene(it.id, LandscapeKind.CITY) }
+        // Nearest city whose zone contains the point (zones of neighbouring towns may overlap).
+        cities.map { it to distanceKm(latitude, longitude, it.latitude, it.longitude) }
+            .filter { (city, distance) -> distance <= city.radiusKm }
+            .minByOrNull { (_, distance) -> distance }
+            ?.let { (city, _) -> return RegionalScene(city.id, LandscapeKind.CITY) }
 
         return when {
             // Specific landscapes first (they have their own artwork), then the broad ones.
