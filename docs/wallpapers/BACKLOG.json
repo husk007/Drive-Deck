@@ -97,25 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261130T0901Z-kielce-master",
-    "acquired_at": "2026-11-30T09:02:00Z",
-    "heartbeat_at": "2026-11-30T09:02:00Z",
-    "expires_at": "2026-11-30T09:50:00Z",
-    "source_commit": "6abe4853caed68d83e7c55d364765241521e9482",
-    "task_ids": [
-      "kielce-palac-biskupow:BASE"
-    ],
-    "mode": "manual_download_local_agent",
-    "purpose": "Independent first Kielce palace RGB master, viewed primary and independent courtyard reference; no other scene context, no runtime changes."
-  },
+  "active_run": null,
   "updated_on": "2026-11-30",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 34,
+    "REWORK": 35,
     "TODO": 512,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -13478,7 +13466,7 @@
       "id": "kielce-palac-biskupow:BASE",
       "scene_id": "kielce-palac-biskupow",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "kielce-palac-biskupow:REF"
       ],
@@ -13493,34 +13481,42 @@
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
+        "2026-11-30: first RGB master accepted for repair, not BASE DONE; docs/wallpapers/audit/2026-11-30/kielce-first-master.json"
       ],
       "queue_order": 240,
-      "lease": {
-        "run_id": "wallpapers-20261130T0901Z-kielce-master",
-        "acquired_at": "2026-11-30T09:02:00Z",
-        "heartbeat_at": "2026-11-30T09:02:00Z",
-        "expires_at": "2026-11-30T09:50:00Z",
-        "source_commit": "6abe4853caed68d83e7c55d364765241521e9482",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE"
-        ],
-        "mode": "manual_download_local_agent",
-        "purpose": "Independent first Kielce palace RGB master, viewed primary and independent courtyard reference; no other scene context, no runtime changes."
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-30T09:02:00Z",
+      "updated_at": "2026-11-30T09:05:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "NEW_MASTER",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Independent first Kielce palace RGB master, viewed primary and independent courtyard reference; no other scene context, no runtime changes.",
+        "next_action": "After intake, First correct right spire clearance by common framing/outpainting, refine tower lantern proportions, restore triple loggia side balustrades and ornament plus actual facade window rhythm and screen-wall geometry using viewed courtyard reference. Preserve good roof, four-tower silhouette, dry courtyard and lateral wings. Re-register all masks after correction; segment sky including true open lantern apertures, separate architecture and terrain, low planting and lights. Do not copy photo pixels or count BASE DONE before full QA.",
         "progress_evidence_required": true,
         "active_source": {
-          "source_commit": "6abe4853caed68d83e7c55d364765241521e9482",
-          "reference_blob": "86196ea977b235f4267be734a97d26e2d170b511",
-          "camera_blob": "815d911a1785878025dd0cf568618b374db48cdc"
+          "sha256": "04a0dad205b33eed9fd3032772d1230d1adfd971c53368e13e0ba9cfd7a41244",
+          "bytes": 2250919,
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "generation_id": "c3958135-a5f9-418c-bbe1-aa507b9f7c12",
+          "conversation_file_id": "file_00000000aaec8230b81d109cf7a1b919",
+          "source_file_name": "a_detailed_realistic_high_resolution_architectur.png",
+          "source_commit": "6abe4853caed68d83e7c55d364765241521e9482"
+        },
+        "best_version": "kielce-palac-biskupow-20261130T0901Z-master-v1",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "accepted_for_repair": true,
+        "last_result": {
+          "report": "docs/wallpapers/audit/2026-11-30/kielce-first-master.json",
+          "candidate_id": "kielce-palac-biskupow-20261130T0901Z-master-v1",
+          "handoff_id": "kielce-palac-biskupow-20261130T0901Z-master",
+          "sha256": "04a0dad205b33eed9fd3032772d1230d1adfd971c53368e13e0ba9cfd7a41244",
+          "visual_decision": "ACCEPT_FOR_REPAIR. Visually inspected actual PNG against Karpiński and Pierściński courtyard photos and regional culture portal. Recognizable early Baroque palace, pale main block with triple central loggia, green copper roof and three dormers, two front towers plus rear lanterns and side arcades. Dry courtyard, low grass beds, no water/people/vehicles/active lights, flat chroma background. No fatal identity flaw. Right tower finial too close to top edge; tower lanterns shorter/bulkier than reference; main facade window rhythm simplified (seven vs nine axes) and loggia lacks side balustrades and ornamental crests. Low screen walls, roof height and arcade details need local comparison/correction. Secondary paving and small windows tolerable. Useful unfrozen RGB master, not final BASE.",
+          "production_ready": false,
+          "progress": "First real catalog master accepted for repair; exact ZIP verified; transfer pending"
         }
       }
     },
@@ -27180,5 +27176,35 @@
     "local_png_reopen_verified": true,
     "remote_binary_verified": false,
     "scope": "Local outputs are not uploaded to runtime or main. Reproducible script and report only. RGB original pending Termux import; no duplicate handoff."
+  },
+  "last_kielce_first_master": {
+    "run_id": "wallpapers-20261130T0901Z-kielce-master",
+    "source_commit": "6abe4853caed68d83e7c55d364765241521e9482",
+    "lease_commit": "ca5a2d6116da16c601318fc7478f71f4d561583e",
+    "task_id": "kielce-palac-biskupow:BASE",
+    "candidate_id": "kielce-palac-biskupow-20261130T0901Z-master-v1",
+    "handoff_id": "kielce-palac-biskupow-20261130T0901Z-master",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "sha256": "04a0dad205b33eed9fd3032772d1230d1adfd971c53368e13e0ba9cfd7a41244",
+    "bytes": 2250919,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "generation_id": "c3958135-a5f9-418c-bbe1-aa507b9f7c12",
+    "conversation_file_id": "file_00000000aaec8230b81d109cf7a1b919",
+    "source_file_name": "a_detailed_realistic_high_resolution_architectur.png",
+    "report": "docs/wallpapers/audit/2026-11-30/kielce-first-master.json",
+    "production_ready": false,
+    "local_original_hash_verified": true,
+    "remote_binary_verified": false,
+    "batch": "DriveDeck-20261130T0901Z-kielce.zip",
+    "batch_bytes": 2138177,
+    "batch_sha256": "02635fe192f096733dd4afe167e98c58bfb8073f6a0d528643100e564031da09",
+    "visual_decision": "ACCEPT_FOR_REPAIR. Visually inspected actual PNG against Karpiński and Pierściński courtyard photos and regional culture portal. Recognizable early Baroque palace, pale main block with triple central loggia, green copper roof and three dormers, two front towers plus rear lanterns and side arcades. Dry courtyard, low grass beds, no water/people/vehicles/active lights, flat chroma background. No fatal identity flaw. Right tower finial too close to top edge; tower lanterns shorter/bulkier than reference; main facade window rhythm simplified (seven vs nine axes) and loggia lacks side balustrades and ornamental crests. Low screen walls, roof height and arcade details need local comparison/correction. Secondary paving and small windows tolerable. Useful unfrozen RGB master, not final BASE.",
+    "repair_plan": "First correct right spire clearance by common framing/outpainting, refine tower lantern proportions, restore triple loggia side balustrades and ornament plus actual facade window rhythm and screen-wall geometry using viewed courtyard reference. Preserve good roof, four-tower silhouette, dry courtyard and lateral wings. Re-register all masks after correction; segment sky including true open lantern apertures, separate architecture and terrain, low planting and lights. Do not copy photo pixels or count BASE DONE before full QA.",
+    "generated": 1,
+    "accepted_for_repair": 1,
+    "rejected": 0,
+    "lease_released": true
   }
 }
