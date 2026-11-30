@@ -659,3 +659,7 @@ Czestochowa-jasna-gora:BASE — oryginał RGB 1672×941, 2 240 910 B, SHA-256 i 
 
 ## 30.11.2026 — Częstochowa: pilot prześwitów i ogrodzenia
 Czestochowa-jasna-gora:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał RGB 1672×941 (SHA-256 bf5db20f…; lokalna tożsamość blob zgodna z intake). V2 maski ograniczył silną magentę w widocznych pikselach z 187 do 23 względem v1, zachował 687909 chronionych pikseli i 11928 częściowo przezroczystych; 5/5 plików powtarzalnych. Obejrzano krzyż, miecz, prześwity wieży, łuk i ogrodzenie oraz kompozyty z jasnym i ciemnym tłem. Pozostały lokalne różowe/zielone obwódki i poprawki artystyczne. Oryginał zachowany, wyłącznie fixture, bez BASE DONE i bez runtime. 62/610 DONE, 0/49 BASE, 0/49 QA, 0/4 aktywnych handoffów. Raport: docs/wallpapers/audit/2026-11-30/czestochowa-ironwork-matte.json.
+
+
+## 30.11.2026 — Bielsko-Biala: pierwszy master
+bielsko-biala-ratusz:BASE — jeden rzeczywisty RGB PNG 1672×941, ACCEPT_FOR_REPAIR / REWORK / QUEUED; rozpoznawalny ratusz z wieza po prawej, arkadowa galeria, zielony helm, oculi i potrojne wejscie. Poprawic rzezby tympanonu, bryle skrzydla, nasadzenia i margines (25 px); kamera niezamrozona. ZIP DriveDeck-20261130T2000Z-bielsko.zip i pelny odczyt oryginalu PASS. 62 DONE / 38 REWORK / 1 REVIEW / 509 TODO, 0 BASE DONE, 1/4 aktywne przekazania, lease zwolniony. PR #13 otwarty, poza main; nie zmieniono zakresu 610/49 ani agenta. Raport: docs/wallpapers/audit/2026-11-30/bielsko-first-master.json.
