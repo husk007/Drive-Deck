@@ -97,13 +97,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261130T0901Z-kielce-master",
+    "acquired_at": "2026-11-30T09:02:00Z",
+    "heartbeat_at": "2026-11-30T09:02:00Z",
+    "expires_at": "2026-11-30T09:50:00Z",
+    "source_commit": "6abe4853caed68d83e7c55d364765241521e9482",
+    "task_ids": [
+      "kielce-palac-biskupow:BASE"
+    ],
+    "mode": "manual_download_local_agent",
+    "purpose": "Independent first Kielce palace RGB master, viewed primary and independent courtyard reference; no other scene context, no runtime changes."
+  },
   "updated_on": "2026-11-30",
   "status_counts": {
     "DONE": 62,
     "REWORK": 34,
-    "TODO": 513,
-    "REVIEW": 1
+    "TODO": 512,
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -13466,7 +13478,7 @@
       "id": "kielce-palac-biskupow:BASE",
       "scene_id": "kielce-palac-biskupow",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "kielce-palac-biskupow:REF"
       ],
@@ -13483,7 +13495,34 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
-      "queue_order": 240
+      "queue_order": 240,
+      "lease": {
+        "run_id": "wallpapers-20261130T0901Z-kielce-master",
+        "acquired_at": "2026-11-30T09:02:00Z",
+        "heartbeat_at": "2026-11-30T09:02:00Z",
+        "expires_at": "2026-11-30T09:50:00Z",
+        "source_commit": "6abe4853caed68d83e7c55d364765241521e9482",
+        "task_ids": [
+          "kielce-palac-biskupow:BASE"
+        ],
+        "mode": "manual_download_local_agent",
+        "purpose": "Independent first Kielce palace RGB master, viewed primary and independent courtyard reference; no other scene context, no runtime changes."
+      },
+      "attempts": 1,
+      "updated_at": "2026-11-30T09:02:00Z",
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "NEW_MASTER",
+        "previous_status": "TODO",
+        "next_action": "Independent first Kielce palace RGB master, viewed primary and independent courtyard reference; no other scene context, no runtime changes.",
+        "progress_evidence_required": true,
+        "active_source": {
+          "source_commit": "6abe4853caed68d83e7c55d364765241521e9482",
+          "reference_blob": "86196ea977b235f4267be734a97d26e2d170b511",
+          "camera_blob": "815d911a1785878025dd0cf568618b374db48cdc"
+        }
+      }
     },
     {
       "id": "kielce-palac-biskupow:DEPTH",
