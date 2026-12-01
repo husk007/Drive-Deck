@@ -3902,7 +3902,22 @@
       "report": "docs/wallpapers/audit/2026-12-01/mszczonow-first-master.json",
       "batch": "DriveDeck-20261201T0055Z-mszczonow.zip",
       "production_ready": false,
-      "production_approved": false
+      "production_approved": false,
+      "latest_ground_exclusion": {
+        "run_id": "wallpapers-20261201T0257Z-mszczonow-ground-occlusion",
+        "report": "docs/wallpapers/audit/2026-12-01/mszczonow-ground-occlusion.json",
+        "decision": "PASS_REGISTERED_GROUND_EXCLUSION_FIXTURE_ONLY",
+        "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+        "script_path": "scripts/wallpapers/pilot_mszczonow_ground.py",
+        "script_sha256": "8aad394574bccbfe8612e0491fd625c78896c1ed93dc42ee6ef63da63e3d6579",
+        "sky_exclusion_pixels": 41268,
+        "required_ground_pixels": 19004,
+        "uncertain_horizon_pixels": 22264,
+        "local_replay_byte_identical": 6,
+        "production_ready": false,
+        "artistic_ground_restored": false,
+        "remote_binary_readback": false
+      }
     }
   ],
   "last_reference_batch": {
@@ -8670,6 +8685,93 @@
       "local_alpha_exactly_matches_rgba": true,
       "transparent_rgb_zero": true,
       "remote_binary_verified": false
+    },
+    {
+      "id": "mszczonow-ground-exclusion-20261201T0257Z",
+      "kind": "candidate_ground_ownership_fixture",
+      "source_task": "mszczonow-kosciol:BASE",
+      "source_candidate": "mszczonow-kosciol-20261201T0055Z-master-v1",
+      "run_id": "wallpapers-20261201T0257Z-mszczonow-ground-occlusion",
+      "report": "docs/wallpapers/audit/2026-12-01/mszczonow-ground-occlusion.json",
+      "decision": "PASS_REGISTERED_GROUND_EXCLUSION_FIXTURE_ONLY",
+      "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+      "script_path": "scripts/wallpapers/pilot_mszczonow_ground.py",
+      "script_sha256": "8aad394574bccbfe8612e0491fd625c78896c1ed93dc42ee6ef63da63e3d6579",
+      "sky_exclusion_pixels": 41268,
+      "required_ground_pixels": 19004,
+      "uncertain_horizon_pixels": 22264,
+      "local_replay_byte_identical": 6,
+      "production_ready": false,
+      "artistic_ground_restored": false,
+      "remote_binary_readback": false,
+      "metrics": {
+        "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+        "source_bytes": 1641827,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "source_mode": "RGB",
+        "source_matches_zip": true,
+        "bays_xyxy": [
+          [
+            180,
+            766,
+            489,
+            862
+          ],
+          [
+            1195,
+            766,
+            1532,
+            862
+          ]
+        ],
+        "conservative_ground_y": 812,
+        "key_pixels": 1067237,
+        "required_ground_pixels": 19004,
+        "uncertain_horizon_pixels": 22264,
+        "sky_exclusion_pixels": 41268,
+        "wrongly_sky_before_in_protected_roi": 41268,
+        "wrongly_sky_after_in_protected_roi": 0,
+        "nonkey_pixels_unchanged": 506115,
+        "original_unchanged": true,
+        "artistic_ground_restored": false,
+        "production_ready": false
+      },
+      "local_outputs": [
+        {
+          "name": "comparison.png",
+          "bytes": 980648,
+          "sha256": "5d09902d4b6237497c132e955297d4aea8f4916298d82c752bd1cedd02e880ca"
+        },
+        {
+          "name": "ground-reconstruction-mask.png",
+          "bytes": 2410,
+          "sha256": "479194d03f4c8e2accf0e32e11a3747711cf8ff6902cfdac7c71680e73ef51c3"
+        },
+        {
+          "name": "naive-sky-composite.png",
+          "bytes": 762968,
+          "sha256": "aa4bb6bb880011452b4206aae2df76e81a54bf6beddaab90d985810848d611e3"
+        },
+        {
+          "name": "ownership-composite.png",
+          "bytes": 763344,
+          "sha256": "4737126e83de0b0dce597a98c638302ee45f4dd03b738a0f15ffc8bc2763a255"
+        },
+        {
+          "name": "sky-exclusion.png",
+          "bytes": 3094,
+          "sha256": "0774ecca5748343333542302765e7fdcc59ad20a3b665652af2353df5a2c33ed"
+        },
+        {
+          "name": "uncertain-horizon-mask.png",
+          "bytes": 2341,
+          "sha256": "cd778709b1599b54d478a8939463dca37504e1cd487fefbe635b10472609809d"
+        }
+      ],
+      "qa_status": "FIXTURE_ONLY"
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -9247,5 +9349,20 @@
     "lease_released": true,
     "new_done": 0,
     "new_generations": 0
+  },
+  "last_mszczonow_ground_exclusion": {
+    "run_id": "wallpapers-20261201T0257Z-mszczonow-ground-occlusion",
+    "report": "docs/wallpapers/audit/2026-12-01/mszczonow-ground-occlusion.json",
+    "decision": "PASS_REGISTERED_GROUND_EXCLUSION_FIXTURE_ONLY",
+    "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+    "script_path": "scripts/wallpapers/pilot_mszczonow_ground.py",
+    "script_sha256": "8aad394574bccbfe8612e0491fd625c78896c1ed93dc42ee6ef63da63e3d6579",
+    "sky_exclusion_pixels": 41268,
+    "required_ground_pixels": 19004,
+    "uncertain_horizon_pixels": 22264,
+    "local_replay_byte_identical": 6,
+    "production_ready": false,
+    "artistic_ground_restored": false,
+    "remote_binary_readback": false
   }
 }

@@ -682,3 +682,8 @@ Wiskitki:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał v2 (1924944 B, 
 ## 2026-12-01 — Mszczonów: pierwszy master
 
 Mszczonow:BASE REWORK / QUEUED; 1 niezależny master RGB 1672×941, ACCEPT_FOR_REPAIR, oryginał 1641827 B, SHA-256 cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f. Oryginalny ZIP i manifest sprawdzone pełnym odczytem. Do naprawy: grupy okien, finiale, margines nad iglicą i brak gruntu za ogrodzeniem; kamera niezamrożona. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 0/53 BASE/QA, 3/4 aktywne handoffy; lease zwolniony. Hiellego pełny odczyt binarny nadal niedostępny (fetch_file empty; fetch_blob UnicodeDecodeError). Raport: docs/wallpapers/audit/2026-12-01/mszczonow-first-master.json.
+
+
+## 2026-12-01 — Mszczonów: pilot rozdzielenia brakującego gruntu od nieba
+
+Mszczonow:BASE REWORK / QUEUED. Oryginał zgodny z ZIP i HANDOFF (1641827 B; SHA-256 cafc3129…). Obejrzano źródło i referencje; 41268 pikseli chroma za ogrodzeniem wyłączono z automatycznej klasyfikacji jako niebo, w tym 19004 w konserwatywnym obszarze wymagającym odtworzenia gruntu i 22264 w pasie niepewnego horyzontu. 506115 pikseli poza kluczem bez zmian; 6/6 PNG odtwarzalne bajtowo. Kompozyt diagnostyczny, nie odtworzony grunt ani gotowa alfa. Następna czynność: miejscowa rekonstrukcja rzeczywistego gruntu i punktów nasadzeń przed pełnym matte. Oryginał i 3/4 handoffów bez zmian; 66/658 DONE, 0/53 BASE/QA, bez nowych generacji, lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/mszczonow-ground-occlusion.json.

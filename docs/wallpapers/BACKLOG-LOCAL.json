@@ -33,8 +33,7 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 1,
-    "IN_PROGRESS": 1,
+    "REWORK": 2,
     "TODO": 42
   },
   "scenes": [
@@ -447,7 +446,7 @@
       "id": "mszczonow-kosciol:BASE",
       "scene_id": "mszczonow-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "mszczonow-kosciol:REF"
       ],
@@ -465,20 +464,13 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
       "queue_order": -995,
-      "lease": {
-        "run_id": "wallpapers-20261201T0257Z-mszczonow-ground-occlusion",
-        "started_at": "2026-12-01T02:57:00Z",
-        "heartbeat_at": "2026-12-01T02:57:00Z",
-        "expires_at": "2026-12-01T03:55:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "e2f6531c704824924b423166d19759c45f79054f"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Locally correct grouped upper windows, corner finials and entrance proportions; preserve single tower and clock pediment. Restore churchyard ground behind fence and documented spruce/deciduous planting footprints, expand top and foreground margin with shared registered transform or outpainting. Mask sky/lantern/ironwork only after ground reconstruction; compare day/night composites and separate terrain/architecture. Full production readback required.",
+        "next_action": "Use the native registered sky-exclusion/ground-reconstruction masks from pilot_mszczonow_ground.py to guide localized artistic restoration of churchyard behind both fence bays, with actual terrain and verified planting sites; uncertain horizon not frozen. Preserve iron bars and facade, then repair grouped windows, corner finials and margin; only then perform complete matte, registered layers, and QA.",
         "progress_evidence_required": true,
         "best_version": "mszczonow-kosciol-20261201T0055Z-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
@@ -495,6 +487,21 @@
           "lease_released": true,
           "new_done": 0,
           "new_generations": 1
+        },
+        "latest_ground_exclusion": {
+          "run_id": "wallpapers-20261201T0257Z-mszczonow-ground-occlusion",
+          "report": "docs/wallpapers/audit/2026-12-01/mszczonow-ground-occlusion.json",
+          "decision": "PASS_REGISTERED_GROUND_EXCLUSION_FIXTURE_ONLY",
+          "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+          "script_path": "scripts/wallpapers/pilot_mszczonow_ground.py",
+          "script_sha256": "8aad394574bccbfe8612e0491fd625c78896c1ed93dc42ee6ef63da63e3d6579",
+          "sky_exclusion_pixels": 41268,
+          "required_ground_pixels": 19004,
+          "uncertain_horizon_pixels": 22264,
+          "local_replay_byte_identical": 6,
+          "production_ready": false,
+          "artistic_ground_restored": false,
+          "remote_binary_readback": false
         }
       },
       "lease_history": [
@@ -507,10 +514,20 @@
           "source_commit": "b2e93a7c0fe3a02086d7013689b3fba755b3e809",
           "ended_at": "2026-12-01T01:00:00Z",
           "outcome": "ACCEPT_FOR_REPAIR"
+        },
+        {
+          "run_id": "wallpapers-20261201T0257Z-mszczonow-ground-occlusion",
+          "started_at": "2026-12-01T02:57:00Z",
+          "heartbeat_at": "2026-12-01T02:57:00Z",
+          "expires_at": "2026-12-01T03:55:00Z",
+          "previous_status": "REWORK",
+          "source_commit": "e2f6531c704824924b423166d19759c45f79054f",
+          "ended_at": "2026-12-01T03:00:00Z",
+          "outcome": "PASS_REGISTERED_GROUND_EXCLUSION_FIXTURE_ONLY"
         }
       ],
       "attempts": 2,
-      "updated_at": "2026-12-01T02:57:00Z"
+      "updated_at": "2026-12-01T03:00:00Z"
     },
     {
       "id": "grodzisk-mazowiecki-kosciol:BASE",
@@ -1571,5 +1588,20 @@
     "lease_released": true,
     "new_done": 0,
     "new_generations": 0
+  },
+  "last_mszczonow_ground_exclusion": {
+    "run_id": "wallpapers-20261201T0257Z-mszczonow-ground-occlusion",
+    "report": "docs/wallpapers/audit/2026-12-01/mszczonow-ground-occlusion.json",
+    "decision": "PASS_REGISTERED_GROUND_EXCLUSION_FIXTURE_ONLY",
+    "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+    "script_path": "scripts/wallpapers/pilot_mszczonow_ground.py",
+    "script_sha256": "8aad394574bccbfe8612e0491fd625c78896c1ed93dc42ee6ef63da63e3d6579",
+    "sky_exclusion_pixels": 41268,
+    "required_ground_pixels": 19004,
+    "uncertain_horizon_pixels": 22264,
+    "local_replay_byte_identical": 6,
+    "production_ready": false,
+    "artistic_ground_restored": false,
+    "remote_binary_readback": false
   }
 }
