@@ -2145,5 +2145,81 @@
       "Independent cloud binary readback unavailable (fetch_file base64 empty, fetch_blob UnicodeDecodeError). Full original ZIP members independently read and hashed locally, matching receipt and Git blob identity at both revisions; Termux receipt reports full readback. No merge or production acceptance.",
       "No new visual modifications; same original art and existing repair plans retained."
     ]
+  },
+  "last_grodzisk_matte": {
+    "id": "grodzisk-metal-matte-20261201T0602Z",
+    "kind": "candidate_soft_matte_fixture",
+    "source_task": "grodzisk-mazowiecki-kosciol:BASE",
+    "source_candidate": "grodzisk-mazowiecki-kosciol-20261201T0357Z-master-v1",
+    "run_id": "wallpapers-20261201T0602Z-grodzisk-matte",
+    "report": "docs/wallpapers/audit/2026-12-01/grodzisk-metal-matte.json",
+    "script_path": "scripts/wallpapers/pilot_grodzisk_matte.py",
+    "script_sha256": "6b75eed3187a93af93163fb504c34a277dda068a36eab2c3d3428222e3910841",
+    "source_sha256": "7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263",
+    "decision": "PASS_CANDIDATE_MATTE_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "local_replay_byte_identical": 6,
+    "production_ready": false,
+    "remote_binary_readback": false,
+    "metrics": {
+      "source_sha256": "7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263",
+      "source_bytes": 1900511,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "source_matches_zip": true,
+      "key_rgb": [
+        252,
+        2,
+        251
+      ],
+      "sky_core_pixels": 879689,
+      "transparent_pixels": 879691,
+      "partial_alpha_pixels": 7619,
+      "protected_pixels_unchanged": 685974,
+      "ground_below_y780_opaque": true,
+      "separate_chroma_components_ge_8px": [
+        52,
+        52,
+        43,
+        35,
+        13,
+        11,
+        10,
+        9
+      ],
+      "strong_magenta_visible_v1": 0,
+      "strong_magenta_visible_v2": 0,
+      "changed_rgb_pixels_v1_to_v2": 2085,
+      "green_excess_metal_before": 1846,
+      "green_excess_metal_after": 0,
+      "alpha_unchanged_v1_to_v2": true,
+      "production_ready": false,
+      "files": {
+        "alpha-pilot.png": {
+          "bytes": 20052,
+          "sha256": "32cb551e83e7a228bb1fafc107ad629d59f1837ebb512ae25bedcc632abf50c3"
+        },
+        "day-composite.png": {
+          "bytes": 1149880,
+          "sha256": "d83ad29a9a20a6c3fa6deaf5b97329356b91649803bf5cd5060a9462ab9d9d85"
+        },
+        "detail-comparison.jpg": {
+          "bytes": 406145,
+          "sha256": "4e624b0fe5e3bb4f83081c585cfc594482b8d53eb91d9e05a46c3de116351756"
+        },
+        "foreground-pilot.png": {
+          "bytes": 1306830,
+          "sha256": "00f4be49645f42f49e0d3122bbb2b2f17bcb6ace68875b783be66247336264ab"
+        },
+        "night-composite.png": {
+          "bytes": 1145463,
+          "sha256": "ff3554c255f32cb8bbdf96c01c9130afd928d12133e2668cdf89c9bade20d87d"
+        }
+      }
+    },
+    "visual_decision": "Inspected source and actual dark/bright composites and comparison crops. Soft matte restores delicate metal railing and lamp detail lost by hard key. V2 reduces excessive green in partial-alpha metal pixels without changing alpha; small residual green on opaque metal and roof edges remains, hedge is still baked. Ground/gate remain intact. Geometry and art not corrected; no BASE acceptance.",
+    "next_action": "Source-pinned soft matte v2 retained as reproducible technical candidate. Targeted art repair of narrow rectangular tower louvers, shallower helmet, painted porch tympanum and missing gable cross; preserve tower-left silhouette and green roof. Increase top margin and separate hedge after confirming ground and new camera; rerun matte only on unchanged source geometry or recalculate for revised source. Do not add vegetation layers or mark BASE DONE until full readback and production QA."
   }
 }

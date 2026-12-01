@@ -1083,3 +1083,8 @@ Grodzisk:BASE REWORK / QUEUED; 1 niezależny RGB PNG 1672×941, ACCEPT_FOR_REPAI
 ## 2026-12-01 — cztery przyjęcia lokalne (PR #14–17)
 
 Weryfikacja czterech rzeczywistych intake PR: Bielsko-Biała, Wiskitki, Mszczonów, Grodzisk Mazowiecki. Lokalny odczyt 4/4 ZIP, pełne SHA-256 i Git blob SHA-1 zgodne z receipt oraz obydwoma rewizjami PR; REF/camera bez zmian. Łącznie 7720348 B. Termux zgłosił pełny readback; niezależny odczyt pełnego PNG z chmury nadal niedostępny. Ponownie obejrzano rzeczywiste lokalne oryginały, bez zmiany wcześniejszej decyzji ACCEPT_FOR_REPAIR. HANDOFF REVIEWED 4/4, kolejka 0/4, wszystkie BASE REWORK/QUEUED z dotychczasowymi planami; 62/610 + 4/48 DONE, brak nowego DONE, generacji lub pełnego QA. PR pozostają draft, nie scalono runtime, nie zmieniono agenta ani harmonogramu. Raport: docs/wallpapers/audit/2026-12-01/intake-bielsko-wiskitki-mszczonow-grodzisk.json.
+
+
+## 2026-12-01 — Grodzisk Mazowiecki: soft matte pilotaż
+
+Grodzisk:BASE pozostaje REWORK / QUEUED, ACCEPT_FOR_REPAIR. Oryginał ZIP 1 900 511 B zgodny z SHA-256 intake #17. Obejrzano źródło, zdjęcia oraz kompozyty. V2 zachowuje 685 974 chronione piksele; 879 691 pikseli przezroczystych, 7 619 częściowo; nadmiar zieleni w częściowo przezroczystych pikselach metalu 1846 → 0, bez zmiany alfy. 6/6 plików identycznych w ponownym wykonaniu. Pozostały korekty artystyczne, kadru, zieleni i finalny eksport. 66/658 DONE, 0 nowych DONE, 0 nowych generacji, 0 aktywnych handoffów, lease zwolniony. Skrypt i raport, bez promocji runtime: docs/wallpapers/audit/2026-12-01/grodzisk-metal-matte.json.
