@@ -1117,3 +1117,8 @@ Mszczonów:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany oryginał
 ## 2026-12-01 — Grodzisk: wydzielenie widocznego żywopłotu
 
 Grodzisk:BASE pozostaje ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany oryginał 1672×941, maska własności 26 033 piksele, pas niepewności 1 384 piksele, łącznie 27 417 do wykluczenia przy rekonstrukcji. Odtworzenie oryginału z maską i dopełnieniem identyczne; 6/6 plików powtarzalne. Obejrzano źródło, porównanie i fotografie obiektu. Nie odtworzono zasłoniętego muru ani gruntu, nie zatwierdzono alfy ani geometrii. Raport: docs/wallpapers/audit/2026-12-01/grodzisk-hedge-ownership.json; skrypt: scripts/wallpapers/pilot_grodzisk_hedge.py. Bez nowych handoffów i DONE; 66/658 DONE, 2/4 WAITING_UPLOAD.
+
+
+## 2026-12-01 — Gliwice: pierwszy master radiostacji
+
+`gliwice-radiostacja:BASE`: rzeczywisty nowy RGB 1672×941, pełna drewniana kratownica i stopy, ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany oryginał i ZIP bez konwersji, SHA-256 i manifest zgodne; wąski górny margines, korekta skali/platform, rozdzielenie roślinności i maskowanie otworów kratownicy nadal wymagane. Nie zamrożono kamery, nie wyeksportowano warstw. Raport: docs/wallpapers/audit/2026-12-01/gliwice-first-master.json. 66/658 DONE, 0 BASE DONE, 3/4 WAITING_UPLOAD, lease zwolniony. Bez zmian runtime.
