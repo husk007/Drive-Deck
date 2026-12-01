@@ -1102,3 +1102,8 @@ Skierniewice:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany orygina
 ## 2026-12-01 — Wiskitki: miejscowa naprawa dwóch lancetów
 
 Wiskitki:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pełny wynik ImageGen odrzucony jako zastępstwo mastera (przestawione obiekty i zmieniona bryła); użyto wyłącznie dwóch wycinków okien, zarejestrowanych i dopasowanych kolorystycznie do pierwotnego RGB. 8 743 zmienionych pikseli, 1 564 609 bez zmian, zero zmian poza dwoma obszarami. Obejrzano źródło, zdjęcia, wynik oraz kompozyty z jasnym/ciemnym tłem; 3/3 plików identycznych po powtórzeniu. Poprawiony master wiskitki-kosciol-20261201T0900Z-tower-repair-lancets przekazywany w DriveDeck-20261201T0900Z-wiskitki-lancets.zip; ZIP sprawdzony bajtowo. Górne zwieńczenia, wejście, nasadzenia, margines oraz resztkowe obwódki nadal do naprawy. 66/658 DONE, 0 nowych DONE, 1 generacja użyta lokalnie (odrzucona jako cały kadr), 2/4 aktywne przekazania; lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/wiskitki-lancets-local-repair.json.
+
+
+## 2026-12-01 — Wiskitki: lokalny pilot górnych żaluzji wież
+
+Wiskitki:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Na zweryfikowanej poprawionej wersji lancetów przeniesiono dwie czerwonobrązowe faktury żaluzji z istniejącego donora. 1 183 piksele zmienione, 1 572 169 bez zmian, zero zmian poza obszarami naprawy. 4/4 PNG identyczne po powtórzeniu; obejrzano referencje oraz kompozyty z jasnym i ciemnym tłem. Geometria górnych szczytów nadal do poprawy. Nowa wersja jest lokalnym pilotem, poprzedni handoff nadal WAITING_UPLOAD, bez duplikatu. 66/658 DONE, 0 nowych DONE/generacji, 2/4 aktywne przekazania. Raport: docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json.

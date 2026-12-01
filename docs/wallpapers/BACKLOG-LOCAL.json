@@ -33,8 +33,7 @@
   },
   "status_counts": {
     "DONE": 4,
-    "IN_PROGRESS": 1,
-    "REWORK": 3,
+    "REWORK": 4,
     "TODO": 40
   },
   "scenes": [
@@ -356,7 +355,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -372,23 +371,17 @@
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "2026-12-01: PR #15 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained."
+        "2026-12-01: PR #15 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained.",
+        "Upper louver local pilot: 1,183 changed pixels, 0 outside aperture boxes; old active transfer unchanged. docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json"
       ],
       "queue_order": -996,
-      "lease": {
-        "run_id": "wallpapers-20261201T1000Z-wiskitki-upper-stage-pilot",
-        "started_at": "2026-12-01T10:00:00Z",
-        "heartbeat_at": "2026-12-01T10:00:00Z",
-        "expires_at": "2026-12-01T10:55:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "51442e09d725b6faa36b56d92d0a419a94d21461"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Keep corrected lancet candidate as best RGB source; await exact original-byte agent import and inspect receipt. Upper tower stages/gables still inaccurate (real pointed gables and reddish louvers), correct locally with registered art donor, retain left clock/right oculus, belfry and central lancets. Entrance decoration, documented planting sites, camera clearance and residual edge spill still need correction. Rebuild matte and terrain/architecture separation on corrected geometry; no BASE DONE until full QA/readback.",
+        "next_action": "After prior corrected lancet handoff is imported and verified, reuse the exact local louver patch or reproduce with the pinned donor; improve the upper gable geometry using a genuinely different registered local art method, preserving crenellated parapets and original tower perspective. Do not duplicate the active handoff. Entrance, planting anchors, clearance and residual matte spill still unresolved.",
         "progress_evidence_required": true,
         "active_method": "Local pilot: reuse existing verified donor, register only upper tower face gable/louver, preserve crenellated parapets and all other original pixels; no new generation or handoff while existing transfer pending.",
         "best_version": "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
@@ -396,9 +389,187 @@
         "accepted_for_repair": true,
         "source_candidates": [
           "wiskitki-kosciol-20261130T2304Z-v2",
-          "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets"
+          "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
+          "wiskitki-kosciol-20261201T1000Z-upper-louvers-pilot"
         ],
         "last_result": {
+          "run_id": "wallpapers-20261201T1000Z-wiskitki-upper-stage-pilot",
+          "report": "docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json",
+          "task_id": "wiskitki-kosciol:BASE",
+          "input_head": "51442e09d725b6faa36b56d92d0a419a94d21461",
+          "lease_commit": "b6958d9c3bcf58f290acfaf09e00755283b19a64",
+          "source_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
+          "donor_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-donor",
+          "local_best_candidate": "wiskitki-kosciol-20261201T1000Z-upper-louvers-pilot",
+          "registered_transfer_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "IMPROVED_LOCAL_ART_PILOT_NOT_TRANSFERRED",
+          "metrics": {
+            "dimensions": [
+              1672,
+              941
+            ],
+            "source_sha256": "aed5f6ea330c5b3d53185e171838188468d27bbf3f60e135eefdb3b77a4a3951",
+            "donor_sha256": "43ec59822523fb24d05d31306d7a97c98db9a16ba515e18609e276bb872be2ae",
+            "candidate_sha256": "02e48edffcaaecb2f96c4b8762f3979ef4b6f96c7111ba39f2d62955a0d84847",
+            "candidate_bytes": 1688731,
+            "patches": [
+              {
+                "donor_box": [
+                  631,
+                  274,
+                  643,
+                  315
+                ],
+                "target_box": [
+                  899,
+                  219,
+                  915,
+                  285
+                ],
+                "changed_pixels": 530
+              },
+              {
+                "donor_box": [
+                  1065,
+                  274,
+                  1079,
+                  315
+                ],
+                "target_box": [
+                  1329,
+                  236,
+                  1347,
+                  302
+                ],
+                "changed_pixels": 653
+              }
+            ],
+            "changed_pixels": 1183,
+            "unchanged_pixels": 1572169,
+            "changed_outside_patches": 0,
+            "previous_composite_source_match_at_changed_pixels": true,
+            "local_replay_byte_identical": 4,
+            "standalone_replay_exact_candidate": true,
+            "files": {
+              "before-after.png": {
+                "sha256": "d9aeb46cdc2c837fd08e0bcc5f6d43cafb30ee4190f7f270cca8a8c1dc23a0c8",
+                "bytes": 135424
+              },
+              "day-composite.png": {
+                "sha256": "017a5f9835af6a330c58046c8dc70eb133c8c502860a2c82d8b3d6841434eb12",
+                "bytes": 1173399
+              },
+              "night-composite.png": {
+                "sha256": "17e60229d1ff01675895e7687d5b8806edce44306ff383934abeea278eaaee65",
+                "bytes": 1168413
+              }
+            }
+          },
+          "visual_decision": "Observed front and oblique Wiskitki photographs (Wyborcza, Dioblina, WP). Existing source had black upper openings; two front-facing apertures now use reddish brown slat texture from the previously rejected full-frame donor, consistent with the red louvers visible in references. Exact existing aperture shape, mouldings, tower outline, parapets, lower lancets, central facade, belfry and surrounding ground retained. Enlarged before/after and actual day/night composites inspected; narrow texture looks slightly grid-like at high magnification; no new visible regression at native size. The distinctive pointed gables rising into the spire base are still missing. Source and donor are SHA-256 verified local bytes. Candidate-only improvement, not a frozen camera, BASE, or full alpha QA.",
+          "reference_views": [
+            "https://www.dioblina.eu/Kosciol_Wszystkich_Swietych_i_sw_Stanislawa",
+            "https://warszawa.wyborcza.pl/warszawa/7%2C54420%2C30602766%2Cmaciej-lasek-zaczyna-porzadki-personalne-w-spolce-cpk-polecialy.html",
+            "https://finanse.wp.pl/400-tys-zl-na-remont-kosciola-parafia-pochwalila-sie-wsparciem-od-cpk-6983318377114112a"
+          ],
+          "script_path": "scripts/wallpapers/replay_wiskitki_upper_louvers.py",
+          "script_sha256": "3a7fb7a3a4010d346c722b249e971e6589b06a43f57ca872eb82c62e946426c2",
+          "new_generations": 0,
+          "new_done": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 2,
+          "source_package_verified": true,
+          "production_ready": false,
+          "full_remote_binary_readback": false,
+          "full_audit_executed": false,
+          "camera_frozen": false,
+          "next_action": "After prior corrected lancet handoff is imported and verified, reuse the exact local louver patch or reproduce with the pinned donor; improve the upper gable geometry using a genuinely different registered local art method, preserving crenellated parapets and original tower perspective. Do not duplicate the active handoff. Entrance, planting anchors, clearance and residual matte spill still unresolved.",
+          "lease_released": true,
+          "counts": {
+            "DONE": 66,
+            "REWORK": 42,
+            "REVIEW": 1,
+            "TODO": 549
+          }
+        },
+        "best_master_path": null,
+        "active_source": {
+          "conversation_file_id": "file_00000000d0548212897b907c791203af",
+          "sha256": "aed5f6ea330c5b3d53185e171838188468d27bbf3f60e135eefdb3b77a4a3951",
+          "bytes": 1688244,
+          "width": 1672,
+          "height": 941,
+          "availability": "Verified local corrected RGB; remote import pending",
+          "fallback_original": {
+            "path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
+            "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
+            "bytes": 1924944,
+            "width": 1672,
+            "height": 941,
+            "ref": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d"
+          }
+        },
+        "intake_review": {
+          "report": "docs/wallpapers/audit/2026-12-01/intake-bielsko-wiskitki-mszczonow-grodzisk.json",
+          "pr_number": 15,
+          "pr_url": "https://github.com/husk007/AA-launcher-/pull/15",
+          "scene_id": "wiskitki-kosciol",
+          "handoff_id": "wiskitki-kosciol-20261130T2304Z-master",
+          "source_commit": "22370f08aee7246e821ed7d839a3c950eed14871",
+          "importer_source_commit": "a5710b27edcc9d9c6025918e4e6d7173784416e7",
+          "receipt_commit": "a52611888e89fe0366fca6987e536e067dddec8d",
+          "intake_head": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d",
+          "master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
+          "master_blob": "0ad77307c115d9f6310f605e524ee3963ef55f99",
+          "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
+          "bytes": 1924944,
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "local_package_full_bytes_hashlib_verified": true,
+          "local_git_blob_identity_matches_pr_and_receipt_commit": true,
+          "termux_native_full_readback_reported": true,
+          "ref_camera_unchanged_at_source_intake_main": true,
+          "scope_candidate_only_four_files": true,
+          "independent_cloud_binary_readback": false,
+          "visual_decision": "ACCEPT_FOR_REPAIR",
+          "visual_findings": "Reopened contact review of actual original ZIP members, matching earlier inspected art byte-for-byte; retained earlier documented reference comparison. Preserve left clock/right oculus, twin spires and detached belfry; upper gables, lower lancets and planting beds need correction.",
+          "production_ready": false,
+          "main_full_native_readback": "PENDING before production DONE"
+        },
+        "previous_best_versions": [
+          {
+            "best_version": "wiskitki-kosciol-20261130T2304Z-v2",
+            "best_master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
+            "active_source": {
+              "path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
+              "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
+              "bytes": 1924944,
+              "width": 1672,
+              "height": 941,
+              "ref": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d"
+            },
+            "last_result": {
+              "run_id": "wallpapers-20261201T0001Z-wiskitki-matte",
+              "report": "docs/wallpapers/audit/2026-12-01/wiskitki-fence-belfry-matte.json",
+              "source_candidate": "wiskitki-kosciol-20261130T2304Z-v2",
+              "decision": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION",
+              "metrics": {
+                "strong_magenta_visible_v1": 106,
+                "strong_magenta_visible_v2": 0,
+                "transparent_pixels": 885002,
+                "partial_alpha_pixels": 8666,
+                "protected_pixels_unchanged": 679601
+              },
+              "production_ready": false,
+              "lease_released": true,
+              "new_done": 0,
+              "new_generations": 0,
+              "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720"
+            }
+          }
+        ],
+        "previous_iteration_result": {
           "run_id": "wallpapers-20261201T0900Z-wiskitki-tower-repair",
           "report": "docs/wallpapers/audit/2026-12-01/wiskitki-lancets-local-repair.json",
           "source_candidate": "wiskitki-kosciol-20261130T2304Z-v2",
@@ -488,83 +659,7 @@
           "lease_released": true,
           "production_ready": false
         },
-        "best_master_path": null,
-        "active_source": {
-          "conversation_file_id": "file_00000000d0548212897b907c791203af",
-          "sha256": "aed5f6ea330c5b3d53185e171838188468d27bbf3f60e135eefdb3b77a4a3951",
-          "bytes": 1688244,
-          "width": 1672,
-          "height": 941,
-          "availability": "Verified local corrected RGB; remote import pending",
-          "fallback_original": {
-            "path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
-            "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
-            "bytes": 1924944,
-            "width": 1672,
-            "height": 941,
-            "ref": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d"
-          }
-        },
-        "intake_review": {
-          "report": "docs/wallpapers/audit/2026-12-01/intake-bielsko-wiskitki-mszczonow-grodzisk.json",
-          "pr_number": 15,
-          "pr_url": "https://github.com/husk007/AA-launcher-/pull/15",
-          "scene_id": "wiskitki-kosciol",
-          "handoff_id": "wiskitki-kosciol-20261130T2304Z-master",
-          "source_commit": "22370f08aee7246e821ed7d839a3c950eed14871",
-          "importer_source_commit": "a5710b27edcc9d9c6025918e4e6d7173784416e7",
-          "receipt_commit": "a52611888e89fe0366fca6987e536e067dddec8d",
-          "intake_head": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d",
-          "master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
-          "master_blob": "0ad77307c115d9f6310f605e524ee3963ef55f99",
-          "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
-          "bytes": 1924944,
-          "width": 1672,
-          "height": 941,
-          "mode": "RGB",
-          "local_package_full_bytes_hashlib_verified": true,
-          "local_git_blob_identity_matches_pr_and_receipt_commit": true,
-          "termux_native_full_readback_reported": true,
-          "ref_camera_unchanged_at_source_intake_main": true,
-          "scope_candidate_only_four_files": true,
-          "independent_cloud_binary_readback": false,
-          "visual_decision": "ACCEPT_FOR_REPAIR",
-          "visual_findings": "Reopened contact review of actual original ZIP members, matching earlier inspected art byte-for-byte; retained earlier documented reference comparison. Preserve left clock/right oculus, twin spires and detached belfry; upper gables, lower lancets and planting beds need correction.",
-          "production_ready": false,
-          "main_full_native_readback": "PENDING before production DONE"
-        },
-        "previous_best_versions": [
-          {
-            "best_version": "wiskitki-kosciol-20261130T2304Z-v2",
-            "best_master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
-            "active_source": {
-              "path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
-              "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
-              "bytes": 1924944,
-              "width": 1672,
-              "height": 941,
-              "ref": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d"
-            },
-            "last_result": {
-              "run_id": "wallpapers-20261201T0001Z-wiskitki-matte",
-              "report": "docs/wallpapers/audit/2026-12-01/wiskitki-fence-belfry-matte.json",
-              "source_candidate": "wiskitki-kosciol-20261130T2304Z-v2",
-              "decision": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION",
-              "metrics": {
-                "strong_magenta_visible_v1": 106,
-                "strong_magenta_visible_v2": 0,
-                "transparent_pixels": 885002,
-                "partial_alpha_pixels": 8666,
-                "protected_pixels_unchanged": 679601
-              },
-              "production_ready": false,
-              "lease_released": true,
-              "new_done": 0,
-              "new_generations": 0,
-              "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720"
-            }
-          }
-        ]
+        "local_best_version": "wiskitki-kosciol-20261201T1000Z-upper-louvers-pilot"
       },
       "lease_history": [
         {
@@ -596,10 +691,21 @@
           "source_commit": "9152bea52b79bae30de82d7654f99f9ff6479321",
           "ended_at": "2026-12-01T00:05:00Z",
           "outcome": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION"
+        },
+        {
+          "run_id": "wallpapers-20261201T1000Z-wiskitki-upper-stage-pilot",
+          "started_at": "2026-12-01T10:00:00Z",
+          "heartbeat_at": "2026-12-01T10:00:00Z",
+          "expires_at": "2026-12-01T10:55:00Z",
+          "previous_status": "REWORK",
+          "source_commit": "51442e09d725b6faa36b56d92d0a419a94d21461",
+          "released_at": "2026-12-01T10:00:00Z",
+          "result": "REWORK",
+          "report": "docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json"
         }
       ],
       "updated_at": "2026-12-01T10:00:00Z",
-      "attempts": 2
+      "attempts": 3
     },
     {
       "id": "mszczonow-kosciol:BASE",
@@ -2478,5 +2584,105 @@
     "active_handoffs": 2,
     "lease_released": true,
     "production_ready": false
+  },
+  "last_wiskitki_upper_louvers_pilot": {
+    "run_id": "wallpapers-20261201T1000Z-wiskitki-upper-stage-pilot",
+    "report": "docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json",
+    "task_id": "wiskitki-kosciol:BASE",
+    "input_head": "51442e09d725b6faa36b56d92d0a419a94d21461",
+    "lease_commit": "b6958d9c3bcf58f290acfaf09e00755283b19a64",
+    "source_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
+    "donor_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-donor",
+    "local_best_candidate": "wiskitki-kosciol-20261201T1000Z-upper-louvers-pilot",
+    "registered_transfer_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "IMPROVED_LOCAL_ART_PILOT_NOT_TRANSFERRED",
+    "metrics": {
+      "dimensions": [
+        1672,
+        941
+      ],
+      "source_sha256": "aed5f6ea330c5b3d53185e171838188468d27bbf3f60e135eefdb3b77a4a3951",
+      "donor_sha256": "43ec59822523fb24d05d31306d7a97c98db9a16ba515e18609e276bb872be2ae",
+      "candidate_sha256": "02e48edffcaaecb2f96c4b8762f3979ef4b6f96c7111ba39f2d62955a0d84847",
+      "candidate_bytes": 1688731,
+      "patches": [
+        {
+          "donor_box": [
+            631,
+            274,
+            643,
+            315
+          ],
+          "target_box": [
+            899,
+            219,
+            915,
+            285
+          ],
+          "changed_pixels": 530
+        },
+        {
+          "donor_box": [
+            1065,
+            274,
+            1079,
+            315
+          ],
+          "target_box": [
+            1329,
+            236,
+            1347,
+            302
+          ],
+          "changed_pixels": 653
+        }
+      ],
+      "changed_pixels": 1183,
+      "unchanged_pixels": 1572169,
+      "changed_outside_patches": 0,
+      "previous_composite_source_match_at_changed_pixels": true,
+      "local_replay_byte_identical": 4,
+      "standalone_replay_exact_candidate": true,
+      "files": {
+        "before-after.png": {
+          "sha256": "d9aeb46cdc2c837fd08e0bcc5f6d43cafb30ee4190f7f270cca8a8c1dc23a0c8",
+          "bytes": 135424
+        },
+        "day-composite.png": {
+          "sha256": "017a5f9835af6a330c58046c8dc70eb133c8c502860a2c82d8b3d6841434eb12",
+          "bytes": 1173399
+        },
+        "night-composite.png": {
+          "sha256": "17e60229d1ff01675895e7687d5b8806edce44306ff383934abeea278eaaee65",
+          "bytes": 1168413
+        }
+      }
+    },
+    "visual_decision": "Observed front and oblique Wiskitki photographs (Wyborcza, Dioblina, WP). Existing source had black upper openings; two front-facing apertures now use reddish brown slat texture from the previously rejected full-frame donor, consistent with the red louvers visible in references. Exact existing aperture shape, mouldings, tower outline, parapets, lower lancets, central facade, belfry and surrounding ground retained. Enlarged before/after and actual day/night composites inspected; narrow texture looks slightly grid-like at high magnification; no new visible regression at native size. The distinctive pointed gables rising into the spire base are still missing. Source and donor are SHA-256 verified local bytes. Candidate-only improvement, not a frozen camera, BASE, or full alpha QA.",
+    "reference_views": [
+      "https://www.dioblina.eu/Kosciol_Wszystkich_Swietych_i_sw_Stanislawa",
+      "https://warszawa.wyborcza.pl/warszawa/7%2C54420%2C30602766%2Cmaciej-lasek-zaczyna-porzadki-personalne-w-spolce-cpk-polecialy.html",
+      "https://finanse.wp.pl/400-tys-zl-na-remont-kosciola-parafia-pochwalila-sie-wsparciem-od-cpk-6983318377114112a"
+    ],
+    "script_path": "scripts/wallpapers/replay_wiskitki_upper_louvers.py",
+    "script_sha256": "3a7fb7a3a4010d346c722b249e971e6589b06a43f57ca872eb82c62e946426c2",
+    "new_generations": 0,
+    "new_done": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 2,
+    "source_package_verified": true,
+    "production_ready": false,
+    "full_remote_binary_readback": false,
+    "full_audit_executed": false,
+    "camera_frozen": false,
+    "next_action": "After prior corrected lancet handoff is imported and verified, reuse the exact local louver patch or reproduce with the pinned donor; improve the upper gable geometry using a genuinely different registered local art method, preserving crenellated parapets and original tower perspective. Do not duplicate the active handoff. Entrance, planting anchors, clearance and residual matte spill still unresolved.",
+    "lease_released": true,
+    "counts": {
+      "DONE": 66,
+      "REWORK": 42,
+      "REVIEW": 1,
+      "TODO": 549
+    }
   }
 }
