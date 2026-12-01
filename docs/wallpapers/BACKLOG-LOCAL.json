@@ -33,9 +33,8 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 3,
-    "TODO": 40,
-    "IN_PROGRESS": 1
+    "REWORK": 4,
+    "TODO": 40
   },
   "scenes": [
     {
@@ -980,7 +979,7 @@
       "id": "grodzisk-mazowiecki-kosciol:BASE",
       "scene_id": "grodzisk-mazowiecki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "grodzisk-mazowiecki-kosciol:REF"
       ],
@@ -1010,21 +1009,14 @@
         "2026-12-01: PR #17 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained."
       ],
       "queue_order": -994,
-      "lease": {
-        "run_id": "wallpapers-20261201T1204Z-grodzisk-hedge-mask",
-        "started_at": "2026-12-01T12:04:12Z",
-        "heartbeat_at": "2026-12-01T12:04:12Z",
-        "expires_at": "2026-12-01T12:55:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "26e984b4ab9f8d7a4d604c6bc517d36762862e39"
-      },
+      "lease": null,
       "updated_at": "2026-12-01T12:04:12Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
-        "next_action": "Source-pinned soft matte v2 retained as reproducible technical candidate. Targeted art repair of narrow rectangular tower louvers, shallower helmet, painted porch tympanum and missing gable cross; preserve tower-left silhouette and green roof. Increase top margin and separate hedge after confirming ground and new camera; rerun matte only on unchanged source geometry or recalculate for revised source. Do not add vegetation layers or mark BASE DONE until full readback and production QA.",
+        "next_action": "Reconstruct hidden wall/ground behind the baked hedge only after reference geometry is resolved; preserve masonry and pavement outside exclusion. Use the source-pinned ownership/unknown masks for the current candidate only; rerun after changes in framing. Keep previous matte and art master, repair rectangular louvers/helmet, porch ornament and missing gable cross; no root anchors until geometry is frozen. Do not treat binary hedge isolation as final alpha or actual reconstruction.",
         "source_candidates": [
           "grodzisk-mazowiecki-kosciol-20261201T0357Z-master-v1"
         ],
@@ -1032,11 +1024,9 @@
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-01/grodzisk-metal-matte.json",
+          "report": "docs/wallpapers/audit/2026-12-01/grodzisk-hedge-ownership.json",
           "source_sha256": "7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263",
-          "foreground_sha256": "00f4be49645f42f49e0d3122bbb2b2f17bcb6ace68875b783be66247336264ab",
-          "alpha_sha256": "32cb551e83e7a228bb1fafc107ad629d59f1837ebb512ae25bedcc632abf50c3",
-          "progress": "Partial-alpha metal green-excess 1846 to 0; rail preserved compared with hard key; candidate only."
+          "progress": "26033 candidate hedge ownership pixels, 1384 uncertain edge pixels; exact reassembly and repeatable output; no background reconstruction."
         },
         "best_master_path": "assets/wallpapers/candidates/grodzisk-mazowiecki-kosciol-local-intake-7c87d1e895ec135b/master.png",
         "active_source": {
@@ -1151,11 +1141,108 @@
           },
           "visual_decision": "Inspected source and actual dark/bright composites and comparison crops. Soft matte restores delicate metal railing and lamp detail lost by hard key. V2 reduces excessive green in partial-alpha metal pixels without changing alpha; small residual green on opaque metal and roof edges remains, hedge is still baked. Ground/gate remain intact. Geometry and art not corrected; no BASE acceptance.",
           "next_action": "Source-pinned soft matte v2 retained as reproducible technical candidate. Targeted art repair of narrow rectangular tower louvers, shallower helmet, painted porch tympanum and missing gable cross; preserve tower-left silhouette and green roof. Increase top margin and separate hedge after confirming ground and new camera; rerun matte only on unchanged source geometry or recalculate for revised source. Do not add vegetation layers or mark BASE DONE until full readback and production QA."
+        },
+        "latest_hedge_ownership": {
+          "id": "grodzisk-hedge-ownership-20261201T1204Z",
+          "kind": "candidate_vegetation_ownership_fixture",
+          "source_task": "grodzisk-mazowiecki-kosciol:BASE",
+          "source_candidate": "grodzisk-mazowiecki-kosciol-20261201T0357Z-master-v1",
+          "run_id": "wallpapers-20261201T1204Z-grodzisk-hedge-mask",
+          "source_commit": "26e984b4ab9f8d7a4d604c6bc517d36762862e39",
+          "lease_commit": "a8ed7746f5a419663c3059586a9dc2f833c76753",
+          "report": "docs/wallpapers/audit/2026-12-01/grodzisk-hedge-ownership.json",
+          "script_path": "scripts/wallpapers/pilot_grodzisk_hedge.py",
+          "script_sha256": "82dc49957745902bf0298f335e12ea1ab846af1ac6c373a31029a1c45d274278",
+          "script_git_blob": "e1509dd4c044ff2810f330d1eb1d3c441ed8dd27",
+          "source_sha256": "7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263",
+          "source_zip": "DriveDeck-20261201T0357Z-grodzisk.zip",
+          "source_matches_zip": true,
+          "decision": "PASS_CANDIDATE_HEDGE_OWNERSHIP_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "local_replay_byte_identical": 6,
+          "metrics": {
+            "source_sha256": "7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263",
+            "dimensions": [
+              1672,
+              941
+            ],
+            "roi_xyxy": [
+              1420,
+              750,
+              1672,
+              900
+            ],
+            "hedge_pixels": 26033,
+            "uncertain_edge_pixels": 1384,
+            "exclusion_pixels": 27417,
+            "outside_roi_changes": 0,
+            "exact_reassembly": true,
+            "background_reconstructed": false,
+            "production_ready": false,
+            "files": {
+              "comparison.png": {
+                "bytes": 270508,
+                "sha256": "60b0c21155a520d60de143544627999afac059899bdfd468ccf71b0fd67edf16"
+              },
+              "hedge-candidate-rgba.png": {
+                "bytes": 79905,
+                "sha256": "74f25c581aa3bc8e8e5ea4a951809283b2d5b68bbc0c4d4b214c87b43679bf57"
+              },
+              "hedge-edge-unknown.png": {
+                "bytes": 2404,
+                "sha256": "3e085a311a119362e52c87b7ca1dceccb4d54148b24d120d0646c79d5620a1a8"
+              },
+              "hedge-ownership.png": {
+                "bytes": 2227,
+                "sha256": "11e7abc3791f255641ae33e7e33372a03ff1f903ed8424c48a0ac0db341e8227"
+              },
+              "hedge-reconstruction-exclusion.png": {
+                "bytes": 2141,
+                "sha256": "ab05981f22631fa11bb9ebddd38f15d8f2424aca71e463d29cceaa8c6b92395b"
+              }
+            }
+          },
+          "reference_views": [
+            "https://www.przegladregionalny.pl/galeria/132%2Ckosciol-p-w-sw-anny-w-grodzisku-mazowieckim-galeria-zdjec",
+            "https://www.polskaniezwykla.pl/web/place/gallery%2C1%2C9102.html",
+            "https://www.polskaniezwykla.pl/web/gallery/photo%2C337854.html"
+          ],
+          "visual_decision": "Inspected the native source, enlarged actual hedge and three-panel comparison, and independent actual front/side reference photos. Existing clipped hedge is visibly separated from masonry/paving; 26,033 owned pixels and 1,384 uncertain boundary pixels; silhouette has mixed foliage/background at top and bottom, including possible contact shadow. Binary extraction plus complement reassembles exact source; it is not true alpha recovery of mixed pixels. Actual hidden wall and planting footprint require art reconstruction. Preserve original; no final geometry, DEPTH, vegetation layers or BASE acceptance.",
+          "next_action": "Reconstruct hidden wall/ground behind the baked hedge only after reference geometry is resolved; preserve masonry and pavement outside exclusion. Use the source-pinned ownership/unknown masks for the current candidate only; rerun after changes in framing. Keep previous matte and art master, repair rectangular louvers/helmet, porch ornament and missing gable cross; no root anchors until geometry is frozen. Do not treat binary hedge isolation as final alpha or actual reconstruction.",
+          "production_ready": false,
+          "remote_binary_readback": false,
+          "full_audit_executed": false,
+          "camera_frozen": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 2,
+          "base_done": 0,
+          "qa_done": 0,
+          "lease_released": true,
+          "counts": {
+            "DONE": 66,
+            "REWORK": 42,
+            "TODO": 549,
+            "REVIEW": 1
+          }
         }
       },
       "attempts": 3,
       "failure_key": "ACCEPTED_REPAIR_MASTER_PENDING_LOCAL_INTAKE",
-      "resume_condition": "Targeted correction of tower louvers, helmet proportions and porch tympanum, restore gable cross; preserve main white gable, tower-left relationship and green right roof. Increase margin by registered reframe/outpaint, remove baked hedge while preserving actual ground and verified planting sites. Verify gates and wall; then separate sky, helmet openings, ironwork, terrain/architecture and inspect actual composites. No roots/crowns or production BASE until geometry and full readback are verified. Await original agent import; no duplicate handoff."
+      "resume_condition": "Targeted correction of tower louvers, helmet proportions and porch tympanum, restore gable cross; preserve main white gable, tower-left relationship and green right roof. Increase margin by registered reframe/outpaint, remove baked hedge while preserving actual ground and verified planting sites. Verify gates and wall; then separate sky, helmet openings, ironwork, terrain/architecture and inspect actual composites. No roots/crowns or production BASE until geometry and full readback are verified. Await original agent import; no duplicate handoff.",
+      "lease_history": [
+        {
+          "run_id": "wallpapers-20261201T1204Z-grodzisk-hedge-mask",
+          "started_at": "2026-12-01T12:04:12Z",
+          "heartbeat_at": "2026-12-01T12:04:12Z",
+          "expires_at": "2026-12-01T12:55:00Z",
+          "previous_status": "REWORK",
+          "source_commit": "26e984b4ab9f8d7a4d604c6bc517d36762862e39",
+          "released_at": "2026-12-01T12:04:12Z",
+          "result": "PASS_CANDIDATE_HEDGE_OWNERSHIP_ONLY"
+        }
+      ]
     },
     {
       "id": "skierniewice-palac-prymasowski:BASE",
@@ -2842,5 +2929,90 @@
     "decision": "IMPROVED_LOCAL_FENCE_MATTE_FIXTURE_ONLY",
     "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
     "production_ready": false
+  },
+  "last_grodzisk_hedge_ownership": {
+    "id": "grodzisk-hedge-ownership-20261201T1204Z",
+    "kind": "candidate_vegetation_ownership_fixture",
+    "source_task": "grodzisk-mazowiecki-kosciol:BASE",
+    "source_candidate": "grodzisk-mazowiecki-kosciol-20261201T0357Z-master-v1",
+    "run_id": "wallpapers-20261201T1204Z-grodzisk-hedge-mask",
+    "source_commit": "26e984b4ab9f8d7a4d604c6bc517d36762862e39",
+    "lease_commit": "a8ed7746f5a419663c3059586a9dc2f833c76753",
+    "report": "docs/wallpapers/audit/2026-12-01/grodzisk-hedge-ownership.json",
+    "script_path": "scripts/wallpapers/pilot_grodzisk_hedge.py",
+    "script_sha256": "82dc49957745902bf0298f335e12ea1ab846af1ac6c373a31029a1c45d274278",
+    "script_git_blob": "e1509dd4c044ff2810f330d1eb1d3c441ed8dd27",
+    "source_sha256": "7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263",
+    "source_zip": "DriveDeck-20261201T0357Z-grodzisk.zip",
+    "source_matches_zip": true,
+    "decision": "PASS_CANDIDATE_HEDGE_OWNERSHIP_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "local_replay_byte_identical": 6,
+    "metrics": {
+      "source_sha256": "7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "roi_xyxy": [
+        1420,
+        750,
+        1672,
+        900
+      ],
+      "hedge_pixels": 26033,
+      "uncertain_edge_pixels": 1384,
+      "exclusion_pixels": 27417,
+      "outside_roi_changes": 0,
+      "exact_reassembly": true,
+      "background_reconstructed": false,
+      "production_ready": false,
+      "files": {
+        "comparison.png": {
+          "bytes": 270508,
+          "sha256": "60b0c21155a520d60de143544627999afac059899bdfd468ccf71b0fd67edf16"
+        },
+        "hedge-candidate-rgba.png": {
+          "bytes": 79905,
+          "sha256": "74f25c581aa3bc8e8e5ea4a951809283b2d5b68bbc0c4d4b214c87b43679bf57"
+        },
+        "hedge-edge-unknown.png": {
+          "bytes": 2404,
+          "sha256": "3e085a311a119362e52c87b7ca1dceccb4d54148b24d120d0646c79d5620a1a8"
+        },
+        "hedge-ownership.png": {
+          "bytes": 2227,
+          "sha256": "11e7abc3791f255641ae33e7e33372a03ff1f903ed8424c48a0ac0db341e8227"
+        },
+        "hedge-reconstruction-exclusion.png": {
+          "bytes": 2141,
+          "sha256": "ab05981f22631fa11bb9ebddd38f15d8f2424aca71e463d29cceaa8c6b92395b"
+        }
+      }
+    },
+    "reference_views": [
+      "https://www.przegladregionalny.pl/galeria/132%2Ckosciol-p-w-sw-anny-w-grodzisku-mazowieckim-galeria-zdjec",
+      "https://www.polskaniezwykla.pl/web/place/gallery%2C1%2C9102.html",
+      "https://www.polskaniezwykla.pl/web/gallery/photo%2C337854.html"
+    ],
+    "visual_decision": "Inspected the native source, enlarged actual hedge and three-panel comparison, and independent actual front/side reference photos. Existing clipped hedge is visibly separated from masonry/paving; 26,033 owned pixels and 1,384 uncertain boundary pixels; silhouette has mixed foliage/background at top and bottom, including possible contact shadow. Binary extraction plus complement reassembles exact source; it is not true alpha recovery of mixed pixels. Actual hidden wall and planting footprint require art reconstruction. Preserve original; no final geometry, DEPTH, vegetation layers or BASE acceptance.",
+    "next_action": "Reconstruct hidden wall/ground behind the baked hedge only after reference geometry is resolved; preserve masonry and pavement outside exclusion. Use the source-pinned ownership/unknown masks for the current candidate only; rerun after changes in framing. Keep previous matte and art master, repair rectangular louvers/helmet, porch ornament and missing gable cross; no root anchors until geometry is frozen. Do not treat binary hedge isolation as final alpha or actual reconstruction.",
+    "production_ready": false,
+    "remote_binary_readback": false,
+    "full_audit_executed": false,
+    "camera_frozen": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 2,
+    "base_done": 0,
+    "qa_done": 0,
+    "lease_released": true,
+    "counts": {
+      "DONE": 66,
+      "REWORK": 42,
+      "TODO": 549,
+      "REVIEW": 1
+    }
   }
 }
