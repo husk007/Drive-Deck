@@ -582,3 +582,7 @@ Grodzisk:BASE pozostaje ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany orygi
 
 ## 01.12.2026 — Gliwice: pilot maski azurowej kratownicy
 wallpapers-20261201T1405Z-gliwice-lattice: v2 uwzglednia takze zamkniete przeswity bez rdzenia chroma. 115 osobnych obszarow klucza >=8 px poza najwiekszym, 33605 pikseli czesciowej alfy, 17027 pikseli usuwanych przez twardy klucz zachowuje niezerowa alfe. Silna magenta wg progu 40: 7526 -> 0; pozostaja subtelne czerwone/zielone krawedzie i niepewne polprzezroczyste fragmenty. Dwa kompozyty i porownanie obejrzane, 6/6 plikow identycznych w replay. Bez zmiany oryginalu, geometrii, runtime, nowych DONE ani handoffow; 3/4 nadal oczekuja. Status REWORK/QUEUED, lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/gliwice-lattice-matte.json.
+
+
+## 2026-12-01 — Zabrze: pierwszy master wieży ciśnień
+`zabrze-wieza-cisnien:BASE` — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Nowy oryginalny RGB PNG 1672×941, ZIP z manifestem i pełnym odczytem bez konwersji. Charakterystyczna ceglana wieża z otwartymi prześwitami i przeszkloną windą rozpoznawalna; do miejscowej korekty dach, wysokość windy i górny łącznik, dolne kondygnacje, margines oraz nasadzenia. Kamera niezamrożona, brak finalnej alfy i odbioru BASE. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 4/4 WAITING_UPLOAD, lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/zabrze-first-master.json. Bez zmian runtime.
