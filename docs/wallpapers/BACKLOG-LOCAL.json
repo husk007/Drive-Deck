@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-01",
+  "updated_on": "2026-12-01T08:00:13Z",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -33,7 +33,8 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 4,
+    "REWORK": 3,
+    "IN_PROGRESS": 1,
     "TODO": 40
   },
   "scenes": [
@@ -783,7 +784,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -812,12 +813,19 @@
         "2026-12-01: independent RGB master visually accepted for repair; local original/ZIP verified, no production alpha or BASE DONE. docs/wallpapers/audit/2026-12-01/skierniewice-first-master.json"
       ],
       "queue_order": -993,
-      "lease": null,
-      "updated_at": "2026-12-01T07:05:00Z",
-      "attempts": 1,
+      "lease": {
+        "run_id": "wallpapers-20261201T0800Z-skierniewice-matte",
+        "started_at": "2026-12-01T08:00:13Z",
+        "heartbeat_at": "2026-12-01T08:00:13Z",
+        "expires_at": "2026-12-01T08:55:00Z",
+        "previous_status": "REWORK",
+        "source_commit": "3a21fdad0008b2a0903deb89b0f7ab5b0ab7611b"
+      },
+      "updated_at": "2026-12-01T08:00:13Z",
+      "attempts": 2,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "next_action": "Before camera freeze, verify an actual alternate left-oblique frame or adjust towards documented right-oblique frame; locally correct the right projecting connecting wing and pavilion relationship, cupola and balcony detail, widen lateral clearance. Remove baked shrubs while preserving real ground and planting beds, verify actual conifer and other planting footprints from reference. Then segment sky and roof edges, separate terrain and architecture, validate day/night composites and production outputs with full readback. Do not generate crowns before verified planting anchors or mark BASE DONE.",
@@ -831,7 +839,8 @@
           "report": "docs/wallpapers/audit/2026-12-01/skierniewice-first-master.json",
           "source_sha256": "07c29ef1ccf4a730649094c9c14450d23858d5ba40ae0a7617ee40d2f7baa704",
           "progress": "First recognizable master; local full-byte evidence and manifest verified; WAITING_UPLOAD."
-        }
+        },
+        "active_method": "Source-pinned candidate technical matte, protect copper roof and continuous ground; compare hard key and soft matte on actual day/night composites. No new handoff, no geometry change."
       }
     },
     {
