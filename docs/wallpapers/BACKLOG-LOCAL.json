@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-01T08:04:30Z",
+  "updated_on": "2026-12-01T09:00:00Z",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -33,7 +33,8 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 4,
+    "REWORK": 3,
+    "IN_PROGRESS": 1,
     "TODO": 40
   },
   "scenes": [
@@ -355,7 +356,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -374,15 +375,22 @@
         "2026-12-01: PR #15 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained."
       ],
       "queue_order": -996,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261201T0900Z-wiskitki-tower-repair",
+        "started_at": "2026-12-01T09:00:00Z",
+        "heartbeat_at": "2026-12-01T09:00:00Z",
+        "expires_at": "2026-12-01T09:55:00Z",
+        "previous_status": "REWORK",
+        "source_commit": "66686727b8eaff9b6cb75a809ff09e8abf1be450"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Retain original v2 RGB as best master; correct upper tower gables and lower lancets against actual photos, entrance ornament and planting footprints, increase top clearance. Recompute soft matte on new geometry; eliminate residual green/pink fringes at crosses, bell support and lamp, then registered terrain/architecture separation. No roots/crowns until verified geometry. Await original agent import; no duplicate handoff.",
         "progress_evidence_required": true,
-        "active_method": "Verified local original, reversible chroma pilot with constrained belfry and fence openings, before/after composites; no production promotion.",
+        "active_method": "Targeted art repair of the upper tower gables and lower lancet openings using verified existing RGB master; retain good geometry, inspect before/after, do not replace original unless improvement confirmed.",
         "best_version": "wiskitki-kosciol-20261130T2304Z-v2",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "accepted_for_repair": true,
@@ -477,7 +485,7 @@
           "outcome": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION"
         }
       ],
-      "updated_at": "2026-12-01T05:02:00Z",
+      "updated_at": "2026-12-01T09:00:00Z",
       "attempts": 2
     },
     {
