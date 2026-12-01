@@ -9013,6 +9013,86 @@
       },
       "visual_decision": "Inspected source and actual dark/bright composites and comparison crops. Soft matte restores delicate metal railing and lamp detail lost by hard key. V2 reduces excessive green in partial-alpha metal pixels without changing alpha; small residual green on opaque metal and roof edges remains, hedge is still baked. Ground/gate remain intact. Geometry and art not corrected; no BASE acceptance.",
       "next_action": "Source-pinned soft matte v2 retained as reproducible technical candidate. Targeted art repair of narrow rectangular tower louvers, shallower helmet, painted porch tympanum and missing gable cross; preserve tower-left silhouette and green roof. Increase top margin and separate hedge after confirming ground and new camera; rerun matte only on unchanged source geometry or recalculate for revised source. Do not add vegetation layers or mark BASE DONE until full readback and production QA."
+    },
+    {
+      "id": "skierniewice-roof-matte-20261201T0800Z",
+      "kind": "candidate_soft_matte_fixture",
+      "source_task": "skierniewice-palac-prymasowski:BASE",
+      "source_candidate": "skierniewice-palac-prymasowski-20261201T0702Z-master-v1",
+      "run_id": "wallpapers-20261201T0800Z-skierniewice-matte",
+      "source_commit": "3a21fdad0008b2a0903deb89b0f7ab5b0ab7611b",
+      "lease_commit": "9381111724e23093da8104bc0fdddd6914bbafe9",
+      "report": "docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json",
+      "script_path": "scripts/wallpapers/pilot_skierniewice_matte.py",
+      "script_sha256": "1d7f230a4a8d288dcc98fd69e7cdb57409a08979368ab9a224987111ff5240b7",
+      "source_sha256": "07c29ef1ccf4a730649094c9c14450d23858d5ba40ae0a7617ee40d2f7baa704",
+      "decision": "PASS_CANDIDATE_MATTE_ONLY",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "local_replay_byte_identical": 6,
+      "production_ready": false,
+      "remote_binary_readback": false,
+      "metrics": {
+        "source_sha256": "07c29ef1ccf4a730649094c9c14450d23858d5ba40ae0a7617ee40d2f7baa704",
+        "source_bytes": 2406915,
+        "dimensions": [
+          1672,
+          941
+        ],
+        "source_matches_zip": true,
+        "key_rgb": [
+          252,
+          2,
+          252
+        ],
+        "sky_core_pixels": 636751,
+        "transparent_pixels": 636751,
+        "partial_alpha_pixels": 4020,
+        "protected_pixels_unchanged": 932549,
+        "ground_below_y745_opaque": true,
+        "strong_magenta_visible_v1": 1,
+        "strong_magenta_visible_v2": 0,
+        "changed_rgb_pixels_v1_to_v2": 2201,
+        "alpha_unchanged_v1_to_v2": true,
+        "production_ready": false,
+        "files": {
+          "alpha-pilot.png": {
+            "bytes": 12504,
+            "sha256": "c66dba46c248bac7ad0dd289432013f3b3e14e40c50b0bc1a4ccde9ec374bd8e"
+          },
+          "day-composite.png": {
+            "bytes": 1742899,
+            "sha256": "fdf9e7fd5c187fbdafd80c68419a0caa6a56e0919bd2eedf64836450d2600819"
+          },
+          "detail-comparison.jpg": {
+            "bytes": 371259,
+            "sha256": "88aa19bf4011ae0d618ebeeb858583e51915ad83235b2c554c1a8272c32be13c"
+          },
+          "foreground-pilot.png": {
+            "bytes": 1982480,
+            "sha256": "3ba211e1f8676d52c54b2be9671002871b31b14ec63fbb32cf53384a1f23e3ed"
+          },
+          "night-composite.png": {
+            "bytes": 1742626,
+            "sha256": "9631b9d3d741a8b1bdece8700d46d4c7dccec5bb3d61eb3eb85598ca65561374"
+          }
+        }
+      },
+      "first_iteration_residual_strong_magenta": 11,
+      "second_iteration_residual_strong_magenta": 0,
+      "reference_views": [
+        "https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg",
+        "https://proszewycieczki.wordpress.com/2017/09/03/skierniewice-palac-prymasowski/",
+        "https://polaneis.pl/miejsca/palac-prymasowski-w-krajowej-stolicy-nauk-ogrodniczych-lodzkie",
+        "https://eglos.pl/aktualnosci/item/39612-w-skierniewicach-powstana-ogrody-nauki"
+      ],
+      "visual_decision": "Inspected the original, actual reference photographs and comparison crops with day/night composites. Hard key clips the thin cupola finial, soft matte recovers it. V2 limits color artifacts on copper edges and local downspout; small pink traces at left building edge and green fringe remain despite zero pixels above strong-magenta threshold. Continuous ground and roof texture retained. Reference shows projecting polygonal wing and taller pavilion, iron balcony railing (not stone balusters), two wall lamps at entrance and shrubs/conifers; current master remains recognizable but those art and planting items need correction before geometry freeze. No geometry change. No final BASE or QA.",
+      "next_action": "Repair connecting wing/pavilion articulation and replace heavy stone balcony with observed dark iron railing, restore entrance lamps as unlit permanent objects, verify actual alternative camera or adjust view; then remove baked shrubs while preserving grounds and documented planting beds, re-run matte on corrected source and separate architecture and terrain. Existing original remains best art master; matte v2 is only a reproducible technical candidate. No production export until full QA/readback.",
+      "lease_released": true,
+      "new_done": 0,
+      "new_generations": 0,
+      "active_handoffs": 1,
+      "base_done": 0,
+      "qa_done": 0
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -9846,5 +9926,85 @@
     "batch_sha256": "e9eb2ad183e22ac7e557311f53115e23aeee64cc342ce7af8cdde3ad6c10c557",
     "batch_bytes": 2279047,
     "production_ready": false
+  },
+  "last_skierniewice_matte": {
+    "id": "skierniewice-roof-matte-20261201T0800Z",
+    "kind": "candidate_soft_matte_fixture",
+    "source_task": "skierniewice-palac-prymasowski:BASE",
+    "source_candidate": "skierniewice-palac-prymasowski-20261201T0702Z-master-v1",
+    "run_id": "wallpapers-20261201T0800Z-skierniewice-matte",
+    "source_commit": "3a21fdad0008b2a0903deb89b0f7ab5b0ab7611b",
+    "lease_commit": "9381111724e23093da8104bc0fdddd6914bbafe9",
+    "report": "docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json",
+    "script_path": "scripts/wallpapers/pilot_skierniewice_matte.py",
+    "script_sha256": "1d7f230a4a8d288dcc98fd69e7cdb57409a08979368ab9a224987111ff5240b7",
+    "source_sha256": "07c29ef1ccf4a730649094c9c14450d23858d5ba40ae0a7617ee40d2f7baa704",
+    "decision": "PASS_CANDIDATE_MATTE_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "local_replay_byte_identical": 6,
+    "production_ready": false,
+    "remote_binary_readback": false,
+    "metrics": {
+      "source_sha256": "07c29ef1ccf4a730649094c9c14450d23858d5ba40ae0a7617ee40d2f7baa704",
+      "source_bytes": 2406915,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "source_matches_zip": true,
+      "key_rgb": [
+        252,
+        2,
+        252
+      ],
+      "sky_core_pixels": 636751,
+      "transparent_pixels": 636751,
+      "partial_alpha_pixels": 4020,
+      "protected_pixels_unchanged": 932549,
+      "ground_below_y745_opaque": true,
+      "strong_magenta_visible_v1": 1,
+      "strong_magenta_visible_v2": 0,
+      "changed_rgb_pixels_v1_to_v2": 2201,
+      "alpha_unchanged_v1_to_v2": true,
+      "production_ready": false,
+      "files": {
+        "alpha-pilot.png": {
+          "bytes": 12504,
+          "sha256": "c66dba46c248bac7ad0dd289432013f3b3e14e40c50b0bc1a4ccde9ec374bd8e"
+        },
+        "day-composite.png": {
+          "bytes": 1742899,
+          "sha256": "fdf9e7fd5c187fbdafd80c68419a0caa6a56e0919bd2eedf64836450d2600819"
+        },
+        "detail-comparison.jpg": {
+          "bytes": 371259,
+          "sha256": "88aa19bf4011ae0d618ebeeb858583e51915ad83235b2c554c1a8272c32be13c"
+        },
+        "foreground-pilot.png": {
+          "bytes": 1982480,
+          "sha256": "3ba211e1f8676d52c54b2be9671002871b31b14ec63fbb32cf53384a1f23e3ed"
+        },
+        "night-composite.png": {
+          "bytes": 1742626,
+          "sha256": "9631b9d3d741a8b1bdece8700d46d4c7dccec5bb3d61eb3eb85598ca65561374"
+        }
+      }
+    },
+    "first_iteration_residual_strong_magenta": 11,
+    "second_iteration_residual_strong_magenta": 0,
+    "reference_views": [
+      "https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg",
+      "https://proszewycieczki.wordpress.com/2017/09/03/skierniewice-palac-prymasowski/",
+      "https://polaneis.pl/miejsca/palac-prymasowski-w-krajowej-stolicy-nauk-ogrodniczych-lodzkie",
+      "https://eglos.pl/aktualnosci/item/39612-w-skierniewicach-powstana-ogrody-nauki"
+    ],
+    "visual_decision": "Inspected the original, actual reference photographs and comparison crops with day/night composites. Hard key clips the thin cupola finial, soft matte recovers it. V2 limits color artifacts on copper edges and local downspout; small pink traces at left building edge and green fringe remain despite zero pixels above strong-magenta threshold. Continuous ground and roof texture retained. Reference shows projecting polygonal wing and taller pavilion, iron balcony railing (not stone balusters), two wall lamps at entrance and shrubs/conifers; current master remains recognizable but those art and planting items need correction before geometry freeze. No geometry change. No final BASE or QA.",
+    "next_action": "Repair connecting wing/pavilion articulation and replace heavy stone balcony with observed dark iron railing, restore entrance lamps as unlit permanent objects, verify actual alternative camera or adjust view; then remove baked shrubs while preserving grounds and documented planting beds, re-run matte on corrected source and separate architecture and terrain. Existing original remains best art master; matte v2 is only a reproducible technical candidate. No production export until full QA/readback.",
+    "lease_released": true,
+    "new_done": 0,
+    "new_generations": 0,
+    "active_handoffs": 1,
+    "base_done": 0,
+    "qa_done": 0
   }
 }

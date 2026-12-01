@@ -706,3 +706,8 @@ Grodzisk:BASE pozostaje REWORK / QUEUED, ACCEPT_FOR_REPAIR. Oryginał ZIP 1 900 
 
 ## 01.12.2026 — Skierniewice: pierwszy master RGB
 Skierniewice-palac-prymasowski:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Obejrzano źródłowe i dodatkowe fotografie oraz wynik ImageGen. Oryginał 1672×941 RGB, 2 406 915 B, SHA-256 07c29ef1ccf4a730649094c9c14450d23858d5ba40ae0a7617ee40d2f7baa704. ZIP DriveDeck-20261201T0702Z-skierniewice.zip z manifestem, pełny lokalny odczyt zgodny. Dalsza korekta łącznika i pawilonu, detali dachu/balkonu, nasadzeń i marginesów; kamera niezablokowana. 1/4 aktywnych przekazań, lease zwolniony; 62/610 + 4/48 DONE, 0 BASE DONE, 0 QA scen. Nie zmieniono runtime/agenta. Raport: docs/wallpapers/audit/2026-12-01/skierniewice-first-master.json.
+
+
+## 2026-12-01 — Skierniewice: pilotaż maski dachu
+
+Skierniewice:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany oryginał ZIP 2 406 915 B. Obejrzano źródło, fotografie, kompozyty i detale. Miękka alfa zachowuje iglicę; 636 751 pikseli przezroczystych, 4 020 częściowo, 932 549 chronionych bez zmian, grunt zachowany. Dwie iteracje: silny spill magenta 11 → 0 (próg q>80), drobne obwódki nadal widoczne. 6/6 plików identycznych po powtórzeniu. Potrzebna korekta łącznika, pawilonu, metalowej balustrady, lamp, nasadzeń i kamery. 66/658 DONE, 0 nowych DONE/generacji, 1/4 handoffów (Skierniewice oczekuje), lease zwolniony. Skrypt i raport, bez promocji runtime: docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json.
