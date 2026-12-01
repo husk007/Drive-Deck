@@ -33,9 +33,8 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 0,
-    "TODO": 43,
-    "IN_PROGRESS": 1
+    "REWORK": 1,
+    "TODO": 43
   },
   "scenes": [
     {
@@ -356,7 +355,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -374,20 +373,13 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
       "queue_order": -996,
-      "lease": {
-        "run_id": "wallpapers-20261201T0001Z-wiskitki-matte",
-        "started_at": "2026-12-01T00:01:00Z",
-        "heartbeat_at": "2026-12-01T00:01:00Z",
-        "expires_at": "2026-12-01T00:55:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "9152bea52b79bae30de82d7654f99f9ff6479321"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Correct upper spire/tower gables and lower tower lancets locally from actual photos, retain distinct left clock/right oculus, detached bell tower and fence. Verify ground planting footprints behind fence and correct foreground beds as needed; increase safe top clearance. Then mask chroma and fence/bell openings, separate registered terrain and architecture, compare day/night composites; no production DONE or crown export until full QA.",
+        "next_action": "Retain original v2 RGB as best master; correct upper tower gables and lower lancets against actual photos, entrance ornament and planting footprints, increase top clearance. Recompute soft matte on new geometry; eliminate residual green/pink fringes at crosses, bell support and lamp, then registered terrain/architecture separation. No roots/crowns until verified geometry. Await original agent import; no duplicate handoff.",
         "progress_evidence_required": true,
         "active_method": "Verified local original, reversible chroma pilot with constrained belfry and fence openings, before/after composites; no production promotion.",
         "best_version": "wiskitki-kosciol-20261130T2304Z-v2",
@@ -397,10 +389,22 @@
           "wiskitki-kosciol-20261130T2304Z-v2"
         ],
         "last_result": {
-          "report": "docs/wallpapers/audit/2026-12-01/wiskitki-first-master.json",
-          "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
-          "progress": "New recognizable candidate; original ZIP available",
-          "production_ready": false
+          "run_id": "wallpapers-20261201T0001Z-wiskitki-matte",
+          "report": "docs/wallpapers/audit/2026-12-01/wiskitki-fence-belfry-matte.json",
+          "source_candidate": "wiskitki-kosciol-20261130T2304Z-v2",
+          "decision": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION",
+          "metrics": {
+            "strong_magenta_visible_v1": 106,
+            "strong_magenta_visible_v2": 0,
+            "transparent_pixels": 885002,
+            "partial_alpha_pixels": 8666,
+            "protected_pixels_unchanged": 679601
+          },
+          "production_ready": false,
+          "lease_released": true,
+          "new_done": 0,
+          "new_generations": 0,
+          "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720"
         }
       },
       "lease_history": [
@@ -423,10 +427,20 @@
           "source_commit": "22370f08aee7246e821ed7d839a3c950eed14871",
           "ended_at": "2026-11-30T23:10:00Z",
           "outcome": "ACCEPT_FOR_REPAIR"
+        },
+        {
+          "run_id": "wallpapers-20261201T0001Z-wiskitki-matte",
+          "started_at": "2026-12-01T00:01:00Z",
+          "heartbeat_at": "2026-12-01T00:01:00Z",
+          "expires_at": "2026-12-01T00:55:00Z",
+          "previous_status": "REWORK",
+          "source_commit": "9152bea52b79bae30de82d7654f99f9ff6479321",
+          "ended_at": "2026-12-01T00:05:00Z",
+          "outcome": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION"
         }
       ],
-      "updated_at": "2026-11-30T23:10:00Z",
-      "attempts": 1
+      "updated_at": "2026-12-01T00:05:00Z",
+      "attempts": 2
     },
     {
       "id": "mszczonow-kosciol:BASE",
@@ -1493,5 +1507,22 @@
       ],
       "queue_order": -953
     }
-  ]
+  ],
+  "last_wiskitki_matte": {
+    "run_id": "wallpapers-20261201T0001Z-wiskitki-matte",
+    "report": "docs/wallpapers/audit/2026-12-01/wiskitki-fence-belfry-matte.json",
+    "source_candidate": "wiskitki-kosciol-20261130T2304Z-v2",
+    "decision": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION",
+    "metrics": {
+      "strong_magenta_visible_v1": 106,
+      "strong_magenta_visible_v2": 0,
+      "transparent_pixels": 885002,
+      "partial_alpha_pixels": 8666,
+      "protected_pixels_unchanged": 679601
+    },
+    "production_ready": false,
+    "lease_released": true,
+    "new_done": 0,
+    "new_generations": 0
+  }
 }

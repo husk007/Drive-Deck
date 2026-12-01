@@ -672,3 +672,8 @@ bielsko-biala-ratusz:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał RGB
 ## 2026-12-01 — Wiskitki: pierwszy użyteczny master
 
 - Odzyskano wygasłą dzierżawę bez dostępnego wyniku, zachowano historię. Dwie niezależnie dostępne wersje RGB 1672×941; v2 ACCEPT_FOR_REPAIR, v1 alternatywa bez transferu. Oryginał v2 i manifest ZIP zweryfikowane hashlib i pełnym odczytem. Lokalny BASE REWORK/QUEUED, nie DONE. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 2/4 aktywnych handoffów; dzierżawa zwolniona. Raport: docs/wallpapers/audit/2026-12-01/wiskitki-first-master.json.
+
+
+## 2026-12-01 — Wiskitki: pilot prześwitów dzwonnicy, latarni i ogrodzenia
+
+Wiskitki:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał v2 (1924944 B, SHA-256 zgodny z ZIP i HANDOFF); dwie iteracje maskowania, 106 → 0 silnie magentowych pikseli widocznych według progu, 885002 przezroczyste, 8666 częściowej alfy, 679601 chronionych bez zmian, grunt poniżej y=790 w pełni kryjący. 6/6 plików powtarzalnych. Pozostały obwódki i poprawki artystyczne; brak zamrożenia kamery i produkcyjnego readback. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 0/53 BASE/QA, 2/4 aktywne handoffy bez duplikatów, lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/wiskitki-fence-belfry-matte.json.
