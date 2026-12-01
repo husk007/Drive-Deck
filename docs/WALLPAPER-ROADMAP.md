@@ -677,3 +677,8 @@ bielsko-biala-ratusz:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał RGB
 ## 2026-12-01 — Wiskitki: pilot prześwitów dzwonnicy, latarni i ogrodzenia
 
 Wiskitki:BASE pozostaje REWORK / QUEUED. Zweryfikowany oryginał v2 (1924944 B, SHA-256 zgodny z ZIP i HANDOFF); dwie iteracje maskowania, 106 → 0 silnie magentowych pikseli widocznych według progu, 885002 przezroczyste, 8666 częściowej alfy, 679601 chronionych bez zmian, grunt poniżej y=790 w pełni kryjący. 6/6 plików powtarzalnych. Pozostały obwódki i poprawki artystyczne; brak zamrożenia kamery i produkcyjnego readback. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 0/53 BASE/QA, 2/4 aktywne handoffy bez duplikatów, lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/wiskitki-fence-belfry-matte.json.
+
+
+## 2026-12-01 — Mszczonów: pierwszy master
+
+Mszczonow:BASE REWORK / QUEUED; 1 niezależny master RGB 1672×941, ACCEPT_FOR_REPAIR, oryginał 1641827 B, SHA-256 cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f. Oryginalny ZIP i manifest sprawdzone pełnym odczytem. Do naprawy: grupy okien, finiale, margines nad iglicą i brak gruntu za ogrodzeniem; kamera niezamrożona. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 0/53 BASE/QA, 3/4 aktywne handoffy; lease zwolniony. Hiellego pełny odczyt binarny nadal niedostępny (fetch_file empty; fetch_blob UnicodeDecodeError). Raport: docs/wallpapers/audit/2026-12-01/mszczonow-first-master.json.
