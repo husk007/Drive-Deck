@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-01",
+  "updated_on": "2026-12-02",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -33,8 +33,7 @@
   },
   "status_counts": {
     "DONE": 4,
-    "IN_PROGRESS": 1,
-    "REWORK": 3,
+    "REWORK": 4,
     "TODO": 40
   },
   "scenes": [
@@ -356,7 +355,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -373,34 +372,135 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-01: PR #15 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained.",
-        "Upper louver local pilot: 1,183 changed pixels, 0 outside aperture boxes; old active transfer unchanged. docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json"
+        "Upper louver local pilot: 1,183 changed pixels, 0 outside aperture boxes; old active transfer unchanged. docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json",
+        "2026-12-02: registered lower-lancet repair from exact v2 + original v1 donor; 4608 changed pixels, zero outside patch boxes; verified new ZIP handoff. docs/wallpapers/audit/2026-12-01/wiskitki-registered-redelivery-2304.json"
       ],
       "queue_order": -996,
-      "lease": {
-        "run_id": "wallpapers-20261201T2304Z-wiskitki-recovery",
-        "started_at": "2026-12-01T23:04:02Z",
-        "heartbeat_at": "2026-12-01T23:04:02Z",
-        "expires_at": "2026-12-01T23:55:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "171723447d9cde2556cefd30eb4bc20e2fb0f4bf"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Recover exact later corrected master only if original bytes become accessible. Otherwise use the verified previous Wiskitki RGB from PR #15 / original ZIP and a newly isolated registered local window/gable/louver art donor; preserve all other pixels. No duplicate upload of the already imported v2. Produce only a new verified improved ZIP and new handoff ID.",
+        "next_action": "Keep new corrected RGB as best local source pending exact agent import. Then compare upper gables and reddish louver texture with reference; patch only the relevant registered areas, retain lower lancets, left clock, right oculus and good geometry. Verify real planting locations, portal decoration, clearance and soft matte including fence and crosses. Rebuild architecture and terrain after freeze, production composite/audit/full main readback required.",
         "progress_evidence_required": true,
         "active_method": "Recover SHA-256 verified Wiskitki v2 RGB from prior intake #15 and registered lower lancet crops from available original earlier v1 donor (different from missing donor), match plaster and feather edges; exact pixel preservation elsewhere, inspect enlarged and chroma composites. Actual front photo inspected; no full regeneration.",
-        "best_version": "wiskitki-kosciol-20261130T2304Z-v2",
+        "best_version": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "accepted_for_repair": true,
         "source_candidates": [
           "wiskitki-kosciol-20261130T2304Z-v2",
           "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
-          "wiskitki-kosciol-20261201T1000Z-upper-louvers-pilot"
+          "wiskitki-kosciol-20261201T1000Z-upper-louvers-pilot",
+          "wiskitki-kosciol-20261201T2304Z-local-recovery-v1"
         ],
         "last_result": {
+          "run_id": "wallpapers-20261201T2304Z-wiskitki-recovery",
+          "task_id": "wiskitki-kosciol:BASE",
+          "handoff_id": "wiskitki-kosciol-20261201T2304Z-local-recovery",
+          "candidate_id": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
+          "report": "docs/wallpapers/audit/2026-12-01/wiskitki-registered-redelivery-2304.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "IMPROVED_LOCAL_ART_PATCH_REDELIVERY",
+          "source_sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e",
+          "source_bytes": 1687489,
+          "batch": "DriveDeck-20261201T2304Z-wiskitki-recovery.zip",
+          "batch_bytes": 1688262,
+          "batch_sha256": "ee531e66f92c40f6902086c4c1b9891c5b8ae5e1df39bf3917c49a1e4f179c56",
+          "changed_pixels": 4608,
+          "changed_outside_patches": 0,
+          "replayed_pngs": 4,
+          "new_done": 0,
+          "new_generations": 0,
+          "active_handoffs": 2,
+          "lease_released": true,
+          "counts": {
+            "DONE": 66,
+            "REWORK": 42,
+            "TODO": 549,
+            "REVIEW": 1
+          },
+          "production_ready": false
+        },
+        "best_master_path": null,
+        "active_source": {
+          "candidate_id": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
+          "sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e",
+          "bytes": 1687489,
+          "width": 1672,
+          "height": 941,
+          "download_name": "DriveDeck-wiskitki-kosciol-20261201T2304Z-local-recovery.png",
+          "batch": "DriveDeck-20261201T2304Z-wiskitki-recovery.zip",
+          "availability": "Verified new local RGB and ZIP; exact phone intake pending.",
+          "fallback_original": {
+            "candidate": "wiskitki-kosciol-20261130T2304Z-v2",
+            "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
+            "bytes": 1924944,
+            "pr": 15,
+            "path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png"
+          }
+        },
+        "intake_review": {
+          "report": "docs/wallpapers/audit/2026-12-01/intake-bielsko-wiskitki-mszczonow-grodzisk.json",
+          "pr_number": 15,
+          "pr_url": "https://github.com/husk007/AA-launcher-/pull/15",
+          "scene_id": "wiskitki-kosciol",
+          "handoff_id": "wiskitki-kosciol-20261130T2304Z-master",
+          "source_commit": "22370f08aee7246e821ed7d839a3c950eed14871",
+          "importer_source_commit": "a5710b27edcc9d9c6025918e4e6d7173784416e7",
+          "receipt_commit": "a52611888e89fe0366fca6987e536e067dddec8d",
+          "intake_head": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d",
+          "master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
+          "master_blob": "0ad77307c115d9f6310f605e524ee3963ef55f99",
+          "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
+          "bytes": 1924944,
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "local_package_full_bytes_hashlib_verified": true,
+          "local_git_blob_identity_matches_pr_and_receipt_commit": true,
+          "termux_native_full_readback_reported": true,
+          "ref_camera_unchanged_at_source_intake_main": true,
+          "scope_candidate_only_four_files": true,
+          "independent_cloud_binary_readback": false,
+          "visual_decision": "ACCEPT_FOR_REPAIR",
+          "visual_findings": "Reopened contact review of actual original ZIP members, matching earlier inspected art byte-for-byte; retained earlier documented reference comparison. Preserve left clock/right oculus, twin spires and detached belfry; upper gables, lower lancets and planting beds need correction.",
+          "production_ready": false,
+          "main_full_native_readback": "PENDING before production DONE"
+        },
+        "previous_best_versions": [
+          {
+            "best_version": "wiskitki-kosciol-20261130T2304Z-v2",
+            "best_master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
+            "active_source": {
+              "path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
+              "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
+              "bytes": 1924944,
+              "width": 1672,
+              "height": 941,
+              "ref": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d"
+            },
+            "last_result": {
+              "run_id": "wallpapers-20261201T0001Z-wiskitki-matte",
+              "report": "docs/wallpapers/audit/2026-12-01/wiskitki-fence-belfry-matte.json",
+              "source_candidate": "wiskitki-kosciol-20261130T2304Z-v2",
+              "decision": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION",
+              "metrics": {
+                "strong_magenta_visible_v1": 106,
+                "strong_magenta_visible_v2": 0,
+                "transparent_pixels": 885002,
+                "partial_alpha_pixels": 8666,
+                "protected_pixels_unchanged": 679601
+              },
+              "production_ready": false,
+              "lease_released": true,
+              "new_done": 0,
+              "new_generations": 0,
+              "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720"
+            }
+          }
+        ],
+        "previous_iteration_result": {
           "run_id": "wallpapers-20261201T1000Z-wiskitki-upper-stage-pilot",
           "report": "docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json",
           "task_id": "wiskitki-kosciol:BASE",
@@ -500,172 +600,7 @@
             "TODO": 549
           }
         },
-        "best_master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
-        "active_source": {
-          "candidate_id": "wiskitki-kosciol-20261130T2304Z-v2",
-          "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
-          "bytes": 1924944,
-          "width": 1672,
-          "height": 941,
-          "path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
-          "ref": "44b6a5d06e4f5cd6b4e944e6ef0dabe1a2c5e1e9",
-          "pr": 15,
-          "local_zip": "DriveDeck-20261130T2304Z-wiskitki.zip",
-          "local_full_sha256_verified": true,
-          "source_png_and_zip_member_identical_by_sha256": true,
-          "availability": "Exact source PNG and ZIP member verified in container; prior candidate already imported"
-        },
-        "intake_review": {
-          "report": "docs/wallpapers/audit/2026-12-01/intake-bielsko-wiskitki-mszczonow-grodzisk.json",
-          "pr_number": 15,
-          "pr_url": "https://github.com/husk007/AA-launcher-/pull/15",
-          "scene_id": "wiskitki-kosciol",
-          "handoff_id": "wiskitki-kosciol-20261130T2304Z-master",
-          "source_commit": "22370f08aee7246e821ed7d839a3c950eed14871",
-          "importer_source_commit": "a5710b27edcc9d9c6025918e4e6d7173784416e7",
-          "receipt_commit": "a52611888e89fe0366fca6987e536e067dddec8d",
-          "intake_head": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d",
-          "master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
-          "master_blob": "0ad77307c115d9f6310f605e524ee3963ef55f99",
-          "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
-          "bytes": 1924944,
-          "width": 1672,
-          "height": 941,
-          "mode": "RGB",
-          "local_package_full_bytes_hashlib_verified": true,
-          "local_git_blob_identity_matches_pr_and_receipt_commit": true,
-          "termux_native_full_readback_reported": true,
-          "ref_camera_unchanged_at_source_intake_main": true,
-          "scope_candidate_only_four_files": true,
-          "independent_cloud_binary_readback": false,
-          "visual_decision": "ACCEPT_FOR_REPAIR",
-          "visual_findings": "Reopened contact review of actual original ZIP members, matching earlier inspected art byte-for-byte; retained earlier documented reference comparison. Preserve left clock/right oculus, twin spires and detached belfry; upper gables, lower lancets and planting beds need correction.",
-          "production_ready": false,
-          "main_full_native_readback": "PENDING before production DONE"
-        },
-        "previous_best_versions": [
-          {
-            "best_version": "wiskitki-kosciol-20261130T2304Z-v2",
-            "best_master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
-            "active_source": {
-              "path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png",
-              "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
-              "bytes": 1924944,
-              "width": 1672,
-              "height": 941,
-              "ref": "c91b5ce5e963594a721b2888fc0b9efe6ff4e61d"
-            },
-            "last_result": {
-              "run_id": "wallpapers-20261201T0001Z-wiskitki-matte",
-              "report": "docs/wallpapers/audit/2026-12-01/wiskitki-fence-belfry-matte.json",
-              "source_candidate": "wiskitki-kosciol-20261130T2304Z-v2",
-              "decision": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION",
-              "metrics": {
-                "strong_magenta_visible_v1": 106,
-                "strong_magenta_visible_v2": 0,
-                "transparent_pixels": 885002,
-                "partial_alpha_pixels": 8666,
-                "protected_pixels_unchanged": 679601
-              },
-              "production_ready": false,
-              "lease_released": true,
-              "new_done": 0,
-              "new_generations": 0,
-              "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720"
-            }
-          }
-        ],
-        "previous_iteration_result": {
-          "run_id": "wallpapers-20261201T0900Z-wiskitki-tower-repair",
-          "report": "docs/wallpapers/audit/2026-12-01/wiskitki-lancets-local-repair.json",
-          "source_candidate": "wiskitki-kosciol-20261130T2304Z-v2",
-          "donor_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-donor",
-          "best_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "decision": "IMPROVED_LOCAL_ART_PATCH",
-          "metrics": {
-            "dimensions": [
-              1672,
-              941
-            ],
-            "source_sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
-            "donor_sha256": "43ec59822523fb24d05d31306d7a97c98db9a16ba515e18609e276bb872be2ae",
-            "candidate_sha256": "aed5f6ea330c5b3d53185e171838188468d27bbf3f60e135eefdb3b77a4a3951",
-            "candidate_bytes": 1688244,
-            "patches": [
-              {
-                "donor_box": [
-                  609,
-                  443,
-                  666,
-                  559
-                ],
-                "target_box": [
-                  867,
-                  469,
-                  916,
-                  570
-                ],
-                "median_wall_offset": [
-                  0,
-                  -7,
-                  -18
-                ],
-                "changed_pixels": 4398
-              },
-              {
-                "donor_box": [
-                  1044,
-                  443,
-                  1101,
-                  559
-                ],
-                "target_box": [
-                  1309,
-                  470,
-                  1358,
-                  571
-                ],
-                "median_wall_offset": [
-                  -1,
-                  -10,
-                  -24
-                ],
-                "changed_pixels": 4345
-              }
-            ],
-            "changed_pixels": 8743,
-            "unchanged_pixels": 1564609,
-            "changed_outside_patches": 0,
-            "local_replay_byte_identical": 3,
-            "previous_composite_source_match_at_changed_pixels": true,
-            "files": {
-              "before-after.png": {
-                "sha256": "748f1c9d325278d2eda9c5bb0680b991ae071a2a9dba28b6422a597ba346b3f2"
-              },
-              "day-composite.png": {
-                "sha256": "01bd40a3438189ce47a473a3bfc382daf768669097f3f0c40882af3d8c413d41",
-                "bytes": 1172772
-              },
-              "night-composite.png": {
-                "sha256": "102453d79c9438c19f569bb3643742bdfde7a2f0024920207b31dfb6f7479f0c",
-                "bytes": 1167787
-              }
-            },
-            "production_ready": false
-          },
-          "batch": "DriveDeck-20261201T0900Z-wiskitki-lancets.zip",
-          "batch_sha256": "4edbd11808380b3318f20aca81718b52a33808d53f3458a6b1c282123f23f68e",
-          "batch_bytes": 1689098,
-          "new_generations": 1,
-          "whole_frame_rejected": 1,
-          "used_local_donor": 1,
-          "new_done": 0,
-          "active_handoffs": 2,
-          "lease_released": true,
-          "production_ready": false
-        },
-        "local_best_version": "wiskitki-kosciol-20261201T1000Z-upper-louvers-pilot",
+        "local_best_version": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
         "transfer_recovery_history": [
           {
             "run_id": "wallpapers-20261201-missing-handoff-recovery-44b6a5d",
@@ -706,8 +641,6 @@
             "historical_visual_decision_preserved": true
           }
         ],
-        "failure_key": "MISSING_IMPROVED_HANDOFF_FALLBACK_AVAILABLE",
-        "resume_condition": "Recover exact later corrected master only if original bytes become accessible. Otherwise use the verified previous Wiskitki RGB from PR #15 / original ZIP and a newly isolated registered local window/gable/louver art donor; preserve all other pixels. No duplicate upload of the already imported v2. Produce only a new verified improved ZIP and new handoff ID.",
         "last_transfer_recovery": {
           "run_id": "wallpapers-20261201-missing-handoff-recovery-44b6a5d",
           "report": "docs/wallpapers/audit/2026-12-01/missing-handoff-recovery-44b6a5d.json",
@@ -758,12 +691,21 @@
           "released_at": "2026-12-01T10:00:00Z",
           "result": "REWORK",
           "report": "docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json"
+        },
+        {
+          "run_id": "wallpapers-20261201T2304Z-wiskitki-recovery",
+          "started_at": "2026-12-01T23:04:02Z",
+          "heartbeat_at": "2026-12-01T23:04:02Z",
+          "expires_at": "2026-12-01T23:55:00Z",
+          "previous_status": "REWORK",
+          "source_commit": "171723447d9cde2556cefd30eb4bc20e2fb0f4bf",
+          "ended_at": "2026-12-01T23:10:00Z",
+          "outcome": "ACCEPT_FOR_REPAIR",
+          "report": "docs/wallpapers/audit/2026-12-01/wiskitki-registered-redelivery-2304.json"
         }
       ],
-      "updated_at": "2026-12-01T23:04:02Z",
-      "attempts": 4,
-      "failure_key": "MISSING_IMPROVED_HANDOFF_FALLBACK_AVAILABLE",
-      "resume_condition": "Recover exact later corrected master only if original bytes become accessible. Otherwise use the verified previous Wiskitki RGB from PR #15 / original ZIP and a newly isolated registered local window/gable/louver art donor; preserve all other pixels. No duplicate upload of the already imported v2. Produce only a new verified improved ZIP and new handoff ID."
+      "updated_at": "2026-12-02",
+      "attempts": 4
     },
     {
       "id": "mszczonow-kosciol:BASE",
@@ -3194,6 +3136,34 @@
     "active_handoffs": 1,
     "new_done": 0,
     "new_generations": 1,
+    "lease_released": true,
+    "counts": {
+      "DONE": 66,
+      "REWORK": 42,
+      "TODO": 549,
+      "REVIEW": 1
+    },
+    "production_ready": false
+  },
+  "last_wiskitki_registered_redelivery": {
+    "run_id": "wallpapers-20261201T2304Z-wiskitki-recovery",
+    "task_id": "wiskitki-kosciol:BASE",
+    "handoff_id": "wiskitki-kosciol-20261201T2304Z-local-recovery",
+    "candidate_id": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
+    "report": "docs/wallpapers/audit/2026-12-01/wiskitki-registered-redelivery-2304.json",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "IMPROVED_LOCAL_ART_PATCH_REDELIVERY",
+    "source_sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e",
+    "source_bytes": 1687489,
+    "batch": "DriveDeck-20261201T2304Z-wiskitki-recovery.zip",
+    "batch_bytes": 1688262,
+    "batch_sha256": "ee531e66f92c40f6902086c4c1b9891c5b8ae5e1df39bf3917c49a1e4f179c56",
+    "changed_pixels": 4608,
+    "changed_outside_patches": 0,
+    "replayed_pngs": 4,
+    "new_done": 0,
+    "new_generations": 0,
+    "active_handoffs": 2,
     "lease_released": true,
     "counts": {
       "DONE": 66,

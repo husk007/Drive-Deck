@@ -1,0 +1,245 @@
+{
+  "run_id": "wallpapers-20261201T2304Z-wiskitki-recovery",
+  "task_id": "wiskitki-kosciol:BASE",
+  "scene_id": "wiskitki-kosciol",
+  "handoff_id": "wiskitki-kosciol-20261201T2304Z-local-recovery",
+  "candidate_id": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
+  "source_commit": "171723447d9cde2556cefd30eb4bc20e2fb0f4bf",
+  "reservation_commit": "12ca42a64a09bc86ef6b6efa90ecbf9ee1dcd048",
+  "reference_blob": "f67675bb50ba24c733ef8e19949b423da580ce89",
+  "camera_blob": "a31bc11ea2a0b079dc9a60acf414f71ebeb6975b",
+  "reference_views": [
+    "https://warszawa.wyborcza.pl/warszawa/7%2C54420%2C30602766%2Cmaciej-lasek-zaczyna-porzadki-personalne-w-spolce-cpk-polecialy.html",
+    "https://finanse.wp.pl/400-tys-zl-na-remont-kosciola-parafia-pochwalila-sie-wsparciem-od-cpk-6983318377114112a"
+  ],
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "visual_decision": "ACCEPT_FOR_REPAIR. Verified exact existing Wiskitki v2 master (PR #15) and earlier independent v1 RGB art donor. Compared the actual contemporary front photo: two pointed lower lancets below left clock and right oculus were absent from v2. Transplanted only two locally registered art crops from v1, matched plaster tone and feathered the apertures, without using photograph pixels. Inspected full source, donor, enlarged before/after, and light/dark chroma-key comparison: the lancets are recognizable, color-coherent and retain the original building, fence, belfry and ground; minor mismatch in trim width and sill detail tolerated. Exactly 4608 pixels changed; 1568744 unchanged; 0 outside rectangles. Original sky and other geometry unchanged. Upper gables and reddish louvers are still inaccurate; visible chroma edge spill in diagnostic preview remains, not final alpha. The full-frame new Wiskitki illustration from the preceding response still lacked the lower lancets, so the pinned existing frame plus registered donor is preferable. No production BASE or geometry freeze.",
+  "repair_plan": "Keep new corrected RGB as best local source pending exact agent import. Then compare upper gables and reddish louver texture with reference; patch only the relevant registered areas, retain lower lancets, left clock, right oculus and good geometry. Verify real planting locations, portal decoration, clearance and soft matte including fence and crosses. Rebuild architecture and terrain after freeze, production composite/audit/full main readback required.",
+  "source": {
+    "candidate": "wiskitki-kosciol-20261130T2304Z-v2",
+    "sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
+    "bytes": 1924944,
+    "pr": 15,
+    "path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-b6c5a9a17f950fbb/master.png"
+  },
+  "donor": {
+    "source_file_name": "neo_gothic_church_on_a_pink_plaza.png",
+    "sha256": "2f1648d096ccce312a12ca4e3adb850867ac12d86660878bf11279d535f5611e",
+    "bytes": 1755072
+  },
+  "original": {
+    "download_name": "DriveDeck-wiskitki-kosciol-20261201T2304Z-local-recovery.png",
+    "sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e",
+    "bytes": 1687489,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "git_blob_sha": "70b8dfe5495f10c1fe8c5b20be1123f2cbabd783"
+  },
+  "metrics": {
+    "patches": [
+      {
+        "donor_box": [
+          910,
+          601,
+          950,
+          697
+        ],
+        "target_box": [
+          871,
+          477,
+          913,
+          563
+        ],
+        "median_wall_offset": [
+          -13,
+          -3,
+          14
+        ],
+        "changed_pixels": 2337,
+        "mask_polygon": [
+          [
+            9,
+            87
+          ],
+          [
+            9,
+            37
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            29,
+            18
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            33,
+            86
+          ],
+          [
+            37,
+            90
+          ],
+          [
+            37,
+            94
+          ],
+          [
+            5,
+            94
+          ],
+          [
+            5,
+            90
+          ]
+        ]
+      },
+      {
+        "donor_box": [
+          1227,
+          594,
+          1269,
+          697
+        ],
+        "target_box": [
+          1312,
+          480,
+          1354,
+          566
+        ],
+        "median_wall_offset": [
+          -14,
+          -5,
+          10
+        ],
+        "changed_pixels": 2271,
+        "mask_polygon": [
+          [
+            9,
+            91
+          ],
+          [
+            9,
+            35
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            23,
+            4
+          ],
+          [
+            30,
+            17
+          ],
+          [
+            34,
+            33
+          ],
+          [
+            34,
+            94
+          ],
+          [
+            37,
+            98
+          ],
+          [
+            37,
+            101
+          ],
+          [
+            5,
+            101
+          ],
+          [
+            5,
+            96
+          ]
+        ]
+      }
+    ],
+    "changed_pixels": 4608,
+    "unchanged_pixels": 1568744,
+    "changed_outside_patches": 0,
+    "key_pixels": 888680,
+    "replayed_pngs": 4,
+    "script_sha256": "4f8da26ece20a465ca43a3f7502db2a8d57158c2ae6260c050b8bf0394c8fc87",
+    "method": "Pillow Lanczos registered crop resize, polygon alpha blurred radius 2 source pixels, 4px border fade, median bright boundary plaster correction weighted by luminance, rounded RGB blend, output PNG compress_level=9. Diagnostic previews replace only strong chroma pixels; not production alpha.",
+    "qa_png_sha256": {
+      "before-after.png": "e6b1afaabdf5fb5c6d9b645770c7e59c14812238f48f50ba3192d779d2b718ae",
+      "day-preview.png": "899e50c199b72b526c3a5a9f008887d2b61f2231b24aa2949b0166008a5b2806",
+      "night-preview.png": "706a82503d16b3801f10a79697215508630f1f385c9d9314b9cb08e8f5e191cc"
+    }
+  },
+  "batch": "DriveDeck-20261201T2304Z-wiskitki-recovery.zip",
+  "batch_bytes": 1688262,
+  "batch_sha256": "ee531e66f92c40f6902086c4c1b9891c5b8ae5e1df39bf3917c49a1e4f179c56",
+  "manifest": {
+    "schema_version": 1,
+    "items": [
+      {
+        "handoff_id": "wiskitki-kosciol-20261201T2304Z-local-recovery",
+        "scene_id": "wiskitki-kosciol",
+        "file": "masters/DriveDeck-wiskitki-kosciol-20261201T2304Z-local-recovery.png",
+        "bytes": 1687489,
+        "sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e"
+      }
+    ]
+  },
+  "local_zip_full_byte_readback": true,
+  "local_crc_pass": true,
+  "original_png_verified": true,
+  "prior_missing_handoff_remains_cancelled": true,
+  "prior_wrong_subjects_inspected": [
+    {
+      "scene_id": "skierniewice-palac-prymasowski",
+      "source_file_name": "ratusz_w_skierniewicach_na_rynku.png",
+      "sha256": "63211d1e2069cb721f703012f02b9b24054662d22cc9c3ccda899d9b4fe4ff3a",
+      "decision": "REGENERATE_REQUIRED_WRONG_OBJECT",
+      "reason": "Town hall instead of Primate Palace. Existing correct Skierniewice redelivery remains pending; do not replace."
+    },
+    {
+      "scene_id": "gliwice-radiostacja",
+      "source_file_name": "gliwicki_rynek_z_ratuszem_na_magentowym_tle.png",
+      "sha256": "bf8bba6dd0bf40e271f2c0028c3df026786e398f0d14d26df7610b8d0d07ec51",
+      "decision": "REGENERATE_REQUIRED_WRONG_OBJECT",
+      "reason": "Market hall instead of wooden radio mast."
+    },
+    {
+      "scene_id": "zabrze-wieza-cisnien",
+      "source_file_name": "zabytkowy_kompleks_kopalni_królowa_luiza.png",
+      "sha256": "27ec420052a6569d8b1e9ddd76af378b28327c7d89538c6364d80e7c3e946e51",
+      "decision": "REGENERATE_REQUIRED_WRONG_OBJECT",
+      "reason": "Mining headframe instead of brick water tower and glazed lift."
+    }
+  ],
+  "new_generations": 0,
+  "new_done": 0,
+  "new_handoffs": 1,
+  "active_handoffs": 2,
+  "production_ready": false,
+  "production_binary_readback": false,
+  "production_export": false,
+  "base_done": 0,
+  "qa_done": 0,
+  "counts": {
+    "DONE": 66,
+    "REWORK": 42,
+    "TODO": 549,
+    "REVIEW": 1
+  },
+  "lease_released": true
+}
