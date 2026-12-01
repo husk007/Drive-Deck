@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-01",
+  "updated_on": "2026-12-01T07:02:00Z",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -34,7 +34,8 @@
   "status_counts": {
     "DONE": 4,
     "REWORK": 3,
-    "TODO": 41
+    "TODO": 40,
+    "IN_PROGRESS": 1
   },
   "scenes": [
     {
@@ -783,7 +784,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -800,7 +801,25 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
-      "queue_order": -993
+      "queue_order": -993,
+      "lease": {
+        "run_id": "wallpapers-20261201T0702Z-skierniewice-first-master",
+        "started_at": "2026-12-01T07:02:00Z",
+        "heartbeat_at": "2026-12-01T07:02:00Z",
+        "expires_at": "2026-12-01T07:55:00Z",
+        "previous_status": "TODO",
+        "source_commit": "c91a564643f6d46cb8ae6e7c1b873a66b3682f14"
+      },
+      "updated_at": "2026-12-01T07:02:00Z",
+      "attempts": 1,
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "GENERATE_NEW",
+        "previous_status": "TODO",
+        "next_action": "Generate one NEW independent original RGB 16:9 painterly-realistic master of the actual Skierniewice Primate Palace, Poland, from observed Piotr Kozurno 2012 photo and independent oblique photos. Two-storey low wide pale ochre classicist palace, white corner quoins and trim, horizontally rusticated lower storey, tall upper-storey rectangular windows, central tall round-arched window and simple balustraded balcony on brackets above dark arched entry, flanking triangular window pediments, shallow weathered green copper hipped roof, squat chimneys and tiny cupola. Right lower connecting wing and a taller square right corner pavilion with flat shallow green pyramidal roof, NOT a tall steeple, no third storey of main palace. Front slightly oblique looking towards right facade; preserve actual cobbled drive curving around the lawn, gravel forecourt and continuous believable terrain behind palace and at both edges. Bare planting beds along facade and around right pavilion, no baked trees, shrubs, flowers or shadows. Flat uniform vivid magenta sky only above terrain, no pond, fountains, lamps, flag, people, cars, glowing windows, sun or moon; generous margins. Match existing neutral architectural art, no labels. Original illustration not a pixel copy of photographs.",
+        "progress_evidence_required": true
+      }
     },
     {
       "id": "wiskitki-kosciol:DEPTH",
