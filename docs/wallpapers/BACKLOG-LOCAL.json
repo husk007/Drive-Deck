@@ -34,7 +34,8 @@
   "status_counts": {
     "DONE": 4,
     "REWORK": 3,
-    "TODO": 41
+    "IN_PROGRESS": 1,
+    "TODO": 40
   },
   "scenes": [
     {
@@ -1298,7 +1299,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -1328,14 +1329,21 @@
         "2026-12-01: Skierniewice candidate matte pilot; reference and both composites visually inspected, 6/6 deterministic replay, no BASE approval. docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json"
       ],
       "queue_order": -993,
-      "lease": null,
-      "updated_at": "2026-12-01",
-      "attempts": 2,
+      "lease": {
+        "run_id": "wallpapers-20261201T2205Z-skierniewice-redelivery",
+        "started_at": "2026-12-01T22:05:00Z",
+        "heartbeat_at": "2026-12-01T22:05:00Z",
+        "expires_at": "2026-12-01T22:55:00Z",
+        "previous_status": "TODO",
+        "source_commit": "612b23efe4bee54dd059b6e19fc548978943a076"
+      },
+      "updated_at": "2026-12-01T22:05:00Z",
+      "attempts": 3,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REGENERATE_UNDELIVERED",
-        "previous_status": "REWORK",
+        "previous_status": "TODO",
         "next_action": "No accessible useful original. First inspect the actual pinned reference and documented alternative camera; independent ImageGen master addressing the recorded prior art defects. Keep historical candidate metadata; if exact original reappears, prefer recovery. Require actual original bytes, visual inspection, verified ZIP and new unique handoff before WAITING_UPLOAD. No reuse of missing bytes or old hash.",
         "source_candidates": [
           "skierniewice-palac-prymasowski-20261201T0702Z-master-v1"
@@ -1350,7 +1358,7 @@
           "alpha_sha256": "c66dba46c248bac7ad0dd289432013f3b3e14e40c50b0bc1a4ccde9ec374bd8e",
           "progress": "Sky segmentation; thin finial preserved; strong magenta residual 11 -> 0 across two iterations; ground retained."
         },
-        "active_method": "Exact-byte recovery preflight; missing handoff cancelled",
+        "active_method": "New independent 16:9 DriveDeck RGB master, actual Skierniewice Primate Palace. View from front lawn slightly right-oblique, entire wide ochre two-storey palace, white quoins/trim, horizontally rusticated ground storey, upper tall windows with simple triangular pediments around center, central arched window and a thin dark iron balcony on white brackets, small dark arched entry below, two wall lamps off as seen in alternate entrance image, weathered green shallow hipped roof, squat chimneys and tiny finial of rear chapel just beyond main ridge, right projecting polygonal connecting wing and higher square corner pavilion with shallow green roof. Front garden drive and cobbles, continuous terrain, lawn and bare planting beds where actual conifer/shrubs belong; no seasonal foliage baked in. No water, fountain, people, cars, flag, light glow, weather, sun, moon, labels. Flat opaque uniform magenta sky only above terrain, native landscape with generous margins, neutral diffuse painterly realism, independent original, no copying photos. Verified alternate actual photographs: proszewycieczki facade right wing, eglos central entrance, bismarck-biografie frontal garden view. No image from other scene.",
         "latest_technical_fixture": {
           "id": "skierniewice-roof-matte-20261201T0800Z",
           "kind": "candidate_soft_matte_fixture",
@@ -1457,7 +1465,17 @@
           }
         ],
         "best_master_path": null,
-        "active_source": null,
+        "active_source": {
+          "source_commit": "612b23efe4bee54dd059b6e19fc548978943a076",
+          "reference_blob": "f79505e440cc0805192e53eb0f0c0a42f536b302",
+          "camera_blob": "9f3cc0fe52113b1ec357bc7159d14f125e4abe95",
+          "visual_reference_views": [
+            "https://proszewycieczki.wordpress.com/2017/09/03/skierniewice-palac-prymasowski/",
+            "https://eglos.pl/aktualnosci/item/39612-w-skierniewicach-powstana-ogrody-nauki",
+            "https://www.bismarck-biografie.de/images/Reisen-Chronik/Skierniewice.jpg"
+          ],
+          "original_missing": true
+        },
         "quality_gate": "REGENERATE_REQUIRED",
         "failure_key": "UNDELIVERED_MASTER_ORIGINAL_UNAVAILABLE",
         "resume_condition": "No accessible useful original. First inspect the actual pinned reference and documented alternative camera; independent ImageGen master addressing the recorded prior art defects. Keep historical candidate metadata; if exact original reappears, prefer recovery. Require actual original bytes, visual inspection, verified ZIP and new unique handoff before WAITING_UPLOAD. No reuse of missing bytes or old hash.",
