@@ -1138,3 +1138,8 @@ wallpapers-20261201T1602Z-zabrze-open-bays: miękka maska poprawia prześwity po
 
 ## 01.12.2026 — Gliwice: odwracalny pilot kadru
 wallpapers-20261201T1655Z-gliwice-frame: wspólna translacja +24 px wybrana roboczo spośród 0/24/36 px. Margines silnego nie-chroma 21→45 px (jawny próg), 1 533 224 zachowanych pikseli RGB i RGBA identycznych po translacji; dolny pas gruntu 24 px odcięty, widoczne stopy masztu i lampy pozostają. +36 odłożone z powodu dolnego marginesu. Kompozyty jasny/ciemny obejrzane, 7/7 plików odtworzone bajtowo identycznie. Nadal potrzebny szerszy kadr z większym gruntem, korekty kratownicy, roślinność i spill. Oryginał pozostaje najlepszym masterem, brak nowego handoffu. ACCEPT_FOR_REPAIR / REWORK / QUEUED; 62/610 podstawowych DONE, 4/48 lokalnych DONE, BASE i QA 0/53, 4/4 WAITING_UPLOAD. Raport: docs/wallpapers/audit/2026-12-01/gliwice-reversible-frame.json.
+
+
+## 2026-12-01 — zbiorcza paczka trzech oczekujących masterów
+
+- Kolejka nadal 4/4; bez nowego PR dla aktywnych handoffów. Wiskitki (naprawa wież), Gliwice, Zabrze: 3/3 oryginalne ZIP zgodne z HANDOFF, 3/3 PNG zachowane bajt w bajt i sprawdzone po ponownym odczycie. Alternatywny ZIP `DriveDeck-20261201-pending-3.zip` (5 127 761 B), bez nowych identyfikatorów. Skierniewice zachowują poprzedni osobny handoff (brak lokalnych bajtów w tym przebiegu). Brak nowej oceny artystycznej/DONE; nie zmieniono agenta ani runtime. Raport: docs/wallpapers/audit/2026-12-01/pending-three-master-batch.json.

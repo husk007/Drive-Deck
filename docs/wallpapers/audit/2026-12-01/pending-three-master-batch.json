@@ -1,0 +1,80 @@
+{
+  "id": "pending-three-master-batch-20261201T1800Z",
+  "kind": "alternative_transport_batch_of_existing_authorized_masters",
+  "source_commit": "199cc5cbc3478bb4bc9c89104ff81a446f4b99d2",
+  "decision": "VERIFIED_EXISTING_MASTER_BATCH_NO_NEW_HANDOFF",
+  "batch": "DriveDeck-20261201-pending-3.zip",
+  "batch_bytes": 5127761,
+  "batch_sha256": "0eb0629074bff8b3f63cccfd7d487ab67e34eaf182f723dc7d8d7444b186f204",
+  "manifest": {
+    "schema_version": 1,
+    "items": [
+      {
+        "handoff_id": "wiskitki-kosciol-20261201T0900Z-tower-repair",
+        "scene_id": "wiskitki-kosciol",
+        "file": "masters/DriveDeck-wiskitki-kosciol-20261201T0900Z-tower-repair.png",
+        "bytes": 1688244,
+        "sha256": "aed5f6ea330c5b3d53185e171838188468d27bbf3f60e135eefdb3b77a4a3951"
+      },
+      {
+        "handoff_id": "gliwice-radiostacja-20261201T1301Z-master",
+        "scene_id": "gliwice-radiostacja",
+        "file": "masters/DriveDeck-gliwice-radiostacja-20261201T1301Z.png",
+        "bytes": 1670070,
+        "sha256": "06ed53711bc958fb219f781c62186acd1824846486326894e39eca3c98c79e0f"
+      },
+      {
+        "handoff_id": "zabrze-wieza-cisnien-20261201T1500Z-master",
+        "scene_id": "zabrze-wieza-cisnien",
+        "file": "masters/DriveDeck-zabrze-wieza-cisnien-20261201T1500Z.png",
+        "bytes": 2071738,
+        "sha256": "c31d3e3ad7c89638da912d5a6151fb6d3b1bd57b1cde76817e77a2fac5f1cb5c"
+      }
+    ]
+  },
+  "source_batches": [
+    {
+      "batch": "DriveDeck-20261201T0900Z-wiskitki-lancets.zip",
+      "bytes": 1689098,
+      "sha256": "4edbd11808380b3318f20aca81718b52a33808d53f3458a6b1c282123f23f68e"
+    },
+    {
+      "batch": "DriveDeck-20261201T1301Z-gliwice.zip",
+      "bytes": 1478926,
+      "sha256": "cd79d107db8f7d65dcde5743f27e1fc59d98dc5858db2392fa248aa08bb076c5"
+    },
+    {
+      "batch": "DriveDeck-20261201T1500Z-zabrze.zip",
+      "bytes": 1960238,
+      "sha256": "98d4c495c732c4c0c1841647e02bc8e3afbc21f77461dd070be530f0f5f52e70"
+    }
+  ],
+  "original_total_bytes": 5430052,
+  "verification": {
+    "source_archives_sha256_matches_registry": 3,
+    "source_manifest_matches_registry": 3,
+    "original_png_decoded_and_verified": 3,
+    "original_bytes_match_new_zip_readback": 3,
+    "new_zip_crc_pass": true,
+    "manifest_entry_count": 3,
+    "extra_entries": 0,
+    "agent_parse_zip_contract_inspected": true,
+    "phone_execution_verified": false
+  },
+  "excluded": [
+    {
+      "handoff_id": "skierniewice-palac-prymasowski-20261201T0702Z-master",
+      "reason": "Original archive/native master not mounted or found in current file retrieval; retain previous WAITING_UPLOAD and separate package, no replacement."
+    }
+  ],
+  "queue": {
+    "active_before": 4,
+    "active_after": 4,
+    "max": 4,
+    "new_handoffs": 0,
+    "new_intake_pr_for_active_handoffs": 0,
+    "production_base_done": 0,
+    "new_done": 0
+  },
+  "note": "Alternative download only for still-pending existing masters. No recompression/conversion of PNG payloads, no replacement of previous batch metadata, no new visual decision, no agent/runtime/automation change. Current agent authorizes individual original bytes and basename, not enclosing ZIP hash. Use this archive instead of three prior individual downloads if not already imported. No production acceptance."
+}
