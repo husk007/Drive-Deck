@@ -578,3 +578,7 @@ Grodzisk:BASE pozostaje ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany orygi
 ## 2026-12-01 — Gliwice: pierwszy master radiostacji
 
 `gliwice-radiostacja:BASE`: rzeczywisty nowy RGB 1672×941, pełna drewniana kratownica i stopy, ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany oryginał i ZIP bez konwersji, SHA-256 i manifest zgodne; wąski górny margines, korekta skali/platform, rozdzielenie roślinności i maskowanie otworów kratownicy nadal wymagane. Nie zamrożono kamery, nie wyeksportowano warstw. Raport: docs/wallpapers/audit/2026-12-01/gliwice-first-master.json. 66/658 DONE, 0 BASE DONE, 3/4 WAITING_UPLOAD, lease zwolniony. Bez zmian runtime.
+
+
+## 01.12.2026 — Gliwice: pilot maski azurowej kratownicy
+wallpapers-20261201T1405Z-gliwice-lattice: v2 uwzglednia takze zamkniete przeswity bez rdzenia chroma. 115 osobnych obszarow klucza >=8 px poza najwiekszym, 33605 pikseli czesciowej alfy, 17027 pikseli usuwanych przez twardy klucz zachowuje niezerowa alfe. Silna magenta wg progu 40: 7526 -> 0; pozostaja subtelne czerwone/zielone krawedzie i niepewne polprzezroczyste fragmenty. Dwa kompozyty i porownanie obejrzane, 6/6 plikow identycznych w replay. Bez zmiany oryginalu, geometrii, runtime, nowych DONE ani handoffow; 3/4 nadal oczekuja. Status REWORK/QUEUED, lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/gliwice-lattice-matte.json.

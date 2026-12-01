@@ -1,0 +1,82 @@
+{
+  "run_id": "wallpapers-20261201T1405Z-gliwice-lattice",
+  "source_task": "gliwice-radiostacja:BASE",
+  "source_candidate": "gliwice-radiostacja-20261201T1301Z-master-v1",
+  "source_commit": "c515f854e99a52015f1a527913654c776f8f03f7",
+  "lease_commit": "4747bb15a6a2294e349af939599501ce2eff08cf",
+  "report": "docs/wallpapers/audit/2026-12-01/gliwice-lattice-matte.json",
+  "script_path": "scripts/wallpapers/pilot_gliwice_lattice_v2.py",
+  "script_sha256": "d01a72731a1bd337fc4f869fb77578ed557d883512f00af7ad932475031eefa5",
+  "script_git_blob": "3f8df6e53dd604202cd578fb5a640b66de86e5d0",
+  "source_sha256": "06ed53711bc958fb219f781c62186acd1824846486326894e39eca3c98c79e0f",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "IMPROVED_LOCAL_LATTICE_MATTE_FIXTURE_ONLY",
+  "metrics": {
+    "source_sha256": "06ed53711bc958fb219f781c62186acd1824846486326894e39eca3c98c79e0f",
+    "source_bytes": 1670070,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "key_rgb": [
+      251,
+      3,
+      251
+    ],
+    "sky_core_pixels": 1278071,
+    "separate_core_components_ge8_excluding_largest": 115,
+    "transparent_pixels": 1278071,
+    "partial_alpha_pixels": 33605,
+    "hard_key_removed_but_soft_nonzero": 17027,
+    "protected_pixels_unchanged": 261676,
+    "bottom_61_rows_opaque_unchanged": true,
+    "strong_magenta_visible": 0,
+    "production_ready": false,
+    "files": {
+      "alpha-pilot.png": {
+        "bytes": 61945,
+        "sha256": "da685e57b94c254b49f630b53e2f5db621f52f302d30a1a24d5a26cd126bea93"
+      },
+      "comparison.png": {
+        "bytes": 328206,
+        "sha256": "2da13a97aaa34c7ac20a343d5c2cc05656e80397809f3472328cc38a1388c2fc"
+      },
+      "day-composite.png": {
+        "bytes": 630362,
+        "sha256": "e655c6c8e5050feebabf8040af1e2070d2b78f602a2c9ac09986b5fe0230bb18"
+      },
+      "foreground-pilot.png": {
+        "bytes": 758905,
+        "sha256": "a0c3dca70af6edf057361e090178257468a2185ad1dac58eb9710ca261125f11"
+      },
+      "night-composite.png": {
+        "bytes": 621313,
+        "sha256": "7e794da60b074f2552e378670f571df45723ffdab80e6a6cdf7bf46a2d314e66"
+      }
+    }
+  },
+  "first_iteration_strong_magenta_visible": 7526,
+  "local_replay_byte_identical": 6,
+  "source_zip_exact": true,
+  "visual_decision": "Actual master opened and matched ZIP bytes and registered SHA-256. Compared with official park and independent lawn photographs: recognizable tapered wooden lattice; still stylized braces, wider mast, close summit and baked greenery. First distance-to-core method left conspicuous magenta in small closed bays (7526 visible strong-magenta pixels after its despill); second method considers contaminated pixels even without a pure chroma core. Actual detail comparison and full light/dark composites inspected: apertures substantially clearer, fine platform edges and brace detail retained better than hard key; residual pink/green thin edges and some uncertain translucent patches still visible, especially upper structure and vegetation. Threshold zero is not proof of perfect alpha. Original RGB best master unchanged; second matte is a local technical fixture only. No layer or BASE production acceptance.",
+  "next_action": "Reframe/outpaint summit clearance; refine timber/platform proportions, then rerun matte with new source hash, address residual edge spill, separate trees and neutral terrain/architecture. Require actual occlusion tests and full binary readback.",
+  "production_ready": false,
+  "remote_binary_readback": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 3,
+  "lease_released": true,
+  "reference_views": [
+    "https://commons.wikimedia.org/wiki/File:Gliwice_Radiostacja_DSC_9386.jpg",
+    "https://kultura.gliwice.eu/wizytowka/ciekawe-miejsca-zabytki-muzea/radiostacja",
+    "https://www.slazag.pl/top-10-obiektow-industriady-najciekawsze-na-szlaku-zabytkow-techniki"
+  ],
+  "intake_check": "Latest search result PR #17; three WAITING_UPLOAD unchanged; no new receipt found. Hiellego remains HOLD pending isolated source edit. No new generation in concrete pilot.",
+  "limitations": [
+    "Full remote binary readback and production audit not performed.",
+    "Local diagnostics use flat day/night sky colors, not finished sky assets or nighttime relighting.",
+    "No production layer export, no geometry change, no new transfer package.",
+    "Lease revision BACKLOG exceeded connector 1 MiB read cap due to pretty formatting; reconstructed result from verified unchanged parent under exact expected HEAD, serialized compact without dropping records."
+  ]
+}
