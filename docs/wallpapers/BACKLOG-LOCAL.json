@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-01T09:00:00Z",
+  "updated_on": "2026-12-01",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -33,7 +33,8 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 4,
+    "IN_PROGRESS": 1,
+    "REWORK": 3,
     "TODO": 40
   },
   "scenes": [
@@ -355,7 +356,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -374,15 +375,22 @@
         "2026-12-01: PR #15 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained."
       ],
       "queue_order": -996,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261201T1000Z-wiskitki-upper-stage-pilot",
+        "started_at": "2026-12-01T10:00:00Z",
+        "heartbeat_at": "2026-12-01T10:00:00Z",
+        "expires_at": "2026-12-01T10:55:00Z",
+        "previous_status": "REWORK",
+        "source_commit": "51442e09d725b6faa36b56d92d0a419a94d21461"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Keep corrected lancet candidate as best RGB source; await exact original-byte agent import and inspect receipt. Upper tower stages/gables still inaccurate (real pointed gables and reddish louvers), correct locally with registered art donor, retain left clock/right oculus, belfry and central lancets. Entrance decoration, documented planting sites, camera clearance and residual edge spill still need correction. Rebuild matte and terrain/architecture separation on corrected geometry; no BASE DONE until full QA/readback.",
         "progress_evidence_required": true,
-        "active_method": "Targeted art repair of the upper tower gables and lower lancet openings using verified existing RGB master; retain good geometry, inspect before/after, do not replace original unless improvement confirmed.",
+        "active_method": "Local pilot: reuse existing verified donor, register only upper tower face gable/louver, preserve crenellated parapets and all other original pixels; no new generation or handoff while existing transfer pending.",
         "best_version": "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "accepted_for_repair": true,
@@ -590,7 +598,7 @@
           "outcome": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION"
         }
       ],
-      "updated_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T10:00:00Z",
       "attempts": 2
     },
     {
