@@ -1,0 +1,207 @@
+{
+  "id": "zabrze-roof-registration-20261201T1902Z",
+  "run_id": "wallpapers-20261201T1902Z-zabrze-roof-registration",
+  "source_task": "zabrze-wieza-cisnien:BASE",
+  "source_candidate": "zabrze-wieza-cisnien-20261201T1500Z-master-v1",
+  "input_head": "6ba65ec7d9b32d20e9b1eaadfc8ac58da8645df4",
+  "lease_commit": "0fe84ccc575b4585be4fa7b8601f6a7acbee7c5a",
+  "report": "docs/wallpapers/audit/2026-12-01/zabrze-roof-registration-trial.json",
+  "script_path": "scripts/wallpapers/pilot_zabrze_roof_registration.py",
+  "script_sha256": "83db31d3f7a7f8c78262dcab097f625cc457ffda2d7e5ae19c62c9e08b8958c3",
+  "script_git_blob": "2b124f92ba8ec3ac551b99953337affefb3ed747",
+  "source_sha256": "c31d3e3ad7c89638da912d5a6151fb6d3b1bd57b1cde76817e77a2fac5f1cb5c",
+  "source_bytes": 2071738,
+  "source_verified_against_zip": true,
+  "source_zip": "DriveDeck-20261201T1500Z-zabrze.zip",
+  "source_handoff": "zabrze-wieza-cisnien-20261201T1500Z-master",
+  "reference_blob": "82fea5592362d63a2bbdd5909347e8f136a759de",
+  "camera_blob": "d56bc95d099fb74bb70e7f00c94e5a9963d46cda",
+  "reference_views": [
+    "https://sztuka-architektury.pl/article/16128/wieza-cisnien-w-zabrzu-zmodernizowana",
+    "https://procural-group.com/pl/blog/wieza-cisnien-w-zabrzu/",
+    "https://www.zabytkitechniki.pl/culturalheritage/1019547/wieza-cisnien-w-zabrzu-carboneum"
+  ],
+  "decision": "REJECT_BOTH_LOCAL_WARP_TRIALS_RETAIN_BEST_MASTER",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "failure_key": "ZABRZE_ROW_WARP_CURVES_PLANAR_FACETS_AND_WINDOWS",
+  "visual_decision": "Observed current RGB, street-level and aerial photos, enlarged original/A/B bright comparison, full B bright and dark composites. Real roof has straight inclined facets and a compact cupola. Both local warps narrow the upper band and preserve pier, lower ground and lift geometry; however, they bend formerly straight window edges, vertical seams and roof cornice, introducing a curved bell-like profile not supported by photographs. B has monotonically increasing measured width over rows 145-319 but is visually worse; A still distorts windows. Faint residual chroma edges visible on dark diagnostic composition. Numeric silhouette change is not visual progress. Reject both new variants, do not transfer, retain original RGB as best master. These are deterministic local resampling trials, not new ImageGen generations.",
+  "resume_condition": "Require isolated targeted art reconstruction of the straight inclined polygonal roof facets and compact cupola using the pinned original and observed photographs, with straight window geometry and a preserved lower eave/brick pier join; alternatively piecewise planar homographies with independently validated straight seams and perspective. Do not retry row-wise nonlinear scaling or repeat unchanged matte. Keep original handoff; no new generation until eligible and a handoff slot is confirmed.",
+  "metrics": {
+    "dimensions": [
+      1672,
+      941
+    ],
+    "roi_xyxy": [
+      340,
+      112,
+      920,
+      320
+    ],
+    "center_x": 628,
+    "anchors_y": [
+      112,
+      130,
+      145,
+      160,
+      175,
+      190,
+      205,
+      220,
+      235,
+      245,
+      260,
+      280,
+      300,
+      319
+    ],
+    "strong_scales": [
+      1,
+      0.98,
+      0.94,
+      0.91,
+      0.86,
+      0.81,
+      0.79,
+      0.8,
+      0.82,
+      0.84,
+      0.88,
+      0.93,
+      0.98,
+      1
+    ],
+    "width_rows": [
+      145,
+      175,
+      190,
+      205,
+      220,
+      235,
+      245,
+      260,
+      280,
+      300,
+      319
+    ],
+    "widths_original": [
+      305,
+      393,
+      457,
+      476,
+      498,
+      518,
+      529,
+      507,
+      505,
+      505,
+      505
+    ],
+    "variants": {
+      "A": {
+        "widths": [
+          294,
+          357,
+          400,
+          412,
+          433,
+          458,
+          475,
+          467,
+          481,
+          499,
+          505
+        ],
+        "changed_pixels": 83188,
+        "unchanged_pixels": 1490164,
+        "outside_roi_changed": 0,
+        "cupola_and_lower_structure_unchanged": true,
+        "decision": "REJECTED_LOCAL_TRIAL"
+      },
+      "B": {
+        "widths": [
+          287,
+          338,
+          370,
+          376,
+          398,
+          425,
+          445,
+          446,
+          469,
+          495,
+          505
+        ],
+        "changed_pixels": 84617,
+        "unchanged_pixels": 1488735,
+        "outside_roi_changed": 0,
+        "cupola_and_lower_structure_unchanged": true,
+        "decision": "REJECTED_LOCAL_TRIAL"
+      }
+    },
+    "files": {
+      "candidate-A.png": {
+        "bytes": 1828901,
+        "sha256": "4db6daf5866e2e5e9b442a7cee648d80b9fc82a29af135ead092ba2ca8227513"
+      },
+      "candidate-B.png": {
+        "bytes": 1830671,
+        "sha256": "40366c517d3dd66ff3ab8e3953510db3bb24fdece650e10603c510237b67bf30"
+      },
+      "comparison.png": {
+        "bytes": 452270,
+        "sha256": "cf7b554a7c4b9f4adbf606fb2173b3b997211bec7632f26a35e72e4a2f6685b6"
+      },
+      "day-A.png": {
+        "bytes": 1299309,
+        "sha256": "a1d93e384b8ccedc8a5cc46f74a62a75facdfb8a657e6b1fb67dc989371b01ee"
+      },
+      "day-B.png": {
+        "bytes": 1298919,
+        "sha256": "ecf83d4009f65432f10bd6eba795a80a63c7844eec9f5f075d1fb57cdee0a8d0"
+      },
+      "night-A.png": {
+        "bytes": 1297318,
+        "sha256": "c721f57ce29aaa35b6d620ffa9853d21f92acca398a8cdc350727630370cb6fb"
+      },
+      "night-B.png": {
+        "bytes": 1296935,
+        "sha256": "388a3db0610d7a2c1800274983cba40fbbe1dcad71381f9b976a8167c319988f"
+      }
+    },
+    "local_replay_byte_identical": "8/8",
+    "png_decode": "7/7",
+    "metrics_json_sha256": "52e473d047641b0d4c47479190d7d8fb2ea97580445dc4fc9d1a8f396b50961e"
+  },
+  "best_master_unchanged": true,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": [
+    {
+      "id": "skierniewice-palac-prymasowski-20261201T0702Z-master",
+      "state": "WAITING_UPLOAD"
+    },
+    {
+      "id": "wiskitki-kosciol-20261201T0900Z-tower-repair",
+      "state": "WAITING_UPLOAD"
+    },
+    {
+      "id": "gliwice-radiostacja-20261201T1301Z-master",
+      "state": "WAITING_UPLOAD"
+    },
+    {
+      "id": "zabrze-wieza-cisnien-20261201T1500Z-master",
+      "state": "WAITING_UPLOAD"
+    }
+  ],
+  "new_done": 0,
+  "base_done": 0,
+  "qa_done": 0,
+  "production_ready": false,
+  "camera_frozen": false,
+  "full_remote_binary_readback": false,
+  "production_audit_executed": false,
+  "hiellego": "Existing PR 7 receipt reopened; still candidate-only and prior HOLD conditions unchanged. Original bytes absent in current container; no repeat of prior context-routing failure.",
+  "pr_check": "Searched all 17 PRs including closed; no body matches any of four active handoff SHA-256 prefixes, no new intake in search results. Existing earlier intake PRs not duplicated.",
+  "local_binary_transport": "Local Zabrze, Gliwice and Wiskitki zip bytes read back and matched manifests; Skierniewice original not mounted in current session. api.github.com and raw.githubusercontent.com DNS lookup failed; no direct remote binary readback.",
+  "lease_released": true
+}

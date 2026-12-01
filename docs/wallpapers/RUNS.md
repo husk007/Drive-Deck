@@ -1143,3 +1143,7 @@ wallpapers-20261201T1655Z-gliwice-frame: wspólna translacja +24 px wybrana robo
 ## 2026-12-01 — zbiorcza paczka trzech oczekujących masterów
 
 - Kolejka nadal 4/4; bez nowego PR dla aktywnych handoffów. Wiskitki (naprawa wież), Gliwice, Zabrze: 3/3 oryginalne ZIP zgodne z HANDOFF, 3/3 PNG zachowane bajt w bajt i sprawdzone po ponownym odczycie. Alternatywny ZIP `DriveDeck-20261201-pending-3.zip` (5 127 761 B), bez nowych identyfikatorów. Skierniewice zachowują poprzedni osobny handoff (brak lokalnych bajtów w tym przebiegu). Brak nowej oceny artystycznej/DONE; nie zmieniono agenta ani runtime. Raport: docs/wallpapers/audit/2026-12-01/pending-three-master-batch.json.
+
+
+## 01.12.2026 — Zabrze: odrzucone dwie próby lokalnej rejestracji dachu
+Dwa deterministyczne warianty zwężenia dachu (A/B), bez nowego ImageGen i bez nowych handoffów. Oba zachowują piksele poza ROI, lecz wyginają proste krawędzie okien i płaszczyzn dachu; odrzucone po oględzinach. Najlepszy oryginał RGB i WAITING_UPLOAD bez zmian. REWORK / HOLD dla tej metody; wznowienie po celowanej rekonstrukcji prostych połaci lub rejestracji płaszczyzn. 62/610 DONE, 4/48 lokalne, 0 BASE DONE, 0 pełnych QA, kolejka 4/4. [Raport](audit/2026-12-01/zabrze-roof-registration-trial.json).

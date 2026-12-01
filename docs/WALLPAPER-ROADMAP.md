@@ -752,3 +752,7 @@ wallpapers-20261201T1602Z-zabrze-open-bays: miękka maska poprawia prześwity po
 
 ## 01.12.2026 — Gliwice: odwracalny pilot kadru
 wallpapers-20261201T1655Z-gliwice-frame: wspólna translacja +24 px wybrana roboczo spośród 0/24/36 px. Margines silnego nie-chroma 21→45 px (jawny próg), 1 533 224 zachowanych pikseli RGB i RGBA identycznych po translacji; dolny pas gruntu 24 px odcięty, widoczne stopy masztu i lampy pozostają. +36 odłożone z powodu dolnego marginesu. Kompozyty jasny/ciemny obejrzane, 7/7 plików odtworzone bajtowo identycznie. Nadal potrzebny szerszy kadr z większym gruntem, korekty kratownicy, roślinność i spill. Oryginał pozostaje najlepszym masterem, brak nowego handoffu. ACCEPT_FOR_REPAIR / REWORK / QUEUED; 62/610 podstawowych DONE, 4/48 lokalnych DONE, BASE i QA 0/53, 4/4 WAITING_UPLOAD. Raport: docs/wallpapers/audit/2026-12-01/gliwice-reversible-frame.json.
+
+
+## 01.12.2026 — Zabrze: odrzucone dwie próby lokalnej rejestracji dachu
+Dwa deterministyczne warianty zwężenia dachu (A/B), bez nowego ImageGen i bez nowych handoffów. Oba zachowują piksele poza ROI, lecz wyginają proste krawędzie okien i płaszczyzn dachu; odrzucone po oględzinach. Najlepszy oryginał RGB i WAITING_UPLOAD bez zmian. REWORK / HOLD dla tej metody; wznowienie po celowanej rekonstrukcji prostych połaci lub rejestracji płaszczyzn. 62/610 DONE, 4/48 lokalne, 0 BASE DONE, 0 pełnych QA, kolejka 4/4. [Raport](wallpapers/audit/2026-12-01/zabrze-roof-registration-trial.json).
