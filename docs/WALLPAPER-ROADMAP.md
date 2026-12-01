@@ -692,3 +692,8 @@ Mszczonow:BASE REWORK / QUEUED. Oryginał zgodny z ZIP i HANDOFF (1641827 B; SHA
 ## 2026-12-01 — Grodzisk Mazowiecki: pierwszy master
 
 Grodzisk:BASE REWORK / QUEUED; 1 niezależny RGB PNG 1672×941, ACCEPT_FOR_REPAIR, 1900511 B, SHA-256 7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263. Obejrzano faktyczny wynik i alternatywne fotografie. Do korekty: prostokątne żaluzje wieży, proporcje hełmu, malowidło kruchty, krzyż na szczycie, margines 10 px, wydzielenie żywopłotu i miejsca nasadzeń; kadr niezamrożony. ZIP DriveDeck-20261201T0357Z-grodzisk.zip (1764869 B) i manifest przeszły pełny lokalny odczyt, oryginał zachowany. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 0/53 BASE/QA, 4/4 aktywne handoffy; lease zwolniony. Brak nowych produkcyjnych warstw; agent i harmonogram bez zmian. Raport: docs/wallpapers/audit/2026-12-01/grodzisk-first-master.json.
+
+
+## 2026-12-01 — cztery przyjęcia lokalne (PR #14–17)
+
+Weryfikacja czterech rzeczywistych intake PR: Bielsko-Biała, Wiskitki, Mszczonów, Grodzisk Mazowiecki. Lokalny odczyt 4/4 ZIP, pełne SHA-256 i Git blob SHA-1 zgodne z receipt oraz obydwoma rewizjami PR; REF/camera bez zmian. Łącznie 7720348 B. Termux zgłosił pełny readback; niezależny odczyt pełnego PNG z chmury nadal niedostępny. Ponownie obejrzano rzeczywiste lokalne oryginały, bez zmiany wcześniejszej decyzji ACCEPT_FOR_REPAIR. HANDOFF REVIEWED 4/4, kolejka 0/4, wszystkie BASE REWORK/QUEUED z dotychczasowymi planami; 62/610 + 4/48 DONE, brak nowego DONE, generacji lub pełnego QA. PR pozostają draft, nie scalono runtime, nie zmieniono agenta ani harmonogramu. Raport: docs/wallpapers/audit/2026-12-01/intake-bielsko-wiskitki-mszczonow-grodzisk.json.
