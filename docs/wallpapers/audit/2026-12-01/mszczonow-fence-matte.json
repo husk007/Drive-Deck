@@ -1,0 +1,123 @@
+{
+  "id": "mszczonow-fence-matte-20261201T1104Z",
+  "kind": "candidate_local_fence_isolation_fixture",
+  "source_task": "mszczonow-kosciol:BASE",
+  "source_candidate": "mszczonow-kosciol-20261201T0055Z-master-v1",
+  "run_id": "wallpapers-20261201T1104Z-mszczonow-fence-matte",
+  "source_commit": "97a68185b7fd746853a587a3891ebb37501c2fb7",
+  "lease_commit": "f20bd02ad7d873f5aec23fd6c0185b26ee982140",
+  "report": "docs/wallpapers/audit/2026-12-01/mszczonow-fence-matte.json",
+  "script_path": "scripts/wallpapers/pilot_mszczonow_fence_matte.py",
+  "script_sha256": "40fe1e7c42cf6bde52342807972089690b120aa0c02066f645373a698c801a31",
+  "script_git_blob": "d6801cd18b6b8863ce997168a0cafc038dddedd3",
+  "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+  "decision": "IMPROVED_LOCAL_FENCE_MATTE_FIXTURE_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "local_replay_byte_identical": 7,
+  "local_png_decode_pass": 6,
+  "source_zip": "DriveDeck-20261201T0055Z-mszczonow.zip",
+  "source_matches_zip": true,
+  "first_iteration": {
+    "roi_partial_alpha_pixels": 15748,
+    "strong_magenta_visible_inside_roi": 1288,
+    "partial_key_reconstruction_mae": 0.5189018845558167
+  },
+  "metrics": {
+    "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+    "source_bytes": 1641827,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "key_rgb": [
+      252,
+      4,
+      251
+    ],
+    "bays_xyxy": [
+      [
+        180,
+        766,
+        489,
+        862
+      ],
+      [
+        1195,
+        766,
+        1532,
+        862
+      ]
+    ],
+    "roi_pixels": 62016,
+    "roi_transparent_pixels": 33506,
+    "roi_partial_alpha_pixels": 15665,
+    "roi_opaque_pixels": 12845,
+    "hard_removed_soft_partial": 7762,
+    "hard_retained_soft_partial": 7903,
+    "outside_roi_pixels_unchanged": 1511336,
+    "outside_roi_rgb_changes": 0,
+    "partial_key_reconstruction_mae": 1.1914459466934204,
+    "partial_key_reconstruction_max": 158,
+    "strong_magenta_visible_inside_roi": 0,
+    "residual_despill_pixels": 1409,
+    "ground_reconstruction_complete": false,
+    "production_ready": false,
+    "outputs": {
+      "comparison.png": {
+        "bytes": 413273,
+        "sha256": "d8850b990a9619c19aa3759e7f3cbf5d6b91e1d7efcf3e349fade6127c77ef87"
+      },
+      "dark-test.png": {
+        "bytes": 1344824,
+        "sha256": "6d44875ec2e5e892d5aef1714142a14bacf1fcf2e8c6e32720e6167bf74e4f5a"
+      },
+      "fence-bays-alpha.png": {
+        "bytes": 22565,
+        "sha256": "ccda3174e371fec0e817c65432287e279bf36935218c8dea028f2d874bcbdf59"
+      },
+      "fence-bays-rgba.png": {
+        "bytes": 91395,
+        "sha256": "9efce0903ef5340c26321e42ed1587101b15488ff25cfdafa97f7430b5c1bf0c"
+      },
+      "light-test.png": {
+        "bytes": 1349312,
+        "sha256": "9e7e3d022481b34def02a1519b39575c9904eddf4303bf1b7ba108126490c8bc"
+      },
+      "texture-test.png": {
+        "bytes": 1353430,
+        "sha256": "3eaa9f8f1420b940966a21061601ed8cfe2439bd9ca8f1aa57279010d798e98d"
+      }
+    }
+  },
+  "real_alpha": {
+    "min": 0,
+    "max": 255,
+    "matching_separate_mask": true,
+    "outside_roi_alpha_nonzero": 0,
+    "transparent_rgb_zero": true
+  },
+  "reference_views": [
+    "https://polaneis.pl/miejsca/kosciol-sw-jana-chrzciciela-w-stylu-toskanskim-mszczonow-woj-mazowieckie-krotka-historia-miasta",
+    "https://www.whitemad.pl/ale-zmiana-z-kamiennej-posadzki-kosciola-w-mszczonowie-usunieto-wtorne-plytki/"
+  ],
+  "visual_decision": "Inspected source and actual frontal/side photographs, both hard and soft matte enlarged before/after panels, bright and dark diagnostic backgrounds and a crop of the test with source pavement texture. Compared to hard key, v2 restores partially visible continuity of thin fence bars and rear scrollwork; second iteration reduces strong magenta bias inside the exact two ROIs from 1288 to 0 under q>65. Some green/gray fringe and uncertain rear ironwork remain; higher reconstruction error in V2 is a tradeoff of despill and expanded classification, not a proof of accurate alpha. Magenta outside ROIs is deliberately retained; the flat/pavement diagnostic test is not the true churchyard or final sky. Ground remains unreconstructed; the original master and geometry are unchanged. No final alpha, vegetation anchors, depth or production QA accepted.",
+  "next_action": "Perform localized artistic reconstruction of the continuous churchyard behind the two fence bays using the pinned original and observed real reference/planting sites, with the ground-exclusion fixture and v2 fence alpha as separate inputs. Keep the ironwork and all source geometry outside the affected area; re-evaluate the residual green fringe and rear fence against the actual reconstructed terrain, not another flat test plate. No repeat of this matte-only experiment without changed art or evidence. The horizon is not frozen, no root anchors accepted, and BASE remains REWORK. Then repair grouped facade windows, corner finials and margin.",
+  "production_ready": false,
+  "remote_binary_readback": false,
+  "full_audit_executed": false,
+  "artistic_ground_restored": false,
+  "camera_frozen": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 2,
+  "base_done": 0,
+  "qa_done": 0,
+  "lease_released": true,
+  "counts": {
+    "DONE": 66,
+    "REWORK": 42,
+    "TODO": 549,
+    "REVIEW": 1
+  }
+}

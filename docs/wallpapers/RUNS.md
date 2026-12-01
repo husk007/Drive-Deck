@@ -1107,3 +1107,8 @@ Wiskitki:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pełny wynik ImageGen odr
 ## 2026-12-01 — Wiskitki: lokalny pilot górnych żaluzji wież
 
 Wiskitki:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Na zweryfikowanej poprawionej wersji lancetów przeniesiono dwie czerwonobrązowe faktury żaluzji z istniejącego donora. 1 183 piksele zmienione, 1 572 169 bez zmian, zero zmian poza obszarami naprawy. 4/4 PNG identyczne po powtórzeniu; obejrzano referencje oraz kompozyty z jasnym i ciemnym tłem. Geometria górnych szczytów nadal do poprawy. Nowa wersja jest lokalnym pilotem, poprzedni handoff nadal WAITING_UPLOAD, bez duplikatu. 66/658 DONE, 0 nowych DONE/generacji, 2/4 aktywne przekazania. Raport: docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json.
+
+
+## 2026-12-01 — Mszczonów: izolacja żelaznego ogrodzenia przed rekonstrukcją gruntu
+
+Mszczonów:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany oryginał PNG/ZIP; dwa lokalne wycinki ogrodzenia w natywnej rejestracji. Dwie iteracje: silny spill magenta wewnątrz ROI 1288 → 0 (próg q>65), 15 665 pikseli częściowej alfy, 7 762 odzyskane względem twardego klucza, 1 511 336 pikseli poza ROI bez zmian. 6/6 PNG odczytane, 7/7 plików identycznych po powtórzeniu. Kompozyty z jasnym/ciemnym tłem obejrzane; drobne zielone obwódki i niepewne tylne ogrodzenie nadal wymagają korekty na rzeczywistym gruncie. Nie odtworzono gruntu, nie zamrożono kamery, nie zaliczono BASE. Następna czynność: miejscowa rekonstrukcja artystyczna gruntu z wykorzystaniem maski wykluczającej niebo i osobnej alfy ogrodzenia; bez powtórzenia tego samego testu. 66/658 DONE, 0 nowych DONE/generacji, 2/4 aktywne handoffy; lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/mszczonow-fence-matte.json.
