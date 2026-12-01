@@ -1088,3 +1088,7 @@ Weryfikacja czterech rzeczywistych intake PR: Bielsko-Biała, Wiskitki, Mszczon�
 ## 2026-12-01 — Grodzisk Mazowiecki: soft matte pilotaż
 
 Grodzisk:BASE pozostaje REWORK / QUEUED, ACCEPT_FOR_REPAIR. Oryginał ZIP 1 900 511 B zgodny z SHA-256 intake #17. Obejrzano źródło, zdjęcia oraz kompozyty. V2 zachowuje 685 974 chronione piksele; 879 691 pikseli przezroczystych, 7 619 częściowo; nadmiar zieleni w częściowo przezroczystych pikselach metalu 1846 → 0, bez zmiany alfy. 6/6 plików identycznych w ponownym wykonaniu. Pozostały korekty artystyczne, kadru, zieleni i finalny eksport. 66/658 DONE, 0 nowych DONE, 0 nowych generacji, 0 aktywnych handoffów, lease zwolniony. Skrypt i raport, bez promocji runtime: docs/wallpapers/audit/2026-12-01/grodzisk-metal-matte.json.
+
+
+## 01.12.2026 — Skierniewice: pierwszy master RGB
+Skierniewice-palac-prymasowski:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Obejrzano źródłowe i dodatkowe fotografie oraz wynik ImageGen. Oryginał 1672×941 RGB, 2 406 915 B, SHA-256 07c29ef1ccf4a730649094c9c14450d23858d5ba40ae0a7617ee40d2f7baa704. ZIP DriveDeck-20261201T0702Z-skierniewice.zip z manifestem, pełny lokalny odczyt zgodny. Dalsza korekta łącznika i pawilonu, detali dachu/balkonu, nasadzeń i marginesów; kamera niezablokowana. 1/4 aktywnych przekazań, lease zwolniony; 62/610 + 4/48 DONE, 0 BASE DONE, 0 QA scen. Nie zmieniono runtime/agenta. Raport: docs/wallpapers/audit/2026-12-01/skierniewice-first-master.json.
