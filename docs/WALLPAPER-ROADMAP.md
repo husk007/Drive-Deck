@@ -744,3 +744,7 @@ wallpapers-20261201T1405Z-gliwice-lattice: v2 uwzglednia takze zamkniete przeswi
 
 ## 2026-12-01 — Zabrze: pierwszy master wieży ciśnień
 `zabrze-wieza-cisnien:BASE` — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Nowy oryginalny RGB PNG 1672×941, ZIP z manifestem i pełnym odczytem bez konwersji. Charakterystyczna ceglana wieża z otwartymi prześwitami i przeszkloną windą rozpoznawalna; do miejscowej korekty dach, wysokość windy i górny łącznik, dolne kondygnacje, margines oraz nasadzenia. Kamera niezamrożona, brak finalnej alfy i odbioru BASE. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 4/4 WAITING_UPLOAD, lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/zabrze-first-master.json. Bez zmian runtime.
+
+
+## 01.12.2026 — Zabrze: pilot maski prześwitów
+wallpapers-20261201T1602Z-zabrze-open-bays: miękka maska poprawia prześwity podpór i stalowej balustrady względem twardego klucza. 14 odrębnych komponentów rdzenia chroma >=8 px poza największym, 17 706 pikseli częściowej alfy, 10 592 pikseli usuwanych twardym kluczem zachowuje niezerową alfę. Silna magenta 5280 → 0 wg zdefiniowanego progu; 181 478 chronionych pikseli bez zmian. Dwa kompozyty obejrzane, subtelne przebarwienia nadal możliwe; 5 PNG i metrics odtworzone bajtowo identycznie. Master RGB zachowany; ACCEPT_FOR_REPAIR / REWORK / QUEUED. Następna praca: miejscowa korekta dachu, windy, górnego łącznika i cokołu, nie kolejne maskowanie tej samej wersji. Brak nowych transferów (4/4 WAITING_UPLOAD), generacji i DONE. Raport: docs/wallpapers/audit/2026-12-01/zabrze-open-bays-matte.json.
