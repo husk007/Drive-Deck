@@ -33,7 +33,8 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 4,
+    "IN_PROGRESS": 1,
+    "REWORK": 3,
     "TODO": 40
   },
   "scenes": [
@@ -355,7 +356,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -375,15 +376,22 @@
         "Upper louver local pilot: 1,183 changed pixels, 0 outside aperture boxes; old active transfer unchanged. docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json"
       ],
       "queue_order": -996,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261201T2304Z-wiskitki-recovery",
+        "started_at": "2026-12-01T23:04:02Z",
+        "heartbeat_at": "2026-12-01T23:04:02Z",
+        "expires_at": "2026-12-01T23:55:00Z",
+        "previous_status": "REWORK",
+        "source_commit": "171723447d9cde2556cefd30eb4bc20e2fb0f4bf"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Recover exact later corrected master only if original bytes become accessible. Otherwise use the verified previous Wiskitki RGB from PR #15 / original ZIP and a newly isolated registered local window/gable/louver art donor; preserve all other pixels. No duplicate upload of the already imported v2. Produce only a new verified improved ZIP and new handoff ID.",
         "progress_evidence_required": true,
-        "active_method": "Exact-byte recovery preflight; missing handoff cancelled",
+        "active_method": "Recover SHA-256 verified Wiskitki v2 RGB from prior intake #15 and registered lower lancet crops from available original earlier v1 donor (different from missing donor), match plaster and feather edges; exact pixel preservation elsewhere, inspect enlarged and chroma composites. Actual front photo inspected; no full regeneration.",
         "best_version": "wiskitki-kosciol-20261130T2304Z-v2",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "accepted_for_repair": true,
@@ -752,8 +760,8 @@
           "report": "docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json"
         }
       ],
-      "updated_at": "2026-12-01",
-      "attempts": 3,
+      "updated_at": "2026-12-01T23:04:02Z",
+      "attempts": 4,
       "failure_key": "MISSING_IMPROVED_HANDOFF_FALLBACK_AVAILABLE",
       "resume_condition": "Recover exact later corrected master only if original bytes become accessible. Otherwise use the verified previous Wiskitki RGB from PR #15 / original ZIP and a newly isolated registered local window/gable/louver art donor; preserve all other pixels. No duplicate upload of the already imported v2. Produce only a new verified improved ZIP and new handoff ID."
     },
