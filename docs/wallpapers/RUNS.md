@@ -1097,3 +1097,8 @@ Skierniewice-palac-prymasowski:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Obe
 ## 2026-12-01 — Skierniewice: pilotaż maski dachu
 
 Skierniewice:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany oryginał ZIP 2 406 915 B. Obejrzano źródło, fotografie, kompozyty i detale. Miękka alfa zachowuje iglicę; 636 751 pikseli przezroczystych, 4 020 częściowo, 932 549 chronionych bez zmian, grunt zachowany. Dwie iteracje: silny spill magenta 11 → 0 (próg q>80), drobne obwódki nadal widoczne. 6/6 plików identycznych po powtórzeniu. Potrzebna korekta łącznika, pawilonu, metalowej balustrady, lamp, nasadzeń i kamery. 66/658 DONE, 0 nowych DONE/generacji, 1/4 handoffów (Skierniewice oczekuje), lease zwolniony. Skrypt i raport, bez promocji runtime: docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json.
+
+
+## 2026-12-01 — Wiskitki: miejscowa naprawa dwóch lancetów
+
+Wiskitki:BASE — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pełny wynik ImageGen odrzucony jako zastępstwo mastera (przestawione obiekty i zmieniona bryła); użyto wyłącznie dwóch wycinków okien, zarejestrowanych i dopasowanych kolorystycznie do pierwotnego RGB. 8 743 zmienionych pikseli, 1 564 609 bez zmian, zero zmian poza dwoma obszarami. Obejrzano źródło, zdjęcia, wynik oraz kompozyty z jasnym/ciemnym tłem; 3/3 plików identycznych po powtórzeniu. Poprawiony master wiskitki-kosciol-20261201T0900Z-tower-repair-lancets przekazywany w DriveDeck-20261201T0900Z-wiskitki-lancets.zip; ZIP sprawdzony bajtowo. Górne zwieńczenia, wejście, nasadzenia, margines oraz resztkowe obwódki nadal do naprawy. 66/658 DONE, 0 nowych DONE, 1 generacja użyta lokalnie (odrzucona jako cały kadr), 2/4 aktywne przekazania; lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/wiskitki-lancets-local-repair.json.

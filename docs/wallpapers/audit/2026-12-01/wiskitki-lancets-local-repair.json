@@ -1,0 +1,129 @@
+{
+  "run_id": "wallpapers-20261201T0900Z-wiskitki-tower-repair",
+  "report": "docs/wallpapers/audit/2026-12-01/wiskitki-lancets-local-repair.json",
+  "source_candidate": "wiskitki-kosciol-20261130T2304Z-v2",
+  "donor_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-donor",
+  "best_candidate": "wiskitki-kosciol-20261201T0900Z-tower-repair-lancets",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "IMPROVED_LOCAL_ART_PATCH",
+  "metrics": {
+    "dimensions": [
+      1672,
+      941
+    ],
+    "source_sha256": "b6c5a9a17f950fbb6d47bec26cd7e585200730ce9f4e8c0a3d58b1c6cbf6a720",
+    "donor_sha256": "43ec59822523fb24d05d31306d7a97c98db9a16ba515e18609e276bb872be2ae",
+    "candidate_sha256": "aed5f6ea330c5b3d53185e171838188468d27bbf3f60e135eefdb3b77a4a3951",
+    "candidate_bytes": 1688244,
+    "patches": [
+      {
+        "donor_box": [
+          609,
+          443,
+          666,
+          559
+        ],
+        "target_box": [
+          867,
+          469,
+          916,
+          570
+        ],
+        "median_wall_offset": [
+          0,
+          -7,
+          -18
+        ],
+        "changed_pixels": 4398
+      },
+      {
+        "donor_box": [
+          1044,
+          443,
+          1101,
+          559
+        ],
+        "target_box": [
+          1309,
+          470,
+          1358,
+          571
+        ],
+        "median_wall_offset": [
+          -1,
+          -10,
+          -24
+        ],
+        "changed_pixels": 4345
+      }
+    ],
+    "changed_pixels": 8743,
+    "unchanged_pixels": 1564609,
+    "changed_outside_patches": 0,
+    "local_replay_byte_identical": 3,
+    "previous_composite_source_match_at_changed_pixels": true,
+    "files": {
+      "before-after.png": {
+        "sha256": "748f1c9d325278d2eda9c5bb0680b991ae071a2a9dba28b6422a597ba346b3f2"
+      },
+      "day-composite.png": {
+        "sha256": "01bd40a3438189ce47a473a3bfc382daf768669097f3f0c40882af3d8c413d41",
+        "bytes": 1172772
+      },
+      "night-composite.png": {
+        "sha256": "102453d79c9438c19f569bb3643742bdfde7a2f0024920207b31dfb6f7479f0c",
+        "bytes": 1167787
+      }
+    },
+    "production_ready": false
+  },
+  "batch": "DriveDeck-20261201T0900Z-wiskitki-lancets.zip",
+  "batch_sha256": "4edbd11808380b3318f20aca81718b52a33808d53f3458a6b1c282123f23f68e",
+  "batch_bytes": 1689098,
+  "new_generations": 1,
+  "whole_frame_rejected": 1,
+  "used_local_donor": 1,
+  "new_done": 0,
+  "active_handoffs": 2,
+  "lease_released": true,
+  "production_ready": false,
+  "input_head": "66686727b8eaff9b6cb75a809ff09e8abf1be450",
+  "lease_commit": "de930c29bd2d649c5897c4e587373f254eaed841",
+  "task_id": "wiskitki-kosciol:BASE",
+  "handoff_id": "wiskitki-kosciol-20261201T0900Z-tower-repair",
+  "source_candidate_id": "wiskitki-kosciol-20261130T2304Z-v2",
+  "reference_views": [
+    "https://commons.wikimedia.org/wiki/File:2013_All_Saints_church_in_Wiskitki_-_01.jpg",
+    "https://www.dioblina.eu/Kosciol_Wszystkich_Swietych_i_sw_Stanislawa",
+    "https://warszawa.wyborcza.pl/warszawa/7%2C54420%2C30602766%2Cmaciej-lasek-zaczyna-porzadki-personalne-w-spolce-cpk-polecialy.html"
+  ],
+  "visual_decision": "quality_gate: ACCEPT_FOR_REPAIR. The full ImageGen edit shifted the church and bell tower, changed roof and central facade, fence and vegetation; rejected as a replacement master. Two independently cropped ImageGen lancets below clock and right oculus were registered onto the pinned original RGB using local resizing, plaster color matching and feathered edges. Actual reference photographs (Dioblina and contemporary Wyborcza front views) show these missing lower pointed windows. Full image and closeups inspected; new windows are recognizable and color-coherent, minor glazing-detail differences tolerable. Exactly 8743 pixels changed in two rectangles, 1564609 unchanged, no changes elsewhere. The previous day/night matte composites were verified equal to original RGB at every changed pixel and updated only there; examined both, earlier edge spill remains. No geometry freeze, no final BASE. repair_plan: Keep corrected lancet candidate as best RGB source; await exact original-byte agent import and inspect receipt. Upper tower stages/gables still inaccurate (real pointed gables and reddish louvers), correct locally with registered art donor, retain left clock/right oculus, belfry and central lancets. Entrance decoration, documented planting sites, camera clearance and residual edge spill still need correction. Rebuild matte and terrain/architecture separation on corrected geometry; no BASE DONE until full QA/readback.",
+  "source_original_zip_verified": true,
+  "whole_frame_donor_rejected_reason": "composition, belfry roof, central facade, fence, and plantings changed; local windows usable",
+  "script_path": "scripts/wallpapers/pilot_wiskitki_lancets.py",
+  "script_sha256": "0f636bf7f86d6a1215707925e87d19672368e2a6bf220bdc77dedf9d95dec88c",
+  "zip_full_readback": true,
+  "manifest": {
+    "schema_version": 1,
+    "items": [
+      {
+        "handoff_id": "wiskitki-kosciol-20261201T0900Z-tower-repair",
+        "scene_id": "wiskitki-kosciol",
+        "file": "masters/DriveDeck-wiskitki-kosciol-20261201T0900Z-tower-repair.png",
+        "bytes": 1688244,
+        "sha256": "aed5f6ea330c5b3d53185e171838188468d27bbf3f60e135eefdb3b77a4a3951"
+      }
+    ]
+  },
+  "binary_remote_readback": false,
+  "camera_frozen": false,
+  "base_done": 0,
+  "qa_done": 0,
+  "counts": {
+    "DONE": 66,
+    "REWORK": 42,
+    "REVIEW": 1,
+    "TODO": 549
+  },
+  "next_action": "Keep corrected lancet candidate as best RGB source; await exact original-byte agent import and inspect receipt. Upper tower stages/gables still inaccurate (real pointed gables and reddish louvers), correct locally with registered art donor, retain left clock/right oculus, belfry and central lancets. Entrance decoration, documented planting sites, camera clearance and residual edge spill still need correction. Rebuild matte and terrain/architecture separation on corrected geometry; no BASE DONE until full QA/readback."
+}
