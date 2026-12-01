@@ -1147,3 +1147,7 @@ wallpapers-20261201T1655Z-gliwice-frame: wspólna translacja +24 px wybrana robo
 
 ## 01.12.2026 — Zabrze: odrzucone dwie próby lokalnej rejestracji dachu
 Dwa deterministyczne warianty zwężenia dachu (A/B), bez nowego ImageGen i bez nowych handoffów. Oba zachowują piksele poza ROI, lecz wyginają proste krawędzie okien i płaszczyzn dachu; odrzucone po oględzinach. Najlepszy oryginał RGB i WAITING_UPLOAD bez zmian. REWORK / HOLD dla tej metody; wznowienie po celowanej rekonstrukcji prostych połaci lub rejestracji płaszczyzn. 62/610 DONE, 4/48 lokalne, 0 BASE DONE, 0 pełnych QA, kolejka 4/4. [Raport](audit/2026-12-01/zabrze-roof-registration-trial.json).
+
+
+## 01.12.2026 — Gliwice: rozdzielenie dwóch grup krzewów (pilot)
+Na oryginalnym masterze `06ed5371…` wydzielono 3748 pikseli wnętrza krzewów i 2355 pikseli nierozstrzygniętego obrzeża/nakładania się roślin. Odtworzenie oryginału z trzech rozłącznych klas jest dokładne; 0 zmian poza maską, 8/8 plików powtarzalnych. Nie odtworzono zasłoniętego gruntu; maski nie są finalną alfą i nie przenosi się ich na zmienioną geometrię. Oryginał pozostaje najlepszym masterem; REWORK/QUEUED, 4/4 handoff, brak nowych PR pasujących do oczekujących masterów. Hiellego i dwie lokalne sceny: kanał odczytu zwraca pusty binarny content. Kolejny krok: rzeczywista rekonstrukcja tła po zmianie geometrii. Raport: docs/wallpapers/audit/2026-12-01/gliwice-shrub-ownership.json. 62/610 + 4/48 DONE, 0 nowych DONE. Bez zmian runtime, agenta i harmonogramu.

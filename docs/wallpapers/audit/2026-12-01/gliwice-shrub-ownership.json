@@ -1,0 +1,93 @@
+{
+  "id": "gliwice-shrub-ownership-20261201T2004Z",
+  "kind": "candidate_vegetation_ownership_fixture",
+  "source_task": "gliwice-radiostacja:BASE",
+  "source_candidate": "gliwice-radiostacja-20261201T1301Z-master-v1",
+  "source_commit": "5a5cc1584ab36e79ec86f75ccb88d0ba52a84d28",
+  "lease_commit": "91981b93880b8e49eaffba4c93dd773d0456395b",
+  "run_id": "wallpapers-20261201T2004Z-gliwice-ownership",
+  "script_path": "scripts/wallpapers/pilot_gliwice_shrub_ownership.py",
+  "script_sha256": "28558b341c3080ade7609f59e3596171ea7999bd0ebfac8c91dc9365f899e6af",
+  "source_handoff": "gliwice-radiostacja-20261201T1301Z-master",
+  "source_zip": "DriveDeck-20261201-pending-3.zip",
+  "source_matches_zip": true,
+  "decision": "PROVISIONAL_TWO_SHRUB_OWNERSHIP_WITH_EXPLICIT_UNKNOWN",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "metrics": {
+    "source_sha256": "06ed53711bc958fb219f781c62186acd1824846486326894e39eca3c98c79e0f",
+    "source_bytes": 1670070,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "source_mode": "RGB",
+    "core_pixels": 3748,
+    "unresolved_pixels": 2355,
+    "exclusion_pixels": 6103,
+    "retained_pixels": 1567249,
+    "changed_outside_exclusion": 0,
+    "exact_original_reconstruction": true,
+    "production_ready": false,
+    "files": {
+      "comparison.png": {
+        "bytes": 143675,
+        "sha256": "0b64acf3dba46589e52c05b8ad6ac0ff8e31d3ee00fe954bf3f137f9c88be81a"
+      },
+      "exclusion.png": {
+        "bytes": 1855,
+        "sha256": "220385998ac83d4d7e401c2dc0b7ef537c62ba263755125d5903c36157d0cf4b"
+      },
+      "retained-rgba.png": {
+        "bytes": 1507454,
+        "sha256": "7ad95f90f07c194202e3adc9873c46893b02181a4fd2b0bcd64479624d90160b"
+      },
+      "shrub-core-rgba.png": {
+        "bytes": 18068,
+        "sha256": "f4cd27a52d529770ccc45733f1310836e72e32c991881f88008cbe906734771e"
+      },
+      "shrub-core.png": {
+        "bytes": 1827,
+        "sha256": "69607f34473c6d4791cf08a94b7744880f0d674e36c4db4c0f7855c5aa3701be"
+      },
+      "unresolved-edge.png": {
+        "bytes": 2016,
+        "sha256": "cb55af7c324ea57e2618b14ee2ae5a97e3030894cdfcc395b81c959876551e7d"
+      },
+      "unresolved-rgba.png": {
+        "bytes": 14463,
+        "sha256": "25da3ae9b82a856d2c3ab2c830da9485fee17194856b67428d4fc5d2c18c5dd6"
+      }
+    }
+  },
+  "local_replay_byte_identical": 8,
+  "png_integrity": 7,
+  "reference_views": [
+    "https://commons.wikimedia.org/wiki/File:Gliwice_Radiostacja_DSC_9386.jpg",
+    "https://kultura.gliwice.eu/wizytowka/ciekawe-miejsca-zabytki-muzea/radiostacja",
+    "https://gliwice.eu/wizytowka/ciekawe-miejsca-zabytki-muzea/radiostacja",
+    "https://www.thecrazytourist.com/15-best-things-to-do-in-gliwice-poland/"
+  ],
+  "visual_decision": "Inspected the native master crop, enlarged coordinate grid and actual before/after ownership diagnostic. Two low shrub groups are visible on the right lawn. Core intentionally excludes the sapling trunk at x1127–1133 and ambiguous tree boundary on the second shrub; orange band is unknown, not claimed as alpha. The two rough outlines isolate usable interior material without altering permanent structures, pavement or the original image outside the exclusion. Real park views confirm maintained grounds and planting but not exact positions of generated shrubs. The rear ground/background behind each cluster is not reconstructed. Remaining plants and geometry not accepted; no production layer or new handoff.",
+  "next_action": "Keep the original RGB as best art master. Use source-pinned shrub exclusion and unknown edge masks only on the unshifted original; resolve the sapling overlap and rear tree boundary, then reconstruct the actual obscured grass and backdrop after the wider camera/architectural correction. Separate remaining planting groups and validate contacts on the re-registered geometry. No repeat of this two-shrub mask without a changed source or actual reconstruction; no final alpha/BASE DONE until full readback and QA.",
+  "production_ready": false,
+  "remote_binary_readback": false,
+  "lease_released": true,
+  "new_done": 0,
+  "new_generations": 0,
+  "active_handoffs": 4,
+  "counts": {
+    "core": {
+      "DONE": 62,
+      "REWORK": 40,
+      "TODO": 507,
+      "REVIEW": 1
+    },
+    "local": {
+      "DONE": 4,
+      "REWORK": 4,
+      "TODO": 40
+    }
+  },
+  "intake_check": "Open PRs #3–#17 already reviewed; no matching new pending handoff. Full binary fetch for Hiellego, Mszczonow and Grodzisk returned 0 bytes despite blob SHA; no art rejection. Local combined ZIP verified all three members; Gliwice source identical. Existing four handoffs unchanged. No new generation while full.",
+  "runtime_check": "Read current packer and runtime SceneArtRepository, WallpaperEngine and CarSurfaceRenderer plus index; 18 scene IDs, no new runtime promotion."
+}
