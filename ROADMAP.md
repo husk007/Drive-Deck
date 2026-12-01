@@ -529,3 +529,8 @@ Mszczonow:BASE REWORK / QUEUED; 1 niezależny master RGB 1672×941, ACCEPT_FOR_R
 ## 2026-12-01 — Mszczonów: pilot rozdzielenia brakującego gruntu od nieba
 
 Mszczonow:BASE REWORK / QUEUED. Oryginał zgodny z ZIP i HANDOFF (1641827 B; SHA-256 cafc3129…). Obejrzano źródło i referencje; 41268 pikseli chroma za ogrodzeniem wyłączono z automatycznej klasyfikacji jako niebo, w tym 19004 w konserwatywnym obszarze wymagającym odtworzenia gruntu i 22264 w pasie niepewnego horyzontu. 506115 pikseli poza kluczem bez zmian; 6/6 PNG odtwarzalne bajtowo. Kompozyt diagnostyczny, nie odtworzony grunt ani gotowa alfa. Następna czynność: miejscowa rekonstrukcja rzeczywistego gruntu i punktów nasadzeń przed pełnym matte. Oryginał i 3/4 handoffów bez zmian; 66/658 DONE, 0/53 BASE/QA, bez nowych generacji, lease zwolniony. Raport: docs/wallpapers/audit/2026-12-01/mszczonow-ground-occlusion.json.
+
+
+## 2026-12-01 — Grodzisk Mazowiecki: pierwszy master
+
+Grodzisk:BASE REWORK / QUEUED; 1 niezależny RGB PNG 1672×941, ACCEPT_FOR_REPAIR, 1900511 B, SHA-256 7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263. Obejrzano faktyczny wynik i alternatywne fotografie. Do korekty: prostokątne żaluzje wieży, proporcje hełmu, malowidło kruchty, krzyż na szczycie, margines 10 px, wydzielenie żywopłotu i miejsca nasadzeń; kadr niezamrożony. ZIP DriveDeck-20261201T0357Z-grodzisk.zip (1764869 B) i manifest przeszły pełny lokalny odczyt, oryginał zachowany. 62/610 podstawowych DONE, 4/48 lokalnych DONE, 0/53 BASE/QA, 4/4 aktywne handoffy; lease zwolniony. Brak nowych produkcyjnych warstw; agent i harmonogram bez zmian. Raport: docs/wallpapers/audit/2026-12-01/grodzisk-first-master.json.
