@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261202T2103Z-pkin-source-edge",
+  "task_id": "warszawa-pkin:BASE",
+  "scene_id": "warszawa-pkin",
+  "source_head": "4b9aa6e76dcead1ab38571ad3155d17a5629e8ce",
+  "lease_commit": "fb69d2d2296db5948186352004a5cbaf0c2643eb",
+  "staged_readback_commit": "698d6f940ebe8c59ff0beab07a64974fdd98517c",
+  "candidate_id": "warszawa-pkin-20261202T2103Z-field-v1-edge",
+  "decision": "ACCEPT_FOR_REPAIR_REGISTERED_SOURCE_EDGE_PATCH",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "sources": [
+    {
+      "path": "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/architecture.png",
+      "bytes": 799052,
+      "sha256": "5bf0cabf396fad498313f673b64dcb1e15e07ea1a92286dfcff902b1132d6081",
+      "git_blob_sha": "b0a61b2788e410ee7a31c8d3c111340ce080cc3e",
+      "full_readback_verified": true,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_far.png",
+      "bytes": 127763,
+      "sha256": "ac11b107329b5aec4244c516cb27776f30da215783f444c76c054c6ad27f6f2a",
+      "git_blob_sha": "def3a2ede093447951aae01ad8fe853673b49c0c",
+      "full_readback_verified": true,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_near.png",
+      "bytes": 641896,
+      "sha256": "56b6b55377d5af3e1dc7a6422fa87005dbbae6406d9216b16851c0b1f35a6026",
+      "git_blob_sha": "a2cbab89f96e5b22864a5dc20731fe420ec46d66",
+      "full_readback_verified": true,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    }
+  ],
+  "other_source": {
+    "path": "assets/wallpapers/candidates/warszawa_pkin_architecture_v1.png",
+    "visual_review": "Top of spire clipped, frontal portico and wide forecourt, strong colored edges; retain fallback."
+  },
+  "reference": {
+    "pinned_primary": "https://um.warszawa.pl/-/po-raz-piaty-wbiegna-na-30-pietro-pkin",
+    "pinned_primary_currently_unavailable": true,
+    "supplementary_viewed": [
+      "https://swixjet.com/storage/2024/01/polan-6.jpg",
+      "https://www.transport-publiczny.pl/img/20240809144322naroznikParkuSwietokrzyskiegowidoknaPKiNautorUMWarszawa1.jpg_678-443.jpg"
+    ],
+    "supplementary_documentation": [
+      "https://www.warszawa1939.pl/obiekt-mapowy/lwy-pkin-fontanna",
+      "https://commons.wikimedia.org/wiki/File:2021_Warszawa_Park_%C5%9Awi%C4%99tokrzyski,_fontanna,_1.jpg"
+    ],
+    "observed": "Frontal park view with broad circular fountain basin and tree rows; oblique view has different skyline and tree foreground. No exact frame match claimed; no photographic pixels reused."
+  },
+  "method": "Exact native field-batch RGBA decode via independent JS PNG/DEFLATE implementation. Saturated chroma near transparent boundary (Chebyshev <=2), replace RGB from nearest fully opaque non-spill sample within 4px square, deterministic row-major tie order; alpha and geometry unchanged. Source-bound reversible RGB patch. Fixed-Huffman lossless PNG encoder with adaptive filters, sRGB chunk retained; exact full decoded roundtrip verified. SHA-256 computed over decoded complete base64 by standard JS implementation self-tested against abc, not Python hashlib because binary connector and container are separate.",
+  "metrics": {
+    "source_alpha_zero": 1246233,
+    "source_alpha_partial": 6311,
+    "source_alpha_opaque": 320808,
+    "source_spill_candidates": 759,
+    "changed_pixels": 756,
+    "magenta_pixels_changed": 70,
+    "green_pixels_changed": 686,
+    "unrepaired_candidates": 3,
+    "alpha_changes": 0,
+    "roundtrip_rgba_byte_differences": 0,
+    "source_decoded_rgba_sha256": "4c39bbecc3059b635103eb2ad4fc4dfb5c871e8031e22d432cdb42e655045c99",
+    "result_decoded_rgba_sha256": "86190a3527c289918cefa0119eabd392ae08571ce99c0e36e019ddbe10b2c900",
+    "source_layer_visible_overlap_pixels": 0,
+    "source_ground_fully_transparent_pixels_y800_to_bottom": 0,
+    "source_bottom_gap_pixels": 0,
+    "source_top_nonzero_pixels": 0,
+    "spire_margin_px": 13
+  },
+  "visual_review": "Field-batch v1 is a recognizable PKiN, full spire unlike frontal v1, usable as repair source, not a confirmed north park frame. Viewed all three native layers and archived day preview. Exact 3/3 manifest SHA-256 verified and full decode, 0 overlaps, 0 fully transparent ground pixels below y=800, 0 bottom-row gaps. Actual 756 bounded RGB edge corrections (70 magenta, 686 green), alpha unchanged, decoded roundtrip exact, dark crop before/after inspected; residual fringe and natural patina require semantic caution. Selected official photo failed retrieval; independently viewed supplementary park photos confirm fountain/trees and differing views. Missing basin, spire margin 13 px, unverified adjacent skyline, baked lawn: still REWORK.",
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/architecture.png",
+      "git_blob_sha": "59c92012bf16753f573f14249c7d9c91c5fd0c12",
+      "bytes": 1178983,
+      "sha256": "e827e1c35e7c89d8d27870fe652bfd5def9c78c03d6ef1219a5635f552150681",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "color_space": "sRGB",
+      "candidate": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/before-after-detail.png",
+      "git_blob_sha": "20fcf39ea1351fe3372b9fde1960f7e2dbc1db28",
+      "bytes": 227378,
+      "sha256": "47dfebc7c2123fa6c216de9d40fd880ec25293a503a7fefe890b71e281b87a23",
+      "width": 580,
+      "height": 570,
+      "mode": "RGB",
+      "candidate": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/rgb-patch.json",
+      "git_blob_sha": "c2131dc60dcbb1ce294c34235152accdff55ee0b",
+      "bytes": 24828,
+      "sha256": "29284846edd5d4968a50aad81ffeb3c6444c3b34ce5a0ce55cc9d5e2dfafa474",
+      "candidate": true
+    }
+  ],
+  "readback": {
+    "prepublication_full_bytes": true,
+    "readback_commit": "698d6f940ebe8c59ff0beab07a64974fdd98517c",
+    "all_three_files_read": true,
+    "final_main_readback_required": true
+  },
+  "limitations": [
+    "Full scene composition after patch and audit_assets.py/optimize_png_idat.py not executed; dark crop is actual source-over comparison, not full PREVIEW.",
+    "Some green can be material patina; preserve source and reversible patch; no assertion that all fringe is eliminated.",
+    "Hiellego exact prior donor original/ZIP not visible in current files surface; no repeated warp. Local DNS temporary failure. No new generation while 4 active handoffs."
+  ],
+  "production_ready": false,
+  "new_generations": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "active_handoffs": 4,
+  "next_action": "Preserve repaired field-batch architecture and its two registered ground layers as ACCEPT_FOR_REPAIR; retain frontal v1 separately. Do not repeat chroma passes without new visible evidence. Select and document a real matching alternative park viewpoint with correct modern skyline and fountain/paths, or reconstruct the existing foreground with a correctly registered basin and provide safe spire margin via a common transform. No invented fountain coordinates, seasonal layers, camera freeze or runtime until actual visual and functional QA.",
+  "replay_script": "scripts/wallpapers/pilot_pkin_field_v1_rgb_patch.py"
+}

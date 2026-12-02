@@ -97,23 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpapers-20261202T2103Z-pkin-source-edge",
-    "run_id": "wallpapers-20261202T2103Z-pkin-source-edge",
-    "task_ids": [
-      "warszawa-pkin:BASE"
-    ],
-    "started_at": "2026-12-02T21:03:17Z",
-    "expires_at": "2026-12-02T21:55:00Z",
-    "source_commit": "4b9aa6e76dcead1ab38571ad3155d17a5629e8ce"
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -6667,7 +6657,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -6828,27 +6818,23 @@
         "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md",
         "2026-11-25T13:01:21Z: P0 water footprint metadata preflight: INDEPENDENT_WATER_ART_MISSING, WATER_MASK_MISSING, LOCAL_WATER_OCCLUSION_NOT_ESTABLISHED. Prior visual evidence, no new master or water pixel checks. docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json. Existing failure_key/resumption condition unchanged; do not repeat until changed inputs.",
         "2026-11-26T00:06:00Z: P0 M0 offline fixture contract enforcement: existing compositor silently accepted 20/20 invalid declarations across church/PKiN real BASE fixtures; fixed code rejects 20/20, correct native decoded RGBA exactly unchanged in both cases and equal to direct source-over; 6/6 source SHA-256 checks, 8/8 archived check_file passes, 3 synthetic sky opacity cases. 3 scripts exact remote readback, local PNGs not remote, no actual shared sky, device or animation QA. New art/DONE 0; original BASE REWORK and failure keys retained. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-26/p0-fixture-contract-enforcement.md",
-        "2026-11-26: native PNG encoding fixture replay; actual 3 source RGBA8/sRGB hashes match, one native diagnostic composition unchanged, reject 16-bit and contradictory metadata; no new geometry, full binary publication or DONE. docs/wallpapers/audit/2026-11-26/p0-native-png-encoding-gate.json"
+        "2026-11-26: native PNG encoding fixture replay; actual 3 source RGBA8/sRGB hashes match, one native diagnostic composition unchanged, reject 16-bit and contradictory metadata; no new geometry, full binary publication or DONE. docs/wallpapers/audit/2026-11-26/p0-native-png-encoding-gate.json",
+        "2026-12-02: Field-batch v1 is a recognizable PKiN, full spire unlike frontal v1, usable as repair source, not a confirmed north park frame. Viewed all three native layers and archived day preview. Exact 3/3 manifest SHA-256 verified and full decode, 0 overlaps, 0 fully transparent ground pixels below y=800, 0 bottom-row gaps. Actual 756 bounded RGB edge corrections (70 magenta, 686 green), alpha unchanged, decoded roundtrip exact, dark crop before/after inspected; residual fringe and natural patina require semantic caution. Selected official photo failed retrieval; independently viewed supplementary park photos confirm fountain/trees and differing views. Missing basin, spire margin 13 px, unverified adjacent skyline, baked lawn: still REWORK. Report: docs/wallpapers/audit/2026-12-02/pkin-field-v1-edge.json"
       ],
       "attempts": 4,
-      "updated_at": "2026-11-26T01:59:00Z",
+      "updated_at": "2026-12-02T21:03:17Z",
       "queue_order": 48,
-      "lease": {
-        "run_id": "wallpapers-20261202T2103Z-pkin-source-edge",
-        "acquired_at": "2026-12-02T21:03:17Z",
-        "expires_at": "2026-12-02T21:55:00Z",
-        "previous_status": "REWORK"
-      },
+      "lease": null,
       "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
         "original_resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "Preserve repaired field-batch architecture and its two registered ground layers as ACCEPT_FOR_REPAIR; retain frontal v1 separately. Do not repeat chroma passes without new visible evidence. Select and document a real matching alternative park viewpoint with correct modern skyline and fountain/paths, or reconstruct the existing foreground with a correctly registered basin and provide safe spire margin via a common transform. No invented fountain coordinates, seasonal layers, camera freeze or runtime until actual visual and functional QA.",
         "source_candidates": [
           "assets/wallpapers/candidates/warszawa_pkin_architecture_v1.png",
           "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_near.png",
@@ -6856,13 +6842,25 @@
           "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/preview_day.jpg",
           "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/architecture.png",
           "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_far.png",
-          "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json"
+          "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json",
+          "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/architecture.png",
+          "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/rgb-patch.json"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "warszawa-pkin-20261202T2103Z-field-v1-edge",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "active_method": "Inspect and verify full recovered PKiN layers; bounded edge-spill repair only if visible and supported by exact source bytes; alternate camera candidate not frozen."
+        "active_method": "Recovered registered source, bounded RGB patch complete; next spatial repair only",
+        "best_master_path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/architecture.png",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "last_progress": {
+          "report": "docs/wallpapers/audit/2026-12-02/pkin-field-v1-edge.json",
+          "decision": "ACCEPT_FOR_REPAIR_REGISTERED_SOURCE_EDGE_PATCH",
+          "sha256": "e827e1c35e7c89d8d27870fe652bfd5def9c78c03d6ef1219a5635f552150681",
+          "bytes": 1178983,
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "next_action": "Preserve repaired field-batch architecture and its two registered ground layers as ACCEPT_FOR_REPAIR; retain frontal v1 separately. Do not repeat chroma passes without new visible evidence. Select and document a real matching alternative park viewpoint with correct modern skyline and fountain/paths, or reconstruct the existing foreground with a correctly registered basin and provide safe spire margin via a common transform. No invented fountain coordinates, seasonal layers, camera freeze or runtime until actual visual and functional QA."
+        }
       }
     },
     {
@@ -29722,5 +29720,13 @@
     "no_new_handoff": true,
     "production_ready": false,
     "next_action": "Use separate contiguous pavement/curb plane ownership and a wall-only donor registration preserving pale window surrounds. Reconcile mask boundaries and far railing against historical image; examine actual seams and RGB continuity. Do not retry global edit or repeat same warp; preserve old geometry/alpha and prior alternate. No roots/crowns or runtime."
+  },
+  "last_pkin_field_v1_edge": {
+    "report": "docs/wallpapers/audit/2026-12-02/pkin-field-v1-edge.json",
+    "candidate_id": "warszawa-pkin-20261202T2103Z-field-v1-edge",
+    "decision": "ACCEPT_FOR_REPAIR_REGISTERED_SOURCE_EDGE_PATCH",
+    "changed_pixels": 756,
+    "new_done": 0,
+    "active_handoffs": 4
   }
 }

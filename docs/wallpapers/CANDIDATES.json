@@ -4757,6 +4757,55 @@
       "production_approved": false,
       "reviewed_on": "2026-12-02",
       "lease_released": true
+    },
+    {
+      "id": "warszawa-pkin-20261202T2103Z-field-v1-edge",
+      "task_id": "warszawa-pkin:BASE",
+      "scene_id": "warszawa-pkin",
+      "kind": "reversible_candidate_architecture_repair",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "repo_path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/architecture.png",
+      "sha256": "e827e1c35e7c89d8d27870fe652bfd5def9c78c03d6ef1219a5635f552150681",
+      "bytes": 1178983,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "source_commit": "4b9aa6e76dcead1ab38571ad3155d17a5629e8ce",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/architecture.png",
+          "git_blob_sha": "59c92012bf16753f573f14249c7d9c91c5fd0c12",
+          "bytes": 1178983,
+          "sha256": "e827e1c35e7c89d8d27870fe652bfd5def9c78c03d6ef1219a5635f552150681",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "color_space": "sRGB",
+          "candidate": true
+        },
+        {
+          "path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/before-after-detail.png",
+          "git_blob_sha": "20fcf39ea1351fe3372b9fde1960f7e2dbc1db28",
+          "bytes": 227378,
+          "sha256": "47dfebc7c2123fa6c216de9d40fd880ec25293a503a7fefe890b71e281b87a23",
+          "width": 580,
+          "height": 570,
+          "mode": "RGB",
+          "candidate": true
+        },
+        {
+          "path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/rgb-patch.json",
+          "git_blob_sha": "c2131dc60dcbb1ce294c34235152accdff55ee0b",
+          "bytes": 24828,
+          "sha256": "29284846edd5d4968a50aad81ffeb3c6444c3b34ce5a0ce55cc9d5e2dfafa474",
+          "candidate": true
+        }
+      ],
+      "report": "docs/wallpapers/audit/2026-12-02/pkin-field-v1-edge.json",
+      "notes": "Field-batch v1 is a recognizable PKiN, full spire unlike frontal v1, usable as repair source, not a confirmed north park frame. Viewed all three native layers and archived day preview. Exact 3/3 manifest SHA-256 verified and full decode, 0 overlaps, 0 fully transparent ground pixels below y=800, 0 bottom-row gaps. Actual 756 bounded RGB edge corrections (70 magenta, 686 green), alpha unchanged, decoded roundtrip exact, dark crop before/after inspected; residual fringe and natural patina require semantic caution. Selected official photo failed retrieval; independently viewed supplementary park photos confirm fountain/trees and differing views. Missing basin, spire margin 13 px, unverified adjacent skyline, baked lawn: still REWORK.",
+      "next_action": "Preserve repaired field-batch architecture and its two registered ground layers as ACCEPT_FOR_REPAIR; retain frontal v1 separately. Do not repeat chroma passes without new visible evidence. Select and document a real matching alternative park viewpoint with correct modern skyline and fountain/paths, or reconstruct the existing foreground with a correctly registered basin and provide safe spire margin via a common transform. No invented fountain coordinates, seasonal layers, camera freeze or runtime until actual visual and functional QA."
     }
   ],
   "last_reference_batch": {
@@ -12982,5 +13031,13 @@
     "no_new_handoff": true,
     "production_ready": false,
     "next_action": "Use separate contiguous pavement/curb plane ownership and a wall-only donor registration preserving pale window surrounds. Reconcile mask boundaries and far railing against historical image; examine actual seams and RGB continuity. Do not retry global edit or repeat same warp; preserve old geometry/alpha and prior alternate. No roots/crowns or runtime."
+  },
+  "last_pkin_field_v1_edge": {
+    "report": "docs/wallpapers/audit/2026-12-02/pkin-field-v1-edge.json",
+    "candidate_id": "warszawa-pkin-20261202T2103Z-field-v1-edge",
+    "decision": "ACCEPT_FOR_REPAIR_REGISTERED_SOURCE_EDGE_PATCH",
+    "changed_pixels": 756,
+    "new_done": 0,
+    "active_handoffs": 4
   }
 }
