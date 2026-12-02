@@ -97,23 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T0500Z-zabrze-glass-ownership",
-    "started_at": "2026-12-02T05:00:00Z",
-    "heartbeat_at": "2026-12-02T05:00:00Z",
-    "expires_at": "2026-12-02T05:30:00Z",
-    "task_ids": [
-      "zabrze-wieza-cisnien:BASE"
-    ],
-    "source_commit": "3f5892aa7d017325efb5160111a6c74497949636"
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -15698,7 +15688,7 @@
       "id": "zabrze-wieza-cisnien:BASE",
       "scene_id": "zabrze-wieza-cisnien",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zabrze-wieza-cisnien:REF"
       ],
@@ -15731,16 +15721,16 @@
       "attempts": 5,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Exact redelivery PNG; protected glass and ground, adaptive chroma matte pilot with before/after composites; no new handoff",
+        "active_method": "Conservative registered ownership of glazed shaft and both enclosed bridges from exact redelivery matte; unknown silhouette/attachment/plant contact, no inferred optical alpha.",
         "active_source": {
           "source_commit": "92d41cc6a93683ee57f99ba14dc0986ff073f3b9",
           "reference_blob": "82fea5592362d63a2bbdd5909347e8f136a759de",
           "camera_blob": "d56bc95d099fb74bb70e7f00c94e5a9963d46cda"
         },
-        "next_action": "Retain exact original and this source-specific matte pilot. Correct plinth third storey, height of glass shaft and bridge/roof geometry before camera freeze, then rederive matte, separate glazing and plant/terrain ownership; residual faint truss fringe and 13 strong-magenta pixels remain. No duplicate handoff or new generation while all four transfer slots are occupied.",
+        "next_action": "Correct plinth third storey, height of glass shaft and bridge/roof geometry before camera freeze. Re-register provisional glass ownership on changed geometry; resolve amber contact band and physically separate structure, panes and foreground plants only from actual reconstructed inputs. Do not repeat this unchanged split or infer transparency from blue RGB. Preserve original pending handoff and existing matte; no new handoff while full.",
         "best_version": "zabrze-wieza-cisnien-20261202T0305Z-redelivery-v1",
         "accepted_for_repair": true,
         "source_candidates": [
@@ -15752,8 +15742,8 @@
         ],
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-02/zabrze-redelivery-matte.json",
-          "decision": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION",
+          "report": "docs/wallpapers/audit/2026-12-02/zabrze-glass-ownership.json",
+          "decision": "PASS_PROVISIONAL_REGISTERED_GLASS_ASSEMBLY_OWNERSHIP_ONLY",
           "source_sha256": "15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996"
         },
         "latest_technical_fixture": {
@@ -15869,6 +15859,129 @@
           "previous_candidate": "zabrze-wieza-cisnien-20261201T1500Z-master-v1",
           "sha256": "c31d3e3ad7c89638da912d5a6151fb6d3b1bd57b1cde76817e77a2fac5f1cb5c",
           "source_available": false
+        },
+        "latest_glass_ownership": {
+          "id": "zabrze-glass-ownership-20261202T0500Z",
+          "kind": "candidate_reversible_glass_ownership_fixture",
+          "source_task": "zabrze-wieza-cisnien:BASE",
+          "source_candidate": "zabrze-wieza-cisnien-20261202T0305Z-redelivery-v1",
+          "source_sha256": "15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996",
+          "source_bytes": 2055802,
+          "report": "docs/wallpapers/audit/2026-12-02/zabrze-glass-ownership.json",
+          "script_path": "scripts/wallpapers/pilot_zabrze_glass_ownership.py",
+          "script_sha256": "3f2b29c13add26de4a6e648dbbb54b341ca996826a841ab3a54af0deeae401a8",
+          "decision": "PASS_PROVISIONAL_REGISTERED_GLASS_ASSEMBLY_OWNERSHIP_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "metrics": {
+            "source_sha256": "15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996",
+            "source_bytes": 2055802,
+            "matte_sha256": "d6215d4e7bfafa900b922de3dd1b596270adeda85ea7fed64006e4a0846c2518",
+            "dimensions": [
+              1672,
+              941
+            ],
+            "visible_pixels": 648752,
+            "assembly_pixels": 84305,
+            "unknown_contact_pixels": 16561,
+            "rest_pixels": 547886,
+            "changed_recombined_rgba_pixels": 0,
+            "day_night_composite_equal": true,
+            "optical_glazing_alpha_inferred": false,
+            "polygons": {
+              "shaft": [
+                [
+                  1157,
+                  306
+                ],
+                [
+                  1267,
+                  288
+                ],
+                [
+                  1302,
+                  327
+                ],
+                [
+                  1308,
+                  872
+                ],
+                [
+                  1163,
+                  874
+                ]
+              ],
+              "upper": [
+                [
+                  1050,
+                  380
+                ],
+                [
+                  1163,
+                  363
+                ],
+                [
+                  1165,
+                  437
+                ],
+                [
+                  1050,
+                  451
+                ]
+              ],
+              "lower": [
+                [
+                  1049,
+                  573
+                ],
+                [
+                  1165,
+                  564
+                ],
+                [
+                  1165,
+                  633
+                ],
+                [
+                  1049,
+                  639
+                ]
+              ]
+            },
+            "files": {
+              "assembly.png": {
+                "bytes": 191033,
+                "sha256": "f6482c316d5cadf4e5575f4418030b91fe37412fbeca0c1f6142f6234447aaa5"
+              },
+              "comparison.png": {
+                "bytes": 446045,
+                "sha256": "dd524a9d62101d3407a58528d9552b8ae695043f48486c0ea0ecbde7f4329ab3"
+              },
+              "day-recombined.png": {
+                "bytes": 1242288,
+                "sha256": "e4072776b6ab7ae67f5f656d01e2e1900d314448181911e42d98e3216856400e"
+              },
+              "night-recombined.png": {
+                "bytes": 1240886,
+                "sha256": "748b2e86d981950d44163a2237c929b8e6f68743e1ab5748953a119d8314db35"
+              },
+              "ownership-labels.png": {
+                "bytes": 5679,
+                "sha256": "c97b7ef2c7dc744a43beceb88e7dbf9d16d273a08c7b4d6f4b082d25e775e11b"
+              },
+              "rest.png": {
+                "bytes": 1230966,
+                "sha256": "b00f94199aa2d8865df62989b1ab07e774e6da85c35839d736cf621567827811"
+              },
+              "unknown-contact.png": {
+                "bytes": 58292,
+                "sha256": "3144c9565bd928ca28d80764c4401f78cc9e80b5c2bc1157a9f740e414cb35b5"
+              }
+            },
+            "production_ready": false
+          },
+          "local_replay_files": 7,
+          "local_replay_byte_identical": 7,
+          "production_ready": false
         }
       },
       "failure_key": "ZABRZE_REDELIVERY_PENDING_INTAKE",
@@ -28564,5 +28677,53 @@
     "new_done": 0,
     "lease_released": true,
     "production_ready": false
+  },
+  "last_zabrze_glass_ownership": {
+    "run_id": "wallpapers-20261202T0500Z-zabrze-glass-ownership",
+    "report": "docs/wallpapers/audit/2026-12-02/zabrze-glass-ownership.json",
+    "decision": "PASS_PROVISIONAL_REGISTERED_GLASS_ASSEMBLY_OWNERSHIP_ONLY",
+    "source_sha256": "15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996",
+    "assembly_pixels": 84305,
+    "unknown_pixels": 16561,
+    "recombination_error_pixels": 0,
+    "local_replay_byte_identical": 7,
+    "new_handoffs": 0,
+    "new_generations": 0,
+    "new_done": 0,
+    "active_handoffs": 4,
+    "lease_released": true,
+    "production_ready": false,
+    "batch": {
+      "name": "DriveDeck-20261202T0500Z-three-pending-masters.zip",
+      "bytes": 5234096,
+      "sha256": "5cef38610873e2248cfdf587e6456bda2dc548273c6778a91d167748f68cc51d",
+      "items": [
+        {
+          "handoff_id": "wiskitki-kosciol-20261201T2304Z-local-recovery",
+          "scene_id": "wiskitki-kosciol",
+          "file": "masters/DriveDeck-wiskitki-kosciol-20261201T2304Z-local-recovery.png",
+          "bytes": 1687489,
+          "sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e"
+        },
+        {
+          "handoff_id": "gliwice-radiostacja-20261202T0001Z-redelivery",
+          "scene_id": "gliwice-radiostacja",
+          "file": "masters/DriveDeck-gliwice-radiostacja-20261202T0001Z-redelivery.png",
+          "bytes": 1777164,
+          "sha256": "527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8"
+        },
+        {
+          "handoff_id": "zabrze-wieza-cisnien-20261202T0305Z-redelivery",
+          "scene_id": "zabrze-wieza-cisnien",
+          "file": "masters/DriveDeck-zabrze-wieza-cisnien-20261202T0305Z-redelivery.png",
+          "bytes": 2055802,
+          "sha256": "15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996"
+        }
+      ],
+      "exact_original_bytes": true,
+      "crc_pass": true,
+      "new_handoffs": 0,
+      "delivery_note": "Three exact previously approved originals bundled without new handoffs, verified in local container. Skierniewice archive not present in current container; no new claim of loss on phone or prior delivery."
+    }
   }
 }
