@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "BLOCKED": 0,
     "TODO": 507,
     "N_A": 0
@@ -97,23 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T1805Z-church-edge-recovery",
-    "task_ids": [
-      "zyrardow-kosciol:BASE"
-    ],
-    "source_head": "39c067c13aaacda702ed68615c99673d6eb4d02e",
-    "started_at": "2026-12-02T18:05:00Z",
-    "lease_expires_at": "2026-12-02T18:55:00Z",
-    "purpose": "Review recovered actual church v1 against actual pinned photo; full source hash and localized edge/chroma defect inspection, no new handoff or runtime"
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -2633,7 +2623,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -2835,17 +2825,14 @@
         "2026-11-25T09:06:00Z: P0 offline fixture contract replay: 6/6 exact native archived source PNGs match current BACKLOG, 2/2 actual manifest executions equal direct source-over decoded RGBA, 8 local outputs (2 transparent, 6 solid-background diagnostics, including 2 previously matching light baselines), 14/14 check_file PASS, 12/12 rejection tests PASS, 500173 B lossless IDAT savings. Three published script/manifest files fully fetched as base64 and independently decoded with hashlib, exact 7165 B. Report UTF-8 text readback equal. No shared sky, approved DEPTH, app/animation test or new remote PNG; no new art or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-fixture-render-contract-replay.md",
         "2026-11-25T13:01:21Z: P0 water footprint metadata preflight: SELECTED_FRAME_WATER_UNVERIFIED. Prior visual evidence, no new master or water pixel checks. docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json. Existing failure_key/resumption condition unchanged; do not repeat until changed inputs.",
         "2026-11-26T00:06:00Z: P0 M0 offline fixture contract enforcement: existing compositor silently accepted 20/20 invalid declarations across church/PKiN real BASE fixtures; fixed code rejects 20/20, correct native decoded RGBA exactly unchanged in both cases and equal to direct source-over; 6/6 source SHA-256 checks, 8/8 archived check_file passes, 3 synthetic sky opacity cases. 3 scripts exact remote readback, local PNGs not remote, no actual shared sky, device or animation QA. New art/DONE 0; original BASE REWORK and failure keys retained. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-26/p0-fixture-contract-enforcement.md",
-        "2026-11-26: native PNG encoding fixture replay; actual 3 source RGBA8/sRGB hashes match, one native diagnostic composition unchanged, reject 16-bit and contradictory metadata; no new geometry, full binary publication or DONE. docs/wallpapers/audit/2026-11-26/p0-native-png-encoding-gate.json"
+        "2026-11-26: native PNG encoding fixture replay; actual 3 source RGBA8/sRGB hashes match, one native diagnostic composition unchanged, reject 16-bit and contradictory metadata; no new geometry, full binary publication or DONE. docs/wallpapers/audit/2026-11-26/p0-native-png-encoding-gate.json",
+        "2026-12-02: actual church v1 recovered and independently full SHA-256 verified, visually compared to actual 2024 reference. Full candidate derivative saved: 456431 prior interior opacity changes replayed plus 2584 exact pure-red alpha 1–3 pixels cleared; RGB unchanged, top-row nonzero 40 unchanged. ACCEPT_FOR_REPAIR, not production. docs/wallpapers/audit/2026-12-02/church-v1-recovery-edge-repair.json"
       ],
       "queue_order": 14,
-      "updated_at": "2026-12-02T18:05:00Z",
+      "updated_at": "2026-12-02T18:09:00Z",
       "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
-      "lease": {
-        "run_id": "wallpapers-20261202T1805Z-church-edge-recovery",
-        "expires_at": "2026-12-02T18:55:00Z",
-        "previous_status": "REWORK"
-      },
+      "lease": null,
       "attempts": 5,
       "last_failed_condition_checked_at": "2026-11-25T01:05:00Z",
       "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY",
@@ -2862,24 +2849,35 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
         "original_resume_condition": "REWORK: master v1 remains clipped at top (40 nonzero pixels) and unapproved forecourt geometry; v2 has no transparent pixels and embedded sky/foliage. Exact opacity repair is now reproducible using repository sources; no new corrected geometry and no new roots/crowns. Full independent readback of two large masters remains unavailable via connector.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "Best working master is the newly persisted v1 derivative. Correct the missing safe upper margin/finial crop by a genuinely local registered top extension or documented alternate camera transform without pretending missing pixels are recovered. Compare real side frontage and forecourt planting, basin and lamp layout with the 2024 photo; keep the two copper spires, stepped gable, rose and three portals. Do not repeat interior opacity or exact red cleanup; no DEPTH/TRUNKS/crowns until BASE is accepted. If no bounded art method, advance independent eligible BASE work; do not generate a fifth handoff.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/base_manifest.json",
           "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/preview_day.jpg",
           "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/architecture.png",
-          "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/terrain_far.png"
+          "assets/wallpapers/candidates/field-batch-v1/zyrardow-kosciol/terrain_far.png",
+          "assets/wallpapers/candidates/recovered-qa-2026-11-27/church/master-v1.png",
+          "assets/wallpapers/candidates/zyrardow-kosciol-v1-recovery-20261202/master.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "zyrardow-kosciol-20261202T1805Z-recovered-v1",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "active_method": "Commit-pinned source v1 visual reacceptance; independently decode and measure red fringe near transparent edges, preserve opaque masonry; localized repair only if measurable"
+        "best_master_path": "assets/wallpapers/candidates/zyrardow-kosciol-v1-recovery-20261202/master.png",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "last_progress": {
+          "report": "docs/wallpapers/audit/2026-12-02/church-v1-recovery-edge-repair.json",
+          "decision": "ACCEPT_FOR_REPAIR_RECOVERED_CHURCH_V1",
+          "sha256": "241ad02677888d6cd325dea3836faae572519817b08e20652baf924147a0f325",
+          "bytes": 1770479,
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "next_action": "Best working master is the newly persisted v1 derivative. Correct the missing safe upper margin/finial crop by a genuinely local registered top extension or documented alternate camera transform without pretending missing pixels are recovered. Compare real side frontage and forecourt planting, basin and lamp layout with the 2024 photo; keep the two copper spires, stepped gable, rose and three portals. Do not repeat interior opacity or exact red cleanup; no DEPTH/TRUNKS/crowns until BASE is accepted. If no bounded art method, advance independent eligible BASE work; do not generate a fifth handoff."
+        }
       }
     },
     {
@@ -26442,7 +26440,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "wallpapers-20261202T0305Z-zabrze-independent: actual Zabrze original recovered by fresh independent generation; candidate only, four pending transfers.",
+  "last_run_note": "wallpapers-20261202T1805Z-church-edge-recovery: durable full church working derivative; no new handoff, BASE DONE or runtime. docs/wallpapers/audit/2026-12-02/church-v1-recovery-edge-repair.json",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -29324,5 +29322,118 @@
     "active_handoffs": 4,
     "no_new_handoff": true,
     "report": "docs/wallpapers/audit/2026-12-02/hiellego-local-edit-registration-reject.json"
+  },
+  "last_church_v1_recovery": {
+    "run_id": "wallpapers-20261202T1805Z-church-edge-recovery",
+    "task_id": "zyrardow-kosciol:BASE",
+    "scene_id": "zyrardow-kosciol",
+    "source_head": "39c067c13aaacda702ed68615c99673d6eb4d02e",
+    "lease_commit": "5ddb0622e72fab087df1ca3e7a8829ac1c98b2ec",
+    "decision": "ACCEPT_FOR_REPAIR_RECOVERED_CHURCH_V1",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "candidate_id": "zyrardow-kosciol-20261202T1805Z-recovered-v1",
+    "source": {
+      "path": "assets/wallpapers/candidates/recovered-qa-2026-11-27/church/master-v1.png",
+      "git_blob": "b472001fca94788188d7c57d8b5c15c0e443cf39",
+      "sha256": "8df1e89b9d7127b1420e25b6849eb6be8be96424c67293262a2e43e20eb5570d",
+      "bytes": 1400386,
+      "decoded_rgba_sha256": "6486f2db564e322d83cce93f26445c23939a22a130814e0daa915b966a2d0095",
+      "generation_id": "d14af050-8795-4832-82e2-9d93224d6e1f",
+      "readback_ref": "39c067c13aaacda702ed68615c99673d6eb4d02e"
+    },
+    "result": {
+      "path": "assets/wallpapers/candidates/zyrardow-kosciol-v1-recovery-20261202/master.png",
+      "git_blob": "8ce636345a801ed78f9a1a2e42e526bb0393d1c9",
+      "sha256": "241ad02677888d6cd325dea3836faae572519817b08e20652baf924147a0f325",
+      "bytes": 1770479,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "decoded_rgba_sha256": "4cb64673676e80797ff1561a69d8c9d87657a0baee8608bf05e1b73f73f36ef8",
+      "candidate": true,
+      "production_ready": false
+    },
+    "preview": {
+      "path": "assets/wallpapers/candidates/zyrardow-kosciol-v1-recovery-20261202/before-after.png",
+      "git_blob": "a3f469701425c45aaf285c5bed8913e021dbc6a0",
+      "sha256": "014234211c23f93436b3d183d5f6c15fa816d823a422907c7550b07058d647c4",
+      "bytes": 1128471,
+      "width": 1672,
+      "height": 942,
+      "mode": "RGB",
+      "candidate": true,
+      "production_ready": false
+    },
+    "reference": {
+      "page": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg",
+      "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg/960px-Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg",
+      "author": "Madryczlawiek",
+      "date": "2024-09-29",
+      "license": "CC BY-SA 4.0",
+      "viewed_this_run": true,
+      "photo_pixels_used": false
+    },
+    "findings": {
+      "critical_identity": "No wrong-object or gross facade-identity failure in recovered v1: two narrow open belfries, copper spires, stepped gable, rose and three portals are visible and recognizable. The composition is not production-ready.",
+      "repairable": [
+        "Both finials touch the upper frame; 40 nonzero top-row alpha pixels remain, no safe margin.",
+        "Mirrored low side buildings and symmetrical stylized forecourt are not verified; actual 2024 photo has different side profiles, vegetation and partly obscured fountain. Correct/register before camera freeze.",
+        "Old solid-masonry semitransparency reproduced and fixed; exact pure red low-alpha remnants cleared, but mixed fringe and semantic layer split still require inspection."
+      ],
+      "tolerated": [
+        "Secondary window/lamp details and paving pattern may differ if identity and functional ownership remain intact.",
+        "Neutral empty planting beds/dry fountain are useful for later layers; do not claim confirmed root/water positions."
+      ],
+      "decision": "ACCEPT_FOR_REPAIR; select v1 derivative as better geometry than the older field-batch preview; preserve historical v1/v2 and all earlier rejection records. No new generation and no BASE DONE."
+    },
+    "method": "Actual pinned source PNG fully decoded, SHA-256 matched historic hashlib. Cross-neighbor binary erosion 5 iterations of alpha >=240 (zero outside), set only selected interior alpha to 255. Additionally set alpha to zero only for exact RGB (255,0,0) pixels with 1<=alpha<=8; all were alpha 1–3. Preserve all RGB and remaining alpha. Re-encode losslessly using original PNG row filters and fixed-Huffman LZ77; decode full result and compare RGBA digest. Derivative retains no stale source caBX chunk (23,666 bytes); original remains unchanged and exact provenance is recorded. No art repaint or camera change.",
+    "metrics": {
+      "native_width": 1672,
+      "native_height": 941,
+      "core_alpha_changed": 456431,
+      "red_exact_alpha_removed": 2584,
+      "red_alpha_distribution": {
+        "1": 2551,
+        "2": 32,
+        "3": 1
+      },
+      "red_remaining": 0,
+      "red_only_max_composite_channel_delta": 3,
+      "rgb_changed_channels": 0,
+      "alpha_changes_outside_masks": 0,
+      "alpha_before": {
+        "zero": 1020773,
+        "partial": 551965,
+        "opaque": 614
+      },
+      "alpha_after": {
+        "zero": 1023357,
+        "partial": 92950,
+        "opaque": 457045
+      },
+      "top_nonzero_before": 40,
+      "top_nonzero_after": 40,
+      "png_crc_pass": true,
+      "encoded_decoded_rgba_matches": true
+    },
+    "preview_layout": "Actual source/derivative composites: columns before/after, rows light/day and dark/night diagnostic solid backgrounds; nearest sample 2:1, no production renderer or sky claim. Viewed; no visible architecture/placement regression. Red correction subtle (max channel delta 3), not a large artistic change.",
+    "validation": {
+      "source_full_sha256_matches": true,
+      "staged_preview_full_sha256_matches": true,
+      "preliminary_derivative_full_readback": true,
+      "final_derivative_digest_computed": true,
+      "method": "SHA-256 implementation self-tested against abc standard vector and matched historic source Python hashlib. Full final readback must match SHA-256 and size at immutable publication commit before advancing main. Source and candidate PNG CRC and native decoded RGBA validated by JS; source path direct DNS unavailable in container. Python repository audit_assets.py and optimize_png_idat.py not executed on this full candidate; not a production layer acceptance.",
+      "replay_script": "scripts/wallpapers/replay_church_v1_recovery.py",
+      "python_replay_not_executed_in_this_run": true
+    },
+    "new_generations": 0,
+    "rejected_generations": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 4,
+    "no_new_handoff": true,
+    "production_ready": false,
+    "next_action": "Best working master is the newly persisted v1 derivative. Correct the missing safe upper margin/finial crop by a genuinely local registered top extension or documented alternate camera transform without pretending missing pixels are recovered. Compare real side frontage and forecourt planting, basin and lamp layout with the 2024 photo; keep the two copper spires, stepped gable, rose and three portals. Do not repeat interior opacity or exact red cleanup; no DEPTH/TRUNKS/crowns until BASE is accepted. If no bounded art method, advance independent eligible BASE work; do not generate a fifth handoff.",
+    "report": "docs/wallpapers/audit/2026-12-02/church-v1-recovery-edge-repair.json"
   }
 }

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261202T1805Z-church-edge-recovery",
+  "task_id": "zyrardow-kosciol:BASE",
+  "scene_id": "zyrardow-kosciol",
+  "source_head": "39c067c13aaacda702ed68615c99673d6eb4d02e",
+  "lease_commit": "5ddb0622e72fab087df1ca3e7a8829ac1c98b2ec",
+  "decision": "ACCEPT_FOR_REPAIR_RECOVERED_CHURCH_V1",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "candidate_id": "zyrardow-kosciol-20261202T1805Z-recovered-v1",
+  "source": {
+    "path": "assets/wallpapers/candidates/recovered-qa-2026-11-27/church/master-v1.png",
+    "git_blob": "b472001fca94788188d7c57d8b5c15c0e443cf39",
+    "sha256": "8df1e89b9d7127b1420e25b6849eb6be8be96424c67293262a2e43e20eb5570d",
+    "bytes": 1400386,
+    "decoded_rgba_sha256": "6486f2db564e322d83cce93f26445c23939a22a130814e0daa915b966a2d0095",
+    "generation_id": "d14af050-8795-4832-82e2-9d93224d6e1f",
+    "readback_ref": "39c067c13aaacda702ed68615c99673d6eb4d02e"
+  },
+  "result": {
+    "path": "assets/wallpapers/candidates/zyrardow-kosciol-v1-recovery-20261202/master.png",
+    "git_blob": "8ce636345a801ed78f9a1a2e42e526bb0393d1c9",
+    "sha256": "241ad02677888d6cd325dea3836faae572519817b08e20652baf924147a0f325",
+    "bytes": 1770479,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "decoded_rgba_sha256": "4cb64673676e80797ff1561a69d8c9d87657a0baee8608bf05e1b73f73f36ef8",
+    "candidate": true,
+    "production_ready": false
+  },
+  "preview": {
+    "path": "assets/wallpapers/candidates/zyrardow-kosciol-v1-recovery-20261202/before-after.png",
+    "git_blob": "a3f469701425c45aaf285c5bed8913e021dbc6a0",
+    "sha256": "014234211c23f93436b3d183d5f6c15fa816d823a422907c7550b07058d647c4",
+    "bytes": 1128471,
+    "width": 1672,
+    "height": 942,
+    "mode": "RGB",
+    "candidate": true,
+    "production_ready": false
+  },
+  "reference": {
+    "page": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg",
+    "preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg/960px-Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg",
+    "author": "Madryczlawiek",
+    "date": "2024-09-29",
+    "license": "CC BY-SA 4.0",
+    "viewed_this_run": true,
+    "photo_pixels_used": false
+  },
+  "findings": {
+    "critical_identity": "No wrong-object or gross facade-identity failure in recovered v1: two narrow open belfries, copper spires, stepped gable, rose and three portals are visible and recognizable. The composition is not production-ready.",
+    "repairable": [
+      "Both finials touch the upper frame; 40 nonzero top-row alpha pixels remain, no safe margin.",
+      "Mirrored low side buildings and symmetrical stylized forecourt are not verified; actual 2024 photo has different side profiles, vegetation and partly obscured fountain. Correct/register before camera freeze.",
+      "Old solid-masonry semitransparency reproduced and fixed; exact pure red low-alpha remnants cleared, but mixed fringe and semantic layer split still require inspection."
+    ],
+    "tolerated": [
+      "Secondary window/lamp details and paving pattern may differ if identity and functional ownership remain intact.",
+      "Neutral empty planting beds/dry fountain are useful for later layers; do not claim confirmed root/water positions."
+    ],
+    "decision": "ACCEPT_FOR_REPAIR; select v1 derivative as better geometry than the older field-batch preview; preserve historical v1/v2 and all earlier rejection records. No new generation and no BASE DONE."
+  },
+  "method": "Actual pinned source PNG fully decoded, SHA-256 matched historic hashlib. Cross-neighbor binary erosion 5 iterations of alpha >=240 (zero outside), set only selected interior alpha to 255. Additionally set alpha to zero only for exact RGB (255,0,0) pixels with 1<=alpha<=8; all were alpha 1–3. Preserve all RGB and remaining alpha. Re-encode losslessly using original PNG row filters and fixed-Huffman LZ77; decode full result and compare RGBA digest. Derivative retains no stale source caBX chunk (23,666 bytes); original remains unchanged and exact provenance is recorded. No art repaint or camera change.",
+  "metrics": {
+    "native_width": 1672,
+    "native_height": 941,
+    "core_alpha_changed": 456431,
+    "red_exact_alpha_removed": 2584,
+    "red_alpha_distribution": {
+      "1": 2551,
+      "2": 32,
+      "3": 1
+    },
+    "red_remaining": 0,
+    "red_only_max_composite_channel_delta": 3,
+    "rgb_changed_channels": 0,
+    "alpha_changes_outside_masks": 0,
+    "alpha_before": {
+      "zero": 1020773,
+      "partial": 551965,
+      "opaque": 614
+    },
+    "alpha_after": {
+      "zero": 1023357,
+      "partial": 92950,
+      "opaque": 457045
+    },
+    "top_nonzero_before": 40,
+    "top_nonzero_after": 40,
+    "png_crc_pass": true,
+    "encoded_decoded_rgba_matches": true
+  },
+  "preview_layout": "Actual source/derivative composites: columns before/after, rows light/day and dark/night diagnostic solid backgrounds; nearest sample 2:1, no production renderer or sky claim. Viewed; no visible architecture/placement regression. Red correction subtle (max channel delta 3), not a large artistic change.",
+  "validation": {
+    "source_full_sha256_matches": true,
+    "staged_preview_full_sha256_matches": true,
+    "preliminary_derivative_full_readback": true,
+    "final_derivative_digest_computed": true,
+    "method": "SHA-256 implementation self-tested against abc standard vector and matched historic source Python hashlib. Full final readback must match SHA-256 and size at immutable publication commit before advancing main. Source and candidate PNG CRC and native decoded RGBA validated by JS; source path direct DNS unavailable in container. Python repository audit_assets.py and optimize_png_idat.py not executed on this full candidate; not a production layer acceptance.",
+    "replay_script": "scripts/wallpapers/replay_church_v1_recovery.py",
+    "python_replay_not_executed_in_this_run": true
+  },
+  "new_generations": 0,
+  "rejected_generations": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "active_handoffs": 4,
+  "no_new_handoff": true,
+  "production_ready": false,
+  "next_action": "Best working master is the newly persisted v1 derivative. Correct the missing safe upper margin/finial crop by a genuinely local registered top extension or documented alternate camera transform without pretending missing pixels are recovered. Compare real side frontage and forecourt planting, basin and lamp layout with the 2024 photo; keep the two copper spires, stepped gable, rose and three portals. Do not repeat interior opacity or exact red cleanup; no DEPTH/TRUNKS/crowns until BASE is accepted. If no bounded art method, advance independent eligible BASE work; do not generate a fifth handoff.",
+  "report": "docs/wallpapers/audit/2026-12-02/church-v1-recovery-edge-repair.json"
+}
