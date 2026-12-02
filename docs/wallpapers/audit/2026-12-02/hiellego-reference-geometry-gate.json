@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "report": "docs/wallpapers/audit/2026-12-02/hiellego-reference-geometry-gate.json",
+  "source_head": "fb677f093262eaed8fe89f5b2358363c37129fb1",
+  "scene_id": "zyrardow-hiellego",
+  "task_id": "zyrardow-hiellego:BASE",
+  "candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+  "handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PREFER_V2_GEOMETRY_PROTECT_ALTERNATE_EQUIPMENT",
+  "reference_preview_recovered": true,
+  "old_geometry_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+  "old_geometry_blob": "04a000028947f28464d2b8c65a05985216299c61",
+  "new_source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+  "approx_bridge_height_over_span": {
+    "old_v2": 0.151,
+    "new_alternate": 0.316,
+    "reference_preview": 0.198
+  },
+  "production_ready": false,
+  "next_action": "Use the old v2 as geometry-first edit input; keep the later alternate as furnishing reference and fallback. Constrain art changes to left parapet/oversized planter row and right planting/furnishing inventory; preserve tall rear right industrial block, shallow bridge and distant built end. Confirm exact input bytes and source-specific masks, review before/after; do not reuse newer mask coordinates on old v2. No new handoff until capacity or authorized direct transport is verified.",
+  "review_date": "2026-12-02",
+  "reference": {
+    "page": "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+    "image_preview": "https://ocdn.eu/pulscms-transforms/1/viek9kpTURBXy8yYjFmODg2YzQwM2ZkYTdmNTI5NGY2MjgzNjNlMTZkMy5qcGeSlQLNA8AAwsOVAgDNA8DCw4GhMAE",
+    "observed": "Same-direction historic photo preview actually viewed: shallow concrete skybridge, narrow left and broad right arch, tall upper rear right factory block, pale left pilasters, left railing, right trees and rounded bollards. No transfer or redistribution of photo pixels. Full primary CDN image not obtained; square preview not a metric camera calibration."
+  },
+  "observations": {
+    "critical_for_geometry_choice": [
+      "New alternate omits upper rear right block, materially changes architectural silhouette and has much deeper bridge body.",
+      "Old v2 retains tall rear right structure, shallow bridge and distant built context; unsuitable equipment on lower left can be targeted rather than regenerating the entire geometry."
+    ],
+    "repairable": [
+      "Old v2 unsupported left oversized planter row and solid parapet instead of railing.",
+      "Right tree wells and furnishings must be reconciled with selected view; preserve rounded bollards where appropriate.",
+      "New alternate remains useful furnishing reference; baked distant foliage and camera difference retained in its history."
+    ],
+    "tolerated": [
+      "Secondary exact window positions, minor street furniture differences; no pixel fidelity required."
+    ]
+  },
+  "measurements": {
+    "method": "Manual approximate landmarks on existing 1000x1190 comparison JPEG and viewed 512x512 historical preview; ratios are indicative only, not a homography or production camera freeze.",
+    "points": {
+      "old": {
+        "left": [
+          160,
+          260
+        ],
+        "right": [
+          545,
+          269
+        ],
+        "roof": [
+          365,
+          265
+        ],
+        "arch": [
+          365,
+          323
+        ]
+      },
+      "new": {
+        "left": [
+          345,
+          791
+        ],
+        "right": [
+          775,
+          795
+        ],
+        "roof": [
+          560,
+          793
+        ],
+        "arch": [
+          560,
+          929
+        ]
+      },
+      "reference": {
+        "left": [
+          46,
+          245
+        ],
+        "right": [
+          359,
+          241
+        ],
+        "roof": [
+          207,
+          244
+        ],
+        "arch": [
+          207,
+          306
+        ]
+      }
+    },
+    "source_sheet_sha256": "f5bedd7c091eb36c90599669da9427e65ba0724de0e7a4c8c24d07eb6d9334e8",
+    "local_annotated_comparison_sha256": "bb1fd806435894119b6982d5c1ec3677f8ca68becde600e32038d3131ee9c5f0"
+  },
+  "source_verification": {
+    "old": "GitHub pinned file read in base64 and actually rendered; no independent old SHA-256 calculation claimed in this run.",
+    "new": "Local hashlib SHA-256, full PNG decode 1672x941 RGB."
+  },
+  "package_verification": {
+    "file": "DriveDeck-20261202T1003Z-four-pending-masters.zip",
+    "crc": "PASS",
+    "exact_manifest_entries": true,
+    "all_bytes_sha256_match_registry": true,
+    "all_png_decoded": true,
+    "entries": [
+      {
+        "handoff_id": "wiskitki-kosciol-20261201T2304Z-local-recovery",
+        "bytes": 1687489,
+        "sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e"
+      },
+      {
+        "handoff_id": "gliwice-radiostacja-20261202T0001Z-redelivery",
+        "bytes": 1777164,
+        "sha256": "527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8"
+      },
+      {
+        "handoff_id": "zabrze-wieza-cisnien-20261202T0305Z-redelivery",
+        "bytes": 2055802,
+        "sha256": "15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996"
+      },
+      {
+        "handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+        "bytes": 3147795,
+        "sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6"
+      }
+    ]
+  },
+  "open_pr_count": 0,
+  "active_handoffs": 4,
+  "new_generations": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "scope": "Read-only visual gate and package integrity review; no production image edit, no new transfer, no production audit_assets.py/optimize_png_idat.py claim.",
+  "counts": {
+    "DONE": 62,
+    "REWORK": 40,
+    "TODO": 507,
+    "REVIEW": 1
+  }
+}

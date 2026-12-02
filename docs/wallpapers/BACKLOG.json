@@ -985,7 +985,8 @@
         "2026-11-30: alternate neutral RGB master corrected left railing/planters and right-side wells; changed framing/left facade, not final BASE. Existing v2/v7 preserved, pending handoff and re-registration. docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json",
         "2026-11-30: alternate RGB source hash verified from actual ZIP; local soft matte v2 removes strong measured magenta spill in test day/night composites (1150 -> 0), 7232 fractional alpha pixels, 1430107 protected pixels unchanged; v1 rejected for increased spill. V2 slightly softens distant roofline; fixture only. No production BASE/camera freeze; same original handoff. docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json",
         "2026-11-30: original intake PR #7 verified against local ZIP, native full readback receipt and pinned reference/camera; durable candidate-only original. ACCEPT_FOR_REPAIR, not BASE DONE. docs/wallpapers/audit/2026-11-30/intake-hiellego-olsztyn.json",
-        "2026-12-02: new Hiellego corrective alternate restores pale left framing, railing and bare right planting wells; not a localized pixel edit; preserve previous sources and verify new original after intake. docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json"
+        "2026-12-02: new Hiellego corrective alternate restores pale left framing, railing and bare right planting wells; not a localized pixel edit; preserve previous sources and verify new original after intake. docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json",
+        "2026-12-02: historical Onet image preview recovered and reviewed; older v2 is preferred geometry-first input (rear right upper block retained; shallow bridge); new alternate retained as equipment reference and accepted-for-repair fallback. No new production layer or status change. docs/wallpapers/audit/2026-12-02/hiellego-reference-geometry-gate.json"
       ],
       "attempts": 9,
       "updated_at": "2026-12-02T11:05:00Z",
@@ -1327,7 +1328,7 @@
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "Use the two source-specific masks to constrain local reconstruction of the background behind distant foliage (not just transparent sky), including uncertain edge review. Preserve original master, railing, bridge and empty right wells; do not generate roots/crowns or freeze camera. Confirm historical photographic view or a new documented alternate before final geometry. No extra handoff until one of the four pending originals is reconciled.",
+        "next_action": "Use the old v2 as geometry-first edit input; keep the later alternate as furnishing reference and fallback. Constrain art changes to left parapet/oversized planter row and right planting/furnishing inventory; preserve tall rear right industrial block, shallow bridge and distant built end. Confirm exact input bytes and source-specific masks, review before/after; do not reuse newer mask coordinates on old v2. No new handoff until capacity or authorized direct transport is verified.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1518,6 +1519,27 @@
           "repair_roi_sha256": "51acb13b1f099e741a0b5bf27b2fb1d0559cff6448da791d1e6caebf2054ed74",
           "production_ready": false,
           "next_action": "Use the two source-specific masks to constrain local reconstruction of the background behind distant foliage (not just transparent sky), including uncertain edge review. Preserve original master, railing, bridge and empty right wells; do not generate roots/crowns or freeze camera. Confirm historical photographic view or a new documented alternate before final geometry. No extra handoff until one of the four pending originals is reconciled."
+        },
+        "reference_geometry_gate": {
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-reference-geometry-gate.json",
+          "source_head": "fb677f093262eaed8fe89f5b2358363c37129fb1",
+          "scene_id": "zyrardow-hiellego",
+          "task_id": "zyrardow-hiellego:BASE",
+          "candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+          "handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PREFER_V2_GEOMETRY_PROTECT_ALTERNATE_EQUIPMENT",
+          "reference_preview_recovered": true,
+          "old_geometry_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+          "old_geometry_blob": "04a000028947f28464d2b8c65a05985216299c61",
+          "new_source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+          "approx_bridge_height_over_span": {
+            "old_v2": 0.151,
+            "new_alternate": 0.316,
+            "reference_preview": 0.198
+          },
+          "production_ready": false,
+          "next_action": "Use the old v2 as geometry-first edit input; keep the later alternate as furnishing reference and fallback. Constrain art changes to left parapet/oversized planter row and right planting/furnishing inventory; preserve tall rear right industrial block, shallow bridge and distant built end. Confirm exact input bytes and source-specific masks, review before/after; do not reuse newer mask coordinates on old v2. No new handoff until capacity or authorized direct transport is verified."
         }
       }
     },
@@ -28921,5 +28943,26 @@
     "repair_roi_sha256": "51acb13b1f099e741a0b5bf27b2fb1d0559cff6448da791d1e6caebf2054ed74",
     "production_ready": false,
     "next_action": "Use the two source-specific masks to constrain local reconstruction of the background behind distant foliage (not just transparent sky), including uncertain edge review. Preserve original master, railing, bridge and empty right wells; do not generate roots/crowns or freeze camera. Confirm historical photographic view or a new documented alternate before final geometry. No extra handoff until one of the four pending originals is reconciled."
+  },
+  "last_hiellego_reference_geometry_gate": {
+    "report": "docs/wallpapers/audit/2026-12-02/hiellego-reference-geometry-gate.json",
+    "source_head": "fb677f093262eaed8fe89f5b2358363c37129fb1",
+    "scene_id": "zyrardow-hiellego",
+    "task_id": "zyrardow-hiellego:BASE",
+    "candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+    "handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PREFER_V2_GEOMETRY_PROTECT_ALTERNATE_EQUIPMENT",
+    "reference_preview_recovered": true,
+    "old_geometry_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+    "old_geometry_blob": "04a000028947f28464d2b8c65a05985216299c61",
+    "new_source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+    "approx_bridge_height_over_span": {
+      "old_v2": 0.151,
+      "new_alternate": 0.316,
+      "reference_preview": 0.198
+    },
+    "production_ready": false,
+    "next_action": "Use the old v2 as geometry-first edit input; keep the later alternate as furnishing reference and fallback. Constrain art changes to left parapet/oversized planter row and right planting/furnishing inventory; preserve tall rear right industrial block, shallow bridge and distant built end. Confirm exact input bytes and source-specific masks, review before/after; do not reuse newer mask coordinates on old v2. No new handoff until capacity or authorized direct transport is verified."
   }
 }
