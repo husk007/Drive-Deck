@@ -1199,3 +1199,7 @@ Na dokładnym RGB z oczekującej paczki ponownie wyliczono alfę: zachowano oba 
 
 ## 02.12.2026 — pełny niezależny readback czterech masterów i odzyskanie kolejki
 Odczytano pełne bajty kandydatów Hiellego, Wiskitek (starszy intake), Mszczonowa i Grodziska z przypiętego main 09487c4; 4/4 SHA-256 i rozmiar zgodne z receipts (8677104 bajtów). Odzyskano także dokładne starsze v2 Hiellego z biblioteki (hashlib PASS), bez deklarowania nowej korekty artystycznej. Trzy oczekujące mastery Wiskitki/Gliwice/Zabrze w zbiorczym ZIP mają poprawne CRC i SHA-256. Drugie przekazanie Skierniewic anulowano z powodu niedostępnych oryginalnych bajtów, bez odrzucenia historycznej oceny artystycznej; ponownie TODO. Aktywne przekazania 3/4; nowe DONE 0. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-02/native-candidate-readback.json).
+
+
+## 02.12.2026 — Hiellego: alternatywny master po korekcie v2
+Otworzono dokładny v2 oraz fotografię Onet. Nowa grafika RGB przywraca jasne pionowe podziały lewej elewacji, barierkę zamiast donic i muru oraz prawe puste misy nasadzeń; generator zmienił kadr i proporcje łącznika, więc to alternatywny master ACCEPT_FOR_REPAIR, nie lokalna korekta pikselowa. Oryginał w DriveDeck-20261202T0756Z-hiellego-v2-repair.zip (CRC, SHA-256, odczyt członka ZIP PASS); 4/4 aktywne przekazania. Nie zmieniono runtime, BASE DONE 0, pełne QA 0. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json).

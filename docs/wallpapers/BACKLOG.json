@@ -97,21 +97,11 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T0756Z-hiellego-local-edit",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "started_at": "2026-12-02T07:56:13Z",
-    "expires_at": "2026-12-02T08:46:13Z",
-    "previous_status": "REWORK",
-    "source_commit": "da4edf624171a2475f9f377f9d482d3aa9c7fb08"
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "IN_PROGRESS": 1,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
     "REVIEW": 1
   },
@@ -713,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -994,22 +984,14 @@
         "2026-11-27T15:02:14Z: Fresh reference-consistent corrective-master attempt returned not-started; no image bytes or candidate. No repeated invocation. Keep prior BASE REWORK and root/crown gates. docs/wallpapers/audit/2026-11-27/p0-hiellego-corrective-master-preflight.json",
         "2026-11-30: alternate neutral RGB master corrected left railing/planters and right-side wells; changed framing/left facade, not final BASE. Existing v2/v7 preserved, pending handoff and re-registration. docs/wallpapers/audit/2026-11-30/hiellego-alternate-and-olsztyn-routing.json",
         "2026-11-30: alternate RGB source hash verified from actual ZIP; local soft matte v2 removes strong measured magenta spill in test day/night composites (1150 -> 0), 7232 fractional alpha pixels, 1430107 protected pixels unchanged; v1 rejected for increased spill. V2 slightly softens distant roofline; fixture only. No production BASE/camera freeze; same original handoff. docs/wallpapers/audit/2026-11-30/hiellego-alternate-soft-matte.json",
-        "2026-11-30: original intake PR #7 verified against local ZIP, native full readback receipt and pinned reference/camera; durable candidate-only original. ACCEPT_FOR_REPAIR, not BASE DONE. docs/wallpapers/audit/2026-11-30/intake-hiellego-olsztyn.json"
+        "2026-11-30: original intake PR #7 verified against local ZIP, native full readback receipt and pinned reference/camera; durable candidate-only original. ACCEPT_FOR_REPAIR, not BASE DONE. docs/wallpapers/audit/2026-11-30/intake-hiellego-olsztyn.json",
+        "2026-12-02: new Hiellego corrective alternate restores pale left framing, railing and bare right planting wells; not a localized pixel edit; preserve previous sources and verify new original after intake. docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json"
       ],
-      "attempts": 7,
-      "updated_at": "2026-11-30T07:00:05Z",
+      "attempts": 8,
+      "updated_at": "2026-12-02T08:03:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": {
-        "run_id": "wallpapers-20261202T0756Z-hiellego-local-edit",
-        "task_ids": [
-          "zyrardow-hiellego:BASE"
-        ],
-        "started_at": "2026-12-02T07:56:13Z",
-        "expires_at": "2026-12-02T08:46:13Z",
-        "previous_status": "REWORK",
-        "source_commit": "da4edf624171a2475f9f377f9d482d3aa9c7fb08"
-      },
+      "lease": null,
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1340,12 +1322,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "Isolated v2-only art reconstruction in recovered left planter/wall envelopes; replace wall with railing and restore sidewalk, preserve facade/arches/right masonry, then register right planting wells. Require explicit v2 input and transfer slot/native publication; no Opole context or old roots. Report: docs/wallpapers/audit/2026-12-01/hiellego-v2-recovered-edit-envelope.json Exact alternate RGB on main now independently SHA-256 verified; exact v2 source also re-materialized from library and hashlib verified. Do not confuse alternate with v2; proceed with isolated v2 art correction, retain best alternate.",
+        "next_action": "Reconcile new alternate geometry with the observed historical view and v2, especially shallow bridge and horizontal glazing; preserve the new railing, pale vertical framing and bare right wells. Remove baked distant seasonal vegetation; register planting/contact and occlusion from the chosen frame. Export deterministic soft matte and neutral architecture/terrain, compose and audit after full intake readback. Do not mix v7 roots or claim pixel-preserving edit. First verify this pending handoff and original full bytes.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1353,19 +1335,21 @@
           "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/base_qa_report.json",
-          "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json"
+          "assets/wallpapers/scenes/zyrardow-hiellego/base_manifest.json",
+          "zyrardow-hiellego-20261202T0756Z-v2-repair-v1"
         ],
         "prior_handoffs": [],
-        "best_version": "zyrardow-hiellego-20261130T0001Z-corrective-v1",
+        "best_version": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "active_source": {
-          "path": "assets/wallpapers/candidates/zyrardow-hiellego-local-intake-65584e320d3fcd25/master.png",
-          "sha256": "65584e320d3fcd250416148be0fbf483c3554bdd434eb48e9e17f2bb1136b5f9",
-          "bytes": 3209822,
+          "source_commit": "da4edf624171a2475f9f377f9d482d3aa9c7fb08",
+          "conversation_file_id": "file_0000000019c081f8819fc989d2ee48e1",
+          "sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+          "bytes": 3147795,
           "width": 1672,
           "height": 941,
-          "source_commit": "98802747b89e1b9385df39b76a8a452e1c3f5d0d"
+          "availability": "Exact local PNG and verified ZIP, awaiting intake PR"
         },
         "active_method": "Isolated source-v2 edit, replace left solid wall and planters with rail and sidewalk, preserve bridge and both facades; retain existing right planting wells",
         "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1417,7 +1401,7 @@
           "production_ready": false,
           "main_full_native_readback": "PENDING before production DONE"
         },
-        "best_master_path": "assets/wallpapers/candidates/zyrardow-hiellego-local-intake-65584e320d3fcd25/master.png",
+        "best_master_path": null,
         "latest_failed_attempt": {
           "report": "docs/wallpapers/audit/2026-11-30/opole-first-master-and-hiellego-context.json",
           "candidate_id": "zyrardow-hiellego-20261130T0700Z-wrong-context",
@@ -1446,7 +1430,24 @@
             "production_ready": false,
             "method": "Commit-pinned GitHub contents API base64 decoded completely; independently computed SHA-256 over all decoded bytes (SHA-256 implementation self-tested against abc standard vector), compared with immutable Termux receipt. Not production layer QA."
           }
-        ]
+        ],
+        "latest_corrective_alternate": {
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json",
+          "candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+          "handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+          "sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+          "bytes": 3147795,
+          "visual_decision": "The actual new RGB artwork was visually compared with recovered exact v2 and newly viewed Onet historical photograph. It shows the correct industrial corridor, red brick and restored pale vertical framing on the left, unequal twin skybridge arches, a continuous dark railing instead of a solid wall and oversized planters, and bare rectangular planting beds on the right. No people, vehicles or active lights; flat magenta sky. The generator altered the whole framing (bridge is closer/larger, glazing is taller and left ground-floor pale surrounds are reduced), so this is a useful alternate master, not a local pixel-preserving correction. Distant trees and moss in cobbles are baked in, and planting positions are not yet registered. Retain v2 as best geometry reference and the preceding accepted alternate as fallback; accept this new alternate for repair only. No roots/crowns or geometry freeze.",
+          "production_ready": false
+        },
+        "best_version_previous": "zyrardow-hiellego-20261130T0001Z-corrective-v1",
+        "last_progress": {
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json",
+          "decision": "ACCEPT_FOR_REPAIR_ALTERNATE_NOT_LOCAL_PIXEL_EDIT",
+          "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+          "handoff": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+          "state": "WAITING_UPLOAD"
+        }
       }
     },
     {
@@ -28779,6 +28780,19 @@
       "REVIEW": 1
     },
     "new_done": 0,
+    "production_ready": false,
+    "lease_released": true
+  },
+  "last_hiellego_v2_corrective_alternate": {
+    "run_id": "wallpapers-20261202T0756Z-hiellego-local-edit",
+    "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json",
+    "decision": "ACCEPT_FOR_REPAIR_ALTERNATE_NOT_LOCAL_PIXEL_EDIT",
+    "task_id": "zyrardow-hiellego:BASE",
+    "handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+    "sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+    "active_handoffs": 4,
+    "new_done": 0,
+    "new_generations": 1,
     "production_ready": false,
     "lease_released": true
   }
