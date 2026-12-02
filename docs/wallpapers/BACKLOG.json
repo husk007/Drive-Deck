@@ -97,13 +97,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261202T1702Z-hiellego-local-edit",
+    "task_ids": [
+      "zyrardow-hiellego:BASE"
+    ],
+    "source_head": "d32f00b2536a6b4ec518a609a715fa4553f53aea",
+    "started_at": "2026-12-02T17:02:32Z",
+    "lease_expires_at": "2026-12-02T17:55:00Z",
+    "purpose": "Use mounted exact normalized old v2 source, source-specific repair mask and new isolated image edit; no new handoff or runtime changes"
+  },
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "TODO": 507,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -703,7 +713,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -991,7 +1001,7 @@
         "2026-12-02: expired local-art lease recovered without evidence of a finished art edit; full native normalized old v2 PNG independently reconstructed, encoded, decoded, verified and visually inspected. No new handoff or production acceptance. docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json"
       ],
       "attempts": 9,
-      "updated_at": "2026-12-02T15:58:27Z",
+      "updated_at": "2026-12-02T17:02:32Z",
       "queue_order": 2,
       "blocked_reason": null,
       "superseded_artifacts": [
@@ -1324,7 +1334,7 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
@@ -1353,7 +1363,7 @@
           "height": 941,
           "availability": "Exact local PNG and verified ZIP, awaiting intake PR"
         },
-        "active_method": "Native normalized source recovered; registered local artistic correction only when actual editable result can be obtained",
+        "active_method": "Isolated edit of recovered normalized old v2, with source-bound repair mask and guarded native registration; compare to source and documented furnishing reference",
         "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_result": {
@@ -1656,7 +1666,11 @@
           "report": "docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json"
         }
       },
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261202T1702Z-hiellego-local-edit",
+        "expires_at": "2026-12-02T17:55:00Z",
+        "previous_status": "REWORK"
+      }
     },
     {
       "id": "zyrardow-hiellego:DEPTH",
