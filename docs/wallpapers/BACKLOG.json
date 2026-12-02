@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "BLOCKED": 0,
     "TODO": 507,
     "N_A": 0
@@ -97,13 +97,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261202T1805Z-church-edge-recovery",
+    "task_ids": [
+      "zyrardow-kosciol:BASE"
+    ],
+    "source_head": "39c067c13aaacda702ed68615c99673d6eb4d02e",
+    "started_at": "2026-12-02T18:05:00Z",
+    "lease_expires_at": "2026-12-02T18:55:00Z",
+    "purpose": "Review recovered actual church v1 against actual pinned photo; full source hash and localized edge/chroma defect inspection, no new handoff or runtime"
+  },
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "TODO": 507,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -2623,7 +2633,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -2828,10 +2838,14 @@
         "2026-11-26: native PNG encoding fixture replay; actual 3 source RGBA8/sRGB hashes match, one native diagnostic composition unchanged, reject 16-bit and contradictory metadata; no new geometry, full binary publication or DONE. docs/wallpapers/audit/2026-11-26/p0-native-png-encoding-gate.json"
       ],
       "queue_order": 14,
-      "updated_at": "2026-11-26T23:59:00Z",
+      "updated_at": "2026-12-02T18:05:00Z",
       "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261202T1805Z-church-edge-recovery",
+        "expires_at": "2026-12-02T18:55:00Z",
+        "previous_status": "REWORK"
+      },
       "attempts": 5,
       "last_failed_condition_checked_at": "2026-11-25T01:05:00Z",
       "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY",
@@ -2848,7 +2862,7 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
@@ -2864,7 +2878,8 @@
         "prior_handoffs": [],
         "best_version": null,
         "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "progress_evidence_required": true,
+        "active_method": "Commit-pinned source v1 visual reacceptance; independently decode and measure red fringe near transparent edges, preserve opaque masonry; localized repair only if measurable"
       }
     },
     {
