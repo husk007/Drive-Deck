@@ -97,16 +97,7 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T1100Z-hiellego-foliage-ownership",
-    "started_at": "2026-12-02T11:00:43Z",
-    "heartbeat_at": "2026-12-02T11:00:43Z",
-    "expires_at": "2026-12-02T12:00:43Z",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "method": "Exact-source distant foliage ownership and geometry comparison; no new generation, no root or final depth acceptance"
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
@@ -712,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -997,19 +988,10 @@
         "2026-12-02: new Hiellego corrective alternate restores pale left framing, railing and bare right planting wells; not a localized pixel edit; preserve previous sources and verify new original after intake. docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json"
       ],
       "attempts": 9,
-      "updated_at": "2026-12-02T10:07:00Z",
+      "updated_at": "2026-12-02T11:05:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": {
-        "run_id": "wallpapers-20261202T1100Z-hiellego-foliage-ownership",
-        "started_at": "2026-12-02T11:00:43Z",
-        "heartbeat_at": "2026-12-02T11:00:43Z",
-        "expires_at": "2026-12-02T12:00:43Z",
-        "task_ids": [
-          "zyrardow-hiellego:BASE"
-        ],
-        "method": "Exact-source distant foliage ownership and geometry comparison; no new generation, no root or final depth acceptance"
-      },
+      "lease": null,
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1340,12 +1322,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "Reconcile alternate bridge geometry with old v2 and re-observe selected historical photo (photo unavailable in this run). Keep four visible-soil polygons only for this exact source; far and clipped wells need actual planting and camera validation. Remove baked distant foliage and register occlusion after geometry choice; do not generate roots/crowns or use v7 coordinates. Review pending receipts first; no additional handoff while 4/4.",
+        "next_action": "Use the two source-specific masks to constrain local reconstruction of the background behind distant foliage (not just transparent sky), including uncertain edge review. Preserve original master, railing, bridge and empty right wells; do not generate roots/crowns or freeze camera. Confirm historical photographic view or a new documented alternate before final geometry. No extra handoff until one of the four pending originals is reconciled.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1460,21 +1442,27 @@
         },
         "best_version_previous": "zyrardow-hiellego-20261130T0001Z-corrective-v1",
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-repair-matte.json",
-          "script": "scripts/wallpapers/pilot_hiellego_v2_matte.py",
-          "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-foliage-ownership.json",
+          "script": "scripts/wallpapers/pilot_hiellego_foliage.py",
           "source_candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
-          "decision": "PASS_CANDIDATE_MATTE_ONLY",
+          "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+          "prior_matte_sha256": "a8cd738413bc31047b877e6fb35e787f0da8a5afc3ec5a8592986c96262f33c5",
+          "decision": "PASS_REVERSIBLE_CANDIDATE_FOLIAGE_CORE_ONLY",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "alpha_sha256": "1bc6ff2b116f1bcfdde6b19aea38810edc231462d0bd654ae5f83ac8814344fb",
-          "rgba_sha256": "a8cd738413bc31047b877e6fb35e787f0da8a5afc3ec5a8592986c96262f33c5",
-          "hard_spill": 809,
-          "soft_spill": 0,
-          "partial_alpha_pixels": 6278,
-          "local_despill_pixels": 59,
-          "repeatability": "5/5",
+          "roi_pixels": 7658,
+          "core_pixels": 5776,
+          "uncertain_roi_pixels": 1882,
+          "protected_visible_pixels_outside_roi": 1328901,
+          "visible_rgba_reconstruction_differences": 0,
+          "day_composite_differences": 0,
+          "night_composite_differences": 0,
+          "repeatability": "5/5 byte-identical",
+          "core_mask_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/confirmed-foliage-core.png",
+          "core_mask_sha256": "da31710416502f41ae49391f0994314afc887c1a57c01f57b300dcdffe7444ea",
+          "repair_roi_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/repair-roi.png",
+          "repair_roi_sha256": "51acb13b1f099e741a0b5bf27b2fb1d0559cff6448da791d1e6caebf2054ed74",
           "production_ready": false,
-          "next_action": "Compare alternate bridge proportions against best v2 geometry and selected historical photo; preserve railing and right wells. Resolve distant foliage and register actual planting/occlusion after choosing camera. Verify pending intake receipt; no new handoff while 4/4."
+          "next_action": "Use the two source-specific masks to constrain local reconstruction of the background behind distant foliage (not just transparent sky), including uncertain edge review. Preserve original master, railing, bridge and empty right wells; do not generate roots/crowns or freeze camera. Confirm historical photographic view or a new documented alternate before final geometry. No extra handoff until one of the four pending originals is reconciled."
         },
         "latest_v2_matte": {
           "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-repair-matte.json",
@@ -1507,6 +1495,29 @@
           "repeatability": "2/2 byte-identical",
           "production_ready": false,
           "next_action": "Reconcile alternate bridge geometry with old v2 and re-observe selected historical photo (photo unavailable in this run). Keep four visible-soil polygons only for this exact source; far and clipped wells need actual planting and camera validation. Remove baked distant foliage and register occlusion after geometry choice; do not generate roots/crowns or use v7 coordinates. Review pending receipts first; no additional handoff while 4/4."
+        },
+        "last_foliage_ownership_fixture": {
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-foliage-ownership.json",
+          "script": "scripts/wallpapers/pilot_hiellego_foliage.py",
+          "source_candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+          "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+          "prior_matte_sha256": "a8cd738413bc31047b877e6fb35e787f0da8a5afc3ec5a8592986c96262f33c5",
+          "decision": "PASS_REVERSIBLE_CANDIDATE_FOLIAGE_CORE_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "roi_pixels": 7658,
+          "core_pixels": 5776,
+          "uncertain_roi_pixels": 1882,
+          "protected_visible_pixels_outside_roi": 1328901,
+          "visible_rgba_reconstruction_differences": 0,
+          "day_composite_differences": 0,
+          "night_composite_differences": 0,
+          "repeatability": "5/5 byte-identical",
+          "core_mask_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/confirmed-foliage-core.png",
+          "core_mask_sha256": "da31710416502f41ae49391f0994314afc887c1a57c01f57b300dcdffe7444ea",
+          "repair_roi_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/repair-roi.png",
+          "repair_roi_sha256": "51acb13b1f099e741a0b5bf27b2fb1d0559cff6448da791d1e6caebf2054ed74",
+          "production_ready": false,
+          "next_action": "Use the two source-specific masks to constrain local reconstruction of the background behind distant foliage (not just transparent sky), including uncertain edge review. Preserve original master, railing, bridge and empty right wells; do not generate roots/crowns or freeze camera. Confirm historical photographic view or a new documented alternate before final geometry. No extra handoff until one of the four pending originals is reconciled."
         }
       }
     },
@@ -28887,5 +28898,28 @@
     "repeatability": "2/2 byte-identical",
     "production_ready": false,
     "next_action": "Reconcile alternate bridge geometry with old v2 and re-observe selected historical photo (photo unavailable in this run). Keep four visible-soil polygons only for this exact source; far and clipped wells need actual planting and camera validation. Remove baked distant foliage and register occlusion after geometry choice; do not generate roots/crowns or use v7 coordinates. Review pending receipts first; no additional handoff while 4/4."
+  },
+  "last_hiellego_v2_foliage_ownership": {
+    "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-foliage-ownership.json",
+    "script": "scripts/wallpapers/pilot_hiellego_foliage.py",
+    "source_candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+    "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+    "prior_matte_sha256": "a8cd738413bc31047b877e6fb35e787f0da8a5afc3ec5a8592986c96262f33c5",
+    "decision": "PASS_REVERSIBLE_CANDIDATE_FOLIAGE_CORE_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "roi_pixels": 7658,
+    "core_pixels": 5776,
+    "uncertain_roi_pixels": 1882,
+    "protected_visible_pixels_outside_roi": 1328901,
+    "visible_rgba_reconstruction_differences": 0,
+    "day_composite_differences": 0,
+    "night_composite_differences": 0,
+    "repeatability": "5/5 byte-identical",
+    "core_mask_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/confirmed-foliage-core.png",
+    "core_mask_sha256": "da31710416502f41ae49391f0994314afc887c1a57c01f57b300dcdffe7444ea",
+    "repair_roi_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/repair-roi.png",
+    "repair_roi_sha256": "51acb13b1f099e741a0b5bf27b2fb1d0559cff6448da791d1e6caebf2054ed74",
+    "production_ready": false,
+    "next_action": "Use the two source-specific masks to constrain local reconstruction of the background behind distant foliage (not just transparent sky), including uncertain edge review. Preserve original master, railing, bridge and empty right wells; do not generate roots/crowns or freeze camera. Confirm historical photographic view or a new documented alternate before final geometry. No extra handoff until one of the four pending originals is reconciled."
   }
 }

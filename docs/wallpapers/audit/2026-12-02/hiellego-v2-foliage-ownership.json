@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261202T1100Z-hiellego-foliage-ownership",
+  "source_head": "7f7bd2f95a6a759120b15c8afadbf72c140143f4",
+  "lease_commit": "e17212e81d839435fd24a1fe2585e31ab0744fe3",
+  "scene_id": "zyrardow-hiellego",
+  "task_id": "zyrardow-hiellego:BASE",
+  "handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+  "source_bytes": 3147795,
+  "dimensions": [
+    1672,
+    941
+  ],
+  "crop_xyxy": [
+    760,
+    490,
+    1040,
+    680
+  ],
+  "method": "Manually traced five distant canopy ROIs on the exact RGB crop; restricted HSV/RGB conservative core selection, existing matte alpha > 0, exclusive source-pixel ownership. No background guessing. Full-frame L masks and two complementary RGBA pieces. Recompose with Pillow on day and night backgrounds; compare exact visible pixels. Local repeat in separate directory.",
+  "visual_review": "Inspected the full before/after geometry sheet and the enlarged actual foliage crop, then the four-panel rendered proof. Cyan core broadly follows foliage on both sides behind arch; amber border remains uncertain including overlapping building edges. Visible holes in remainder demonstrate underlying facade must be reconstructed, not treated as sky. No trunks or full crowns accepted. Older v2 remains geometry reference: bridge further back, different perspective; new alternate has taller windows and nearer bridge. Do not mix coordinates. Reference article reachable, selected CDN image inaccessible in this run; earlier documented historical left railing/right trees inventory retained, not new photo inspection.",
+  "critical_findings": [
+    "Unreconstructed architecture behind distant vegetation; cannot use holed remainder as BASE.",
+    "Camera not frozen; historic photograph not newly observed."
+  ],
+  "repairable_findings": [
+    "1882 uncertain ROI pixels including branches/edges; additional distant trunk and moss inventory remains.",
+    "Targeted art repair must reconstruct building/background, preserve selected camera and foreground."
+  ],
+  "tolerated_findings": [
+    "Minor secondary furniture/window detail differences under iterative policy; no new final acceptance."
+  ],
+  "local_files": {
+    "comparison.png": {
+      "bytes": 333344,
+      "sha256": "3cf241a3f533e8c4d1520861888d9269ea9f14c2347e84d2855fe3697e83b072",
+      "local_only": true
+    },
+    "confirmed-foliage-core.png": {
+      "bytes": 2553,
+      "sha256": "da31710416502f41ae49391f0994314afc887c1a57c01f57b300dcdffe7444ea",
+      "git_blob": "47d9bcce117e8eadb1a92bf5a4fb77216b9129c7",
+      "path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/confirmed-foliage-core.png"
+    },
+    "foliage-core-rgba.png": {
+      "bytes": 27496,
+      "sha256": "bbac098a2300a89101aa2fdf0afc0d8018757fa15c91eb99d3821f5e558cad99",
+      "local_only": true
+    },
+    "remainder-with-holes.png": {
+      "bytes": 3052652,
+      "sha256": "acec85d6842068f564d72967e52c03bdf12ff108e2da9b9f88d330031ef80193",
+      "local_only": true
+    },
+    "repair-roi.png": {
+      "bytes": 2359,
+      "sha256": "51acb13b1f099e741a0b5bf27b2fb1d0559cff6448da791d1e6caebf2054ed74",
+      "git_blob": "a7d2447d929a291bc19e706a320af7fa9f65756a",
+      "path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/repair-roi.png"
+    }
+  },
+  "script_sha256": "80bf33ad3d3dc35978a496de5d37ac97ecba76716a782ff5d9fe46c5af12a3b4",
+  "script_git_blob": "99589dd3e8a3fb97a65ffb6fb32331d38ec808a2",
+  "png_encoding": "Pillow optimize=True; diagnostic mask fixture only. Production audit_assets.py/optimize_png_idat.py and full production manifest audit not run; no final production outputs.",
+  "open_pr_count": 0,
+  "active_handoffs": 4,
+  "new_generations": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "fixture": {
+    "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-foliage-ownership.json",
+    "script": "scripts/wallpapers/pilot_hiellego_foliage.py",
+    "source_candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+    "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+    "prior_matte_sha256": "a8cd738413bc31047b877e6fb35e787f0da8a5afc3ec5a8592986c96262f33c5",
+    "decision": "PASS_REVERSIBLE_CANDIDATE_FOLIAGE_CORE_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "roi_pixels": 7658,
+    "core_pixels": 5776,
+    "uncertain_roi_pixels": 1882,
+    "protected_visible_pixels_outside_roi": 1328901,
+    "visible_rgba_reconstruction_differences": 0,
+    "day_composite_differences": 0,
+    "night_composite_differences": 0,
+    "repeatability": "5/5 byte-identical",
+    "core_mask_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/confirmed-foliage-core.png",
+    "core_mask_sha256": "da31710416502f41ae49391f0994314afc887c1a57c01f57b300dcdffe7444ea",
+    "repair_roi_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/repair-roi.png",
+    "repair_roi_sha256": "51acb13b1f099e741a0b5bf27b2fb1d0559cff6448da791d1e6caebf2054ed74",
+    "production_ready": false,
+    "next_action": "Use the two source-specific masks to constrain local reconstruction of the background behind distant foliage (not just transparent sky), including uncertain edge review. Preserve original master, railing, bridge and empty right wells; do not generate roots/crowns or freeze camera. Confirm historical photographic view or a new documented alternate before final geometry. No extra handoff until one of the four pending originals is reconciled."
+  }
+}
