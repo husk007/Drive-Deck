@@ -97,16 +97,7 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T1003Z-hiellego-well-registration",
-    "started_at": "2026-12-02T10:03:02Z",
-    "heartbeat_at": "2026-12-02T10:03:02Z",
-    "expires_at": "2026-12-02T11:03:02Z",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "method": "Exact-source visible planting well ownership and candidate geometry inventory; no roots, no new handoff"
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
@@ -712,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -997,19 +988,10 @@
         "2026-12-02: new Hiellego corrective alternate restores pale left framing, railing and bare right planting wells; not a localized pixel edit; preserve previous sources and verify new original after intake. docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json"
       ],
       "attempts": 9,
-      "updated_at": "2026-12-02T09:05:00Z",
+      "updated_at": "2026-12-02T10:07:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": {
-        "run_id": "wallpapers-20261202T1003Z-hiellego-well-registration",
-        "started_at": "2026-12-02T10:03:02Z",
-        "heartbeat_at": "2026-12-02T10:03:02Z",
-        "expires_at": "2026-12-02T11:03:02Z",
-        "task_ids": [
-          "zyrardow-hiellego:BASE"
-        ],
-        "method": "Exact-source visible planting well ownership and candidate geometry inventory; no roots, no new handoff"
-      },
+      "lease": null,
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1340,12 +1322,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "Compare alternate bridge proportions against best v2 geometry and selected historical photo; preserve railing and right wells. Resolve distant foliage and register actual planting/occlusion after choosing camera. Verify pending intake receipt; no new handoff while 4/4.",
+        "next_action": "Reconcile alternate bridge geometry with old v2 and re-observe selected historical photo (photo unavailable in this run). Keep four visible-soil polygons only for this exact source; far and clipped wells need actual planting and camera validation. Remove baked distant foliage and register occlusion after geometry choice; do not generate roots/crowns or use v7 coordinates. Review pending receipts first; no additional handoff while 4/4.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1492,6 +1474,21 @@
           "repeatability": "5/5",
           "production_ready": false,
           "next_action": "Compare alternate bridge proportions against best v2 geometry and selected historical photo; preserve railing and right wells. Resolve distant foliage and register actual planting/occlusion after choosing camera. Verify pending intake receipt; no new handoff while 4/4."
+        },
+        "last_visible_soil_fixture": {
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-visible-wells.json",
+          "script": "scripts/wallpapers/pilot_hiellego_wells.py",
+          "source_candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+          "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+          "decision": "PASS_CANDIDATE_VISIBLE_SOIL_OWNERSHIP_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "mask_sha256": "73231d31c84fdc8a554b600c7c8f58811fc2dfa8c9a5427316ff48fb749486cd",
+          "visible_wells": 4,
+          "visible_soil_pixels": 9573,
+          "root_anchors_approved": 0,
+          "repeatability": "2/2 byte-identical",
+          "production_ready": false,
+          "next_action": "Reconcile alternate bridge geometry with old v2 and re-observe selected historical photo (photo unavailable in this run). Keep four visible-soil polygons only for this exact source; far and clipped wells need actual planting and camera validation. Remove baked distant foliage and register occlusion after geometry choice; do not generate roots/crowns or use v7 coordinates. Review pending receipts first; no additional handoff while 4/4."
         }
       }
     },
@@ -28857,5 +28854,20 @@
     "repeatability": "5/5",
     "production_ready": false,
     "next_action": "Compare alternate bridge proportions against best v2 geometry and selected historical photo; preserve railing and right wells. Resolve distant foliage and register actual planting/occlusion after choosing camera. Verify pending intake receipt; no new handoff while 4/4."
+  },
+  "last_hiellego_v2_visible_wells": {
+    "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-visible-wells.json",
+    "script": "scripts/wallpapers/pilot_hiellego_wells.py",
+    "source_candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+    "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+    "decision": "PASS_CANDIDATE_VISIBLE_SOIL_OWNERSHIP_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "mask_sha256": "73231d31c84fdc8a554b600c7c8f58811fc2dfa8c9a5427316ff48fb749486cd",
+    "visible_wells": 4,
+    "visible_soil_pixels": 9573,
+    "root_anchors_approved": 0,
+    "repeatability": "2/2 byte-identical",
+    "production_ready": false,
+    "next_action": "Reconcile alternate bridge geometry with old v2 and re-observe selected historical photo (photo unavailable in this run). Keep four visible-soil polygons only for this exact source; far and clipped wells need actual planting and camera validation. Remove baked distant foliage and register occlusion after geometry choice; do not generate roots/crowns or use v7 coordinates. Review pending receipts first; no additional handoff while 4/4."
   }
 }
