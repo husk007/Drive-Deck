@@ -1,3 +1,6 @@
+## 02.12.2026 — Hiellego: ograniczenie szwu chodnika
+Lokalna korekta 1 576 pikseli po stronie wstawionego fragmentu zmniejszyła średni skok RGB pionowego szwu z 18,11 do 9,37; brak zmian alfy i pikseli poza maską. Druga próba poszerzyła ciemną plamę, odrzucono. Zachowano pierwszy wariant lokalny; dalsza korekta tonalna HOLD, potrzebne nowe wejście geometryczne. 62/610 DONE, 4/4 handoff, zero generacji. Raport: docs/wallpapers/audit/2026-12-02/hiellego-pavement-seam.json.
+
 ## 02.12.2026 — Hiellego: odzyskany fragment i lokalna naprawa bruku
 Odzyskano 102 989 pikseli nieprzezroczystych z bezstratnego zarejestrowanego podglądu; 389 pikseli częściowej alfy pozostawiono z pierwotnego źródła. 6 030 pikseli bruku poprawiono w pierwszej próbie, bez zmian alfy i poza maską; druga próba mniej korzystna. Nadal widoczne szwy chodnika, cokołu i końca barierki. Lokalny kandydat, nie pełne BASE. 62/610 DONE, 4/4 handoff, zero generacji. Raport: docs/wallpapers/audit/2026-12-02/hiellego-curb-recovery.json.
 
