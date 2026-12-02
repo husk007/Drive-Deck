@@ -1235,3 +1235,7 @@ Rzeczywista generacja z odzyskanego źródła v2 zmieniła topologię łącznika
 ## 02.12.2026 — Żyrardów, kościół: odzyskany pełny master v1
 Odczytano i zweryfikowano pełne źródło z GitHub, porównano rzeczywistą fotografię 2024. Wybrano rozpoznawalny v1 do dalszej naprawy. Odtworzono wcześniejszą korektę 456 431 pikseli wnętrza i usunięto 2 584 dokładnie czerwone piksele alfa 1–3; RGB bez zmian, 40 pikseli w górnym rzędzie nadal wymaga naprawy marginesu. Pełny roboczy RGBA w repo poza runtime, SHA-256 `241ad02677888d6cd325dea3836faae572519817b08e20652baf924147a0f325`. `ACCEPT_FOR_REPAIR`, 62/610 DONE, 4/4 aktywne przekazania bez nowego handoffu. Raport: docs/wallpapers/audit/2026-12-02/church-v1-recovery-edge-repair.json.
 
+
+## 02.12.2026 — Żyrardów, kościół: zamknięcie próby mixed-edge
+Pełny master v1 odczytano i zweryfikowano. Jedynie 5 częściowo przezroczystych pikseli spełniło kryteria mocnego czerwonego spill przy tle; próba 6 → 1, 0 zmian pikseli nieprzezroczystych. Kompozyty dzień/noc nie wykazały istotnej poprawy. Nie zastępujemy najlepszego mastera, HOLD metody, warunek wznowienia: lokalna rejestracja i margines wież lub udokumentowany alternatywny kadr. 62/610 DONE, 4/4 handoff, brak nowego PR. Raport: docs/wallpapers/audit/2026-12-02/church-v1-mixed-edge-gate.json.
+
