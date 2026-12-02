@@ -97,13 +97,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261202T1900Z-church-mixed-edge",
+    "task_ids": [
+      "zyrardow-kosciol:BASE"
+    ],
+    "source_head": "a62ee4115e0f3e4cc1f32d54524de9bdadd754ef",
+    "started_at": "2026-12-02T18:59:03Z",
+    "lease_expires_at": "2026-12-02T19:50:00Z",
+    "purpose": "Bounded mixed red fringe correction on recovered church v1, no geometry change or new handoff"
+  },
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "TODO": 507,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -2623,7 +2633,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -2832,7 +2842,11 @@
       "updated_at": "2026-12-02T18:09:00Z",
       "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261202T1900Z-church-mixed-edge",
+        "expires_at": "2026-12-02T19:50:00Z",
+        "previous_status": "REWORK"
+      },
       "attempts": 5,
       "last_failed_condition_checked_at": "2026-11-25T01:05:00Z",
       "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY",
@@ -2849,7 +2863,7 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
@@ -2877,7 +2891,8 @@
           "bytes": 1770479,
           "quality_gate": "ACCEPT_FOR_REPAIR",
           "next_action": "Best working master is the newly persisted v1 derivative. Correct the missing safe upper margin/finial crop by a genuinely local registered top extension or documented alternate camera transform without pretending missing pixels are recovered. Compare real side frontage and forecourt planting, basin and lamp layout with the 2024 photo; keep the two copper spires, stepped gable, rose and three portals. Do not repeat interior opacity or exact red cleanup; no DEPTH/TRUNKS/crowns until BASE is accepted. If no bounded art method, advance independent eligible BASE work; do not generate a fifth handoff."
-        }
+        },
+        "active_method": "Mixed edge spill correction only where chroma is saturated and adjacent to transparent pixels; preserve opaque masonry and inspect composites."
       }
     },
     {
