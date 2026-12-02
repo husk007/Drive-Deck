@@ -1,3 +1,6 @@
+## 02.12.2026 — Hiellego v2: miękka alfa i lokalny despill
+Z oryginału RGB SHA-256 f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6 wykonano roboczą maskę dwóch otworów nieba i kompozyty na jasnym/ciemnym tle. W paśmie krawędzi silna magenta 809 → 0, 6278 pikseli częściowej alfy, 59 pikseli lokalnej korekty przy roślinności, 5/5 plików PNG odtworzono bajtowo. Nie zmieniono geometrii; wyższy błąd rekonstrukcji chroma jest ceną despillu. Zachowano ACCEPT_FOR_REPAIR, 4/4 handoff, BASE DONE 0, brak nowego QA. Skrypt i raport zapisane; PNG robocze lokalne. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-02/hiellego-v2-repair-matte.json).
+
 
 
 

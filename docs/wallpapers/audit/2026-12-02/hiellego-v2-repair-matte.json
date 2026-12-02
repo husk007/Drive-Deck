@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261202T0902Z-hiellego-v2-matte",
+  "source_head": "3a872e80cb6d4d38cd2857a7a67a3451172f4a80",
+  "lease_commit": "dd3f1b79349dc026cdb2c8808a5db0fa17a301a5",
+  "scene_id": "zyrardow-hiellego",
+  "task_id": "zyrardow-hiellego:BASE",
+  "handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+  "source_candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+  "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+  "source_bytes": 3147795,
+  "source_zip": "DriveDeck-20261202T0756Z-hiellego-v2-repair.zip",
+  "source_mode": "RGB",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "source_key_components": [
+    228989,
+    10428
+  ],
+  "hard_transparent": 239417,
+  "soft_transparent": 236828,
+  "soft_partial": 6278,
+  "soft_opaque": 1330246,
+  "protected_foreground_pixels": 1328376,
+  "changed_protected_pixels": 22,
+  "local_foliage_despill_pixels": 59,
+  "local_foliage_spill_after": 0,
+  "trimap_band_pixels": 11046,
+  "hard_band_reconstruction_mae": 6.264047145843506,
+  "soft_band_reconstruction_mae": 10.586160659790039,
+  "hard_day_spill_pixels": 809,
+  "soft_day_spill_pixels": 0,
+  "hard_night_spill_pixels": 809,
+  "soft_night_spill_pixels": 0,
+  "files": {
+    "sky-alpha.png": {
+      "bytes": 13048,
+      "sha256": "1bc6ff2b116f1bcfdde6b19aea38810edc231462d0bd654ae5f83ac8814344fb"
+    },
+    "day-composite.png": {
+      "bytes": 2706392,
+      "sha256": "0b53a26afd075a3e6be9760814448a342beae7f2cc0769f6f058ee08cc68e9df"
+    },
+    "foreground-pilot.png": {
+      "bytes": 3064439,
+      "sha256": "a8cd738413bc31047b877e6fb35e787f0da8a5afc3ec5a8592986c96262f33c5"
+    },
+    "night-composite.png": {
+      "bytes": 2705360,
+      "sha256": "6f7f31a8c2c1b5d9f081463681bf1278bf63b185dfefde6b9781353e486add64"
+    },
+    "comparison.png": {
+      "bytes": 212298,
+      "sha256": "a606a780b7f608dfdf0f93e086a8e6b8360115f438cbbeeee03d01dccabbaac6"
+    }
+  },
+  "repeatability": "5/5 PNG byte-identical across two independent runs",
+  "reference_review": "Existing reference.json and previous v2 vs new alternate comparison inspected; MWFC reverse-view photograph https://mwfc.pl/wp-content/uploads/812.jpg opened and viewed; no new camera freeze or claim exact match.",
+  "visual_decision": "PASS_CANDIDATE_MATTE_ONLY. Hard threshold left pink rim on arch, roofs and distant vegetation. Soft trimap and local despill reduce visible magenta; inspected day/night diagnostic backgrounds and detail comparison. Small residual muted edge color/softening possible. Reconstructing original chroma increases MAE intentionally; not a claim of lossless edge reconstruction. Railing, near architecture, pavement and planting wells retained. Seasonal foliage and camera proportions still require art correction. No illumination simulation, production BASE, DEPTH, TRUNKS or QA acceptance.",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "geometry_frozen": false,
+  "open_pr_count": 0,
+  "active_handoffs": 4,
+  "new_generations": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "script": "scripts/wallpapers/pilot_hiellego_v2_matte.py",
+  "output_persistence": "PNG diagnostic outputs local in current conversation only; script and report committed. No production binary published. Full source and local output hash verified, not a main binary readback.",
+  "next_action": "Compare alternate bridge proportions against best v2 geometry and selected historical photo; preserve railing and right wells. Resolve distant foliage and register actual planting/occlusion after choosing camera. Verify pending intake receipt; no new handoff while 4/4."
+}
