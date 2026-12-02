@@ -1,3 +1,6 @@
+## 02.12.2026 — Hiellego: odzyskany fragment i lokalna naprawa bruku
+Odzyskano 102 989 pikseli nieprzezroczystych z bezstratnego zarejestrowanego podglądu; 389 pikseli częściowej alfy pozostawiono z pierwotnego źródła. 6 030 pikseli bruku poprawiono w pierwszej próbie, bez zmian alfy i poza maską; druga próba mniej korzystna. Nadal widoczne szwy chodnika, cokołu i końca barierki. Lokalny kandydat, nie pełne BASE. 62/610 DONE, 4/4 handoff, zero generacji. Raport: docs/wallpapers/audit/2026-12-02/hiellego-curb-recovery.json.
+
 ## 02.12.2026 — PKiN: odzyskany field-batch v1 i korekta krawędzi
 Pełny odczyt i SHA-256 3/3 istniejących warstw, 756 miejscowych zmian RGB bez zmiany alfy i geometrii. Zapisano pełny kandydat architektury oraz odwracalną poprawkę i porównanie fragmentu. ACCEPT_FOR_REPAIR, nie BASE DONE: brak basenu, margines iglicy 13 px, otoczenie i kadr do weryfikacji. 62/610 DONE, 4/4 handoff, 0 generacji. Raport: docs/wallpapers/audit/2026-12-02/pkin-field-v1-edge.json.
 

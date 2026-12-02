@@ -10731,6 +10731,97 @@
       "id": "hiellego-isolated-railing-donor-20261202T1955Z",
       "kind": "candidate_local_artistic_donor_fixture",
       "candidate_only": true
+    },
+    {
+      "schema_version": 1,
+      "run_id": "wallpapers-20261202T2157Z-hiellego-curb-recovery",
+      "task_id": "zyrardow-hiellego:BASE",
+      "scene_id": "zyrardow-hiellego",
+      "source_head": "cf84307cc3dc134b507fb1f0e9c59491cec8cc9a",
+      "lease_commit": "b529bd84ed47b25df3026db5c7110544ef4e01e1",
+      "report": "docs/wallpapers/audit/2026-12-02/hiellego-curb-recovery.json",
+      "script": "scripts/wallpapers/pilot_hiellego_curb_recovery.py",
+      "decision": "PARTIAL_LOCAL_CURB_TEXTURE_PROGRESS_NOT_PRODUCTION",
+      "quality_gate_existing": "ACCEPT_FOR_REPAIR",
+      "sources": {
+        "normalized_old_v2": {
+          "sha256": "4005ce96bb3076c4a4f64189e658ed945148d060b1ac41d1e12ed8fe5a257033",
+          "bytes": 2779650
+        },
+        "mask": {
+          "sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7",
+          "bytes": 4522
+        },
+        "previous_lossless_native_detail": {
+          "sha256": "01ada392c4241c4dfa2b5efbf444e707b9ec9ef71e9c5323155ae8378e92cd6e",
+          "bytes": 574927,
+          "dimensions": [
+            520,
+            620
+          ],
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-isolated-railing-donor.json",
+          "registration": "Upper half equals source RGB exactly for every opaque pixel at x=0 y=631; lower half also equals source on protected opaque pixels. Recover only the 102989 opaque pixels in mask. 389 partial pixels retain the normalized original; not an exact replay of previous full PNG."
+        },
+        "exact_original_donor": "Unavailable in this run; file materialization failed; do not claim new original readback."
+      },
+      "reference": {
+        "url": "https://ocdn.eu/pulscms-transforms/1/viek9kpTURBXy8yYjFmODg2YzQwM2ZkYTdmNTI5NGY2MjgzNjNlMTZkMy5qcGeSlQLNA8AAwsOVAgDNA8DCw4GhMAE",
+        "observed": "Historical image viewed again: metal railing interspersed with pale solid piers, continuous sidewalk and cobbles, shallow glazed bridge and right-side trees. Do not copy photograph pixels."
+      },
+      "method": "Recover exact opaque repair pixels from lossless source-registered prior QA crop, then separate road side of curb with interpolated polyline, sample same-row original unchanged cobble field using perspective-dependent offset, mask and fade blend. Preserve alpha and all pixels outside original repair mask. Second trial restores conservatively identified existing road, but adds visible dark horizontal joint; prefer first.",
+      "trials": [
+        {
+          "trial": 1,
+          "changed_road_pixels": 6030,
+          "sha256": "f19b6e44d028e39213cd769f3f7cae100ca884cbe3ad5e71083408bf46ac4313",
+          "bytes": 2848854,
+          "decision": "Prefer as local repair evidence: the mismatched narrow strip alongside curb is replaced by more consistent cobbles; joint in pavement and distant end still visible."
+        },
+        {
+          "trial": 2,
+          "changed_road_pixels": 6028,
+          "sha256": "e7ca719250856aec4b8a45cdbf1b01df4656431c0c32818e237626ffe455d207",
+          "bytes": 2848816,
+          "decision": "Not selected: restoration of original road near planter footprint introduces darker horizontal joint. No production acceptance."
+        }
+      ],
+      "metrics": {
+        "width": 1672,
+        "height": 941,
+        "recovered_opaque_pixels": 102989,
+        "unrecovered_partial_pixels": 389,
+        "protected_rgba_changes": 0,
+        "alpha_changes": 0,
+        "preferred_repeatability": "2/2 byte-identical PNG",
+        "full_local_decode": true
+      },
+      "local_artifacts": {
+        "candidate": {
+          "name": "candidate.png",
+          "sha256": "f19b6e44d028e39213cd769f3f7cae100ca884cbe3ad5e71083408bf46ac4313",
+          "bytes": 2848854
+        },
+        "day_comparison": {
+          "name": "day-curb-before-after.png",
+          "sha256": "6cb5da9128b00df15c54c756ce8270c4544ca674bd677708a1417580d4fa3fff"
+        },
+        "night_comparison": {
+          "name": "night-curb-before-after.png",
+          "sha256": "7ea90d0bef0a5fc0043e75e05c437dc2e937d37d12bbff055a017c82b95d1d02"
+        }
+      },
+      "full_remote_candidate_persisted": false,
+      "full_production_audit": false,
+      "new_generations": 0,
+      "new_base_done": 0,
+      "new_full_qa": 0,
+      "active_handoffs": 4,
+      "no_new_handoff": true,
+      "production_ready": false,
+      "next_action": "Preserve the older normalized v2 geometry and accepted original alternate. Road seam improved in a localized recovered opaque-pixel pilot, but the left pavement vertical joint, wall/pale masonry mismatch, distant railing endpoint and right-side tree anchors remain. Use exact original donor or a registered contiguous pavement-only reconstruction, not another same road texture pass; do not infer missing 389 partial-alpha pixels from a composite. Continue next independent BASE if exact donor unavailable. No camera freeze, roots, runtime or additional handoff while four pending.",
+      "id": "hiellego-curb-recovery-20261202T2157Z",
+      "kind": "candidate_local_curb_texture_repair",
+      "candidate_only": true
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -13039,5 +13130,93 @@
     "changed_pixels": 756,
     "new_done": 0,
     "active_handoffs": 4
+  },
+  "last_hiellego_curb_recovery": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261202T2157Z-hiellego-curb-recovery",
+    "task_id": "zyrardow-hiellego:BASE",
+    "scene_id": "zyrardow-hiellego",
+    "source_head": "cf84307cc3dc134b507fb1f0e9c59491cec8cc9a",
+    "lease_commit": "b529bd84ed47b25df3026db5c7110544ef4e01e1",
+    "report": "docs/wallpapers/audit/2026-12-02/hiellego-curb-recovery.json",
+    "script": "scripts/wallpapers/pilot_hiellego_curb_recovery.py",
+    "decision": "PARTIAL_LOCAL_CURB_TEXTURE_PROGRESS_NOT_PRODUCTION",
+    "quality_gate_existing": "ACCEPT_FOR_REPAIR",
+    "sources": {
+      "normalized_old_v2": {
+        "sha256": "4005ce96bb3076c4a4f64189e658ed945148d060b1ac41d1e12ed8fe5a257033",
+        "bytes": 2779650
+      },
+      "mask": {
+        "sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7",
+        "bytes": 4522
+      },
+      "previous_lossless_native_detail": {
+        "sha256": "01ada392c4241c4dfa2b5efbf444e707b9ec9ef71e9c5323155ae8378e92cd6e",
+        "bytes": 574927,
+        "dimensions": [
+          520,
+          620
+        ],
+        "report": "docs/wallpapers/audit/2026-12-02/hiellego-isolated-railing-donor.json",
+        "registration": "Upper half equals source RGB exactly for every opaque pixel at x=0 y=631; lower half also equals source on protected opaque pixels. Recover only the 102989 opaque pixels in mask. 389 partial pixels retain the normalized original; not an exact replay of previous full PNG."
+      },
+      "exact_original_donor": "Unavailable in this run; file materialization failed; do not claim new original readback."
+    },
+    "reference": {
+      "url": "https://ocdn.eu/pulscms-transforms/1/viek9kpTURBXy8yYjFmODg2YzQwM2ZkYTdmNTI5NGY2MjgzNjNlMTZkMy5qcGeSlQLNA8AAwsOVAgDNA8DCw4GhMAE",
+      "observed": "Historical image viewed again: metal railing interspersed with pale solid piers, continuous sidewalk and cobbles, shallow glazed bridge and right-side trees. Do not copy photograph pixels."
+    },
+    "method": "Recover exact opaque repair pixels from lossless source-registered prior QA crop, then separate road side of curb with interpolated polyline, sample same-row original unchanged cobble field using perspective-dependent offset, mask and fade blend. Preserve alpha and all pixels outside original repair mask. Second trial restores conservatively identified existing road, but adds visible dark horizontal joint; prefer first.",
+    "trials": [
+      {
+        "trial": 1,
+        "changed_road_pixels": 6030,
+        "sha256": "f19b6e44d028e39213cd769f3f7cae100ca884cbe3ad5e71083408bf46ac4313",
+        "bytes": 2848854,
+        "decision": "Prefer as local repair evidence: the mismatched narrow strip alongside curb is replaced by more consistent cobbles; joint in pavement and distant end still visible."
+      },
+      {
+        "trial": 2,
+        "changed_road_pixels": 6028,
+        "sha256": "e7ca719250856aec4b8a45cdbf1b01df4656431c0c32818e237626ffe455d207",
+        "bytes": 2848816,
+        "decision": "Not selected: restoration of original road near planter footprint introduces darker horizontal joint. No production acceptance."
+      }
+    ],
+    "metrics": {
+      "width": 1672,
+      "height": 941,
+      "recovered_opaque_pixels": 102989,
+      "unrecovered_partial_pixels": 389,
+      "protected_rgba_changes": 0,
+      "alpha_changes": 0,
+      "preferred_repeatability": "2/2 byte-identical PNG",
+      "full_local_decode": true
+    },
+    "local_artifacts": {
+      "candidate": {
+        "name": "candidate.png",
+        "sha256": "f19b6e44d028e39213cd769f3f7cae100ca884cbe3ad5e71083408bf46ac4313",
+        "bytes": 2848854
+      },
+      "day_comparison": {
+        "name": "day-curb-before-after.png",
+        "sha256": "6cb5da9128b00df15c54c756ce8270c4544ca674bd677708a1417580d4fa3fff"
+      },
+      "night_comparison": {
+        "name": "night-curb-before-after.png",
+        "sha256": "7ea90d0bef0a5fc0043e75e05c437dc2e937d37d12bbff055a017c82b95d1d02"
+      }
+    },
+    "full_remote_candidate_persisted": false,
+    "full_production_audit": false,
+    "new_generations": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 4,
+    "no_new_handoff": true,
+    "production_ready": false,
+    "next_action": "Preserve the older normalized v2 geometry and accepted original alternate. Road seam improved in a localized recovered opaque-pixel pilot, but the left pavement vertical joint, wall/pale masonry mismatch, distant railing endpoint and right-side tree anchors remain. Use exact original donor or a registered contiguous pavement-only reconstruction, not another same road texture pass; do not infer missing 389 partial-alpha pixels from a composite. Continue next independent BASE if exact donor unavailable. No camera freeze, roots, runtime or additional handoff while four pending."
   }
 }
