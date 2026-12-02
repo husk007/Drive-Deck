@@ -97,13 +97,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "id": "wallpapers-20261202T2103Z-pkin-source-edge",
+    "run_id": "wallpapers-20261202T2103Z-pkin-source-edge",
+    "task_ids": [
+      "warszawa-pkin:BASE"
+    ],
+    "started_at": "2026-12-02T21:03:17Z",
+    "expires_at": "2026-12-02T21:55:00Z",
+    "source_commit": "4b9aa6e76dcead1ab38571ad3155d17a5629e8ce"
+  },
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "TODO": 507,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -6657,7 +6667,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -6823,12 +6833,17 @@
       "attempts": 4,
       "updated_at": "2026-11-26T01:59:00Z",
       "queue_order": 48,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261202T2103Z-pkin-source-edge",
+        "acquired_at": "2026-12-02T21:03:17Z",
+        "expires_at": "2026-12-02T21:55:00Z",
+        "previous_status": "REWORK"
+      },
       "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
@@ -6846,7 +6861,8 @@
         "prior_handoffs": [],
         "best_version": null,
         "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "progress_evidence_required": true,
+        "active_method": "Inspect and verify full recovered PKiN layers; bounded edge-spill repair only if visible and supported by exact source bytes; alternate camera candidate not frozen."
       }
     },
     {
