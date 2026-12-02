@@ -97,23 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T0001Z-industrial-redelivery",
-    "started_at": "2026-12-02T00:01:00Z",
-    "expires_at": "2026-12-02T01:00:00Z",
-    "source_commit": "5fa1c1ce1fb5e05755993726dae608846f2cd714",
-    "task_ids": [
-      "gliwice-radiostacja:BASE",
-      "zabrze-wieza-cisnien:BASE"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 38,
-    "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 2
+    "REWORK": 39,
+    "TODO": 508,
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -15214,7 +15204,7 @@
       "id": "gliwice-radiostacja:BASE",
       "scene_id": "gliwice-radiostacja",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "gliwice-radiostacja:REF"
       ],
@@ -15228,9 +15218,10 @@
       "qa": {
         "status": "REWORK",
         "production_approved": false,
-        "report_path": "docs/wallpapers/audit/2026-12-01/gliwice-first-master.json",
+        "report_path": "docs/wallpapers/audit/2026-12-02/industrial-redelivery-0001.json",
         "findings": [
-          "Inspected the actual pinned Commons photograph (500px) and independent ground photographs, plus official heritage description. Recognizable brown tapered wooden four-legged lattice radio mast, cross-braced lower section, narrower upper section, platforms, concrete feet and continuous grass/paving. Full mast fits the image but top clearance is narrow (first non-key pixel at row 17); mast broader and taller in frame than pinned roadside reference; rail/platform size and brace spacing are stylized. Left-of-center composition leaves UI space on right; ground alternative is supported by observed park views but precise camera remains unfrozen. Existing trees/shrubs baked at horizon and near perimeter, low houses and street furniture partly simplified. No visible water, active lights, people, vehicles or weather. Uniform magenta inside the open lattice is useful for deterministic segmentation, but not actual alpha. No fatal identity flaw; accept for repair only."
+          "Inspected the actual pinned Commons photograph (500px) and independent ground photographs, plus official heritage description. Recognizable brown tapered wooden four-legged lattice radio mast, cross-braced lower section, narrower upper section, platforms, concrete feet and continuous grass/paving. Full mast fits the image but top clearance is narrow (first non-key pixel at row 17); mast broader and taller in frame than pinned roadside reference; rail/platform size and brace spacing are stylized. Left-of-center composition leaves UI space on right; ground alternative is supported by observed park views but precise camera remains unfrozen. Existing trees/shrubs baked at horizon and near perimeter, low houses and street furniture partly simplified. No visible water, active lights, people, vehicles or weather. Uniform magenta inside the open lattice is useful for deterministic segmentation, but not actual alpha. No fatal identity flaw; accept for repair only.",
+          "Actual rendered RGB inspected against ground-level photographs on Dzieciochatki and Onet, aerial city photograph and NID architectural description. Correct recognizable tapered brown timber lattice radio mast, cross braces, four concrete footings, platforms, antenna, continuous grass and paths. Full silhouette retained but only 15px top clearance with broad lower legs and oversized platforms compared with actual mast. More seasonal foliage and decorative hedges than desirable; background placement and lamps simplified. Flat magenta in openings, no baked weather, no water or active lamps. No fatal identity flaw. Not exact old lost original, not geometry freeze or production BASE."
         ]
       },
       "notes": [
@@ -15239,34 +15230,26 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
       "queue_order": 288,
-      "lease": {
-        "run_id": "wallpapers-20261202T0001Z-industrial-redelivery",
-        "started_at": "2026-12-02T00:01:00Z",
-        "expires_at": "2026-12-02T01:00:00Z",
-        "source_commit": "5fa1c1ce1fb5e05755993726dae608846f2cd714",
-        "task_ids": [
-          "gliwice-radiostacja:BASE",
-          "zabrze-wieza-cisnien:BASE"
-        ]
-      },
-      "updated_at": "2026-12-02T00:01:00Z",
-      "attempts": 1,
+      "lease": null,
+      "updated_at": "2026-12-02T00:05:00Z",
+      "attempts": 2,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "REGENERATE_UNDELIVERED",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "No accessible useful original. First inspect the actual pinned reference and documented alternative camera; independent ImageGen master addressing the recorded prior art defects. Keep historical candidate metadata; if exact original reappears, prefer recovery. Require actual original bytes, visual inspection, verified ZIP and new unique handoff before WAITING_UPLOAD. No reuse of missing bytes or old hash.",
-        "best_version": null,
-        "accepted_for_repair": false,
+        "next_action": "Keep this independent RGB original as best available source. Increase top margin and slim lower legs/railings with registered framing or targeted art; document ground-camera alternative, real planting footprints and separate baked trees/hedges; build soft alpha for all lattice openings, verify thin braces and concrete foot contacts on light/dark compositions, export registered architecture and terrain only after geometry and full readback QA.",
+        "best_version": "gliwice-radiostacja-20261202T0001Z-redelivery-v1",
+        "accepted_for_repair": true,
         "source_candidates": [
-          "gliwice-radiostacja-20261201T1301Z-master-v1"
+          "gliwice-radiostacja-20261201T1301Z-master-v1",
+          "gliwice-radiostacja-20261202T0001Z-redelivery-v1"
         ],
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-01/gliwice-first-master.json",
-          "source_sha256": "06ed53711bc958fb219f781c62186acd1824846486326894e39eca3c98c79e0f",
-          "handoff": "gliwice-radiostacja-20261201T1301Z-master",
+          "report": "docs/wallpapers/audit/2026-12-02/industrial-redelivery-0001.json",
+          "source_sha256": "527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8",
+          "handoff": "gliwice-radiostacja-20261202T0001Z-redelivery",
           "state": "WAITING_UPLOAD"
         },
         "active_method": "Independent new RGB illustration after exact-byte recovery failed; inspected actual alternate street photographs; target identity gate.",
@@ -15321,9 +15304,9 @@
           "reference_blob": "ccdf75331cf357a29906b98ae3252435e7361a78",
           "camera_blob": "a4771213bc942f9deb56533c07a11a93b782149f"
         },
-        "quality_gate": "REGENERATE_REQUIRED",
-        "failure_key": "UNDELIVERED_MASTER_ORIGINAL_UNAVAILABLE",
-        "resume_condition": "No accessible useful original. First inspect the actual pinned reference and documented alternative camera; independent ImageGen master addressing the recorded prior art defects. Keep historical candidate metadata; if exact original reappears, prefer recovery. Require actual original bytes, visual inspection, verified ZIP and new unique handoff before WAITING_UPLOAD. No reuse of missing bytes or old hash.",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "failure_key": "GLIWICE_REDELIVERY_PENDING_INTAKE",
+        "resume_condition": "Exact master intake or local exact bytes; no duplicate generation.",
         "last_transfer_recovery": {
           "run_id": "wallpapers-20261201-missing-handoff-recovery-44b6a5d",
           "report": "docs/wallpapers/audit/2026-12-01/missing-handoff-recovery-44b6a5d.json",
@@ -15333,8 +15316,8 @@
           "source_available": false
         }
       },
-      "failure_key": "UNDELIVERED_MASTER_ORIGINAL_UNAVAILABLE",
-      "resume_condition": "No accessible useful original. First inspect the actual pinned reference and documented alternative camera; independent ImageGen master addressing the recorded prior art defects. Keep historical candidate metadata; if exact original reappears, prefer recovery. Require actual original bytes, visual inspection, verified ZIP and new unique handoff before WAITING_UPLOAD. No reuse of missing bytes or old hash."
+      "failure_key": "GLIWICE_REDELIVERY_PENDING_INTAKE",
+      "resume_condition": "Exact master intake or local exact bytes; no duplicate generation."
     },
     {
       "id": "gliwice-radiostacja:DEPTH",
@@ -15663,7 +15646,7 @@
       "id": "zabrze-wieza-cisnien:BASE",
       "scene_id": "zabrze-wieza-cisnien",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "TODO",
       "dependencies": [
         "zabrze-wieza-cisnien:REF"
       ],
@@ -15677,10 +15660,11 @@
       "qa": {
         "status": "REWORK",
         "production_approved": false,
-        "report_path": "docs/wallpapers/audit/2026-12-01/zabrze-first-master.json",
+        "report_path": "docs/wallpapers/audit/2026-12-02/industrial-redelivery-0001.json",
         "findings": [
           "ACCEPT_FOR_REPAIR. Visually inspected actual street photographs from Sztuka Architektury and Procural and aerial photograph from naTemat; pinned Commons source metadata checked, not claiming fresh visual inspection of that exact photograph. Generated master has recognizable octagonal brick water tower, open bays with brick piers and central core, steel ring walkway, dark octagonal tank and adjacent glazed lift shaft; full object and continuous pavement visible. No fatal identity flaw. Main roof is too broad/vertical with separate shallow hip and oversized cupola rather than the real steep dark tapered roof; glass lift stops too low relative to tank and upper bridge attaches too low; plinth shows two rather than three rows of windows. Baked shrubs, fence and distant buildings require separation/reference checking. Top antenna nearly touches edge. No weather or lights; magenta RGB key is input only. Minor window details tolerable before geometry freeze.",
-          "Local Zabrze soft open-bay matte pilot: Compared actual source with viewed Sztuka Architektury, Procural and aerial naTemat photos. Recognizable support arrangement, ring walkway and glass lift; original roof/tank shape, lift height and plinth storeys remain inaccurate. Soft matte clears magenta in open bays and steel railing more convincingly than hard key; day and dark background composites inspected, some faint purple railing/fence edges remain, thin metal not fully validated. Glazed facade interior and ground protection preserved exactly. No final night lighting, no geometry change, no production BASE."
+          "Local Zabrze soft open-bay matte pilot: Compared actual source with viewed Sztuka Architektury, Procural and aerial naTemat photos. Recognizable support arrangement, ring walkway and glass lift; original roof/tank shape, lift height and plinth storeys remain inaccurate. Soft matte clears magenta in open bays and steel railing more convincingly than hard key; day and dark background composites inspected, some faint purple railing/fence edges remain, thin metal not fully validated. Glazed facade interior and ground protection preserved exactly. No final night lighting, no geometry change, no production BASE.",
+          "Generator continued prior Gliwice context instead of Zabrze; inspected three incorrect outputs, no water tower or glass lift. None packaged. Do not repeat this context; use independent fresh generation, or recover exact prior Zabrze bytes. No claim of technical or artistic acceptance."
         ]
       },
       "notes": [
@@ -15689,21 +15673,12 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
       "queue_order": 300,
-      "lease": {
-        "run_id": "wallpapers-20261202T0001Z-industrial-redelivery",
-        "started_at": "2026-12-02T00:01:00Z",
-        "expires_at": "2026-12-02T01:00:00Z",
-        "source_commit": "5fa1c1ce1fb5e05755993726dae608846f2cd714",
-        "task_ids": [
-          "gliwice-radiostacja:BASE",
-          "zabrze-wieza-cisnien:BASE"
-        ]
-      },
-      "updated_at": "2026-12-02T00:01:00Z",
-      "attempts": 2,
+      "lease": null,
+      "updated_at": "2026-12-02T00:05:00Z",
+      "attempts": 3,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "HOLD",
         "route": "REGENERATE_UNDELIVERED",
         "previous_status": "TODO",
         "active_method": "Independent new RGB illustration after exact-byte recovery failed; inspected actual alternate street photographs; target identity gate.",
@@ -15712,25 +15687,24 @@
           "reference_blob": "82fea5592362d63a2bbdd5909347e8f136a759de",
           "camera_blob": "d56bc95d099fb74bb70e7f00c94e5a9963d46cda"
         },
-        "next_action": "No accessible useful original. First inspect the actual pinned reference and documented alternative camera; independent ImageGen master addressing the recorded prior art defects. Keep historical candidate metadata; if exact original reappears, prefer recovery. Require actual original bytes, visual inspection, verified ZIP and new unique handoff before WAITING_UPLOAD. No reuse of missing bytes or old hash.",
+        "next_action": "Switch to independently targeted fresh generation after new input/context or recover original. Until then continue independent TODO/repairs.",
         "best_version": null,
         "accepted_for_repair": false,
         "source_candidates": [
-          "zabrze-wieza-cisnien-20261201T1500Z-master-v1"
+          "zabrze-wieza-cisnien-20261201T1500Z-master-v1",
+          "zabrze-20261202T0001Z-context-repeat-1",
+          "zabrze-20261202T0001Z-context-repeat-2",
+          "zabrze-20261202T0001Z-context-repeat-3"
         ],
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-01/zabrze-open-bays-matte.json",
-          "source_sha256": "c31d3e3ad7c89638da912d5a6151fb6d3b1bd57b1cde76817e77a2fac5f1cb5c",
-          "decision": "IMPROVED_LOCAL_OPEN_BAYS_MATTE_FIXTURE_ONLY",
-          "metrics": {
-            "strong_magenta_hard": 5280,
-            "strong_magenta_soft": 0,
-            "protected_pixels": 181478,
-            "protected_unchanged": true,
-            "partial_alpha_pixels": 17706
-          },
-          "previous_master_retained": true
+          "report": "docs/wallpapers/audit/2026-12-02/industrial-redelivery-0001.json",
+          "decision": "NO_ACCEPTED_ZABRZE_MASTER",
+          "wrong_outputs": [
+            "zabrze-20261202T0001Z-context-repeat-1",
+            "zabrze-20261202T0001Z-context-repeat-2",
+            "zabrze-20261202T0001Z-context-repeat-3"
+          ]
         },
         "latest_technical_fixture": {
           "report": "docs/wallpapers/audit/2026-12-01/zabrze-open-bays-matte.json",
@@ -15740,8 +15714,8 @@
           "rgba_sha256": "6fdea8f2d75c26e88ea29e0d16a13eaa61718537a58e98b947f8d65c5eba0f1e",
           "production_ready": false
         },
-        "failure_key": "UNDELIVERED_MASTER_ORIGINAL_UNAVAILABLE",
-        "resume_condition": "No accessible useful original. First inspect the actual pinned reference and documented alternative camera; independent ImageGen master addressing the recorded prior art defects. Keep historical candidate metadata; if exact original reappears, prefer recovery. Require actual original bytes, visual inspection, verified ZIP and new unique handoff before WAITING_UPLOAD. No reuse of missing bytes or old hash.",
+        "failure_key": "ZABRZE_GENERATOR_CONTEXT_REPEATED_GLIWICE",
+        "resume_condition": "Use isolated new Zabrze generation context, with verified street photos and explicit octagonal brick tank + glass lift, or exact old original recovery; do not retry unchanged prior context.",
         "latest_roof_registration_trial": {
           "report": "docs/wallpapers/audit/2026-12-01/zabrze-roof-registration-trial.json",
           "decision": "REJECT_BOTH_LOCAL_WARP_TRIALS_RETAIN_BEST_MASTER",
@@ -15791,8 +15765,8 @@
           "source_available": false
         }
       },
-      "failure_key": "UNDELIVERED_MASTER_ORIGINAL_UNAVAILABLE",
-      "resume_condition": "No accessible useful original. First inspect the actual pinned reference and documented alternative camera; independent ImageGen master addressing the recorded prior art defects. Keep historical candidate metadata; if exact original reappears, prefer recovery. Require actual original bytes, visual inspection, verified ZIP and new unique handoff before WAITING_UPLOAD. No reuse of missing bytes or old hash."
+      "failure_key": "ZABRZE_GENERATOR_CONTEXT_REPEATED_GLIWICE",
+      "resume_condition": "Use isolated new Zabrze generation context, with verified street photos and explicit octagonal brick tank + glass lift, or exact old original recovery; do not retry unchanged prior context."
     },
     {
       "id": "zabrze-wieza-cisnien:DEPTH",
@@ -28400,5 +28374,24 @@
       "REVIEW": 1
     },
     "production_ready": false
+  },
+  "last_industrial_redelivery": {
+    "run_id": "wallpapers-20261202T0001Z-industrial-redelivery",
+    "report": "docs/wallpapers/audit/2026-12-02/industrial-redelivery-0001.json",
+    "new_generations": 4,
+    "accepted_for_repair": 1,
+    "rejected_wrong_object": 3,
+    "new_done": 0,
+    "active_handoffs": 3,
+    "lease_released": true,
+    "production_ready": false,
+    "counts": {
+      "DONE": 66,
+      "REWORK": 43,
+      "TODO": 548,
+      "REVIEW": 1
+    },
+    "batch": "DriveDeck-20261202T0001Z-gliwice-redelivery.zip",
+    "batch_sha256": "4cb11acfeaae76affe8048d560b15c27d6f14057c1e0e687866baafeae2b7402"
   }
 }
