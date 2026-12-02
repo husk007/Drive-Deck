@@ -97,13 +97,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "id": "wallpapers-20261202T2257Z-hiellego-pavement-seam",
+    "run_id": "wallpapers-20261202T2257Z-hiellego-pavement-seam",
+    "task_ids": [
+      "zyrardow-hiellego:BASE"
+    ],
+    "started_at": "2026-12-02T22:57:03Z",
+    "expires_at": "2026-12-02T23:52:00Z",
+    "source_commit": "ccf04b1ece6e8f445f41c832871f606d3517e3ba"
+  },
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "TODO": 507,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -703,7 +713,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -993,7 +1003,7 @@
         "2026-12-02: 102989 exact opaque prior repair pixels recovered from lossless registered crop, 389 partial pixels retained from normalized source. Road strip 6030 pixels improved, no alpha or protected changes. Full local candidate only; remaining pavement/wall/distant railing seams. docs/wallpapers/audit/2026-12-02/hiellego-curb-recovery.json"
       ],
       "attempts": 9,
-      "updated_at": "2026-12-02T22:00:23Z",
+      "updated_at": "2026-12-02T22:57:03Z",
       "queue_order": 2,
       "blocked_reason": null,
       "superseded_artifacts": [
@@ -1326,7 +1336,7 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
@@ -1355,7 +1365,7 @@
           "height": 941,
           "availability": "Exact local PNG and verified ZIP, awaiting intake PR"
         },
-        "active_method": "Partial road-side texture repair, no repeat without new visible evidence",
+        "active_method": "Bounded pavement-only photometric seam correction, verified local exact prior candidate f19b6e44; preserve rail, curb, all alpha and protected pixels; no new generation or handoff",
         "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_result": {
