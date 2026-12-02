@@ -1,5 +1,9 @@
 
 
+## 02.12.2026 — Zabrze: matte otwartych przęseł na odtworzonym masterze
+Z dokładnego ZIP-a odczytano RGB 1672×941, SHA-256 15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996. Lokalne miękkie wycięcie tła i korekta drobnych prześwitów kratownicy: silna magenta na widocznych pikselach 3022 (hard key) → 308 (pierwsza miękka próba) → 13 (lokalna korekta); 924600 pikseli przezroczystych, 10241 z częściową alfą, 132506 chronionych bez zmian. Pięć PNG odtworzono bajt w bajt. Obejrzano kompozyty przed/po i jasny/ciemny. Zachowano oryginał i geometrię; resztki obwódek, szklana winda, trzecia kondygnacja i podział warstw do dalszej naprawy. Fixture lokalny, nie BASE DONE. 4/4 aktywne handoffy; brak nowych PR, 66/658 DONE, bez nowych BASE/QA. Raport: docs/wallpapers/audit/2026-12-02/zabrze-redelivery-matte.json.
+
+
 ## 02.12.2026 — Zabrze: niezależna ponowna dostawa mastera
 Po świeżej ocenie zdjęć ulicznych i lotniczego wygenerowano właściwą wieżę ciśnień z ceglaną podstawą, filarami, ciemnym wielobocznym dachem i szklaną windą. ACCEPT_FOR_REPAIR; korekta trzeciej kondygnacji, wysokości windy, dachu i kadru pozostaje. DriveDeck-20261202T0305Z-zabrze-redelivery.zip — 1 oryginał RGB 1672×941, pełny lokalny odczyt i CRC/SHA-256 PASS. 4/4 aktywne przekazania; 66/658 DONE, bez nowych BASE/QA. Raport: docs/wallpapers/audit/2026-12-02/zabrze-independent-redelivery.json.
 
