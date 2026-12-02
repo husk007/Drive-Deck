@@ -1,5 +1,9 @@
 
 
+## 02.12.2026 — pełny niezależny readback czterech masterów i odzyskanie kolejki
+Odczytano pełne bajty kandydatów Hiellego, Wiskitek (starszy intake), Mszczonowa i Grodziska z przypiętego main 09487c4; 4/4 SHA-256 i rozmiar zgodne z receipts (8677104 bajtów). Odzyskano także dokładne starsze v2 Hiellego z biblioteki (hashlib PASS), bez deklarowania nowej korekty artystycznej. Trzy oczekujące mastery Wiskitki/Gliwice/Zabrze w zbiorczym ZIP mają poprawne CRC i SHA-256. Drugie przekazanie Skierniewic anulowano z powodu niedostępnych oryginalnych bajtów, bez odrzucenia historycznej oceny artystycznej; ponownie TODO. Aktywne przekazania 3/4; nowe DONE 0. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-02/native-candidate-readback.json).
+
+
 ## 02.12.2026 — Wiskitki: alfa odzyskanego mastera
 Na dokładnym RGB z oczekującej paczki ponownie wyliczono alfę: zachowano oba naprawione ostrołuki i grunt. Pierwszy matte odtworzył wcześniejszą maskę bajt w bajt; lokalna korekta dzwonnicy, krzyży i latarni zmniejszyła umiarkowane pozostałości magenty 98 → 71, skorygowała zielony nadmiar w 638 pikselach; 5/5 PNG powtórzono bajt w bajt. Obejrzano źródło i kompozyty na jasnym/ciemnym tle; pozostały obwódki i geometria. Nie jest to produkcyjne BASE, nowe przekazania 0, 4/4 aktywne, brak nowych PR; 66/658 DONE. Raport: docs/wallpapers/audit/2026-12-02/wiskitki-recovery-matte.json.
 
