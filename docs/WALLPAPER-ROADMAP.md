@@ -1,5 +1,9 @@
 
 
+## 02.12.2026 — Gliwice: matte na odzyskanym masterze
+Z nowego, rzeczywistego ZIP-a odczytano RGB 1672×941, SHA-256 527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8. Przezroczyste piksele: 1 221 223; częściowa alfa: 26 631. Silna magenta na widocznych pikselach: 7617 (hard key) → 0 (soft matte), 325 498 pikseli chronionych bez zmian. Pięć PNG odtworzono bajt w bajt. Obejrzano kompozyty i detale kratownicy. Pozostały słabsze obwódki, geometria i własność roślinności. Fixture lokalny, nie BASE DONE. Handoff bez zmian, 3/4 aktywne, brak nowych PR; Zabrze HOLD do zmiany metody. Raport: docs/wallpapers/audit/2026-12-02/gliwice-redelivery-matte.json.
+
+
 ## 30.11.2026 — Olsztyn: niezależna generacja mastera
 Olsztyn-zamek:BASE: poprawne miejsce po wcześniejszym błędzie kontekstu. 1 realny RGB PNG 1672×941, ACCEPT_FOR_REPAIR, nowy ZIP DriveDeck-20261130T0202Z-olsztyn.zip ze zweryfikowanym manifestem i pełnym odczytem. Dalsze miejscowe korekty: górny margines szczytu, proporcje mostu/progu, miejsca nasadzeń wierzby, oddzielenie wody i alfy. Hiellego bez duplikatu, poprzedni handoff nadal oczekuje. 62/610 DONE, 0 BASE DONE, 2/4 aktywnych przekazań, lease zwolniony. Raport: docs/wallpapers/audit/2026-11-30/olsztyn-independent-master.json.
 

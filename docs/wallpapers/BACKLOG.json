@@ -97,22 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T0056Z-gliwice-redelivery-matte",
-    "started_at": "2026-12-02T00:56:00Z",
-    "expires_at": "2026-12-02T01:56:00Z",
-    "source_commit": "9a55b6c8d4f10b9d79941cfdf7a13989caa9247b",
-    "task_ids": [
-      "gliwice-radiostacja:BASE"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 38,
+    "REWORK": 39,
     "TODO": 508,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -15213,7 +15204,7 @@
       "id": "gliwice-radiostacja:BASE",
       "scene_id": "gliwice-radiostacja",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "gliwice-radiostacja:REF"
       ],
@@ -15236,26 +15227,19 @@
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
+        "2026-12-02: new redelivery master verified from exact ZIP and soft lattice alpha pilot visibly improved strong magenta spill 7617 -> 0 vs hard key. Five PNG outputs replay byte-identical; fixture only. Original handoff unchanged. docs/wallpapers/audit/2026-12-02/gliwice-redelivery-matte.json"
       ],
       "queue_order": 288,
-      "lease": {
-        "run_id": "wallpapers-20261202T0056Z-gliwice-redelivery-matte",
-        "started_at": "2026-12-02T00:56:00Z",
-        "expires_at": "2026-12-02T01:56:00Z",
-        "source_commit": "9a55b6c8d4f10b9d79941cfdf7a13989caa9247b",
-        "task_ids": [
-          "gliwice-radiostacja:BASE"
-        ]
-      },
+      "lease": null,
       "updated_at": "2026-12-02T00:05:00Z",
       "attempts": 3,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
-        "next_action": "Keep this independent RGB original as best available source. Increase top margin and slim lower legs/railings with registered framing or targeted art; document ground-camera alternative, real planting footprints and separate baked trees/hedges; build soft alpha for all lattice openings, verify thin braces and concrete foot contacts on light/dark compositions, export registered architecture and terrain only after geometry and full readback QA.",
+        "next_action": "Retain original handoff and this reproducible fixture. Next source-pinned repair: register a common wider frame to increase summit clearance without cropping lamps or foundation; refine overly broad lattice, remove or separate baked planting and resolve residual soft spill; revalidate after geometry correction. No duplicate matte without changed source or method.",
         "best_version": "gliwice-radiostacja-20261202T0001Z-redelivery-v1",
         "accepted_for_repair": true,
         "source_candidates": [
@@ -15264,10 +15248,9 @@
         ],
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-02/industrial-redelivery-0001.json",
-          "source_sha256": "527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8",
-          "handoff": "gliwice-radiostacja-20261202T0001Z-redelivery",
-          "state": "WAITING_UPLOAD"
+          "report": "docs/wallpapers/audit/2026-12-02/gliwice-redelivery-matte.json",
+          "decision": "IMPROVED_LOCAL_REDELIVERY_MATTE_FIXTURE_ONLY",
+          "source_sha256": "527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8"
         },
         "active_method": "Source-pinned new redelivery RGB: compare hard key vs source-adaptive fractional matte, inspect lattice openings and day/night composites; no new handoff.",
         "latest_technical_fixture": {
@@ -15331,6 +15314,29 @@
           "previous_candidate": "gliwice-radiostacja-20261201T1301Z-master-v1",
           "sha256": "06ed53711bc958fb219f781c62186acd1824846486326894e39eca3c98c79e0f",
           "source_available": false
+        },
+        "latest_redelivery_matte": {
+          "report": "docs/wallpapers/audit/2026-12-02/gliwice-redelivery-matte.json",
+          "script": "scripts/wallpapers/pilot_gliwice_redelivery_matte.py",
+          "source_sha256": "527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8",
+          "decision": "IMPROVED_LOCAL_REDELIVERY_MATTE_FIXTURE_ONLY",
+          "metrics": {
+            "key_rgb": [
+              251,
+              3,
+              251
+            ],
+            "sky_core_pixels": 1221223,
+            "enclosed_or_separate_key_components_ge8_excluding_largest": 113,
+            "transparent_pixels": 1221223,
+            "partial_alpha_pixels": 26631,
+            "hard_removed_soft_visible": 14841,
+            "protected_pixels_unchanged": 325498,
+            "bottom_61_rows_opaque_unchanged": true,
+            "strong_magenta_visible_hard": 7617,
+            "strong_magenta_visible_soft": 0
+          },
+          "production_ready": false
         }
       },
       "failure_key": "GLIWICE_REDELIVERY_PENDING_INTAKE",
@@ -28410,5 +28416,11 @@
     },
     "batch": "DriveDeck-20261202T0001Z-gliwice-redelivery.zip",
     "batch_sha256": "4cb11acfeaae76affe8048d560b15c27d6f14057c1e0e687866baafeae2b7402"
+  },
+  "last_gliwice_redelivery_matte": {
+    "report": "docs/wallpapers/audit/2026-12-02/gliwice-redelivery-matte.json",
+    "decision": "IMPROVED_LOCAL_REDELIVERY_MATTE_FIXTURE_ONLY",
+    "new_done": 0,
+    "source_sha256": "527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8"
   }
 }

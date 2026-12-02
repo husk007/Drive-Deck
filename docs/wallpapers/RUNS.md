@@ -1171,3 +1171,7 @@ Dwa ostrolukowe okna pod zegarem i okulusem przywrocone przez rejestracje fragme
 
 ## 02.12.2026 — Gliwice: odtworzony master radiostacji, Zabrze do niezależnego wznowienia
 Nowy właściwy RGB master Gliwic 1672×941, ACCEPT_FOR_REPAIR, 1777164 B, SHA-256 527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8. ZIP DriveDeck-20261202T0001Z-gliwice-redelivery.zip (1591695 B) zweryfikowany z pełnym odczytem i manifestem. 3 powtórzenia masztu zamiast Zabrza odrzucono, nie przekazano; HOLD dla powtórzonej metody, świeży kontekst lub odzyskanie oryginału. 3/4 aktywne handoffy; istniejący ZIP Wiskitek ponownie zweryfikowany. 66/658 DONE, 43 REWORK, 548 TODO, 1 REVIEW, brak nowych BASE DONE i pełnych QA. Lease zwolniony. Raport: docs/wallpapers/audit/2026-12-02/industrial-redelivery-0001.json.
+
+
+## 02.12.2026 — Gliwice: matte na odzyskanym masterze
+Z nowego, rzeczywistego ZIP-a odczytano RGB 1672×941, SHA-256 527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8. Przezroczyste piksele: 1 221 223; częściowa alfa: 26 631. Silna magenta na widocznych pikselach: 7617 (hard key) → 0 (soft matte), 325 498 pikseli chronionych bez zmian. Pięć PNG odtworzono bajt w bajt. Obejrzano kompozyty i detale kratownicy. Pozostały słabsze obwódki, geometria i własność roślinności. Fixture lokalny, nie BASE DONE. Handoff bez zmian, 3/4 aktywne, brak nowych PR; Zabrze HOLD do zmiany metody. Raport: docs/wallpapers/audit/2026-12-02/gliwice-redelivery-matte.json.
