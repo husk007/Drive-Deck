@@ -1191,3 +1191,7 @@ Z dokładnego ZIP-a odczytano RGB 1672×941, SHA-256 15973b75cc5ed04c1be38903b25
 
 ## 02.12.2026 — Zabrze: odwracalny podział szklanej windy i łączników
 Na przypiętym masterze i zweryfikowanej wcześniejszej alfie wydzielono 84 305 widocznych pikseli zespołu windy i mostów; 16 561 pikseli styku pozostawiono jako niepewne, nie zgadywano optycznej przezroczystości. Ponowne złożenie identyczne RGBA, dzień/noc i 7/7 PNG odtworzonych bajt w bajt. Obejrzano źródło, trzy zdjęcia obiektu i maskę. Złożono też jedną paczkę z trzema oczekującymi oryginałami (Wiskitki, Gliwice, Zabrze), bez zmiany handoff_id i hashy, CRC PASS. Skierniewice pozostają w rejestrze, ale brak oryginału w bieżącym środowisku. 4/4 handoffy; brak nowych PR; 66/658 DONE, bez nowych BASE/QA. Fixture nieprodukcyjny, geometria i optyczne szkło wymagają dalszej pracy. Raport: docs/wallpapers/audit/2026-12-02/zabrze-glass-ownership.json.
+
+
+## 02.12.2026 — Wiskitki: alfa odzyskanego mastera
+Na dokładnym RGB z oczekującej paczki ponownie wyliczono alfę: zachowano oba naprawione ostrołuki i grunt. Pierwszy matte odtworzył wcześniejszą maskę bajt w bajt; lokalna korekta dzwonnicy, krzyży i latarni zmniejszyła umiarkowane pozostałości magenty 98 → 71, skorygowała zielony nadmiar w 638 pikselach; 5/5 PNG powtórzono bajt w bajt. Obejrzano źródło i kompozyty na jasnym/ciemnym tle; pozostały obwódki i geometria. Nie jest to produkcyjne BASE, nowe przekazania 0, 4/4 aktywne, brak nowych PR; 66/658 DONE. Raport: docs/wallpapers/audit/2026-12-02/wiskitki-recovery-matte.json.

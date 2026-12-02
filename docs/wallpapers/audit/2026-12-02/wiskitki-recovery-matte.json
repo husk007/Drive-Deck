@@ -1,0 +1,100 @@
+{
+  "run_id": "wallpapers-20261202T0604Z-wiskitki-recovery-matte",
+  "input_head": "df7ae5a076ce167aa9144b0cceeac5f3ec41443b",
+  "reservation_commit": "29920f75066f0013edb753403213e9b61f4e88f9",
+  "task_id": "wiskitki-kosciol:BASE",
+  "source_candidate": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
+  "source_zip": "DriveDeck-20261202T0500Z-three-pending-masters.zip",
+  "source_manifest_crc_hash_verified": true,
+  "source_matches_handoff": true,
+  "decision": "IMPROVED_LOCAL_FIXTURE_NOT_PRODUCTION",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "reference_record": "assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
+  "reference_review": "Used previously inspected, pinned reference record and prior art decisions; no fresh photo pixels opened this run. Technical pilot preserves geometry.",
+  "visual_review": "Opened recovered source, before/after details and full day and dark-background composites. Soft matte better preserves fine fence and cross outlines than hard key; localized bell weak key and neutral metal correction reduce colored fringes without touching repaired lancets. Green/pink traces still visible at some spires, fence, lamp, and bell/roof contacts. Dark background is an alpha diagnostic, not night lighting. No new art or geometry freeze.",
+  "metrics": {
+    "source_sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e",
+    "source_bytes": 1687489,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "key_rgb": [
+      252,
+      3,
+      251
+    ],
+    "sky_core_pixels": 884959,
+    "transparent_pixels": 885002,
+    "partial_alpha_pixels": 8695,
+    "protected_pixels_unchanged": 679574,
+    "ground_below_y790_opaque": true,
+    "repaired_lancets_unchanged": true,
+    "separate_chroma_components_ge_8px": [
+      229,
+      83,
+      44,
+      22,
+      17,
+      16,
+      14,
+      13,
+      10,
+      8
+    ],
+    "green_edge_corrected_pixels": 638,
+    "strong_magenta_visible_before_despill": 0,
+    "strong_magenta_visible_after_despill": 0,
+    "moderate_magenta_hard": 2042,
+    "moderate_magenta_soft_before_refinement": 98,
+    "moderate_magenta_soft": 71,
+    "changed_rgba_pixels_vs_initial_soft": 698,
+    "changed_alpha_pixels_vs_initial_soft": 64,
+    "initial_soft_alpha_sha256": "5f9020ce34bab88db67afb7db399ac09629a5c8c57a7a6c9a7caec7edaa1c260",
+    "files": {
+      "alpha-pilot.png": {
+        "bytes": 24656,
+        "sha256": "fd005052a21edba857c138e8597e76a397ff5e2688331a0f0869e49194bc4d00"
+      },
+      "day-composite.png": {
+        "bytes": 1172188,
+        "sha256": "a9e0fcf84f5e9286cc01b16a77cc125db638dbfc1afddc6bd515af98c70e8b27"
+      },
+      "detail-comparison.png": {
+        "bytes": 176752,
+        "sha256": "011ca547f9d75741433679af18323f4e49183a3ba96be998e48e9b2ffde32f56"
+      },
+      "foreground-pilot.png": {
+        "bytes": 1337747,
+        "sha256": "be6c195388ef4e30fc1050e4faac665269673a62d7779be3004639ee56dab90c"
+      },
+      "night-composite.png": {
+        "bytes": 1167170,
+        "sha256": "1d40d0491dd4b72f5d1eec3b015470e17594311072c5860f3cf84f4dc5d63209"
+      }
+    },
+    "production_ready": false
+  },
+  "script_path": "scripts/wallpapers/pilot_wiskitki_recovery_matte.py",
+  "script_git_blob": "f4eb9ea9b822ff8c7c5b01922388b5e04fe46682",
+  "script_sha256": "6c3a99fcfd8ef54f7e87c6456c12cbe099f1d42d8bec615442a80401b42df602",
+  "local_replay_byte_identical": 5,
+  "local_metrics_replay_identical": true,
+  "alpha_exact_match": true,
+  "full_remote_binary_readback": false,
+  "full_production_audit": false,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "active_handoffs": 4,
+  "latest_pr": 17,
+  "lease_released": true,
+  "counts": {
+    "DONE": 66,
+    "REWORK": 44,
+    "TODO": 547,
+    "REVIEW": 1
+  },
+  "next_action": "Retain exact corrected RGB pending import. Rebuild upper tower gable silhouettes and reddish louvers from visually checked reference, preserve corrected lower lancets and existing geometry outside patches; then regenerate this source-specific matte on changed geometry. Remaining green/pink fringes at spires/fence and bell/roof contacts require art-aware refinement, not another unchanged threshold test. Verify plant anchors and separate terrain/architecture before production QA. No duplicate handoff.",
+  "production_ready": false
+}
