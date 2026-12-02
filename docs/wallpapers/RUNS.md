@@ -1179,3 +1179,7 @@ Z nowego, rzeczywistego ZIP-a odczytano RGB 1672×941, SHA-256 527c9afc5262d6eaf
 
 ## 02.12.2026 — Gliwice: wspólny szerszy kadr na odzyskanym masterze
 Próby 1,00 / 0,94 / 0,90 na dokładnym oryginale i zweryfikowanej alfie. Wariant 0,94: margines anteny (alfa > 32) 12 → 68 px, bez obcięcia źródłowego kadru, 94 100 pikseli po bokach jawnie nieznanych. 6 PNG odtworzono bajt w bajt; porównanie obejrzane, brak zamrożenia kamery i produkcyjnego BASE. Następnie odtworzyć boczne pasy i zweryfikować geometrię. Handoff bez zmian, 3/4 aktywne, brak nowych PR. 66/658 DONE, w tym 0 nowych BASE/QA. Raport: docs/wallpapers/audit/2026-12-02/gliwice-wider-frame.json.
+
+
+## 02.12.2026 — Zabrze: niezależna ponowna dostawa mastera
+Po świeżej ocenie zdjęć ulicznych i lotniczego wygenerowano właściwą wieżę ciśnień z ceglaną podstawą, filarami, ciemnym wielobocznym dachem i szklaną windą. ACCEPT_FOR_REPAIR; korekta trzeciej kondygnacji, wysokości windy, dachu i kadru pozostaje. DriveDeck-20261202T0305Z-zabrze-redelivery.zip — 1 oryginał RGB 1672×941, pełny lokalny odczyt i CRC/SHA-256 PASS. 4/4 aktywne przekazania; 66/658 DONE, bez nowych BASE/QA. Raport: docs/wallpapers/audit/2026-12-02/zabrze-independent-redelivery.json.

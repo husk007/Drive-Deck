@@ -97,22 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T0305Z-zabrze-independent",
-    "started_at": "2026-12-02T03:05:00Z",
-    "expires_at": "2026-12-02T04:00:00Z",
-    "source_commit": "92d41cc6a93683ee57f99ba14dc0986ff073f3b9",
-    "task_ids": [
-      "zabrze-wieza-cisnien:BASE"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -15697,7 +15688,7 @@
       "id": "zabrze-wieza-cisnien:BASE",
       "scene_id": "zabrze-wieza-cisnien",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zabrze-wieza-cisnien:REF"
       ],
@@ -15711,11 +15702,12 @@
       "qa": {
         "status": "REWORK",
         "production_approved": false,
-        "report_path": "docs/wallpapers/audit/2026-12-02/industrial-redelivery-0001.json",
+        "report_path": "docs/wallpapers/audit/2026-12-02/zabrze-independent-redelivery.json",
         "findings": [
           "ACCEPT_FOR_REPAIR. Visually inspected actual street photographs from Sztuka Architektury and Procural and aerial photograph from naTemat; pinned Commons source metadata checked, not claiming fresh visual inspection of that exact photograph. Generated master has recognizable octagonal brick water tower, open bays with brick piers and central core, steel ring walkway, dark octagonal tank and adjacent glazed lift shaft; full object and continuous pavement visible. No fatal identity flaw. Main roof is too broad/vertical with separate shallow hip and oversized cupola rather than the real steep dark tapered roof; glass lift stops too low relative to tank and upper bridge attaches too low; plinth shows two rather than three rows of windows. Baked shrubs, fence and distant buildings require separation/reference checking. Top antenna nearly touches edge. No weather or lights; magenta RGB key is input only. Minor window details tolerable before geometry freeze.",
           "Local Zabrze soft open-bay matte pilot: Compared actual source with viewed Sztuka Architektury, Procural and aerial naTemat photos. Recognizable support arrangement, ring walkway and glass lift; original roof/tank shape, lift height and plinth storeys remain inaccurate. Soft matte clears magenta in open bays and steel railing more convincingly than hard key; day and dark background composites inspected, some faint purple railing/fence edges remain, thin metal not fully validated. Glazed facade interior and ground protection preserved exactly. No final night lighting, no geometry change, no production BASE.",
-          "Generator continued prior Gliwice context instead of Zabrze; inspected three incorrect outputs, no water tower or glass lift. None packaged. Do not repeat this context; use independent fresh generation, or recover exact prior Zabrze bytes. No claim of technical or artistic acceptance."
+          "Generator continued prior Gliwice context instead of Zabrze; inspected three incorrect outputs, no water tower or glass lift. None packaged. Do not repeat this context; use independent fresh generation, or recover exact prior Zabrze bytes. No claim of technical or artistic acceptance.",
+          "Actual new RGB inspected against the freshly viewed street photograph (Sztuka architektury), close-up (Procural) and aerial photograph (naTemat). Correct recognizable octagonal brick water tower, brick support piers with open bays and central core, trussed circular walkway, charcoal polygonal mansard roof, glazed cupola and separate modern glass stair/elevator shaft with two bridges. No radio mast or mine shaft. Entire building and street contact visible, neutral unlit openings, continuous pavement and lawns; no people, vehicles or weather. The plinth shows two rows instead of three, roof broad and upper facets/cupola oversized, lift shorter than actual and upper bridge too low; upper clearance narrow and background bare. These are repairable before camera freeze; small window/planting differences tolerated. No fatal identity flaw."
         ]
       },
       "notes": [
@@ -15724,46 +15716,35 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
       "queue_order": 300,
-      "lease": {
-        "run_id": "wallpapers-20261202T0305Z-zabrze-independent",
-        "started_at": "2026-12-02T03:05:00Z",
-        "expires_at": "2026-12-02T04:00:00Z",
-        "source_commit": "92d41cc6a93683ee57f99ba14dc0986ff073f3b9",
-        "task_ids": [
-          "zabrze-wieza-cisnien:BASE"
-        ]
-      },
-      "updated_at": "2026-12-02T03:05:00Z",
-      "attempts": 3,
+      "lease": null,
+      "updated_at": "2026-12-02T03:06:00Z",
+      "attempts": 4,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "REGENERATE_UNDELIVERED",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "active_method": "Fresh single-subject generation after actual newly viewed street and aerial photographs; explicit brick octagonal base, eight piers, dark polygonal roof and modern glass elevator, not a radio mast or mine shaft.",
         "active_source": {
-          "source_commit": "5fa1c1ce1fb5e05755993726dae608846f2cd714",
+          "source_commit": "92d41cc6a93683ee57f99ba14dc0986ff073f3b9",
           "reference_blob": "82fea5592362d63a2bbdd5909347e8f136a759de",
           "camera_blob": "d56bc95d099fb74bb70e7f00c94e5a9963d46cda"
         },
-        "next_action": "Switch to independently targeted fresh generation after new input/context or recover original. Until then continue independent TODO/repairs.",
-        "best_version": null,
-        "accepted_for_repair": false,
+        "next_action": "Preserve this original as best available independent master. Restore third plinth storey, adjust lift height and top bridge, refine dark planar roof and small cupola against viewed street/aerial photos, widen frame and reconstruct documented peripheral terrain/fence and planting sites. Separate brick piers and central core, steel ring and open-bay chroma with soft matte; preserve glass interiors, check day/night composites. No geometry freeze or production BASE until registered layers, audit and native readback.",
+        "best_version": "zabrze-wieza-cisnien-20261202T0305Z-redelivery-v1",
+        "accepted_for_repair": true,
         "source_candidates": [
           "zabrze-wieza-cisnien-20261201T1500Z-master-v1",
           "zabrze-20261202T0001Z-context-repeat-1",
           "zabrze-20261202T0001Z-context-repeat-2",
-          "zabrze-20261202T0001Z-context-repeat-3"
+          "zabrze-20261202T0001Z-context-repeat-3",
+          "zabrze-wieza-cisnien-20261202T0305Z-redelivery-v1"
         ],
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-02/industrial-redelivery-0001.json",
-          "decision": "NO_ACCEPTED_ZABRZE_MASTER",
-          "wrong_outputs": [
-            "zabrze-20261202T0001Z-context-repeat-1",
-            "zabrze-20261202T0001Z-context-repeat-2",
-            "zabrze-20261202T0001Z-context-repeat-3"
-          ]
+          "report": "docs/wallpapers/audit/2026-12-02/zabrze-independent-redelivery.json",
+          "decision": "ACCEPT_FOR_REPAIR",
+          "source_sha256": "15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996"
         },
         "latest_technical_fixture": {
           "report": "docs/wallpapers/audit/2026-12-01/zabrze-open-bays-matte.json",
@@ -15773,8 +15754,8 @@
           "rgba_sha256": "6fdea8f2d75c26e88ea29e0d16a13eaa61718537a58e98b947f8d65c5eba0f1e",
           "production_ready": false
         },
-        "failure_key": "ZABRZE_GENERATOR_CONTEXT_REPEATED_GLIWICE",
-        "resume_condition": "Use isolated new Zabrze generation context, with verified street photos and explicit octagonal brick tank + glass lift, or exact old original recovery; do not retry unchanged prior context.",
+        "failure_key": "ZABRZE_REDELIVERY_PENDING_INTAKE",
+        "resume_condition": "Exact original intake or local exact bytes for registered art and technical repair; no duplicate generation.",
         "latest_roof_registration_trial": {
           "report": "docs/wallpapers/audit/2026-12-01/zabrze-roof-registration-trial.json",
           "decision": "REJECT_BOTH_LOCAL_WARP_TRIALS_RETAIN_BEST_MASTER",
@@ -15814,7 +15795,7 @@
           }
         ],
         "best_master_path": null,
-        "quality_gate": "REGENERATE_REQUIRED",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_transfer_recovery": {
           "run_id": "wallpapers-20261201-missing-handoff-recovery-44b6a5d",
           "report": "docs/wallpapers/audit/2026-12-01/missing-handoff-recovery-44b6a5d.json",
@@ -15824,8 +15805,8 @@
           "source_available": false
         }
       },
-      "failure_key": "ZABRZE_GENERATOR_CONTEXT_REPEATED_GLIWICE",
-      "resume_condition": "Use isolated new Zabrze generation context, with verified street photos and explicit octagonal brick tank + glass lift, or exact old original recovery; do not retry unchanged prior context."
+      "failure_key": "ZABRZE_REDELIVERY_PENDING_INTAKE",
+      "resume_condition": "Exact original intake or local exact bytes for registered art and technical repair; no duplicate generation."
     },
     {
       "id": "zabrze-wieza-cisnien:DEPTH",
@@ -25965,7 +25946,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "wallpapers-20261201T1405Z-gliwice-lattice: improved local matte only, no production acceptance.",
+  "last_run_note": "wallpapers-20261202T0305Z-zabrze-independent: actual Zabrze original recovered by fresh independent generation; candidate only, four pending transfers.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -28476,5 +28457,30 @@
     "unknown_pixels": 94100,
     "local_replay_files": 6,
     "production_ready": false
+  },
+  "last_zabrze_independent_redelivery": {
+    "run_id": "wallpapers-20261202T0305Z-zabrze-independent",
+    "task_id": "zabrze-wieza-cisnien:BASE",
+    "handoff_id": "zabrze-wieza-cisnien-20261202T0305Z-redelivery",
+    "candidate_id": "zabrze-wieza-cisnien-20261202T0305Z-redelivery-v1",
+    "report": "docs/wallpapers/audit/2026-12-02/zabrze-independent-redelivery.json",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996",
+    "batch": "DriveDeck-20261202T0305Z-zabrze-redelivery.zip",
+    "batch_bytes": 1954646,
+    "batch_sha256": "7671dcf8b5cecfa271e0936f26fc6c10dace3ffb163a6754413822f0033104b6",
+    "new_generations": 1,
+    "accepted_for_repair": 1,
+    "rejected": 0,
+    "new_done": 0,
+    "active_handoffs": 4,
+    "lease_released": true,
+    "production_ready": false,
+    "counts": {
+      "DONE": 66,
+      "REWORK": 44,
+      "TODO": 547,
+      "REVIEW": 1
+    }
   }
 }
