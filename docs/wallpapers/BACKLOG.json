@@ -97,11 +97,21 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261202T1500Z-hiellego-registered-art",
+    "task_ids": [
+      "zyrardow-hiellego:BASE"
+    ],
+    "source_head": "a58230ab2f63383bc0ec2df4d0a2a0f98fe27bd3",
+    "started_at": "2026-12-02T15:00:00Z",
+    "lease_expires_at": "2026-12-02T15:55:00Z",
+    "purpose": "Use exact recovered native old v2 source and registered repair mask; local art correction only, no new handoff"
+  },
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "IN_PROGRESS": 1,
+    "REWORK": 39,
     "TODO": 507,
     "REVIEW": 1
   },
@@ -703,7 +713,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -990,7 +1000,7 @@
         "2026-12-02: older v2 alpha interior normalized in memory; 1,336,320 alpha bytes corrected, all RGB and transparent sky unchanged. Exact patch and visual comparison persisted, full PNG export not yet persisted. docs/wallpapers/audit/2026-12-02/hiellego-old-v2-alpha-normalization.json"
       ],
       "attempts": 9,
-      "updated_at": "2026-12-02T14:04:20Z",
+      "updated_at": "2026-12-02T15:00:00Z",
       "queue_order": 2,
       "blocked_reason": null,
       "superseded_artifacts": [
@@ -1323,7 +1333,7 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
@@ -1352,7 +1362,7 @@
           "height": 941,
           "availability": "Exact local PNG and verified ZIP, awaiting intake PR"
         },
-        "active_method": "Source-bound opaque interior alpha patch with exact RGBA replay; art correction still queued",
+        "active_method": "ImageGen local repair of old v2, protected by source-bound repair mask and native before/after registration; retain best source unless visually improved",
         "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_result": {
@@ -1644,9 +1654,20 @@
           "full_corrected_png_persisted": false,
           "production_ready": false,
           "next_action": "Perform registered local artistic correction on older v2 using repair-domain mask: replace left concrete parapet and planter row with railing and paved sidewalk; use normalized alpha replay as technical base. Preserve shallower bridge and right rear building; then separately inspect remaining edge color/alpha and real planting geometry. Do not generate roots/crowns or open new handoff while 4 pending; work other independent scenes if art input unavailable."
+        },
+        "repair_input": {
+          "source_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+          "sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+          "bytes": 2955266,
+          "library_id": "libfile_852093843bc081918d47774e4568b508",
+          "mask_sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7"
         }
       },
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261202T1500Z-hiellego-registered-art",
+        "expires_at": "2026-12-02T15:55:00Z",
+        "previous_status": "REWORK"
+      }
     },
     {
       "id": "zyrardow-hiellego:DEPTH",
