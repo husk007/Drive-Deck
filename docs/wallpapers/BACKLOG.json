@@ -97,13 +97,22 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261202T0056Z-gliwice-redelivery-matte",
+    "started_at": "2026-12-02T00:56:00Z",
+    "expires_at": "2026-12-02T01:56:00Z",
+    "source_commit": "9a55b6c8d4f10b9d79941cfdf7a13989caa9247b",
+    "task_ids": [
+      "gliwice-radiostacja:BASE"
+    ]
+  },
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 38,
     "TODO": 508,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -15204,7 +15213,7 @@
       "id": "gliwice-radiostacja:BASE",
       "scene_id": "gliwice-radiostacja",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "gliwice-radiostacja:REF"
       ],
@@ -15230,14 +15239,22 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
       "queue_order": 288,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261202T0056Z-gliwice-redelivery-matte",
+        "started_at": "2026-12-02T00:56:00Z",
+        "expires_at": "2026-12-02T01:56:00Z",
+        "source_commit": "9a55b6c8d4f10b9d79941cfdf7a13989caa9247b",
+        "task_ids": [
+          "gliwice-radiostacja:BASE"
+        ]
+      },
       "updated_at": "2026-12-02T00:05:00Z",
-      "attempts": 2,
+      "attempts": 3,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
-        "previous_status": "TODO",
+        "previous_status": "REWORK",
         "next_action": "Keep this independent RGB original as best available source. Increase top margin and slim lower legs/railings with registered framing or targeted art; document ground-camera alternative, real planting footprints and separate baked trees/hedges; build soft alpha for all lattice openings, verify thin braces and concrete foot contacts on light/dark compositions, export registered architecture and terrain only after geometry and full readback QA.",
         "best_version": "gliwice-radiostacja-20261202T0001Z-redelivery-v1",
         "accepted_for_repair": true,
@@ -15252,7 +15269,7 @@
           "handoff": "gliwice-radiostacja-20261202T0001Z-redelivery",
           "state": "WAITING_UPLOAD"
         },
-        "active_method": "Independent new RGB illustration after exact-byte recovery failed; inspected actual alternate street photographs; target identity gate.",
+        "active_method": "Source-pinned new redelivery RGB: compare hard key vs source-adaptive fractional matte, inspect lattice openings and day/night composites; no new handoff.",
         "latest_technical_fixture": {
           "report": "docs/wallpapers/audit/2026-12-01/gliwice-lattice-matte.json",
           "source_sha256": "06ed53711bc958fb219f781c62186acd1824846486326894e39eca3c98c79e0f",
