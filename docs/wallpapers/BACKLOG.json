@@ -97,23 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T1702Z-hiellego-local-edit",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "source_head": "d32f00b2536a6b4ec518a609a715fa4553f53aea",
-    "started_at": "2026-12-02T17:02:32Z",
-    "lease_expires_at": "2026-12-02T17:55:00Z",
-    "purpose": "Use mounted exact normalized old v2 source, source-specific repair mask and new isolated image edit; no new handoff or runtime changes"
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -713,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -998,10 +988,11 @@
         "2026-12-02: new Hiellego corrective alternate restores pale left framing, railing and bare right planting wells; not a localized pixel edit; preserve previous sources and verify new original after intake. docs/wallpapers/audit/2026-12-02/hiellego-v2-corrective-alternate.json",
         "2026-12-02: historical Onet image preview recovered and reviewed; older v2 is preferred geometry-first input (rear right upper block retained; shallow bridge); new alternate retained as equipment reference and accepted-for-repair fallback. No new production layer or status change. docs/wallpapers/audit/2026-12-02/hiellego-reference-geometry-gate.json",
         "2026-12-02: older v2 alpha interior normalized in memory; 1,336,320 alpha bytes corrected, all RGB and transparent sky unchanged. Exact patch and visual comparison persisted, full PNG export not yet persisted. docs/wallpapers/audit/2026-12-02/hiellego-old-v2-alpha-normalization.json",
-        "2026-12-02: expired local-art lease recovered without evidence of a finished art edit; full native normalized old v2 PNG independently reconstructed, encoded, decoded, verified and visually inspected. No new handoff or production acceptance. docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json"
+        "2026-12-02: expired local-art lease recovered without evidence of a finished art edit; full native normalized old v2 PNG independently reconstructed, encoded, decoded, verified and visually inspected. No new handoff or production acceptance. docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json",
+        "2026-12-02: actual isolated local-edit output rejected for defining bridge topology/glazing loss and failed registration; prior best sources preserved; method HOLD. docs/wallpapers/audit/2026-12-02/hiellego-local-edit-registration-reject.json"
       ],
       "attempts": 9,
-      "updated_at": "2026-12-02T17:02:32Z",
+      "updated_at": "2026-12-02T17:05:00Z",
       "queue_order": 2,
       "blocked_reason": null,
       "superseded_artifacts": [
@@ -1334,12 +1325,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "HOLD",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "Use full native normalized old v2 source (verified decoded digest) and source-bound repair-domain mask for local artistic replacement of left parapet/planter row. Require actual edited pixels and registration before accepting; if art source/tool cannot return usable bytes, move to independent eligible repair; do not repeat alpha-only work.",
+        "next_action": "HOLD unconstrained whole-frame ImageGen edit method. Preserve older normalized v2 as geometry source and prior accepted alternate as furnishing reference. Resume only on a verified mask-constrained inpaint or registered isolated donor patch with actual pixels and seam QA; do not retry an identical whole-frame edit. Advance independent eligible repairs (zyrardow-kosciol:BASE next by queue_order), and reconcile four pending handoffs before fresh generations.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1363,7 +1354,7 @@
           "height": 941,
           "availability": "Exact local PNG and verified ZIP, awaiting intake PR"
         },
-        "active_method": "Isolated edit of recovered normalized old v2, with source-bound repair mask and guarded native registration; compare to source and documented furnishing reference",
+        "active_method": "Whole-frame edit failed registration; HOLD until actual constrained method",
         "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_result": {
@@ -1664,13 +1655,63 @@
           "new_full_qa": 0,
           "active_handoffs": 4,
           "report": "docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json"
+        },
+        "latest_local_edit_registration": {
+          "run_id": "wallpapers-20261202T1702Z-hiellego-local-edit",
+          "task_id": "zyrardow-hiellego:BASE",
+          "scene_id": "zyrardow-hiellego",
+          "source_head": "d32f00b2536a6b4ec518a609a715fa4553f53aea",
+          "lease_commit": "0c2caa96a27e149bdd13cc425b055dbb5f972a97",
+          "decision": "REJECTED_LOCAL_EDIT_REGISTRATION",
+          "quality_gate_existing": "ACCEPT_FOR_REPAIR",
+          "source": {
+            "file": "normalized-old-v2.png",
+            "sha256": "4005ce96bb3076c4a4f64189e658ed945148d060b1ac41d1e12ed8fe5a257033",
+            "bytes": 2779650,
+            "width": 1672,
+            "height": 941,
+            "mode": "RGBA",
+            "repair_mask_sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7"
+          },
+          "candidate": {
+            "id": "zyrardow-hiellego-20261202T1702Z-local-edit-v1",
+            "generation_id": "e06ae448-0515-41f0-af69-71a68d77ec28",
+            "conversation_file_id": "file_000000000c08821287e5382e5df1a7be",
+            "file": "a_crisp_photorealistic_wide_angle_street_scene_n.png",
+            "sha256": "63d3076712e31b7328980f1fcb7c90fc1e53da50e212a18910dd4126b842dda4",
+            "bytes": 3055165,
+            "width": 1672,
+            "height": 941,
+            "mode": "RGB",
+            "full_local_decode": true,
+            "visual_accepted": false
+          },
+          "registration": {
+            "method": "OpenCV SIFT 12000 features; source mask excludes repair domain and alpha<=250; Lowe ratio 0.7; RANSAC 3px",
+            "source_keypoints": 11429,
+            "candidate_keypoints": 12000,
+            "ratio_matches": 30,
+            "homography_inliers": 5,
+            "similarity_inliers": 2,
+            "protected_opaque_pixels": 1236830,
+            "protected_rgb_changed_pixels": 1236808,
+            "protected_rgb_mean_absolute_difference": 50.620571407010935
+          },
+          "finding": "Actual generated image replaces left planters with a railing but changes the entire camera and reverses the relative widths of the bridge arches (wide left, narrow right); removes the characteristic enclosed horizontal glazed tier and adds right raised beds and seasonal vegetation. Source has narrow left arch, broad right arch and glazed tier. Not a usable registered correction; reject this new full-frame result only, not the existing masters. No validated donor patch: outside the source repair mask, 1,236,808 of 1,236,830 protected opaque pixels differ; SIFT 30 ratio-test matches, homography only 5 inliers, similarity only 2. A global transform is not defensible.",
+          "reference_evidence": "Prior historical-photo geometry gate docs/wallpapers/audit/2026-12-02/hiellego-reference-geometry-gate.json; actual normalized source and generated output inspected this run. No new independent photo claim.",
+          "failure_key": "HIELLEGO_WHOLE_FRAME_EDIT_LOST_BRIDGE_IDENTITY_AND_REGISTRATION",
+          "resume_condition": "HOLD unconstrained whole-frame ImageGen edit method. Preserve older normalized v2 as geometry source and prior accepted alternate as furnishing reference. Resume only on a verified mask-constrained inpaint or registered isolated donor patch with actual pixels and seam QA; do not retry an identical whole-frame edit. Advance independent eligible repairs (zyrardow-kosciol:BASE next by queue_order), and reconcile four pending handoffs before fresh generations.",
+          "production_ready": false,
+          "new_generations": 1,
+          "rejected_generations": 1,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "active_handoffs": 4,
+          "no_new_handoff": true,
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-local-edit-registration-reject.json"
         }
       },
-      "lease": {
-        "run_id": "wallpapers-20261202T1702Z-hiellego-local-edit",
-        "expires_at": "2026-12-02T17:55:00Z",
-        "previous_status": "REWORK"
-      }
+      "lease": null
     },
     {
       "id": "zyrardow-hiellego:DEPTH",
@@ -29214,5 +29255,59 @@
     "new_full_qa": 0,
     "active_handoffs": 4,
     "report": "docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json"
+  },
+  "last_hiellego_local_edit_registration": {
+    "run_id": "wallpapers-20261202T1702Z-hiellego-local-edit",
+    "task_id": "zyrardow-hiellego:BASE",
+    "scene_id": "zyrardow-hiellego",
+    "source_head": "d32f00b2536a6b4ec518a609a715fa4553f53aea",
+    "lease_commit": "0c2caa96a27e149bdd13cc425b055dbb5f972a97",
+    "decision": "REJECTED_LOCAL_EDIT_REGISTRATION",
+    "quality_gate_existing": "ACCEPT_FOR_REPAIR",
+    "source": {
+      "file": "normalized-old-v2.png",
+      "sha256": "4005ce96bb3076c4a4f64189e658ed945148d060b1ac41d1e12ed8fe5a257033",
+      "bytes": 2779650,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "repair_mask_sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7"
+    },
+    "candidate": {
+      "id": "zyrardow-hiellego-20261202T1702Z-local-edit-v1",
+      "generation_id": "e06ae448-0515-41f0-af69-71a68d77ec28",
+      "conversation_file_id": "file_000000000c08821287e5382e5df1a7be",
+      "file": "a_crisp_photorealistic_wide_angle_street_scene_n.png",
+      "sha256": "63d3076712e31b7328980f1fcb7c90fc1e53da50e212a18910dd4126b842dda4",
+      "bytes": 3055165,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "full_local_decode": true,
+      "visual_accepted": false
+    },
+    "registration": {
+      "method": "OpenCV SIFT 12000 features; source mask excludes repair domain and alpha<=250; Lowe ratio 0.7; RANSAC 3px",
+      "source_keypoints": 11429,
+      "candidate_keypoints": 12000,
+      "ratio_matches": 30,
+      "homography_inliers": 5,
+      "similarity_inliers": 2,
+      "protected_opaque_pixels": 1236830,
+      "protected_rgb_changed_pixels": 1236808,
+      "protected_rgb_mean_absolute_difference": 50.620571407010935
+    },
+    "finding": "Actual generated image replaces left planters with a railing but changes the entire camera and reverses the relative widths of the bridge arches (wide left, narrow right); removes the characteristic enclosed horizontal glazed tier and adds right raised beds and seasonal vegetation. Source has narrow left arch, broad right arch and glazed tier. Not a usable registered correction; reject this new full-frame result only, not the existing masters. No validated donor patch: outside the source repair mask, 1,236,808 of 1,236,830 protected opaque pixels differ; SIFT 30 ratio-test matches, homography only 5 inliers, similarity only 2. A global transform is not defensible.",
+    "reference_evidence": "Prior historical-photo geometry gate docs/wallpapers/audit/2026-12-02/hiellego-reference-geometry-gate.json; actual normalized source and generated output inspected this run. No new independent photo claim.",
+    "failure_key": "HIELLEGO_WHOLE_FRAME_EDIT_LOST_BRIDGE_IDENTITY_AND_REGISTRATION",
+    "resume_condition": "HOLD unconstrained whole-frame ImageGen edit method. Preserve older normalized v2 as geometry source and prior accepted alternate as furnishing reference. Resume only on a verified mask-constrained inpaint or registered isolated donor patch with actual pixels and seam QA; do not retry an identical whole-frame edit. Advance independent eligible repairs (zyrardow-kosciol:BASE next by queue_order), and reconcile four pending handoffs before fresh generations.",
+    "production_ready": false,
+    "new_generations": 1,
+    "rejected_generations": 1,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 4,
+    "no_new_handoff": true,
+    "report": "docs/wallpapers/audit/2026-12-02/hiellego-local-edit-registration-reject.json"
   }
 }

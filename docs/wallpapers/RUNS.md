@@ -1228,3 +1228,7 @@ Na pełnych bajtach źródła v2 skorygowano 1 336 320 pikseli wnętrza do alfy 
 
 ## 02.12.2026 — Hiellego: odzyskanie dzierżawy i pełny natywny eksport alfy
 Wygasła dzierżawa korekty artystycznej (brak utrwalonego wyniku przy HEAD 2e0edd8 i brak otwartego PR). Odzyskano dokładne źródło 2 955 266 B, wykonano lokalny natywny replay poprzedniej poprawki 1 336 320 pikseli; pełny PNG RGBA 1672×941, 2 779 650 B, SHA-256 `4005ce96bb3076c4a4f64189e658ed945148d060b1ac41d1e12ed8fe5a257033`, 2/2 identyczne eksporty i pełny odczyt lokalny. Obejrzano jasny i ciemny kompozyt; geometria bez zmian, donice/parapet nadal do naprawy. PNG lokalny, nieopublikowany jako kandydat GitHub; istniejący skrypt/maska pozwalają odtworzyć wynik. Przywrócono REWORK/QUEUED, 62/610 DONE, 4/4 aktywne handoffy, brak nowych generacji i nowych odbiorów. Raport: docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json.
+
+## 02.12.2026 — Hiellego: odrzucona korekta całego kadru
+Rzeczywista generacja z odzyskanego źródła v2 zmieniła topologię łącznika (odwrócone rozmiary łuków, brak przeszklonej kondygnacji). Rejestracja SIFT: 30 par, 5 inlierów homografii, 2 transformacji podobieństwa; 1 236 808 / 1 236 830 chronionych pikseli RGB zmienionych. Nowy wynik odrzucony, wcześniejsze mastery zachowane. Metoda pełnokadrowej edycji HOLD; następna niezależna naprawa wg kolejki; brak nowego handoffu. 62/610 DONE, 4/4 aktywne przekazania. Raport: docs/wallpapers/audit/2026-12-02/hiellego-local-edit-registration-reject.json.
+
