@@ -97,13 +97,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261202T1304Z-hiellego-old-v2-roi",
+    "task_ids": [
+      "zyrardow-hiellego:BASE"
+    ],
+    "source_head": "4cad6760b3ccd144cbcb6fdf27af1a1b52cf19cf",
+    "started_at": "2026-12-02T13:04:13Z",
+    "lease_expires_at": "2026-12-02T13:55:00Z",
+    "purpose": "Source-specific repair region and protected geometry gate on older v2; no new generation or handoff"
+  },
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "TODO": 507,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -703,7 +713,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -992,7 +1002,11 @@
       "updated_at": "2026-12-02T11:05:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261202T1304Z-hiellego-old-v2-roi",
+        "expires_at": "2026-12-02T13:55:00Z",
+        "previous_status": "REWORK"
+      },
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1323,7 +1337,7 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
