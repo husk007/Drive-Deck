@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261202T1304Z-hiellego-old-v2-roi",
+  "source_head": "4cad6760b3ccd144cbcb6fdf27af1a1b52cf19cf",
+  "lease_head": "b4d61bf2a1bb903b2a6d0441a5245ccfe7e62e6f",
+  "scene_id": "zyrardow-hiellego",
+  "id": "hiellego-old-v2-repair-domain-20261202T1304Z",
+  "kind": "candidate_repair_domain_fixture",
+  "source_task": "zyrardow-hiellego:BASE",
+  "source_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+  "source_sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+  "source_git_blob": "04a000028947f28464d2b8c65a05985216299c61",
+  "source_bytes": 2955266,
+  "report": "docs/wallpapers/audit/2026-12-02/hiellego-old-v2-repair-domain.json",
+  "script_path": "scripts/wallpapers/pilot_hiellego_old_v2_repair_domain.py",
+  "script_git_blob": "92cc00b3056623d4f61b5a618b4485e8cce92f2e",
+  "script_sha256": "9bfedea6be595443bd3ef75df89d3a8193bd5eb319ea0bb88ec0de917082a828",
+  "mask_path": "assets/wallpapers/fixtures/hiellego-old-v2-repair-domain/repair-mask.png",
+  "mask_git_blob": "adb7c9724eabe91624ad2b089045c5f9c543c1df",
+  "mask_sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7",
+  "mask_bytes": 4522,
+  "decision": "PASS_REGISTERED_REPAIR_DOMAIN_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "metrics": {
+    "core_pixels": 97163,
+    "blend_pixels": 6215,
+    "protected_pixels": 1469974,
+    "bounds_xyxy": [
+      0,
+      651,
+      484,
+      941
+    ],
+    "source_alpha_zero": 214196,
+    "source_alpha_partial": 1358770,
+    "source_alpha_opaque": 386,
+    "registration_inliers": 590,
+    "registration_matches": 669,
+    "registration_median_preview_error_px": 0.29383082133341515
+  },
+  "local_replay_byte_identical": "4/4",
+  "production_ready": false,
+  "next_action": "Obtain a truly registered local art correction of the old v2 left wall and planters to a railing and continuous pavement within the source-specific mask. Inspect the seam and restored architecture, use guarded patch only after visual registration; normalize old alpha separately. No new handoff while four pending; do not generate roots/crowns or repeat geometry-only analysis.",
+  "source_verification": {
+    "method": "Commit-pinned GitHub base64 full decode; SHA-256 self-tested against abc, PNG DEFLATE and all scanline filters decoded; source SHA-256 matches camera.json",
+    "decoded_rgba_sha256": "6434511a95723bbb74f68cd955ce55ffda8a7c4196f9843ef7eb7f7e49d5717a",
+    "native_dimensions": [
+      1672,
+      941
+    ],
+    "local_library_original_sha256": "20574c27716c0eb5362d5a904bb976c3b13a8a58857431fd04fa4fa8cef7b4b6",
+    "local_original_is_exact_remote": false,
+    "local_rgb_patch_matches": 0,
+    "local_rgb_patch_tests": 7,
+    "registration": "SIFT/RANSAC comparison of original library geometry and previous 1000x563 rendered pinned old v2 preview, scale .598097908, translation [-.044836,.030128], 590/669 inliers; median 0.294 preview pixel. Geometry agrees; bytes and RGB do not. Do not substitute library original for pinned remote."
+  },
+  "mask_qa": {
+    "method": "Four source-specific polygons with limited dilated feather; visually inspected overlay on previously rendered pinned v2 composite; full native mask decode and repeated byte-identical PIL output. Outside mask remains protected by guarded compositing code. No actual art patch supplied or run; wrong source rejection tested on library original.",
+    "local_preview_sha256": "e0f41880ce8f20be9f54b472f1544f5033ca9c6083c4f5d53135752e4a6f08b8",
+    "protected_landmarks": [
+      "bridge",
+      "tall right rear building",
+      "right facade and bollards",
+      "central and right roadway"
+    ],
+    "no_production_audit_claim": true
+  },
+  "handoff_count": 4,
+  "open_pr_count": 0,
+  "new_generations": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "scope": "Candidate repair-domain gate only; not removal of planters, not a new artwork, no master alteration or runtime publication. Direct DNS failed; complete remote source is available through connector but not native container. No new handoff."
+}

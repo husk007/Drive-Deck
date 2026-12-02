@@ -97,23 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261202T1304Z-hiellego-old-v2-roi",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "source_head": "4cad6760b3ccd144cbcb6fdf27af1a1b52cf19cf",
-    "started_at": "2026-12-02T13:04:13Z",
-    "lease_expires_at": "2026-12-02T13:55:00Z",
-    "purpose": "Source-specific repair region and protected geometry gate on older v2; no new generation or handoff"
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -713,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -1002,11 +992,6 @@
       "updated_at": "2026-12-02T11:05:00Z",
       "queue_order": 2,
       "blocked_reason": null,
-      "lease": {
-        "run_id": "wallpapers-20261202T1304Z-hiellego-old-v2-roi",
-        "expires_at": "2026-12-02T13:55:00Z",
-        "previous_status": "REWORK"
-      },
       "superseded_artifacts": [
         {
           "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
@@ -1337,12 +1322,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "Use the old v2 as geometry-first edit input; keep the later alternate as furnishing reference and fallback. Constrain art changes to left parapet/oversized planter row and right planting/furnishing inventory; preserve tall rear right industrial block, shallow bridge and distant built end. Confirm exact input bytes and source-specific masks, review before/after; do not reuse newer mask coordinates on old v2. No new handoff until capacity or authorized direct transport is verified.",
+        "next_action": "Obtain a truly registered local art correction of the old v2 left wall and planters to a railing and continuous pavement within the source-specific mask. Inspect the seam and restored architecture, use guarded patch only after visual registration; normalize old alpha separately. No new handoff while four pending; do not generate roots/crowns or repeat geometry-only analysis.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1366,7 +1351,7 @@
           "height": 941,
           "availability": "Exact local PNG and verified ZIP, awaiting intake PR"
         },
-        "active_method": "Exact-source distant foliage ownership and geometry comparison; no new generation, no root or final depth acceptance",
+        "active_method": "Pinned v2 geometry-preserving edit domain, source identity verified, future local art and separate alpha normalization",
         "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_result": {
@@ -1457,27 +1442,43 @@
         },
         "best_version_previous": "zyrardow-hiellego-20261130T0001Z-corrective-v1",
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-foliage-ownership.json",
-          "script": "scripts/wallpapers/pilot_hiellego_foliage.py",
-          "source_candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
-          "source_sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
-          "prior_matte_sha256": "a8cd738413bc31047b877e6fb35e787f0da8a5afc3ec5a8592986c96262f33c5",
-          "decision": "PASS_REVERSIBLE_CANDIDATE_FOLIAGE_CORE_ONLY",
+          "id": "hiellego-old-v2-repair-domain-20261202T1304Z",
+          "kind": "candidate_repair_domain_fixture",
+          "source_task": "zyrardow-hiellego:BASE",
+          "source_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+          "source_sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+          "source_git_blob": "04a000028947f28464d2b8c65a05985216299c61",
+          "source_bytes": 2955266,
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-old-v2-repair-domain.json",
+          "script_path": "scripts/wallpapers/pilot_hiellego_old_v2_repair_domain.py",
+          "script_git_blob": "92cc00b3056623d4f61b5a618b4485e8cce92f2e",
+          "script_sha256": "9bfedea6be595443bd3ef75df89d3a8193bd5eb319ea0bb88ec0de917082a828",
+          "mask_path": "assets/wallpapers/fixtures/hiellego-old-v2-repair-domain/repair-mask.png",
+          "mask_git_blob": "adb7c9724eabe91624ad2b089045c5f9c543c1df",
+          "mask_sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7",
+          "mask_bytes": 4522,
+          "decision": "PASS_REGISTERED_REPAIR_DOMAIN_ONLY",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "roi_pixels": 7658,
-          "core_pixels": 5776,
-          "uncertain_roi_pixels": 1882,
-          "protected_visible_pixels_outside_roi": 1328901,
-          "visible_rgba_reconstruction_differences": 0,
-          "day_composite_differences": 0,
-          "night_composite_differences": 0,
-          "repeatability": "5/5 byte-identical",
-          "core_mask_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/confirmed-foliage-core.png",
-          "core_mask_sha256": "da31710416502f41ae49391f0994314afc887c1a57c01f57b300dcdffe7444ea",
-          "repair_roi_path": "assets/wallpapers/fixtures/hiellego-v2-foliage-ownership/repair-roi.png",
-          "repair_roi_sha256": "51acb13b1f099e741a0b5bf27b2fb1d0559cff6448da791d1e6caebf2054ed74",
+          "metrics": {
+            "core_pixels": 97163,
+            "blend_pixels": 6215,
+            "protected_pixels": 1469974,
+            "bounds_xyxy": [
+              0,
+              651,
+              484,
+              941
+            ],
+            "source_alpha_zero": 214196,
+            "source_alpha_partial": 1358770,
+            "source_alpha_opaque": 386,
+            "registration_inliers": 590,
+            "registration_matches": 669,
+            "registration_median_preview_error_px": 0.29383082133341515
+          },
+          "local_replay_byte_identical": "4/4",
           "production_ready": false,
-          "next_action": "Use the two source-specific masks to constrain local reconstruction of the background behind distant foliage (not just transparent sky), including uncertain edge review. Preserve original master, railing, bridge and empty right wells; do not generate roots/crowns or freeze camera. Confirm historical photographic view or a new documented alternate before final geometry. No extra handoff until one of the four pending originals is reconciled."
+          "next_action": "Obtain a truly registered local art correction of the old v2 left wall and planters to a railing and continuous pavement within the source-specific mask. Inspect the seam and restored architecture, use guarded patch only after visual registration; normalize old alpha separately. No new handoff while four pending; do not generate roots/crowns or repeat geometry-only analysis."
         },
         "latest_v2_matte": {
           "report": "docs/wallpapers/audit/2026-12-02/hiellego-v2-repair-matte.json",
@@ -1554,6 +1555,45 @@
           },
           "production_ready": false,
           "next_action": "Use the old v2 as geometry-first edit input; keep the later alternate as furnishing reference and fallback. Constrain art changes to left parapet/oversized planter row and right planting/furnishing inventory; preserve tall rear right industrial block, shallow bridge and distant built end. Confirm exact input bytes and source-specific masks, review before/after; do not reuse newer mask coordinates on old v2. No new handoff until capacity or authorized direct transport is verified."
+        },
+        "latest_old_v2_repair_domain": {
+          "id": "hiellego-old-v2-repair-domain-20261202T1304Z",
+          "kind": "candidate_repair_domain_fixture",
+          "source_task": "zyrardow-hiellego:BASE",
+          "source_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+          "source_sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+          "source_git_blob": "04a000028947f28464d2b8c65a05985216299c61",
+          "source_bytes": 2955266,
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-old-v2-repair-domain.json",
+          "script_path": "scripts/wallpapers/pilot_hiellego_old_v2_repair_domain.py",
+          "script_git_blob": "92cc00b3056623d4f61b5a618b4485e8cce92f2e",
+          "script_sha256": "9bfedea6be595443bd3ef75df89d3a8193bd5eb319ea0bb88ec0de917082a828",
+          "mask_path": "assets/wallpapers/fixtures/hiellego-old-v2-repair-domain/repair-mask.png",
+          "mask_git_blob": "adb7c9724eabe91624ad2b089045c5f9c543c1df",
+          "mask_sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7",
+          "mask_bytes": 4522,
+          "decision": "PASS_REGISTERED_REPAIR_DOMAIN_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "metrics": {
+            "core_pixels": 97163,
+            "blend_pixels": 6215,
+            "protected_pixels": 1469974,
+            "bounds_xyxy": [
+              0,
+              651,
+              484,
+              941
+            ],
+            "source_alpha_zero": 214196,
+            "source_alpha_partial": 1358770,
+            "source_alpha_opaque": 386,
+            "registration_inliers": 590,
+            "registration_matches": 669,
+            "registration_median_preview_error_px": 0.29383082133341515
+          },
+          "local_replay_byte_identical": "4/4",
+          "production_ready": false,
+          "next_action": "Obtain a truly registered local art correction of the old v2 left wall and planters to a railing and continuous pavement within the source-specific mask. Inspect the seam and restored architecture, use guarded patch only after visual registration; normalize old alpha separately. No new handoff while four pending; do not generate roots/crowns or repeat geometry-only analysis."
         }
       }
     },
@@ -28978,5 +29018,44 @@
     },
     "production_ready": false,
     "next_action": "Use the old v2 as geometry-first edit input; keep the later alternate as furnishing reference and fallback. Constrain art changes to left parapet/oversized planter row and right planting/furnishing inventory; preserve tall rear right industrial block, shallow bridge and distant built end. Confirm exact input bytes and source-specific masks, review before/after; do not reuse newer mask coordinates on old v2. No new handoff until capacity or authorized direct transport is verified."
+  },
+  "last_hiellego_old_v2_repair_domain": {
+    "id": "hiellego-old-v2-repair-domain-20261202T1304Z",
+    "kind": "candidate_repair_domain_fixture",
+    "source_task": "zyrardow-hiellego:BASE",
+    "source_path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+    "source_sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+    "source_git_blob": "04a000028947f28464d2b8c65a05985216299c61",
+    "source_bytes": 2955266,
+    "report": "docs/wallpapers/audit/2026-12-02/hiellego-old-v2-repair-domain.json",
+    "script_path": "scripts/wallpapers/pilot_hiellego_old_v2_repair_domain.py",
+    "script_git_blob": "92cc00b3056623d4f61b5a618b4485e8cce92f2e",
+    "script_sha256": "9bfedea6be595443bd3ef75df89d3a8193bd5eb319ea0bb88ec0de917082a828",
+    "mask_path": "assets/wallpapers/fixtures/hiellego-old-v2-repair-domain/repair-mask.png",
+    "mask_git_blob": "adb7c9724eabe91624ad2b089045c5f9c543c1df",
+    "mask_sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7",
+    "mask_bytes": 4522,
+    "decision": "PASS_REGISTERED_REPAIR_DOMAIN_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "metrics": {
+      "core_pixels": 97163,
+      "blend_pixels": 6215,
+      "protected_pixels": 1469974,
+      "bounds_xyxy": [
+        0,
+        651,
+        484,
+        941
+      ],
+      "source_alpha_zero": 214196,
+      "source_alpha_partial": 1358770,
+      "source_alpha_opaque": 386,
+      "registration_inliers": 590,
+      "registration_matches": 669,
+      "registration_median_preview_error_px": 0.29383082133341515
+    },
+    "local_replay_byte_identical": "4/4",
+    "production_ready": false,
+    "next_action": "Obtain a truly registered local art correction of the old v2 left wall and planters to a railing and continuous pavement within the source-specific mask. Inspect the seam and restored architecture, use guarded patch only after visual registration; normalize old alpha separately. No new handoff while four pending; do not generate roots/crowns or repeat geometry-only analysis."
   }
 }

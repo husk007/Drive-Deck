@@ -1218,3 +1218,7 @@ Na dokładnym RGB f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596
 
 ## 02.12.2026 — Hiellego: odzyskany podgląd referencyjny, bramka geometrii
 Odczytano i obejrzano historyczny podgląd Onet oraz rzeczywisty starszy master v2 z GitHub. Orientacyjny stosunek wysokości pasa łącznika do rozpiętości: referencja 0,20, stary v2 0,15, nowy alternatywny 0,32; nowa wersja pomija wysoki tylny blok po prawej. Wybrano stary v2 jako źródło geometrii do miejscowej korekty wyposażenia, nowy pozostaje ACCEPT_FOR_REPAIR i wzorcem wyposażenia. Bez zamrożenia kamery, nowych generacji i nowych odbiorów. ZIP czterech oczekujących masterów CRC/SHA-256/dekodowanie PASS, 4/4 WAITING_UPLOAD, brak nowych otwartych PR. assets-v1 62/610 DONE. Raport: docs/wallpapers/audit/2026-12-02/hiellego-reference-geometry-gate.json.
+
+## 02.12.2026 — Hiellego: ograniczenie obszaru miejscowej naprawy starszego v2
+Pełny odczyt 2 955 266 B starszego v2 potwierdza SHA-256 zgodny z camera.json. Zarejestrowano maskę parapetu i donic: 97 163 px rdzenia, 6 215 px przejścia, 1 469 974 px poza obszarem chronione. Podgląd na wcześniej obejrzanym kompozycie i 4/4 powtarzalne eksporty maski; skrypt odrzuca błędne źródło. Nie usunięto jeszcze donic; następna praca to lokalna korekta artystyczna i normalizacja starej alfy (1 358 770 px częściowo przezroczystych). Bez nowych generacji, zmian runtime, transferów ani DONE. 4/4 przekazania oczekują. Raport: docs/wallpapers/audit/2026-12-02/hiellego-old-v2-repair-domain.json.
+
