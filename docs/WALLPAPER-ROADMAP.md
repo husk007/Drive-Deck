@@ -1,5 +1,9 @@
 
 
+## 02.12.2026 — Gliwice: wspólny szerszy kadr na odzyskanym masterze
+Próby 1,00 / 0,94 / 0,90 na dokładnym oryginale i zweryfikowanej alfie. Wariant 0,94: margines anteny (alfa > 32) 12 → 68 px, bez obcięcia źródłowego kadru, 94 100 pikseli po bokach jawnie nieznanych. 6 PNG odtworzono bajt w bajt; porównanie obejrzane, brak zamrożenia kamery i produkcyjnego BASE. Następnie odtworzyć boczne pasy i zweryfikować geometrię. Handoff bez zmian, 3/4 aktywne, brak nowych PR. 66/658 DONE, w tym 0 nowych BASE/QA. Raport: docs/wallpapers/audit/2026-12-02/gliwice-wider-frame.json.
+
+
 ## 02.12.2026 — Gliwice: matte na odzyskanym masterze
 Z nowego, rzeczywistego ZIP-a odczytano RGB 1672×941, SHA-256 527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8. Przezroczyste piksele: 1 221 223; częściowa alfa: 26 631. Silna magenta na widocznych pikselach: 7617 (hard key) → 0 (soft matte), 325 498 pikseli chronionych bez zmian. Pięć PNG odtworzono bajt w bajt. Obejrzano kompozyty i detale kratownicy. Pozostały słabsze obwódki, geometria i własność roślinności. Fixture lokalny, nie BASE DONE. Handoff bez zmian, 3/4 aktywne, brak nowych PR; Zabrze HOLD do zmiany metody. Raport: docs/wallpapers/audit/2026-12-02/gliwice-redelivery-matte.json.
 
