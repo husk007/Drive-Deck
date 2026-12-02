@@ -97,21 +97,11 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpapers-20261202T1955Z-hiellego-donor-plane",
-    "run_id": "wallpapers-20261202T1955Z-hiellego-donor-plane",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "started_at": "2026-12-02T19:55:11Z",
-    "expires_at": "2026-12-02T20:50:00Z",
-    "source_commit": "2d3b95b4594bec77a500709d823593751fecbced"
-  },
+  "active_run": null,
   "updated_on": "2026-12-02",
   "status_counts": {
     "DONE": 62,
-    "IN_PROGRESS": 1,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
     "REVIEW": 1
   },
@@ -713,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -1335,12 +1325,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "HOLD unconstrained whole-frame ImageGen edit method. Preserve older normalized v2 as geometry source and prior accepted alternate as furnishing reference. Resume only on a verified mask-constrained inpaint or registered isolated donor patch with actual pixels and seam QA; do not retry an identical whole-frame edit. Advance independent eligible repairs (zyrardow-kosciol:BASE next by queue_order), and reconcile four pending handoffs before fresh generations.",
+        "next_action": "Use separate contiguous pavement/curb plane ownership and a wall-only donor registration preserving pale window surrounds. Reconcile mask boundaries and far railing against historical image; examine actual seams and RGB continuity. Do not retry global edit or repeat same warp; preserve old geometry/alpha and prior alternate. No roots/crowns or runtime.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1364,7 +1354,7 @@
           "height": 941,
           "availability": "Exact local PNG and verified ZIP, awaiting intake PR"
         },
-        "active_method": "Manual plane-specific local railing and sidewalk donor registration; masked composite, no global registration or generation.",
+        "active_method": "Isolated donor-plane patch: 2 trials, partial progress; no clean final repair",
         "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_result": {
@@ -1719,14 +1709,138 @@
           "active_handoffs": 4,
           "no_new_handoff": true,
           "report": "docs/wallpapers/audit/2026-12-02/hiellego-local-edit-registration-reject.json"
+        },
+        "latest_isolated_donor_trial": {
+          "schema_version": 1,
+          "run_id": "wallpapers-20261202T1955Z-hiellego-donor-plane",
+          "task_id": "zyrardow-hiellego:BASE",
+          "source_head": "2d3b95b4594bec77a500709d823593751fecbced",
+          "lease_commit": "2d91cef7f92abb27be9f40db20b8e28bed501f4d",
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-isolated-railing-donor.json",
+          "script": "scripts/wallpapers/pilot_hiellego_isolated_railing_donor.py",
+          "decision": "PARTIAL_LOCAL_DONOR_PROGRESS_NOT_PRODUCTION",
+          "quality_gate_existing": "ACCEPT_FOR_REPAIR",
+          "sources": {
+            "normalized_old_v2": {
+              "sha256": "4005ce96bb3076c4a4f64189e658ed945148d060b1ac41d1e12ed8fe5a257033",
+              "bytes": 2779650,
+              "source_report": "docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json"
+            },
+            "mask": {
+              "sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7",
+              "bytes": 4522,
+              "path": "assets/wallpapers/fixtures/hiellego-old-v2-repair-domain/repair-mask.png"
+            },
+            "donor": {
+              "candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+              "sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+              "bytes": 3147795,
+              "source": "exact PNG from existing four-pending-master ZIP"
+            }
+          },
+          "reference": {
+            "url": "https://ocdn.eu/pulscms-transforms/1/viek9kpTURBXy8yYjFmODg2YzQwM2ZkYTdmNTI5NGY2MjgzNjNlMTZkMy5qcGeSlQLNA8AAwsOVAgDNA8DCw4GhMAE",
+            "observed": "Actual historical Onet image re-viewed this run: glazed shallow bridge, left pale facade and dark railing with pale masonry piers, no large left planters, right trees and rounded bollards. No photo pixels reused."
+          },
+          "method": "Local manual railing-plane homography from four endpoints; apply only existing repair mask. Second trial separate bounded ground vertical remap to avoid bottom edge replication. No ImageGen, no global camera change. This is donor art, not a reconstruction certified by exact camera calibration.",
+          "control_points": {
+            "donor": [
+              [
+                0,
+                650
+              ],
+              [
+                590,
+                650
+              ],
+              [
+                590,
+                720
+              ],
+              [
+                0,
+                880
+              ]
+            ],
+            "target": [
+              [
+                0,
+                704
+              ],
+              [
+                400,
+                670
+              ],
+              [
+                400,
+                702
+              ],
+              [
+                0,
+                855
+              ]
+            ]
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "changed_pixels": 103376,
+              "sha256": "420db3fbf6df8e0d2651ed8141bb36dd340fdf06547d4e756fb2ade9dba0ec1e",
+              "decision": "Reject first patch: bottom edge replicated into visible vertical streaks."
+            },
+            {
+              "trial": 2,
+              "changed_pixels": 103377,
+              "sha256": "f5487421191b01c2ae010cc276629c0b615dd75f446edf43c2d9b9c02a13177e",
+              "bytes": 2853388,
+              "decision": "Partial improvement: planters/parapet replaced by art donor railing; bottom streak removed. Still visible brick-to-pale-facade mismatch, stepped curb/pavement seam, patch at distant end. Not a clean final repair; retain old normalized geometry and use v2 donor trial as repair evidence only."
+            }
+          ],
+          "metrics": {
+            "width": 1672,
+            "height": 941,
+            "mask_nonzero": 103378,
+            "protected_pixels": 1469974,
+            "protected_rgba_changes": 0,
+            "alpha_changes": 0,
+            "v2_repeatability": "2/2 same PNG SHA-256",
+            "full_local_decode": true
+          },
+          "local_artifacts": {
+            "candidate": {
+              "name": "candidate.png",
+              "sha256": "f5487421191b01c2ae010cc276629c0b615dd75f446edf43c2d9b9c02a13177e",
+              "bytes": 2853388
+            },
+            "day_comparison": {
+              "name": "day-comparison.jpg",
+              "sha256": "9fe1dec309918ddd1ccf8d937f9d5815064d0aaaf1c3e60b0e87f6bfb62d6919",
+              "bytes": 447356
+            },
+            "detail": {
+              "name": "day-detail.png",
+              "sha256": "01ada392c4241c4dfa2b5efbf444e707b9ec9ef71e9c5323155ae8378e92cd6e",
+              "bytes": 574927
+            }
+          },
+          "full_remote_candidate_persisted": false,
+          "full_production_audit": false,
+          "new_generations": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "active_handoffs": 4,
+          "no_new_handoff": true,
+          "production_ready": false,
+          "next_action": "Use separate contiguous pavement/curb plane ownership and a wall-only donor registration preserving pale window surrounds. Reconcile mask boundaries and far railing against historical image; examine actual seams and RGB continuity. Do not retry global edit or repeat same warp; preserve old geometry/alpha and prior alternate. No roots/crowns or runtime."
+        },
+        "latest_partial_repair": {
+          "report": "docs/wallpapers/audit/2026-12-02/hiellego-isolated-railing-donor.json",
+          "sha256": "f5487421191b01c2ae010cc276629c0b615dd75f446edf43c2d9b9c02a13177e",
+          "local_only": true,
+          "decision": "PARTIAL_LOCAL_DONOR_PROGRESS_NOT_PRODUCTION"
         }
       },
-      "lease": {
-        "run_id": "wallpapers-20261202T1955Z-hiellego-donor-plane",
-        "acquired_at": "2026-12-02T19:55:11Z",
-        "expires_at": "2026-12-02T20:50:00Z",
-        "previous_status": "REWORK"
-      }
+      "lease": null
     },
     {
       "id": "zyrardow-hiellego:DEPTH",
@@ -26463,7 +26577,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "wallpapers-20261202T1805Z-church-edge-recovery: durable full church working derivative; no new handoff, BASE DONE or runtime. docs/wallpapers/audit/2026-12-02/church-v1-recovery-edge-repair.json",
+  "last_run_note": "Hiellego isolated donor patch trial 2: 103377 changed pixels, zero outside repair mask, zero alpha change. Rail replaces planters, but seams remain. No new handoff or DONE.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -29469,5 +29583,128 @@
     "opaque_changes": 0,
     "active_handoffs": 4,
     "new_done": 0
+  },
+  "last_hiellego_isolated_railing_donor": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261202T1955Z-hiellego-donor-plane",
+    "task_id": "zyrardow-hiellego:BASE",
+    "source_head": "2d3b95b4594bec77a500709d823593751fecbced",
+    "lease_commit": "2d91cef7f92abb27be9f40db20b8e28bed501f4d",
+    "report": "docs/wallpapers/audit/2026-12-02/hiellego-isolated-railing-donor.json",
+    "script": "scripts/wallpapers/pilot_hiellego_isolated_railing_donor.py",
+    "decision": "PARTIAL_LOCAL_DONOR_PROGRESS_NOT_PRODUCTION",
+    "quality_gate_existing": "ACCEPT_FOR_REPAIR",
+    "sources": {
+      "normalized_old_v2": {
+        "sha256": "4005ce96bb3076c4a4f64189e658ed945148d060b1ac41d1e12ed8fe5a257033",
+        "bytes": 2779650,
+        "source_report": "docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json"
+      },
+      "mask": {
+        "sha256": "9ceadf4af4674b26df6f5bcd410b805147f2607eb0370a32040f2e62523a52d7",
+        "bytes": 4522,
+        "path": "assets/wallpapers/fixtures/hiellego-old-v2-repair-domain/repair-mask.png"
+      },
+      "donor": {
+        "candidate_id": "zyrardow-hiellego-20261202T0756Z-v2-repair-v1",
+        "sha256": "f4b48368635ce42c99b80fd30751824e7812ebd5ba981782d944cbe56db596f6",
+        "bytes": 3147795,
+        "source": "exact PNG from existing four-pending-master ZIP"
+      }
+    },
+    "reference": {
+      "url": "https://ocdn.eu/pulscms-transforms/1/viek9kpTURBXy8yYjFmODg2YzQwM2ZkYTdmNTI5NGY2MjgzNjNlMTZkMy5qcGeSlQLNA8AAwsOVAgDNA8DCw4GhMAE",
+      "observed": "Actual historical Onet image re-viewed this run: glazed shallow bridge, left pale facade and dark railing with pale masonry piers, no large left planters, right trees and rounded bollards. No photo pixels reused."
+    },
+    "method": "Local manual railing-plane homography from four endpoints; apply only existing repair mask. Second trial separate bounded ground vertical remap to avoid bottom edge replication. No ImageGen, no global camera change. This is donor art, not a reconstruction certified by exact camera calibration.",
+    "control_points": {
+      "donor": [
+        [
+          0,
+          650
+        ],
+        [
+          590,
+          650
+        ],
+        [
+          590,
+          720
+        ],
+        [
+          0,
+          880
+        ]
+      ],
+      "target": [
+        [
+          0,
+          704
+        ],
+        [
+          400,
+          670
+        ],
+        [
+          400,
+          702
+        ],
+        [
+          0,
+          855
+        ]
+      ]
+    },
+    "trials": [
+      {
+        "trial": 1,
+        "changed_pixels": 103376,
+        "sha256": "420db3fbf6df8e0d2651ed8141bb36dd340fdf06547d4e756fb2ade9dba0ec1e",
+        "decision": "Reject first patch: bottom edge replicated into visible vertical streaks."
+      },
+      {
+        "trial": 2,
+        "changed_pixels": 103377,
+        "sha256": "f5487421191b01c2ae010cc276629c0b615dd75f446edf43c2d9b9c02a13177e",
+        "bytes": 2853388,
+        "decision": "Partial improvement: planters/parapet replaced by art donor railing; bottom streak removed. Still visible brick-to-pale-facade mismatch, stepped curb/pavement seam, patch at distant end. Not a clean final repair; retain old normalized geometry and use v2 donor trial as repair evidence only."
+      }
+    ],
+    "metrics": {
+      "width": 1672,
+      "height": 941,
+      "mask_nonzero": 103378,
+      "protected_pixels": 1469974,
+      "protected_rgba_changes": 0,
+      "alpha_changes": 0,
+      "v2_repeatability": "2/2 same PNG SHA-256",
+      "full_local_decode": true
+    },
+    "local_artifacts": {
+      "candidate": {
+        "name": "candidate.png",
+        "sha256": "f5487421191b01c2ae010cc276629c0b615dd75f446edf43c2d9b9c02a13177e",
+        "bytes": 2853388
+      },
+      "day_comparison": {
+        "name": "day-comparison.jpg",
+        "sha256": "9fe1dec309918ddd1ccf8d937f9d5815064d0aaaf1c3e60b0e87f6bfb62d6919",
+        "bytes": 447356
+      },
+      "detail": {
+        "name": "day-detail.png",
+        "sha256": "01ada392c4241c4dfa2b5efbf444e707b9ec9ef71e9c5323155ae8378e92cd6e",
+        "bytes": 574927
+      }
+    },
+    "full_remote_candidate_persisted": false,
+    "full_production_audit": false,
+    "new_generations": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 4,
+    "no_new_handoff": true,
+    "production_ready": false,
+    "next_action": "Use separate contiguous pavement/curb plane ownership and a wall-only donor registration preserving pale window surrounds. Reconcile mask boundaries and far railing against historical image; examine actual seams and RGB continuity. Do not retry global edit or repeat same warp; preserve old geometry/alpha and prior alternate. No roots/crowns or runtime."
   }
 }

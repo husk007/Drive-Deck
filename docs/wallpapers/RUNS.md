@@ -1239,3 +1239,7 @@ Odczytano i zweryfikowano pełne źródło z GitHub, porównano rzeczywistą fot
 ## 02.12.2026 — Żyrardów, kościół: zamknięcie próby mixed-edge
 Pełny master v1 odczytano i zweryfikowano. Jedynie 5 częściowo przezroczystych pikseli spełniło kryteria mocnego czerwonego spill przy tle; próba 6 → 1, 0 zmian pikseli nieprzezroczystych. Kompozyty dzień/noc nie wykazały istotnej poprawy. Nie zastępujemy najlepszego mastera, HOLD metody, warunek wznowienia: lokalna rejestracja i margines wież lub udokumentowany alternatywny kadr. 62/610 DONE, 4/4 handoff, brak nowego PR. Raport: docs/wallpapers/audit/2026-12-02/church-v1-mixed-edge-gate.json.
 
+
+## 02.12.2026 — Hiellego: miejscowy dawca barierki
+Dwie próby rejestracji wyłącznie w masce starszego v2. Druga usuwa smugi pierwszej próby i zastępuje donice oraz parapet barierką; 103 377 zmienionych pikseli, 0 poza maską, alfa bez zmian. Widoczne szwy chodnika/krawężnika i niedopasowanie cokołu elewacji: kandydat roboczy, nie BASE DONE. Pełny PNG lokalny, skrypt i raport w repozytorium. 62/610 DONE, 4/4 handoff, 0 generacji. Raport: docs/wallpapers/audit/2026-12-02/hiellego-isolated-railing-donor.json.
+
