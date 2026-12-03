@@ -97,17 +97,7 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpapers-20261203T0604Z-urban-registered-edge",
-    "run_id": "wallpapers-20261203T0604Z-urban-registered-edge",
-    "task_ids": [
-      "wroclaw-ratusz:BASE",
-      "poznan-ratusz:BASE"
-    ],
-    "started_at": "2026-12-03T06:04:00Z",
-    "expires_at": "2026-12-03T06:56:00Z",
-    "source_commit": "a68837c8738759243ce32c3bb492994127d8c5c8"
-  },
+  "active_run": null,
   "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
@@ -8712,7 +8702,7 @@
       "id": "wroclaw-ratusz:BASE",
       "scene_id": "wroclaw-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "wroclaw-ratusz:REF"
       ],
@@ -8813,6 +8803,14 @@
           "uncovered_bottom_100": 0,
           "local_native_diagnostic_outputs": 3,
           "production_acceptance": false
+        },
+        "registered_rgb_edge_repair": {
+          "status": "ACCEPT_FOR_REPAIR",
+          "report": "docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json",
+          "candidate_id": "wroclaw-ratusz-20261203T0604Z-field-v1-edge",
+          "changed_pixels": 635,
+          "alpha_changes": 0,
+          "production_acceptance": false
         }
       },
       "notes": [
@@ -8820,32 +8818,23 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
-        "2026-11-24T06:12:00Z: More frontal east elevation and narrower visible south side in selected Fred Romero photo; candidate exaggerates side length and broad pale Gothic portal. Native top margin 18 px. Match selected viewpoint, stepped gable, window and portal geometry; obtain new native master and actual layer composite. Report: docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md. Local fixture diagnostics only, no runtime promotion."
+        "2026-11-24T06:12:00Z: More frontal east elevation and narrower visible south side in selected Fred Romero photo; candidate exaggerates side length and broad pale Gothic portal. Native top margin 18 px. Match selected viewpoint, stepped gable, window and portal geometry; obtain new native master and actual layer composite. Report: docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md. Local fixture diagnostics only, no runtime promotion.",
+        "2026-12-03: Recognizable Gothic town hall, clocked east gable, long brick wing, copper bay roof and paving. The selected Fred Romero photograph shows a narrower visible south wing and a differently proportioned east facade, stepped gables and clock/portal relationship. The copper tower and roof still read as patina after selective edge repair. Day/dark comparisons show no obvious geometric regression. No new trees or lamps. Art changes remain necessary. Use actual photographed southeast view or documented alternate and an isolated art correction for the east gable, adjoining stepped gables and relative wing length; preserve correct copper roof and cobbled plaza. Review tower clearance and paving margin with a common transform. Do not repeat chroma-only pass. Report: docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json"
       ],
       "queue_order": 84,
-      "updated_at": "2026-12-03T06:04:00Z",
-      "lease": {
-        "id": "wallpapers-20261203T0604Z-urban-registered-edge",
-        "run_id": "wallpapers-20261203T0604Z-urban-registered-edge",
-        "task_ids": [
-          "wroclaw-ratusz:BASE",
-          "poznan-ratusz:BASE"
-        ],
-        "started_at": "2026-12-03T06:04:00Z",
-        "expires_at": "2026-12-03T06:56:00Z",
-        "source_commit": "a68837c8738759243ce32c3bb492994127d8c5c8"
-      },
+      "updated_at": "2026-12-03",
+      "lease": null,
       "attempts": 1,
       "failure_key": "WROCLAW_EAST_GABLE_AND_CAMERA",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "WROCLAW_EAST_GABLE_AND_CAMERA",
         "original_resume_condition": "Match selected viewpoint, stepped gable, window and portal geometry; obtain new native master and actual layer composite.",
-        "next_action": "Registered selective RGB fringe repair, preserve all alpha, geometry and genuine copper patina; use exact existing three-layer sources and before/after composites.",
+        "next_action": "Use actual photographed southeast view or documented alternate and an isolated art correction for the east gable, adjoining stepped gables and relative wing length; preserve correct copper roof and cobbled plaza. Review tower clearance and paving margin with a common transform. Do not repeat chroma-only pass.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/wroclaw-ratusz/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/wroclaw-ratusz/base_manifest.json",
@@ -8854,9 +8843,17 @@
           "assets/wallpapers/candidates/field-batch-v1/wroclaw-ratusz/terrain_far.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "best_version": "wroclaw-ratusz-20261203T0604Z-field-v1-edge",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "last_progress": {
+          "report": "docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json",
+          "candidate_id": "wroclaw-ratusz-20261203T0604Z-field-v1-edge",
+          "changed_pixels": 635,
+          "alpha_changes": 0,
+          "source_sha256": "5b474d90eef468e3d4f8467ccc74eccbc83e7b368e4b98f3aaeb8bf79d8862c7",
+          "output_sha256": "50b4cbf996ba53c69354810c62a23495db977146950ab0f070134cd1fff12141"
+        }
       }
     },
     {
@@ -9184,7 +9181,7 @@
       "id": "poznan-ratusz:BASE",
       "scene_id": "poznan-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "poznan-ratusz:REF"
       ],
@@ -9285,6 +9282,14 @@
           "uncovered_bottom_100": 0,
           "local_native_diagnostic_outputs": 3,
           "production_acceptance": false
+        },
+        "registered_rgb_edge_repair": {
+          "status": "ACCEPT_FOR_REPAIR",
+          "report": "docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json",
+          "candidate_id": "poznan-ratusz-20261203T0604Z-field-v1-edge",
+          "changed_pixels": 597,
+          "alpha_changes": 0,
+          "production_acceptance": false
         }
       },
       "notes": [
@@ -9292,32 +9297,23 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
-        "2026-11-24T06:12:00Z: A.Savin selected photo has visible left side, distinct smaller central turret, narrower upper arcades, entry staircase. Candidate symmetrical/frontal, turret and staircase missing. Native top margin 11 px. Match selected viewpoint, loggia spacing/counts, turret, stairs and tower margin; obtain master and actual layer composite. Report: docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md. Local fixture diagnostics only, no runtime promotion."
+        "2026-11-24T06:12:00Z: A.Savin selected photo has visible left side, distinct smaller central turret, narrower upper arcades, entry staircase. Candidate symmetrical/frontal, turret and staircase missing. Native top margin 11 px. Match selected viewpoint, loggia spacing/counts, turret, stairs and tower margin; obtain master and actual layer composite. Report: docs/wallpapers/audit/2026-11-24/p0-urban-native-review.md. Local fixture diagnostics only, no runtime promotion.",
+        "2026-12-03: Recognizable Renaissance loggias, painted attic, tower, neighboring market houses and pavement. A.Savin photo shows the missing small turret between main spire and right corner tower, a visible left side, a narrower upper arcade rhythm and prominent entry stair. Current front-facing composition differs, not fatal to identity. Day/dark composites show no obvious geometry or color regression; fine patina remains. No invented trees or water. Restore missing intermediate turret and stairs with localized art/donor correction based on actual reference, assess upper loggia spacing and safe margin over spire before geometry freeze. Preserve three loggia levels and market paving. Do not repeat chroma-only pass. Report: docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json"
       ],
       "queue_order": 96,
-      "updated_at": "2026-12-03T06:04:00Z",
-      "lease": {
-        "id": "wallpapers-20261203T0604Z-urban-registered-edge",
-        "run_id": "wallpapers-20261203T0604Z-urban-registered-edge",
-        "task_ids": [
-          "wroclaw-ratusz:BASE",
-          "poznan-ratusz:BASE"
-        ],
-        "started_at": "2026-12-03T06:04:00Z",
-        "expires_at": "2026-12-03T06:56:00Z",
-        "source_commit": "a68837c8738759243ce32c3bb492994127d8c5c8"
-      },
+      "updated_at": "2026-12-03",
+      "lease": null,
       "attempts": 1,
       "failure_key": "POZNAN_LOGGIA_TURRET_STAIRS_CAMERA",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "POZNAN_LOGGIA_TURRET_STAIRS_CAMERA",
         "original_resume_condition": "Match selected viewpoint, loggia spacing/counts, turret, stairs and tower margin; obtain master and actual layer composite.",
-        "next_action": "Registered selective RGB fringe repair, preserve all alpha, geometry and genuine copper patina; use exact existing three-layer sources and before/after composites.",
+        "next_action": "Restore missing intermediate turret and stairs with localized art/donor correction based on actual reference, assess upper loggia spacing and safe margin over spire before geometry freeze. Preserve three loggia levels and market paving. Do not repeat chroma-only pass.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/poznan-ratusz/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/poznan-ratusz/base_manifest.json",
@@ -9326,9 +9322,17 @@
           "assets/wallpapers/candidates/field-batch-v1/poznan-ratusz/terrain_far.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "best_version": "poznan-ratusz-20261203T0604Z-field-v1-edge",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "last_progress": {
+          "report": "docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json",
+          "candidate_id": "poznan-ratusz-20261203T0604Z-field-v1-edge",
+          "changed_pixels": 597,
+          "alpha_changes": 0,
+          "source_sha256": "8707682ea3c03e6069fc8a7c83d8e7434fe2c931fd96497f3af4e17948109a5a",
+          "output_sha256": "c1ffc380134683864063335beb895c0c073e0347f078057a384afa0302b950f9"
+        }
       }
     },
     {
@@ -30863,6 +30867,27 @@
     "staged_readback_commit": "cfda3abe95557c68a21712c563de21e6d1aab0e4",
     "changed_pixels": 777,
     "readback_matches": 6,
+    "production_ready": false
+  },
+  "last_wroclaw_poznan_registered_edge": {
+    "run_id": "wallpapers-20261203T0604Z-urban-registered-edge",
+    "report": "docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json",
+    "decision": "ACCEPT_FOR_REPAIR_TWO_REGISTERED_CANDIDATES",
+    "changed_pixels": [
+      {
+        "scene_id": "wroclaw-ratusz",
+        "pixels": 635
+      },
+      {
+        "scene_id": "poznan-ratusz",
+        "pixels": 597
+      }
+    ],
+    "active_handoffs": 4,
+    "new_handoffs": 0,
+    "new_generations": 0,
+    "new_done": 0,
+    "lease_released": true,
     "production_ready": false
   }
 }

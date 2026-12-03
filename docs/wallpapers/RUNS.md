@@ -1271,3 +1271,8 @@ Z odzyskanego źródła curb-plane (pełny SHA-256 zgodny) wykonano dwie lokalne
 
 Odzyskano 6/6 istniejących warstw (pełne rozmiary i SHA-256), poprawiono 599 pikseli Sukiennic i 178 pikseli Żurawia bez zmiany alfy. Dwa pełne PNG kandydackie, dwa porównania rzeczywistych kompozytów na jasnym/ciemnym tle i dwie odwracalne poprawki; 6/6 pełny readback z rewizji staging. ACCEPT_FOR_REPAIR, nadal REWORK, niewielka poprawa techniczna, nie finalna geometria. Kraków: pawilony, arkady i kadr; Gdańsk: drewniany mechanizm i prawa pierzeja. 4/4 handoff, brak nowych PR; 62/610 DONE, 0/49 BASE/QA. Bez generacji, zmian runtime i pełnego audytu produkcyjnego. Raport: docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json.
 
+
+## 2026-12-03 — Wrocław i Poznań: selektywna naprawa RGB krawędzi
+
+Odzyskano i zweryfikowano 6/6 źródłowych warstw RGBA; poprawiono 635 pikseli Wrocławia i 597 Poznania bez zmiany alfy ani geometrii. Dwa kompletne PNG architektury, dwa rzeczywiste porównania jasne/ciemne oraz dwie odwracalne listy korekt; pełny odczyt staging 6/6. ACCEPT_FOR_REPAIR, nadal REWORK. Wrocław: szczyty i proporcje skrzydła; Poznań: pośrednia wieżyczka, schody i rytm loggii. Nie powtarzać chroma-only; potrzebna lokalna korekta artystyczna. 4/4 handoff, brak otwartych PR, cztery próby odczytu zapisanych blobów 404, wcześniejsze dostawy nieanulowane. 62/610 DONE, 0/49 BASE/QA. Bez generacji i zmian runtime. Końcowy audyt oraz optymalizacja PNG pozostają niewykonane. Raport: docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json.
+
