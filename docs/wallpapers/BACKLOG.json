@@ -97,21 +97,11 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpapers-20261203T0005Z-hiellego-curb-plane",
-    "run_id": "wallpapers-20261203T0005Z-hiellego-curb-plane",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "started_at": "2026-12-03T00:05:10Z",
-    "expires_at": "2026-12-03T00:52:00Z",
-    "source_commit": "1e70b10329eb21d65207780f6a344790d27efa54"
-  },
+  "active_run": null,
   "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
-    "IN_PROGRESS": 1,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
     "REVIEW": 1
   },
@@ -713,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -1001,10 +991,11 @@
         "2026-12-02: expired local-art lease recovered without evidence of a finished art edit; full native normalized old v2 PNG independently reconstructed, encoded, decoded, verified and visually inspected. No new handoff or production acceptance. docs/wallpapers/audit/2026-12-02/hiellego-old-v2-native-replay-recovery.json",
         "2026-12-02: actual isolated local-edit output rejected for defining bridge topology/glazing loss and failed registration; prior best sources preserved; method HOLD. docs/wallpapers/audit/2026-12-02/hiellego-local-edit-registration-reject.json",
         "2026-12-02: 102989 exact opaque prior repair pixels recovered from lossless registered crop, 389 partial pixels retained from normalized source. Road strip 6030 pixels improved, no alpha or protected changes. Full local candidate only; remaining pavement/wall/distant railing seams. docs/wallpapers/audit/2026-12-02/hiellego-curb-recovery.json",
-        "2026-12-02: exact previous candidate recovered; 1576 donor pixels photometrically corrected, vertical seam RGB step 18.107 -> 9.369, no alpha or protected changes. Additional 4433-pixel trial worsened dark patch. Keep first, require new geometric donor before further pavement correction. docs/wallpapers/audit/2026-12-02/hiellego-pavement-seam.json"
+        "2026-12-02: exact previous candidate recovered; 1576 donor pixels photometrically corrected, vertical seam RGB step 18.107 -> 9.369, no alpha or protected changes. Additional 4433-pixel trial worsened dark patch. Keep first, require new geometric donor before further pavement correction. docs/wallpapers/audit/2026-12-02/hiellego-pavement-seam.json",
+        "2026-12-03: geometric same-scene curb donor pilot corrected 5965 pixels, no alpha or outside-mask changes. Trial 1 selected, trial 2 blurrier; full day/night composites inspected. Local candidate only; remaining wall/railing/planting issues. docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json"
       ],
       "attempts": 9,
-      "updated_at": "2026-12-03T00:05:10Z",
+      "updated_at": "2026-12-03T00:10:00Z",
       "queue_order": 2,
       "blocked_reason": null,
       "superseded_artifacts": [
@@ -1303,7 +1294,7 @@
       ],
       "previous_completed_at": "2026-11-22T15:56:51.577Z",
       "failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
-      "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
+      "resume_condition": "Preserve the selected local curb-plane master and accepted original alternate. Do not repeat this curb mask or photometric seam correction without new evidence. Next isolate left pale masonry/railing endpoint registration and right tree anchors using real donor/reference; otherwise advance independent BASE repair. No camera freeze, seasonal layers, runtime or additional handoff until capacity.",
       "last_failed_condition_checked_at": "2026-11-25T10:00:00Z",
       "latest_reference_evidence": "docs/wallpapers/audit/2026-11-25/p0-hiellego-independent-inventory.json",
       "metadata_revision_history": [
@@ -1337,12 +1328,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "Preserve the exact selected local candidate ca0cd46d… and older normalized geometry, plus existing accepted alternate. The tonal edge pass softened the vertical join but cannot fix the pavement joint topology, wall masonry, railing endpoint or right tree anchors. HOLD further photometric-only corrections of this island; require a new registered continuous pavement donor or physically grounded geometry edit. Proceed with another independent BASE if no new input; keep all four pending original handoffs unchanged. No roots/crowns, camera freeze or runtime.",
+        "next_action": "Preserve the selected local curb-plane master and accepted original alternate. Do not repeat this curb mask or photometric seam correction without new evidence. Next isolate left pale masonry/railing endpoint registration and right tree anchors using real donor/reference; otherwise advance independent BASE repair. No camera freeze, seasonal layers, runtime or additional handoff until capacity.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -1366,7 +1357,7 @@
           "height": 941,
           "availability": "Exact local PNG and verified ZIP, awaiting intake PR"
         },
-        "active_method": "Registered curb-plane geometry donor from existing intact artwork; not photometric correction",
+        "active_method": null,
         "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_result": {
@@ -2034,7 +2025,214 @@
           "production_ready": false,
           "next_action": "Preserve the exact selected local candidate ca0cd46d… and older normalized geometry, plus existing accepted alternate. The tonal edge pass softened the vertical join but cannot fix the pavement joint topology, wall masonry, railing endpoint or right tree anchors. HOLD further photometric-only corrections of this island; require a new registered continuous pavement donor or physically grounded geometry edit. Proceed with another independent BASE if no new input; keep all four pending original handoffs unchanged. No roots/crowns, camera freeze or runtime."
         },
-        "latest_pavement_seam_method_state": "HOLD"
+        "latest_pavement_seam_method_state": "HOLD",
+        "latest_curb_plane": {
+          "schema_version": 1,
+          "run_id": "wallpapers-20261203T0005Z-hiellego-curb-plane",
+          "source_head": "1e70b10329eb21d65207780f6a344790d27efa54",
+          "lease_commit": "0a46eb35a7a86d49b90ba2d9922e32131486342e",
+          "report": "docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json",
+          "task_id": "zyrardow-hiellego:BASE",
+          "decision": "PARTIAL_LOCAL_CURB_GEOMETRY_PROGRESS",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "source": {
+            "sha256": "ca0cd46d4a150be3678ba764c1e3002137cd144e372bc33a9b2e86d4f6a07022",
+            "bytes": 2840024,
+            "width": 1672,
+            "height": 941,
+            "mode": "RGBA",
+            "verified_local_hashlib": true
+          },
+          "reference": {
+            "url": "https://ocdn.eu/pulscms-transforms/1/viek9kpTURBXy8yYjFmODg2YzQwM2ZkYTdmNTI5NGY2MjgzNjNlMTZkMy5qcGeSlQLNA8AAwsOVAgDNA8DCw4GhMAE",
+            "observed": "Historical image re-viewed: continuous curb/sidewalk, dark rail with pale piers, right trees. No photograph pixels copied."
+          },
+          "method": "Local homothety of intact same-scene curb/pavement about estimated (521,655), line x=1176-y, opaque pixels only; two geometric trials, not another tonal correction.",
+          "script": {
+            "path": "scripts/wallpapers/pilot_hiellego_curb_plane.py",
+            "bytes": 3498,
+            "sha256": "3e75b52c09236b057526a248345c92bacf11e624816f5be2243dc9680e065551"
+          },
+          "mask": {
+            "nonzero_float_weight_pixels": 6642,
+            "full_bytes": 2935,
+            "full_sha256": "2f03d793590bdb501d740f1f1c132494a25f8935b95d7cf0a820fadd6f34f521",
+            "crop": {
+              "path": "assets/wallpapers/fixtures/hiellego-curb-plane-20261203/repair-mask-crop.png",
+              "git_blob_sha": "c0cb164e7cdc8b7dabdd92df490934b93b7b83ac",
+              "bytes": 1137,
+              "sha256": "64854b102b7d3b62c0ff96407ff9b3bb1c060fd0642d72640804b50292a02e74",
+              "bounds_xyxy": [
+                230,
+                821,
+                387,
+                902
+              ]
+            }
+          },
+          "trials": [
+            {
+              "trial": 1,
+              "ratio": 0.68,
+              "changed_pixels": 5965,
+              "outside_mask_changes": 0,
+              "alpha_changes": 0,
+              "sha256": "873cc3dbb409efb63ac9b8f87186327d3af306e9b65a0d3923555a3bccf38de9",
+              "bytes": 2847289,
+              "full_decode": true,
+              "repeatability": true,
+              "decision": "SELECT: continuous curb geometry restored visibly; previous step substantially reduced."
+            },
+            {
+              "trial": 2,
+              "ratio": 0.61,
+              "changed_pixels": 5994,
+              "outside_mask_changes": 0,
+              "alpha_changes": 0,
+              "sha256": "5c21bf8579b21ad146407cbecd651762304955d3cc3aac27594c6b5ae8579963",
+              "bytes": 2846870,
+              "full_decode": true,
+              "repeatability": true,
+              "decision": "Not selected: blurrier pavement/curb."
+            }
+          ],
+          "local_artifacts": {
+            "selected": {
+              "name": "candidate.png",
+              "sha256": "873cc3dbb409efb63ac9b8f87186327d3af306e9b65a0d3923555a3bccf38de9",
+              "bytes": 2847289
+            },
+            "day_detail": {
+              "name": "day-trial-1.png",
+              "sha256": "ea0900d4717ebac1bcf0bcf971df9bdee3e5c7b20429e7d822d2d0d3230bc8c0",
+              "bytes": 442453
+            },
+            "day_full": {
+              "name": "day-full-before-after.jpg",
+              "sha256": "60069ec018fdaf0c878e2ff6e0213d4b03a928f4abbb7aa3826f817aa6ae2b82",
+              "bytes": 366256
+            },
+            "night_full": {
+              "name": "night-full-before-after.jpg",
+              "sha256": "aaff3fc83097bff1abb09da2a944e93a2d7fddc8c0f074bc7f2e31ed9d903c14",
+              "bytes": 364409
+            },
+            "exact_replay_patch": {
+              "name": "curb-patch.png",
+              "sha256": "2145f5014c45a4a68f64255fab64561631432ad1a90f5707e4776df3a5ef980d",
+              "bytes": 14243,
+              "bounds_xyxy": [
+                237,
+                821,
+                383,
+                902
+              ],
+              "pixel_identical_replay_verified": true
+            }
+          },
+          "visual": "Full actual day/night composites and enlarged before/after inspected. Continuous curb is visibly better; dark paving joint, pale wall masonry, distant railing endpoint and right-side tree anchors remain.",
+          "independent_source_preflight": {
+            "readback_ref": "1e70b10329eb21d65207780f6a344790d27efa54",
+            "method": "All six complete connector base64 byte streams hashed independently in JS (SHA-256 abc self-test) and matched historical manifests; IHDR 1672x941 RGBA8. Archived day previews and real reference photographs viewed. Fresh full pixel decode/new composite attempt failed (connector execution error); no new PNG work or production approval for these scenes.",
+            "reviews": [
+              {
+                "scene_id": "krakow-sukiennice",
+                "candidate_id": "krakow-sukiennice_recovered_qa_20261124",
+                "decision": "ACCEPT_FOR_REPAIR",
+                "visual": "Archived day composite inspected alongside selected west facade reference: recognizable Renaissance attic, pointed arches and open plaza. Oblique view, missing projecting end pavilions, repeated closed glazing under arcade and differing central crest. No trees or water in candidate.",
+                "next_action": "Repair recognizable pavilion and arcade geometry locally, verify crest and west facade camera; retain usable attic and plaza. Re-register layer exports after art correction.",
+                "preview_blob": "fa959d851924f759815643a5c45c38b7dc953266",
+                "layers": [
+                  {
+                    "file": "terrain_far.png",
+                    "bytes": 174856,
+                    "sha256": "ea9435a4fc4315b9d1ee784553eab88a9750e776e8373539a6479e4992083a91",
+                    "git_blob": "478d38eb9acba86a5a0576f506e0b49780c05e5e",
+                    "width": 1672,
+                    "height": 941,
+                    "mode": "RGBA"
+                  },
+                  {
+                    "file": "terrain_near.png",
+                    "bytes": 350111,
+                    "sha256": "86008388cd3cbd3023275c67e1a2234d4557d2590873376a0443bcceb06f6331",
+                    "git_blob": "c4a6203136911c9f08cf5761dc2bd8df1fab89dc",
+                    "width": 1672,
+                    "height": 941,
+                    "mode": "RGBA"
+                  },
+                  {
+                    "file": "architecture.png",
+                    "bytes": 1476152,
+                    "sha256": "4a39687fb95529693081c305f9e0d2d4ae67e6931debe52346e58f26b732ad47",
+                    "git_blob": "64667e74fbd1f7aabef51b7ec50a361050f2e812",
+                    "width": 1672,
+                    "height": 941,
+                    "mode": "RGBA"
+                  }
+                ]
+              },
+              {
+                "scene_id": "gdansk-zuraw",
+                "candidate_id": "gdansk-zuraw_recovered_qa_20261124",
+                "decision": "ACCEPT_FOR_REPAIR",
+                "visual": "Archived day composite inspected alongside selected DerHexer photograph: recognizable two brick towers, timber crane, quay, neutral water and lamps. Candidate frontal camera differs from oblique reference, taller continuous right frontage replaces low building and trees, lower timber projection and crane proportions need correction.",
+                "next_action": "Retain recognizable two-tower crane, water and quay; locally repair timber silhouette and right waterfront context after matching actual viewpoint, then register vegetation/water ownership and export. No new generation before a viable source-specific method.",
+                "preview_blob": "859a0e63f6dcbedafc3cbca6fc39f9ff561debcf",
+                "layers": [
+                  {
+                    "file": "terrain_far.png",
+                    "bytes": 174856,
+                    "sha256": "d2298f4bf73f0e7df94097f50935f7f22a616e43affd13f308cf5ed947c12e27",
+                    "git_blob": "6bc97ae09acbdb35d2495e5315a4b620ddf0d841",
+                    "width": 1672,
+                    "height": 941,
+                    "mode": "RGBA"
+                  },
+                  {
+                    "file": "terrain_near.png",
+                    "bytes": 402918,
+                    "sha256": "249dde17feb28e62b5efdc256806e2d134f554635cb92a237e0d3ca7cff0f239",
+                    "git_blob": "9487d462e494732d595b323faddf1e8c002f63d2",
+                    "width": 1672,
+                    "height": 941,
+                    "mode": "RGBA"
+                  },
+                  {
+                    "file": "architecture.png",
+                    "bytes": 1568230,
+                    "sha256": "56f4ba1aa0d17f73be3f8a8b98d460f61e583f4f7e0670a7cc9b48da106b8553",
+                    "git_blob": "10999ed8c125c3262eff8d3f2f405ac347b39f18",
+                    "width": 1672,
+                    "height": 941,
+                    "mode": "RGBA"
+                  }
+                ]
+              }
+            ]
+          },
+          "next_action": "Preserve the selected local curb-plane master and accepted original alternate. Do not repeat this curb mask or photometric seam correction without new evidence. Next isolate left pale masonry/railing endpoint registration and right tree anchors using real donor/reference; otherwise advance independent BASE repair. No camera freeze, seasonal layers, runtime or additional handoff until capacity.",
+          "full_remote_candidate_persisted": false,
+          "full_production_audit": false,
+          "limitations": [
+            "Native DNS unavailable for full candidate transport. Full candidate and exact patch local only; script and cropped mask are repository evidence.",
+            "Four active originals unchanged; consolidated prior ZIP not found in current container or exact title search; no inference about phone.",
+            "No final audit_assets/optimize_png_idat for production output; local hashlib, decode, repeatability and visual comparison only."
+          ],
+          "active_handoffs": 4,
+          "new_handoffs": 0,
+          "new_generations": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "production_ready": false
+        },
+        "best_local_geometry_candidate": {
+          "id": "zyrardow-hiellego-20261203T0005Z-curb-plane-v1",
+          "sha256": "873cc3dbb409efb63ac9b8f87186327d3af306e9b65a0d3923555a3bccf38de9",
+          "bytes": 2847289,
+          "local_only": true,
+          "report": "docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json"
+        }
       },
       "lease": null
     },
@@ -7474,7 +7672,7 @@
         "2026-11-24T08:12:00Z: Selected west reference is nearly frontal with projecting end pavilions and deep arcade openings. Candidate has strongly oblique left flank, missing projecting west end pavilions and repeated closed glazed doors under arches. Central crest and arcade proportions differ. Recreate west facade with correct pavilion/arcade geometry; retain single native camera and inspect master before splitting. Report: docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md. No production promotion."
       ],
       "queue_order": 60,
-      "updated_at": "2026-11-24T08:12:00Z",
+      "updated_at": "2026-12-03T00:10:00Z",
       "lease": null,
       "attempts": 1,
       "failure_key": "KRAKOW_WEST_FACADE_CORNER_AND_ARCADE_GEOMETRY",
@@ -7486,7 +7684,7 @@
         "previous_status": "REWORK",
         "original_failure_key": "KRAKOW_WEST_FACADE_CORNER_AND_ARCADE_GEOMETRY",
         "original_resume_condition": "Selected west reference is nearly frontal with projecting end pavilions and deep arcade openings. Candidate has strongly oblique left flank, missing projecting west end pavilions and repeated closed glazed doors under arches. Central crest and arcade proportions differ. Recreate west facade with correct pavilion/arcade geometry; retain single native camera and inspect master before splitting.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "Repair recognizable pavilion and arcade geometry locally, verify crest and west facade camera; retain usable attic and plaza. Re-register layer exports after art correction.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice/base_manifest.json",
@@ -7496,9 +7694,17 @@
           "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "best_version": "field-batch-v1/krakow-sukiennice",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "last_source_review": {
+          "report": "docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json",
+          "readback_ref": "1e70b10329eb21d65207780f6a344790d27efa54",
+          "visual": "Archived day composite inspected alongside selected west facade reference: recognizable Renaissance attic, pointed arches and open plaza. Oblique view, missing projecting end pavilions, repeated closed glazing under arcade and differing central crest. No trees or water in candidate.",
+          "manifest_verified_layers": 3,
+          "full_pixel_decode_this_run": false
+        }
       }
     },
     {
@@ -7933,7 +8139,7 @@
         "2026-11-24T08:12:00Z: Selected DerHexer reference shows oblique crane projection and low right-hand building plus trees; candidate is nearly frontal with invented continuous tall right frontage, altered tower/wooden projection proportions and planters. Exposed water alpha fixture is correct for current candidate, not a production footprint. Correct camera, right frontage and inventory on a new native master. Report: docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md. No production promotion."
       ],
       "queue_order": 72,
-      "updated_at": "2026-11-24T08:12:00Z",
+      "updated_at": "2026-12-03T00:10:00Z",
       "lease": null,
       "attempts": 1,
       "failure_key": "GDANSK_ZURAW_OBLIQUE_CAMERA_AND_RIGHT_FRONTAGE",
@@ -7945,7 +8151,7 @@
         "previous_status": "REWORK",
         "original_failure_key": "GDANSK_ZURAW_OBLIQUE_CAMERA_AND_RIGHT_FRONTAGE",
         "original_resume_condition": "Selected DerHexer reference shows oblique crane projection and low right-hand building plus trees; candidate is nearly frontal with invented continuous tall right frontage, altered tower/wooden projection proportions and planters. Exposed water alpha fixture is correct for current candidate, not a production footprint. Correct camera, right frontage and inventory on a new native master.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "Retain recognizable two-tower crane, water and quay; locally repair timber silhouette and right waterfront context after matching actual viewpoint, then register vegetation/water ownership and export. No new generation before a viable source-specific method.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw/base_manifest.json",
@@ -7956,9 +8162,17 @@
           "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "best_version": "field-batch-v1/gdansk-zuraw",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "last_source_review": {
+          "report": "docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json",
+          "readback_ref": "1e70b10329eb21d65207780f6a344790d27efa54",
+          "visual": "Archived day composite inspected alongside selected DerHexer photograph: recognizable two brick towers, timber crane, quay, neutral water and lamps. Candidate frontal camera differs from oblique reference, taller continuous right frontage replaces low building and trees, lower timber projection and crane proportions need correction.",
+          "manifest_verified_layers": 3,
+          "full_pixel_decode_this_run": false
+        }
       }
     },
     {
@@ -30109,5 +30323,205 @@
     "new_full_qa": 0,
     "production_ready": false,
     "next_action": "Preserve the exact selected local candidate ca0cd46d… and older normalized geometry, plus existing accepted alternate. The tonal edge pass softened the vertical join but cannot fix the pavement joint topology, wall masonry, railing endpoint or right tree anchors. HOLD further photometric-only corrections of this island; require a new registered continuous pavement donor or physically grounded geometry edit. Proceed with another independent BASE if no new input; keep all four pending original handoffs unchanged. No roots/crowns, camera freeze or runtime."
+  },
+  "last_hiellego_curb_plane": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261203T0005Z-hiellego-curb-plane",
+    "source_head": "1e70b10329eb21d65207780f6a344790d27efa54",
+    "lease_commit": "0a46eb35a7a86d49b90ba2d9922e32131486342e",
+    "report": "docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json",
+    "task_id": "zyrardow-hiellego:BASE",
+    "decision": "PARTIAL_LOCAL_CURB_GEOMETRY_PROGRESS",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source": {
+      "sha256": "ca0cd46d4a150be3678ba764c1e3002137cd144e372bc33a9b2e86d4f6a07022",
+      "bytes": 2840024,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "verified_local_hashlib": true
+    },
+    "reference": {
+      "url": "https://ocdn.eu/pulscms-transforms/1/viek9kpTURBXy8yYjFmODg2YzQwM2ZkYTdmNTI5NGY2MjgzNjNlMTZkMy5qcGeSlQLNA8AAwsOVAgDNA8DCw4GhMAE",
+      "observed": "Historical image re-viewed: continuous curb/sidewalk, dark rail with pale piers, right trees. No photograph pixels copied."
+    },
+    "method": "Local homothety of intact same-scene curb/pavement about estimated (521,655), line x=1176-y, opaque pixels only; two geometric trials, not another tonal correction.",
+    "script": {
+      "path": "scripts/wallpapers/pilot_hiellego_curb_plane.py",
+      "bytes": 3498,
+      "sha256": "3e75b52c09236b057526a248345c92bacf11e624816f5be2243dc9680e065551"
+    },
+    "mask": {
+      "nonzero_float_weight_pixels": 6642,
+      "full_bytes": 2935,
+      "full_sha256": "2f03d793590bdb501d740f1f1c132494a25f8935b95d7cf0a820fadd6f34f521",
+      "crop": {
+        "path": "assets/wallpapers/fixtures/hiellego-curb-plane-20261203/repair-mask-crop.png",
+        "git_blob_sha": "c0cb164e7cdc8b7dabdd92df490934b93b7b83ac",
+        "bytes": 1137,
+        "sha256": "64854b102b7d3b62c0ff96407ff9b3bb1c060fd0642d72640804b50292a02e74",
+        "bounds_xyxy": [
+          230,
+          821,
+          387,
+          902
+        ]
+      }
+    },
+    "trials": [
+      {
+        "trial": 1,
+        "ratio": 0.68,
+        "changed_pixels": 5965,
+        "outside_mask_changes": 0,
+        "alpha_changes": 0,
+        "sha256": "873cc3dbb409efb63ac9b8f87186327d3af306e9b65a0d3923555a3bccf38de9",
+        "bytes": 2847289,
+        "full_decode": true,
+        "repeatability": true,
+        "decision": "SELECT: continuous curb geometry restored visibly; previous step substantially reduced."
+      },
+      {
+        "trial": 2,
+        "ratio": 0.61,
+        "changed_pixels": 5994,
+        "outside_mask_changes": 0,
+        "alpha_changes": 0,
+        "sha256": "5c21bf8579b21ad146407cbecd651762304955d3cc3aac27594c6b5ae8579963",
+        "bytes": 2846870,
+        "full_decode": true,
+        "repeatability": true,
+        "decision": "Not selected: blurrier pavement/curb."
+      }
+    ],
+    "local_artifacts": {
+      "selected": {
+        "name": "candidate.png",
+        "sha256": "873cc3dbb409efb63ac9b8f87186327d3af306e9b65a0d3923555a3bccf38de9",
+        "bytes": 2847289
+      },
+      "day_detail": {
+        "name": "day-trial-1.png",
+        "sha256": "ea0900d4717ebac1bcf0bcf971df9bdee3e5c7b20429e7d822d2d0d3230bc8c0",
+        "bytes": 442453
+      },
+      "day_full": {
+        "name": "day-full-before-after.jpg",
+        "sha256": "60069ec018fdaf0c878e2ff6e0213d4b03a928f4abbb7aa3826f817aa6ae2b82",
+        "bytes": 366256
+      },
+      "night_full": {
+        "name": "night-full-before-after.jpg",
+        "sha256": "aaff3fc83097bff1abb09da2a944e93a2d7fddc8c0f074bc7f2e31ed9d903c14",
+        "bytes": 364409
+      },
+      "exact_replay_patch": {
+        "name": "curb-patch.png",
+        "sha256": "2145f5014c45a4a68f64255fab64561631432ad1a90f5707e4776df3a5ef980d",
+        "bytes": 14243,
+        "bounds_xyxy": [
+          237,
+          821,
+          383,
+          902
+        ],
+        "pixel_identical_replay_verified": true
+      }
+    },
+    "visual": "Full actual day/night composites and enlarged before/after inspected. Continuous curb is visibly better; dark paving joint, pale wall masonry, distant railing endpoint and right-side tree anchors remain.",
+    "independent_source_preflight": {
+      "readback_ref": "1e70b10329eb21d65207780f6a344790d27efa54",
+      "method": "All six complete connector base64 byte streams hashed independently in JS (SHA-256 abc self-test) and matched historical manifests; IHDR 1672x941 RGBA8. Archived day previews and real reference photographs viewed. Fresh full pixel decode/new composite attempt failed (connector execution error); no new PNG work or production approval for these scenes.",
+      "reviews": [
+        {
+          "scene_id": "krakow-sukiennice",
+          "candidate_id": "krakow-sukiennice_recovered_qa_20261124",
+          "decision": "ACCEPT_FOR_REPAIR",
+          "visual": "Archived day composite inspected alongside selected west facade reference: recognizable Renaissance attic, pointed arches and open plaza. Oblique view, missing projecting end pavilions, repeated closed glazing under arcade and differing central crest. No trees or water in candidate.",
+          "next_action": "Repair recognizable pavilion and arcade geometry locally, verify crest and west facade camera; retain usable attic and plaza. Re-register layer exports after art correction.",
+          "preview_blob": "fa959d851924f759815643a5c45c38b7dc953266",
+          "layers": [
+            {
+              "file": "terrain_far.png",
+              "bytes": 174856,
+              "sha256": "ea9435a4fc4315b9d1ee784553eab88a9750e776e8373539a6479e4992083a91",
+              "git_blob": "478d38eb9acba86a5a0576f506e0b49780c05e5e",
+              "width": 1672,
+              "height": 941,
+              "mode": "RGBA"
+            },
+            {
+              "file": "terrain_near.png",
+              "bytes": 350111,
+              "sha256": "86008388cd3cbd3023275c67e1a2234d4557d2590873376a0443bcceb06f6331",
+              "git_blob": "c4a6203136911c9f08cf5761dc2bd8df1fab89dc",
+              "width": 1672,
+              "height": 941,
+              "mode": "RGBA"
+            },
+            {
+              "file": "architecture.png",
+              "bytes": 1476152,
+              "sha256": "4a39687fb95529693081c305f9e0d2d4ae67e6931debe52346e58f26b732ad47",
+              "git_blob": "64667e74fbd1f7aabef51b7ec50a361050f2e812",
+              "width": 1672,
+              "height": 941,
+              "mode": "RGBA"
+            }
+          ]
+        },
+        {
+          "scene_id": "gdansk-zuraw",
+          "candidate_id": "gdansk-zuraw_recovered_qa_20261124",
+          "decision": "ACCEPT_FOR_REPAIR",
+          "visual": "Archived day composite inspected alongside selected DerHexer photograph: recognizable two brick towers, timber crane, quay, neutral water and lamps. Candidate frontal camera differs from oblique reference, taller continuous right frontage replaces low building and trees, lower timber projection and crane proportions need correction.",
+          "next_action": "Retain recognizable two-tower crane, water and quay; locally repair timber silhouette and right waterfront context after matching actual viewpoint, then register vegetation/water ownership and export. No new generation before a viable source-specific method.",
+          "preview_blob": "859a0e63f6dcbedafc3cbca6fc39f9ff561debcf",
+          "layers": [
+            {
+              "file": "terrain_far.png",
+              "bytes": 174856,
+              "sha256": "d2298f4bf73f0e7df94097f50935f7f22a616e43affd13f308cf5ed947c12e27",
+              "git_blob": "6bc97ae09acbdb35d2495e5315a4b620ddf0d841",
+              "width": 1672,
+              "height": 941,
+              "mode": "RGBA"
+            },
+            {
+              "file": "terrain_near.png",
+              "bytes": 402918,
+              "sha256": "249dde17feb28e62b5efdc256806e2d134f554635cb92a237e0d3ca7cff0f239",
+              "git_blob": "9487d462e494732d595b323faddf1e8c002f63d2",
+              "width": 1672,
+              "height": 941,
+              "mode": "RGBA"
+            },
+            {
+              "file": "architecture.png",
+              "bytes": 1568230,
+              "sha256": "56f4ba1aa0d17f73be3f8a8b98d460f61e583f4f7e0670a7cc9b48da106b8553",
+              "git_blob": "10999ed8c125c3262eff8d3f2f405ac347b39f18",
+              "width": 1672,
+              "height": 941,
+              "mode": "RGBA"
+            }
+          ]
+        }
+      ]
+    },
+    "next_action": "Preserve the selected local curb-plane master and accepted original alternate. Do not repeat this curb mask or photometric seam correction without new evidence. Next isolate left pale masonry/railing endpoint registration and right tree anchors using real donor/reference; otherwise advance independent BASE repair. No camera freeze, seasonal layers, runtime or additional handoff until capacity.",
+    "full_remote_candidate_persisted": false,
+    "full_production_audit": false,
+    "limitations": [
+      "Native DNS unavailable for full candidate transport. Full candidate and exact patch local only; script and cropped mask are repository evidence.",
+      "Four active originals unchanged; consolidated prior ZIP not found in current container or exact title search; no inference about phone.",
+      "No final audit_assets/optimize_png_idat for production output; local hashlib, decode, repeatability and visual comparison only."
+    ],
+    "active_handoffs": 4,
+    "new_handoffs": 0,
+    "new_generations": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "production_ready": false
   }
 }

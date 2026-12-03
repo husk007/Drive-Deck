@@ -1,3 +1,7 @@
+## 2026-12-03 — Hiellego: lokalna geometria krawężnika
+
+Z istniejącego mastera odtworzono ciągłość krawężnika metodą geometryczną; wybrano wariant 1 (5965 pikseli, 0 zmian alfy i poza maską, 2/2 powtórzenia). Wariant 2 odłożono z powodu rozmycia. Pełny master lokalny, skrypt i maska w repo. Kraków/Sukiennice i Gdańsk/Żuraw: 6/6 istniejących warstw zgodnych z SHA-256 manifestów, podglądy i referencje obejrzane; zachować do ukierunkowanej naprawy. 62/610 DONE, 0/49 BASE/QA, 4/4 handoff bez zmian. Brak nowej generacji, finalnego audytu i nowej paczki. Raport: [docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json](docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json).
+
 ## 02.12.2026 — Hiellego: ograniczenie szwu chodnika
 Lokalna korekta 1 576 pikseli po stronie wstawionego fragmentu zmniejszyła średni skok RGB pionowego szwu z 18,11 do 9,37; brak zmian alfy i pikseli poza maską. Druga próba poszerzyła ciemną plamę, odrzucono. Zachowano pierwszy wariant lokalny; dalsza korekta tonalna HOLD, potrzebne nowe wejście geometryczne. 62/610 DONE, 4/4 handoff, zero generacji. Raport: docs/wallpapers/audit/2026-12-02/hiellego-pavement-seam.json.
 
