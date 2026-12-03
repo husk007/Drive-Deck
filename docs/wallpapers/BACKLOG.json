@@ -97,24 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
-    "run_id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
-    "task_ids": [
-      "krakow-sukiennice:BASE",
-      "gdansk-zuraw:BASE"
-    ],
-    "started_at": "2026-12-03T03:04:37Z",
-    "expires_at": "2026-12-03T03:56:00Z",
-    "source_commit": "11b45490639637fb890900abbe72ca90832c619e"
-  },
+  "active_run": null,
   "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 38,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 2
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -7682,7 +7671,7 @@
       "id": "krakow-sukiennice:BASE",
       "scene_id": "krakow-sukiennice",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "krakow-sukiennice:REF"
       ],
@@ -7788,42 +7777,36 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
         "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Rozpoznawalne Sukiennice, bez ostatecznego porownania wybranego kadru, naroznikow i attyki; obejrzano uzupelniajace zdjecie zachodniej elewacji. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval.",
-        "2026-11-24T08:12:00Z: Selected west reference is nearly frontal with projecting end pavilions and deep arcade openings. Candidate has strongly oblique left flank, missing projecting west end pavilions and repeated closed glazed doors under arches. Central crest and arcade proportions differ. Recreate west facade with correct pavilion/arcade geometry; retain single native camera and inspect master before splitting. Report: docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md. No production promotion."
+        "2026-11-24T08:12:00Z: Selected west reference is nearly frontal with projecting end pavilions and deep arcade openings. Candidate has strongly oblique left flank, missing projecting west end pavilions and repeated closed glazed doors under arches. Central crest and arcade proportions differ. Recreate west facade with correct pavilion/arcade geometry; retain single native camera and inspect master before splitting. Report: docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md. No production promotion.",
+        "2026-12-03: 599 reversible RGB edge pixel changes, alpha and geometry unchanged, three original layer hashes verified; two actual background composites inspected at 1/3 scale. Candidate only, staged full readback 3/3, artistic geometry still pending. docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json"
       ],
       "queue_order": 60,
-      "updated_at": "2026-12-03T03:04:37Z",
-      "lease": {
-        "id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
-        "run_id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
-        "task_ids": [
-          "krakow-sukiennice:BASE",
-          "gdansk-zuraw:BASE"
-        ],
-        "started_at": "2026-12-03T03:04:37Z",
-        "expires_at": "2026-12-03T03:56:00Z",
-        "source_commit": "11b45490639637fb890900abbe72ca90832c619e"
-      },
-      "attempts": 1,
+      "updated_at": "2026-12-03",
+      "lease": null,
+      "attempts": 2,
       "failure_key": "KRAKOW_WEST_FACADE_CORNER_AND_ARCADE_GEOMETRY",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KRAKOW_WEST_FACADE_CORNER_AND_ARCADE_GEOMETRY",
         "original_resume_condition": "Selected west reference is nearly frontal with projecting end pavilions and deep arcade openings. Candidate has strongly oblique left flank, missing projecting west end pavilions and repeated closed glazed doors under arches. Central crest and arcade proportions differ. Recreate west facade with correct pavilion/arcade geometry; retain single native camera and inspect master before splitting.",
-        "next_action": "Repair recognizable pavilion and arcade geometry locally, verify crest and west facade camera; retain usable attic and plaza. Re-register layer exports after art correction.",
+        "next_action": "Retain original and repaired registered architecture plus unchanged terrain. Stop repeated chroma-only passes. Use actual west façade and a new registered donor or genuinely isolated art edit to restore projecting end pavilions and deepen the arcade openings while protecting recognizable attic and plaza. Reassess crest, viewpoint and lamps; no layer promotion before production audit.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice/base_manifest.json",
           "assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice/preview_day.jpg",
           "assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice/architecture.png",
           "assets/wallpapers/candidates/field-batch-v1/krakow-sukiennice/terrain_far.png",
-          "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json"
+          "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json",
+          "assets/wallpapers/candidates/krakow-sukiennice-field-v1-edge-20261203/architecture.png",
+          "assets/wallpapers/candidates/krakow-sukiennice-field-v1-edge-20261203/patch.json",
+          "assets/wallpapers/candidates/krakow-sukiennice-field-v1-edge-20261203/comparison.png"
         ],
         "prior_handoffs": [],
-        "best_version": "field-batch-v1/krakow-sukiennice",
+        "best_version": "krakow-sukiennice-20261203T0304Z-field-v1-edge",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "quality_gate": "ACCEPT_FOR_REPAIR",
@@ -7834,7 +7817,49 @@
           "manifest_verified_layers": 3,
           "full_pixel_decode_this_run": false
         },
-        "current_action": "Local RGB-only edge decontamination of the existing registered architecture, no geometry or alpha changes, inspect before/after actual layers; preserve candidates, no runtime."
+        "last_repair": {
+          "run_id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
+          "previous_best_version": "field-batch-v1/krakow-sukiennice",
+          "decision": "ACCEPT_FOR_REPAIR_TECHNICAL_CANDIDATE_ONLY",
+          "report": "docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json",
+          "staged_readback_commit": "cfda3abe95557c68a21712c563de21e6d1aab0e4",
+          "metrics": {
+            "changed_pixels": 599,
+            "magenta_pixels_changed": 13,
+            "green_pixels_changed": 586,
+            "unrepaired_candidates": 0,
+            "alpha_changes": 0,
+            "alpha_zero": 905865,
+            "alpha_partial": 6016,
+            "alpha_opaque": 661471,
+            "roundtrip_rgba_byte_differences": 0,
+            "source_decoded_rgba_sha256": "05730362c1c80451b01a042211747c5c2f98345547990aa52707de82a33d5774",
+            "result_decoded_rgba_sha256": "ae9413b8a3b13f20697d0ff517a9293f81fdc702e26635d769ce67cec47899a0"
+          },
+          "artifacts": [
+            {
+              "path": "assets/wallpapers/candidates/krakow-sukiennice-field-v1-edge-20261203/architecture.png",
+              "blob": "7d5ae653a12da2b2921288c12993722b0a3bcf77",
+              "bytes": 1945743,
+              "sha256": "219333196930c6ef0db3e7b9c68e3a6b16eb630c07ff0f2c7ec51536fdf619d7",
+              "staged_full_readback": true
+            },
+            {
+              "path": "assets/wallpapers/candidates/krakow-sukiennice-field-v1-edge-20261203/comparison.png",
+              "blob": "2a465c44cc41590d01bdfa15bb00402a09290647",
+              "bytes": 706068,
+              "sha256": "094b5469f608207325fd48666efdf657dc684860230506a22faf6a2f2ceeef0b",
+              "staged_full_readback": true
+            },
+            {
+              "path": "assets/wallpapers/candidates/krakow-sukiennice-field-v1-edge-20261203/patch.json",
+              "blob": "0709092af54bfcf9874951962cad25e359b8cffa",
+              "bytes": 19271,
+              "sha256": "ae8aefcac76a245c0dd3b79814c5d7ace18632828f0bf3bcbcc69d6b9ab9130e",
+              "staged_full_readback": true
+            }
+          ]
+        }
       }
     },
     {
@@ -8143,7 +8168,7 @@
       "id": "gdansk-zuraw:BASE",
       "scene_id": "gdansk-zuraw",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "gdansk-zuraw:REF"
       ],
@@ -8266,32 +8291,23 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
         "2026-11-24T04:08:00Z: P0 archive recovery: three actual RGBA layers verified against archived SHA-256 and current Git blob IDs, two native contrast composites visually inspected; Rozpoznawalny Zuraw, osobny pas wody i nabrzeze; brak potwierdzenia sasiedniej pierzei i dokladnego kadru z wybranej fotografii. Report: docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json. No production approval.",
-        "2026-11-24T08:12:00Z: Selected DerHexer reference shows oblique crane projection and low right-hand building plus trees; candidate is nearly frontal with invented continuous tall right frontage, altered tower/wooden projection proportions and planters. Exposed water alpha fixture is correct for current candidate, not a production footprint. Correct camera, right frontage and inventory on a new native master. Report: docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md. No production promotion."
+        "2026-11-24T08:12:00Z: Selected DerHexer reference shows oblique crane projection and low right-hand building plus trees; candidate is nearly frontal with invented continuous tall right frontage, altered tower/wooden projection proportions and planters. Exposed water alpha fixture is correct for current candidate, not a production footprint. Correct camera, right frontage and inventory on a new native master. Report: docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md. No production promotion.",
+        "2026-12-03: 178 reversible RGB edge pixel changes, alpha and geometry unchanged, three original layer hashes verified; two actual background composites inspected at 1/3 scale. Candidate only, staged full readback 3/3, artistic geometry still pending. docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json"
       ],
       "queue_order": 72,
-      "updated_at": "2026-12-03T03:04:37Z",
-      "lease": {
-        "id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
-        "run_id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
-        "task_ids": [
-          "krakow-sukiennice:BASE",
-          "gdansk-zuraw:BASE"
-        ],
-        "started_at": "2026-12-03T03:04:37Z",
-        "expires_at": "2026-12-03T03:56:00Z",
-        "source_commit": "11b45490639637fb890900abbe72ca90832c619e"
-      },
-      "attempts": 1,
+      "updated_at": "2026-12-03",
+      "lease": null,
+      "attempts": 2,
       "failure_key": "GDANSK_ZURAW_OBLIQUE_CAMERA_AND_RIGHT_FRONTAGE",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "GDANSK_ZURAW_OBLIQUE_CAMERA_AND_RIGHT_FRONTAGE",
         "original_resume_condition": "Selected DerHexer reference shows oblique crane projection and low right-hand building plus trees; candidate is nearly frontal with invented continuous tall right frontage, altered tower/wooden projection proportions and planters. Exposed water alpha fixture is correct for current candidate, not a production footprint. Correct camera, right frontage and inventory on a new native master.",
-        "next_action": "Retain recognizable two-tower crane, water and quay; locally repair timber silhouette and right waterfront context after matching actual viewpoint, then register vegetation/water ownership and export. No new generation before a viable source-specific method.",
+        "next_action": "Keep repaired architecture and original, with the two registered ground layers. Stop repeated chroma passes. Match an actual documented viewpoint; use isolated art/donor correction for timber hoist projection and right-hand waterfront. Validate actual trees, lamps and water ownership before freezing camera; final layer audit and full QA pending.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw/base_manifest.json",
@@ -8299,10 +8315,13 @@
           "assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw/architecture.png",
           "assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw/terrain_far.png",
           "assets/wallpapers/candidates/field-batch-v1/gdansk-zuraw/qa/water-exposed-mask-fixture.png",
-          "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json"
+          "docs/wallpapers/audit/2026-11-24/p0-recovered-fixtures.json",
+          "assets/wallpapers/candidates/gdansk-zuraw-field-v1-edge-20261203/architecture.png",
+          "assets/wallpapers/candidates/gdansk-zuraw-field-v1-edge-20261203/patch.json",
+          "assets/wallpapers/candidates/gdansk-zuraw-field-v1-edge-20261203/comparison.png"
         ],
         "prior_handoffs": [],
-        "best_version": "field-batch-v1/gdansk-zuraw",
+        "best_version": "gdansk-zuraw-20261203T0304Z-field-v1-edge",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "quality_gate": "ACCEPT_FOR_REPAIR",
@@ -8313,7 +8332,49 @@
           "manifest_verified_layers": 3,
           "full_pixel_decode_this_run": false
         },
-        "current_action": "Local RGB-only edge decontamination of the existing registered architecture, no geometry or alpha changes, inspect before/after actual layers; preserve candidates, no runtime."
+        "last_repair": {
+          "run_id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
+          "previous_best_version": "field-batch-v1/gdansk-zuraw",
+          "decision": "ACCEPT_FOR_REPAIR_TECHNICAL_CANDIDATE_ONLY",
+          "report": "docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json",
+          "staged_readback_commit": "cfda3abe95557c68a21712c563de21e6d1aab0e4",
+          "metrics": {
+            "changed_pixels": 178,
+            "magenta_pixels_changed": 1,
+            "green_pixels_changed": 177,
+            "unrepaired_candidates": 0,
+            "alpha_changes": 0,
+            "alpha_zero": 905235,
+            "alpha_partial": 3297,
+            "alpha_opaque": 664820,
+            "roundtrip_rgba_byte_differences": 0,
+            "source_decoded_rgba_sha256": "8e507b543271c9292ba1a1efd36d12d7cf3afa1c6b900fc526fbf11c9a44b74a",
+            "result_decoded_rgba_sha256": "2663913af2152dd8e853c2adb1bf84c6a25936fbe5eff5d9cc8ed0a38794e532"
+          },
+          "artifacts": [
+            {
+              "path": "assets/wallpapers/candidates/gdansk-zuraw-field-v1-edge-20261203/architecture.png",
+              "blob": "45e4deb4f988c8f208d2853b71d7cf6a290c600b",
+              "bytes": 2069684,
+              "sha256": "c0977a53e372beac55500339b8db8805801a177ce36d26473617a6ea445cbfa9",
+              "staged_full_readback": true
+            },
+            {
+              "path": "assets/wallpapers/candidates/gdansk-zuraw-field-v1-edge-20261203/comparison.png",
+              "blob": "1a5bd1d4eef2c0fc0a3fadcea1777d3e47a8180d",
+              "bytes": 754472,
+              "sha256": "57fcf725fe1e8bd1d1dcd44b9abd81a8031aed8f958a409b6f847f628a56bf50",
+              "staged_full_readback": true
+            },
+            {
+              "path": "assets/wallpapers/candidates/gdansk-zuraw-field-v1-edge-20261203/patch.json",
+              "blob": "3ff21be23c8f2e6ba606c9d81ea9ff5a411fe91e",
+              "bytes": 5893,
+              "sha256": "aab35777cf1fe7717be32cdb926312081f4d48e55b97111a0994e74b4ae1fca8",
+              "staged_full_readback": true
+            }
+          ]
+        }
       }
     },
     {
@@ -27142,7 +27203,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Hiellego candidate curb texture improvement; no DONE, 4 pending handoffs; lease released.",
+  "last_run_note": "2026-12-03: two independent RGB edge candidates (Krakow 599, Gdansk 178), no alpha change, full staging readback. 62 DONE / 40 REWORK / 507 TODO / 1 REVIEW. docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -30764,5 +30825,14 @@
     "new_full_qa": 0,
     "production_ready": false,
     "next_action": "Preserve the selected local endpoint-v2 source and pending alternate separately. Stop repeated pavement or skyline passes: remaining dark sidewalk donor seam and left masonry need a genuinely different registered donor or masked artistic method; move to independent Krakow/Gdansk BASE work while waiting for that input. Right tree anchors require chosen frame/reference review. No freeze, final layer export or further handoff until eligibility/capacity."
+  },
+  "last_krakow_gdansk_field_v1_edge": {
+    "run_id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
+    "report": "docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json",
+    "source_head": "11b45490639637fb890900abbe72ca90832c619e",
+    "staged_readback_commit": "cfda3abe95557c68a21712c563de21e6d1aab0e4",
+    "changed_pixels": 777,
+    "readback_matches": 6,
+    "production_ready": false
   }
 }

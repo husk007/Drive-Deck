@@ -1266,3 +1266,8 @@ Z istniejącego mastera odtworzono ciągłość krawężnika metodą geometryczn
 
 Z odzyskanego źródła curb-plane (pełny SHA-256 zgodny) wykonano dwie lokalne rejestracje tekstury. Wybrano wariant 2: 1119 zmienionych pikseli, 0 zmian alfy i poza maską, 2/2 powtórzenia plus odtworzenie z wycinka. Wyraźny pionowy relikt donicy zmniejszony, pozostaje ciemna smuga i problem cokołu. Czerwone piksele krawędzi (392, alfa 1–4) nie wymagają kolejnej korekty. Master lokalny, skrypt i maska w repo. 4/4 handoff bez zmian, brak nowych PR; 62/610 DONE, 0/49 BASE/QA. Następna niezależna scena zamiast ponownej korekty bruku. Raport: docs/wallpapers/audit/2026-12-03/hiellego-railing-endpoint.json.
 
+
+## 2026-12-03 — Kraków i Gdańsk: niezależna naprawa RGB krawędzi architektury
+
+Odzyskano 6/6 istniejących warstw (pełne rozmiary i SHA-256), poprawiono 599 pikseli Sukiennic i 178 pikseli Żurawia bez zmiany alfy. Dwa pełne PNG kandydackie, dwa porównania rzeczywistych kompozytów na jasnym/ciemnym tle i dwie odwracalne poprawki; 6/6 pełny readback z rewizji staging. ACCEPT_FOR_REPAIR, nadal REWORK, niewielka poprawa techniczna, nie finalna geometria. Kraków: pawilony, arkady i kadr; Gdańsk: drewniany mechanizm i prawa pierzeja. 4/4 handoff, brak nowych PR; 62/610 DONE, 0/49 BASE/QA. Bez generacji, zmian runtime i pełnego audytu produkcyjnego. Raport: docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json.
+
