@@ -97,8 +97,18 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-03",
+  "active_run": {
+    "run_id": "wallpapers-20261203T1957Z-mazury-water-repair",
+    "started_at": "2026-12-03T19:57:00Z",
+    "heartbeat_at": "2026-12-03T19:57:00Z",
+    "expires_at": "2026-12-03T21:00:00Z",
+    "previous_status": "REWORK",
+    "task_ids": [
+      "region-mazury:BASE"
+    ],
+    "source_commit": "fa0b05e791123c69957c166477d6463c38f21002"
+  },
+  "updated_on": "2026-12-03T19:57:00Z",
   "status_counts": {
     "DONE": 62,
     "REWORK": 40,
@@ -23605,7 +23615,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -23798,15 +23808,21 @@
         "2026-11-25T23:09:00Z: Native water evidence on v2: full candidate water alpha 662225; exposed mask 536936; 125289 pixels under opaque reeds; zero visible formula mismatches; actual reeds-off still shows baked ghosts. New native diagnostic mask persisted and exact SHA-256 readback. docs/wallpapers/audit/2026-11-25/p0-mazury-native-water-evidence.json. Do not repeat without corrected camera/master."
       ],
       "queue_order": 504,
-      "updated_at": "2026-11-25T23:09:00Z",
-      "attempts": 4,
+      "updated_at": "2026-12-03T19:57:00Z",
+      "attempts": 5,
       "failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261203T1957Z-mazury-water-repair",
+        "started_at": "2026-12-03T19:57:00Z",
+        "heartbeat_at": "2026-12-03T19:57:00Z",
+        "expires_at": "2026-12-03T21:00:00Z",
+        "previous_status": "REWORK"
+      },
       "last_failed_condition_checked_at": "2026-11-25T23:09:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
