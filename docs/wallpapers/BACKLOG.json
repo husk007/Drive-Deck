@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "BLOCKED": 0,
     "TODO": 507,
     "N_A": 0
@@ -97,24 +97,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261203T1456Z-kaszuby-bank-core",
-    "started_at": "2026-12-03T14:56:22Z",
-    "heartbeat_at": "2026-12-03T14:56:22Z",
-    "expires_at": "2026-12-03T15:56:22Z",
-    "previous_status": "REWORK",
-    "task_ids": [
-      "region-kaszuby:BASE"
-    ],
-    "source_commit": "679e99e16b1185939e845d43bcdcae0cb9670536"
-  },
+  "active_run": null,
   "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
     "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -24125,7 +24115,7 @@
       "id": "region-kaszuby:BASE",
       "scene_id": "region-kaszuby",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-kaszuby:REF"
       ],
@@ -24210,6 +24200,45 @@
           "mode": "RGBA",
           "candidate": true,
           "observed_at": "2026-11-24T04:53:48Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
+          "sha256": "61766f09a72930c632faa61439e9ad03b556f4c5347f75e3b074a1919579e600",
+          "bytes": 1229588,
+          "git_blob_sha": "6c830f5959034eb27277a610b4209fef03f2265a",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "candidate": true,
+          "verification_scope": "full staged binary readback and native decode; candidate only"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/terrain_far.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/terrain_far.png",
+          "sha256": "ae9d571e706220107f27e6241b3f7534d5177a959da148b0e954e9f92195aadb",
+          "bytes": 895915,
+          "git_blob_sha": "d76e6de3cf815fdc6959357194cbb8572fd9b54c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "candidate": true,
+          "verification_scope": "full staged binary readback and native decode; candidate only"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water-edge-comparison.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water-edge-comparison.png",
+          "sha256": "00267e9999dc56d519e6a700819fa378a6291a064a70b9e06248906e6f7e6038",
+          "bytes": 14124,
+          "git_blob_sha": "dacca439e620a0bb1ad16836dff53e519f593d5e",
+          "media_type": "image/png",
+          "width": 480,
+          "height": 120,
+          "mode": "RGB",
+          "candidate": true,
+          "verification_scope": "full staged binary readback and native decode; candidate only"
         }
       ],
       "qa": {
@@ -24244,41 +24273,66 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru.",
-        "2026-11-24T05:04:31.197Z: Niska kamera i uproszczona zatoka zamiast wysokiego punktu widokowego; zielony fragment brzegu w wodzie, cztery skoki >=8 px, max 20 px. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md"
+        "2026-11-24T05:04:31.197Z: Niska kamera i uproszczona zatoka zamiast wysokiego punktu widokowego; zielony fragment brzegu w wodzie, cztery skoki >=8 px, max 20 px. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md",
+        "2026-12-03: 115 connected opaque green peninsula pixels transferred from water to terrain_far; exact visible RGBA and union alpha unchanged, no overlap. Three source layers and three staged output PNGs matched SHA-256. Partial role repair; geometry and remaining shoreline steps unresolved. docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json"
       ],
       "queue_order": 516,
-      "updated_at": "2026-11-24T05:04:31.197Z",
-      "attempts": 2,
-      "lease": {
-        "run_id": "wallpapers-20261203T1456Z-kaszuby-bank-core",
-        "started_at": "2026-12-03T14:56:22Z",
-        "heartbeat_at": "2026-12-03T14:56:22Z",
-        "expires_at": "2026-12-03T15:56:22Z",
-        "previous_status": "REWORK"
-      },
+      "updated_at": "2026-12-03T14:56:22Z",
+      "attempts": 3,
+      "lease": null,
       "failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
         "original_resume_condition": "Wysoki kadr referencyjny, prawidlowa linia brzegowa, oddzielna sezonowa roslinnosc, kompozyt.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "Preserve the registered v1 RGB content and two repaired role layers as a reversible partial repair. Do not repeat this green-core pass. Trace both real shoreline boundaries including remaining blue water assigned to far terrain and the staircase near x392, x688; use source color and connected geometry, not a smoothed artificial shore. Document a coherent lower camera of Ostrzyckie Lake or correct the high viewpoint and seasonal foreground. No camera freeze or BASE DONE until full art, water footprint and seasonal QA, optimized PNG and native audit/readback.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-kaszuby-v1/base_manifest.json",
           "assets/wallpapers/candidates/region-kaszuby-v1/preview_layers.jpg",
           "assets/wallpapers/candidates/region-kaszuby-v1/source_master.png",
           "assets/wallpapers/candidates/region-kaszuby-v1/terrain_far.png",
           "assets/wallpapers/candidates/region-kaszuby-v1/terrain_near.png",
-          "assets/wallpapers/candidates/region-kaszuby-v1/water.png"
+          "assets/wallpapers/candidates/region-kaszuby-v1/water.png",
+          "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
+          "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/terrain_far.png",
+          "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water-edge-comparison.png",
+          "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/patch.json"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "region-kaszuby-20261203T1456Z-bank-core",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "active_method": "Bounded transfer of verified green peninsula core pixels from water to terrain_far; preserve exact visible composite"
+        "active_method": "Completed bounded shoreline ownership correction; next geometry and edge-specific role repair",
+        "best_master_path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "last_progress": {
+          "run_id": "wallpapers-20261203T1456Z-kaszuby-bank-core",
+          "task_id": "region-kaszuby:BASE",
+          "scene_id": "region-kaszuby",
+          "source_commit": "679e99e16b1185939e845d43bcdcae0cb9670536",
+          "lease_commit": "a0cfd593ec423cc913571a60eb296fd56ee2ae85",
+          "staged_readback_commit": "05fa653dd8b00a407613ea22604642ab7f9d796b",
+          "report": "docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json",
+          "candidate_id": "region-kaszuby-20261203T1456Z-bank-core",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PARTIAL_REGISTERED_BANK_CORE_OWNERSHIP_REPAIR",
+          "changed_pixels": 115,
+          "unconnected_green_pixels": 1,
+          "overlap_pixels": 0,
+          "visible_rgba_differences": 0,
+          "union_alpha_differences": 0,
+          "source_hash_matches": 3,
+          "staged_binary_readback_matches": 3,
+          "production_ready": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "active_handoffs": 4,
+          "next_action": "Preserve the registered v1 RGB content and two repaired role layers as a reversible partial repair. Do not repeat this green-core pass. Trace both real shoreline boundaries including remaining blue water assigned to far terrain and the staircase near x392, x688; use source color and connected geometry, not a smoothed artificial shore. Document a coherent lower camera of Ostrzyckie Lake or correct the high viewpoint and seasonal foreground. No camera freeze or BASE DONE until full art, water footprint and seasonal QA, optimized PNG and native audit/readback."
+        }
       }
     },
     {
@@ -31139,5 +31193,28 @@
     "report": "docs/wallpapers/audit/2026-12-03/baltyk-original-alternative-reference.json",
     "quality_gate": "ACCEPT_FOR_REPAIR",
     "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a"
+  },
+  "last_kaszuby_bank_core": {
+    "run_id": "wallpapers-20261203T1456Z-kaszuby-bank-core",
+    "task_id": "region-kaszuby:BASE",
+    "scene_id": "region-kaszuby",
+    "source_commit": "679e99e16b1185939e845d43bcdcae0cb9670536",
+    "lease_commit": "a0cfd593ec423cc913571a60eb296fd56ee2ae85",
+    "staged_readback_commit": "05fa653dd8b00a407613ea22604642ab7f9d796b",
+    "report": "docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json",
+    "candidate_id": "region-kaszuby-20261203T1456Z-bank-core",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_REGISTERED_BANK_CORE_OWNERSHIP_REPAIR",
+    "changed_pixels": 115,
+    "unconnected_green_pixels": 1,
+    "overlap_pixels": 0,
+    "visible_rgba_differences": 0,
+    "union_alpha_differences": 0,
+    "source_hash_matches": 3,
+    "staged_binary_readback_matches": 3,
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "active_handoffs": 4
   }
 }

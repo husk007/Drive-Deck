@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261203T1456Z-kaszuby-bank-core",
+  "task_id": "region-kaszuby:BASE",
+  "scene_id": "region-kaszuby",
+  "source_commit": "679e99e16b1185939e845d43bcdcae0cb9670536",
+  "lease_commit": "a0cfd593ec423cc913571a60eb296fd56ee2ae85",
+  "staged_readback_commit": "05fa653dd8b00a407613ea22604642ab7f9d796b",
+  "report": "docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json",
+  "candidate_id": "region-kaszuby-20261203T1456Z-bank-core",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PARTIAL_REGISTERED_BANK_CORE_OWNERSHIP_REPAIR",
+  "changed_pixels": 115,
+  "unconnected_green_pixels": 1,
+  "overlap_pixels": 0,
+  "visible_rgba_differences": 0,
+  "union_alpha_differences": 0,
+  "source_hash_matches": 3,
+  "staged_binary_readback_matches": 3,
+  "production_ready": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "active_handoffs": 4,
+  "source_files": [
+    {
+      "name": "water.png",
+      "sha256": "42e3eb9bb1855c1e748f30ccb78fc8fadfc2bbb47e666013b5608aab5161e5a7",
+      "bytes": 681076,
+      "git_blob": "d4a762f56aec344590564310fedc3740ed05e373"
+    },
+    {
+      "name": "terrain_far.png",
+      "sha256": "93c0c8e582f3927318101e192f7e69b4b6758f09afa1d49bad6174153385785b",
+      "bytes": 536522,
+      "git_blob": "6725af6a7858d420eebca39e117703725c935cca"
+    },
+    {
+      "name": "terrain_near.png",
+      "sha256": "d459ebee3a3929a0c61f3513d22f6d4b5c6f2620889bfd693388379fbd3f041b",
+      "bytes": 683957,
+      "git_blob": "e69334f5b67e0c86a6b995cd4c572ce4fc119ddf"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "water.png",
+      "sha256": "61766f09a72930c632faa61439e9ad03b556f4c5347f75e3b074a1919579e600",
+      "bytes": 1229588,
+      "blob": "6c830f5959034eb27277a610b4209fef03f2265a",
+      "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png"
+    },
+    {
+      "name": "terrain_far.png",
+      "sha256": "ae9d571e706220107f27e6241b3f7534d5177a959da148b0e954e9f92195aadb",
+      "bytes": 895915,
+      "blob": "d76e6de3cf815fdc6959357194cbb8572fd9b54c",
+      "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/terrain_far.png"
+    },
+    {
+      "name": "water-edge-comparison.png",
+      "sha256": "00267e9999dc56d519e6a700819fa378a6291a064a70b9e06248906e6f7e6038",
+      "bytes": 14124,
+      "blob": "dacca439e620a0bb1ad16836dff53e519f593d5e",
+      "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water-edge-comparison.png"
+    }
+  ],
+  "patch_path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/patch.json",
+  "method": "Transfer opaque G>R+3 and G>B+5, within x678..692 y444..468, 4-neighbor connected to opaque far terrain, destination empty and near transparent. RGB and visible alpha unchanged.",
+  "reference": {
+    "primary": "https://www.zwiedzajkaszuby.pl/upload/attractions/at-800-600-M.ZielinskiDSCF6095.jpg",
+    "observed": "Elevated view, branching lake and wooded peninsulas, purple foreground flowers; candidate is low camera with grass foreground. Exact camera remains unresolved.",
+    "supplementary": "https://www.ostrzyckilas.pl/galeria",
+    "supplementary_observed": "Viewed actual low lakeside photograph with wooded headlands and pier; supports plausibility of low viewpoint only, not a matching exact camera.",
+    "photo_pixels_copied": false
+  },
+  "visual_review": "Observed three source layers, archived light/dark composite, and actual four-panel before/after crop (water and far terrain). Green right bank core now belongs to terrain. Small residual green and blue slivers and stepped ownership remain; original composite unchanged, no art geometry altered.",
+  "jura_preliminary": {
+    "scene_id": "region-jura",
+    "primary": "https://www.zamek-ogrodzieniec.pl/mini/phpThumb.php?h=&src=%2Fzdjecia%2Fartykuly%2FZamek_Ogrodzieniec_w_Podzamczu_2.jpg&w=800&zc=1",
+    "supplementary": "https://zabytek.pl/pl/obiekty/podzamcze-zamek-ogrodzieniec",
+    "finding": "Actual reference panorama and candidate archived preview differ substantially in framing; supplementary photographs show authentic cylindrical towers and limestone masonry. Full master retrieval failed; no new disposition, no pixel work."
+  },
+  "limitations": [
+    "Full original RGB masters Kaszuby and Jura were not retrieved (RPC error). Three registered Kaszuby layers fetched in full and checked against manifest with JS SHA-256, CRC and Adler. No Python network DNS.",
+    "First binary fetch_blob readback returned UnicodeDecodeError; changed to staged commit and fetch_file(base64) with exact SHA-256 and length for all three PNGs. No unverified binary promoted.",
+    "Custom lossless encoder is less efficient than original; optimize_png_idat.py and audit_assets.py not run. Candidate only, no production export. No new full PNG composite written; visible RGBA comparison computed over native canvas; diagnostic crop persisted."
+  ],
+  "next_action": "Preserve the registered v1 RGB content and two repaired role layers as a reversible partial repair. Do not repeat this green-core pass. Trace both real shoreline boundaries including remaining blue water assigned to far terrain and the staircase near x392, x688; use source color and connected geometry, not a smoothed artificial shore. Document a coherent lower camera of Ostrzyckie Lake or correct the high viewpoint and seasonal foreground. No camera freeze or BASE DONE until full art, water footprint and seasonal QA, optimized PNG and native audit/readback."
+}

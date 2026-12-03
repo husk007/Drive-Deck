@@ -1,3 +1,8 @@
+
+## 2026-12-03 — Kaszuby: częściowa naprawa przypisania brzegu do warstw
+
+Przeniesiono 115 połączonych pikseli zielonego cypla z water do terrain_far, bez zmiany widocznego RGBA, alfy kompozytu lub nakładania. Trzy warstwy źródłowe i trzy nowe PNG przeszły pełne porównanie SHA-256 w konektorze; obejrzano rzeczywisty wycinek przed/po. ACCEPT_FOR_REPAIR / REWORK; geometria kadru, pozostałe schodki linii brzegowej i roślinność sezonowa nadal otwarte. Brak optymalizacji/audytu Python, brak nowego DONE, 4/4 aktywne handoffy bez zmian. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json).
+
 ## 2026-12-03 — Hiellego: odzyskany master endpoint-v2 do importu
 
 Odzyskano rzeczywisty lokalny PNG 1672×941 RGBA (2 837 910 B, SHA-256 zgodny z wcześniejszym wybranym kandydatem). ZIP z jednym niezmienionym oryginałem i manifestem, pełny odczyt/CRC/identyczność bajtów PASS. Stary niedostępny w obecnym środowisku handoff RGB Hiellego zastąpiono nowym identyfikatorem; historyczna akceptacja pozostaje, bez twierdzenia o zawartości telefonu. ACCEPT_FOR_REPAIR, 4/4 aktywne przekazania, 0 nowych generacji, 62/610 DONE, 0/49 BASE/QA. Bez zmian runtime, agenta i harmonogramu; oczekuje na receipt oraz produkcyjny audyt. Raport: docs/wallpapers/audit/2026-12-03/hiellego-endpoint-redelivery.json.

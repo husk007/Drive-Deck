@@ -1311,3 +1311,8 @@ Pełny odczyt 3/3 istniejących PNG RGBA8 (1672×941, SHA-256 zgodny z manifeste
 ## 2026-12-03 — Bałtyk: odzyskany oryginalny RGB i alternatywa kadru
 
 Odczyt pełnego RGB 1672×941 (1 837 307 B, SHA-256 zgodny z manifestem, obliczony w JS), obejrzany oryginał oraz istniejący kompozyt. Zdjęcie MiVic z 07.06.2007, CC BY 3.0, potwierdza rzeczywisty niższy widok z wydmy z morzem po lewej i plażą w środku; nie jest to identyczna geometria. Zachować master jako ACCEPT_FOR_REPAIR, bez zamrożenia kamery; naprawić własność przyboju na źródłowym RGB oraz odtworzyć ciągły piasek pod trawami. Nie powtarzać wcześniejszego pomiaru schodków. Tatry: obejrzany podgląd, pełny RGB nadal niedostępny (RPC), bez zmiany decyzji. Brak nowych grafik, DONE, handoffów i zmian runtime. Raport: docs/wallpapers/audit/2026-12-03/baltyk-original-alternative-reference.json.
+
+
+## 2026-12-03 — Kaszuby: częściowa naprawa przypisania brzegu do warstw
+
+Przeniesiono 115 połączonych pikseli zielonego cypla z water do terrain_far, bez zmiany widocznego RGBA, alfy kompozytu lub nakładania. Trzy warstwy źródłowe i trzy nowe PNG przeszły pełne porównanie SHA-256 w konektorze; obejrzano rzeczywisty wycinek przed/po. ACCEPT_FOR_REPAIR / REWORK; geometria kadru, pozostałe schodki linii brzegowej i roślinność sezonowa nadal otwarte. Brak optymalizacji/audytu Python, brak nowego DONE, 4/4 aktywne handoffy bez zmian. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json).

@@ -5417,6 +5417,66 @@
           "sha256": "e51b03169ce535b0ab23f9cbdc1552e630b57d4be0e324ce85690de4761b7281"
         }
       ]
+    },
+    {
+      "id": "region-kaszuby-20261203T1456Z-bank-core",
+      "task_id": "region-kaszuby:BASE",
+      "scene_id": "region-kaszuby",
+      "kind": "registered_shoreline_material_ownership_pilot",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "source_commit": "679e99e16b1185939e845d43bcdcae0cb9670536",
+      "repo_path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
+      "sha256": "61766f09a72930c632faa61439e9ad03b556f4c5347f75e3b074a1919579e600",
+      "bytes": 1229588,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "report": "docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json",
+      "notes": "Observed three source layers, archived light/dark composite, and actual four-panel before/after crop (water and far terrain). Green right bank core now belongs to terrain. Small residual green and blue slivers and stepped ownership remain; original composite unchanged, no art geometry altered.",
+      "next_action": "Preserve the registered v1 RGB content and two repaired role layers as a reversible partial repair. Do not repeat this green-core pass. Trace both real shoreline boundaries including remaining blue water assigned to far terrain and the staircase near x392, x688; use source color and connected geometry, not a smoothed artificial shore. Document a coherent lower camera of Ostrzyckie Lake or correct the high viewpoint and seasonal foreground. No camera freeze or BASE DONE until full art, water footprint and seasonal QA, optimized PNG and native audit/readback.",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
+          "sha256": "61766f09a72930c632faa61439e9ad03b556f4c5347f75e3b074a1919579e600",
+          "bytes": 1229588,
+          "git_blob_sha": "6c830f5959034eb27277a610b4209fef03f2265a",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "candidate": true,
+          "verification_scope": "full staged binary readback and native decode; candidate only"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/terrain_far.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/terrain_far.png",
+          "sha256": "ae9d571e706220107f27e6241b3f7534d5177a959da148b0e954e9f92195aadb",
+          "bytes": 895915,
+          "git_blob_sha": "d76e6de3cf815fdc6959357194cbb8572fd9b54c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "candidate": true,
+          "verification_scope": "full staged binary readback and native decode; candidate only"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water-edge-comparison.png",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water-edge-comparison.png",
+          "sha256": "00267e9999dc56d519e6a700819fa378a6291a064a70b9e06248906e6f7e6038",
+          "bytes": 14124,
+          "git_blob_sha": "dacca439e620a0bb1ad16836dff53e519f593d5e",
+          "media_type": "image/png",
+          "width": 480,
+          "height": 120,
+          "mode": "RGB",
+          "candidate": true,
+          "verification_scope": "full staged binary readback and native decode; candidate only"
+        }
+      ]
     }
   ],
   "last_reference_batch": {
@@ -14506,5 +14566,28 @@
       "Read-only source/reference gate, no costly generation or graphics edit, no production lease acquired. CAS publication only; no production audit or optimization.",
       "No copied reference pixels, no camera freeze, no N_A or runtime changes."
     ]
+  },
+  "last_kaszuby_bank_core": {
+    "run_id": "wallpapers-20261203T1456Z-kaszuby-bank-core",
+    "task_id": "region-kaszuby:BASE",
+    "scene_id": "region-kaszuby",
+    "source_commit": "679e99e16b1185939e845d43bcdcae0cb9670536",
+    "lease_commit": "a0cfd593ec423cc913571a60eb296fd56ee2ae85",
+    "staged_readback_commit": "05fa653dd8b00a407613ea22604642ab7f9d796b",
+    "report": "docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json",
+    "candidate_id": "region-kaszuby-20261203T1456Z-bank-core",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_REGISTERED_BANK_CORE_OWNERSHIP_REPAIR",
+    "changed_pixels": 115,
+    "unconnected_green_pixels": 1,
+    "overlap_pixels": 0,
+    "visible_rgba_differences": 0,
+    "union_alpha_differences": 0,
+    "source_hash_matches": 3,
+    "staged_binary_readback_matches": 3,
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "active_handoffs": 4
   }
 }
