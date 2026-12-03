@@ -97,24 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261203T1957Z-mazury-water-repair",
-    "started_at": "2026-12-03T19:57:00Z",
-    "heartbeat_at": "2026-12-03T19:57:00Z",
-    "expires_at": "2026-12-03T21:00:00Z",
-    "previous_status": "REWORK",
-    "task_ids": [
-      "region-mazury:BASE"
-    ],
-    "source_commit": "fa0b05e791123c69957c166477d6463c38f21002"
-  },
-  "updated_on": "2026-12-03T19:57:00Z",
+  "active_run": null,
+  "updated_on": "2026-12-03T19:58:00Z",
   "status_counts": {
     "DONE": 62,
     "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 0
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -23615,7 +23604,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -23739,6 +23728,32 @@
           "mode": "RGB",
           "candidate": true,
           "observed_at": "2026-11-23T22:08:20Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water.png",
+          "bytes": 1429855,
+          "sha256": "faa16f0041cd3aadae7f87dc913b6e3de2dfb68589e95e2cb23d2fe7191f138e",
+          "git_blob_sha": "fd6b6b6f5786a5837d4971ee3645b9bc6180f86f",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "media_type": "image/png",
+          "candidate": true,
+          "verified_at": "2026-12-03T19:58:00Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cdddbf5d0cfb4941995e57f5a7d7b0c26093508e/assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water.png"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water_reed_comparison.png",
+          "bytes": 1089472,
+          "sha256": "a7157cd2d12803d000d46fe4d2799ed720fafdce4486533b816d8c28dbb83f58",
+          "git_blob_sha": "2c46495b0656d36d411c5057847f55912cd15dd1",
+          "width": 1024,
+          "height": 600,
+          "mode": "RGB",
+          "media_type": "image/png",
+          "candidate": true,
+          "verified_at": "2026-12-03T19:58:00Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cdddbf5d0cfb4941995e57f5a7d7b0c26093508e/assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water_reed_comparison.png"
         }
       ],
       "qa": {
@@ -23795,6 +23810,29 @@
             "reeds_on_off_rgb_changed": 125289
           },
           "production_ready": false
+        },
+        "last_water_reed_donor_pilot": {
+          "run_id": "wallpapers-20261203T1957Z-mazury-water-repair",
+          "task_id": "region-mazury:BASE",
+          "scene_id": "region-mazury",
+          "source_commit": "fa0b05e791123c69957c166477d6463c38f21002",
+          "lease_commit": "14ae6c996de08532ffee7dc2bb0c3e533a314c3b",
+          "staged_readback_commit": "cdddbf5d0cfb4941995e57f5a7d7b0c26093508e",
+          "report": "docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json",
+          "candidate_id": "region-mazury-20261203T1957Z-water-reed-donor-pilot",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "RECOVERED_EXACT_RGB_AND_PARTIAL_WATER_REED_DONOR_PILOT",
+          "source_master_full_hash_matches": true,
+          "source_layer_hash_matches": 5,
+          "staged_binary_readback_matches": 2,
+          "water_rgb_changed_pixels": 146761,
+          "changed_under_opaque_reeds": 121367,
+          "changed_outside_opaque_reeds": 25394,
+          "alpha_changed_pixels": 0,
+          "production_ready": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "active_handoffs": 4
         }
       },
       "notes": [
@@ -23805,29 +23843,24 @@
         "Kandydat v2 z osobną wodą, maską wody i trzcinami nad taflą zapisany w repozytorium. Brzegi kępek i część roślin na piasku wymagają wydzielenia.",
         "2026-11-24: independent visual review of actual repository candidate and documented reference confirms semantic defects; REWORK, not production. The selected reference looks down on an irregular shoreline; the candidate is a low beach-level view with an almost straight near shore and an uninterrupted tree belt. The lower-left reeds-off composite and the isolated water PNG visibly retain reed-shaped ghosts at both edges; the isolated terrain_near PNG contains reed roots and stalks baked into sand. The existing mask represents only exposed water. It must not be reused as a complete water footprint after changing the reeds without a matching vegetation occlusion mask. Evidence: docs/wallpapers/audit/2026-11-24/p0-alternate-base-review.json",
         "2026-11-25T13:01:21Z: P0 water footprint metadata preflight: COMPLETE_FOOTPRINT_NOT_ESTABLISHED, LOCAL_WATER_OCCLUSION_NOT_ESTABLISHED. Prior visual evidence, no new master or water pixel checks. docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json. Existing failure_key/resumption condition unchanged; do not repeat until changed inputs.",
-        "2026-11-25T23:09:00Z: Native water evidence on v2: full candidate water alpha 662225; exposed mask 536936; 125289 pixels under opaque reeds; zero visible formula mismatches; actual reeds-off still shows baked ghosts. New native diagnostic mask persisted and exact SHA-256 readback. docs/wallpapers/audit/2026-11-25/p0-mazury-native-water-evidence.json. Do not repeat without corrected camera/master."
+        "2026-11-25T23:09:00Z: Native water evidence on v2: full candidate water alpha 662225; exposed mask 536936; 125289 pixels under opaque reeds; zero visible formula mismatches; actual reeds-off still shows baked ghosts. New native diagnostic mask persisted and exact SHA-256 readback. docs/wallpapers/audit/2026-11-25/p0-mazury-native-water-evidence.json. Do not repeat without corrected camera/master.",
+        "2026-12-03: Exact v2 RGB recovered, water donor pilot reduces bright reed outlines but dark silhouettes remain. docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json"
       ],
       "queue_order": 504,
-      "updated_at": "2026-12-03T19:57:00Z",
+      "updated_at": "2026-12-03T19:58:00Z",
       "attempts": 5,
       "failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
-      "lease": {
-        "run_id": "wallpapers-20261203T1957Z-mazury-water-repair",
-        "started_at": "2026-12-03T19:57:00Z",
-        "heartbeat_at": "2026-12-03T19:57:00Z",
-        "expires_at": "2026-12-03T21:00:00Z",
-        "previous_status": "REWORK"
-      },
+      "lease": null,
       "last_failed_condition_checked_at": "2026-11-25T23:09:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
         "original_resume_condition": "No repeat of v2 water alpha checks: native evidence establishes the candidate water alpha footprint and visible-only mask relationship, not correct camera/shoreline or clean water. Resume with new reference-consistent elevated camera/master, corrected water and ground under reeds, local occlusion and full native binary persistence; then inspect actual native reeds on/off.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "Preserve exact recovered v2 RGB as best scene master and original registered layers; retain this provisional water donor pilot separately. The thin bright outlines reduced, but the darker reed-shaped ghosts remain: use a broader contiguous source-guided donor region with wide feather outside the silhouettes, not another same 2-pixel collar. Keep existing water alpha and shoreline; separate reed roots from sand and reconstruct underneath from coherent real source textures. Verify both reeds-on and reeds-off full native composites, select/document a real camera with irregular shore and authentic distant horizon; no production freeze until native audit, optimize and full readback.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-mazury-v2/base_manifest.json",
           "assets/wallpapers/candidates/region-mazury-v2/preview_day.jpg",
@@ -23841,9 +23874,15 @@
           "assets/wallpapers/candidates/region-mazury-v2/"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "best_version": "region_mazury_base_v2",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "last_progress": {
+          "report": "docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json",
+          "candidate_id": "region-mazury-20261203T1957Z-water-reed-donor-pilot",
+          "decision": "RECOVERED_EXACT_RGB_AND_PARTIAL_WATER_REED_DONOR_PILOT",
+          "at": "2026-12-03T19:58:00Z"
+        }
       }
     },
     {
@@ -31366,6 +31405,29 @@
     "moved_pixels": 2333,
     "composite_pixel_differences": 0,
     "overlap_pixels": 0,
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "active_handoffs": 4
+  },
+  "last_mazury_water_reed_donor_pilot": {
+    "run_id": "wallpapers-20261203T1957Z-mazury-water-repair",
+    "task_id": "region-mazury:BASE",
+    "scene_id": "region-mazury",
+    "source_commit": "fa0b05e791123c69957c166477d6463c38f21002",
+    "lease_commit": "14ae6c996de08532ffee7dc2bb0c3e533a314c3b",
+    "staged_readback_commit": "cdddbf5d0cfb4941995e57f5a7d7b0c26093508e",
+    "report": "docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json",
+    "candidate_id": "region-mazury-20261203T1957Z-water-reed-donor-pilot",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "RECOVERED_EXACT_RGB_AND_PARTIAL_WATER_REED_DONOR_PILOT",
+    "source_master_full_hash_matches": true,
+    "source_layer_hash_matches": 5,
+    "staged_binary_readback_matches": 2,
+    "water_rgb_changed_pixels": 146761,
+    "changed_under_opaque_reeds": 121367,
+    "changed_outside_opaque_reeds": 25394,
+    "alpha_changed_pixels": 0,
     "production_ready": false,
     "new_done": 0,
     "new_generations": 0,

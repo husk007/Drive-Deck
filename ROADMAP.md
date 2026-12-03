@@ -1,4 +1,9 @@
 
+## 2026-12-03 — Mazury: odzyskany oryginal i czesciowa korekta widm trzcin
+
+Odzyskano pelny RGB 1672 x 941 (2 216 197 B, zgodny SHA-256), 5 plikow warstw/maski zgodnych z manifestem; 4 warstwy zdekodowane z kontrola CRC/Adler. Pilot z rzeczywistej tekstury wody z tego samego kadru: 146761 zmienionych pikseli RGB, 121367 pod nieprzezroczystymi trzcinami, 25394 poza nimi, 0 zmian alfa. Obejrzano wycinek przed/po z trzcinami i bez; jasne obwodki ograniczone, ciemne widma pozostaja. Zachowano oryginalny master i warstwy, pilot odwracalny; nie jest czysta tafla ani gotowy BASE. Dwa nowe PNG pelny staged readback SHA-256 PASS. Nastepnie szersza spojna maska i rekonstrukcja podloza pod trzciny. Brak natywnego Python audit/optimize i pelnego QA; 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 handoffy, 0 generacji. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json).
+
+
 ## 2026-12-03 — Jura: odzyskany oryginal i czesciowa korekta roli muru
 
 Odzyskano pelny RGB 1672 x 941 (3 068 983 B, SHA-256 zgodny z v1), obejrzano rzeczywisty master i fotografie niskich kadrow Ogrodzienca. Trzy warstwy zrodlowe zweryfikowano SHA-256, CRC, Adler i dekodowaniem. Przeniesiono 2333 nieprzesloniete piksele murowanego fragmentu z terrain_far do architecture, bez zmian widocznego kompozytu, bez nakladania warstw i bez zmian alfy poza wyznaczonym obszarem. Obejrzano wycinek przed/po; trzy nowe PNG przeszly pelny odczyt z rewizji etapowej. ACCEPT_FOR_REPAIR / REWORK; to czesciowa korekta, pozostaje geometria wiezy i sasiednich murow, rzeczywiste granice skala/mur, sezonowa zielen, natywny audit i optymalizacja. Nie zmieniano runtime ani HANDOFF (4/4). 62/610 DONE, 0/49 BASE, 0/49 QA, 0 nowych generacji. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/jura-masonry-core-pilot.json).

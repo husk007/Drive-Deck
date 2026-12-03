@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261203T1957Z-mazury-water-repair",
+  "date": "2026-12-03",
+  "task_id": "region-mazury:BASE",
+  "scene_id": "region-mazury",
+  "source_commit": "fa0b05e791123c69957c166477d6463c38f21002",
+  "lease_commit": "14ae6c996de08532ffee7dc2bb0c3e533a314c3b",
+  "staged_readback_commit": "cdddbf5d0cfb4941995e57f5a7d7b0c26093508e",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "RECOVERED_EXACT_RGB_AND_PARTIAL_WATER_REED_DONOR_PILOT",
+  "production_ready": false,
+  "source_master": {
+    "path": "assets/wallpapers/candidates/region-mazury-v2/source_master.png",
+    "bytes": 2216197,
+    "sha256": "907a93d043414671f258c5de9da042c0ed863912e6bae5d7a09f75d78c775e00",
+    "git_blob_sha": "2c619893cbe7e8fdb554717f9c962e25dd934f0a",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "full_hash_matches": true,
+    "viewed": true
+  },
+  "source_checks": {
+    "full_hash_matches": 6,
+    "source_layer_decode_crc_adler": 4,
+    "original_mask_unchanged": true
+  },
+  "reference_reviews": [
+    {
+      "url": "https://www.booking.com/hotel/pl/folwark-luknajno-gosciniec-pod-labedziem.html",
+      "observed": "Pinned primary aerial view, irregular reed shore and a distant horizon with open water; not a match for the very straight beach-level master."
+    },
+    {
+      "url": "https://e-turysta.pl/folwark-luknajno-mikolajki-112653.html",
+      "observed": "Low view with clear shallows and dock; supports low viewpoint plausibility but not exact sandy bank."
+    },
+    {
+      "url": "https://mojemazury.pl/42270%2CLuknajno-wieza-widokowa-nad-Sniardwami.html",
+      "observed": "Reeds and open water with low distant horizon, dock. No pixels copied."
+    }
+  ],
+  "visual": {
+    "critical": "No fatal landscape category mismatch; geographical viewpoint still unresolved, no freeze.",
+    "repairable": "Reed ghost contours in isolated water, baked reed roots in terrain_near, overly straight horizon/shore and continuous distant forest.",
+    "tolerated": "Neutral flat chroma on source; small texture and reed placement differences before freeze.",
+    "before": "Bright reed outlines and dark ghosting in isolated water.",
+    "after": "Bright outlines visibly reduced in right crop; darker silhouettes remain; reeds-on crop visually broadly preserved. Partial, not clean water or full scene QA.",
+    "comparison_scope": "Right 512x300 crop: isolated water before/after above, same crop composited with foreground reeds and near terrain below."
+  },
+  "method": "For both banks, donor RGB from same row of unobstructed original water offset 550 px toward centre. Original opaque reed footprint plus two-pixel collar weighted 255/170/85; y=525..814, preserve shoreline below, exact original alpha, no edits to other layers. Source hashes, PNG CRC/zlib Adler and lossless encoder round-trip verified in JavaScript.",
+  "metrics": {
+    "water_rgb_changed_pixels": 146761,
+    "changed_under_opaque_reeds": 121367,
+    "changed_outside_opaque_reeds": 25394,
+    "alpha_changed_pixels": 0,
+    "staged_full_sha256_matches": 2
+  },
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water.png",
+      "bytes": 1429855,
+      "sha256": "faa16f0041cd3aadae7f87dc913b6e3de2dfb68589e95e2cb23d2fe7191f138e",
+      "git_blob_sha": "fd6b6b6f5786a5837d4971ee3645b9bc6180f86f",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "media_type": "image/png",
+      "candidate": true,
+      "verified_at": "2026-12-03T19:58:00Z",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cdddbf5d0cfb4941995e57f5a7d7b0c26093508e/assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water.png"
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water_reed_comparison.png",
+      "bytes": 1089472,
+      "sha256": "a7157cd2d12803d000d46fe4d2799ed720fafdce4486533b816d8c28dbb83f58",
+      "git_blob_sha": "2c46495b0656d36d411c5057847f55912cd15dd1",
+      "width": 1024,
+      "height": 600,
+      "mode": "RGB",
+      "media_type": "image/png",
+      "candidate": true,
+      "verified_at": "2026-12-03T19:58:00Z",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cdddbf5d0cfb4941995e57f5a7d7b0c26093508e/assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water_reed_comparison.png"
+    }
+  ],
+  "limitations": [
+    "No final native Python hashlib/audit_assets.py/optimize_png_idat.py; direct DNS failure; PNG grew from 776237 to 1429855 bytes.",
+    "Not full native composite; cropped before/after only; dark residuals remain. No new art or master handoff; four outstanding unchanged."
+  ],
+  "next_action": "Preserve exact recovered v2 RGB as best scene master and original registered layers; retain this provisional water donor pilot separately. The thin bright outlines reduced, but the darker reed-shaped ghosts remain: use a broader contiguous source-guided donor region with wide feather outside the silhouettes, not another same 2-pixel collar. Keep existing water alpha and shoreline; separate reed roots from sand and reconstruct underneath from coherent real source textures. Verify both reeds-on and reeds-off full native composites, select/document a real camera with irregular shore and authentic distant horizon; no production freeze until native audit, optimize and full readback."
+}
