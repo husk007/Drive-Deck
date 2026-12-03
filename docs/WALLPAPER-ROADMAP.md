@@ -884,3 +884,8 @@ Pełny odczyt 6/6 istniejących warstw z przypiętego main, 4635781 B, zgodnoś�
 ## 2026-12-03 09:04Z — korekta bramki referencyjnej Łódź/Katowice
 
 Spodek: rzeczywisty świetlik centralny jest małą wystającą kopułą; poprzednie zalecenie usunięcia rzekomo fikcyjnego cylindra zastąpiono korektą kształtu i widoczności zależną od udokumentowanego kadru. Łódź: potwierdzone suche sektory placu, ale nie zgodność aktualnego kadru i wieży; brak zwolnienia z warstwy wody. Oba istniejące podglądy i nowe fotografie obejrzane; ACCEPT_FOR_REPAIR, bez nowych pikseli, DONE, kompozytów czy generacji. 4/4 handoff, brak PR, brak zmiany runtime. Raport: docs/wallpapers/audit/2026-12-03/lodz-katowice-alternate-reference-gate.json.
+
+
+## 2026-12-03 — Gdynia: odzyskanie roli wody; Szczecin: weryfikacja fontanny
+
+Gdynia: rzeczywiste 3/3 pełne SHA-256, CRC/Adler i dekodowanie RGBA8. Istniejąca warstwa near jest wyłącznie widoczną wodą portu (190 026 pikseli); bezstratnie zarejestrowano ją jako osobny kandydat `water.png`, 0 nakładających się pikseli, 0 luk dolnego planu, identyczne pełne złożenie przed/po w pamięci. Olinowanie i kamera nadal wymagają korekty. Szczecin: rzeczywiste zdjęcia potwierdzają fontannę z bocznymi figurami i niezgodność obecnej niszy, basenu oraz kolumn; alternatywny kadr uliczny bez Odry nie oznacza braku wody. Obie sceny REWORK/ACCEPT_FOR_REPAIR. Bez końcowego audytu, nowego rysunku, generacji, DONE lub zmian runtime. 4/4 handoff, brak PR. Raport: docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json.

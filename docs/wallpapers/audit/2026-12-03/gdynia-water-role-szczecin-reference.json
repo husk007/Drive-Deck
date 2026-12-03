@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261203T0957Z-gdynia-water-role",
+  "source_commit": "4c97c49080a5aa70dd0ca24c086bf94077c92a63",
+  "lease_commit": "2d99887391ea77e4f6de79549cd7833ce0a11fb0",
+  "report": "docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json",
+  "decision": "CANDIDATE_WATER_ROLE_RECOVERED",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "water": {
+    "path": "assets/wallpapers/candidates/gdynia-dar-pomorza-field-v1-water-role-20261203/water.png",
+    "source_path": "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/terrain_near.png",
+    "sha256": "fe08b7a3fa0234faaa53f2cdf731e4a81a1b57958f923157f2b27cbc07a9f9f2",
+    "bytes": 320008,
+    "git_blob_sha": "ece733faec6b78d7856d6094264d03e3b395be83",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "visible_pixels": 190026,
+    "alpha_bbox": [
+      0,
+      826,
+      1672,
+      941
+    ]
+  },
+  "source_checks": [
+    {
+      "file": "terrain_far.png",
+      "sha256": "76b60ce90cd4bf9eff367dac0841cf264cc6f091db172a2b2f3f548580cf390c",
+      "bytes": 33526,
+      "visible": 11401,
+      "partial": 0,
+      "bbox": [
+        0,
+        805,
+        1672,
+        826
+      ]
+    },
+    {
+      "file": "terrain_near.png",
+      "sha256": "fe08b7a3fa0234faaa53f2cdf731e4a81a1b57958f923157f2b27cbc07a9f9f2",
+      "bytes": 320008,
+      "visible": 190026,
+      "partial": 0,
+      "bbox": [
+        0,
+        826,
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "architecture.png",
+      "sha256": "60c3d3d97df2a3c471716a68fae54361b4053c114c8995059401a727d9606512",
+      "bytes": 1165757,
+      "visible": 460073,
+      "partial": 65928,
+      "bbox": [
+        0,
+        27,
+        1672,
+        828
+      ]
+    }
+  ],
+  "checks": {
+    "source_full_sha256_matches": 3,
+    "png_crc_and_zlib_adler_full_decode": 3,
+    "composition": {
+      "method": "RGBA8 straight-alpha source-over on opaque RGB 95,122,147; before and after role reassignment",
+      "before_rgba_sha256": "ecfad7c36bd2279038f20b994b27e826033520fc91ba0f180b1aad68bfd8730c",
+      "after_rgba_sha256": "ecfad7c36bd2279038f20b994b27e826033520fc91ba0f180b1aad68bfd8730c",
+      "changed_rgb_pixels": 0,
+      "overlapping_visible_pixels": 0,
+      "water_overlap_pixels": 0,
+      "uncovered_ground_from_y826": 0,
+      "water_holes_from_y828": 0,
+      "notes": "Decoded actual source pixels, calculated full native composites in memory; no native output PNG saved. Not production audit."
+    },
+    "water_alias_is_exact_original_blob": true
+  },
+  "visual_review": [
+    {
+      "scene_id": "gdynia-dar-pomorza",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "source_images_viewed": [
+        "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/preview_day.jpg",
+        "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/terrain_near.png",
+        "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/terrain_far.png",
+        "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/architecture.png"
+      ],
+      "supplemental_photos": [
+        "https://www.getyourguide.com/gdynia-l2631/gdynia-private-walking-tour-with-kamienna-gora-viewpoint-t1252878/",
+        "https://www.radiotczew.pl/artykul/9244,list-w-butelce-niezwykla-historia-milosna-z-darem-pomorza-w-tle-rozmowa"
+      ],
+      "finding": "Recognizable white hull, three masts, furled spars and bowsprit; actual bow-right angle exists but not exact candidate broadside/background. Water already physically separate from visible quay/hull; prior failure about role can be narrowed without altering pixels. Green/magenta contamination on fine rigging is still substantial. Pinned reference remains unchanged.",
+      "next_action": "Preserve role-separated water candidate and the unchanged architecture/quay. Restore thin rigging (visible green/magenta spill and broken fine lines) using a source-pinned localized matte/art edit; verify camera against real mooring-side view and skyline, not a mirrored ship. Alternate bow-right direction is physically plausible but exact broadside camera not verified. Reassess deck details, water boundary/DEPTH water_mask and dry-ground disposition after chosen geometry. No BASE DONE."
+    },
+    {
+      "scene_id": "szczecin-waly-chrobrego",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "source_images_viewed": [
+        "assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego/preview_day.jpg"
+      ],
+      "supplemental_photos": [
+        "https://www.inyourpocket.com/szczecin-about",
+        "https://wiadomosci.radiozet.pl/szczecin/szczecin-ma-swoj-sposob-na-upaly-to-miejsce-przyciaga-spragnionych-ochlodzenia",
+        "https://www.touropia.com/fun-things-to-do-in-szczecin-poland/"
+      ],
+      "finding": "Street-level alternative can exclude Oder, but actual fountain has an arched niche with flanking figures and basin; candidate invented shell/sea-creature arrangement and lighthouse-column placement are not camera-consistent. No exact alternate frame approved; retain good material and repair.",
+      "next_action": "Preserve recognizable stone facade, tower and side pavilions from field-batch; use documented street/fountain viewpoint only if geometry is coherent. Correct the invented central shell/sea-creature motif to real arched niche with two side statues, cartouche and basin; move lighthouse columns to the correct foreground relationship and restore stair/terrace proportions. If using river-facing pinned view, retain separate river water; if street-level, still separate fountain basin/water. No mirror, no dry water waiver, no camera freeze until actual localized art repair and composition."
+    }
+  ],
+  "limitations": [
+    "Direct container DNS failed, so Python hashlib, audit_assets.py and optimize_png_idat.py not executed. Independent JavaScript SHA-256, CRC, zlib Adler and RGBA8 full decode used for three existing sources. Candidate only, no final production audit.",
+    "No new artwork or pixel edit; semantic role repair reuses exact original source bytes. No new persisted full native composite; actual before/after pixel arrays computed in memory.",
+    "No camera freeze, final DEPTH mask, output waivers, runtime or QA acceptance. Four existing handoffs remain pending, no open PR; no new generation under cap."
+  ],
+  "new_done": 0,
+  "new_generations": 0,
+  "new_art": false,
+  "active_handoffs": 4,
+  "open_prs": 0,
+  "production_audit": false
+}
