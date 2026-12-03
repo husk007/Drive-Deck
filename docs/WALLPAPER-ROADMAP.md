@@ -874,3 +874,8 @@ Nowy właściwy RGB master Gliwic 1672×941, ACCEPT_FOR_REPAIR, 1777164 B, SHA-2
 
 ## 02.12.2026 — Hiellego: normalizacja alfy starszego v2
 Na pełnych bajtach źródła v2 skorygowano 1 336 320 pikseli wnętrza do alfy 255. Piksele częściowo przezroczyste 1 358 770 → 22 450; niebo 214 196 pikseli bez zmian, wszystkie RGB bez zmian. Zachowano miękkie brzegi; zapisano dokładne zakresy pikseli, sprawdzono odtworzenie i obejrzano rzeczywiste kompozyty przed/po. Duży plik wynikowy PNG nie został utrwalony: maska i skrypt pozwalają odtworzyć pełny RGBA z przypiętego mastera. Nadal konieczna miejscowa korekta donic i parapetu oraz kontrola krawędzi. Bez nowego handoff, generacji lub DONE; 4/4 WAITING_UPLOAD. Raport: docs/wallpapers/audit/2026-12-02/hiellego-old-v2-alpha-normalization.json.
+
+
+## 2026-12-03 — Łódź i Katowice: odzyskanie i selekcja materiałów do naprawy
+
+Pełny odczyt 6/6 istniejących warstw z przypiętego main, 4635781 B, zgodność SHA-256 z manifestami i nagłówki 1672×941 RGBA8. Obejrzano istniejące podglądy i przypięte fotografie. ACCEPT_FOR_REPAIR dla obu zestawów, bez nowej grafiki, kompozytu, audytu produkcyjnego lub DONE. Łódź: kanał wody, balustrady i prawa bryła albo udokumentowany alternatywny kadr; Katowice: cylinder dachu, podpory i tarasy. Zachowane oryginały, konkretne dalsze działania w iteration. 4/4 handoff, bez nowych PR i zmian runtime. Raport: docs/wallpapers/audit/2026-12-03/lodz-katowice-source-review.json.

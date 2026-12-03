@@ -1281,3 +1281,8 @@ Odzyskano i zweryfikowano 6/6 źródłowych warstw RGBA; poprawiono 635 pikseli 
 ## 2026-12-03 — Hiellego: odzyskany master endpoint-v2 do importu
 
 Odzyskano rzeczywisty lokalny PNG 1672×941 RGBA (2 837 910 B, SHA-256 zgodny z wcześniejszym wybranym kandydatem). ZIP z jednym niezmienionym oryginałem i manifestem, pełny odczyt/CRC/identyczność bajtów PASS. Stary niedostępny w obecnym środowisku handoff RGB Hiellego zastąpiono nowym identyfikatorem; historyczna akceptacja pozostaje, bez twierdzenia o zawartości telefonu. ACCEPT_FOR_REPAIR, 4/4 aktywne przekazania, 0 nowych generacji, 62/610 DONE, 0/49 BASE/QA. Bez zmian runtime, agenta i harmonogramu; oczekuje na receipt oraz produkcyjny audyt. Raport: docs/wallpapers/audit/2026-12-03/hiellego-endpoint-redelivery.json.
+
+
+## 2026-12-03 — Łódź i Katowice: odzyskanie i selekcja materiałów do naprawy
+
+Pełny odczyt 6/6 istniejących warstw z przypiętego main, 4635781 B, zgodność SHA-256 z manifestami i nagłówki 1672×941 RGBA8. Obejrzano istniejące podglądy i przypięte fotografie. ACCEPT_FOR_REPAIR dla obu zestawów, bez nowej grafiki, kompozytu, audytu produkcyjnego lub DONE. Łódź: kanał wody, balustrady i prawa bryła albo udokumentowany alternatywny kadr; Katowice: cylinder dachu, podpory i tarasy. Zachowane oryginały, konkretne dalsze działania w iteration. 4/4 handoff, bez nowych PR i zmian runtime. Raport: docs/wallpapers/audit/2026-12-03/lodz-katowice-source-review.json.
