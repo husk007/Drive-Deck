@@ -97,13 +97,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
+    "run_id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
+    "task_ids": [
+      "krakow-sukiennice:BASE",
+      "gdansk-zuraw:BASE"
+    ],
+    "started_at": "2026-12-03T03:04:37Z",
+    "expires_at": "2026-12-03T03:56:00Z",
+    "source_commit": "11b45490639637fb890900abbe72ca90832c619e"
+  },
   "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 38,
     "TODO": 507,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -7671,7 +7682,7 @@
       "id": "krakow-sukiennice:BASE",
       "scene_id": "krakow-sukiennice",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "krakow-sukiennice:REF"
       ],
@@ -7780,14 +7791,24 @@
         "2026-11-24T08:12:00Z: Selected west reference is nearly frontal with projecting end pavilions and deep arcade openings. Candidate has strongly oblique left flank, missing projecting west end pavilions and repeated closed glazed doors under arches. Central crest and arcade proportions differ. Recreate west facade with correct pavilion/arcade geometry; retain single native camera and inspect master before splitting. Report: docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md. No production promotion."
       ],
       "queue_order": 60,
-      "updated_at": "2026-12-03T00:10:00Z",
-      "lease": null,
+      "updated_at": "2026-12-03T03:04:37Z",
+      "lease": {
+        "id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
+        "run_id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
+        "task_ids": [
+          "krakow-sukiennice:BASE",
+          "gdansk-zuraw:BASE"
+        ],
+        "started_at": "2026-12-03T03:04:37Z",
+        "expires_at": "2026-12-03T03:56:00Z",
+        "source_commit": "11b45490639637fb890900abbe72ca90832c619e"
+      },
       "attempts": 1,
       "failure_key": "KRAKOW_WEST_FACADE_CORNER_AND_ARCADE_GEOMETRY",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KRAKOW_WEST_FACADE_CORNER_AND_ARCADE_GEOMETRY",
@@ -7812,7 +7833,8 @@
           "visual": "Archived day composite inspected alongside selected west facade reference: recognizable Renaissance attic, pointed arches and open plaza. Oblique view, missing projecting end pavilions, repeated closed glazing under arcade and differing central crest. No trees or water in candidate.",
           "manifest_verified_layers": 3,
           "full_pixel_decode_this_run": false
-        }
+        },
+        "current_action": "Local RGB-only edge decontamination of the existing registered architecture, no geometry or alpha changes, inspect before/after actual layers; preserve candidates, no runtime."
       }
     },
     {
@@ -8121,7 +8143,7 @@
       "id": "gdansk-zuraw:BASE",
       "scene_id": "gdansk-zuraw",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "gdansk-zuraw:REF"
       ],
@@ -8247,14 +8269,24 @@
         "2026-11-24T08:12:00Z: Selected DerHexer reference shows oblique crane projection and low right-hand building plus trees; candidate is nearly frontal with invented continuous tall right frontage, altered tower/wooden projection proportions and planters. Exposed water alpha fixture is correct for current candidate, not a production footprint. Correct camera, right frontage and inventory on a new native master. Report: docs/wallpapers/audit/2026-11-24/p0-krakow-gdansk-lossless.md. No production promotion."
       ],
       "queue_order": 72,
-      "updated_at": "2026-12-03T00:10:00Z",
-      "lease": null,
+      "updated_at": "2026-12-03T03:04:37Z",
+      "lease": {
+        "id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
+        "run_id": "wallpapers-20261203T0304Z-krakow-gdansk-edge",
+        "task_ids": [
+          "krakow-sukiennice:BASE",
+          "gdansk-zuraw:BASE"
+        ],
+        "started_at": "2026-12-03T03:04:37Z",
+        "expires_at": "2026-12-03T03:56:00Z",
+        "source_commit": "11b45490639637fb890900abbe72ca90832c619e"
+      },
       "attempts": 1,
       "failure_key": "GDANSK_ZURAW_OBLIQUE_CAMERA_AND_RIGHT_FRONTAGE",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "GDANSK_ZURAW_OBLIQUE_CAMERA_AND_RIGHT_FRONTAGE",
@@ -8280,7 +8312,8 @@
           "visual": "Archived day composite inspected alongside selected DerHexer photograph: recognizable two brick towers, timber crane, quay, neutral water and lamps. Candidate frontal camera differs from oblique reference, taller continuous right frontage replaces low building and trees, lower timber projection and crane proportions need correction.",
           "manifest_verified_layers": 3,
           "full_pixel_decode_this_run": false
-        }
+        },
+        "current_action": "Local RGB-only edge decontamination of the existing registered architecture, no geometry or alpha changes, inspect before/after actual layers; preserve candidates, no runtime."
       }
     },
     {
