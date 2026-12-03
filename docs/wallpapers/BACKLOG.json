@@ -97,11 +97,21 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-02",
+  "active_run": {
+    "id": "wallpapers-20261203T0005Z-hiellego-curb-plane",
+    "run_id": "wallpapers-20261203T0005Z-hiellego-curb-plane",
+    "task_ids": [
+      "zyrardow-hiellego:BASE"
+    ],
+    "started_at": "2026-12-03T00:05:10Z",
+    "expires_at": "2026-12-03T00:52:00Z",
+    "source_commit": "1e70b10329eb21d65207780f6a344790d27efa54"
+  },
+  "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "IN_PROGRESS": 1,
+    "REWORK": 39,
     "TODO": 507,
     "REVIEW": 1
   },
@@ -703,7 +713,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -994,7 +1004,7 @@
         "2026-12-02: exact previous candidate recovered; 1576 donor pixels photometrically corrected, vertical seam RGB step 18.107 -> 9.369, no alpha or protected changes. Additional 4433-pixel trial worsened dark patch. Keep first, require new geometric donor before further pavement correction. docs/wallpapers/audit/2026-12-02/hiellego-pavement-seam.json"
       ],
       "attempts": 9,
-      "updated_at": "2026-12-02T23:00:43Z",
+      "updated_at": "2026-12-03T00:05:10Z",
       "queue_order": 2,
       "blocked_reason": null,
       "superseded_artifacts": [
@@ -1327,7 +1337,7 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
@@ -1356,7 +1366,7 @@
           "height": 941,
           "availability": "Exact local PNG and verified ZIP, awaiting intake PR"
         },
-        "active_method": "Photometric-only vertical seam pilot complete; additional horizontal pass rejected; do not repeat without new geometric input",
+        "active_method": "Registered curb-plane geometry donor from existing intact artwork; not photometric correction",
         "best_geometry_reference": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_result": {
