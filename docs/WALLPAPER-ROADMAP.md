@@ -1,3 +1,7 @@
+## 2026-12-03 — Hiellego: odzyskany master endpoint-v2 do importu
+
+Odzyskano rzeczywisty lokalny PNG 1672×941 RGBA (2 837 910 B, SHA-256 zgodny z wcześniejszym wybranym kandydatem). ZIP z jednym niezmienionym oryginałem i manifestem, pełny odczyt/CRC/identyczność bajtów PASS. Stary niedostępny w obecnym środowisku handoff RGB Hiellego zastąpiono nowym identyfikatorem; historyczna akceptacja pozostaje, bez twierdzenia o zawartości telefonu. ACCEPT_FOR_REPAIR, 4/4 aktywne przekazania, 0 nowych generacji, 62/610 DONE, 0/49 BASE/QA. Bez zmian runtime, agenta i harmonogramu; oczekuje na receipt oraz produkcyjny audyt. Raport: docs/wallpapers/audit/2026-12-03/hiellego-endpoint-redelivery.json.
+
 ## 2026-12-03 — Wrocław i Poznań: selektywna naprawa RGB krawędzi
 
 Odzyskano i zweryfikowano 6/6 źródłowych warstw RGBA; poprawiono 635 pikseli Wrocławia i 597 Poznania bez zmiany alfy ani geometrii. Dwa kompletne PNG architektury, dwa rzeczywiste porównania jasne/ciemne oraz dwie odwracalne listy korekt; pełny odczyt staging 6/6. ACCEPT_FOR_REPAIR, nadal REWORK. Wrocław: szczyty i proporcje skrzydła; Poznań: pośrednia wieżyczka, schody i rytm loggii. Nie powtarzać chroma-only; potrzebna lokalna korekta artystyczna. 4/4 handoff, brak otwartych PR, cztery próby odczytu zapisanych blobów 404, wcześniejsze dostawy nieanulowane. 62/610 DONE, 0/49 BASE/QA. Bez generacji i zmian runtime. Końcowy audyt oraz optymalizacja PNG pozostają niewykonane. Raport: docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json.

@@ -2006,7 +2006,7 @@
       "handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
       "task_id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
-      "state": "WAITING_UPLOAD",
+      "state": "CANCELLED",
       "previous_status": "REWORK",
       "run_id": "wallpapers-20261202T0756Z-hiellego-local-edit",
       "source_commit": "da4edf624171a2475f9f377f9d482d3aa9c7fb08",
@@ -2111,7 +2111,56 @@
         },
         "production_ready": false,
         "next_action": "Use the old v2 as geometry-first edit input; keep the later alternate as furnishing reference and fallback. Constrain art changes to left parapet/oversized planter row and right planting/furnishing inventory; preserve tall rear right industrial block, shallow bridge and distant built end. Confirm exact input bytes and source-specific masks, review before/after; do not reuse newer mask coordinates on old v2. No new handoff until capacity or authorized direct transport is verified."
-      }
+      },
+      "previous_handoff_state": "WAITING_UPLOAD",
+      "cancelled_on": "2026-12-03T07:03:26Z",
+      "cancelled_by_run": "wallpapers-20261203T0703Z-hiellego-endpoint-redelivery",
+      "cancel_reason": "Earlier RGB alternate unavailable to current execution after prior missing file/blob checks and direct materialization not visible; cancel transfer only, preserve historical positive visual decision. Replacement is different previously accepted locally available candidate; no assertion about phone files.",
+      "cancellation_report": "docs/wallpapers/audit/2026-12-03/hiellego-endpoint-redelivery.json",
+      "transfer_availability": "UNAVAILABLE_CURRENT_EXECUTION_SUPERSEDED",
+      "historical_visual_decision_preserved": true,
+      "superseded_by": "zyrardow-hiellego-20261203T0703Z-endpoint-redelivery"
+    },
+    {
+      "handoff_id": "zyrardow-hiellego-20261203T0703Z-endpoint-redelivery",
+      "task_id": "zyrardow-hiellego:BASE",
+      "scene_id": "zyrardow-hiellego",
+      "state": "WAITING_UPLOAD",
+      "previous_status": "REWORK",
+      "run_id": "wallpapers-20261203T0703Z-hiellego-endpoint-redelivery",
+      "source_commit": "4e7251383536a8d23186e6f5b543398f0fe858b8",
+      "source_reference": "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+      "reference_blob": "761a4de3fc3130c4af15274d300c785933108559",
+      "camera_blob": "9a1d0f8cb60f4149326da89e227095dd1254a9a0",
+      "created_at": "2026-12-03T07:03:26Z",
+      "transfer_route": "manual_download_local_agent",
+      "goal": "Exact selected local endpoint-v2 RGBA master recovery; no image conversion or generation.",
+      "visual_accepted": true,
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "download_name": "DriveDeck-zyrardow-hiellego-20261203T0703Z-endpoint-redelivery.png",
+      "origin": "Previously selected deterministic Hiellego endpoint-v2 repair; mounted exact PNG recovered and matched historical SHA-256; original bytes unchanged.",
+      "note": "quality_gate: ACCEPT_FOR_REPAIR. Recovered exact previously selected endpoint-v2 RGBA; Pillow full decode 1672x941, hashlib SHA-256 matches prior candidate, original ZIP member equality verified. Re-viewed selected Onet and reverse MWFC photographs: recognizable industrial brick/cream corridor, asymmetric concrete glazed skybridge, cobbles, left railing. Remaining dark pavement patch, pale piers/low wall, right tree footprints, distant closure and camera/bridge scale require repair. No fatal identity flaw, no final camera freeze or new graphic. This is not the earlier missing RGB alternate. repair_plan: Import exact RGBA; document chosen camera, repair railing piers/masonry using new registered donor or art edit, identify actual right tree anchors and distant closure, audit matte/ownership, export registered BASE and compose/audit/readback. No repeated unchanged pavement/chroma passes and no root/crown work before BASE.",
+      "repair_plan": "Import exact RGBA; document chosen camera, repair railing piers/masonry using new registered donor or art edit, identify actual right tree anchors and distant closure, audit matte/ownership, export registered BASE and compose/audit/readback. No repeated unchanged pavement/chroma passes and no root/crown work before BASE.",
+      "visual_decision": "quality_gate: ACCEPT_FOR_REPAIR. Recovered exact previously selected endpoint-v2 RGBA; Pillow full decode 1672x941, hashlib SHA-256 matches prior candidate, original ZIP member equality verified. Re-viewed selected Onet and reverse MWFC photographs: recognizable industrial brick/cream corridor, asymmetric concrete glazed skybridge, cobbles, left railing. Remaining dark pavement patch, pale piers/low wall, right tree footprints, distant closure and camera/bridge scale require repair. No fatal identity flaw, no final camera freeze or new graphic. This is not the earlier missing RGB alternate. ",
+      "sha256": "7550dc5a5dfdf4c60c8a8245c1cc2f80083b92c8e56594220603baae9b467fa6",
+      "bytes": 2837910,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "git_blob_sha": "a47c0cffaa94c9896dbfc7e58aa0b512d134dfac",
+      "batch": "DriveDeck-20261203T0703Z-hiellego-endpoint.zip",
+      "batch_bytes": 2839085,
+      "batch_sha256": "d21e6933d028b05a6359f2b9fca4176b9fb352d21d398797ac76e8e5b079e495",
+      "source_candidate_id": "zyrardow-hiellego-20261203T0105Z-endpoint-v2",
+      "candidate_ids": [
+        "zyrardow-hiellego-20261203T0105Z-endpoint-v2"
+      ],
+      "report": "docs/wallpapers/audit/2026-12-03/hiellego-endpoint-redelivery.json",
+      "reviewed_on": "2026-12-03",
+      "lease_released": true,
+      "production_ready": false,
+      "result_path": "sandbox:/mnt/data/DriveDeck-20261203T0703Z-hiellego-endpoint.zip",
+      "supersedes_transfer": "zyrardow-hiellego-20261202T0756Z-v2-repair"
     }
   ],
   "generated_file_drive_egress": {
@@ -3572,5 +3621,13 @@
     "lease_released": true,
     "production_ready": false,
     "entries_unchanged": true
+  },
+  "last_hiellego_endpoint_redelivery": {
+    "run_id": "wallpapers-20261203T0703Z-hiellego-endpoint-redelivery",
+    "report": "docs/wallpapers/audit/2026-12-03/hiellego-endpoint-redelivery.json",
+    "handoff_id": "zyrardow-hiellego-20261203T0703Z-endpoint-redelivery",
+    "old_handoff_id": "zyrardow-hiellego-20261202T0756Z-v2-repair",
+    "active_handoffs": 4,
+    "new_base_done": 0
   }
 }
