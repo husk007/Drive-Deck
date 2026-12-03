@@ -42,7 +42,7 @@ def repair(src, out, variant):
         parts=[]
         for arr in (a,result):
             c=Image.new('RGBA',im.size,bg); c.alpha_composite(Image.fromarray(arr)); parts.append(c.convert('RGB'))
-        box=(415,640,520,760); comp=Image.new('RGB',(840,480))
+        box=(415,640,520,760); comp=Image.new('RGB',(840,480));
         for i,c in enumerate(parts):comp.paste(c.crop(box).resize((420,480)),(420*i,0))
         comp.save(out/f'{tag}-before-after.png')
         parts[1].save(out/f'{tag}-full.jpg',quality=93)
