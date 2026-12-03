@@ -1,3 +1,7 @@
+## 2026-12-03 — Hiellego: pozostałość donicy przy końcu barierki
+
+Z odzyskanego źródła curb-plane (pełny SHA-256 zgodny) wykonano dwie lokalne rejestracje tekstury. Wybrano wariant 2: 1119 zmienionych pikseli, 0 zmian alfy i poza maską, 2/2 powtórzenia plus odtworzenie z wycinka. Wyraźny pionowy relikt donicy zmniejszony, pozostaje ciemna smuga i problem cokołu. Czerwone piksele krawędzi (392, alfa 1–4) nie wymagają kolejnej korekty. Master lokalny, skrypt i maska w repo. 4/4 handoff bez zmian, brak nowych PR; 62/610 DONE, 0/49 BASE/QA. Następna niezależna scena zamiast ponownej korekty bruku. Raport: docs/wallpapers/audit/2026-12-03/hiellego-railing-endpoint.json.
+
 ## 2026-12-03 — Hiellego: lokalna geometria krawężnika
 
 Z istniejącego mastera odtworzono ciągłość krawężnika metodą geometryczną; wybrano wariant 1 (5965 pikseli, 0 zmian alfy i poza maską, 2/2 powtórzenia). Wariant 2 odłożono z powodu rozmycia. Pełny master lokalny, skrypt i maska w repo. Kraków/Sukiennice i Gdańsk/Żuraw: 6/6 istniejących warstw zgodnych z SHA-256 manifestów, podglądy i referencje obejrzane; zachować do ukierunkowanej naprawy. 62/610 DONE, 0/49 BASE/QA, 4/4 handoff bez zmian. Brak nowej generacji, finalnego audytu i nowej paczki. Raport: [docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json](docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json).

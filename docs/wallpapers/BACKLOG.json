@@ -97,21 +97,11 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpapers-20261203T0105Z-hiellego-edge-recovery",
-    "run_id": "wallpapers-20261203T0105Z-hiellego-edge-recovery",
-    "task_ids": [
-      "zyrardow-hiellego:BASE"
-    ],
-    "started_at": "2026-12-03T01:05:00Z",
-    "expires_at": "2026-12-03T01:52:00Z",
-    "source_commit": "8e807deae69aa3195b459b71df540eee3872c519"
-  },
+  "active_run": null,
   "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
-    "IN_PROGRESS": 1,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
     "REVIEW": 1
   },
@@ -713,7 +703,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -1002,10 +992,11 @@
         "2026-12-02: actual isolated local-edit output rejected for defining bridge topology/glazing loss and failed registration; prior best sources preserved; method HOLD. docs/wallpapers/audit/2026-12-02/hiellego-local-edit-registration-reject.json",
         "2026-12-02: 102989 exact opaque prior repair pixels recovered from lossless registered crop, 389 partial pixels retained from normalized source. Road strip 6030 pixels improved, no alpha or protected changes. Full local candidate only; remaining pavement/wall/distant railing seams. docs/wallpapers/audit/2026-12-02/hiellego-curb-recovery.json",
         "2026-12-02: exact previous candidate recovered; 1576 donor pixels photometrically corrected, vertical seam RGB step 18.107 -> 9.369, no alpha or protected changes. Additional 4433-pixel trial worsened dark patch. Keep first, require new geometric donor before further pavement correction. docs/wallpapers/audit/2026-12-02/hiellego-pavement-seam.json",
-        "2026-12-03: geometric same-scene curb donor pilot corrected 5965 pixels, no alpha or outside-mask changes. Trial 1 selected, trial 2 blurrier; full day/night composites inspected. Local candidate only; remaining wall/railing/planting issues. docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json"
+        "2026-12-03: geometric same-scene curb donor pilot corrected 5965 pixels, no alpha or outside-mask changes. Trial 1 selected, trial 2 blurrier; full day/night composites inspected. Local candidate only; remaining wall/railing/planting issues. docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json",
+        "2026-12-03: verified exact curb-plane source, partial endpoint registration (1119 pixels, alpha and outside mask unchanged), selected v2, preserve local master; see docs/wallpapers/audit/2026-12-03/hiellego-railing-endpoint.json"
       ],
       "attempts": 9,
-      "updated_at": "2026-12-03T00:10:00Z",
+      "updated_at": "2026-12-03T01:08:00Z",
       "queue_order": 2,
       "blocked_reason": null,
       "superseded_artifacts": [
@@ -1338,12 +1329,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "HIELLEGO_BASE_EQUIPMENT_PLANTING_INVENTORY",
         "original_resume_condition": "New supplementary visual evidence now supports corrective art brief; next work requires corrected native master with source, full authorized binary persistence and actual composition. Do not repeat reference-only comparison or generate roots/crowns on v7.",
-        "next_action": "Preserve the selected local curb-plane master and accepted original alternate. Do not repeat this curb mask or photometric seam correction without new evidence. Next isolate left pale masonry/railing endpoint registration and right tree anchors using real donor/reference; otherwise advance independent BASE repair. No camera freeze, seasonal layers, runtime or additional handoff until capacity.",
+        "next_action": "Preserve the selected local endpoint-v2 source and pending alternate separately. Stop repeated pavement or skyline passes: remaining dark sidewalk donor seam and left masonry need a genuinely different registered donor or masked artistic method; move to independent Krakow/Gdansk BASE work while waiting for that input. Right tree anchors require chosen frame/reference review. No freeze, final layer export or further handoff until eligibility/capacity.",
         "source_candidates": [
           "assets/wallpapers/scenes/zyrardow-hiellego/architecture.png",
           "assets/wallpapers/scenes/zyrardow-hiellego/terrain_far.png",
@@ -2243,18 +2234,115 @@
           "local_only": true,
           "report": "docs/wallpapers/audit/2026-12-03/hiellego-curb-plane.json"
         },
-        "active_action": "Source-specific restoration of saturated red skyline fringes visible on actual recovered curb-plane master; no changes to railing, curb, or brick interiors. Compare day/night and preserve alpha unless verified matte defect. Visible red fringe isolated to alpha 1–4 (392 pixels); no perceptible issue on light composite, so do not edit. Newly inspected registered crop shows remnant dark planter at end of railing; test localized same-master road/sidewalk texture registration and retain only visually better version."
+        "best_local_endpoint_candidate": {
+          "id": "zyrardow-hiellego-20261203T0105Z-endpoint-v2",
+          "sha256": "7550dc5a5dfdf4c60c8a8245c1cc2f80083b92c8e56594220603baae9b467fa6",
+          "bytes": 2837910,
+          "local_only": true,
+          "report": "docs/wallpapers/audit/2026-12-03/hiellego-railing-endpoint.json"
+        },
+        "last_endpoint_repair": {
+          "schema_version": 1,
+          "run_id": "wallpapers-20261203T0105Z-hiellego-edge-recovery",
+          "source_head": "8e807deae69aa3195b459b71df540eee3872c519",
+          "lease_commit": "78dd1bc7a7c9d6f5c727ee6bf874131fa4aff32c",
+          "task_id": "zyrardow-hiellego:BASE",
+          "scene_id": "zyrardow-hiellego",
+          "candidate_id": "zyrardow-hiellego-20261203T0105Z-endpoint-v2",
+          "report": "docs/wallpapers/audit/2026-12-03/hiellego-railing-endpoint.json",
+          "script": "scripts/wallpapers/repair_hiellego_endpoint.py",
+          "script_local_sha256": "b4b50b3f5bf65f505974dbfd5f9fe79fbc8b2809d33d4015436231d6bd5c70aa",
+          "script_bytes": 3585,
+          "decision": "PARTIAL_LOCAL_ENDPOINT_REPAIR",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "source": {
+            "sha256": "873cc3dbb409efb63ac9b8f87186327d3af306e9b65a0d3923555a3bccf38de9",
+            "bytes": 2847289,
+            "width": 1672,
+            "height": 941,
+            "mode": "RGBA",
+            "full_decode": true,
+            "local_file": "hiellego-curb-plane-20261203/candidate.png"
+          },
+          "reference": {
+            "reverse_view": "https://mwfc.pl/wp-content/uploads/812.jpg",
+            "observed": true,
+            "selected_onet_gallery_page": "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+            "selected_photo_fetch_failed": true,
+            "prior_reference_inventory_retained": true
+          },
+          "skyline_gate": {
+            "red_pixels": 392,
+            "alpha_range": [
+              1,
+              4
+            ],
+            "visible_on_light_composite": false,
+            "decision": "NO_CHANGE; not a meaningful visible defect"
+          },
+          "method": "Local same-master registered road and pavement texture, opaque-only feathered polygon; no generated or photograph pixels.",
+          "trials": [
+            {
+              "variant": 1,
+              "sha256": "ef6d28fee54fcea7eba7b17dc1859bdb6deb40a2aaf0e71c86d630dc6e352f5b",
+              "bytes": 2837946,
+              "decision": "NOT_SELECTED; slightly wider dark donor seam"
+            },
+            {
+              "variant": 2,
+              "sha256": "7550dc5a5dfdf4c60c8a8245c1cc2f80083b92c8e56594220603baae9b467fa6",
+              "bytes": 2837910,
+              "decision": "SELECTED_PARTIAL; visible vertical remnant substantially reduced, dark pavement patches remain"
+            }
+          ],
+          "metrics": {
+            "changed_pixels": 1119,
+            "alpha_changes": 0,
+            "outside_domain": 0,
+            "repeatability": "2/2 byte-identical full PNG; additional independent cropped-patch replay identical",
+            "mask_full_sha256": "2aaa8c4080e00a2296829cf6baa2fd5b563c3547684b40c00fa41213e70f0640",
+            "mask_crop": {
+              "path": "assets/wallpapers/fixtures/hiellego-railing-endpoint/changed-mask-crop.png",
+              "bounds": [
+                454,
+                666,
+                489,
+                721
+              ],
+              "bytes": 215,
+              "sha256": "c7bd625f5cbd01b11a4053b5f6eca46a9c04c2d3b0c47450cc13c04ad8cad3fb"
+            },
+            "day_and_night_reviewed": true
+          },
+          "environment": {
+            "pillow": "12.3.0",
+            "scipy": "1.17.0",
+            "numpy": "2.3.5",
+            "native_dns": false
+          },
+          "local_artifacts": [
+            "hiellego-edge-recovery-20261203/trial2/candidate.png",
+            "hiellego-edge-recovery-20261203/trial2/day-before-after.png",
+            "hiellego-edge-recovery-20261203/trial2/night-before-after.png",
+            "hiellego-edge-recovery-20261203/trial2/day-full.jpg"
+          ],
+          "full_remote_candidate_persisted": false,
+          "full_production_audit": false,
+          "limitations": [
+            "No current selected-direction Onet image; MWFC reverse view inspected.",
+            "Four outstanding exact handoff originals not present in current container or exact title search; all four computed Git blob IDs returned 404, no new intake PR. No inference about phone or cancellation.",
+            "Remaining donor shadow, masonry seams and planting inventory need new input; this is not final BASE."
+          ],
+          "active_handoffs": 4,
+          "new_handoffs": 0,
+          "new_generations": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "production_ready": false,
+          "next_action": "Preserve the selected local endpoint-v2 source and pending alternate separately. Stop repeated pavement or skyline passes: remaining dark sidewalk donor seam and left masonry need a genuinely different registered donor or masked artistic method; move to independent Krakow/Gdansk BASE work while waiting for that input. Right tree anchors require chosen frame/reference review. No freeze, final layer export or further handoff until eligibility/capacity."
+        }
       },
-      "lease": {
-        "id": "wallpapers-20261203T0105Z-hiellego-edge-recovery",
-        "run_id": "wallpapers-20261203T0105Z-hiellego-edge-recovery",
-        "task_ids": [
-          "zyrardow-hiellego:BASE"
-        ],
-        "started_at": "2026-12-03T01:05:00Z",
-        "expires_at": "2026-12-03T01:52:00Z",
-        "source_commit": "8e807deae69aa3195b459b71df540eee3872c519"
-      }
+      "lease": null
     },
     {
       "id": "zyrardow-hiellego:DEPTH",
@@ -30543,5 +30631,105 @@
     "new_base_done": 0,
     "new_full_qa": 0,
     "production_ready": false
+  },
+  "last_hiellego_railing_endpoint": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261203T0105Z-hiellego-edge-recovery",
+    "source_head": "8e807deae69aa3195b459b71df540eee3872c519",
+    "lease_commit": "78dd1bc7a7c9d6f5c727ee6bf874131fa4aff32c",
+    "task_id": "zyrardow-hiellego:BASE",
+    "scene_id": "zyrardow-hiellego",
+    "candidate_id": "zyrardow-hiellego-20261203T0105Z-endpoint-v2",
+    "report": "docs/wallpapers/audit/2026-12-03/hiellego-railing-endpoint.json",
+    "script": "scripts/wallpapers/repair_hiellego_endpoint.py",
+    "script_local_sha256": "b4b50b3f5bf65f505974dbfd5f9fe79fbc8b2809d33d4015436231d6bd5c70aa",
+    "script_bytes": 3585,
+    "decision": "PARTIAL_LOCAL_ENDPOINT_REPAIR",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source": {
+      "sha256": "873cc3dbb409efb63ac9b8f87186327d3af306e9b65a0d3923555a3bccf38de9",
+      "bytes": 2847289,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "full_decode": true,
+      "local_file": "hiellego-curb-plane-20261203/candidate.png"
+    },
+    "reference": {
+      "reverse_view": "https://mwfc.pl/wp-content/uploads/812.jpg",
+      "observed": true,
+      "selected_onet_gallery_page": "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+      "selected_photo_fetch_failed": true,
+      "prior_reference_inventory_retained": true
+    },
+    "skyline_gate": {
+      "red_pixels": 392,
+      "alpha_range": [
+        1,
+        4
+      ],
+      "visible_on_light_composite": false,
+      "decision": "NO_CHANGE; not a meaningful visible defect"
+    },
+    "method": "Local same-master registered road and pavement texture, opaque-only feathered polygon; no generated or photograph pixels.",
+    "trials": [
+      {
+        "variant": 1,
+        "sha256": "ef6d28fee54fcea7eba7b17dc1859bdb6deb40a2aaf0e71c86d630dc6e352f5b",
+        "bytes": 2837946,
+        "decision": "NOT_SELECTED; slightly wider dark donor seam"
+      },
+      {
+        "variant": 2,
+        "sha256": "7550dc5a5dfdf4c60c8a8245c1cc2f80083b92c8e56594220603baae9b467fa6",
+        "bytes": 2837910,
+        "decision": "SELECTED_PARTIAL; visible vertical remnant substantially reduced, dark pavement patches remain"
+      }
+    ],
+    "metrics": {
+      "changed_pixels": 1119,
+      "alpha_changes": 0,
+      "outside_domain": 0,
+      "repeatability": "2/2 byte-identical full PNG; additional independent cropped-patch replay identical",
+      "mask_full_sha256": "2aaa8c4080e00a2296829cf6baa2fd5b563c3547684b40c00fa41213e70f0640",
+      "mask_crop": {
+        "path": "assets/wallpapers/fixtures/hiellego-railing-endpoint/changed-mask-crop.png",
+        "bounds": [
+          454,
+          666,
+          489,
+          721
+        ],
+        "bytes": 215,
+        "sha256": "c7bd625f5cbd01b11a4053b5f6eca46a9c04c2d3b0c47450cc13c04ad8cad3fb"
+      },
+      "day_and_night_reviewed": true
+    },
+    "environment": {
+      "pillow": "12.3.0",
+      "scipy": "1.17.0",
+      "numpy": "2.3.5",
+      "native_dns": false
+    },
+    "local_artifacts": [
+      "hiellego-edge-recovery-20261203/trial2/candidate.png",
+      "hiellego-edge-recovery-20261203/trial2/day-before-after.png",
+      "hiellego-edge-recovery-20261203/trial2/night-before-after.png",
+      "hiellego-edge-recovery-20261203/trial2/day-full.jpg"
+    ],
+    "full_remote_candidate_persisted": false,
+    "full_production_audit": false,
+    "limitations": [
+      "No current selected-direction Onet image; MWFC reverse view inspected.",
+      "Four outstanding exact handoff originals not present in current container or exact title search; all four computed Git blob IDs returned 404, no new intake PR. No inference about phone or cancellation.",
+      "Remaining donor shadow, masonry seams and planting inventory need new input; this is not final BASE."
+    ],
+    "active_handoffs": 4,
+    "new_handoffs": 0,
+    "new_generations": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "production_ready": false,
+    "next_action": "Preserve the selected local endpoint-v2 source and pending alternate separately. Stop repeated pavement or skyline passes: remaining dark sidewalk donor seam and left masonry need a genuinely different registered donor or masked artistic method; move to independent Krakow/Gdansk BASE work while waiting for that input. Right tree anchors require chosen frame/reference review. No freeze, final layer export or further handoff until eligibility/capacity."
   }
 }
