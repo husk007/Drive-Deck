@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261203T2101Z-roztocze-railing-core",
+  "task_id": "region-roztocze:BASE",
+  "scene_id": "region-roztocze",
+  "source_commit": "4e3fd104d4bfda1e5df22851c3011a4f2a03e764",
+  "lease_commit": "2a44be4eb64b7472b039cce1b36dbac5d99946ce",
+  "report": "docs/wallpapers/audit/2026-12-03/roztocze-railing-ownership-replay.json",
+  "decision": "IN_MEMORY_PARTIAL_RAILING_ROLE_TRANSFER_REPLAY_READY",
+  "quality_gate": "BLOCKED_INPUT",
+  "source_master_full_read": false,
+  "verified_source_sha256_matches": 4,
+  "decoded_rgba_layers": 4,
+  "transferred_sand": 10382,
+  "transferred_water": 237,
+  "transferred_total": 10619,
+  "changed_full_day_composite_pixels": 0,
+  "changed_full_night_composite_pixels": 0,
+  "outside_mask_changes": 0,
+  "new_overlap_at_transferred_pixels": 0,
+  "native_png_exported": false,
+  "production_ready": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "active_handoffs": 4,
+  "run_started_at": "2026-12-03T21:01:47Z",
+  "source_candidate_id": "region_roztocze_base_v1",
+  "source_files": [
+    {
+      "path": "assets/wallpapers/candidates/region-roztocze-v1/architecture.png",
+      "expected_sha256": "a775313d3fa347caed8d4d3fadf2f19c2ae2ad92d1e8c112bd190e5c31f69677",
+      "expected_bytes": 669057,
+      "sha256_verified_this_run": true,
+      "full_rgba_decode_crc_adler_verified_this_run": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-roztocze-v1/preview_layers.jpg",
+      "expected_sha256": "f4d2c5b8b91568d51ffa395a133c77825848e87fae39dfc2b5b68cdb5e9cea42",
+      "expected_bytes": 259852,
+      "sha256_verified_this_run": true,
+      "full_rgba_decode_crc_adler_verified_this_run": false
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-roztocze-v1/source_master.png",
+      "expected_sha256": "f03026e4ea168c87b649e50af2dba2b36387d31e6c531957d56caf5e6bb7931f",
+      "expected_bytes": 2888795,
+      "sha256_verified_this_run": false,
+      "full_rgba_decode_crc_adler_verified_this_run": false
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-roztocze-v1/terrain_far.png",
+      "expected_sha256": "923b0ca00f575ed92ecd1a8e9df3d836a4fb45a60655c4f025bbab4e4b570ad1",
+      "expected_bytes": 1028992,
+      "sha256_verified_this_run": false,
+      "full_rgba_decode_crc_adler_verified_this_run": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-roztocze-v1/terrain_near.png",
+      "expected_sha256": "1d5be9e36dd3faa170a414445cf603fc5b749c23fc1146b27d8ad1ab3c34bd27",
+      "expected_bytes": 618651,
+      "sha256_verified_this_run": true,
+      "full_rgba_decode_crc_adler_verified_this_run": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-roztocze-v1/water.png",
+      "expected_sha256": "35dbd6b9086846abc6273665977a11fa4f1fc3fe8328c48083d5688855464430",
+      "expected_bytes": 394926,
+      "sha256_verified_this_run": true,
+      "full_rgba_decode_crc_adler_verified_this_run": true
+    }
+  ],
+  "reference": {
+    "actual_photo_viewed": "https://www.trasadlabobasa.pl/imagesm/24543.jpg",
+    "reference_file": "assets/wallpapers/scenes/region-roztocze/reference.json",
+    "camera_file": "assets/wallpapers/scenes/region-roztocze/camera.json",
+    "observations": "Real photo shows an elevated asymmetric downhill timber approach with rails, sandy beach, pond and meadow/reed shore. Existing scene preserves broad recognizable motif but is symmetric and flatter, with straight shoreline, forest immediately behind reeds; camera is not frozen. No reference pixels copied. Windows absent in depicted boardwalk, lighting not established; no waivers."
+  },
+  "visual_before": "Actual existing preview on light and dark sky and actual architecture PNG inspected. Sand and two small blue water regions are incorrectly opaque inside upper railing openings; lower openings have some transparent areas already. Purple forest-edge contamination remains.",
+  "repair_recipe": {
+    "version": 1,
+    "canvas": [
+      1672,
+      941
+    ],
+    "pixel_origin": "top-left",
+    "layer_order_bottom_to_top": [
+      "terrain_far.png",
+      "water.png",
+      "terrain_near.png",
+      "architecture.png"
+    ],
+    "coordinates": "Integer pixel centers x+0.5,y+0.5, standard even-odd polygon test, x in [360,1300), y in [560,900); process domains in listed order; each pixel once.",
+    "eligibility": "Source architecture alpha == 255, all three lower-layer alphas == 0; sand iff R > G+8 and G > B+8 and R >110; water iff B > R+15 and G > R+5.",
+    "operation": "Copy exact original four architecture bytes to terrain_near for sand or water for water, set the four architecture bytes to zero. Preserve all remaining pixels including far layer. Recheck all source hashes before replay; abort on mismatch. The same source bytes must be retained for reversibility.",
+    "domains": [
+      {
+        "name": "left upper outer sand",
+        "polygon": [
+          [
+            389,
+            831
+          ],
+          [
+            487,
+            760
+          ],
+          [
+            488,
+            786
+          ],
+          [
+            389,
+            855
+          ]
+        ],
+        "role": "sand",
+        "count": 2422
+      },
+      {
+        "name": "left middle sand",
+        "polygon": [
+          [
+            550,
+            670
+          ],
+          [
+            591,
+            641
+          ],
+          [
+            590,
+            682
+          ],
+          [
+            550,
+            710
+          ]
+        ],
+        "role": "sand",
+        "count": 1626
+      },
+      {
+        "name": "left end sand",
+        "polygon": [
+          [
+            632,
+            621
+          ],
+          [
+            644,
+            621
+          ],
+          [
+            644,
+            635
+          ],
+          [
+            632,
+            646
+          ]
+        ],
+        "role": "sand",
+        "count": 234
+      },
+      {
+        "name": "left end water",
+        "polygon": [
+          [
+            634,
+            605
+          ],
+          [
+            644,
+            598
+          ],
+          [
+            644,
+            612
+          ],
+          [
+            634,
+            612
+          ]
+        ],
+        "role": "water",
+        "count": 105
+      },
+      {
+        "name": "right end water",
+        "polygon": [
+          [
+            1007,
+            598
+          ],
+          [
+            1019,
+            606
+          ],
+          [
+            1019,
+            613
+          ],
+          [
+            1007,
+            613
+          ]
+        ],
+        "role": "water",
+        "count": 132
+      },
+      {
+        "name": "right end sand",
+        "polygon": [
+          [
+            1008,
+            622
+          ],
+          [
+            1021,
+            625
+          ],
+          [
+            1021,
+            646
+          ],
+          [
+            1008,
+            636
+          ]
+        ],
+        "role": "sand",
+        "count": 227
+      },
+      {
+        "name": "right middle sand",
+        "polygon": [
+          [
+            1060,
+            640
+          ],
+          [
+            1100,
+            670
+          ],
+          [
+            1100,
+            712
+          ],
+          [
+            1060,
+            683
+          ]
+        ],
+        "role": "sand",
+        "count": 1700
+      },
+      {
+        "name": "right outer sand",
+        "polygon": [
+          [
+            1162,
+            744
+          ],
+          [
+            1283,
+            828
+          ],
+          [
+            1283,
+            862
+          ],
+          [
+            1162,
+            779
+          ]
+        ],
+        "role": "sand",
+        "count": 4173
+      }
+    ],
+    "expected_changed_pixel_counts": {
+      "terrain_far": 0,
+      "water": 237,
+      "terrain_near": 10382,
+      "architecture": 10619
+    }
+  },
+  "verification": {
+    "source_decode": "Independent JavaScript PNG RGBA8 decoder, full CRC and zlib Adler checks on all 4 layers; separate SHA-256 implementation self-tested using abc and matched architecture, terrain_near, water and preview against manifest. terrain_far verified by full CRC/Adler and size, not independently SHA-256 in this run.",
+    "full_composite": "Actually composited all 4 native layers bottom-to-top over [150,187,209] and [34,47,70], straight alpha integer source-over, before and after transfer. Zero differing RGB pixels on either full 1672x941 canvas.",
+    "visual_after": "Viewed actual before/after montage of isolated architecture and day composite, crop x=350..1319 y=550..914. New partial transparent apertures appear in correct locations; remaining strips of sand around edges are visible. This is deliberately conservative core transfer, not full matte or geometry correction.",
+    "persisted_outputs": "Only this replay recipe and verified evidence are persisted. No repaired layer PNG, crop file, or full RGB original is claimed. Native Python environment cannot resolve GitHub DNS, fetch_blob of full RGB failed UnicodeDecodeError, full base64 attempt did not return usable master. audit_assets.py, optimize_png_idat.py, hashlib and binary main readback remain required before actual layer publication."
+  },
+  "remaining": [
+    "Reconstruct complete apertures with accurate boundaries including residual sand/water strips, avoiding wooden rail/post damage.",
+    "Correct downhill asymmetry, real shoreline angle and reed meadow against actual reference before geometry freeze; remove remaining forest-edge magenta and address seasonal vegetation.",
+    "Obtain full source RGB and all registered layers in native environment, independently verify all hashes with hashlib, replay this exact recipe, extend mask only after inspecting boundaries, run audit and optimization, inspect full native day/night composites, then publish repaired layer PNGs and full readback. Do not repeat this core proof on unchanged inputs."
+  ],
+  "handoffs_unchanged": [
+    {
+      "handoff_id": "wiskitki-kosciol-20261201T2304Z-local-recovery",
+      "scene_id": "wiskitki-kosciol",
+      "state": "WAITING_UPLOAD"
+    },
+    {
+      "handoff_id": "gliwice-radiostacja-20261202T0001Z-redelivery",
+      "scene_id": "gliwice-radiostacja",
+      "state": "WAITING_UPLOAD"
+    },
+    {
+      "handoff_id": "zabrze-wieza-cisnien-20261202T0305Z-redelivery",
+      "scene_id": "zabrze-wieza-cisnien",
+      "state": "WAITING_UPLOAD"
+    },
+    {
+      "handoff_id": "zyrardow-hiellego-20261203T0703Z-endpoint-redelivery",
+      "scene_id": "zyrardow-hiellego",
+      "state": "WAITING_UPLOAD"
+    }
+  ]
+}

@@ -1,4 +1,9 @@
 
+## 2026-12-03 — Roztocze: czesciowa korekta przeswitow balustrad
+
+Odczytano i zdekodowano 4 rzeczywiste warstwy RGBA 1672 x 941 z kontrola CRC/Adler, 3 warstwy i podglad zgodne SHA-256. Obejrzano oryginalny podglad, izolowana architekture i rzeczywista fotografie Stawow Echo. W pamieci przeniesiono 10619 nieprzezroczystych pikseli z architektury do wlasciwych warstw: 10382 piasku, 237 wody; 0 roznic RGB pelnych kompozytow na jasnym i ciemnym tle, 0 zmian poza maska, 0 nowych nakladan w naprawianych pikselach. Obejrzano powiekszone porownanie przed/po; pozostaja pasma przy krawedziach. Zapisano odtwarzalna maske i przepis naprawy, nie nowe PNG. Pelny master RGB i natywny audit/optimize/hashlib nadal BLOCKED_INPUT. REWORK / QUEUED, nie zamrozono kadru; 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 handoffy, 0 generacji. [Raport i przepis](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/roztocze-railing-ownership-replay.json).
+
+
 ## 2026-12-03 — Mazury: odzyskany oryginal i czesciowa korekta widm trzcin
 
 Odzyskano pelny RGB 1672 x 941 (2 216 197 B, zgodny SHA-256), 5 plikow warstw/maski zgodnych z manifestem; 4 warstwy zdekodowane z kontrola CRC/Adler. Pilot z rzeczywistej tekstury wody z tego samego kadru: 146761 zmienionych pikseli RGB, 121367 pod nieprzezroczystymi trzcinami, 25394 poza nimi, 0 zmian alfa. Obejrzano wycinek przed/po z trzcinami i bez; jasne obwodki ograniczone, ciemne widma pozostaja. Zachowano oryginalny master i warstwy, pilot odwracalny; nie jest czysta tafla ani gotowy BASE. Dwa nowe PNG pelny staged readback SHA-256 PASS. Nastepnie szersza spojna maska i rekonstrukcja podloza pod trzciny. Brak natywnego Python audit/optimize i pelnego QA; 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 handoffy, 0 generacji. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json).
