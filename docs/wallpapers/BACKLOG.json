@@ -236,7 +236,110 @@
   {"id":"bydgoszcz-spichrze:PREVIEW","scene_id":"bydgoszcz-spichrze","stage":"PREVIEW","status":"TODO","dependencies":["bydgoszcz-spichrze:BASE","bydgoszcz-spichrze:DEPTH","bydgoszcz-spichrze:TRUNKS","bydgoszcz-spichrze:SPRING","bydgoszcz-spichrze:SUMMER","bydgoszcz-spichrze:AUTUMN","bydgoszcz-spichrze:WINTER","bydgoszcz-spichrze:LIGHT","bydgoszcz-spichrze:SURFACE","shared:QA"],"expected_outputs":["assets/wallpapers/scenes/bydgoszcz-spichrze/previews/spring_day.png","assets/wallpapers/scenes/bydgoszcz-spichrze/previews/summer_day.png","assets/wallpapers/scenes/bydgoszcz-spichrze/previews/autumn_clear_night.png","assets/wallpapers/scenes/bydgoszcz-spichrze/previews/autumn_rain_wet.png","assets/wallpapers/scenes/bydgoszcz-spichrze/previews/winter_clear_snow.png","assets/wallpapers/scenes/bydgoszcz-spichrze/previews/fog_depth.png","assets/wallpapers/scenes/bydgoszcz-spichrze/previews/alpha_contact_sheet.png","assets/wallpapers/scenes/bydgoszcz-spichrze/previews/compositions.json"],"artifacts":[],"qa":{},"notes":["Kontrolne płaskie złożenia nie zastępują plików warstwowych.","Brak implementacji animacji; podglądy służą kontroli materiałów."],"queue_order":165},
   {"id":"bydgoszcz-spichrze:QA","scene_id":"bydgoszcz-spichrze","stage":"QA","status":"TODO","dependencies":["bydgoszcz-spichrze:PREVIEW"],"expected_outputs":["assets/wallpapers/scenes/bydgoszcz-spichrze/scene_manifest.json","assets/wallpapers/scenes/bydgoszcz-spichrze/qa_report.json","assets/wallpapers/scenes/bydgoszcz-spichrze/scene.zip"],"artifacts":[],"qa":{},"notes":["DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.","Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."],"queue_order":166},
   {"id":"torun-ratusz:REF","scene_id":"torun-ratusz","stage":"REF","status":"DONE","dependencies":[],"expected_outputs":["assets/wallpapers/scenes/torun-ratusz/reference.json","assets/wallpapers/scenes/torun-ratusz/camera.json"],"artifacts":[{"path":"assets/wallpapers/scenes/torun-ratusz/reference.json","durable_uri":"https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/torun-ratusz/reference.json","bytes":3201,"sha256":"883c9dc77e5d9e4774b6430527f1cc10a0f1db73db745dbee543d3c6c1e8079b","git_blob_sha":"fe0085b5080d87413de1052557865c4878a0260a","media_type":"application/json","verified_at":"2026-11-23T10:09:00Z","candidate":false},{"path":"assets/wallpapers/scenes/torun-ratusz/camera.json","durable_uri":"https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/torun-ratusz/camera.json","bytes":2737,"sha256":"5cc51e2a8341949f8442d6208ea6d9e7d7621f196c4a07738039531a2c182812","git_blob_sha":"f500450d5148ad0a62c37f4a48e49923fbfcfe60","media_type":"application/json","verified_at":"2026-11-23T10:09:00Z","candidate":false}],"qa":{"status":"PASS","reviewed_at":"2026-11-23T10:09:00Z","reviewed_by":"source-image visual inspection + repository JSON readback","checks":[{"name":"Real landmark and image frame visually inspected; source attribution/license or non-reuse recorded","result":"PASS"},{"name":"Both REF files parsed and downloaded from pinned Git commit","result":"PASS"},{"name":"SHA-256 from complete UTF-8 content and byte count recorded","result":"PASS"},{"name":"Master camera pixels verified","result":"NOT_APPLICABLE_TO_REF; pending BASE"}],"notes":"REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA. SHA256 implemented in isolated JS, checked against Python hashlib test vectors; no isolated Python read of remote file in this execution.","base_geometry_frozen":false,"base_geometry_approved":false},"notes":["Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.","Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."],"queue_order":167,"attempts":1,"updated_at":"2026-11-23T10:09:00Z"},
-  {"id":"torun-ratusz:BASE","scene_id":"torun-ratusz","stage":"BASE","status":"REWORK","dependencies":["torun-ratusz:REF"],"expected_outputs":["assets/wallpapers/scenes/torun-ratusz/terrain_far.png","assets/wallpapers/scenes/torun-ratusz/terrain_near.png","assets/wallpapers/scenes/torun-ratusz/architecture.png","assets/wallpapers/scenes/torun-ratusz/base_manifest.json"],"artifacts":[],"qa":{"production_ready":false,"external_candidate_intake":{"status":"REWORK","report":"docs/wallpapers/audit/2026-11-28/torun-gamma-intake-review.json","source_commit":"ebf4d459feeeea81d8c5bc9c4689d7c1f79f6a8d","technical":"No native PNG/alpha/composite or independent hashlib readback","visual":["Selected Commons photo: tall tower rises centrally behind the main near corner; candidate attempt2 puts the tower on the far left and changes its relationship to the roof and facades.","Reference shows two facades, surrounding buildings at both sides, a monument in front, a leafless foreground tree and multi-head street lamps. Attempt2 is an isolated hall on a paved strip; missing plaza frontage, monument/tree context and characteristic lamps. Do not invent a root anchor or add a tree to paving without evidence.","Attempt2 has hard warm direct sunlight on the right facade and a deep cast shadow; neutral material cannot support independent lighting without repainting. Clock/tower and Gothic brick are recognizable, but that is not acceptance.","Attempt2 is a JPEG with baked violet chroma key; no native transparent layer package, no actual registered layer composition. Removing the key cannot repair geometry or hard lighting."],"prior_attempts":2,"new_attempts":0}},"notes":["Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.","W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.","Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.","2026-11-28: external Gamma pilot already existed in app-session commit; reviewed attempt2 and selected Commons photograph. No production acceptance, no new generation, no automatic credits. See docs/wallpapers/audit/2026-11-28/torun-gamma-intake-review.json."],"queue_order":168,"failure_key":"TORUN_GAMMA_CAMERA_TOWER_AND_BAKED_SUNLIGHT","resume_condition":"Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.","updated_at":"2026-11-28","lease":null,"attempts":2,"iteration":{"policy_version":"2026-11-29-iterative-qa-v3","state":"QUEUED","route":"REPAIR_EXISTING","previous_status":"REWORK","original_failure_key":"TORUN_GAMMA_CAMERA_TOWER_AND_BAKED_SUNLIGHT","original_resume_condition":"New neutral master aligned with the selected Aneta Pawska corner view: tower behind the main corner, correct plaza/frontage and statue/planting inventory, no hard sun/cast shadows, windows unlit; full native bytes and hashlib SHA-256, actual registered layers and day/night compositions. Do not retry Gamma or spend credits automatically; do not despill this rejected master as if geometry were accepted.","next_action":"Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.","source_candidates":["assets/wallpapers/candidates/gamma-pilot-torun-v1/"],"prior_handoffs":[],"best_version":null,"accepted_for_repair":false,"progress_evidence_required":true}},
+  {
+  "id": "torun-ratusz:BASE",
+  "scene_id": "torun-ratusz",
+  "stage": "BASE",
+  "status": "REWORK",
+  "dependencies": [
+    "torun-ratusz:REF"
+  ],
+  "expected_outputs": [
+    "assets/wallpapers/scenes/torun-ratusz/terrain_far.png",
+    "assets/wallpapers/scenes/torun-ratusz/terrain_near.png",
+    "assets/wallpapers/scenes/torun-ratusz/architecture.png",
+    "assets/wallpapers/scenes/torun-ratusz/base_manifest.json"
+  ],
+  "artifacts": [],
+  "qa": {
+    "production_ready": false,
+    "external_candidate_intake": {
+      "status": "REWORK",
+      "report": "docs/wallpapers/audit/2026-11-28/torun-gamma-intake-review.json",
+      "source_commit": "ebf4d459feeeea81d8c5bc9c4689d7c1f79f6a8d",
+      "technical": "No native PNG/alpha/composite or independent hashlib readback",
+      "visual": [
+        "Selected Commons photo: tall tower rises centrally behind the main near corner; candidate attempt2 puts the tower on the far left and changes its relationship to the roof and facades.",
+        "Reference shows two facades, surrounding buildings at both sides, a monument in front, a leafless foreground tree and multi-head street lamps. Attempt2 is an isolated hall on a paved strip; missing plaza frontage, monument/tree context and characteristic lamps. Do not invent a root anchor or add a tree to paving without evidence.",
+        "Attempt2 has hard warm direct sunlight on the right facade and a deep cast shadow; neutral material cannot support independent lighting without repainting. Clock/tower and Gothic brick are recognizable, but that is not acceptance.",
+        "Attempt2 is a JPEG with baked violet chroma key; no native transparent layer package, no actual registered layer composition. Removing the key cannot repair geometry or hard lighting."
+      ],
+      "prior_attempts": 2,
+      "new_attempts": 0
+    },
+    "torun_source_recovery": {
+      "run_id": "wallpapers-20261203-torun-two-originals-recovery",
+      "task_id": "torun-ratusz:BASE",
+      "scene_id": "torun-ratusz",
+      "source_commit": "f04d288cec165a43c6b12aa495eb5d130da69b3b",
+      "report": "docs/wallpapers/audit/2026-12-03/torun-two-originals-recovery.json",
+      "decision": "TWO_FULL_SOURCE_READBACKS_AND_VISUAL_DONOR_SELECTION",
+      "quality_gate": "BLOCKED_INPUT",
+      "preferred_source": "assets/wallpapers/candidates/gamma-pilot-torun-v1/attempt2.jpg",
+      "source_hash_matches": 2,
+      "verified_bytes": 2301913,
+      "new_visual_review_attempt1": true,
+      "new_done": 0,
+      "new_generations": 0,
+      "new_png": 0,
+      "active_handoffs": 4,
+      "production_ready": false
+    }
+  },
+  "notes": [
+    "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
+    "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
+    "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
+    "2026-11-28: external Gamma pilot already existed in app-session commit; reviewed attempt2 and selected Commons photograph. No production acceptance, no new generation, no automatic credits. See docs/wallpapers/audit/2026-11-28/torun-gamma-intake-review.json.",
+    "2026-12-03: both full JPEG originals independently hashed and visually inspected; attempt1 newly available. Preferred attempt2 as repair source only; no accepted master or BASE. See docs/wallpapers/audit/2026-12-03/torun-two-originals-recovery.json"
+  ],
+  "queue_order": 168,
+  "failure_key": "TORUN_NATIVE_REGISTERED_ART_EDIT_REQUIRED",
+  "resume_condition": "Preserve full verified attempt2 JPEG as preferred repair/donor source, attempt1 as secondary material only. On available native bytes and registered art-edit capability, choose one documented coherent real corner camera (selected southeast remains default); correct tower-to-corner and roof topology, retain recognizable brickwork/clock/turrets, repaint hard baked light, reconstruct surrounding square and documented planting/statue/lamps. No chroma-only pass; no repeated source review; no Gamma spend. If a local art pilot proves source geometry cannot be rescued, use independent neutral ImageGen master after capacity and lease. Native export and full audit required.",
+  "updated_at": "2026-12-03",
+  "lease": null,
+  "attempts": 2,
+  "iteration": {
+    "policy_version": "2026-11-29-iterative-qa-v3",
+    "state": "HOLD",
+    "route": "REPAIR_EXISTING",
+    "previous_status": "REWORK",
+    "original_failure_key": "TORUN_GAMMA_CAMERA_TOWER_AND_BAKED_SUNLIGHT",
+    "original_resume_condition": "New neutral master aligned with the selected Aneta Pawska corner view: tower behind the main corner, correct plaza/frontage and statue/planting inventory, no hard sun/cast shadows, windows unlit; full native bytes and hashlib SHA-256, actual registered layers and day/night compositions. Do not retry Gamma or spend credits automatically; do not despill this rejected master as if geometry were accepted.",
+    "next_action": "Preserve full verified attempt2 JPEG as preferred repair/donor source, attempt1 as secondary material only. On available native bytes and registered art-edit capability, choose one documented coherent real corner camera (selected southeast remains default); correct tower-to-corner and roof topology, retain recognizable brickwork/clock/turrets, repaint hard baked light, reconstruct surrounding square and documented planting/statue/lamps. No chroma-only pass; no repeated source review; no Gamma spend. If a local art pilot proves source geometry cannot be rescued, use independent neutral ImageGen master after capacity and lease. Native export and full audit required.",
+    "source_candidates": [
+      "assets/wallpapers/candidates/gamma-pilot-torun-v1/"
+    ],
+    "prior_handoffs": [],
+    "best_version": {
+      "path": "assets/wallpapers/candidates/gamma-pilot-torun-v1/attempt2.jpg",
+      "sha256": "310adca4f7a565ec332c5f422b505e7d2f9cd73168ebc1408002f2e30a4417c3",
+      "bytes": 856219,
+      "decision": "PREFERRED_REPAIR_SOURCE_DONOR_ONLY",
+      "report": "docs/wallpapers/audit/2026-12-03/torun-two-originals-recovery.json"
+    },
+    "accepted_for_repair": false,
+    "progress_evidence_required": true,
+    "last_result": {
+      "run_id": "wallpapers-20261203-torun-two-originals-recovery",
+      "task_id": "torun-ratusz:BASE",
+      "scene_id": "torun-ratusz",
+      "source_commit": "f04d288cec165a43c6b12aa495eb5d130da69b3b",
+      "report": "docs/wallpapers/audit/2026-12-03/torun-two-originals-recovery.json",
+      "decision": "TWO_FULL_SOURCE_READBACKS_AND_VISUAL_DONOR_SELECTION",
+      "quality_gate": "BLOCKED_INPUT",
+      "preferred_source": "assets/wallpapers/candidates/gamma-pilot-torun-v1/attempt2.jpg",
+      "source_hash_matches": 2,
+      "verified_bytes": 2301913,
+      "new_visual_review_attempt1": true,
+      "new_done": 0,
+      "new_generations": 0,
+      "new_png": 0,
+      "active_handoffs": 4,
+      "production_ready": false
+    }
+  }
+},
   {"id":"torun-ratusz:DEPTH","scene_id":"torun-ratusz","stage":"DEPTH","status":"TODO","dependencies":["torun-ratusz:BASE"],"expected_outputs":["assets/wallpapers/scenes/torun-ratusz/occlusion_back.png","assets/wallpapers/scenes/torun-ratusz/occlusion_main.png","assets/wallpapers/scenes/torun-ratusz/occlusion_front.png","assets/wallpapers/scenes/torun-ratusz/depth.json"],"artifacts":[],"qa":{},"notes":[],"queue_order":169},
   {"id":"torun-ratusz:TRUNKS","scene_id":"torun-ratusz","stage":"TRUNKS","status":"TODO","dependencies":["torun-ratusz:BASE","torun-ratusz:DEPTH"],"expected_outputs":["assets/wallpapers/scenes/torun-ratusz/trunks_back.png","assets/wallpapers/scenes/torun-ratusz/trunks_front.png","assets/wallpapers/scenes/torun-ratusz/vegetation_anchors.json"],"artifacts":[],"qa":{},"notes":["N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."],"queue_order":170},
   {"id":"torun-ratusz:SPRING","scene_id":"torun-ratusz","stage":"SPRING","status":"TODO","dependencies":["torun-ratusz:BASE","torun-ratusz:DEPTH","torun-ratusz:TRUNKS"],"expected_outputs":["assets/wallpapers/scenes/torun-ratusz/crowns_spring_back.png","assets/wallpapers/scenes/torun-ratusz/crowns_spring_front.png","assets/wallpapers/scenes/torun-ratusz/ground_spring.png","assets/wallpapers/scenes/torun-ratusz/season_spring.json"],"artifacts":[],"qa":{},"notes":["Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.","Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.","Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."],"queue_order":171},
@@ -788,5 +891,6 @@
 "last_tatry_water_footprint": {"run_id":"wallpapers-20261203T1704Z-tatry-water-footprint","task_id":"region-tatry:BASE","scene_id":"region-tatry","source_commit":"0be2de6783328d6d745951fa66ddbba5bcd5dc23","lease_commit":"80338a7f4650cbfdcfe1a3550c4a82383c0b9370","staged_readback_commit":"740a87cceff775c0ad3841c45379d7b2fa176086","report":"docs/wallpapers/audit/2026-12-03/tatry-water-footprint-pilot.json","candidate_id":"region-tatry-20261203T1704Z-water-footprint","quality_gate":"ACCEPT_FOR_REPAIR","decision":"PROVISIONAL_REGISTERED_WATER_FOOTPRINT_EXPORTED","source_hash_matches":3,"staged_binary_readback_matches":2,"water_mask_nonzero":415372,"mask_leak_pixels":0,"production_ready":false,"new_done":0,"new_generations":0,"active_handoffs":4},
 "last_jura_masonry_core": {"run_id":"wallpapers-20261203T1904Z-jura-rock-ownership","task_id":"region-jura:BASE","scene_id":"region-jura","source_commit":"44accc64a37d499050c330313bd0dc2343bb2a56","lease_commit":"458f3fb0c3b75ea1791effee3265e7abd47d83e5","staged_readback_commit":"db3c631d9a263548fd5e3a5e544bfbdf4db1fa1a","report":"docs/wallpapers/audit/2026-12-03/jura-masonry-core-pilot.json","candidate_id":"region-jura-20261203T1904Z-masonry-core","quality_gate":"ACCEPT_FOR_REPAIR","decision":"RECOVERED_EXACT_RGB_AND_PARTIAL_MASONRY_ROLE_CORRECTION","source_master_full_hash_matches":true,"source_layer_hash_matches":3,"staged_binary_readback_matches":3,"moved_pixels":2333,"composite_pixel_differences":0,"overlap_pixels":0,"production_ready":false,"new_done":0,"new_generations":0,"active_handoffs":4},
 "last_mazury_water_reed_donor_pilot": {"run_id":"wallpapers-20261203T1957Z-mazury-water-repair","task_id":"region-mazury:BASE","scene_id":"region-mazury","source_commit":"fa0b05e791123c69957c166477d6463c38f21002","lease_commit":"14ae6c996de08532ffee7dc2bb0c3e533a314c3b","staged_readback_commit":"cdddbf5d0cfb4941995e57f5a7d7b0c26093508e","report":"docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json","candidate_id":"region-mazury-20261203T1957Z-water-reed-donor-pilot","quality_gate":"ACCEPT_FOR_REPAIR","decision":"RECOVERED_EXACT_RGB_AND_PARTIAL_WATER_REED_DONOR_PILOT","source_master_full_hash_matches":true,"source_layer_hash_matches":5,"staged_binary_readback_matches":2,"water_rgb_changed_pixels":146761,"changed_under_opaque_reeds":121367,"changed_outside_opaque_reeds":25394,"alpha_changed_pixels":0,"production_ready":false,"new_done":0,"new_generations":0,"active_handoffs":4},
-"last_roztocze_railing_core": {"run_id":"wallpapers-20261203T2101Z-roztocze-railing-core","task_id":"region-roztocze:BASE","scene_id":"region-roztocze","source_commit":"4e3fd104d4bfda1e5df22851c3011a4f2a03e764","lease_commit":"2a44be4eb64b7472b039cce1b36dbac5d99946ce","report":"docs/wallpapers/audit/2026-12-03/roztocze-railing-ownership-replay.json","decision":"IN_MEMORY_PARTIAL_RAILING_ROLE_TRANSFER_REPLAY_READY","quality_gate":"BLOCKED_INPUT","source_master_full_read":false,"verified_source_sha256_matches":4,"decoded_rgba_layers":4,"transferred_sand":10382,"transferred_water":237,"transferred_total":10619,"changed_full_day_composite_pixels":0,"changed_full_night_composite_pixels":0,"outside_mask_changes":0,"new_overlap_at_transferred_pixels":0,"native_png_exported":false,"production_ready":false,"new_done":0,"new_generations":0,"active_handoffs":4}
+"last_roztocze_railing_core": {"run_id":"wallpapers-20261203T2101Z-roztocze-railing-core","task_id":"region-roztocze:BASE","scene_id":"region-roztocze","source_commit":"4e3fd104d4bfda1e5df22851c3011a4f2a03e764","lease_commit":"2a44be4eb64b7472b039cce1b36dbac5d99946ce","report":"docs/wallpapers/audit/2026-12-03/roztocze-railing-ownership-replay.json","decision":"IN_MEMORY_PARTIAL_RAILING_ROLE_TRANSFER_REPLAY_READY","quality_gate":"BLOCKED_INPUT","source_master_full_read":false,"verified_source_sha256_matches":4,"decoded_rgba_layers":4,"transferred_sand":10382,"transferred_water":237,"transferred_total":10619,"changed_full_day_composite_pixels":0,"changed_full_night_composite_pixels":0,"outside_mask_changes":0,"new_overlap_at_transferred_pixels":0,"native_png_exported":false,"production_ready":false,"new_done":0,"new_generations":0,"active_handoffs":4},
+  "last_torun_two_originals_recovery": {"run_id":"wallpapers-20261203-torun-two-originals-recovery","task_id":"torun-ratusz:BASE","scene_id":"torun-ratusz","source_commit":"f04d288cec165a43c6b12aa495eb5d130da69b3b","report":"docs/wallpapers/audit/2026-12-03/torun-two-originals-recovery.json","decision":"TWO_FULL_SOURCE_READBACKS_AND_VISUAL_DONOR_SELECTION","quality_gate":"BLOCKED_INPUT","preferred_source":"assets/wallpapers/candidates/gamma-pilot-torun-v1/attempt2.jpg","source_hash_matches":2,"verified_bytes":2301913,"new_visual_review_attempt1":true,"new_done":0,"new_generations":0,"new_png":0,"active_handoffs":4,"production_ready":false}
 }
