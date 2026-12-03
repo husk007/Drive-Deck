@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "BLOCKED": 0,
     "TODO": 507,
     "N_A": 0
@@ -97,13 +97,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261203T1456Z-kaszuby-bank-core",
+    "started_at": "2026-12-03T14:56:22Z",
+    "heartbeat_at": "2026-12-03T14:56:22Z",
+    "expires_at": "2026-12-03T15:56:22Z",
+    "previous_status": "REWORK",
+    "task_ids": [
+      "region-kaszuby:BASE"
+    ],
+    "source_commit": "679e99e16b1185939e845d43bcdcae0cb9670536"
+  },
   "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "TODO": 507,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -24114,7 +24125,7 @@
       "id": "region-kaszuby:BASE",
       "scene_id": "region-kaszuby",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-kaszuby:REF"
       ],
@@ -24238,12 +24249,18 @@
       "queue_order": 516,
       "updated_at": "2026-11-24T05:04:31.197Z",
       "attempts": 2,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261203T1456Z-kaszuby-bank-core",
+        "started_at": "2026-12-03T14:56:22Z",
+        "heartbeat_at": "2026-12-03T14:56:22Z",
+        "expires_at": "2026-12-03T15:56:22Z",
+        "previous_status": "REWORK"
+      },
       "failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
@@ -24260,7 +24277,8 @@
         "prior_handoffs": [],
         "best_version": null,
         "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "progress_evidence_required": true,
+        "active_method": "Bounded transfer of verified green peninsula core pixels from water to terrain_far; preserve exact visible composite"
       }
     },
     {
