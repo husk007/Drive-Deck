@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261203T1704Z-tatry-water-footprint",
+  "task_id": "region-tatry:BASE",
+  "scene_id": "region-tatry",
+  "source_commit": "0be2de6783328d6d745951fa66ddbba5bcd5dc23",
+  "lease_commit": "80338a7f4650cbfdcfe1a3550c4a82383c0b9370",
+  "staged_readback_commit": "740a87cceff775c0ad3841c45379d7b2fa176086",
+  "report": "docs/wallpapers/audit/2026-12-03/tatry-water-footprint-pilot.json",
+  "candidate_id": "region-tatry-20261203T1704Z-water-footprint",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PROVISIONAL_REGISTERED_WATER_FOOTPRINT_EXPORTED",
+  "source_hash_matches": 3,
+  "staged_binary_readback_matches": 2,
+  "water_mask_nonzero": 415372,
+  "mask_leak_pixels": 0,
+  "production_ready": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "active_handoffs": 4,
+  "source_files": [
+    {
+      "path": "assets/wallpapers/candidates/region-tatry-v1/terrain_far.png",
+      "sha256": "aff170c5c194911fb2f0e8c73f341ecc61462f805d0fd6d1ce21670c7712595e",
+      "bytes": 1562417,
+      "git_blob_sha": "d8a6ac3a32bdae7ad906fe8753417626aadef9c2",
+      "mode": "RGBA",
+      "width": 1672,
+      "height": 941,
+      "full_readback_crc_zlib_sha256": "PASS"
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-tatry-v1/water.png",
+      "sha256": "aaf0689e4ff36642a6f521ad4bc137ba8f2d9bba1bcdae4271ed388ea8e315e3",
+      "bytes": 809379,
+      "git_blob_sha": "4bf03748e75042d210a976a05b20f31f7269fc9c",
+      "mode": "RGBA",
+      "width": 1672,
+      "height": 941,
+      "full_readback_crc_zlib_sha256": "PASS"
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-tatry-v1/terrain_near.png",
+      "sha256": "bf623d1325d71336c961ed1414c007026a3844d7bb4bb6f4f21500fd2f4e5b14",
+      "bytes": 649784,
+      "git_blob_sha": "ab5e5700203ff99f5414662f81135f388f199d42",
+      "mode": "RGBA",
+      "width": 1672,
+      "height": 941,
+      "full_readback_crc_zlib_sha256": "PASS"
+    }
+  ],
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:Morskie_Oko,_widok_na_Mi%C4%99guszowieckie_Szczyty.jpg",
+    "author": "Aneta Pawska",
+    "license": "CC BY-SA 3.0 PL",
+    "date": "2013-05-20",
+    "actual_preview_viewed": true,
+    "additional_visual_reference": "https://www.przedszkolenr1tuchola.pl/wp-content/uploads/2020/03/Morskie-Oko.jpg",
+    "additional_reference_use": "visual only; no source photo pixels copied",
+    "comparison": "Existing registered composite shows recognizable jagged alpine massif, isolated pointed Mnich on right, conifer-covered slopes, lake, and foreground granite. Reference shows greater difference in peak heights, curved right shore and partly submerged rocks/vegetation. Current straight shore and central massif need artistic correction; retain source rather than regenerate simply for secondary variations."
+  },
+  "method": "Decoded complete registered RGBA PNGs with CRC, zlib Adler-32 and SHA-256 validation against existing manifest. On the 1672x941 native canvas derived visible mask alpha = round(water_alpha * (255 - terrain_near_alpha)/255); white RGB only for nonzero coverage. Water layer is already disjoint from both terrain layers. Original pixels unchanged. Mask encoded losslessly and decoded again, exact RGBA match. Real preview nearest-sampled from three original layers composited over fixed light blue; right panel shows cyan overlay of calculated visible water. Observed the actual comparison before publishing. Not a DEPTH or SURFACE production output; no generated art or fictitious terrain.",
+  "metrics": {
+    "water_source_nonzero": 415372,
+    "visible_mask_nonzero": 415372,
+    "visible_mask_partial_alpha": 0,
+    "fully_occluded_source_water": 0,
+    "water_far_overlap": 0,
+    "water_near_overlap": 0,
+    "water_alpha_sum": 105919860,
+    "mask_alpha_sum": 105919860,
+    "mask_bbox_inclusive": [
+      0,
+      547,
+      1671,
+      851
+    ],
+    "mask_outside_water_or_on_opaque_near": 0,
+    "transparent_below_y600": 0
+  },
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_mask.png",
+      "sha256": "71269921684de0ad634fa29c633686a107244767d41cf9d8a1781e15bb16905a",
+      "bytes": 42161,
+      "git_blob_sha": "f2cd28c84bec18b8fc02c1d6018f86cbe6ae6d90",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "role": "candidate_visible_water_mask",
+      "media_type": "image/png",
+      "candidate": true,
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_mask.png"
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_footprint_preview.png",
+      "sha256": "dc98b7aead49fd1fcff2ccbcf0ae48c2df7ddf3810c1714647713483000e8a49",
+      "bytes": 786198,
+      "git_blob_sha": "70e84b731bc4e6aa0409526a58019a6b7a2c64c7",
+      "width": 836,
+      "height": 235,
+      "mode": "RGBA",
+      "role": "diagnostic_actual_composite_and_mask_overlay",
+      "media_type": "image/png",
+      "candidate": true,
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_footprint_preview.png"
+    }
+  ],
+  "staged_readback": [
+    {
+      "path": "assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_mask.png",
+      "bytes": 42161,
+      "sha256": "71269921684de0ad634fa29c633686a107244767d41cf9d8a1781e15bb16905a",
+      "git_blob_sha": "f2cd28c84bec18b8fc02c1d6018f86cbe6ae6d90"
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_footprint_preview.png",
+      "bytes": 786198,
+      "sha256": "dc98b7aead49fd1fcff2ccbcf0ae48c2df7ddf3810c1714647713483000e8a49",
+      "git_blob_sha": "70e84b731bc4e6aa0409526a58019a6b7a2c64c7"
+    }
+  ],
+  "limitations": [
+    "Full original RGB master source_master.png (expected 3293863 bytes) fetch failed with RPC; only actual registered layers and stored preview fully available.",
+    "Exact mask is a provisional copy of current water ownership, not a proof of semantic correctness of shore; some geometry and chroma edges remain, no artistic correction.",
+    "Native Python transport to GitHub unavailable (DNS); PNG encoding, full decode, CRC and SHA-256 done in JavaScript. audit_assets.py and optimize_png_idat.py not run. Preview is a downsampled diagnostic, not final PREVIEW contract.",
+    "No new handoff, no runtime changes, no final BASE/SURFACE/QA accepted."
+  ],
+  "next_action": "Preserve the original v1 registered layers and this exact reversible water-footprint candidate. Do not repeat alpha extraction on unchanged water. Obtain full source RGB or a new registered isolated art donor; correct the central massif silhouette, curved right shoreline and near-rock/shrub geometry against one coherent documented view; retain the recognizable Mnich and the existing useful rock/water texture. Recompute the footprint on corrected geometry, inspect actual full-resolution material/vegetation and weather composites, verify the production masks and Python audit/optimization plus full SHA-256 readback. No freeze or SURFACE/BASE DONE before dependencies and all outputs. If the full original remains unavailable, hold art work until source or genuinely new registered donor is available."
+}

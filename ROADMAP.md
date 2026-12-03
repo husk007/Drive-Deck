@@ -1,4 +1,9 @@
 
+## 2026-12-03 — Tatry: robocza maska widocznej wody
+
+Odczytano i zweryfikowano pełne trzy warstwy RGBA 1672×941 (SHA-256, CRC, dekodowanie). Wyeksportowano odwracalną maskę 415 372 pikseli istniejącej tafli, 0 pikseli nakładania na ląd lub poza wodą. Obejrzano faktyczny kompozyt przed/po nałożeniu maski. Maska nie koryguje jeszcze prostej linii brzegu, geometrii masywu i roślinności; pełny RGB nadal niedostępny (RPC). Zachować v1 jako materiał do naprawy, nie zmieniać runtime i nie powtarzać ekstrakcji bez zmiany geometrii. REWORK / ACCEPT_FOR_REPAIR; 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 handoffy. Brak nowej generacji, audytu/optimize Python i końcowego QA. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/tatry-water-footprint-pilot.json).
+
+
 ## 2026-12-03 — Kaszuby: częściowa naprawa przypisania brzegu do warstw
 
 Przeniesiono 115 połączonych pikseli zielonego cypla z water do terrain_far, bez zmiany widocznego RGBA, alfy kompozytu lub nakładania. Trzy warstwy źródłowe i trzy nowe PNG przeszły pełne porównanie SHA-256 w konektorze; obejrzano rzeczywisty wycinek przed/po. ACCEPT_FOR_REPAIR / REWORK; geometria kadru, pozostałe schodki linii brzegowej i roślinność sezonowa nadal otwarte. Brak optymalizacji/audytu Python, brak nowego DONE, 4/4 aktywne handoffy bez zmian. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json).

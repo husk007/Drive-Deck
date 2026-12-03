@@ -97,24 +97,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261203T1704Z-tatry-water-footprint",
-    "started_at": "2026-12-03T17:04:00Z",
-    "heartbeat_at": "2026-12-03T17:04:00Z",
-    "expires_at": "2026-12-03T18:04:00Z",
-    "previous_status": "REWORK",
-    "task_ids": [
-      "region-tatry:BASE"
-    ],
-    "source_commit": "0be2de6783328d6d745951fa66ddbba5bcd5dc23"
-  },
+  "active_run": null,
   "updated_on": "2026-12-03T17:04:00Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
     "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -21357,7 +21347,7 @@
       "id": "region-tatry:BASE",
       "scene_id": "region-tatry",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-tatry:REF"
       ],
@@ -21478,6 +21468,26 @@
           "at": "2026-11-26T01:02:00Z",
           "report_path": "docs/wallpapers/audit/2026-11-26/p0-regional-disposition-reconciliation.json",
           "evidence": "docs/wallpapers/audit/2026-11-24/p0-regional-independent-review.md"
+        },
+        "latest_water_footprint": {
+          "run_id": "wallpapers-20261203T1704Z-tatry-water-footprint",
+          "task_id": "region-tatry:BASE",
+          "scene_id": "region-tatry",
+          "source_commit": "0be2de6783328d6d745951fa66ddbba5bcd5dc23",
+          "lease_commit": "80338a7f4650cbfdcfe1a3550c4a82383c0b9370",
+          "staged_readback_commit": "740a87cceff775c0ad3841c45379d7b2fa176086",
+          "report": "docs/wallpapers/audit/2026-12-03/tatry-water-footprint-pilot.json",
+          "candidate_id": "region-tatry-20261203T1704Z-water-footprint",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PROVISIONAL_REGISTERED_WATER_FOOTPRINT_EXPORTED",
+          "source_hash_matches": 3,
+          "staged_binary_readback_matches": 2,
+          "water_mask_nonzero": 415372,
+          "mask_leak_pixels": 0,
+          "production_ready": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "active_handoffs": 4
         }
       },
       "notes": [
@@ -21485,18 +21495,13 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Pierwszy kandydat BASE, z podglądami na dwóch tłach nieba.",
-        "2026-11-26T01:02:00Z: Manifest REVIEW -> REWORK, no pixel changes. Correct central massif skyline, curved right shore and rocky near shoreline using selected photo; corrected native master, complete binary persistence and actual composite required. Do not repeat v1 review or add artificial lamps. docs/wallpapers/audit/2026-11-26/p0-regional-disposition-reconciliation.json"
+        "2026-11-26T01:02:00Z: Manifest REVIEW -> REWORK, no pixel changes. Correct central massif skyline, curved right shore and rocky near shoreline using selected photo; corrected native master, complete binary persistence and actual composite required. Do not repeat v1 review or add artificial lamps. docs/wallpapers/audit/2026-11-26/p0-regional-disposition-reconciliation.json",
+        "2026-12-03: 3/3 native registered layers fully decoded and SHA-256 matched; exported provisional exact 415372-pixel visible water footprint, zero leakage or terrain overlap; real comparison viewed, source geometry still needs art repair, original RGB fetch RPC. No BASE/SURFACE DONE. docs/wallpapers/audit/2026-12-03/tatry-water-footprint-pilot.json"
       ],
       "queue_order": 444,
       "updated_at": "2026-12-03T17:04:00Z",
-      "attempts": 3,
-      "lease": {
-        "run_id": "wallpapers-20261203T1704Z-tatry-water-footprint",
-        "started_at": "2026-12-03T17:04:00Z",
-        "heartbeat_at": "2026-12-03T17:04:00Z",
-        "expires_at": "2026-12-03T18:04:00Z",
-        "previous_status": "REWORK"
-      },
+      "attempts": 4,
+      "lease": null,
       "metadata_revision_history": [
         {
           "at": "2026-11-26T01:02:00Z",
@@ -21519,25 +21524,51 @@
       "last_failed_condition_checked_at": "2026-11-26T01:02:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "TATRY_MASSIF_SHORE_CAMERA",
         "original_resume_condition": "Correct central massif skyline, curved right shore and rocky near shoreline using selected photo; corrected native master, complete binary persistence and actual composite required. Do not repeat v1 review or add artificial lamps.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "Preserve the original v1 registered layers and this exact reversible water-footprint candidate. Do not repeat alpha extraction on unchanged water. Obtain full source RGB or a new registered isolated art donor; correct the central massif silhouette, curved right shoreline and near-rock/shrub geometry against one coherent documented view; retain the recognizable Mnich and the existing useful rock/water texture. Recompute the footprint on corrected geometry, inspect actual full-resolution material/vegetation and weather composites, verify the production masks and Python audit/optimization plus full SHA-256 readback. No freeze or SURFACE/BASE DONE before dependencies and all outputs. If the full original remains unavailable, hold art work until source or genuinely new registered donor is available.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-tatry-v1/base_manifest.json",
           "assets/wallpapers/candidates/region-tatry-v1/preview_layers.jpg",
           "assets/wallpapers/candidates/region-tatry-v1/source_master.png",
           "assets/wallpapers/candidates/region-tatry-v1/terrain_far.png",
           "assets/wallpapers/candidates/region-tatry-v1/terrain_near.png",
-          "assets/wallpapers/candidates/region-tatry-v1/water.png"
+          "assets/wallpapers/candidates/region-tatry-v1/water.png",
+          "assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_mask.png",
+          "assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_footprint_preview.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "region_tatry_base_v1",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "active_run": "wallpapers-20261203T1704Z-tatry-water-footprint"
+        "last_result": {
+          "run_id": "wallpapers-20261203T1704Z-tatry-water-footprint",
+          "task_id": "region-tatry:BASE",
+          "scene_id": "region-tatry",
+          "source_commit": "0be2de6783328d6d745951fa66ddbba5bcd5dc23",
+          "lease_commit": "80338a7f4650cbfdcfe1a3550c4a82383c0b9370",
+          "staged_readback_commit": "740a87cceff775c0ad3841c45379d7b2fa176086",
+          "report": "docs/wallpapers/audit/2026-12-03/tatry-water-footprint-pilot.json",
+          "candidate_id": "region-tatry-20261203T1704Z-water-footprint",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PROVISIONAL_REGISTERED_WATER_FOOTPRINT_EXPORTED",
+          "source_hash_matches": 3,
+          "staged_binary_readback_matches": 2,
+          "water_mask_nonzero": 415372,
+          "mask_leak_pixels": 0,
+          "production_ready": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "active_handoffs": 4,
+          "artifacts": [
+            "assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_mask.png",
+            "assets/wallpapers/candidates/region-tatry-v1-water-footprint-20261203/water_footprint_preview.png"
+          ]
+        },
+        "latest_candidate": "region-tatry-20261203T1704Z-water-footprint"
       }
     },
     {
@@ -27469,7 +27500,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "2026-12-03: two independent RGB edge candidates (Krakow 599, Gdansk 178), no alpha change, full staging readback. 62 DONE / 40 REWORK / 507 TODO / 1 REVIEW. docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json",
+  "last_run_note": "Tatry source-guided water footprint candidate; no new DONE; original RGB transport and artistic geometry remain open.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -31229,6 +31260,26 @@
     "union_alpha_differences": 0,
     "source_hash_matches": 3,
     "staged_binary_readback_matches": 3,
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "active_handoffs": 4
+  },
+  "last_tatry_water_footprint": {
+    "run_id": "wallpapers-20261203T1704Z-tatry-water-footprint",
+    "task_id": "region-tatry:BASE",
+    "scene_id": "region-tatry",
+    "source_commit": "0be2de6783328d6d745951fa66ddbba5bcd5dc23",
+    "lease_commit": "80338a7f4650cbfdcfe1a3550c4a82383c0b9370",
+    "staged_readback_commit": "740a87cceff775c0ad3841c45379d7b2fa176086",
+    "report": "docs/wallpapers/audit/2026-12-03/tatry-water-footprint-pilot.json",
+    "candidate_id": "region-tatry-20261203T1704Z-water-footprint",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PROVISIONAL_REGISTERED_WATER_FOOTPRINT_EXPORTED",
+    "source_hash_matches": 3,
+    "staged_binary_readback_matches": 2,
+    "water_mask_nonzero": 415372,
+    "mask_leak_pixels": 0,
     "production_ready": false,
     "new_done": 0,
     "new_generations": 0,
