@@ -889,3 +889,8 @@ Spodek: rzeczywisty świetlik centralny jest małą wystającą kopułą; poprze
 ## 2026-12-03 — Gdynia: odzyskanie roli wody; Szczecin: weryfikacja fontanny
 
 Gdynia: rzeczywiste 3/3 pełne SHA-256, CRC/Adler i dekodowanie RGBA8. Istniejąca warstwa near jest wyłącznie widoczną wodą portu (190 026 pikseli); bezstratnie zarejestrowano ją jako osobny kandydat `water.png`, 0 nakładających się pikseli, 0 luk dolnego planu, identyczne pełne złożenie przed/po w pamięci. Olinowanie i kamera nadal wymagają korekty. Szczecin: rzeczywiste zdjęcia potwierdzają fontannę z bocznymi figurami i niezgodność obecnej niszy, basenu oraz kolumn; alternatywny kadr uliczny bez Odry nie oznacza braku wody. Obie sceny REWORK/ACCEPT_FOR_REPAIR. Bez końcowego audytu, nowego rysunku, generacji, DONE lub zmian runtime. 4/4 handoff, brak PR. Raport: docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json.
+
+
+## 2026-12-03 — Szczecin: miejscowa naprawa kolumnad
+
+Odzyskano pełny źródłowy PNG RGBA 1672×941 (SHA-256 zgodny z manifestem, CRC/Adler i pełne dekodowanie). Miejscowa korekta RGB w otworach dwóch pawilonów: 733 zmienione piksele, silne różowe/fioletowe zafarby 310 → 0 w zdefiniowanych domenach, alfa i piksele poza domeną bez zmian. Zachowano oryginał, odwracalną poprawkę i rzeczywiste kadry przed/po na jasnym i ciemnym tle. Pozostałe niebieskawe krawędzie oraz geometria fontanny, basenu i latarni wymagają nowego wejścia. ACCEPT_FOR_REPAIR; brak nowego BASE DONE, pełnego QA, generacji lub zmiany runtime. Cztery handoffy bez zmian. Raport: docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json.

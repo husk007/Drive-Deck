@@ -97,23 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpapers-20261203T1100Z-szczecin-apertures",
-    "run_id": "wallpapers-20261203T1100Z-szczecin-apertures",
-    "task_ids": [
-      "szczecin-waly-chrobrego:BASE"
-    ],
-    "started_at": "2026-12-03T11:00:00Z",
-    "expires_at": "2026-12-03T11:40:00Z",
-    "source_commit": "f2ff9eb6689088c74a689336b5158389d3ae4b48"
-  },
-  "updated_on": "2026-12-03T09:57:29Z",
+  "active_run": null,
+  "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -11133,7 +11123,7 @@
       "id": "szczecin-waly-chrobrego:BASE",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "szczecin-waly-chrobrego:REF"
       ],
@@ -11233,30 +11223,22 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
         "2026-11-24T07:10:00Z: Grafika z poziomu placu u podnoza schodow zamiast szerokiego widoku znad Odry. Brakuje rzeki; fasada i tarasy maja inne proporcje. Wymagana korekta kadru wraz z oddzielna powierzchnia wody, bez statku jako stalego elementu. Native diagnostic compositions and exact reference viewed. Report docs/wallpapers/audit/2026-11-24/p0-remaining-urban-review.md.",
-        "2026-12-03: Actual archived day preview and fresh street/fountain and terrace photographs reviewed. River omission is not inherently fatal for a coherent street-level alternative, but real basin, two side figures and foreground column geometry must be restored. No final water waiver. docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json"
+        "2026-12-03: Actual archived day preview and fresh street/fountain and terrace photographs reviewed. River omission is not inherently fatal for a coherent street-level alternative, but real basin, two side figures and foreground column geometry must be restored. No final water waiver. docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json",
+        "2026-12-03: source-registered pavilion RGB matte pilot reduced strong magenta pixels 310 -> 0 in two bounded domains, 733 changed RGB pixels, no alpha or outside-domain changes. New candidate and reversible patch; day/night aperture crops reviewed. Remaining cyan and geometry/water defects; ACCEPT_FOR_REPAIR, no BASE DONE. docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json"
       ],
       "queue_order": 144,
-      "updated_at": "2026-11-24T07:10:00Z",
-      "lease": {
-        "id": "wallpapers-20261203T1100Z-szczecin-apertures",
-        "run_id": "wallpapers-20261203T1100Z-szczecin-apertures",
-        "task_ids": [
-          "szczecin-waly-chrobrego:BASE"
-        ],
-        "started_at": "2026-12-03T11:00:00Z",
-        "expires_at": "2026-12-03T11:40:00Z",
-        "source_commit": "f2ff9eb6689088c74a689336b5158389d3ae4b48"
-      },
+      "updated_at": "2026-12-03T11:04:00Z",
+      "lease": null,
       "failure_key": "SZCZECIN_RIVER_VIEW_AND_WATER_MISSING",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "SZCZECIN_RIVER_VIEW_AND_WATER_MISSING",
         "original_resume_condition": "Grafika z poziomu placu u podnoza schodow zamiast szerokiego widoku znad Odry. Brakuje rzeki; fasada i tarasy maja inne proporcje. Wymagana korekta kadru wraz z oddzielna powierzchnia wody, bez statku jako stalego elementu.",
-        "next_action": "Preserve recognizable stone facade, tower and side pavilions from field-batch; use documented street/fountain viewpoint only if geometry is coherent. Correct the invented central shell/sea-creature motif to real arched niche with two side statues, cartouche and basin; move lighthouse columns to the correct foreground relationship and restore stair/terrace proportions. If using river-facing pinned view, retain separate river water; if street-level, still separate fountain basin/water. No mirror, no dry water waiver, no camera freeze until actual localized art repair and composition.",
+        "next_action": "Keep the repaired architecture plus the original registered terrain and reversible patch; do not repeat broad chroma-only passes. The day/night aperture crops have much less magenta, but residual cyan/blue strips and opaque edge ownership require an aperture-specific matte/art correction after geometry verification. Correct real fountain niche, figures, basin and foreground lighthouse-column relationships using a documented coherent view; do not freeze camera, waive water or promote BASE. Full native compositing, audit_assets.py, optimized PNG and full production readback remain required.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego/base_manifest.json",
@@ -11265,16 +11247,20 @@
           "assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego/terrain_far.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
+        "best_version": "szczecin-20261203T1100Z-field-v1-apertures",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json",
-          "decision": "REFERENCE_REVIEW_ONLY",
-          "next_action": "Preserve recognizable stone facade, tower and side pavilions from field-batch; use documented street/fountain viewpoint only if geometry is coherent. Correct the invented central shell/sea-creature motif to real arched niche with two side statues, cartouche and basin; move lighthouse columns to the correct foreground relationship and restore stair/terrace proportions. If using river-facing pinned view, retain separate river water; if street-level, still separate fountain basin/water. No mirror, no dry water waiver, no camera freeze until actual localized art repair and composition."
-        },
-        "active_action": "Source-pinned aperture chroma pilot on field-batch architecture only. Inspect visible pavilion openings, measure actual alpha/RGB, repair only clearly sky-colored pixels if geometry and before/after agree. Preserve all architecture/ground and candidate status; no BASE promotion."
+          "report": "docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json",
+          "candidate_id": "szczecin-20261203T1100Z-field-v1-apertures",
+          "changed_pixels": 733,
+          "strong_chroma_before": 310,
+          "strong_chroma_after": 0,
+          "alpha_changes": 0,
+          "source_sha256": "f75f98aeee73ea019b7da105c4667cd3fbaecc229ca8191a1604735314a7a6f0",
+          "output_sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8"
+        }
       }
     },
     {
@@ -31082,6 +31068,12 @@
     "run_id": "wallpapers-20261203T0957Z-gdynia-water-role",
     "report": "docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json",
     "decision": "CANDIDATE_WATER_ROLE_RECOVERED",
+    "new_done": 0
+  },
+  "last_szczecin_aperture_matte": {
+    "run_id": "wallpapers-20261203T1100Z-szczecin-apertures",
+    "report": "docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json",
+    "decision": "PARTIAL_REGISTERED_APERTURE_RGB_REPAIR",
     "new_done": 0
   }
 }

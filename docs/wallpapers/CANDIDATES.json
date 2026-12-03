@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-03T09:57:29Z",
+  "updated_on": "2026-12-03",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -5363,6 +5363,47 @@
         "status": "PARTIAL",
         "report": "docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json"
       }
+    },
+    {
+      "id": "szczecin-20261203T1100Z-field-v1-apertures",
+      "task_id": "szczecin-waly-chrobrego:BASE",
+      "scene_id": "szczecin-waly-chrobrego",
+      "kind": "field_v1_rgb_aperture_repair",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "local_only": false,
+      "repo_path": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/architecture.png",
+      "source_commit": "f2ff9eb6689088c74a689336b5158389d3ae4b48",
+      "source_sha256": "f75f98aeee73ea019b7da105c4667cd3fbaecc229ca8191a1604735314a7a6f0",
+      "sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8",
+      "bytes": 2701605,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "report": "docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json",
+      "notes": "Reduced strong pink/purple vertical strips; no visible column geometry change in crop. Residual blue/cyan strips and possible opaque matte ownership remain; partial repair only.",
+      "next_action": "Keep the repaired architecture plus the original registered terrain and reversible patch; do not repeat broad chroma-only passes. The day/night aperture crops have much less magenta, but residual cyan/blue strips and opaque edge ownership require an aperture-specific matte/art correction after geometry verification. Correct real fountain niche, figures, basin and foreground lighthouse-column relationships using a documented coherent view; do not freeze camera, waive water or promote BASE. Full native compositing, audit_assets.py, optimized PNG and full production readback remain required.",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/architecture.png",
+          "blob": "a8f1f47f563e8e0ded84cc9a8a4a2af326c0111d",
+          "bytes": 2701605,
+          "sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8"
+        },
+        {
+          "path": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/comparison.png",
+          "blob": "57824fa8ac72ec5d05b69656a6e4600c05929bfe",
+          "bytes": 518854,
+          "sha256": "39ee64378c3c24c71347e1cbee7adf46ca87c833f2a9fcaf7b3d899afd402fc3"
+        },
+        {
+          "path": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/patch.json",
+          "blob": "bf39c0ada01478c64e4f73c8ee838cdd4d0fdfe1",
+          "bytes": 15584,
+          "sha256": "e51b03169ce535b0ab23f9cbdc1552e630b57d4be0e324ce85690de4761b7281"
+        }
+      ]
     }
   ],
   "last_reference_batch": {
@@ -14378,5 +14419,10 @@
     },
     "decision": "CANDIDATE_WATER_ROLE_RECOVERED",
     "production_ready": false
+  },
+  "last_szczecin_aperture_matte": {
+    "run_id": "wallpapers-20261203T1100Z-szczecin-apertures",
+    "report": "docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json",
+    "candidate_id": "szczecin-20261203T1100Z-field-v1-apertures"
   }
 }
