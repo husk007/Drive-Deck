@@ -97,18 +97,8 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261203T1904Z-jura-rock-ownership",
-    "started_at": "2026-12-03T19:04:26Z",
-    "heartbeat_at": "2026-12-03T19:04:26Z",
-    "expires_at": "2026-12-03T20:04:26Z",
-    "previous_status": "REWORK",
-    "task_ids": [
-      "region-jura:BASE"
-    ],
-    "source_commit": "44accc64a37d499050c330313bd0dc2343bb2a56"
-  },
-  "updated_on": "2026-12-03T19:04:26Z",
+  "active_run": null,
+  "updated_on": "2026-12-03",
   "status_counts": {
     "DONE": 62,
     "REWORK": 40,
@@ -24726,7 +24716,7 @@
       "id": "region-jura:BASE",
       "scene_id": "region-jura",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-jura:REF"
       ],
@@ -24811,6 +24801,42 @@
           "mode": "RGBA",
           "candidate": true,
           "observed_at": "2026-11-24T04:53:48Z"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-jura-v1-masonry-core-20261203/architecture.png",
+          "sha256": "a617ac29c1f5cd8d756c8329632d8b1c4b750696d3515bbc97b9d62f77aa5035",
+          "bytes": 1258441,
+          "git_blob_sha": "67147087ba13b3b46ffe4d4bf801e3a8b23ebf1a",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "media_type": "image/png",
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db3c631d9a263548fd5e3a5e544bfbdf4db1fa1a/assets/wallpapers/candidates/region-jura-v1-masonry-core-20261203/architecture.png"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-jura-v1-masonry-core-20261203/terrain_far.png",
+          "sha256": "9bcb1ce313c07ea1edf45aea89b44a5fa867bf9adef0921e5687024d0418eff6",
+          "bytes": 1228562,
+          "git_blob_sha": "c8b569d7b9b7566aef7d73d2038db149476504ce",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "media_type": "image/png",
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db3c631d9a263548fd5e3a5e544bfbdf4db1fa1a/assets/wallpapers/candidates/region-jura-v1-masonry-core-20261203/terrain_far.png"
+        },
+        {
+          "path": "assets/wallpapers/candidates/region-jura-v1-masonry-core-20261203/masonry_comparison.png",
+          "sha256": "b44806b006320e8b76410d6f2272ab35ffabcbe93bdf1f15f6a14ba5dffa1770",
+          "bytes": 120415,
+          "git_blob_sha": "37df586e9c759ec2397087d46142b5a858dc7f60",
+          "width": 640,
+          "height": 235,
+          "mode": "RGB",
+          "media_type": "image/png",
+          "candidate": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db3c631d9a263548fd5e3a5e544bfbdf4db1fa1a/assets/wallpapers/candidates/region-jura-v1-masonry-core-20261203/masonry_comparison.png"
         }
       ],
       "qa": {
@@ -24845,40 +24871,46 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru.",
-        "2026-11-24T05:04:31.197Z: Zblizenie ruin zamiast szerokiej panoramy; fragmenty ostancow w architekturze i wielokatne granice muru/skaly. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md"
+        "2026-11-24T05:04:31.197Z: Zblizenie ruin zamiast szerokiej panoramy; fragmenty ostancow w architekturze i wielokatne granice muru/skaly. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md",
+        "2026-12-03: exact original RGB recovered; conservative masonry-role repair, 2333 px, zero composite differences; docs/wallpapers/audit/2026-12-03/jura-masonry-core-pilot.json"
       ],
       "queue_order": 528,
       "updated_at": "2026-12-03T19:04:26Z",
       "attempts": 3,
-      "lease": {
-        "run_id": "wallpapers-20261203T1904Z-jura-rock-ownership",
-        "started_at": "2026-12-03T19:04:26Z",
-        "heartbeat_at": "2026-12-03T19:04:26Z",
-        "expires_at": "2026-12-03T20:04:26Z",
-        "previous_status": "REWORK"
-      },
+      "lease": null,
       "failure_key": "JURA_CASTLE_FRAME_AND_ROCK_OWNERSHIP",
-      "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
+      "resume_condition": "Keep the exact recovered original RGB and the provisional repaired role pair plus original terrain_near. The transferred opaque masonry core is only a conservative subset, not the physical wall/limestone boundary. Trace the remaining actual masonry/rock boundary from the recovered source after correcting the tower crown, adjacent facade/arch topology and tight top clearance against one documented real camera. Preserve limestone texture and the meadow path; identify vegetation and ground continuity. Re-register on geometry change, inspect actual full composites, optimize and run native Python audit plus full main readback. Do not repeat this unchanged core patch. No geometry freeze or BASE DONE.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "JURA_CASTLE_FRAME_AND_ROCK_OWNERSHIP",
         "original_resume_condition": "Master zgodny z szerokim kadrem, fizyczna granica mur/skala, lokalna okluzja i kompozyt.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "Keep the exact recovered original RGB and the provisional repaired role pair plus original terrain_near. The transferred opaque masonry core is only a conservative subset, not the physical wall/limestone boundary. Trace the remaining actual masonry/rock boundary from the recovered source after correcting the tower crown, adjacent facade/arch topology and tight top clearance against one documented real camera. Preserve limestone texture and the meadow path; identify vegetation and ground continuity. Re-register on geometry change, inspect actual full composites, optimize and run native Python audit plus full main readback. Do not repeat this unchanged core patch. No geometry freeze or BASE DONE.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-jura-v1/architecture.png",
           "assets/wallpapers/candidates/region-jura-v1/base_manifest.json",
           "assets/wallpapers/candidates/region-jura-v1/preview_layers.jpg",
           "assets/wallpapers/candidates/region-jura-v1/source_master.png",
           "assets/wallpapers/candidates/region-jura-v1/terrain_far.png",
-          "assets/wallpapers/candidates/region-jura-v1/terrain_near.png"
+          "assets/wallpapers/candidates/region-jura-v1/terrain_near.png",
+          "assets/wallpapers/candidates/region-jura-v1-masonry-core-20261203/architecture.png",
+          "assets/wallpapers/candidates/region-jura-v1-masonry-core-20261203/terrain_far.png",
+          "assets/wallpapers/candidates/region-jura-v1-masonry-core-20261203/masonry_comparison.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "best_version": "region-jura-20261203T1904Z-masonry-core",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "last_result": {
+          "run_id": "wallpapers-20261203T1904Z-jura-rock-ownership",
+          "report": "docs/wallpapers/audit/2026-12-03/jura-masonry-core-pilot.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "before": "v1 source and polygonal ownership",
+          "after": "2333 opaque masonry pixels moved from terrain_far into architecture, zero composite differences; RGB original recovered and hash verified",
+          "production_ready": false
+        }
       }
     },
     {
@@ -31296,6 +31328,28 @@
     "staged_binary_readback_matches": 2,
     "water_mask_nonzero": 415372,
     "mask_leak_pixels": 0,
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "active_handoffs": 4
+  },
+  "last_jura_masonry_core": {
+    "run_id": "wallpapers-20261203T1904Z-jura-rock-ownership",
+    "task_id": "region-jura:BASE",
+    "scene_id": "region-jura",
+    "source_commit": "44accc64a37d499050c330313bd0dc2343bb2a56",
+    "lease_commit": "458f3fb0c3b75ea1791effee3265e7abd47d83e5",
+    "staged_readback_commit": "db3c631d9a263548fd5e3a5e544bfbdf4db1fa1a",
+    "report": "docs/wallpapers/audit/2026-12-03/jura-masonry-core-pilot.json",
+    "candidate_id": "region-jura-20261203T1904Z-masonry-core",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "RECOVERED_EXACT_RGB_AND_PARTIAL_MASONRY_ROLE_CORRECTION",
+    "source_master_full_hash_matches": true,
+    "source_layer_hash_matches": 3,
+    "staged_binary_readback_matches": 3,
+    "moved_pixels": 2333,
+    "composite_pixel_differences": 0,
+    "overlap_pixels": 0,
     "production_ready": false,
     "new_done": 0,
     "new_generations": 0,

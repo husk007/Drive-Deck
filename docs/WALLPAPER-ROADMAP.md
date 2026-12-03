@@ -1,4 +1,9 @@
 
+## 2026-12-03 — Jura: odzyskany oryginal i czesciowa korekta roli muru
+
+Odzyskano pelny RGB 1672 x 941 (3 068 983 B, SHA-256 zgodny z v1), obejrzano rzeczywisty master i fotografie niskich kadrow Ogrodzienca. Trzy warstwy zrodlowe zweryfikowano SHA-256, CRC, Adler i dekodowaniem. Przeniesiono 2333 nieprzesloniete piksele murowanego fragmentu z terrain_far do architecture, bez zmian widocznego kompozytu, bez nakladania warstw i bez zmian alfy poza wyznaczonym obszarem. Obejrzano wycinek przed/po; trzy nowe PNG przeszly pelny odczyt z rewizji etapowej. ACCEPT_FOR_REPAIR / REWORK; to czesciowa korekta, pozostaje geometria wiezy i sasiednich murow, rzeczywiste granice skala/mur, sezonowa zielen, natywny audit i optymalizacja. Nie zmieniano runtime ani HANDOFF (4/4). 62/610 DONE, 0/49 BASE, 0/49 QA, 0 nowych generacji. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/jura-masonry-core-pilot.json).
+
+
 ## 2026-12-03 — Tatry: robocza maska widocznej wody
 
 Odczytano i zweryfikowano pełne trzy warstwy RGBA 1672×941 (SHA-256, CRC, dekodowanie). Wyeksportowano odwracalną maskę 415 372 pikseli istniejącej tafli, 0 pikseli nakładania na ląd lub poza wodą. Obejrzano faktyczny kompozyt przed/po nałożeniu maski. Maska nie koryguje jeszcze prostej linii brzegu, geometrii masywu i roślinności; pełny RGB nadal niedostępny (RPC). Zachować v1 jako materiał do naprawy, nie zmieniać runtime i nie powtarzać ekstrakcji bez zmiany geometrii. REWORK / ACCEPT_FOR_REPAIR; 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 handoffy. Brak nowej generacji, audytu/optimize Python i końcowego QA. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-03/tatry-water-footprint-pilot.json).
