@@ -97,14 +97,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-03",
+  "active_run": {
+    "run_id": "wallpapers-20261203T1704Z-tatry-water-footprint",
+    "started_at": "2026-12-03T17:04:00Z",
+    "heartbeat_at": "2026-12-03T17:04:00Z",
+    "expires_at": "2026-12-03T18:04:00Z",
+    "previous_status": "REWORK",
+    "task_ids": [
+      "region-tatry:BASE"
+    ],
+    "source_commit": "0be2de6783328d6d745951fa66ddbba5bcd5dc23"
+  },
+  "updated_on": "2026-12-03T17:04:00Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "TODO": 507,
     "REVIEW": 1,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -21347,7 +21357,7 @@
       "id": "region-tatry:BASE",
       "scene_id": "region-tatry",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-tatry:REF"
       ],
@@ -21478,9 +21488,15 @@
         "2026-11-26T01:02:00Z: Manifest REVIEW -> REWORK, no pixel changes. Correct central massif skyline, curved right shore and rocky near shoreline using selected photo; corrected native master, complete binary persistence and actual composite required. Do not repeat v1 review or add artificial lamps. docs/wallpapers/audit/2026-11-26/p0-regional-disposition-reconciliation.json"
       ],
       "queue_order": 444,
-      "updated_at": "2026-11-26T01:02:00Z",
+      "updated_at": "2026-12-03T17:04:00Z",
       "attempts": 3,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261203T1704Z-tatry-water-footprint",
+        "started_at": "2026-12-03T17:04:00Z",
+        "heartbeat_at": "2026-12-03T17:04:00Z",
+        "expires_at": "2026-12-03T18:04:00Z",
+        "previous_status": "REWORK"
+      },
       "metadata_revision_history": [
         {
           "at": "2026-11-26T01:02:00Z",
@@ -21503,7 +21519,7 @@
       "last_failed_condition_checked_at": "2026-11-26T01:02:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "TATRY_MASSIF_SHORE_CAMERA",
@@ -21520,7 +21536,8 @@
         "prior_handoffs": [],
         "best_version": null,
         "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "progress_evidence_required": true,
+        "active_run": "wallpapers-20261203T1704Z-tatry-water-footprint"
       }
     },
     {
