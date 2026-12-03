@@ -716,3 +716,8 @@ Na pełnych bajtach źródła v2 skorygowano 1 336 320 pikseli wnętrza do alfy 
 ## 2026-12-03 — Łódź i Katowice: odzyskanie i selekcja materiałów do naprawy
 
 Pełny odczyt 6/6 istniejących warstw z przypiętego main, 4635781 B, zgodność SHA-256 z manifestami i nagłówki 1672×941 RGBA8. Obejrzano istniejące podglądy i przypięte fotografie. ACCEPT_FOR_REPAIR dla obu zestawów, bez nowej grafiki, kompozytu, audytu produkcyjnego lub DONE. Łódź: kanał wody, balustrady i prawa bryła albo udokumentowany alternatywny kadr; Katowice: cylinder dachu, podpory i tarasy. Zachowane oryginały, konkretne dalsze działania w iteration. 4/4 handoff, bez nowych PR i zmian runtime. Raport: docs/wallpapers/audit/2026-12-03/lodz-katowice-source-review.json.
+
+
+## 2026-12-03 09:04Z — korekta bramki referencyjnej Łódź/Katowice
+
+Spodek: rzeczywisty świetlik centralny jest małą wystającą kopułą; poprzednie zalecenie usunięcia rzekomo fikcyjnego cylindra zastąpiono korektą kształtu i widoczności zależną od udokumentowanego kadru. Łódź: potwierdzone suche sektory placu, ale nie zgodność aktualnego kadru i wieży; brak zwolnienia z warstwy wody. Oba istniejące podglądy i nowe fotografie obejrzane; ACCEPT_FOR_REPAIR, bez nowych pikseli, DONE, kompozytów czy generacji. 4/4 handoff, brak PR, brak zmiany runtime. Raport: docs/wallpapers/audit/2026-12-03/lodz-katowice-alternate-reference-gate.json.

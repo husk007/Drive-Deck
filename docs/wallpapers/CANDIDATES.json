@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-03",
+  "updated_on": "2026-12-03T09:04:01Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -5305,6 +5305,42 @@
       "notes": "Observed pinned reference and existing day preview. Broad elliptical rim, metallic bowl, glazing and grounded concrete ramps are recognizable. Added cylinder above roof rim, symmetric central stairs and altered terrace/support geometry need correction or a documented alternative viewpoint. Minor plaza lamps and paving variations are tolerable. No fatal source defect.",
       "next_action": "Use localized art correction based on documented front view: remove unsupported rooftop cylinder if alternate reference does not substantiate it; restore continuous roof silhouette, low broad terrace, stair/ramp and support layout. Preserve metallic bowl and paved plaza; re-register architecture/ground and verify alpha and composites before export.",
       "report": "docs/wallpapers/audit/2026-12-03/lodz-katowice-source-review.json",
+      "new_master": false,
+      "new_composite": false,
+      "full_production_audit": false
+    },
+    {
+      "id": "katowice-spodek-20261203T0904Z-alternate-reference-review",
+      "task_id": "katowice-spodek:BASE",
+      "scene_id": "katowice-spodek",
+      "kind": "existing_candidate_reference_correction",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "source_commit": "be9a53d560af4f5b6305c40f2a9b9181091a6224",
+      "supersedes_review": "katowice-spodek-20261203T0804Z-field-v1-review",
+      "preview_path": "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/preview_day.jpg",
+      "notes": "Previous description of central rooftop structure as invented is overly strong. The real arena has a raised central dome/skylight, visible from some viewpoints. The generated low-front view has a broad flat cylindrical silhouette instead of a curved small dome, so shape and visibility still need a camera-consistent repair. Do not remove the entire skylight as a generic identity correction. Lower supports, terraces and stairs remain unresolved.",
+      "next_action": "Preserve roof and authentic central skylight concept. For the chosen camera, match a documented sightline: if skylight is visible, locally reshape the broad flat cylinder into the small curved dome; if a verified low plaza camera hides it, trim only the occluded silhouette. Correct terrace/ramp/support geometry. Re-register changed layers and inspect actual composites; no repeated chroma-only pass.",
+      "report": "docs/wallpapers/audit/2026-12-03/lodz-katowice-alternate-reference-gate.json",
+      "new_master": false,
+      "new_composite": false,
+      "full_production_audit": false
+    },
+    {
+      "id": "lodz-manufaktura-20261203T0904Z-alternate-reference-review",
+      "task_id": "lodz-manufaktura:BASE",
+      "scene_id": "lodz-manufaktura",
+      "kind": "existing_candidate_reference_correction",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "source_commit": "be9a53d560af4f5b6305c40f2a9b9181091a6224",
+      "supersedes_review": "lodz-manufaktura-20261203T0804Z-field-v1-review",
+      "preview_path": "assets/wallpapers/candidates/field-batch-v1/lodz-manufaktura/preview_day.jpg",
+      "notes": "Dry paved sectors exist, so dry ground alone is not fatal before camera freeze. Candidate tower sits along the receding left facade, unlike the observed dry courtyard with Cinema City tower across the view. Neither new photo validates the exact existing camera or omission of the water channel in the pinned reference. No waiver or camera freeze.",
+      "next_action": "Choose the verified dry courtyard alternative only with consistent tower/end facade and paving geometry, or retain the pinned finishing-building view and restore its water channel and railings. Keep good brick facade portions. Do not set water N_A until a coherent chosen view is verified; regenerate masks after geometry change.",
+      "report": "docs/wallpapers/audit/2026-12-03/lodz-katowice-alternate-reference-gate.json",
       "new_master": false,
       "new_composite": false,
       "full_production_audit": false
@@ -14267,6 +14303,30 @@
     ],
     "full_source_hash_matches": 6,
     "source_bytes": 4635781,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_art": false,
+    "new_composites": 0,
+    "active_handoffs": 4,
+    "open_prs": 0,
+    "production_audit": false
+  },
+  "last_lodz_katowice_alternate_reference_gate": {
+    "run_id": "wallpapers-20261203T0904Z-alternate-reference-gate",
+    "source_commit": "be9a53d560af4f5b6305c40f2a9b9181091a6224",
+    "report": "docs/wallpapers/audit/2026-12-03/lodz-katowice-alternate-reference-gate.json",
+    "decisions": [
+      {
+        "scene_id": "katowice-spodek",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "finding": "Previous description of central rooftop structure as invented is overly strong. The real arena has a raised central dome/skylight, visible from some viewpoints. The generated low-front view has a broad flat cylindrical silhouette instead of a curved small dome, so shape and visibility still need a camera-consistent repair. Do not remove the entire skylight as a generic identity correction. Lower supports, terraces and stairs remain unresolved."
+      },
+      {
+        "scene_id": "lodz-manufaktura",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "finding": "Dry paved sectors exist, so dry ground alone is not fatal before camera freeze. Candidate tower sits along the receding left facade, unlike the observed dry courtyard with Cinema City tower across the view. Neither new photo validates the exact existing camera or omission of the water channel in the pinned reference. No waiver or camera freeze."
+      }
+    ],
     "new_done": 0,
     "new_generations": 0,
     "new_art": false,
