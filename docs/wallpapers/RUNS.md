@@ -1306,3 +1306,8 @@ Odzyskano pełny źródłowy PNG RGBA 1672×941 (SHA-256 zgodny z manifestem, CR
 ## 2026-12-03 — Bieszczady: bramka podłoża pod sezonową roślinnością
 
 Pełny odczyt 3/3 istniejących PNG RGBA8 (1672×941, SHA-256 zgodny z manifestem, pełny DEFLATE/Adler). Wszystkie 174 370 pikseli flora_front są nieprzezroczyste i nie mają pod spodem żadnego piksela terrain_near ani terrain_far; 0 pikseli podpartych. To nie jest poprawna niezależna warstwa sezonowa. Zachowano roślinność i maskę jako domenę rekonstrukcji, nie dodano sztucznego podłoża. Kadr połoniny nadal wymaga artystycznej korekty; pełny RGB master niedostępny w tym przebiegu (RPC), bez odrzucenia z powodu transportu. REWORK/HOLD do nowego rzeczywistego podłoża i kadru, bez powtarzania pomiaru. Brak nowego PNG, generacji, DONE i zmian runtime; 4/4 handoff bez zmian. Raport: docs/wallpapers/audit/2026-12-03/bieszczady-ground-support-gate.json.
+
+
+## 2026-12-03 — Bałtyk: odzyskany oryginalny RGB i alternatywa kadru
+
+Odczyt pełnego RGB 1672×941 (1 837 307 B, SHA-256 zgodny z manifestem, obliczony w JS), obejrzany oryginał oraz istniejący kompozyt. Zdjęcie MiVic z 07.06.2007, CC BY 3.0, potwierdza rzeczywisty niższy widok z wydmy z morzem po lewej i plażą w środku; nie jest to identyczna geometria. Zachować master jako ACCEPT_FOR_REPAIR, bez zamrożenia kamery; naprawić własność przyboju na źródłowym RGB oraz odtworzyć ciągły piasek pod trawami. Nie powtarzać wcześniejszego pomiaru schodków. Tatry: obejrzany podgląd, pełny RGB nadal niedostępny (RPC), bez zmiany decyzji. Brak nowych grafik, DONE, handoffów i zmian runtime. Raport: docs/wallpapers/audit/2026-12-03/baltyk-original-alternative-reference.json.

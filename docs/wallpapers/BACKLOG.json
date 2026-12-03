@@ -23180,7 +23180,8 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru.",
-        "2026-11-24T05:04:31.197Z: Niezgodna wysoka perspektywa referencji; prostokatne fragmenty przyboju pozostaja w terenie, 16 skokow granicy wody >=8 px, max 25 px; trawa w terenie. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md"
+        "2026-11-24T05:04:31.197Z: Niezgodna wysoka perspektywa referencji; prostokatne fragmenty przyboju pozostaja w terenie, 16 skokow granicy wody >=8 px, max 25 px; trawa w terenie. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md",
+        "2026-12-03: Full original RGB readback and manifest SHA-256 confirmed in connector, visually inspected; MiVic lower-dune alternate inspected and documented before camera freeze. ACCEPT_FOR_REPAIR, no pixel change. docs/wallpapers/audit/2026-12-03/baltyk-original-alternative-reference.json"
       ],
       "queue_order": 492,
       "updated_at": "2026-11-24T05:04:31.197Z",
@@ -23195,7 +23196,7 @@
         "previous_status": "REWORK",
         "original_failure_key": "BALTIC_CAMERA_AND_SURF_OWNERSHIP",
         "original_resume_condition": "Master zgodny z fotografia lotnicza, czyste podloze i prawidlowa wlasnosc wody/przyboju, kompozyt.",
-        "next_action": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic.",
+        "next_action": "Preserve the exact recovered original RGB and existing layers as a repair candidate. Consider the documented MiVic lower dune viewpoint before freeze: sea left, beach centre, dune grass right/foreground, distant forest; not a claim of exact camera alignment. Choose one coherent view; repair the existing discontinuous stepped surf boundary on the actual RGB master by a native source-guided water/shore segmentation, not by smoothing the mask alone. Keep continuous sand beneath separated grass and preserve dune relief; neutralize fixed foam/reflections as appropriate. Rebuild registered masks and inspect full composites; native transfer, audit and optimized production readback remain required. Do not repeat the prior shoreline jump measurement or regenerate the entire scene merely for the original aerial-camera discrepancy.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-baltyk-v1/base_manifest.json",
           "assets/wallpapers/candidates/region-baltyk-v1/preview_layers.jpg",
@@ -23206,9 +23207,19 @@
           "assets/wallpapers/candidates/region-baltyk-v1/water_mask.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "best_version": "region_baltyk_base_v1",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "best_master_path": "assets/wallpapers/candidates/region-baltyk-v1/source_master.png",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "last_source_review": {
+          "report": "docs/wallpapers/audit/2026-12-03/baltyk-original-alternative-reference.json",
+          "readback_ref": "55265fe8e6ba6524700466ee07687c70a7afbac2",
+          "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a",
+          "source_bytes": 1837307,
+          "visual": "Full RGB original viewed: flat magenta sky, sea left, wide continuous sand, low dune grass and pine forest on right, visible surf. Recognizable coastal motif; no identity reason for total regeneration. Existing preview's isolated water has visibly stepped shoreline; prior QA quantified 16 jumps >=8 px, max 25 px, not remeasured. Dune grass baked into terrain; no new masks or pixel edits.",
+          "reference_alternative": "https://commons.wikimedia.org/wiki/File:%C5%81eba_pla%C5%BCa_(S%C5%82owi%C5%84ski_Park_Narodowy)_-_panoramio.jpg"
+        }
       }
     },
     {
@@ -31104,5 +31115,11 @@
     "flora_pixels_with_ground": 0,
     "previous_state": "QUEUED",
     "next_action": "Preserve the existing foreground vegetation artwork and its exact binary alpha as a provisional reconstruction domain only. First obtain the full pinned RGB master and a documented alternate or corrected central convex crest/ridge camera. Reconstruct actual continuous near-ground artwork under the entire current flora domain (174370 pixels; 0 presently backed by either terrain layer), not by procedural recolouring or alpha filling. After art reconstruction, register and refine stems/soft edges and verify full-size flora-on/off and day/night composites; no production BASE or seasonal replacement until audit and readback. Do not repeat this unchanged ownership measurement."
+  },
+  "last_baltyk_original_alternative_reference": {
+    "run_id": "wallpapers-20261203T1355Z-baltyk-original-alternative",
+    "report": "docs/wallpapers/audit/2026-12-03/baltyk-original-alternative-reference.json",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a"
   }
 }
