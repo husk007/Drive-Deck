@@ -1301,3 +1301,8 @@ Gdynia: rzeczywiste 3/3 pełne SHA-256, CRC/Adler i dekodowanie RGBA8. Istnieją
 ## 2026-12-03 — Szczecin: miejscowa naprawa kolumnad
 
 Odzyskano pełny źródłowy PNG RGBA 1672×941 (SHA-256 zgodny z manifestem, CRC/Adler i pełne dekodowanie). Miejscowa korekta RGB w otworach dwóch pawilonów: 733 zmienione piksele, silne różowe/fioletowe zafarby 310 → 0 w zdefiniowanych domenach, alfa i piksele poza domeną bez zmian. Zachowano oryginał, odwracalną poprawkę i rzeczywiste kadry przed/po na jasnym i ciemnym tle. Pozostałe niebieskawe krawędzie oraz geometria fontanny, basenu i latarni wymagają nowego wejścia. ACCEPT_FOR_REPAIR; brak nowego BASE DONE, pełnego QA, generacji lub zmiany runtime. Cztery handoffy bez zmian. Raport: docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json.
+
+
+## 2026-12-03 — Bieszczady: bramka podłoża pod sezonową roślinnością
+
+Pełny odczyt 3/3 istniejących PNG RGBA8 (1672×941, SHA-256 zgodny z manifestem, pełny DEFLATE/Adler). Wszystkie 174 370 pikseli flora_front są nieprzezroczyste i nie mają pod spodem żadnego piksela terrain_near ani terrain_far; 0 pikseli podpartych. To nie jest poprawna niezależna warstwa sezonowa. Zachowano roślinność i maskę jako domenę rekonstrukcji, nie dodano sztucznego podłoża. Kadr połoniny nadal wymaga artystycznej korekty; pełny RGB master niedostępny w tym przebiegu (RPC), bez odrzucenia z powodu transportu. REWORK/HOLD do nowego rzeczywistego podłoża i kadru, bez powtarzania pomiaru. Brak nowego PNG, generacji, DONE i zmian runtime; 4/4 handoff bez zmian. Raport: docs/wallpapers/audit/2026-12-03/bieszczady-ground-support-gate.json.

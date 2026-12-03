@@ -1,0 +1,106 @@
+{
+  "run_id": "wallpapers-20261203T1259Z-bieszczady-ground-support",
+  "report": "docs/wallpapers/audit/2026-12-03/bieszczady-ground-support-gate.json",
+  "source_commit": "09e5f023cc91a645f85f6abd42aea1244f07e2c3",
+  "decision": "FAIL_SEASONAL_REPLACEMENT_GATE_PRESERVE_EXISTING_ART",
+  "production_ready": false,
+  "source_layers_verified": 3,
+  "flora_pixels": 174370,
+  "flora_pixels_without_near_or_far_ground": 174370,
+  "flora_pixels_with_ground": 0,
+  "previous_state": "QUEUED",
+  "next_action": "Preserve the existing foreground vegetation artwork and its exact binary alpha as a provisional reconstruction domain only. First obtain the full pinned RGB master and a documented alternate or corrected central convex crest/ridge camera. Reconstruct actual continuous near-ground artwork under the entire current flora domain (174370 pixels; 0 presently backed by either terrain layer), not by procedural recolouring or alpha filling. After art reconstruction, register and refine stems/soft edges and verify full-size flora-on/off and day/night composites; no production BASE or seasonal replacement until audit and readback. Do not repeat this unchanged ownership measurement.",
+  "scene_id": "region-bieszczady",
+  "task_id": "region-bieszczady:BASE",
+  "status": "REWORK",
+  "previous_candidate": "region_bieszczady_base_v1",
+  "reference_url": "https://commons.wikimedia.org/wiki/File:Bieszczady,_Po%C5%82onina_Cary%C5%84ska_in_the_evening_02.jpg",
+  "reference_thumbnail_viewed": true,
+  "preview_path": "assets/wallpapers/candidates/region-bieszczady-v1/preview_layers.jpg",
+  "preview_viewed": true,
+  "flora_and_near_layers_viewed": true,
+  "visual_findings": "The existing illustration preserves useful broadleaf foreground artwork and a recognizable grassy ridge motif. Compared with the pinned photograph the ridge is a long rising diagonal with a summit/path far to the right, whereas the photograph has a central convex crest and multiple receding ridges. Missing people, neutral sky and neutral illumination are intentional. Existing near terrain has obvious holes cut around the plants and visible residual stems and foliage. No fatal judgement about the unavailable full RGB master.",
+  "source_files": [
+    {
+      "path": "assets/wallpapers/candidates/region-bieszczady-v1/flora_front.png",
+      "bytes": 438176,
+      "sha256": "d6ecd569944b839edcef7e74a0bb6ef4a7622b1a072b42701c09d06a63a12efc",
+      "git_blob": "c04636c8a2a2d1eb7e7ae2d1e0a0db064945c7f5",
+      "canvas": [
+        1672,
+        941
+      ],
+      "mode": "RGBA8",
+      "full_sha256_matches_manifest": true,
+      "full_deflate_and_adler_verified": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-bieszczady-v1/terrain_near.png",
+      "bytes": 1281608,
+      "sha256": "7fc69411391ddba7bcb0aaf54fd997e7e5e3cd0b0b73a447b479e14d0cc7caa1",
+      "git_blob": "f023b46beb8a03cae45f104dcebef256c8711ade",
+      "canvas": [
+        1672,
+        941
+      ],
+      "mode": "RGBA8",
+      "full_sha256_matches_manifest": true,
+      "full_deflate_and_adler_verified": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-bieszczady-v1/terrain_far.png",
+      "bytes": 462692,
+      "sha256": "72977adae052e30a462f6ecf9877119768f9a19ff9d310accc90291fdb4eac8a",
+      "git_blob": "fd7eea26527b9190cab71757a75561d291b6b63c",
+      "canvas": [
+        1672,
+        941
+      ],
+      "mode": "RGBA8",
+      "full_sha256_matches_manifest": true,
+      "full_deflate_and_adler_verified": true
+    }
+  ],
+  "verification_method": "Commit-pinned full base64 decoded in JavaScript; SHA-256 self-tested against abc, all 3 full hashes match candidate manifest; PNG RGBA8 full zlib decode with Adler-32 verification. No Python hashlib or complete production audit; no bytes altered.",
+  "metrics": {
+    "total_pixels": 1573352,
+    "flora_visible": 174370,
+    "flora_opaque": 174370,
+    "flora_no_near": 174370,
+    "flora_no_far": 174370,
+    "flora_no_either_ground": 174370,
+    "flora_with_either_ground": 0,
+    "far_visible": 275910,
+    "near_visible": 562246,
+    "near_far_overlap": 0,
+    "all_transparent": 560826,
+    "partial_alpha": {
+      "flora": 0,
+      "near": 0,
+      "far": 1113
+    },
+    "bottom_all_transparent": 0,
+    "missing_ground_bounds_inclusive_xyxy": [
+      2,
+      688,
+      1669,
+      938
+    ]
+  },
+  "full_rgb_master_readback": false,
+  "full_rgb_master_visual_review": false,
+  "new_artwork": false,
+  "new_composites": false,
+  "production_audit": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoff": 0,
+  "active_handoffs": 4,
+  "lease": null,
+  "capability_limits": [
+    "Original RGB master fetch interrupted by RPC error; not classified as artistic rejection.",
+    "Container DNS cannot resolve raw.githubusercontent.com; no native Python transfer.",
+    "No new handoff while 4/4; no new generation without required reservation."
+  ],
+  "resume_condition": "Preserve the existing foreground vegetation artwork and its exact binary alpha as a provisional reconstruction domain only. First obtain the full pinned RGB master and a documented alternate or corrected central convex crest/ridge camera. Reconstruct actual continuous near-ground artwork under the entire current flora domain (174370 pixels; 0 presently backed by either terrain layer), not by procedural recolouring or alpha filling. After art reconstruction, register and refine stems/soft edges and verify full-size flora-on/off and day/night composites; no production BASE or seasonal replacement until audit and readback. Do not repeat this unchanged ownership measurement."
+}
