@@ -97,8 +97,18 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-03T17:04:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261203T1904Z-jura-rock-ownership",
+    "started_at": "2026-12-03T19:04:26Z",
+    "heartbeat_at": "2026-12-03T19:04:26Z",
+    "expires_at": "2026-12-03T20:04:26Z",
+    "previous_status": "REWORK",
+    "task_ids": [
+      "region-jura:BASE"
+    ],
+    "source_commit": "44accc64a37d499050c330313bd0dc2343bb2a56"
+  },
+  "updated_on": "2026-12-03T19:04:26Z",
   "status_counts": {
     "DONE": 62,
     "REWORK": 40,
@@ -24716,7 +24726,7 @@
       "id": "region-jura:BASE",
       "scene_id": "region-jura",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-jura:REF"
       ],
@@ -24838,14 +24848,20 @@
         "2026-11-24T05:04:31.197Z: Zblizenie ruin zamiast szerokiej panoramy; fragmenty ostancow w architekturze i wielokatne granice muru/skaly. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md"
       ],
       "queue_order": 528,
-      "updated_at": "2026-11-24T05:04:31.197Z",
-      "attempts": 2,
-      "lease": null,
+      "updated_at": "2026-12-03T19:04:26Z",
+      "attempts": 3,
+      "lease": {
+        "run_id": "wallpapers-20261203T1904Z-jura-rock-ownership",
+        "started_at": "2026-12-03T19:04:26Z",
+        "heartbeat_at": "2026-12-03T19:04:26Z",
+        "expires_at": "2026-12-03T20:04:26Z",
+        "previous_status": "REWORK"
+      },
       "failure_key": "JURA_CASTLE_FRAME_AND_ROCK_OWNERSHIP",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "JURA_CASTLE_FRAME_AND_ROCK_OWNERSHIP",
