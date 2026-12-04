@@ -1417,3 +1417,8 @@ Nowy otwarty PR #22 (`3e9b36c`) rozszerza indeks z 18 do 33 ID scen, nie jest in
 ## 2026-12-04 — PR #22: pochodzenie i QA trzech dalszych scen
 
 Bielsko-Biała, Kielce, Opole: 3/3 WebP (746 622 B) i 3/3 oryginalne mastery PNG (6 771 169 B) pełny SHA-256 zgodny z indeksem przypiętego PR. Obejrzano RGB runtime i rzeczywiste płaszczyzny ALPH oraz fotografie referencyjne. Opole: brak tarczy zegara i odmienna bryła górnej kondygnacji, margines około 6 px; Kielce: rytm okien/loggia i prześwity latarni, margines około 11 px; Bielsko: pięcioosiowa kompozycja frontu i nisza rzeźbiarska, margines około 24 px. Zachowano wszystkie trzy jako ACCEPT_FOR_REPAIR / REWORK. Bez pełnego kompozytu, bez nowej generacji, naprawy i DONE. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/runtime-pr22-source-provenance-three.json).
+
+
+## 2026-12-04 — PR #22: Mszczonów i Grodzisk, weryfikacja dwóch lokalnych źródeł
+
+Odczyt pełnych PNG (3 542 338 B) z main i WebP (294 644 B) z przypiętego PR; 4/4 SHA-256 zgodne z indeksem, 1672×941. Obejrzano prezentacje RGB i rzeczywiste płaszczyzny ALPH oraz fotografie alternatywne. Mszczonów: para wysokich okien i ślepe nisze, margines iglicy, nasadzenia; Grodzisk: górna kondygnacja wieży, prostokątne żaluzje, krzyż na szczycie i kontekst nasadzeń. ACCEPT_FOR_REPAIR zachowane. Brak natywnego pełnego renderu oryginału, nowych korekt i finalnego QA. PR otwarty, brak nowych handoff i DONE. Raport: docs/wallpapers/audit/2026-12-04/runtime-pr22-local-churches-source-gate.json.
