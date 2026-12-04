@@ -1,5 +1,10 @@
 
 
+## 2026-12-04 — odbiór czterech oczekujących masterów Termux
+
+PR #21 Hiellego, #18 Wiskitki, #19 Gliwice, #20 Zabrze: 12/12 pełnych plików zgodnych z SHA-256 i rozmiarem receipt, 4/4 masterów (8358365 B), REF/camera bez zmian, obejrzane podglądy i referencje. ACCEPT_FOR_REPAIR, wszystkie cztery BASE pozostają REWORK; limit handoff 4 → 0. Żadnego nowego DONE, generacji lub naprawy pikselowej. Pełny eksport i audyt nadal wymagane. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/four-pending-intake-reconciliation.json).
+
+
 ## 2026-12-04 — pierwsze cztery mastery Termux: niezalezny pelny readback z main
 
 Bydgoszcz, Rzeszow, Lublin i Bialystok: pelne 4/4 PNG (9512335 B), SHA-256 i rozmiar zgodne z HANDOFF oraz receipt, Git blob zgodny, IHDR 1672 x 941. Wczesniejsze dowody dotyczyly telefonu i lokalnego ZIP; teraz niezaleznie odczytano wszystkie bajty z przypietego main. Zachowano ACCEPT_FOR_REPAIR i plany korekt, bez nowej oceny artystycznej, zmiany pikseli, odbioru BASE lub finalnego QA. 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 aktywne przekazania. Natywny DNS/Python pozostaje niedostepny; brak nowych paczek. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/first-four-main-master-readback.json).
