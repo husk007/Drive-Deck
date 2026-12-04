@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-04T17:10:00Z",
+  "updated_on": "2026-12-04T21:01:00Z",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -34,7 +34,8 @@
   "status_counts": {
     "DONE": 4,
     "REWORK": 3,
-    "TODO": 41
+    "IN_PROGRESS": 1,
+    "TODO": 40
   },
   "scenes": [
     {
@@ -1640,7 +1641,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -1671,12 +1672,19 @@
         "2026-12-01: Skierniewice candidate matte pilot; reference and both composites visually inspected, 6/6 deterministic replay, no BASE approval. docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json"
       ],
       "queue_order": -993,
-      "lease": null,
-      "updated_at": "2026-12-02",
+      "lease": {
+        "run_id": "wallpapers-20261204T2101Z-skierniewice-replacement",
+        "started_at": "2026-12-04T21:01:00Z",
+        "heartbeat_at": "2026-12-04T21:01:00Z",
+        "expires_at": "2026-12-04T21:56:00Z",
+        "previous_status": "TODO",
+        "source_commit": "ea5003604ea6d5cdc9f29c3da2b79f49afd2caed"
+      },
+      "updated_at": "2026-12-04T21:01:00Z",
       "attempts": 3,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REGENERATE_UNDELIVERED",
         "previous_status": "TODO",
         "next_action": "Recover exact existing original if it becomes accessible; otherwise generate independent actual Primate Palace with documented alternate view, wide lateral margins and two-storey projecting right wing. Reserve new handoff under lease, package exact verified original and provide real accessible ZIP; do not reuse missing old hash.",
@@ -1693,7 +1701,7 @@
           "handoff": "skierniewice-palac-prymasowski-20261201T2205Z-redelivery",
           "state": "WAITING_UPLOAD"
         },
-        "active_method": "Independent redelivery with new original; no duplicate of lost transfer",
+        "active_method": "Independent replacement with verified actual palace and wide margins",
         "latest_technical_fixture": {
           "id": "skierniewice-roof-matte-20261201T0800Z",
           "kind": "candidate_soft_matte_fixture",
