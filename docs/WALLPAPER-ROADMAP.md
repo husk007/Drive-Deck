@@ -1,5 +1,11 @@
 
 
+## 2026-12-04 — PR #22: Gliwice i Zabrze, niezależne QA źródła i alfy
+
+Pełny odczyt 2 oryginalnych PNG (3 832 966 B) i 2 WebP (382 740 B): 4/4 SHA-256 zgodne z indeksem, 1672×941. Obejrzano oryginały, RGB runtime, rzeczywiste płaszczyzny ALPH (filtr 0) i fotografie. Gliwice: główne prześwity kratownicy zachowane, drobne górne wymagają kontroli kompozytu; margines ok. 12 px, nadal do korekty dolne podpory i park. Zabrze: główne prześwity zachowane, szklana winda nie wycięta; potwierdzono trzecią kondygnację podstawy, wyższy pion szklany i różnice dachu/mostu. Oba ACCEPT_FOR_REPAIR, bez zmiany statusów. Skierniewice: 1/4 WAITING_UPLOAD, bez nowego intake; brak dostępu do bajtów poprzedniej paczki w obecnym środowisku nie jest odrzuceniem. Bez nowej generacji, naprawy, finalnego QA ani zmian runtime. Raport: docs/wallpapers/audit/2026-12-04/runtime-pr22-industrial-source-gate.json.
+
+
+
 ## 2026-12-04 — Wiskitki: miejscowa korekta barwy dwóch górnych żaluzji
 
 Na przypiętym RGB a2b81b9fe15e… obejrzano rzeczywiste zdjęcia i powiększenia przed/v1/v2. Zmieniono 1253 piksele (557+696) na stonowaną czerwonobrązową barwę, zachowując istniejące poziome lamele i całe obramowanie; poza maską 0 zmian. V2 zbyt nasycona. Zapisano odwracalny patch RGBA 440×81 w (903,221) i skrypt z pełnymi odciskami RGB; natywny replay na rzeczywistym maskowanym RGB i kontrola PNG/hashlib PASS. Nie jest to pełny master ani BASE DONE. Nadal potrzebne szczyty wież, nasadzenia i warstwy. Skierniewice: obejrzano przypięte zdjęcie, brak bezpiecznej ścieżki nowej generacji/odbioru w tym przebiegu. 62/610 DONE, 66/658 łącznie, 0 nowych handoffów. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/wiskitki-louver-tone.json).

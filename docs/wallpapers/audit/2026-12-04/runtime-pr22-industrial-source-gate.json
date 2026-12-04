@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261204T2157Z-runtime-pr22-industrial-source-gate",
+  "report": "docs/wallpapers/audit/2026-12-04/runtime-pr22-industrial-source-gate.json",
+  "source_main": "6fb7a8bfe830f44fbadfb6f05ed4277aa11ad089",
+  "pr": 22,
+  "pr_head": "3e9b36c2897d40440051e8a3fe094f35eee1c9ed",
+  "decision": "PASS_PINNED_SOURCE_AND_WEBP_INTEGRITY; ACCEPT_FOR_REPAIR_RETAINED",
+  "scenes": [
+    "gliwice-radiostacja",
+    "zabrze-wieza-cisnien"
+  ],
+  "production_ready": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 1,
+  "source_bytes": 3832966,
+  "webp_bytes": 382740,
+  "review_type": "read-only independent source/runtime QA; no artwork changed",
+  "method": "Commit-pinned GitHub contents base64 decoded completely. SHA-256 implementation self-tested against abc standard vector; actual full source and runtime bytes independently hashed. PNG IHDR and WebP RIFF/VP8X dimensions checked. ALPH header 1 = compressed lossless, filter 0, no preprocessing; wrapped each actual compressed alpha payload in lossless VP8L header with original canvas and viewed green channel (black=zero alpha). Actual original PNG and WebP RGB viewed; alternate real photographs viewed. No inference of transparency from RGB chroma alone.",
+  "results": [
+    {
+      "scene_id": "gliwice-radiostacja",
+      "task_id": "gliwice-radiostacja:BASE",
+      "candidate_id": "gliwice-radiostacja-20261202T0001Z-redelivery-v1",
+      "source": {
+        "path": "assets/wallpapers/candidates/gliwice-radiostacja-local-intake-527c9afc5262d6ea/master.png",
+        "blob": "b10569f70f93a32ae17ab62d8a918bd326c11d95",
+        "bytes": 1777164,
+        "sha256": "527c9afc5262d6eafed56fb039960f9ad8f588ebad6cbd2077c7812319b0d7a8",
+        "width": 1672,
+        "height": 941,
+        "index_match": true
+      },
+      "webp": {
+        "path": "overlay/app/src/main/assets/drivedeck/scenes/gliwice.webp",
+        "blob": "fe9fae5be653fd2c2923ff5b1722ba2ad8b40bea",
+        "bytes": 177776,
+        "sha256": "b448cd0f9a5b399b9cb9ca80db9b57d53c52d77da09dce12165b2087ef8b7bf2",
+        "width": 1672,
+        "height": 941,
+        "alpha_payload_bytes": 33007,
+        "index_match": true
+      },
+      "reference_views": [
+        "https://kultura.gliwice.eu/wizytowka/ciekawe-miejsca-zabytki-muzea/radiostacja",
+        "https://spidersweb.pl/2023/10/slaska-wieza-eiffla-gliwice.html"
+      ],
+      "findings": "Full original RGB, runtime RGB and actual reconstructed lossless ALPH plane viewed. Correct recognizable tapered wooden lattice tower with antenna, legs and continuous park ground. Alpha clears main sky and large lattice openings but fine upper lattice is partly closed/low contrast; RGB in runtime has visible block/edge chroma around thin braces, actual composite needed to determine visible residual. Top clearance ~12 px. Compared with ground-level photographs, tower lower braces and base width still differ and foreground paths/park planting and fence context need registration, not exact pixel matching. Baked trees/hedges need separation. Keep source; no new generation or art correction.",
+      "next_action": "Use existing source-pinned wider-frame and lattice-matte work, verify the finest upper lattice openings against actual RGB and light/dark composites after reframe; refine lower leg width/brace pattern and park inventory, preserve foot contact."
+    },
+    {
+      "scene_id": "zabrze-wieza-cisnien",
+      "task_id": "zabrze-wieza-cisnien:BASE",
+      "candidate_id": "zabrze-wieza-cisnien-20261202T0305Z-redelivery-v1",
+      "source": {
+        "path": "assets/wallpapers/candidates/zabrze-wieza-cisnien-local-intake-15973b75cc5ed04c/master.png",
+        "blob": "61400f1752321f8f95033bc1b98c9d94b8bdd0b9",
+        "bytes": 2055802,
+        "sha256": "15973b75cc5ed04c1be38903b255439686a6672223f54ac0aba9df121e35c996",
+        "width": 1672,
+        "height": 941,
+        "index_match": true
+      },
+      "webp": {
+        "path": "overlay/app/src/main/assets/drivedeck/scenes/zabrze.webp",
+        "blob": "25a48f65e962454d95e0901048be5d8e0252897b",
+        "bytes": 204964,
+        "sha256": "79cc230b16699c771464921a541c368d1816b502893ac81f0bd6c98398d9839e",
+        "width": 1672,
+        "height": 941,
+        "alpha_payload_bytes": 15900,
+        "index_match": true
+      },
+      "reference_views": [
+        "https://sztuka-architektury.pl/article/16128/wieza-cisnien-w-zabrzu-zmodernizowana",
+        "https://miastozabrze.pl/2024/07/18/odwiedz-wystawe-carboneum-w-zabrzanskiej-wiezy-cisnien-4/",
+        "https://natemat.pl/528928%2Cstolica-turystyki-poprzemyslowej-turystyczne-atrakcje-miasta-zabrze"
+      ],
+      "findings": "Full original RGB, runtime RGB and lossless ALPH plane viewed. Recognizable brick octagonal tower, open bays and glass stair/lift. The source has two lower brick floors whereas actual three lower floors are shown in ground-level reference and confirmed by municipality. Roof apex/cupola shape and missing roof window/viewing projection, relative lift shaft height (actual extends near upper roof, generated ends near eave) and bridge arrangement need correction. Top margin ~12 px. Alpha clears major bays and space between buildings; bridge/railing fine openings partly filled; glazed lift stays opaque, appropriate pending separate glass ownership and composition. Source foliage remains baked; no new correction.",
+      "next_action": "Prioritize local registered architectural correction of third plinth floor and actual lift height/upper bridge plus roof window/viewing projection, retaining recognizable main form. Re-run aperture matte only after geometry stable, protect glass and verify actual bright/dark composites."
+    }
+  ],
+  "preflight": {
+    "main": "6fb7a8bfe830f44fbadfb6f05ed4277aa11ad089",
+    "lease": null,
+    "open_pr": 22,
+    "new_intake_pr": false,
+    "pending_handoff": "skierniewice-palac-prymasowski-20261204T2101Z-replacement",
+    "pending_state": "WAITING_UPLOAD",
+    "pending_note": "No new matching intake PR. No duplicate generation or reclassification of recent pending handoff. Current native container empty; existing ZIP not visible via Files; original project file has no authorized raw-byte materialization; computed Git blob absent (404). This is not a new artistic rejection and does not establish that the user's previous download is unavailable. Native container DNS for GitHub failed. No safe native reconstruction/export this run."
+  },
+  "limitations": [
+    "No native compositor or day/night final composite run; no final alpha edge pixel counts or export audit. No artistic repair made.",
+    "No new Hiellego donor available; retain existing master, do not repeat rejected method.",
+    "PR #22 is runtime proposal, not intake, not merged by this run."
+  ],
+  "status_counts": {
+    "assets_v1": {
+      "DONE": 62,
+      "REWORK": 40,
+      "TODO": 507,
+      "REVIEW": 1
+    },
+    "local": {
+      "DONE": 4,
+      "REWORK": 4,
+      "TODO": 40
+    }
+  },
+  "base_done": 0,
+  "qa_done": 0
+}

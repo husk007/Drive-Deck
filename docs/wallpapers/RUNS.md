@@ -1427,3 +1427,8 @@ Odczyt pełnych PNG (3 542 338 B) z main i WebP (294 644 B) z przypiętego PR; 4
 ## 2026-12-04 — Skierniewice: ponowne przekazanie na prośbę właściciela
 
 Dwa wcześniejsze oryginały niedostępne w lokalnych archiwach i odczycie plików; oba Git blob 404. Nowy niezależny master Pałacu Prymasowskiego (nie ratusz), RGB 1672×941, 2 444 747 B, SHA-256 dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd. Oględziny referencji i mastera: ACCEPT_FOR_REPAIR; do korekty centralny tympanon, rytm okien, balkon, proporcje pawilonu i marginesy. Oryginał bez konwersji w ZIP DriveDeck-20261204T2101Z-skierniewice-replacement.zip; manifest, CRC i pełne bajty zgodne. Handoff WAITING_UPLOAD, lease zwolniony, BASE REWORK. Bez finalnej alfy/kompozytu, bez nowego DONE, bez zmian runtime/agenta. Raport: docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json.
+
+
+## 2026-12-04 — PR #22: Gliwice i Zabrze, niezależne QA źródła i alfy
+
+Pełny odczyt 2 oryginalnych PNG (3 832 966 B) i 2 WebP (382 740 B): 4/4 SHA-256 zgodne z indeksem, 1672×941. Obejrzano oryginały, RGB runtime, rzeczywiste płaszczyzny ALPH (filtr 0) i fotografie. Gliwice: główne prześwity kratownicy zachowane, drobne górne wymagają kontroli kompozytu; margines ok. 12 px, nadal do korekty dolne podpory i park. Zabrze: główne prześwity zachowane, szklana winda nie wycięta; potwierdzono trzecią kondygnację podstawy, wyższy pion szklany i różnice dachu/mostu. Oba ACCEPT_FOR_REPAIR, bez zmiany statusów. Skierniewice: 1/4 WAITING_UPLOAD, bez nowego intake; brak dostępu do bajtów poprzedniej paczki w obecnym środowisku nie jest odrzuceniem. Bez nowej generacji, naprawy, finalnego QA ani zmian runtime. Raport: docs/wallpapers/audit/2026-12-04/runtime-pr22-industrial-source-gate.json.
