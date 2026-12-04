@@ -33,7 +33,8 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 3,
+    "IN_PROGRESS": 1,
+    "REWORK": 2,
     "TODO": 41
   },
   "scenes": [
@@ -355,7 +356,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -369,15 +370,22 @@
       "qa": {},
       "notes": "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.,W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.,Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.,2026-12-01: PR #15 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained.,Upper louver local pilot: 1,183 changed pixels, 0 outside aperture boxes; old active transfer unchanged. docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json,2026-12-02: registered lower-lancet repair from exact v2 + original v1 donor; 4608 changed pixels, zero outside patch boxes; verified new ZIP handoff. docs/wallpapers/audit/2026-12-01/wiskitki-registered-redelivery-2304.json\n2026-12-04: Exact original intake #18 independently verified; ACCEPT_FOR_REPAIR only. Correct upper gables and reddish louvers with registered donor, protect restored lancets; separate vegetation/architecture and refine spire/fence matte.",
       "queue_order": -996,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261204T1556Z-wiskitki-aperture-domain",
+        "started_at": "2026-12-04T15:56:00Z",
+        "heartbeat_at": "2026-12-04T15:56:00Z",
+        "expires_at": "2026-12-04T16:45:00Z",
+        "previous_status": "REWORK",
+        "source_commit": "785f4500cc5ade0ae06460208b6a357c01c8a8ad"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Correct upper gables and reddish louvers with registered donor, protect restored lancets; separate vegetation/architecture and refine spire/fence matte.",
         "progress_evidence_required": true,
-        "active_method": null,
+        "active_method": "Source-pinned full RGB decode and bounded upper louver aperture ownership mask; preserve corrected lower lancets and all RGB. Compare mask overlay to source and real references. No new handoff or production DONE.",
         "best_version": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "accepted_for_repair": true,
@@ -858,7 +866,7 @@
           "report": "docs/wallpapers/audit/2026-12-02/wiskitki-recovery-matte.json"
         }
       ],
-      "updated_at": "2026-12-02T06:10:00Z",
+      "updated_at": "2026-12-04T15:56:00Z",
       "attempts": 5
     },
     {
