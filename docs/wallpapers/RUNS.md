@@ -1387,3 +1387,8 @@ Na dokładnym RGB i poprzednim replay przyboju/horyzontu wykonano dwie próby. P
 ## 2026-12-04 — Bałtyk: daleki brzeg, miękka alfa i przypisanie wody
 
 Na odzyskanym dokładnym RGB i sześciu odtworzonych plikach poprzedniego replay wykonano dwie próby śledzenia sylwetki i suchego brzegu. Preferowana v2: 340 pikseli RGB/alfa zmienionych, 164 odzyskane piksele krawędzi, 505 pikseli lasu/piasku usuniętych z domeny wody bez zmiany ich kompozytu, 6 pikseli dodanych do wody. Magentowy zafarb 136→2 na obu tłach diagnostycznych; brak zmian poza maską, nakładania warstw; 10/10 plików replay identycznych. Dwie maski i skrypt zachowane, pełne warstwy lokalne. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pozostały drobne resztki zafarbu, piana/mokry piasek, trawy, komplet warstw i produkcyjny audyt. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/baltyk-distant-shore-matte.json).
+
+
+## 2026-12-04 — Bałtyk: rdzeń piany i mokrego piasku
+
+Na dokładnym RGB i wcześniejszym kompozycie dziennym wykonano dwie próby separacji materiałów. Wybrana v2: 5 683 piksele piany, 10 875 pikseli mokrego piasku, brak nakładania. Złożenie z pianą identyczne bajtowo z poprzednim kompozytem, zmiany tylko w odpowiednich maskach; 9/9 lokalnych plików powtarzalnych. Wersja bez piany pozostawia resztki grzbietów fal, test mokrości ma ostre krawędzie i zakończenie x780. To rdzenie masek, nie finalna warstwa. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/baltyk-foam-wet-sand-core.json).

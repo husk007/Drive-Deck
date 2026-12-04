@@ -97,23 +97,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261204T1359Z-baltyk-foam",
-    "task_ids": [
-      "region-baltyk:BASE"
-    ],
-    "source_head": "a0dee613bcab85cbfed5903109447fc39af130fc",
-    "started_at": "2026-12-04T13:59:00Z",
-    "lease_expires_at": "2026-12-04T14:45:00Z",
-    "purpose": "Native source-pinned foam/wet-sand material separation; preserve prior repair and avoid any new camera decision."
-  },
-  "updated_on": "2026-12-04T13:05:05Z",
+  "active_run": null,
+  "updated_on": "2026-12-04",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
     "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -23438,7 +23429,7 @@
       "id": "region-baltyk:BASE",
       "scene_id": "region-baltyk",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-baltyk:REF"
       ],
@@ -23621,12 +23612,12 @@
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "BALTIC_CAMERA_AND_SURF_OWNERSHIP",
         "original_resume_condition": "Master zgodny z fotografia lotnicza, czyste podloze i prawidlowa wlasnosc wody/przyboju, kompozyt.",
-        "next_action": "Preserve exact native RGB, earlier shore, open-sea and forest-edge replays, and this v2 distant-shore replay. Do not repeat this bounded matte/shore-trace method without changed input. A few faint purple pixels remain at the distant tip; enclosed branch openings farther right, independent foam/wet-sand ownership and dune-grass ground/vegetation are still unresolved. Next use a distinct bounded source-guided foam/wet-sand separation or advance an independent scene; prioritize Hiellego when an appropriate registered art donor is available and independent TODO BASE. No production promotion before all layers, true composites, production audits and complete readback.",
+        "next_action": "Keep the exact master, prior shore/horizon/forest/distant replays, and v2 foam and wet-sand core masks. The foam-off prototype still has residual white foam/wave crests and a slightly blurred donor region. Wetness tint shows hard edges and a visible termination near x780; these are core masks, not a finished wetness or animation layer. Extend only with a distinct source-guided soft material/opacity transition and backing-water reconstruction, or move to an independent eligible scene; do not repeat the binary threshold trial without new evidence. Dune vegetation and continuous neutral ground remain. Prioritize independent TODO and Hiellego when registered art input is available. Production export, real day/night and weather composites, optimizer, audit and full remote readback remain required.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-baltyk-v1/base_manifest.json",
           "assets/wallpapers/candidates/region-baltyk-v1/preview_layers.jpg",
@@ -23906,10 +23897,10 @@
           "next_action": "Preserve exact native RGB, prior surf and open-sea horizon matte, and the preferred source-pinned v2 forest-edge replay. Do not repeat this bounded chroma method without changed input; 120 residual pink pixels in x>=900 ROI, especially enclosed branch openings, remain. Trace distant shore x680..900 separately by actual geometry; reconstruct wet sand/foam and dune grass ground with verified art. No camera freeze or production QA before complete layers, real composites, audit_assets.py, optimize_png_idat.py and full readback. Prioritize independent new BASE TODO and Hiellego when feasible."
         },
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-04/baltyk-distant-shore-matte.json",
-          "decision": "PARTIAL_NATIVE_DISTANT_SHORE_MATTE_AND_OWNERSHIP_V2",
-          "edited_pixels": 340,
-          "role_only_pixels": 505,
+          "report": "docs/wallpapers/audit/2026-12-04/baltyk-foam-wet-sand-core.json",
+          "decision": "PARTIAL_FOAM_WET_SAND_CORE_V2",
+          "foam_core_pixels": 5683,
+          "wet_sand_core_pixels": 10875,
           "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a"
         },
         "latest_distant_shore_fixture": {
@@ -24133,6 +24124,145 @@
             "No new Hiellego repair or independent generation; this run is one concrete technical gate. No new external photo inspection, earlier reference review retained."
           ],
           "next_action": "Preserve exact native RGB, earlier shore, open-sea and forest-edge replays, and this v2 distant-shore replay. Do not repeat this bounded matte/shore-trace method without changed input. A few faint purple pixels remain at the distant tip; enclosed branch openings farther right, independent foam/wet-sand ownership and dune-grass ground/vegetation are still unresolved. Next use a distinct bounded source-guided foam/wet-sand separation or advance an independent scene; prioritize Hiellego when an appropriate registered art donor is available and independent TODO BASE. No production promotion before all layers, true composites, production audits and complete readback."
+        },
+        "latest_foam_wet_sand_fixture": {
+          "schema_version": 1,
+          "id": "region-baltyk-20261204T1359Z-foam-wet-sand",
+          "run_id": "wallpapers-20261204T1359Z-baltyk-foam",
+          "task_id": "region-baltyk:BASE",
+          "scene_id": "region-baltyk",
+          "source_head": "a0dee613bcab85cbfed5903109447fc39af130fc",
+          "lease_commit": "536524175ac12c1d9b8452fa267d21b8896bebc9",
+          "report": "docs/wallpapers/audit/2026-12-04/baltyk-foam-wet-sand-core.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PARTIAL_FOAM_WET_SAND_CORE_V2",
+          "production_ready": false,
+          "source_path": "assets/wallpapers/candidates/region-baltyk-v1/source_master.png",
+          "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a",
+          "source_bytes": 1837307,
+          "source_dimensions": [
+            1672,
+            941
+          ],
+          "prior_fixture_sha256": "5050e3c341c428ef7eb5dfb96494ff0aeae71dd867c6378cd3ccd5fe49e1161b",
+          "prior_day_sha256": "94de841ed91caa5c262e576ebb9adbd9d85f53ac05e46f0223316e1274ab1b07",
+          "prior_report": "docs/wallpapers/audit/2026-12-04/baltyk-distant-shore-matte.json",
+          "reference": "Exact master observed; prior documented photographic reference retained. No new external photo inspection or new camera decision.",
+          "method": "Shore-relative bands from pinned water mask, local dry sand and ocean luminance samples, color contrast, connected foam and wet sand core masks. Water-only neighbor inpainting restricted to foam core; independent wet sand tint diagnostic. Existing source and prior composite unchanged outside affected masks.",
+          "roi": "Columns 0..779, within 30 px seaward and 29 px landward of actual shore mask edge",
+          "trials": [
+            {
+              "name": "v1",
+              "foam_pixels": 4122,
+              "wet_sand_pixels": 8005,
+              "decision": "conservative fallback; more visible foam and wet strip omitted"
+            },
+            {
+              "name": "v2",
+              "foam_pixels": 5683,
+              "wet_sand_pixels": 10875,
+              "decision": "preferred core coverage; not final feathered or complete masks"
+            }
+          ],
+          "foam_core_pixels": 5683,
+          "wet_sand_core_pixels": 10875,
+          "foam_off_changed_pixels": 5683,
+          "wet_test_changed_pixels": 10875,
+          "overlap_pixels": 0,
+          "recombined_rgb_difference_pixels": 0,
+          "outside_foam_changes": 0,
+          "outside_wet_changes": 0,
+          "native_replay_byte_identical": 9,
+          "png_crc_decode_hash_pass": 9,
+          "local_idat_dry_run": "No size reduction by simple recompression; no optimization written.",
+          "masks": [
+            {
+              "path": "assets/wallpapers/fixtures/region-baltyk-foam-wet-sand-20261204/foam-core.png",
+              "bytes": 2140,
+              "sha256": "fef4dc27689107e1a4bc24ea7a7bf0da4b9a3c4bbd51bca9193bbfd67a986b18",
+              "git_blob_sha": "76113f76aceeb2e4b89d5d0b63e2e5460ff88b5f",
+              "width": 1672,
+              "height": 941,
+              "mode": "1",
+              "candidate": true,
+              "production_ready": false
+            },
+            {
+              "path": "assets/wallpapers/fixtures/region-baltyk-foam-wet-sand-20261204/wet-sand-core.png",
+              "bytes": 1937,
+              "sha256": "a7d48e337c44b46415a9ee04bf168c67dc18943ae41506ed143e826f42674a11",
+              "git_blob_sha": "d59662e51b670b4e92537e05d80d21203f277871",
+              "width": 1672,
+              "height": 941,
+              "mode": "1",
+              "candidate": true,
+              "production_ready": false
+            }
+          ],
+          "script_path": "scripts/wallpapers/replay_baltyk_foam.py",
+          "script_bytes": 4717,
+          "script_sha256": "b8c8bd19ac793a457ae631b94b02612fae509f2802e2bd2d55ffc73ffef7cb11",
+          "script_git_blob": "0214903a4f47f5e1433411358d2cf8c932e58817",
+          "replay_command": "First reconstruct prior exact day with replay_baltyk_forest.py and replay_baltyk_distant_shore.py; then replay_baltyk_foam.py <exact-source.png> <shore-fixture.png> <prior-day.png> <out>.",
+          "visual_review": "Full source, both overlay trials, paired foam-on/off crop, full wetness diagnostic inspected. V2 detects more of visible bright crests and moist strip. Foam-off has remaining crests and slightly blurred inpaint; wetness has hard edges/abrupt termination. Exact foam-on reconstructs previous day byte-identically. No production acceptance.",
+          "local_outputs": [
+            {
+              "file": "v1-overlay.png",
+              "bytes": 320356,
+              "sha256": "f7069f4bf698f41fb5b86224c6f1904897df168599d43291eda3c63bfd320b86"
+            },
+            {
+              "file": "v2-overlay.png",
+              "bytes": 319266,
+              "sha256": "7e52053bb26d367bbcef2dabb1c8ab2b30b12226b98642f4fa9abcb421cf1107"
+            },
+            {
+              "file": "foam-extract.png",
+              "bytes": 27502,
+              "sha256": "9b2780326107c364702d07b2774bd9a69dea200b3aaf4e8285994368e7fba7ac"
+            },
+            {
+              "file": "foam-off-diagnostic.png",
+              "bytes": 1191678,
+              "sha256": "b0e364c246c66acf992bead6437e7d37ec5b514ae726c745f855733bf01e3289"
+            },
+            {
+              "file": "foam-on-recombined.png",
+              "bytes": 1334758,
+              "sha256": "94de841ed91caa5c262e576ebb9adbd9d85f53ac05e46f0223316e1274ab1b07"
+            },
+            {
+              "file": "wetness-diagnostic.png",
+              "bytes": 1197547,
+              "sha256": "fe17d8c40c917fb033892aa6e36c7d8f8798050eaa3a4c53b0461edee74b4ac2"
+            },
+            {
+              "file": "foam-before-after.png",
+              "bytes": 636581,
+              "sha256": "1e97dbaefc262132f643e61552b88a012bab4c3fe59125788f66a116b96734ef"
+            },
+            {
+              "file": "foam-core.png",
+              "bytes": 2140,
+              "sha256": "fef4dc27689107e1a4bc24ea7a7bf0da4b9a3c4bbd51bca9193bbfd67a986b18"
+            },
+            {
+              "file": "wet-sand-core.png",
+              "bytes": 1937,
+              "sha256": "a7d48e337c44b46415a9ee04bf168c67dc18943ae41506ed143e826f42674a11"
+            }
+          ],
+          "new_generations": 0,
+          "new_done": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 0,
+          "production_audit": false,
+          "limitations": [
+            "Only two masks and deterministic script published; full local diagnostics, not production layers.",
+            "Native GitHub DNS unavailable; CRC and equivalent IDAT dry-run, not production audit_assets.py or optimizer.",
+            "No new Hiellego donor, no independent generation or new night composite in this concrete gate."
+          ],
+          "next_action": "Keep the exact master, prior shore/horizon/forest/distant replays, and v2 foam and wet-sand core masks. The foam-off prototype still has residual white foam/wave crests and a slightly blurred donor region. Wetness tint shows hard edges and a visible termination near x780; these are core masks, not a finished wetness or animation layer. Extend only with a distinct source-guided soft material/opacity transition and backing-water reconstruction, or move to an independent eligible scene; do not repeat the binary threshold trial without new evidence. Dune vegetation and continuous neutral ground remain. Prioritize independent TODO and Hiellego when registered art input is available. Production export, real day/night and weather composites, optimizer, audit and full remote readback remain required."
         }
       }
     },
@@ -28522,7 +28652,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Native Baltic open-sea horizon matte pilot; partial repair only.",
+  "last_run_note": "Partial native Baltic foam/wet-sand core v2; no new DONE.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -33123,5 +33253,9 @@
       "No new Hiellego repair or independent generation; this run is one concrete technical gate. No new external photo inspection, earlier reference review retained."
     ],
     "next_action": "Preserve exact native RGB, earlier shore, open-sea and forest-edge replays, and this v2 distant-shore replay. Do not repeat this bounded matte/shore-trace method without changed input. A few faint purple pixels remain at the distant tip; enclosed branch openings farther right, independent foam/wet-sand ownership and dune-grass ground/vegetation are still unresolved. Next use a distinct bounded source-guided foam/wet-sand separation or advance an independent scene; prioritize Hiellego when an appropriate registered art donor is available and independent TODO BASE. No production promotion before all layers, true composites, production audits and complete readback."
+  },
+  "last_baltyk_foam_wet_sand": {
+    "report": "docs/wallpapers/audit/2026-12-04/baltyk-foam-wet-sand-core.json",
+    "decision": "PARTIAL_FOAM_WET_SAND_CORE_V2"
   }
 }

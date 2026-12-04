@@ -12368,6 +12368,43 @@
           "mode": "RGBA"
         }
       ]
+    },
+    {
+      "id": "region-baltyk-20261204T1359Z-foam-wet-sand",
+      "task_id": "region-baltyk:BASE",
+      "scene_id": "region-baltyk",
+      "kind": "candidate_foam_wet_sand_core",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "decision": "PARTIAL_FOAM_WET_SAND_CORE_V2",
+      "production_ready": false,
+      "candidate_only": true,
+      "report": "docs/wallpapers/audit/2026-12-04/baltyk-foam-wet-sand-core.json",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/fixtures/region-baltyk-foam-wet-sand-20261204/foam-core.png",
+          "bytes": 2140,
+          "sha256": "fef4dc27689107e1a4bc24ea7a7bf0da4b9a3c4bbd51bca9193bbfd67a986b18",
+          "git_blob_sha": "76113f76aceeb2e4b89d5d0b63e2e5460ff88b5f",
+          "width": 1672,
+          "height": 941,
+          "mode": "1",
+          "candidate": true,
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/fixtures/region-baltyk-foam-wet-sand-20261204/wet-sand-core.png",
+          "bytes": 1937,
+          "sha256": "a7d48e337c44b46415a9ee04bf168c67dc18943ae41506ed143e826f42674a11",
+          "git_blob_sha": "d59662e51b670b4e92537e05d80d21203f277871",
+          "width": 1672,
+          "height": 941,
+          "mode": "1",
+          "candidate": true,
+          "production_ready": false
+        }
+      ],
+      "replay_script": "scripts/wallpapers/replay_baltyk_foam.py",
+      "next_action": "Keep the exact master, prior shore/horizon/forest/distant replays, and v2 foam and wet-sand core masks. The foam-off prototype still has residual white foam/wave crests and a slightly blurred donor region. Wetness tint shows hard edges and a visible termination near x780; these are core masks, not a finished wetness or animation layer. Extend only with a distinct source-guided soft material/opacity transition and backing-water reconstruction, or move to an independent eligible scene; do not repeat the binary threshold trial without new evidence. Dune vegetation and continuous neutral ground remain. Prioritize independent TODO and Hiellego when registered art input is available. Production export, real day/night and weather composites, optimizer, audit and full remote readback remain required."
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -15917,5 +15954,35 @@
       }
     ],
     "replay_script": "scripts/wallpapers/replay_baltyk_distant_shore.py"
+  },
+  "last_baltyk_foam_wet_sand": {
+    "report": "docs/wallpapers/audit/2026-12-04/baltyk-foam-wet-sand-core.json",
+    "decision": "PARTIAL_FOAM_WET_SAND_CORE_V2",
+    "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a",
+    "masks": [
+      {
+        "path": "assets/wallpapers/fixtures/region-baltyk-foam-wet-sand-20261204/foam-core.png",
+        "bytes": 2140,
+        "sha256": "fef4dc27689107e1a4bc24ea7a7bf0da4b9a3c4bbd51bca9193bbfd67a986b18",
+        "git_blob_sha": "76113f76aceeb2e4b89d5d0b63e2e5460ff88b5f",
+        "width": 1672,
+        "height": 941,
+        "mode": "1",
+        "candidate": true,
+        "production_ready": false
+      },
+      {
+        "path": "assets/wallpapers/fixtures/region-baltyk-foam-wet-sand-20261204/wet-sand-core.png",
+        "bytes": 1937,
+        "sha256": "a7d48e337c44b46415a9ee04bf168c67dc18943ae41506ed143e826f42674a11",
+        "git_blob_sha": "d59662e51b670b4e92537e05d80d21203f277871",
+        "width": 1672,
+        "height": 941,
+        "mode": "1",
+        "candidate": true,
+        "production_ready": false
+      }
+    ],
+    "replay_script": "scripts/wallpapers/replay_baltyk_foam.py"
   }
 }
