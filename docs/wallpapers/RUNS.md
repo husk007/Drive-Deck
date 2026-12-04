@@ -1363,3 +1363,7 @@ Owner requested removal of downloaded files after successful import. 15 cleanup 
 ## 2026-12-04 — odbiór czterech oczekujących masterów Termux
 
 PR #21 Hiellego, #18 Wiskitki, #19 Gliwice, #20 Zabrze: 12/12 pełnych plików zgodnych z SHA-256 i rozmiarem receipt, 4/4 masterów (8358365 B), REF/camera bez zmian, obejrzane podglądy i referencje. ACCEPT_FOR_REPAIR, wszystkie cztery BASE pozostają REWORK; limit handoff 4 → 0. Żadnego nowego DONE, generacji lub naprawy pikselowej. Pełny eksport i audyt nadal wymagane. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/four-pending-intake-reconciliation.json).
+
+## 2026-12-04 — Hiellego: zarejestrowana korekta górnego pasa muru
+
+Dokładny master endpoint-v2 z main i starszy v2: SHA-256 obu źródeł zgodne, 183677/183677 próbek RGB w niezmienionej architekturze identycznych. Pierwszą szerszą próbę odłożono z powodu ciemnego śladu starego parapetu. Węższa poprawka obejmuje 1279 pikseli, bez zmiany alfy i bez zmian poza maską; obejrzano porównanie i referencje. Zapisano rzeczywisty crop 500 × 160, porównanie i skrypt dokładnego odtworzenia. Pełny master pozostaje poprzedni; pełny eksport przez konektor nie powiódł się (h2), DNS natywny niedostępny, brak końcowego kompozytu i audytu. REWORK/QUEUED, ACCEPT_FOR_REPAIR, 62/610 DONE, 66/658 z lokalnymi, BASE 0/49, handoff 0/4. Bez nowych generacji i zmian runtime. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/hiellego-upper-masonry-donor.json).

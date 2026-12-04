@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "hiellego-upper-masonry-donor-20261204T0801Z",
+  "run_id": "wallpapers-20261204T0801Z-hiellego-donor-gate",
+  "task_id": "zyrardow-hiellego:BASE",
+  "scene_id": "zyrardow-hiellego",
+  "source_head": "6115843f311632532e9ec916a71e252a4f20ab75",
+  "lease_commit": "6ffeb8e9534c39abe5d6b1f97cf5f53c507416a6",
+  "decision": "PARTIAL_REGISTERED_UPPER_MASONRY_REPAIR_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "source": {
+    "path": "assets/wallpapers/candidates/zyrardow-hiellego-local-intake-7550dc5a5dfdf4c6/master.png",
+    "sha256": "7550dc5a5dfdf4c60c8a8245c1cc2f80083b92c8e56594220603baae9b467fa6",
+    "bytes": 2837910,
+    "git_blob_sha": "a47c0cffaa94c9896dbfc7e58aa0b512d134dfac",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA"
+  },
+  "donor": {
+    "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+    "sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+    "bytes": 2955266,
+    "git_blob_sha": "04a000028947f28464d2b8c65a05985216299c61"
+  },
+  "reference": {
+    "selected": "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+    "viewed_thumbnail": "https://ocdn.eu/pulscms-transforms/1/viek9kpTURBXy8yYjFmODg2YzQwM2ZkYTdmNTI5NGY2MjgzNjNlMTZkMy5qcGeSlQLNA8AAwsOVAgDNA8DCw4GhMAE",
+    "reverse_view": "https://mwfc.pl/wp-content/uploads/812.jpg",
+    "observed": "Same unequal arches, pale vertical facade divisions, left railing in front of windows and right trees; far end has built closure. No photo pixels reused."
+  },
+  "method": "Decode exact PNGs with CRC and Adler verification, compare identity in unchanged architecture, copy registered old-v2 RGB in bounded upper strip above former parapet, with three-pixel feather and dark-metal exclusion; preserve source alpha. First broad trial introduced dark horizontal parapet trace, so narrow upper strip was chosen. Patch is exact 500x160 corrected crop; replay replaces crop without alpha blending.",
+  "registration": {
+    "sample_matching_rgb": 183677,
+    "sample_eligible": 183677,
+    "region": "every second x,y in y=100..639, both alpha >245; exact RGB match"
+  },
+  "trials": [
+    {
+      "attempt": 1,
+      "cutoff": "707-0.092*x",
+      "changed_pixels": 3280,
+      "decision": "Do not promote: dark horizontal old parapet trace in reviewed crop; full uncompressed PNG upload failed h2 protocol error.",
+      "full_local_bytes": 6294897,
+      "full_local_sha256": "366a33c2aaae7fc08cc8281e54393f442282cda21d82fd60ec93362a2a21d9af",
+      "full_remote_persisted": false
+    },
+    {
+      "attempt": 2,
+      "cutoff": "701-0.092*x",
+      "changed_pixels": 1279,
+      "exact_donor_pixels": 221,
+      "decision": "Conservative partial correction: trims/softens portions of the artificial upper brick strip above the railing; avoids broad dark parapet trace of first trial. Remaining barrier and perspective require new art. Preserve original full master; retain this exact reversible patch."
+    }
+  ],
+  "metrics": {
+    "width": 1672,
+    "height": 941,
+    "changed_rgb_pixels": 1279,
+    "unchanged_pixels": 1572073,
+    "alpha_changes": 0,
+    "outside_mask_changes": 0,
+    "source_rgba_sha256": "a8559ccc094f0eca6e733ca0a12e274483309d89dbf2af94a19a80a84f06fc4c",
+    "result_rgba_sha256": "398452279b0f6461a313d8aea8d652452ee8a9fa9de6a2298459b27e11cdf59c",
+    "crop_xyxy": [
+      0,
+      605,
+      500,
+      765
+    ],
+    "crop_png_crc_adler_and_full_decoded_pixel_roundtrip": true,
+    "source_sha256_verified": true,
+    "donor_sha256_verified": true,
+    "hash_method": "JS SHA-256 verified against abc standard vector; native hashlib unavailable for exact remote source"
+  },
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/fixtures/hiellego-upper-masonry-donor/registered-patch.png",
+      "git_blob_sha": "a00cc7fc943cc1e2bd97411bc8c3f597671ac442",
+      "bytes": 320248,
+      "sha256": "35d24298d4ccbe6f13252c52456ad4fd60844d9c0778cfdea65bd01884cadd85",
+      "width": 500,
+      "height": 160,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/fixtures/hiellego-upper-masonry-donor/before-after-mask.png",
+      "git_blob_sha": "67f0f8cccce520ec348220990936017f8fefda63",
+      "bytes": 960618,
+      "sha256": "d0a2ad27482304a90eac821b55adf852b457135557140489926ad6e55b2c530c",
+      "width": 500,
+      "height": 480,
+      "mode": "RGBA"
+    }
+  ],
+  "replay_script": "scripts/wallpapers/replay_hiellego_upper_masonry.py",
+  "visual_review": "Both full source images and real reference previews seen; both correction crops and binary change masks viewed. Conservative trial is minor progress only; no claim that railing, facade or planting are fully repaired.",
+  "limitations": [
+    "Native DNS api.github.com and raw.githubusercontent.com failed; full candidate creation via connector failed h2 protocol on first trial; second persisted as exact crop and comparison only, not a production master.",
+    "No full native day/night composite, audit_assets.py, optimize_png_idat.py or Python replay on actual original in this run.",
+    "Skierniewice original recovery search did not return a matching file; no new generation without reliable end-to-end handoff."
+  ],
+  "full_remote_candidate_persisted": false,
+  "full_production_audit": false,
+  "active_handoffs": 0,
+  "new_handoffs": 0,
+  "new_generations": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "next_action": "Keep the full endpoint-v2 source as best durable master and the conservative upper masonry donor patch as optional registered repair. Do not repeat this horizontal strip method. The remaining brick barrier behind the railing requires a genuinely new registered lower-facade donor or bounded art reconstruction; preserve dark railing and ground, resolve right planting and distant street closure against the real Onet view. Reconstruct the verified crop with the replay script when native bytes are available; perform actual full day/night composites, optimize and audit before production promotion. Continue independent local TODO if art input is unavailable; no roots/crowns or camera freeze."
+}
