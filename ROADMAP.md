@@ -1,5 +1,10 @@
 
 
+## 2026-12-04 — pierwsze cztery mastery Termux: niezalezny pelny readback z main
+
+Bydgoszcz, Rzeszow, Lublin i Bialystok: pelne 4/4 PNG (9512335 B), SHA-256 i rozmiar zgodne z HANDOFF oraz receipt, Git blob zgodny, IHDR 1672 x 941. Wczesniejsze dowody dotyczyly telefonu i lokalnego ZIP; teraz niezaleznie odczytano wszystkie bajty z przypietego main. Zachowano ACCEPT_FOR_REPAIR i plany korekt, bez nowej oceny artystycznej, zmiany pikseli, odbioru BASE lub finalnego QA. 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 aktywne przekazania. Natywny DNS/Python pozostaje niedostepny; brak nowych paczek. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/first-four-main-master-readback.json).
+
+
 ## 2026-12-04 — Roztocze: odzysk pełnego RGB i kompletna weryfikacja źródeł
 
 Odzyskano i obejrzano rzeczywisty master RGB 1672 × 941, 2 888 795 B, oraz potwierdzono SHA-256 wszystkich sześciu źródeł (łącznie 5 860 273 B); nowo zweryfikowane master i terrain_far. Rzeczywista fotografia Stawów Echo potwierdza motyw kładki, piasku i wody, ale wymagane są korekty asymetrii zejścia, linii brzegu, łąki i krawędzi lasu. ACCEPT_FOR_REPAIR / REWORK; próba rozszerzenia korekty apertur przerwana błędem RPC, nie potwierdzono nowych pikseli. Zachowano wcześniejszy przepis przeniesienia 10 619 pikseli; natywny audit, eksport i pełny readback pozostają otwarte. 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 handoffy bez zmian. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/roztocze-full-source-recovery.json).
