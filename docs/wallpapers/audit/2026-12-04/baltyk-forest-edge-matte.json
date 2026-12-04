@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "region-baltyk-20261204T1100Z-forest-edge",
+  "run_id": "wallpapers-20261204T1100Z-baltyk-forest-edge",
+  "task_id": "region-baltyk:BASE",
+  "scene_id": "region-baltyk",
+  "source_head": "d521c90417eb61131e0aeb7a60208c2e574efba5",
+  "lease_commit": "12fbd82e04b2ad8830980c492cf31d534fac8899",
+  "report": "docs/wallpapers/audit/2026-12-04/baltyk-forest-edge-matte.json",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PARTIAL_NATIVE_FOREST_EDGE_MATTE_V2",
+  "production_ready": false,
+  "source_path": "assets/wallpapers/candidates/region-baltyk-v1/source_master.png",
+  "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a",
+  "source_bytes": 1837307,
+  "prior_fixture_sha256": "5050e3c341c428ef7eb5dfb96494ff0aeae71dd867c6378cd3ccd5fe49e1161b",
+  "prior_day_composite_sha256": "8568b636da141feb4f50a5a2e9f53a7ff249b3acd98cd2b23c03263d7cb1acdb",
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:%C5%81eba_pla%C5%BCa_(S%C5%82owi%C5%84ski_Park_Narodowy)_-_panoramio.jpg",
+    "author": "MiVic",
+    "license": "CC BY 3.0",
+    "photo_viewed": true,
+    "observation": "Low dune viewpoint; sea left, wide pale beach, dune grass and distant coastal forest. Current artwork elevated, but recognizable alternate motif. No reference pixels copied; no camera freeze."
+  },
+  "roi_xyxy": [
+    900,
+    320,
+    1672,
+    430
+  ],
+  "method": "Nearest source vegetation and sky core donors constrained to three pixels of the measured sky-connected silhouette, projected local RGB mixing and straight-alpha reconstruction. Trial v2 also restores partially visible sky-edge pixels within 1.5px (bounded confidence). Prior sea/surf replay incorporated verbatim. No water reassignment.",
+  "trials": [
+    {
+      "name": "v1",
+      "edited_pixels": 935,
+      "restored_sky_edge": 0,
+      "magenta_before": 907,
+      "magenta_after": 120,
+      "decision": "retain as conservative fallback"
+    },
+    {
+      "name": "v2",
+      "edited_pixels": 1204,
+      "restored_sky_edge": 269,
+      "magenta_before": 907,
+      "magenta_after": 120,
+      "decision": "preferred; slight recovery of antialiased branch detail, comparable reduced fringe"
+    }
+  ],
+  "alpha_changed": 1204,
+  "rgb_changed": 1204,
+  "restored_sky_edge_pixels": 269,
+  "day_magenta_before": 907,
+  "day_magenta_after": 120,
+  "night_magenta_before": 907,
+  "night_magenta_after": 120,
+  "magenta_metric": "In bounded ROI, R-G>25 and B-G>25 on each diagnostic composite.",
+  "outside_changes": 0,
+  "prior_day_actual_composite_outside_changes": 0,
+  "water_changed_pixels": 0,
+  "water_layer_exact_prior_sha256": "24524e60d328b24f2e38fe9777bfd9bd53a2c5b6618120fcf9e75ce3fd025940",
+  "overlap_pixels": 0,
+  "native_replay_byte_identical": 8,
+  "png_crc_decode_hash_pass": 8,
+  "local_equivalent_idat_dry_run_savings_bytes": 6804,
+  "optimization_written": false,
+  "mask": {
+    "path": "assets/wallpapers/fixtures/region-baltyk-forest-edge-20261204/forest-edit-mask.png",
+    "sha256": "33dd86de392085a1dfff2bedb1b02d3eb67770270351f232d92c3693fa06c176",
+    "bytes": 998,
+    "git_blob_sha": "64c61e4935b926689b5f0dff7896c157bc345f47",
+    "width": 1672,
+    "height": 941,
+    "mode": "1",
+    "media_type": "image/png",
+    "candidate": true,
+    "production_ready": false
+  },
+  "script_path": "scripts/wallpapers/replay_baltyk_forest.py",
+  "script_sha256": "d7eb7151f3f2bc5a1416fc49fbb87004c3bbfb23f7c5a98ea8b8ba297be6cac0",
+  "script_bytes": 5840,
+  "script_git_blob": "260ec0167f6929e062cb48569113da4d914cc18e",
+  "replay_command": "python scripts/wallpapers/replay_baltyk_forest.py <exact-source.png> <prior-shore-fixture.png> <out> --restore-sky-edge",
+  "visual_review": "Actual RGB, both daytime crops, preferred night crop and full day composite inspected. Most continuous magenta fringe removed, small purple enclosed branch openings remain at right; x680..900 distant strip is deliberately untouched. V2 restores some fine edge detail. Water and interior unchanged. Background composites are diagnostics, not actual nighttime lighting.",
+  "local_outputs": [
+    {
+      "file": "forest-edit-mask.png",
+      "bytes": 998,
+      "sha256": "33dd86de392085a1dfff2bedb1b02d3eb67770270351f232d92c3693fa06c176"
+    },
+    {
+      "file": "ground-candidate.png",
+      "bytes": 1104958,
+      "sha256": "b234feabddfcba61387ef27ce1afcb15635537e54b168405b3de6c08d213f539"
+    },
+    {
+      "file": "water-candidate.png",
+      "bytes": 270377,
+      "sha256": "24524e60d328b24f2e38fe9777bfd9bd53a2c5b6618120fcf9e75ce3fd025940"
+    },
+    {
+      "file": "opacity.png",
+      "bytes": 6127,
+      "sha256": "d97e171e5ee7781ac071ef2cee28da5fe067332818878aac0c35c5dfb9e8e274"
+    },
+    {
+      "file": "day-composite.png",
+      "bytes": 1334584,
+      "sha256": "6502ea8ede21a2fd9f6a05e0bc5744974fb3197e495419d3b39686fe929f54fb"
+    },
+    {
+      "file": "day-before-after.png",
+      "bytes": 163768,
+      "sha256": "370aac60f784ede3c6b5c3a67688340106f9a46f4c44ceb7a0705f31aae989d4"
+    },
+    {
+      "file": "night-composite.png",
+      "bytes": 1333024,
+      "sha256": "3f54c8181f3e1b6d8601b97f747c1a4de0d58242110bd6f59bc21bc0ba695921"
+    },
+    {
+      "file": "night-before-after.png",
+      "bytes": 161435,
+      "sha256": "5a4a7fcb62c3980ce4feedf1f0ce36717e727b88c95726e584c74efa9baa1548"
+    }
+  ],
+  "new_generations": 0,
+  "new_done": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "production_audit": false,
+  "limitations": [
+    "Only compact mask and exact script published; full layers/composites remain local. Direct native GitHub DNS unavailable.",
+    "Candidate-only PNG verification and equivalent IDAT dry run, not full execution of repository production audit/optimizer.",
+    "No new Hiellego art donor or independent new generation; no production promotion."
+  ],
+  "next_action": "Preserve exact native RGB, prior surf and open-sea horizon matte, and the preferred source-pinned v2 forest-edge replay. Do not repeat this bounded chroma method without changed input; 120 residual pink pixels in x>=900 ROI, especially enclosed branch openings, remain. Trace distant shore x680..900 separately by actual geometry; reconstruct wet sand/foam and dune grass ground with verified art. No camera freeze or production QA before complete layers, real composites, audit_assets.py, optimize_png_idat.py and full readback. Prioritize independent new BASE TODO and Hiellego when feasible."
+}

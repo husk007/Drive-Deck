@@ -805,3 +805,8 @@ Odzyskano z biblioteki dokładny oryginał RGB 1672×941 (SHA-256 zgodny). Na po
 ## 2026-12-04 — Bałtyk: miękka alfa horyzontu otwartego morza
 
 Na dokładnym RGB i poprzedniej masce przyboju odtworzono 2 040 półprzezroczystych pikseli horyzontu; 682 dodano do domeny wody. W obu kompozytach diagnostycznych liczba pikseli z magentowym zafarbem w wybranym ROI 678→0, bez zmian poza nim i bez nakładania warstw. Próbę przypisania dodatkowych 441 pikseli odrzucono po obejrzeniu nakładki (obejmowała las). Osiem plików odtworzono bajt w bajt. Zapisano maskę i skrypt replay; pełne warstwy lokalne. ACCEPT_FOR_REPAIR / REWORK / QUEUED; pozostał brzeg przy lesie, piana i mokry piasek, trawy, pełne QA. Zero nowych DONE/generacji/handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/baltyk-horizon-soft-matte.json).
+
+
+## 2026-12-04 — Bałtyk: miękka alfa krawędzi lasu
+
+Na dokładnym RGB i poprzednim replay przyboju/horyzontu wykonano dwie próby. Preferowana v2: 1 204 piksele RGB/alfa zmienione, 269 odzyskanych częściowo widocznych pikseli; magentowy zafarb 907→120 w obu kompozytach diagnostycznych. Poprzedni rzeczywisty kompozyt dzienny poza maską bez zmian, warstwa wody identyczna SHA-256, 8/8 plików replay identycznych. Zachowano oryginał. ACCEPT_FOR_REPAIR / REWORK / QUEUED; pozostały zamknięte prześwity gałęzi i daleki brzeg, piana/mokry piasek, trawy, produkcyjne QA. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/baltyk-forest-edge-matte.json).
