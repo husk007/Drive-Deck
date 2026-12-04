@@ -97,24 +97,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261203T2357Z-roztocze-source-recovery",
-    "started_at": "2026-12-03T23:57:32Z",
-    "heartbeat_at": "2026-12-03T23:57:32Z",
-    "expires_at": "2026-12-04T01:15:00Z",
-    "previous_status": "REWORK",
-    "task_ids": [
-      "region-roztocze:BASE"
-    ],
-    "source_commit": "68742c971e17e6e85608cfd36c44bcd4e88832cc"
-  },
+  "active_run": null,
   "updated_on": "2026-12-03T21:01:47Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -25699,7 +25688,7 @@
       "id": "region-roztocze:BASE",
       "scene_id": "region-roztocze",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-roztocze:REF"
       ],
@@ -25841,18 +25830,13 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Pierwszy kandydat BASE, z podglądami na dwóch tłach nieba.",
         "2026-11-26T01:02:00Z: Manifest REVIEW -> REWORK, no pixel changes. Correct downhill asymmetric approach, railing, angled shore and reed meadow; remove purple key spill and preserve real railing gaps. Corrected native master, complete binary persistence and actual composite required. Do not repeat v1 review. docs/wallpapers/audit/2026-11-26/p0-regional-disposition-reconciliation.json",
-        "2026-12-03: Full in-memory repair of conservative aperture cores: 10619 exact opaque pixels moved to sand/water roles, zero changed day/night full composite pixels, zero outside changes and zero new overlap at moved pixels. Viewed actual before/after crop, remaining edge strips. Replay recipe stored; full RGB and native QA blocked. No exported PNG or production approval. docs/wallpapers/audit/2026-12-03/roztocze-railing-ownership-replay.json"
+        "2026-12-03: Full in-memory repair of conservative aperture cores: 10619 exact opaque pixels moved to sand/water roles, zero changed day/night full composite pixels, zero outside changes and zero new overlap at moved pixels. Viewed actual before/after crop, remaining edge strips. Replay recipe stored; full RGB and native QA blocked. No exported PNG or production approval. docs/wallpapers/audit/2026-12-03/roztocze-railing-ownership-replay.json",
+        "2026-12-04: Full RGB and previously unverified terrain_far SHA-256 recovered; 6/6 exact complete connector reads, 5860273 B. Actual master and reference inspected; additional aperture extension RPC failed, no new pixels. ACCEPT_FOR_REPAIR with native input gate still open; prior recipe preserved. docs/wallpapers/audit/2026-12-04/roztocze-full-source-recovery.json"
       ],
       "queue_order": 552,
       "updated_at": "2026-12-03T21:01:47Z",
       "attempts": 3,
-      "lease": {
-        "run_id": "wallpapers-20261203T2357Z-roztocze-source-recovery",
-        "started_at": "2026-12-03T23:57:32Z",
-        "heartbeat_at": "2026-12-03T23:57:32Z",
-        "expires_at": "2026-12-04T01:15:00Z",
-        "previous_status": "REWORK"
-      },
+      "lease": null,
       "metadata_revision_history": [
         {
           "at": "2026-11-26T01:02:00Z",
@@ -25875,12 +25859,12 @@
       "last_failed_condition_checked_at": "2026-11-26T01:02:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "ROZTOCZE_BOARDWALK_VIEW_AND_KEY_SPILL",
         "original_resume_condition": "Correct downhill asymmetric approach, railing, angled shore and reed meadow; remove purple key spill and preserve real railing gaps. Corrected native master, complete binary persistence and actual composite required. Do not repeat v1 review.",
-        "next_action": "Replay the verified 8-domain conservative railing ownership patch in native Python on source-pinned v1; expected transfer 10382 sand / 237 water, full day/night composites unchanged. Do not repeat the same core measurement. Extend the actual openings around remaining strips, verify far SHA-256 and full source RGB, correct camera/shoreline/forest chroma and seasonal vegetation before freeze. Native audit_assets.py/optimize_png_idat.py/hashlib, full binary publication/readback are prerequisites. No BASE DONE.",
+        "next_action": "Use the now verified exact RGB and four source layers, all six recorded hashes matched through commit-pinned connector. Native input remains BLOCKED_INPUT: obtain same bytes in authorized Python environment, replay the durable eight-domain patch (10382 sand / 237 water), then extend apertures only against actual master and checked geometry, inspect full day/night composites, run audit_assets and optimize_png_idat with hashlib and full remote readback. The attempted additional extension did not return results (RPC error); no new pixels or patch claimed. Preserve existing source and prior recipe. Correct approach asymmetry, angled shore, meadow/reeds and forest-edge key spill before camera freeze. No repeat of hash-only source recovery absent changed access; proceed other eligible scenes.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-roztocze-v1/architecture.png",
           "assets/wallpapers/candidates/region-roztocze-v1/base_manifest.json",
@@ -25891,11 +25875,11 @@
           "assets/wallpapers/candidates/region-roztocze-v1/water.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "region_roztocze_base_v1",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "active_method": "Full connector RGB and layer readback newly available; validate recovered master and extend source-specific aperture repair only where actual source geometry and exact pixels support it; no native publication without audit.",
-        "quality_gate": "BLOCKED_INPUT",
+        "active_method": null,
+        "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_progress": {
           "run_id": "wallpapers-20261203T2101Z-roztocze-railing-core",
           "task_id": "region-roztocze:BASE",
@@ -25920,6 +25904,30 @@
           "new_done": 0,
           "new_generations": 0,
           "active_handoffs": 4
+        },
+        "last_full_source_recovery": {
+          "run_id": "wallpapers-20261203T2357Z-roztocze-source-recovery",
+          "task_id": "region-roztocze:BASE",
+          "scene_id": "region-roztocze",
+          "source_commit": "68742c971e17e6e85608cfd36c44bcd4e88832cc",
+          "lease_commit": "5d8b5dc7adb86e3ea061f15d01f41ed1f17fea58",
+          "report": "docs/wallpapers/audit/2026-12-04/roztocze-full-source-recovery.json",
+          "decision": "FULL_SOURCE_AND_ALL_LAYER_HASH_RECOVERY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "technical_gate": "BLOCKED_INPUT_NATIVE_TRANSPORT",
+          "source_hash_matches": 6,
+          "new_hash_matches": 2,
+          "verified_bytes": 5860273,
+          "source_master_full_read": true,
+          "source_master_path": "assets/wallpapers/candidates/region-roztocze-v1/source_master.png",
+          "source_master_sha256": "f03026e4ea168c87b649e50af2dba2b36387d31e6c531957d56caf5e6bb7931f",
+          "native_audit": false,
+          "new_png": 0,
+          "new_generations": 0,
+          "new_done": 0,
+          "active_handoffs": 4,
+          "production_ready": false,
+          "next_action": "Use the now verified exact RGB and four source layers, all six recorded hashes matched through commit-pinned connector. Native input remains BLOCKED_INPUT: obtain same bytes in authorized Python environment, replay the durable eight-domain patch (10382 sand / 237 water), then extend apertures only against actual master and checked geometry, inspect full day/night composites, run audit_assets and optimize_png_idat with hashlib and full remote readback. The attempted additional extension did not return results (RPC error); no new pixels or patch claimed. Preserve existing source and prior recipe. Correct approach asymmetry, angled shore, meadow/reeds and forest-edge key spill before camera freeze. No repeat of hash-only source recovery absent changed access; proceed other eligible scenes."
         }
       }
     },
@@ -27691,7 +27699,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Tatry source-guided water footprint candidate; no new DONE; original RGB transport and artistic geometry remain open.",
+  "last_run_note": "Roztocze exact original and all source layers independently verified; no new DONE or pixel export.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -31563,5 +31571,29 @@
     "new_png": 0,
     "active_handoffs": 4,
     "production_ready": false
+  },
+  "last_roztocze_full_source_recovery": {
+    "run_id": "wallpapers-20261203T2357Z-roztocze-source-recovery",
+    "task_id": "region-roztocze:BASE",
+    "scene_id": "region-roztocze",
+    "source_commit": "68742c971e17e6e85608cfd36c44bcd4e88832cc",
+    "lease_commit": "5d8b5dc7adb86e3ea061f15d01f41ed1f17fea58",
+    "report": "docs/wallpapers/audit/2026-12-04/roztocze-full-source-recovery.json",
+    "decision": "FULL_SOURCE_AND_ALL_LAYER_HASH_RECOVERY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "technical_gate": "BLOCKED_INPUT_NATIVE_TRANSPORT",
+    "source_hash_matches": 6,
+    "new_hash_matches": 2,
+    "verified_bytes": 5860273,
+    "source_master_full_read": true,
+    "source_master_path": "assets/wallpapers/candidates/region-roztocze-v1/source_master.png",
+    "source_master_sha256": "f03026e4ea168c87b649e50af2dba2b36387d31e6c531957d56caf5e6bb7931f",
+    "native_audit": false,
+    "new_png": 0,
+    "new_generations": 0,
+    "new_done": 0,
+    "active_handoffs": 4,
+    "production_ready": false,
+    "next_action": "Use the now verified exact RGB and four source layers, all six recorded hashes matched through commit-pinned connector. Native input remains BLOCKED_INPUT: obtain same bytes in authorized Python environment, replay the durable eight-domain patch (10382 sand / 237 water), then extend apertures only against actual master and checked geometry, inspect full day/night composites, run audit_assets and optimize_png_idat with hashlib and full remote readback. The attempted additional extension did not return results (RPC error); no new pixels or patch claimed. Preserve existing source and prior recipe. Correct approach asymmetry, angled shore, meadow/reeds and forest-edge key spill before camera freeze. No repeat of hash-only source recovery absent changed access; proceed other eligible scenes."
   }
 }
