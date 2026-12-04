@@ -1013,3 +1013,8 @@ Bielsko-Biała, Kielce, Opole: 3/3 WebP (746 622 B) i 3/3 oryginalne mastery PNG
 ## 2026-12-04 — PR #22: Mszczonów i Grodzisk, weryfikacja dwóch lokalnych źródeł
 
 Odczyt pełnych PNG (3 542 338 B) z main i WebP (294 644 B) z przypiętego PR; 4/4 SHA-256 zgodne z indeksem, 1672×941. Obejrzano prezentacje RGB i rzeczywiste płaszczyzny ALPH oraz fotografie alternatywne. Mszczonów: para wysokich okien i ślepe nisze, margines iglicy, nasadzenia; Grodzisk: górna kondygnacja wieży, prostokątne żaluzje, krzyż na szczycie i kontekst nasadzeń. ACCEPT_FOR_REPAIR zachowane. Brak natywnego pełnego renderu oryginału, nowych korekt i finalnego QA. PR otwarty, brak nowych handoff i DONE. Raport: docs/wallpapers/audit/2026-12-04/runtime-pr22-local-churches-source-gate.json.
+
+
+## 2026-12-04 — Skierniewice: ponowne przekazanie na prośbę właściciela
+
+Dwa wcześniejsze oryginały niedostępne w lokalnych archiwach i odczycie plików; oba Git blob 404. Nowy niezależny master Pałacu Prymasowskiego (nie ratusz), RGB 1672×941, 2 444 747 B, SHA-256 dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd. Oględziny referencji i mastera: ACCEPT_FOR_REPAIR; do korekty centralny tympanon, rytm okien, balkon, proporcje pawilonu i marginesy. Oryginał bez konwersji w ZIP DriveDeck-20261204T2101Z-skierniewice-replacement.zip; manifest, CRC i pełne bajty zgodne. Handoff WAITING_UPLOAD, lease zwolniony, BASE REWORK. Bez finalnej alfy/kompozytu, bez nowego DONE, bez zmian runtime/agenta. Raport: docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json.

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-04T21:01:00Z",
+  "updated_on": "2026-12-04T21:03:00Z",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -33,8 +33,7 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 3,
-    "IN_PROGRESS": 1,
+    "REWORK": 4,
     "TODO": 40
   },
   "scenes": [
@@ -1641,7 +1640,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -1656,11 +1655,12 @@
         "status": "REWORK",
         "production_approved": false,
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "report_path": "docs/wallpapers/audit/2026-12-01/skierniewice-redelivery-2205.json",
-        "reviewed_at": "2026-12-01",
+        "report_path": "docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json",
+        "reviewed_at": "2026-12-04",
         "findings": [
           "Actual primary Commons photo and independent oblique photographs inspected in this run. Recognizable two-storey ochre palace, white quoins, rusticated lower storey, tall arched central window, balcony over arched entrance, weathered green roof, right corner pavilion and cobbled drive/lawn. No fatal identity flaw. Main building too close to lateral edges, left side exposed rather than the primary reference right-side view; camera remains unfrozen. Right connecting wing simplified and recessed relative to real polygonal projection; cupola too large, balcony rail heavier, window spacing/detail differs; bare shrubs baked along facade. Ground continuous, no water/people/vehicles/active lights/weather. RGB magenta sky is valid for candidate only.",
-          "Actual rendered RGB inspected against observed alternate reference photographs of the palace facade and courtyard. Recognizable low ochre two-storey palace, rusticated lower storey, white quoins and trim, central round-arched upper window, black iron balcony, central arched entry, shallow patinated green roof, right polygonal projecting wing and distinct higher square pavilion. Roofline and planting beds, iron balcony and unlit lamps are usable; continuous cobbles and grass, no baked shrubs or foreground trees, no visible water/people/cars/precipitation or active lights. New master, not the exact old lost original. Left-oblique rather than preferred right-oblique camera; reference shows projecting wing two-storey while candidate projects a single-storey section with recessed wing, tower and main facade window proportions differ. Far too little horizontal clearance (approx. 8 px left and 4 px right in upper 73% mask); generous top clearance (226 px first nonkey row). No fatal loss of place identity. Treat as material for local correction, not geometry freeze or production BASE."
+          "Actual rendered RGB inspected against observed alternate reference photographs of the palace facade and courtyard. Recognizable low ochre two-storey palace, rusticated lower storey, white quoins and trim, central round-arched upper window, black iron balcony, central arched entry, shallow patinated green roof, right polygonal projecting wing and distinct higher square pavilion. Roofline and planting beds, iron balcony and unlit lamps are usable; continuous cobbles and grass, no baked shrubs or foreground trees, no visible water/people/cars/precipitation or active lights. New master, not the exact old lost original. Left-oblique rather than preferred right-oblique camera; reference shows projecting wing two-storey while candidate projects a single-storey section with recessed wing, tower and main facade window proportions differ. Far too little horizontal clearance (approx. 8 px left and 4 px right in upper 73% mask); generous top clearance (226 px first nonkey row). No fatal loss of place identity. Treat as material for local correction, not geometry freeze or production BASE.",
+          "Observed actual generated RGB and alternate real palace photographs. Recognizable yellow two-storey main block, white quoins and rustication, central arch and iron balcony, green roofs, projecting two-storey polygonal wing and taller right pavilion, continuous cobbles and grass, bare planting sites and unlit lamps. No baked seasonal shrubs, water or active lighting. Nonfatal discrepancies: added central triangular roof pediment, simplified window/pilaster rhythm and overly wide iron balcony; pavilion and roof proportions differ, lateral clearance still narrow. Independent replacement, not identical to either lost original. Camera not frozen; no production alpha, layers or composite."
         ],
         "camera_frozen": false
       },
@@ -1669,36 +1669,31 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-01: independent RGB master visually accepted for repair; local original/ZIP verified, no production alpha or BASE DONE. docs/wallpapers/audit/2026-12-01/skierniewice-first-master.json",
-        "2026-12-01: Skierniewice candidate matte pilot; reference and both composites visually inspected, 6/6 deterministic replay, no BASE approval. docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json"
+        "2026-12-01: Skierniewice candidate matte pilot; reference and both composites visually inspected, 6/6 deterministic replay, no BASE approval. docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json",
+        "2026-12-04: owner-requested new replacement after two inaccessible transfers; ACCEPT_FOR_REPAIR; verified current ZIP; awaiting local intake. docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json"
       ],
       "queue_order": -993,
-      "lease": {
-        "run_id": "wallpapers-20261204T2101Z-skierniewice-replacement",
-        "started_at": "2026-12-04T21:01:00Z",
-        "heartbeat_at": "2026-12-04T21:01:00Z",
-        "expires_at": "2026-12-04T21:56:00Z",
-        "previous_status": "TODO",
-        "source_commit": "ea5003604ea6d5cdc9f29c3da2b79f49afd2caed"
-      },
-      "updated_at": "2026-12-04T21:01:00Z",
-      "attempts": 3,
+      "lease": null,
+      "updated_at": "2026-12-04T21:03:00Z",
+      "attempts": 4,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "REGENERATE_UNDELIVERED",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Recover exact existing original if it becomes accessible; otherwise generate independent actual Primate Palace with documented alternate view, wide lateral margins and two-storey projecting right wing. Reserve new handoff under lease, package exact verified original and provide real accessible ZIP; do not reuse missing old hash.",
+        "next_action": "Before camera freeze, locally correct unnecessary central gable, central pilasters and balcony width, real upper-window pediments and roof/pavilion proportions. Widen lateral margins with common reframe if needed. Verify planting footprints from reference; preserve continuous grounds, bare beds and unlit lamps. Then soft-matte chroma key, segment architecture/terrain, compose and audit registered outputs with full remote readback. Do not mark BASE DONE until all contracts pass.",
         "source_candidates": [
           "skierniewice-palac-prymasowski-20261201T0702Z-master-v1",
-          "skierniewice-palac-prymasowski-20261201T2205Z-redelivery-v1"
+          "skierniewice-palac-prymasowski-20261201T2205Z-redelivery-v1",
+          "skierniewice-palac-prymasowski-20261204T2101Z-replacement-v1"
         ],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "skierniewice-palac-prymasowski-20261204T2101Z-replacement-v1",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-01/skierniewice-redelivery-2205.json",
-          "source_sha256": "dc9630e0405ab1e8b6f5a5dc6423c1ca25400c22aefc3d1de03110ba91c1398c",
-          "handoff": "skierniewice-palac-prymasowski-20261201T2205Z-redelivery",
+          "report": "docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json",
+          "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+          "handoff": "skierniewice-palac-prymasowski-20261204T2101Z-replacement",
           "state": "WAITING_UPLOAD"
         },
         "active_method": "Independent replacement with verified actual palace and wide margins",
@@ -1835,10 +1830,18 @@
           }
         ],
         "best_master_path": null,
-        "active_source": null,
-        "quality_gate": "REGENERATE_REQUIRED",
-        "failure_key": "SKIERNIEWICE_REDELIVERY_ACCEPTED_FOR_REPAIR",
-        "resume_condition": "Before camera freeze, use documented oblique view and revise composition for lateral UI margins by common reframe/outpainting; reconstruct right connecting wing as projecting two-storey polygonal form and adjust pavilion relationship, central pilasters/window arrangement and roof finial if necessary. Keep iron balcony and unlit lamps, preserve continuous lawn/cobbles, bare planting sites and no water. Verify actual planting anchors; deterministic soft matte and remove magenta after geometry stabilizes; export registered neutral architecture and terrain only with full readback and composites.",
+        "active_source": {
+          "source_commit": "ea5003604ea6d5cdc9f29c3da2b79f49afd2caed",
+          "conversation_file_id": "file_000000006fb88210b5eb193dae835cdf",
+          "sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+          "bytes": 2444747,
+          "width": 1672,
+          "height": 941,
+          "availability": "Verified original and ZIP attached; awaiting intake"
+        },
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "failure_key": "SKIERNIEWICE_REPLACEMENT_AWAITING_INTAKE",
+        "resume_condition": "Full exact master readback and matching intake receipt or accessible original for local repair",
         "last_transfer_recovery": {
           "run_id": "wallpapers-20261202T0656Z-native-candidate-readback",
           "report": "docs/wallpapers/audit/2026-12-02/native-candidate-readback.json",
@@ -1848,8 +1851,8 @@
           "source_available": false
         }
       },
-      "failure_key": "SKIERNIEWICE_SECOND_REDELIVERY_MISSING_BYTES",
-      "resume_condition": "Exact original recovered or independent newly generated and actually accessible master after lease/visual QA"
+      "failure_key": "SKIERNIEWICE_REPLACEMENT_AWAITING_INTAKE",
+      "resume_condition": "Full exact master readback and matching intake receipt or accessible original for local repair"
     },
     {
       "id": "wiskitki-kosciol:DEPTH",
@@ -3873,5 +3876,22 @@
     "new_done": 0,
     "new_handoffs": 0,
     "new_generations": 0
+  },
+  "last_skierniewice_requested_replacement": {
+    "run_id": "wallpapers-20261204T2101Z-skierniewice-replacement",
+    "source_commit": "ea5003604ea6d5cdc9f29c3da2b79f49afd2caed",
+    "lease_commit": "19346d613fedb4821181ce1d8638cc8b22725a8f",
+    "handoff_id": "skierniewice-palac-prymasowski-20261204T2101Z-replacement",
+    "candidate_id": "skierniewice-palac-prymasowski-20261204T2101Z-replacement-v1",
+    "report": "docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "new_generations": 1,
+    "new_done": 0,
+    "lease_released": true,
+    "active_handoffs": 1,
+    "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+    "batch": "DriveDeck-20261204T2101Z-skierniewice-replacement.zip",
+    "batch_sha256": "fec88e348399f006ee3ab6988a7e2779f4a46406350c3e6b93b0ead0b030c865",
+    "production_ready": false
   }
 }
