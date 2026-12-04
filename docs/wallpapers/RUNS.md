@@ -1354,3 +1354,7 @@ Bydgoszcz, Rzeszow, Lublin i Bialystok: pelne 4/4 PNG (9512335 B), SHA-256 i roz
 ## 2026-12-04 — Olsztyn, Opole, Kielce, Radom: pelny niezalezny readback intake
 
 12/12 plikow (4 mastery RGB 1672 x 941, 4 intake.json i 4 review.jpg), 9923547 B; pelny SHA-256 i rozmiar zgodne z receipt oraz rejestrem masterow. Obejrzano cztery zweryfikowane podglady. Zachowano ACCEPT_FOR_REPAIR i plany korekt, bez nowej oceny referencyjnej, zmiany pikseli lub BASE DONE. 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 aktywne przekazania. Nie ma nowych PR ani galezi dla oczekujacych hashy; dwa proby odczytu blobow Wiskitki i Hiellego 404. Brak natywnego transportu Python; brak nowych paczek. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/four-intake-package-readback.json).
+
+## 4.12.2026 — local agent v5 verified-download cleanup
+
+Owner requested removal of downloaded files after successful import. 15 cleanup helper tests PASS (mocked API); exact tested block hash recorded. Retain original private working data, receipts, unknown/unverified downloads, whole partially failed ZIP. Verified candidate on current main or expected open PR, full byte comparison, file identity before deletion. Existing v4 importer and extended queue support unchanged. No new generation, QA, upload, deletion on phone, DONE or runtime change. Phone install pending; hourly schedule unchanged.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DriveDeck local handoff agent v3: pinned Git-blob readback and safe importer upgrade."""
+"""DriveDeck local handoff agent v5: verified download cleanup and local queue support."""
 from __future__ import annotations
 
 import argparse
@@ -246,7 +246,7 @@ def install():
                     tmp.unlink()
             log('Previous verified importer backed up: ' + str(backup))
         importer_ok()
-    log('INSTALL OK: verified v3 importer; Git blob readback; Download/DriveDeck ready.')
+    log('INSTALL OK: verified importer; v5 verified download cleanup; Download/DriveDeck ready.')
 
 LOCAL_QUEUE = 'docs/wallpapers/BACKLOG-LOCAL.json'
 
@@ -298,7 +298,7 @@ def basename(name):
 
 
 def regular_read(path, limit):
-    # No symlink, no partial write, bounded read. Source files are never removed or renamed.
+    # No symlink, no partial write, bounded read. Cleanup requires separate full remote proof.
     flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0)
     fd = os.open(path, flags)
     with os.fdopen(fd, 'rb') as f:
@@ -410,26 +410,136 @@ def check_previous(hid, raw):
     return True
 
 
-def prepare_items(path, entries):
+def packet_members(path, entries, raw):
     if path.suffix.lower() == '.zip':
-        items = parse_zip(regular_read(path, MAX_BUNDLE))
-    else:
-        name = normalized_download_name(path.name)
-        matches = [e for e in entries.values() if e.get('download_name') == name and e.get('visual_accepted') is True and (e.get('state') == 'WAITING_UPLOAD' or (isinstance(e.get('handoff_id'), str) and HID.fullmatch(e['handoff_id']) and receipt_path(e['handoff_id']).is_file()))]
-        if len(matches) != 1:
-            raise ValueError('Unrecognized/ambiguous image; use exact registered download name')
-        e = matches[0]
-        items = [(e['handoff_id'], e['task_id'].rsplit(':',1)[0], name, regular_read(path, MAX_FILE), None)]
+        return parse_zip(raw)
+    name = normalized_download_name(path.name)
+    matches = [e for e in entries.values() if e.get('download_name') == name
+               and e.get('visual_accepted') is True
+               and e.get('state') in ('WAITING_UPLOAD', 'UPLOADED', 'REVIEWED')]
+    if len(matches) != 1:
+        raise ValueError('Unrecognized/ambiguous image; use exact registered download name')
+    e = matches[0]
+    return [(e['handoff_id'], e['task_id'].rsplit(':', 1)[0], name, raw, None)]
+
+
+def member_identity(member, entries):
+    hid, scene, name, data, bundle_sha = member
+    require_str(hid, HID, 'handoff ID')
+    require_str(scene, SCENE, 'scene ID')
+    e = entries.get(hid)
+    if (not e or e.get('visual_accepted') is not True
+            or e.get('state') not in ('WAITING_UPLOAD', 'UPLOADED', 'REVIEWED')
+            or e.get('handoff_id') != hid or e.get('task_id') != scene + ':BASE'
+            or e.get('scene_id', scene) != scene or basename(e.get('download_name')) != name):
+        raise ValueError('Unrecognized or inactive handoff: ' + hid)
+    sha = digest(data)
+    if (e.get('sha256') is not None and e['sha256'] != sha
+            or e.get('bytes') is not None and e['bytes'] != len(data)
+            or bundle_sha is not None and bundle_sha != sha):
+        raise ValueError('Registered master identity mismatch: ' + hid)
+    return e
+
+
+def prepare_items(path, entries, members=None):
+    if members is None:
+        members = packet_members(path, entries, regular_read(path, MAX_BUNDLE if path.suffix.lower() == '.zip' else MAX_FILE))
     result = []
-    # Validate the entire packet before importing any new member.
-    for hid, scene, name, data, bundle_sha in items:
-        require_str(hid, HID, 'handoff ID')
-        if check_previous(hid, data):
+    for member in members:
+        hid, scene, name, data, bundle_sha = member
+        e = member_identity(member, entries)
+        if check_previous(hid, data) or e['state'] in ('UPLOADED', 'REVIEWED'):
             continue
-        e = entries.get(hid)
         _, preverified, bundled = authorize(e, scene, name, data, bundle_sha)
         result.append((e, scene, name, data, preverified, bundled))
     return result
+
+
+def uploaded_identity(member, entries):
+    hid, scene, name, data, _ = member
+    e = member_identity(member, entries)
+    sha = digest(data)
+    prefix = 'assets/wallpapers/candidates/' + scene + '-local-intake-' + sha[:16] + '/'
+    receipt = receipt_path(hid)
+    if receipt.exists():
+        if receipt.is_symlink() or receipt.resolve() != receipt:
+            raise ValueError('Unsafe local receipt: ' + hid)
+        r = strict_json(regular_read(receipt, MAX_JSON))
+        pr = re.fullmatch(r'https://github\.com/husk007/AA-launcher-/pull/([1-9][0-9]*)', r.get('pr', ''))
+        if (r.get('status') != 'CANDIDATE_UPLOADED' or r.get('handoff_id') != hid
+                or r.get('scene_id') != scene or r.get('master_sha256') != sha
+                or r.get('bytes') != len(data) or r.get('receipt_path') != prefix + 'readback.json'
+                or not pr):
+            raise ValueError('Invalid local upload receipt: ' + hid)
+        pr_number, commit, verified = int(pr.group(1)), r.get('commit'), r.get('verified_commit')
+    else:
+        r = e.get('upload_evidence') or {}
+        pr_number, commit, verified = r.get('pr_number'), r.get('head_commit'), r.get('verified_commit')
+        if (e['state'] not in ('UPLOADED', 'REVIEWED') or type(pr_number) is not int or pr_number < 1
+                or r.get('sha256') != sha or r.get('bytes') != len(data)
+                or r.get('receipt_path') != prefix + 'readback.json'):
+            raise ValueError('No verified upload receipt: ' + hid)
+    require_str(commit, COMMIT, 'receipt commit')
+    require_str(verified, COMMIT, 'verified commit')
+    return prefix, pr_number, commit, verified
+
+
+def verify_uploaded(member, entries, main):
+    hid, scene, name, data, _ = member
+    prefix, pr_number, commit, verified = uploaded_identity(member, entries)
+    sha = digest(data)
+    expected = {'bytes': len(data), 'sha256': sha}
+
+    def verify_at(ref):
+        manifest = strict_json(contents(prefix + 'intake.json', ref))
+        rec = strict_json(contents(prefix + 'readback.json', ref))
+        master = manifest['master']['path']
+        if (master not in [prefix + 'master' + ext for ext in ('.png', '.jpg', '.webp')]
+                or manifest.get('task_id') != scene + ':BASE' or rec.get('task_id') != scene + ':BASE'
+                or manifest.get('candidate_only') is not True or rec.get('candidate_only') is not True
+                or manifest.get('production_ready') is not False or rec.get('production_ready') is not False
+                or not str(manifest.get('note', '')).startswith('handoff_id=' + hid + ';')
+                or {k: manifest['master'].get(k) for k in expected} != expected
+                or rec.get('files', {}).get(master) != expected or rec.get('verified_commit') != verified
+                or contents(master, ref) != data):
+            raise ValueError('Remote upload proof mismatch: ' + hid)
+
+    # A merged candidate must still exist on main; otherwise require its live open PR.
+    try:
+        verify_at(main)
+        return
+    except (RuntimeError, ValueError, KeyError, TypeError, OSError):
+        pass
+    pr = gh_json('pulls/' + str(pr_number))
+    head = pr.get('head') or {}
+    if (pr.get('state') != 'open' or head.get('sha') != commit
+            or head.get('ref') != 'intake/' + scene + '-' + sha[:16]
+            or (head.get('repo') or {}).get('full_name') != REPO
+            or (pr.get('base') or {}).get('ref') != 'main'):
+        raise ValueError('Upload not present on main or expected open PR: ' + hid)
+    verify_at(commit)
+
+
+def file_identity(path):
+    s = path.lstat()
+    if not stat.S_ISREG(s.st_mode):
+        raise ValueError('Not a regular download file: ' + path.name)
+    return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+
+
+def cleanup_download(path, initial, packet_hash, members, entries):
+    # Delete ONLY the exact recognized download after fresh remote proof for every member.
+    if path.parent != DROP or DROP.is_symlink() or not members:
+        raise ValueError('Unsafe download cleanup path')
+    main = main_head()
+    for member in members:
+        verify_uploaded(member, entries, main)
+    limit = MAX_BUNDLE if path.suffix.lower() == '.zip' else MAX_FILE
+    if (file_identity(path) != initial or digest(regular_read(path, limit)) != packet_hash
+            or file_identity(path) != initial):
+        raise ValueError('Download changed during processing; kept: ' + path.name)
+    path.unlink()
+    log('CLEANUP PASS: removed ' + path.name + ' (' + str(initial[2]) + ' bytes; all ' + str(len(members)) + ' masters verified)')
 
 
 def check_current_source(entry, scene, head):
@@ -517,7 +627,7 @@ def candidates():
     return sorted(result)
 
 
-def cycle(cache):
+def cycle(cache, cleanup=True):
     files = candidates()
     due = [(p, sig) for p,sig in files if cache.get(str(p), (None,0))[0] != sig or cache[str(p)][1] <= time.monotonic()]
     if not due:
@@ -526,7 +636,14 @@ def cycle(cache):
     errors = 0
     for p, sig in due:
         try:
-            items = prepare_items(p, entries)
+            initial = file_identity(p)
+            if (initial[2], initial[3]) != sig:
+                raise ValueError('Download changed since scan; kept')
+            raw = regular_read(p, MAX_BUNDLE if p.suffix.lower() == '.zip' else MAX_FILE)
+            packet_hash = digest(raw)
+            members = packet_members(p, entries, raw)
+            del raw
+            items = prepare_items(p, entries, members)
             failed = False
             for args in items:
                 try:
@@ -536,7 +653,11 @@ def cycle(cache):
                     errors += 1
                     detail = str(e) if not isinstance(e, subprocess.SubprocessError) else 'Subprocess failed'
                     log(args[0]['handoff_id'] + ': ' + detail)
-            cache[str(p)] = (sig, time.monotonic() + 300 if failed else float('inf'))
+            if not failed and cleanup:
+                cleanup_download(p, initial, packet_hash, members, entries)
+                cache.pop(str(p), None)
+            else:
+                cache[str(p)] = (sig, time.monotonic() + 300 if failed else float('inf'))
         except (OSError, ValueError, KeyError, TypeError, RuntimeError, zipfile.BadZipFile, subprocess.SubprocessError) as e:
             # Unchanged errors are throttled, not repeated each scan; original stays in Download.
             errors += 1
@@ -550,6 +671,7 @@ def run():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode', choices=['install','probe','once','watch','status'])
     p.add_argument('--interval', type=int, default=30, help='Local folder scan seconds; minimum 15')
+    p.add_argument('--keep-downloads', action='store_true', help='Do not remove verified downloads')
     a = p.parse_args()
     if a.interval < 15:
         p.error('Minimum interval 15 seconds')
@@ -580,10 +702,10 @@ def run():
             log('PROBE OK: read-only, real write still requires an accepted master')
             return 0
         cache = {}
-        log(('Single scan of ' if a.mode == 'once' else 'Watching ') + str(DROP) + ' (no deletion; candidate branches only; v3 Git blob readback)')
+        log(('Single scan of ' if a.mode == 'once' else 'Watching ') + str(DROP) + ' (v5; candidate branches only; verified downloads removed unless --keep-downloads)')
         while True:
             try:
-                errs = cycle(cache)
+                errs = cycle(cache, cleanup=not a.keep_downloads)
                 if a.mode == 'once':
                     return int(bool(errs))
                 time.sleep(a.interval)
@@ -598,7 +720,7 @@ if __name__ == '__main__':
     try:
         sys.exit(run())
     except KeyboardInterrupt:
-        print('\nStopped. Originals and receipts retained.')
+        print('\nStopped. Unverified downloads, private originals and receipts retained.')
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as e:
         print('STOP:', str(e) if not isinstance(e,subprocess.SubprocessError) else 'Subprocess failed; check auth/logs', file=sys.stderr)
         sys.exit(1)
