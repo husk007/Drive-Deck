@@ -37,9 +37,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "BLOCKED": 0,
     "TODO": 507,
     "N_A": 0
@@ -97,13 +97,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261204T1002Z-baltyk-horizon-matte",
+    "task_ids": [
+      "region-baltyk:BASE"
+    ],
+    "source_head": "28de275346a13ee49a2d20230684a36973121860",
+    "started_at": "2026-12-04T10:02:22Z",
+    "lease_expires_at": "2026-12-04T10:55:00Z",
+    "purpose": "Native RGB recovered exact, horizon-specific soft matte and water sliver ownership, preserve previous surf fixture; candidate only."
+  },
   "updated_on": "2026-12-04",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 40,
+    "REWORK": 39,
     "TODO": 507,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -23428,7 +23438,7 @@
       "id": "region-baltyk:BASE",
       "scene_id": "region-baltyk",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-baltyk:REF"
       ],
@@ -23618,7 +23628,7 @@
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "BALTIC_CAMERA_AND_SURF_OWNERSHIP",
@@ -23647,12 +23657,12 @@
           "visual": "Full RGB original viewed: flat magenta sky, sea left, wide continuous sand, low dune grass and pine forest on right, visible surf. Recognizable coastal motif; no identity reason for total regeneration. Existing preview's isolated water has visibly stepped shoreline; prior QA quantified 16 jumps >=8 px, max 25 px, not remeasured. Dune grass baked into terrain; no new masks or pixel edits.",
           "reference_alternative": "https://commons.wikimedia.org/wiki/File:%C5%81eba_pla%C5%BCa_(S%C5%82owi%C5%84ski_Park_Narodowy)_-_panoramio.jpg"
         },
-        "active_method": null,
+        "active_method": "Native source-pinned horizon soft alpha/despill and water ownership for thin cold pixels y417..423; no repeat of prior surf trace",
         "active_source": {
           "path": "assets/wallpapers/candidates/region-baltyk-v1/source_master.png",
           "sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a",
           "bytes": 1837307,
-          "ref": "459f4bd4fa1798aadb564d7a43d5621e2c4fc2a0",
+          "ref": "28de275346a13ee49a2d20230684a36973121860",
           "availability": "Native Library original matched by Python hashlib"
         },
         "last_repair": {
