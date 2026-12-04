@@ -5998,6 +5998,36 @@
       "replay_script": "scripts/wallpapers/replay_baltyk_shore_fixture.py",
       "notes": "Viewed exact native original, historic mask, new isolated mask, shoreline overlay and full diagnostic day/night composites. New ownership boundary closely tracks visible surf rather than stepping through foam. Minor natural curvature, thin distant cold pixels and purple sky-key fringe still present; wet shore is not separated from surf and dune grass is baked. No visual claim of finished BASE or actual night lighting.",
       "next_action": "Preserve original RGB and the exact new shoreline fixture. Refine the thin horizon water slivers in y=417..423 and remaining magenta spill at horizon/forest (not fixed by this pass); distinguish active foam and wet sand, reconstruct continuous clean sand under baked dune grass, separate vegetation and depth. Review coherent lower-dune alternate before camera freeze, use production output contract and native audit/optimization/full main readback. No repetition of old stair-mask or same source-guided pass absent changed evidence."
+    },
+    {
+      "id": "region-baltyk-20261204T1002Z-horizon-soft-matte",
+      "task_id": "region-baltyk:BASE",
+      "scene_id": "region-baltyk",
+      "kind": "native_horizon_matte_fixture",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "source_commit": "28de275346a13ee49a2d20230684a36973121860",
+      "source_path": "assets/wallpapers/candidates/region-baltyk-v1/source_master.png",
+      "repo_path": "assets/wallpapers/fixtures/region-baltyk-horizon-20261204/water-ownership.png",
+      "report": "docs/wallpapers/audit/2026-12-04/baltyk-horizon-soft-matte.json",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/fixtures/region-baltyk-horizon-20261204/water-ownership.png",
+          "bytes": 1602,
+          "sha256": "d452a1e1c26d4bf55dcb34c21960aea26e9a76915aa3f14374d6a105a849f4e3",
+          "git_blob_sha": "85825a8fb420554e68c9b11f067a36f94d19f742",
+          "width": 1672,
+          "height": 941,
+          "mode": "1",
+          "media_type": "image/png",
+          "candidate": true,
+          "production_ready": false
+        }
+      ],
+      "replay_script": "scripts/wallpapers/replay_baltyk_horizon.py",
+      "notes": "Before/after native crops viewed on day and dark background, full composites inspected. Magenta fringe in bounded flat open-water span removed; residual pink/purple at distant shoreline and tree edge remains. Trial adding 441 cold sliver pixels rejected after overlay showed forest assignment. Preserve prior source unchanged. Background composites are diagnostics, not actual nighttime lighting.",
+      "next_action": "Preserve exact native RGB, prior surf fixture and this accepted open-sea soft matte replay; do not extend color-only sliver selection into distant forest. Trace remaining coast/forest horizon with geometry-specific matte, and separate wet sand/foam and reconstruct dune grass ground with verified art. No camera freeze or production QA before complete layers, real composites, audit_assets.py, optimize_png_idat.py and full readback. Prioritize independent local TODO when feasible."
     }
   ],
   "last_reference_batch": {
@@ -15572,5 +15602,108 @@
     "full_native_candidate_pngs_published": false,
     "production_audit": false,
     "next_action": "Preserve original RGB and the exact new shoreline fixture. Refine the thin horizon water slivers in y=417..423 and remaining magenta spill at horizon/forest (not fixed by this pass); distinguish active foam and wet sand, reconstruct continuous clean sand under baked dune grass, separate vegetation and depth. Review coherent lower-dune alternate before camera freeze, use production output contract and native audit/optimization/full main readback. No repetition of old stair-mask or same source-guided pass absent changed evidence."
+  },
+  "last_baltyk_horizon_soft_matte": {
+    "schema_version": 1,
+    "id": "region-baltyk-20261204T1002Z-horizon-soft-matte",
+    "run_id": "wallpapers-20261204T1002Z-baltyk-horizon-matte",
+    "task_id": "region-baltyk:BASE",
+    "scene_id": "region-baltyk",
+    "source_head": "28de275346a13ee49a2d20230684a36973121860",
+    "lease_commit": "dc37fb0fcef09d521bcc37fdd2b9d83f107f94dc",
+    "report": "docs/wallpapers/audit/2026-12-04/baltyk-horizon-soft-matte.json",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_NATIVE_OPEN_SEA_HORIZON_MATTE",
+    "production_ready": false,
+    "source_path": "assets/wallpapers/candidates/region-baltyk-v1/source_master.png",
+    "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a",
+    "source_bytes": 1837307,
+    "prior_fixture_sha256": "5050e3c341c428ef7eb5dfb96494ff0aeae71dd867c6378cd3ccd5fe49e1161b",
+    "reference": "Previously viewed CC BY 3.0 MiVic Leba beach source as documented in prior report; current native original viewed. No new reference view or camera decision in this pass.",
+    "roi_xyxy": [
+      0,
+      423,
+      680,
+      426
+    ],
+    "alpha_changed": 2040,
+    "partially_transparent": 2040,
+    "rgb_changed_visible": 2040,
+    "ownership_added": 682,
+    "ownership_removed": 0,
+    "rejected_trial_sliver_pixels": 441,
+    "outside_changes": 0,
+    "overlap": 0,
+    "diagnostic_day_magenta_before": 678,
+    "diagnostic_day_magenta_after": 0,
+    "diagnostic_night_magenta_before": 678,
+    "diagnostic_night_magenta_after": 0,
+    "magenta_metric": "In exact ROI, R-G>40 and B-G>40, on each diagnostic composite.",
+    "native_replay_byte_identical": 8,
+    "mask": {
+      "path": "assets/wallpapers/fixtures/region-baltyk-horizon-20261204/water-ownership.png",
+      "bytes": 1602,
+      "sha256": "d452a1e1c26d4bf55dcb34c21960aea26e9a76915aa3f14374d6a105a849f4e3",
+      "git_blob_sha": "85825a8fb420554e68c9b11f067a36f94d19f742",
+      "width": 1672,
+      "height": 941,
+      "mode": "1",
+      "media_type": "image/png",
+      "candidate": true,
+      "production_ready": false
+    },
+    "script_path": "scripts/wallpapers/replay_baltyk_horizon.py",
+    "script_sha256": "1ce4b7a23dab4d6ec3bb27e7956e323631ac3149913d4f427a7484877ef3f743",
+    "script_bytes": 4439,
+    "script_blob": "f5f54cc90fea820fe1287bb5bf94d4c4f6e7f788",
+    "visual_review": "Before/after native crops viewed on day and dark background, full composites inspected. Magenta fringe in bounded flat open-water span removed; residual pink/purple at distant shoreline and tree edge remains. Trial adding 441 cold sliver pixels rejected after overlay showed forest assignment. Preserve prior source unchanged. Background composites are diagnostics, not actual nighttime lighting.",
+    "method": "Local median sky and clean water samples, project mixed pixel onto source color vector, estimate straight alpha and decontaminate RGB; bounded to 680 columns and 3 rows. Exact mask and deterministic script retained. Replayed twice and all output files compared.",
+    "local_outputs": [
+      {
+        "file": "water-candidate.png",
+        "bytes": 270377,
+        "sha256": "24524e60d328b24f2e38fe9777bfd9bd53a2c5b6618120fcf9e75ce3fd025940"
+      },
+      {
+        "file": "ground-candidate.png",
+        "bytes": 1103266,
+        "sha256": "61e689c80d7ac8723c436161990d8285c0a4d907ddead74278f9c6d3fe58df47"
+      },
+      {
+        "file": "opacity.png",
+        "bytes": 4082,
+        "sha256": "2cc8001e3a6f8629c9a24d629bbff3339f028b098dd2f19b31a4258f81b90fab"
+      },
+      {
+        "file": "day-composite.png",
+        "bytes": 1333686,
+        "sha256": "8568b636da141feb4f50a5a2e9f53a7ff249b3acd98cd2b23c03263d7cb1acdb"
+      },
+      {
+        "file": "night-composite.png",
+        "bytes": 1333843,
+        "sha256": "025c3384df84b6a03ee51b31a00031b6fb30aabc71d9f2e9eb803c4a91a4fba5"
+      },
+      {
+        "file": "day-before-after.png",
+        "bytes": 64521,
+        "sha256": "528d25316fb8408f1ec368168e265353752fb92eb407b75837fcf333d7260100"
+      },
+      {
+        "file": "night-before-after.png",
+        "bytes": 65226,
+        "sha256": "395488d5944b64022fb6658ebe246de613a8f74f1d9718280805637221675356"
+      }
+    ],
+    "new_generations": 0,
+    "new_done": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0,
+    "production_audit": false,
+    "limitations": [
+      "No direct native GitHub DNS. Full layer/composite files remain local; script reproduces them from pinned inputs; durable compact mask and replay only.",
+      "No new Hiellego donor/current exact native source, no independent generation or phone transfer in this run. No final production audit or optimization; no runtime changes."
+    ],
+    "next_action": "Preserve exact native RGB, prior surf fixture and this accepted open-sea soft matte replay; do not extend color-only sliver selection into distant forest. Trace remaining coast/forest horizon with geometry-specific matte, and separate wet sand/foam and reconstruct dune grass ground with verified art. No camera freeze or production QA before complete layers, real composites, audit_assets.py, optimize_png_idat.py and full readback. Prioritize independent local TODO when feasible."
   }
 }
