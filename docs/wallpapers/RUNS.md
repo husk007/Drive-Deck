@@ -1349,3 +1349,8 @@ Odzyskano i obejrzano rzeczywisty master RGB 1672 × 941, 2 888 795 B, oraz potw
 ## 2026-12-04 — pierwsze cztery mastery Termux: niezalezny pelny readback z main
 
 Bydgoszcz, Rzeszow, Lublin i Bialystok: pelne 4/4 PNG (9512335 B), SHA-256 i rozmiar zgodne z HANDOFF oraz receipt, Git blob zgodny, IHDR 1672 x 941. Wczesniejsze dowody dotyczyly telefonu i lokalnego ZIP; teraz niezaleznie odczytano wszystkie bajty z przypietego main. Zachowano ACCEPT_FOR_REPAIR i plany korekt, bez nowej oceny artystycznej, zmiany pikseli, odbioru BASE lub finalnego QA. 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 aktywne przekazania. Natywny DNS/Python pozostaje niedostepny; brak nowych paczek. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/first-four-main-master-readback.json).
+
+
+## 2026-12-04 — Olsztyn, Opole, Kielce, Radom: pelny niezalezny readback intake
+
+12/12 plikow (4 mastery RGB 1672 x 941, 4 intake.json i 4 review.jpg), 9923547 B; pelny SHA-256 i rozmiar zgodne z receipt oraz rejestrem masterow. Obejrzano cztery zweryfikowane podglady. Zachowano ACCEPT_FOR_REPAIR i plany korekt, bez nowej oceny referencyjnej, zmiany pikseli lub BASE DONE. 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 aktywne przekazania. Nie ma nowych PR ani galezi dla oczekujacych hashy; dwa proby odczytu blobow Wiskitki i Hiellego 404. Brak natywnego transportu Python; brak nowych paczek. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/four-intake-package-readback.json).

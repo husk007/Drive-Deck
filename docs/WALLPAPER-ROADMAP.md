@@ -944,3 +944,8 @@ Pełny odczyt 3/3 istniejących PNG RGBA8 (1672×941, SHA-256 zgodny z manifeste
 ## 2026-12-03 — Bałtyk: odzyskany oryginalny RGB i alternatywa kadru
 
 Odczyt pełnego RGB 1672×941 (1 837 307 B, SHA-256 zgodny z manifestem, obliczony w JS), obejrzany oryginał oraz istniejący kompozyt. Zdjęcie MiVic z 07.06.2007, CC BY 3.0, potwierdza rzeczywisty niższy widok z wydmy z morzem po lewej i plażą w środku; nie jest to identyczna geometria. Zachować master jako ACCEPT_FOR_REPAIR, bez zamrożenia kamery; naprawić własność przyboju na źródłowym RGB oraz odtworzyć ciągły piasek pod trawami. Nie powtarzać wcześniejszego pomiaru schodków. Tatry: obejrzany podgląd, pełny RGB nadal niedostępny (RPC), bez zmiany decyzji. Brak nowych grafik, DONE, handoffów i zmian runtime. Raport: docs/wallpapers/audit/2026-12-03/baltyk-original-alternative-reference.json.
+
+
+## 2026-12-04 — Olsztyn, Opole, Kielce, Radom: pelny niezalezny readback intake
+
+12/12 plikow (4 mastery RGB 1672 x 941, 4 intake.json i 4 review.jpg), 9923547 B; pelny SHA-256 i rozmiar zgodne z receipt oraz rejestrem masterow. Obejrzano cztery zweryfikowane podglady. Zachowano ACCEPT_FOR_REPAIR i plany korekt, bez nowej oceny referencyjnej, zmiany pikseli lub BASE DONE. 62/610 DONE, 0/49 BASE, 0/49 QA, 4/4 aktywne przekazania. Nie ma nowych PR ani galezi dla oczekujacych hashy; dwa proby odczytu blobow Wiskitki i Hiellego 404. Brak natywnego transportu Python; brak nowych paczek. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/four-intake-package-readback.json).
