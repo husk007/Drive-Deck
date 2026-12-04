@@ -1402,3 +1402,8 @@ Odtworzono dokładnie poprzedni rdzeń i test twardej maski, korzystając z oryg
 ## 2026-12-04 — Wiskitki: konserwatywny rdzeń dwóch górnych żaluzji
 
 Pełne RGB 1672×941, a2b81b9fe15e… zweryfikowane i rozkodowane z przypiętego main. Oględziny rzeczywistych zdjęć i dwóch wariantów nakładki: v1 1253 piksele (557+696) izoluje ciemne wnętrza; v2 1409 pikseli obejmuje fragment parapetu, odrzucony. Maska techniczna do celowanej naprawy, RGB bez zmian, REWORK/QUEUED; żaden BASE/QA DONE. Skierniewice: dwie poprzednie kopie niedostępne w GitHub (404), brak odnalezionego oryginału, bez nowej rezerwacji. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/wiskitki-upper-louver-domain.json).
+
+
+## 2026-12-04 — Wiskitki: miejscowa korekta barwy dwóch górnych żaluzji
+
+Na przypiętym RGB a2b81b9fe15e… obejrzano rzeczywiste zdjęcia i powiększenia przed/v1/v2. Zmieniono 1253 piksele (557+696) na stonowaną czerwonobrązową barwę, zachowując istniejące poziome lamele i całe obramowanie; poza maską 0 zmian. V2 zbyt nasycona. Zapisano odwracalny patch RGBA 440×81 w (903,221) i skrypt z pełnymi odciskami RGB; natywny replay na rzeczywistym maskowanym RGB i kontrola PNG/hashlib PASS. Nie jest to pełny master ani BASE DONE. Nadal potrzebne szczyty wież, nasadzenia i warstwy. Skierniewice: obejrzano przypięte zdjęcie, brak bezpiecznej ścieżki nowej generacji/odbioru w tym przebiegu. 62/610 DONE, 66/658 łącznie, 0 nowych handoffów. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/wiskitki-louver-tone.json).
