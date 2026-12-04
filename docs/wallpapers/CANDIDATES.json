@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-04",
+  "updated_on": "2026-12-04T13:05:05Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -6166,6 +6166,48 @@
       "replay_script": "scripts/wallpapers/replay_baltyk_horizon.py",
       "notes": "Before/after native crops viewed on day and dark background, full composites inspected. Magenta fringe in bounded flat open-water span removed; residual pink/purple at distant shoreline and tree edge remains. Trial adding 441 cold sliver pixels rejected after overlay showed forest assignment. Preserve prior source unchanged. Background composites are diagnostics, not actual nighttime lighting.",
       "next_action": "Preserve exact native RGB, prior surf fixture and this accepted open-sea soft matte replay; do not extend color-only sliver selection into distant forest. Trace remaining coast/forest horizon with geometry-specific matte, and separate wet sand/foam and reconstruct dune grass ground with verified art. No camera freeze or production QA before complete layers, real composites, audit_assets.py, optimize_png_idat.py and full readback. Prioritize independent local TODO when feasible."
+    },
+    {
+      "id": "region-baltyk-20261204T1256Z-distant-shore",
+      "task_id": "region-baltyk:BASE",
+      "scene_id": "region-baltyk",
+      "kind": "reversible_partial_matte_and_ownership_fixture",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "source_commit": "aabf486b93074780de8515e838023c7a78a65c76",
+      "source_path": "assets/wallpapers/candidates/region-baltyk-v1/source_master.png",
+      "repo_path": "assets/wallpapers/fixtures/region-baltyk-distant-shore-20261204",
+      "report": "docs/wallpapers/audit/2026-12-04/baltyk-distant-shore-matte.json",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/fixtures/region-baltyk-distant-shore-20261204/matte-edit.png",
+          "bytes": 344,
+          "sha256": "9903e17602a6664373bc3800c7504dc34228ed523096fdc01d8048a92d37cc38",
+          "git_blob_sha": "e7a7377a6346fb2d917ffd27f314c51cd32e286a",
+          "width": 1672,
+          "height": 941,
+          "mode": "1",
+          "media_type": "image/png",
+          "candidate": true,
+          "production_ready": false
+        },
+        {
+          "path": "assets/wallpapers/fixtures/region-baltyk-distant-shore-20261204/ownership-edit.png",
+          "bytes": 343,
+          "sha256": "cbed4130a21827b82b0e5381805073e2ee3e6777d3ecc8d1b58fa541dc2969be",
+          "git_blob_sha": "255d27f378b7634a5881cc53dddc32f815d65c5a",
+          "width": 1672,
+          "height": 941,
+          "mode": "1",
+          "media_type": "image/png",
+          "candidate": true,
+          "production_ready": false
+        }
+      ],
+      "replay_script": "scripts/wallpapers/replay_baltyk_distant_shore.py",
+      "notes": "Actual source and gridded original, both trials' day crops, v1/v2 night crops, v1 ownership overlay and v2 full day composite inspected. Visible continuous strong purple line reduced without changing forest/beach geometry. Some weak dark purple edge remains; role-only pixels preserve exact composite. Day/night backgrounds are diagnostics, not a fully relit scene.",
+      "next_action": "Preserve exact native RGB, earlier shore, open-sea and forest-edge replays, and this v2 distant-shore replay. Do not repeat this bounded matte/shore-trace method without changed input. A few faint purple pixels remain at the distant tip; enclosed branch openings farther right, independent foam/wet-sand ownership and dune-grass ground/vegetation are still unresolved. Next use a distinct bounded source-guided foam/wet-sand separation or advance an independent scene; prioritize Hiellego when an appropriate registered art donor is available and independent TODO BASE. No production promotion before all layers, true composites, production audits and complete readback."
     }
   ],
   "last_reference_batch": {
@@ -15843,5 +15885,37 @@
       "No new Hiellego donor/current exact native source, no independent generation or phone transfer in this run. No final production audit or optimization; no runtime changes."
     ],
     "next_action": "Preserve exact native RGB, prior surf fixture and this accepted open-sea soft matte replay; do not extend color-only sliver selection into distant forest. Trace remaining coast/forest horizon with geometry-specific matte, and separate wet sand/foam and reconstruct dune grass ground with verified art. No camera freeze or production QA before complete layers, real composites, audit_assets.py, optimize_png_idat.py and full readback. Prioritize independent local TODO when feasible."
+  },
+  "last_baltyk_distant_shore": {
+    "report": "docs/wallpapers/audit/2026-12-04/baltyk-distant-shore-matte.json",
+    "decision": "PARTIAL_NATIVE_DISTANT_SHORE_MATTE_AND_OWNERSHIP_V2",
+    "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a",
+    "masks": [
+      {
+        "path": "assets/wallpapers/fixtures/region-baltyk-distant-shore-20261204/matte-edit.png",
+        "bytes": 344,
+        "sha256": "9903e17602a6664373bc3800c7504dc34228ed523096fdc01d8048a92d37cc38",
+        "git_blob_sha": "e7a7377a6346fb2d917ffd27f314c51cd32e286a",
+        "width": 1672,
+        "height": 941,
+        "mode": "1",
+        "media_type": "image/png",
+        "candidate": true,
+        "production_ready": false
+      },
+      {
+        "path": "assets/wallpapers/fixtures/region-baltyk-distant-shore-20261204/ownership-edit.png",
+        "bytes": 343,
+        "sha256": "cbed4130a21827b82b0e5381805073e2ee3e6777d3ecc8d1b58fa541dc2969be",
+        "git_blob_sha": "255d27f378b7634a5881cc53dddc32f815d65c5a",
+        "width": 1672,
+        "height": 941,
+        "mode": "1",
+        "media_type": "image/png",
+        "candidate": true,
+        "production_ready": false
+      }
+    ],
+    "replay_script": "scripts/wallpapers/replay_baltyk_distant_shore.py"
   }
 }

@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "id": "region-baltyk-20261204T1256Z-distant-shore",
+  "run_id": "wallpapers-20261204T1256Z-baltyk-distant-shore",
+  "task_id": "region-baltyk:BASE",
+  "scene_id": "region-baltyk",
+  "source_head": "aabf486b93074780de8515e838023c7a78a65c76",
+  "lease_commit": "f66f5b6095ccf1a5ec72074f18a5dea36da93398",
+  "report": "docs/wallpapers/audit/2026-12-04/baltyk-distant-shore-matte.json",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PARTIAL_NATIVE_DISTANT_SHORE_MATTE_AND_OWNERSHIP_V2",
+  "production_ready": false,
+  "source_path": "assets/wallpapers/candidates/region-baltyk-v1/source_master.png",
+  "source_sha256": "37340b9074bb803f8a601ad5735fd52139dee4d3a9dc1d3d93313a6f6715b99a",
+  "source_bytes": 1837307,
+  "source_dimensions": [
+    1672,
+    941
+  ],
+  "source_library_recovery": true,
+  "prior_forest_report": "docs/wallpapers/audit/2026-12-04/baltyk-forest-edge-matte.json",
+  "prior_exact_replay_files": 6,
+  "prior_ground_sha256": "b234feabddfcba61387ef27ce1afcb15635537e54b168405b3de6c08d213f539",
+  "prior_water_sha256": "24524e60d328b24f2e38fe9777bfd9bd53a2c5b6618120fcf9e75ce3fd025940",
+  "prior_day_sha256": "6502ea8ede21a2fd9f6a05e0bc5744974fb3197e495419d3b39686fe929f54fb",
+  "prior_night_sha256": "3f54c8181f3e1b6d8601b97f747c1a4de0d58242110bd6f59bc21bc0ba695921",
+  "reference": {
+    "prior_photo_review": "docs/wallpapers/audit/2026-12-04/baltyk-forest-edge-matte.json",
+    "source_observed_this_run": true,
+    "new_external_photo_review": false
+  },
+  "roi_xyxy": [
+    680,
+    410,
+    900,
+    450
+  ],
+  "guide_xy": [
+    [
+      700,
+      425
+    ],
+    [
+      720,
+      426
+    ],
+    [
+      740,
+      426
+    ],
+    [
+      760,
+      426
+    ],
+    [
+      780,
+      427
+    ],
+    [
+      800,
+      428
+    ],
+    [
+      820,
+      429
+    ],
+    [
+      840,
+      431
+    ],
+    [
+      850,
+      432
+    ],
+    [
+      860,
+      435
+    ],
+    [
+      865,
+      436
+    ],
+    [
+      870,
+      437
+    ]
+  ],
+  "method": "Column-specific measured silhouette trace, local RGB foreground/background donors with separate sea/forest constraints at x688, conservative polyline along the visible dry beach; do not assign ambiguous foam to land. Prior registered layers are hash-pinned and all edits spatially bounded.",
+  "trials": [
+    {
+      "name": "v1",
+      "alpha_rgb_changed": 312,
+      "restored_pixels": 164,
+      "role_only_pixels": 505,
+      "magenta_before": 136,
+      "magenta_after": 2,
+      "decision": "conservative fallback; weak purple residual along distant edge"
+    },
+    {
+      "name": "v2",
+      "alpha_rgb_changed": 340,
+      "restored_pixels": 164,
+      "role_only_pixels": 505,
+      "magenta_before": 136,
+      "magenta_after": 2,
+      "decision": "preferred; 28 more bounded weak-fringe pixels, locally constrained forest colors"
+    }
+  ],
+  "matte_pixels": 340,
+  "restored_edge_pixels": 164,
+  "role_only_pixels": 505,
+  "water_removed": 505,
+  "water_added": 6,
+  "alpha_changed": 340,
+  "rgb_changed": 340,
+  "outside_changes": 0,
+  "overlap_pixels": 0,
+  "diagnostic_day_magenta_before": 136,
+  "diagnostic_day_magenta_after": 2,
+  "diagnostic_night_magenta_before": 136,
+  "diagnostic_night_magenta_after": 2,
+  "magenta_metric": "In ROI, R-G>25 and B-G>25 on each diagnostic composite.",
+  "native_replay_byte_identical": 10,
+  "png_crc_decode_hash_pass": 10,
+  "equivalent_idat_dry_run_savings_bytes": 34,
+  "optimization_written": false,
+  "masks": [
+    {
+      "path": "assets/wallpapers/fixtures/region-baltyk-distant-shore-20261204/matte-edit.png",
+      "bytes": 344,
+      "sha256": "9903e17602a6664373bc3800c7504dc34228ed523096fdc01d8048a92d37cc38",
+      "git_blob_sha": "e7a7377a6346fb2d917ffd27f314c51cd32e286a",
+      "width": 1672,
+      "height": 941,
+      "mode": "1",
+      "media_type": "image/png",
+      "candidate": true,
+      "production_ready": false
+    },
+    {
+      "path": "assets/wallpapers/fixtures/region-baltyk-distant-shore-20261204/ownership-edit.png",
+      "bytes": 343,
+      "sha256": "cbed4130a21827b82b0e5381805073e2ee3e6777d3ecc8d1b58fa541dc2969be",
+      "git_blob_sha": "255d27f378b7634a5881cc53dddc32f815d65c5a",
+      "width": 1672,
+      "height": 941,
+      "mode": "1",
+      "media_type": "image/png",
+      "candidate": true,
+      "production_ready": false
+    }
+  ],
+  "script_path": "scripts/wallpapers/replay_baltyk_distant_shore.py",
+  "script_sha256": "a50043ce6aef6458d94422554078c271380b95cdbecf8679dc616bdd642c184d",
+  "script_bytes": 6585,
+  "script_git_blob": "71bca66beb23bcc246d185239ff7210261006bba",
+  "replay_command": "First run replay_baltyk_forest.py <exact-source.png> <prior-shore-fixture.png> <prior-dir> --restore-sky-edge; then replay_baltyk_distant_shore.py <exact-source.png> <prior-dir> <out>",
+  "visual_review": "Actual source and gridded original, both trials' day crops, v1/v2 night crops, v1 ownership overlay and v2 full day composite inspected. Visible continuous strong purple line reduced without changing forest/beach geometry. Some weak dark purple edge remains; role-only pixels preserve exact composite. Day/night backgrounds are diagnostics, not a fully relit scene.",
+  "local_outputs": [
+    {
+      "file": "ground-candidate.png",
+      "bytes": 1106193,
+      "sha256": "2d24060d95bf738b6ea203d3849fe7c2baae6c00777d6a15a534d32c5e0c3f1c"
+    },
+    {
+      "file": "water-candidate.png",
+      "bytes": 269312,
+      "sha256": "6ab13b526a42a6df270feb4501af2ce84ea168733db12e10a6cf797f7e7d8369"
+    },
+    {
+      "file": "opacity.png",
+      "bytes": 6475,
+      "sha256": "fc16b02f186cc9a3feeba51ec4d108a8fee698ddc7b89c4e59061fd03a120664"
+    },
+    {
+      "file": "matte-edit.png",
+      "bytes": 344,
+      "sha256": "9903e17602a6664373bc3800c7504dc34228ed523096fdc01d8048a92d37cc38"
+    },
+    {
+      "file": "ownership-edit.png",
+      "bytes": 343,
+      "sha256": "cbed4130a21827b82b0e5381805073e2ee3e6777d3ecc8d1b58fa541dc2969be"
+    },
+    {
+      "file": "day-composite.png",
+      "bytes": 1334758,
+      "sha256": "94de841ed91caa5c262e576ebb9adbd9d85f53ac05e46f0223316e1274ab1b07"
+    },
+    {
+      "file": "day-before-after.png",
+      "bytes": 38787,
+      "sha256": "6a5d2b395c7f177ef649414d156f271fcae505a290ccbe97d162dc9422241184"
+    },
+    {
+      "file": "night-composite.png",
+      "bytes": 1333137,
+      "sha256": "4a3ee443c90a98bfd676c76e08ef54c4f03be2a55aa720903ca257fbaef7d45e"
+    },
+    {
+      "file": "night-before-after.png",
+      "bytes": 38460,
+      "sha256": "6f9cfd7c424840282559e803d9c37089f7afbd1dd06b038280d2efaecc1a90ad"
+    },
+    {
+      "file": "ownership-overlay.png",
+      "bytes": 21950,
+      "sha256": "9b5e5e331c553ee373b41a9e3db106a77f8d974c481b8161a4603be3bf37f7ca"
+    }
+  ],
+  "new_generations": 0,
+  "new_done": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "production_audit": false,
+  "limitations": [
+    "Only two compact exact masks and source-pinned replay script published. Full RGBA candidates and composites remain local; native GitHub DNS unavailable.",
+    "Equivalent local CRC/IDAT dry run, not full production audit_assets.py or execution of the repository optimizer; no final BASE.",
+    "No new Hiellego repair or independent generation; this run is one concrete technical gate. No new external photo inspection, earlier reference review retained."
+  ],
+  "next_action": "Preserve exact native RGB, earlier shore, open-sea and forest-edge replays, and this v2 distant-shore replay. Do not repeat this bounded matte/shore-trace method without changed input. A few faint purple pixels remain at the distant tip; enclosed branch openings farther right, independent foam/wet-sand ownership and dune-grass ground/vegetation are still unresolved. Next use a distinct bounded source-guided foam/wet-sand separation or advance an independent scene; prioritize Hiellego when an appropriate registered art donor is available and independent TODO BASE. No production promotion before all layers, true composites, production audits and complete readback."
+}

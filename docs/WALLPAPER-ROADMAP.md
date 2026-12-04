@@ -973,3 +973,8 @@ Na dokładnym RGB i poprzedniej masce przyboju odtworzono 2 040 półprzezroczys
 ## 2026-12-04 — Bałtyk: miękka alfa krawędzi lasu
 
 Na dokładnym RGB i poprzednim replay przyboju/horyzontu wykonano dwie próby. Preferowana v2: 1 204 piksele RGB/alfa zmienione, 269 odzyskanych częściowo widocznych pikseli; magentowy zafarb 907→120 w obu kompozytach diagnostycznych. Poprzedni rzeczywisty kompozyt dzienny poza maską bez zmian, warstwa wody identyczna SHA-256, 8/8 plików replay identycznych. Zachowano oryginał. ACCEPT_FOR_REPAIR / REWORK / QUEUED; pozostały zamknięte prześwity gałęzi i daleki brzeg, piana/mokry piasek, trawy, produkcyjne QA. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/baltyk-forest-edge-matte.json).
+
+
+## 2026-12-04 — Bałtyk: daleki brzeg, miękka alfa i przypisanie wody
+
+Na odzyskanym dokładnym RGB i sześciu odtworzonych plikach poprzedniego replay wykonano dwie próby śledzenia sylwetki i suchego brzegu. Preferowana v2: 340 pikseli RGB/alfa zmienionych, 164 odzyskane piksele krawędzi, 505 pikseli lasu/piasku usuniętych z domeny wody bez zmiany ich kompozytu, 6 pikseli dodanych do wody. Magentowy zafarb 136→2 na obu tłach diagnostycznych; brak zmian poza maską, nakładania warstw; 10/10 plików replay identycznych. Dwie maski i skrypt zachowane, pełne warstwy lokalne. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pozostały drobne resztki zafarbu, piana/mokry piasek, trawy, komplet warstw i produkcyjny audyt. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/baltyk-distant-shore-matte.json).
