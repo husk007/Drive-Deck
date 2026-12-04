@@ -983,3 +983,8 @@ Na odzyskanym dokładnym RGB i sześciu odtworzonych plikach poprzedniego replay
 ## 2026-12-04 — Bałtyk: rdzeń piany i mokrego piasku
 
 Na dokładnym RGB i wcześniejszym kompozycie dziennym wykonano dwie próby separacji materiałów. Wybrana v2: 5 683 piksele piany, 10 875 pikseli mokrego piasku, brak nakładania. Złożenie z pianą identyczne bajtowo z poprzednim kompozytem, zmiany tylko w odpowiednich maskach; 9/9 lokalnych plików powtarzalnych. Wersja bez piany pozostawia resztki grzbietów fal, test mokrości ma ostre krawędzie i zakończenie x780. To rdzenie masek, nie finalna warstwa. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/baltyk-foam-wet-sand-core.json).
+
+
+## 2026-12-04 — Bałtyk: miękkie przejście mokrego piasku (pilot v2)
+
+Odtworzono dokładnie poprzedni rdzeń i test twardej maski, korzystając z oryginalnego RGB i przypiętego kompozytu. Dwie próby: przestrzenne zmiękczenie oraz modulacja kontrastem źródła. V2: 15 914 pikseli maski, 15 640 półtonów; skoki wewnętrzne >=128/255 na sąsiadach lądu 1728 → 0, maksimum na ostatnich sześciu kolumnach 255 → 5, bez ingerencji w wodę i poza domenę. Obejrzano porównanie i pełny kompozyt, 8/8 PNG powtarzalne. Zachowano oryginał oraz skrypt odtwarzający; maska i podglądy pozostają lokalne. ACCEPT_FOR_REPAIR / REWORK / QUEUED; nie jest to finalny materiał, relighting ani nowy BASE. Kolejny przebieg: niezależny TODO lub rzeczywisty donor artystyczny Hiellego, bez powtarzania tego samego progu. Brak nowych DONE, generacji i przekazań. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/baltyk-wet-sand-soft-transition.json).
