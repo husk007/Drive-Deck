@@ -33,8 +33,7 @@
   },
   "status_counts": {
     "DONE": 4,
-    "IN_PROGRESS": 1,
-    "REWORK": 2,
+    "REWORK": 3,
     "TODO": 41
   },
   "scenes": [
@@ -356,7 +355,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -370,22 +369,15 @@
       "qa": {},
       "notes": "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.,W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.,Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.,2026-12-01: PR #15 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained.,Upper louver local pilot: 1,183 changed pixels, 0 outside aperture boxes; old active transfer unchanged. docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json,2026-12-02: registered lower-lancet repair from exact v2 + original v1 donor; 4608 changed pixels, zero outside patch boxes; verified new ZIP handoff. docs/wallpapers/audit/2026-12-01/wiskitki-registered-redelivery-2304.json\n2026-12-04: Exact original intake #18 independently verified; ACCEPT_FOR_REPAIR only. Correct upper gables and reddish louvers with registered donor, protect restored lancets; separate vegetation/architecture and refine spire/fence matte.",
       "queue_order": -996,
-      "lease": {
-        "run_id": "wallpapers-20261204T1556Z-wiskitki-aperture-domain",
-        "started_at": "2026-12-04T15:56:00Z",
-        "heartbeat_at": "2026-12-04T15:56:00Z",
-        "expires_at": "2026-12-04T16:45:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "785f4500cc5ade0ae06460208b6a357c01c8a8ad"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Correct upper gables and reddish louvers with registered donor, protect restored lancets; separate vegetation/architecture and refine spire/fence matte.",
+        "next_action": "Use conservative central upper-louver core as a candidate edit domain with a registered red-brown louver donor, keep lower lancets and original RGB. Obtain genuinely new gable geometry and verified planting anchors; do not extend into sills or treat as LIGHT. Continue independent TODO when original delivery and immediate QA are possible.",
         "progress_evidence_required": true,
-        "active_method": "Source-pinned full RGB decode and bounded upper louver aperture ownership mask; preserve corrected lower lancets and all RGB. Compare mask overlay to source and real references. No new handoff or production DONE.",
+        "active_method": null,
         "best_version": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "accepted_for_repair": true,
@@ -799,7 +791,44 @@
             "production_ready": false,
             "method": "Commit-pinned GitHub contents API base64 decoded completely; independently computed SHA-256 over all decoded bytes (SHA-256 implementation self-tested against abc standard vector), compared with immutable Termux receipt. Not production layer QA."
           }
-        ]
+        ],
+        "latest_upper_louver_domain": {
+          "run_id": "wallpapers-20261204T1556Z-wiskitki-aperture-domain",
+          "task_id": "wiskitki-kosciol:BASE",
+          "scene_id": "wiskitki-kosciol",
+          "report": "docs/wallpapers/audit/2026-12-04/wiskitki-upper-louver-domain.json",
+          "source_commit": "785f4500cc5ade0ae06460208b6a357c01c8a8ad",
+          "source_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-a2b81b9fe15e96a4/master.png",
+          "source_sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e",
+          "source_bytes": 1687489,
+          "decision": "PARTIAL_UPPER_LOUVER_OWNERSHIP_CORE_V1",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "mask_path": "assets/wallpapers/fixtures/wiskitki-upper-louver-domain-20261204/upper-louver-core.png",
+          "mask_sha256": "687022475ee9ca8851038e4fca8810e97f5ca562ea3236298e88f78c280356ab",
+          "mask_bytes": 391,
+          "mask_git_blob": "0b850487a3415ac43bda65b92fd89e28b4e66a6f",
+          "mask_pixels": 1253,
+          "script_path": "scripts/wallpapers/replay_wiskitki_upper_louver_domain.py",
+          "script_git_blob": "86a68532ced9bf1432813d2cd9a3f5621403c65d",
+          "production_ready": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 0,
+          "lease_released": true,
+          "next_action": "Use conservative central upper-louver core as a candidate edit domain with a registered red-brown louver donor, keep lower lancets and original RGB. Obtain genuinely new gable geometry and verified planting anchors; do not extend into sills or treat as LIGHT. Continue independent TODO when original delivery and immediate QA are possible.",
+          "before": {
+            "state": "ACTIVE",
+            "method": "Source-pinned full RGB decode and bounded upper louver aperture ownership mask; preserve corrected lower lancets and all RGB. Compare mask overlay to source and real references. No new handoff or production DONE.",
+            "best_version": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
+            "best_master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-a2b81b9fe15e96a4/master.png"
+          },
+          "after": {
+            "state": "QUEUED",
+            "best_version": "wiskitki-kosciol-20261201T2304Z-local-recovery-v1",
+            "best_master_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-a2b81b9fe15e96a4/master.png"
+          }
+        }
       },
       "lease_history": [
         {
@@ -3576,5 +3605,31 @@
         "main_full_native_readback": "PENDING before production DONE"
       }
     ]
+  },
+  "last_wiskitki_upper_louver_domain": {
+    "run_id": "wallpapers-20261204T1556Z-wiskitki-aperture-domain",
+    "task_id": "wiskitki-kosciol:BASE",
+    "scene_id": "wiskitki-kosciol",
+    "report": "docs/wallpapers/audit/2026-12-04/wiskitki-upper-louver-domain.json",
+    "source_commit": "785f4500cc5ade0ae06460208b6a357c01c8a8ad",
+    "source_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-a2b81b9fe15e96a4/master.png",
+    "source_sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e",
+    "source_bytes": 1687489,
+    "decision": "PARTIAL_UPPER_LOUVER_OWNERSHIP_CORE_V1",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "mask_path": "assets/wallpapers/fixtures/wiskitki-upper-louver-domain-20261204/upper-louver-core.png",
+    "mask_sha256": "687022475ee9ca8851038e4fca8810e97f5ca562ea3236298e88f78c280356ab",
+    "mask_bytes": 391,
+    "mask_git_blob": "0b850487a3415ac43bda65b92fd89e28b4e66a6f",
+    "mask_pixels": 1253,
+    "script_path": "scripts/wallpapers/replay_wiskitki_upper_louver_domain.py",
+    "script_git_blob": "86a68532ced9bf1432813d2cd9a3f5621403c65d",
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0,
+    "lease_released": true,
+    "next_action": "Use conservative central upper-louver core as a candidate edit domain with a registered red-brown louver donor, keep lower lancets and original RGB. Obtain genuinely new gable geometry and verified planting anchors; do not extend into sills or treat as LIGHT. Continue independent TODO when original delivery and immediate QA are possible."
   }
 }

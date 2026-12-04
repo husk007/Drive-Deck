@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261204T1556Z-wiskitki-aperture-domain",
+  "task_id": "wiskitki-kosciol:BASE",
+  "scene_id": "wiskitki-kosciol",
+  "report": "docs/wallpapers/audit/2026-12-04/wiskitki-upper-louver-domain.json",
+  "source_commit": "785f4500cc5ade0ae06460208b6a357c01c8a8ad",
+  "source_path": "assets/wallpapers/candidates/wiskitki-kosciol-local-intake-a2b81b9fe15e96a4/master.png",
+  "source_sha256": "a2b81b9fe15e96a4ffb71d234981b2e699fa474d75f11213a831ffa63478fd7e",
+  "source_bytes": 1687489,
+  "decision": "PARTIAL_UPPER_LOUVER_OWNERSHIP_CORE_V1",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "mask_path": "assets/wallpapers/fixtures/wiskitki-upper-louver-domain-20261204/upper-louver-core.png",
+  "mask_sha256": "687022475ee9ca8851038e4fca8810e97f5ca562ea3236298e88f78c280356ab",
+  "mask_bytes": 391,
+  "mask_git_blob": "0b850487a3415ac43bda65b92fd89e28b4e66a6f",
+  "mask_pixels": 1253,
+  "script_path": "scripts/wallpapers/replay_wiskitki_upper_louver_domain.py",
+  "script_git_blob": "86a68532ced9bf1432813d2cd9a3f5621403c65d",
+  "production_ready": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "lease_released": true,
+  "next_action": "Use conservative central upper-louver core as a candidate edit domain with a registered red-brown louver donor, keep lower lancets and original RGB. Obtain genuinely new gable geometry and verified planting anchors; do not extend into sills or treat as LIGHT. Continue independent TODO when original delivery and immediate QA are possible.",
+  "lease_commit": "612f900ffbbe5617e59cdbc17558bef0a4ed9c9f",
+  "source": {
+    "git_blob": "70b8dfe5495f10c1fe8c5b20be1123f2cbabd783",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "full_sha256_verified_in_connector": true,
+    "sha256_abc_vector_self_test": true,
+    "full_decode": true,
+    "deflate_adler32_verified": true,
+    "native_full_source_available": false
+  },
+  "reference_views": [
+    "https://www.dioblina.eu/Kosciol_Wszystkich_Swietych_i_sw_Stanislawa",
+    "https://warszawa.wyborcza.pl/warszawa/7%2C54420%2C30602766%2Cmaciej-lasek-zaczyna-porzadki-personalne-w-spolce-cpk-polecialy.html",
+    "https://finanse.wp.pl/400-tys-zl-na-remont-kosciola-parafia-pochwalila-sie-wsparciem-od-cpk-6983318377114112a"
+  ],
+  "visual_review": "Both actual imported review images and the two native RGB crops from exact source were inspected against three photographs. Actual pointed gables rising into the spire base and red-brown louvers remain unresolved. V1 follows dark central aperture cores without touching trim; V2 catches sill/trim and touches left ROI edge. Cyan overlays on both actual native crops compared. No recoloring, geometry, light emission or source RGB change.",
+  "trials": [
+    {
+      "name": "v1",
+      "threshold": 115,
+      "left": 557,
+      "right": 696,
+      "total": 1253,
+      "left_bounds": [
+        903,
+        221,
+        912,
+        286
+      ],
+      "right_bounds": [
+        1331,
+        238,
+        1343,
+        302
+      ],
+      "roi_boundary_touch": false,
+      "selected": true
+    },
+    {
+      "name": "v2",
+      "threshold": 155,
+      "left": 630,
+      "right": 779,
+      "total": 1409,
+      "left_roi_boundary_touch": true,
+      "selected": false
+    }
+  ],
+  "mask": {
+    "dimensions": [
+      1672,
+      941
+    ],
+    "mode": "1",
+    "pixel_sha256_l8": "348f5d6c63cb5e148a5e4fc5114ad6632af41767d984ddc459f00adedfed07bb",
+    "nonzero_pixels": 1253,
+    "local_native_hashlib": true,
+    "full_pillow_decode": true,
+    "crc_checks": 3,
+    "idat_optimization_equivalent": {
+      "original_idat_bytes": 334,
+      "best_idat_bytes": 334,
+      "unchanged": true
+    }
+  },
+  "replay": {
+    "native_full_source_execution": "NOT_RUN: source bytes only available in connector; exact row runs reconstructed natively."
+  },
+  "skierniewice": {
+    "decision": "BLOCKED_INPUT_FOR_ORIGINAL_RECOVERY",
+    "old_original_blobs": [
+      "e42fef340af5963a7802e5859f5f522e7b0ea88a",
+      "f7f138a26355ebefc3f40b4902b9d4d7e4eda074"
+    ],
+    "blob_fetch_results": [
+      "404",
+      "404"
+    ],
+    "exact_filename_library_search_results": 0,
+    "old_visual_decisions_preserved": true,
+    "new_generation": false
+  },
+  "limits": [
+    "No native GitHub DNS. Full source decoded in connector, not native compositor.",
+    "No new master or handoff; safe post-generation delivery and immediate QA not established.",
+    "No production audit_assets.py, no production BASE output or camera freeze."
+  ],
+  "counts": {
+    "main": {
+      "DONE": 62,
+      "REWORK": 40,
+      "TODO": 507,
+      "REVIEW": 1
+    },
+    "local": {
+      "DONE": 4,
+      "REWORK": 3,
+      "TODO": 41
+    }
+  }
+}

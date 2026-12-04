@@ -1397,3 +1397,8 @@ Na dokładnym RGB i wcześniejszym kompozycie dziennym wykonano dwie próby sepa
 ## 2026-12-04 — Bałtyk: miękkie przejście mokrego piasku (pilot v2)
 
 Odtworzono dokładnie poprzedni rdzeń i test twardej maski, korzystając z oryginalnego RGB i przypiętego kompozytu. Dwie próby: przestrzenne zmiękczenie oraz modulacja kontrastem źródła. V2: 15 914 pikseli maski, 15 640 półtonów; skoki wewnętrzne >=128/255 na sąsiadach lądu 1728 → 0, maksimum na ostatnich sześciu kolumnach 255 → 5, bez ingerencji w wodę i poza domenę. Obejrzano porównanie i pełny kompozyt, 8/8 PNG powtarzalne. Zachowano oryginał oraz skrypt odtwarzający; maska i podglądy pozostają lokalne. ACCEPT_FOR_REPAIR / REWORK / QUEUED; nie jest to finalny materiał, relighting ani nowy BASE. Kolejny przebieg: niezależny TODO lub rzeczywisty donor artystyczny Hiellego, bez powtarzania tego samego progu. Brak nowych DONE, generacji i przekazań. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/baltyk-wet-sand-soft-transition.json).
+
+
+## 2026-12-04 — Wiskitki: konserwatywny rdzeń dwóch górnych żaluzji
+
+Pełne RGB 1672×941, a2b81b9fe15e… zweryfikowane i rozkodowane z przypiętego main. Oględziny rzeczywistych zdjęć i dwóch wariantów nakładki: v1 1253 piksele (557+696) izoluje ciemne wnętrza; v2 1409 pikseli obejmuje fragment parapetu, odrzucony. Maska techniczna do celowanej naprawy, RGB bez zmian, REWORK/QUEUED; żaden BASE/QA DONE. Skierniewice: dwie poprzednie kopie niedostępne w GitHub (404), brak odnalezionego oryginału, bez nowej rezerwacji. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/wiskitki-upper-louver-domain.json).

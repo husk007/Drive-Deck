@@ -1,5 +1,10 @@
 
 
+## 2026-12-04 — Wiskitki: konserwatywny rdzeń dwóch górnych żaluzji
+
+Pełne RGB 1672×941, a2b81b9fe15e… zweryfikowane i rozkodowane z przypiętego main. Oględziny rzeczywistych zdjęć i dwóch wariantów nakładki: v1 1253 piksele (557+696) izoluje ciemne wnętrza; v2 1409 pikseli obejmuje fragment parapetu, odrzucony. Maska techniczna do celowanej naprawy, RGB bez zmian, REWORK/QUEUED; żaden BASE/QA DONE. Skierniewice: dwie poprzednie kopie niedostępne w GitHub (404), brak odnalezionego oryginału, bez nowej rezerwacji. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/wiskitki-upper-louver-domain.json).
+
+
 ## 2026-12-04 — odbiór czterech oczekujących masterów Termux
 
 PR #21 Hiellego, #18 Wiskitki, #19 Gliwice, #20 Zabrze: 12/12 pełnych plików zgodnych z SHA-256 i rozmiarem receipt, 4/4 masterów (8358365 B), REF/camera bez zmian, obejrzane podglądy i referencje. ACCEPT_FOR_REPAIR, wszystkie cztery BASE pozostają REWORK; limit handoff 4 → 0. Żadnego nowego DONE, generacji lub naprawy pikselowej. Pełny eksport i audyt nadal wymagane. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-04/four-pending-intake-reconciliation.json).
