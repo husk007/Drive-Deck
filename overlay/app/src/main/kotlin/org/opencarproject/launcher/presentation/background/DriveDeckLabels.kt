@@ -39,6 +39,7 @@ object DriveDeckLabels {
     @StringRes fun of(source: SceneSource): Int = when (source) {
         SceneSource.MANUAL -> R.string.drivedeck_source_manual
         SceneSource.LOCATION -> R.string.drivedeck_source_location
+        SceneSource.LAST_LOCATION -> R.string.drivedeck_source_last_location
         SceneSource.FALLBACK -> R.string.drivedeck_source_fallback
     }
 

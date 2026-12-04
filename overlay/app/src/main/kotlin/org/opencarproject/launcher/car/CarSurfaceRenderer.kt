@@ -164,7 +164,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         jobs += scope.launch {
             while (isActive) {
                 withContext(Dispatchers.IO) { engine.updateLocation() }
-                DriveDeckWeather.refreshIfOld(carContext, frame?.state?.scene?.id ?: engine.located?.id)
+                DriveDeckWeather.refreshIfOld(carContext, frame?.state?.scene?.id ?: engine.located?.id ?: engine.remembered?.sceneId)
                 MediaSessionSource.resync()
                 refresh()
                 // Wake at the next minute so the clock is exact.

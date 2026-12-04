@@ -55,6 +55,39 @@ SCENES: dict[str, dict] = {
                  "canopy_gap_rows": 440},
 }
 
+# Layers replaced by the wallpaper runner's local edge/aperture repairs (same canvas, few pixels).
+REPAIRED = {
+    f"{FB}/warszawa-pkin/architecture.png": "candidates/warszawa-pkin-field-v1-edge-20261202/architecture.png",
+    f"{FB}/krakow-sukiennice/architecture.png": "candidates/krakow-sukiennice-field-v1-edge-20261203/architecture.png",
+    f"{FB}/gdansk-zuraw/architecture.png": "candidates/gdansk-zuraw-field-v1-edge-20261203/architecture.png",
+    f"{FB}/wroclaw-ratusz/architecture.png": "candidates/wroclaw-ratusz-field-v1-edge-20261203/architecture.png",
+    f"{FB}/poznan-ratusz/architecture.png": "candidates/poznan-ratusz-field-v1-edge-20261203/architecture.png",
+    f"{FB}/szczecin-waly-chrobrego/architecture.png": "candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/architecture.png",
+}
+
+# Single RGB masters delivered by the runner (phone intake, ACCEPT_FOR_REPAIR, not BASE DONE),
+# painted on a flat magenta key. The key is removed here; layers/masks come later in production.
+MASTERS: dict[str, str] = {
+    "BIALYSTOK": "candidates/bialystok-palac-branickich-local-intake-bb5c599a3584ba3d/master.png",
+    "BIELSKO_BIALA": "candidates/bielsko-biala-ratusz-local-intake-3da1c4292a7f0518/master.png",
+    "BYDGOSZCZ": "candidates/bydgoszcz-spichrze-local-intake-31f1e1c76755cf3e/master.png",
+    "CZESTOCHOWA": "candidates/czestochowa-jasna-gora-local-intake-bf5db20f651c264c/master.png",
+    "GLIWICE": "candidates/gliwice-radiostacja-local-intake-527c9afc5262d6ea/master.png",
+    "GRODZISK_MAZOWIECKI": "candidates/grodzisk-mazowiecki-kosciol-local-intake-7c87d1e895ec135b/master.png",
+    "KIELCE": "candidates/kielce-palac-biskupow-local-intake-04a0dad205b33eed/master.png",
+    "LUBLIN": "candidates/lublin-brama-krakowska-local-intake-7fc2289c2241bb1b/master.png",
+    "MSZCZONOW": "candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
+    "OLSZTYN": "candidates/olsztyn-zamek-local-intake-d5f364ad2c8ae066/master.png",
+    "OPOLE": "candidates/opole-ratusz-local-intake-3e193d704a07a889/master.png",
+    "RADOM": "candidates/radom-ratusz-local-intake-c38a8adce93a2df2/master.png",
+    "RZESZOW": "candidates/rzeszow-ratusz-local-intake-13003ed8cebc4f22/master.png",
+    "WISKITKI": "candidates/wiskitki-kosciol-local-intake-a2b81b9fe15e96a4/master.png",
+    "ZABRZE": "candidates/zabrze-wieza-cisnien-local-intake-15973b75cc5ed04c/master.png",
+}
+
+# Masters whose key shows through thin bare branches: the low (natural) interior threshold.
+MASTER_FOLIAGE = {"BIALYSTOK"}
+
 # Landscapes without genuinely violet objects: foliage gaps get the stronger key removal.
 NATURAL = {"BALTIC", "KASZUBY", "MASURIA", "JURA", "TATRY", "BIESZCZADY", "ROZTOCZE"}
 
@@ -130,7 +163,7 @@ def edge_band(alpha: np.ndarray, radius: int = 3) -> np.ndarray:
     return grown & (alpha > 0)
 
 
-def despill(im: Image.Image, interior_threshold: float = 35.0) -> tuple[Image.Image, dict]:
+def despill(im: Image.Image, interior_threshold: float = 35.0, key: np.ndarray = KEY) -> tuple[Image.Image, dict]:
     """Unmixes the chroma key: P = t*KEY + (1-t)*F. Key share t comes from the violet excess.
 
     Sky seen through gaps (crowns, rigging) was painted as key colour, partly blended with the
@@ -146,13 +179,13 @@ def despill(im: Image.Image, interior_threshold: float = 35.0) -> tuple[Image.Im
     band = edge_band(alpha.astype(np.uint8))
     threshold = np.where(band, min(20.0, interior_threshold), interior_threshold)
     selected = (excess > threshold) & (alpha > 0) & (rgb[..., 2] > rgb[..., 1]) & (rgb[..., 0] > rgb[..., 1])
-    key_excess = float(min(KEY[0], KEY[2]) - KEY[1])  # 185
+    key_excess = float(min(key[0], key[2]) - key[1])  # 185 for the field batch key
     t = np.clip(excess / key_excess, 0.0, 1.0)
     t = np.where(selected, t, 0.0)
     gone = t > 0.85
     keep = selected & ~gone
     denom = np.maximum(1.0 - t, 0.15)[..., None]
-    unmixed = np.clip((rgb - t[..., None] * KEY) / denom, 0, 255)
+    unmixed = np.clip((rgb - t[..., None] * key) / denom, 0, 255)
     rgb = np.where(keep[..., None], unmixed, rgb)
     alpha = np.where(keep, alpha * (1.0 - t), alpha)
     alpha = np.where(gone, 0.0, alpha)
@@ -187,11 +220,31 @@ def composite(layers: list[str], interior_threshold: float = 35.0) -> tuple[Imag
     canvas = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
     sources = []
     for rel in layers:
-        im, info = load_layer(rel)
+        im, info = load_layer(REPAIRED.get(rel, rel))
         canvas.alpha_composite(im)
         sources.append(info)
     canvas, report = despill(canvas, interior_threshold)
     return canvas, sources, report
+
+
+def key_out_master(rel: str, interior_threshold: float = 35.0) -> tuple[Image.Image, list[dict], dict]:
+    """Flat magenta background of an RGB master -> transparent, then the same unmixing as layers.
+
+    The key colour is measured on the top row (always background in these masters). Pixels at
+    least 85 % key become transparent first, so the following despill treats their neighbours
+    as alpha edges (lower threshold) and unmixes the blended fringe and sky seen through gaps.
+    """
+    im, info = load_layer(rel)
+    a = np.array(im).astype(np.float32)
+    top = a[0, :, :3][a[0, :, 3] > 0]
+    key = np.median(top, axis=0) if len(top) and violet_excess(np.median(top, axis=0)[None])[0] > 150 else KEY
+    key_excess = float(min(key[0], key[2]) - key[1])
+    t = np.clip(violet_excess(a[..., :3]) / key_excess, 0.0, 1.0)
+    keyish = (a[..., 2] > a[..., 1]) & (a[..., 0] > a[..., 1])
+    a[..., 3] = np.where((t > 0.85) & keyish, 0.0, a[..., 3])
+    out, report = despill(Image.fromarray(a.round().astype(np.uint8), "RGBA"), interior_threshold, key)
+    report["key_rgb"] = [round(float(c), 1) for c in key]
+    return out, [info], report
 
 
 def encode(im: Image.Image, opts: dict) -> bytes:
@@ -268,8 +321,9 @@ def build() -> tuple[dict, dict[str, bytes]]:
     index = {
         "schema": 1,
         "canvas": list(CANVAS),
-        "note": "Generated by scripts/build_runtime_wallpapers.py. Source layers are candidates "
-                "(REVIEW/REWORK), used in the app by owner decision of 2026-11-28.",
+        "note": "Generated by scripts/build_runtime_wallpapers.py. Source layers and masters are "
+                "candidates (REVIEW/REWORK), used in the app by owner decision of 2026-11-28; "
+                "runner masters and local repairs added 2026-12-04.",
         "skies": {},
         "bodies": {},
         "scenes": {},
@@ -299,6 +353,15 @@ def build() -> tuple[dict, dict[str, bytes]]:
         files[name] = data
         return {"file": name, "sha256": sha256(data), "bytes": len(data), "top": groundline_top(im),
                 "source_status": status, "sources": sources, "despill": report}
+
+    for scene_id, rel in MASTERS.items():
+        im, sources, report = key_out_master(rel, 12.0 if scene_id in MASTER_FOLIAGE else 35.0)
+        data = encode(im, WEBP_FOREGROUND)
+        name = f"scenes/{scene_id.lower()}.webp"
+        files[name] = data
+        index["scenes"][scene_id] = {"default": {
+            "file": name, "sha256": sha256(data), "bytes": len(data), "top": groundline_top(im),
+            "source_status": "REWORK (ACCEPT_FOR_REPAIR master)", "sources": sources, "despill": report}}
 
     for scene_id, spec in SCENES.items():
         key = scene_id.lower()
