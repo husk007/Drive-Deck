@@ -1,5 +1,10 @@
 
 
+## 2026-12-05 — Skierniewice: odzyskany oryginał z PR #23
+
+Agent Termux dostarczył dokładny master Pałacu Prymasowskiego (2 444 747 bajtów, 1672×941 RGB). Pełny odczyt 3/3 plików z PR i rewizji receipt: zgodne SHA-256; REF/camera bez zmian. Obejrzano oryginał oraz fotografie referencyjne. ACCEPT_FOR_REPAIR, REWORK/QUEUED; skorygować fałszywy centralny szczyt, balkon, pilastry, okna i pawilon. Handoff REVIEWED, 0/4 aktywnych; bez nowej generacji, naprawy pikseli, produkcyjnej alfy, runtime lub nowego DONE. Assets-v1 62/610 DONE, BASE/QA 0/49; lokalne 4/48 DONE. Zmiany PR #22 zachowane (33 eksperymentalne ID runtime). Raport: docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json.
+
+
 ## 2026-12-05 — Sopot: wybrany licencjonowany kadr przed generacją
 
 Zapisano nowy, pojedynczy kadr sopot-molo z rzeczywistego zdjęcia Sopot pier 2.jpg (CC0, 26.11.2017, 54.447756/18.576343, 220°), po obejrzeniu podglądu 960×660. Latarnia, plaża, woda i schody/balustrady po prawej; bez mieszania z wcześniejszym kadrem osiowym. Zapisano przybliżone punkty kontrolne i orientacyjny 16:9, inwentarz warstw oraz historię poprzedniego wyboru. REF pozostaje DONE; BASE TODO, kamera niezamrożona. Brak nowej grafiki, naprawy, handoff i zmian runtime. 62/610 DONE, BASE/QA 0/49, handoff 1/4. Raport: docs/wallpapers/audit/2026-12-05/sopot-licensed-camera-preflight.json.

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-04T21:03:00Z",
+  "updated_on": "2026-12-05",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -1664,12 +1664,13 @@
         "status": "REWORK",
         "production_approved": false,
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "report_path": "docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json",
-        "reviewed_at": "2026-12-04",
+        "report_path": "docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json",
+        "reviewed_at": "2026-12-05",
         "findings": [
           "Actual primary Commons photo and independent oblique photographs inspected in this run. Recognizable two-storey ochre palace, white quoins, rusticated lower storey, tall arched central window, balcony over arched entrance, weathered green roof, right corner pavilion and cobbled drive/lawn. No fatal identity flaw. Main building too close to lateral edges, left side exposed rather than the primary reference right-side view; camera remains unfrozen. Right connecting wing simplified and recessed relative to real polygonal projection; cupola too large, balcony rail heavier, window spacing/detail differs; bare shrubs baked along facade. Ground continuous, no water/people/vehicles/active lights/weather. RGB magenta sky is valid for candidate only.",
           "Actual rendered RGB inspected against observed alternate reference photographs of the palace facade and courtyard. Recognizable low ochre two-storey palace, rusticated lower storey, white quoins and trim, central round-arched upper window, black iron balcony, central arched entry, shallow patinated green roof, right polygonal projecting wing and distinct higher square pavilion. Roofline and planting beds, iron balcony and unlit lamps are usable; continuous cobbles and grass, no baked shrubs or foreground trees, no visible water/people/cars/precipitation or active lights. New master, not the exact old lost original. Left-oblique rather than preferred right-oblique camera; reference shows projecting wing two-storey while candidate projects a single-storey section with recessed wing, tower and main facade window proportions differ. Far too little horizontal clearance (approx. 8 px left and 4 px right in upper 73% mask); generous top clearance (226 px first nonkey row). No fatal loss of place identity. Treat as material for local correction, not geometry freeze or production BASE.",
-          "Observed actual generated RGB and alternate real palace photographs. Recognizable yellow two-storey main block, white quoins and rustication, central arch and iron balcony, green roofs, projecting two-storey polygonal wing and taller right pavilion, continuous cobbles and grass, bare planting sites and unlit lamps. No baked seasonal shrubs, water or active lighting. Nonfatal discrepancies: added central triangular roof pediment, simplified window/pilaster rhythm and overly wide iron balcony; pavilion and roof proportions differ, lateral clearance still narrow. Independent replacement, not identical to either lost original. Camera not frozen; no production alpha, layers or composite."
+          "Observed actual generated RGB and alternate real palace photographs. Recognizable yellow two-storey main block, white quoins and rustication, central arch and iron balcony, green roofs, projecting two-storey polygonal wing and taller right pavilion, continuous cobbles and grass, bare planting sites and unlit lamps. No baked seasonal shrubs, water or active lighting. Nonfatal discrepancies: added central triangular roof pediment, simplified window/pilaster rhythm and overly wide iron balcony; pavilion and roof proportions differ, lateral clearance still narrow. Independent replacement, not identical to either lost original. Camera not frozen; no production alpha, layers or composite.",
+          "Correct identity: pale ochre two-storey palace, weathered green roof, central round-arched upper window, balcony, entrance and continuous cobbled drive/lawn; right polygonal connector and pavilion recognizable. Compared full 1672x941 RGB with primary Commons photo and alternate oblique/entrance images. Added triangular central gable absent in references; balcony too wide, real pilaster/pediment rhythm simplified, entrance arch too round, right wing lacks actual intermediate small windows and tall pavilion attic proportions. Unlit wall lamps supported by entrance photograph; margins narrow but complete silhouette. Bare beds allow future plant placement; no baked water, weather or lights. Color and minor window differences tolerable. No fatal identity flaw. Chroma sky valid as repair input, not final alpha."
         ],
         "camera_frozen": false
       },
@@ -1679,18 +1680,19 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-01: independent RGB master visually accepted for repair; local original/ZIP verified, no production alpha or BASE DONE. docs/wallpapers/audit/2026-12-01/skierniewice-first-master.json",
         "2026-12-01: Skierniewice candidate matte pilot; reference and both composites visually inspected, 6/6 deterministic replay, no BASE approval. docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json",
-        "2026-12-04: owner-requested new replacement after two inaccessible transfers; ACCEPT_FOR_REPAIR; verified current ZIP; awaiting local intake. docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json"
+        "2026-12-04: owner-requested new replacement after two inaccessible transfers; ACCEPT_FOR_REPAIR; verified current ZIP; awaiting local intake. docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json",
+        "2026-12-05: PR #23 exact original received, full byte SHA-256 and receipt verified; ACCEPT_FOR_REPAIR; REWORK unchanged. docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json"
       ],
       "queue_order": -993,
       "lease": null,
-      "updated_at": "2026-12-04T21:03:00Z",
+      "updated_at": "2026-12-05T13:59:26Z",
       "attempts": 4,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
         "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Before camera freeze, locally correct unnecessary central gable, central pilasters and balcony width, real upper-window pediments and roof/pavilion proportions. Widen lateral margins with common reframe if needed. Verify planting footprints from reference; preserve continuous grounds, bare beds and unlit lamps. Then soft-matte chroma key, segment architecture/terrain, compose and audit registered outputs with full remote readback. Do not mark BASE DONE until all contracts pass.",
+        "next_action": "Locally remove false central gable while retaining roof and chimney geometry, narrow balcony and restore actual central pilasters/window pediments; correct projecting wing small intermediate windows and pavilion attic/cornice. Verify conifer and shrub planting anchors and lateral margins before freeze; then soft matte and registered architecture/ground composites.",
         "source_candidates": [
           "skierniewice-palac-prymasowski-20261201T0702Z-master-v1",
           "skierniewice-palac-prymasowski-20261201T2205Z-redelivery-v1",
@@ -1700,12 +1702,11 @@
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json",
-          "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
-          "handoff": "skierniewice-palac-prymasowski-20261204T2101Z-replacement",
-          "state": "WAITING_UPLOAD"
+          "report": "docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json",
+          "decision": "EXACT_ORIGINAL_INTAKE_RECONCILED",
+          "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd"
         },
-        "active_method": "Independent replacement with verified actual palace and wide margins",
+        "active_method": "Local artistic correction of recovered original",
         "latest_technical_fixture": {
           "id": "skierniewice-roof-matte-20261201T0800Z",
           "kind": "candidate_soft_matte_fixture",
@@ -1838,19 +1839,18 @@
             "historical_visual_decision_preserved": true
           }
         ],
-        "best_master_path": null,
+        "best_master_path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
         "active_source": {
-          "source_commit": "ea5003604ea6d5cdc9f29c3da2b79f49afd2caed",
-          "conversation_file_id": "file_000000006fb88210b5eb193dae835cdf",
+          "candidate_id": "skierniewice-palac-prymasowski-20261204T2101Z-replacement-v1",
+          "path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
           "sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
           "bytes": 2444747,
           "width": 1672,
           "height": 941,
-          "availability": "Verified original and ZIP attached; awaiting intake"
+          "ref": "1687ac64aa93b2c3b68270590f1d8c2efd1551f2",
+          "availability": "Exact original received in candidate-only intake; independently verified PR bytes"
         },
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "failure_key": "SKIERNIEWICE_REPLACEMENT_AWAITING_INTAKE",
-        "resume_condition": "Full exact master readback and matching intake receipt or accessible original for local repair",
         "last_transfer_recovery": {
           "run_id": "wallpapers-20261202T0656Z-native-candidate-readback",
           "report": "docs/wallpapers/audit/2026-12-02/native-candidate-readback.json",
@@ -1858,10 +1858,44 @@
           "previous_candidate": "skierniewice-palac-prymasowski-20261201T2205Z-redelivery-v1",
           "sha256": "dc9630e0405ab1e8b6f5a5dc6423c1ca25400c22aefc3d1de03110ba91c1398c",
           "source_available": false
+        },
+        "intake_review": {
+          "report": "docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json",
+          "pr_number": 23,
+          "pr_url": "https://github.com/husk007/AA-launcher-/pull/23",
+          "scene_id": "skierniewice-palac-prymasowski",
+          "handoff_id": "skierniewice-palac-prymasowski-20261204T2101Z-replacement",
+          "source_commit": "ea5003604ea6d5cdc9f29c3da2b79f49afd2caed",
+          "importer_source_commit": "c1b85ebbaa21ace83e67c59b56c567237caacb69",
+          "receipt_commit": "6725bd1963a7750fae19658a5962a53a7542cea2",
+          "intake_head": "1687ac64aa93b2c3b68270590f1d8c2efd1551f2",
+          "master_path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
+          "master_blob": "c171b97d8d6cf437f97f90f891a3bc4de0a09a02",
+          "receipt_path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/readback.json",
+          "receipt_blob": "c7e59094b0152d88b4d5a8ca4a2b6dc3dda3b313",
+          "sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+          "bytes": 2444747,
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "termux_native_full_readback_reported": true,
+          "independent_cloud_binary_readback": true,
+          "independent_sha256_files": 3,
+          "scope_candidate_only_four_files": true,
+          "ref_camera_unchanged_at_source_intake_main": true,
+          "visual_decision": "ACCEPT_FOR_REPAIR",
+          "visual_findings": "Correct identity: pale ochre two-storey palace, weathered green roof, central round-arched upper window, balcony, entrance and continuous cobbled drive/lawn; right polygonal connector and pavilion recognizable. Compared full 1672x941 RGB with primary Commons photo and alternate oblique/entrance images. Added triangular central gable absent in references; balcony too wide, real pilaster/pediment rhythm simplified, entrance arch too round, right wing lacks actual intermediate small windows and tall pavilion attic proportions. Unlit wall lamps supported by entrance photograph; margins narrow but complete silhouette. Bare beds allow future plant placement; no baked water, weather or lights. Color and minor window differences tolerable. No fatal identity flaw. Chroma sky valid as repair input, not final alpha.",
+          "reference_views": [
+            "https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg",
+            "https://proszewycieczki.wordpress.com/2017/09/03/skierniewice-palac-prymasowski/",
+            "https://polaneis.pl/miejsca/palac-prymasowski-w-krajowej-stolicy-nauk-ogrodniczych-lodzkie",
+            "https://eglos.pl/aktualnosci/item/39612-w-skierniewicach-powstana-ogrody-nauki"
+          ],
+          "next_action": "Locally remove false central gable while retaining roof and chimney geometry, narrow balcony and restore actual central pilasters/window pediments; correct projecting wing small intermediate windows and pavilion attic/cornice. Verify conifer and shrub planting anchors and lateral margins before freeze; then soft matte and registered architecture/ground composites.",
+          "production_ready": false,
+          "main_full_native_readback": "PENDING before production DONE"
         }
-      },
-      "failure_key": "SKIERNIEWICE_REPLACEMENT_AWAITING_INTAKE",
-      "resume_condition": "Full exact master readback and matching intake receipt or accessible original for local repair"
+      }
     },
     {
       "id": "wiskitki-kosciol:DEPTH",
@@ -3923,5 +3957,65 @@
     "source_bytes": 8932755,
     "webp_bytes": 1014706,
     "note": "8 full byte SHA-256 matches (JS SHA-256 checked against abc known vector); runtime RGB and actual unfiltered lossless ALPH planes viewed, only Wiskitki original PNG visually viewed; references viewed. No native compositor, no repair or new generation. Skierniewice ZIP metadata located in Library but authorized raw-byte materialization denied; no replacement ZIP or cancellation."
+  },
+  "last_skierniewice_replacement_intake": {
+    "run_id": "wallpapers-20261205-skierniewice-pr23-intake",
+    "report": "docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json",
+    "decision": "EXACT_ORIGINAL_INTAKE_RECONCILED_ACCEPT_FOR_REPAIR",
+    "input_head": "bcb06df3270b0ca0cda95c5fe964ef3639bddcd9",
+    "verified_original_input_head": "c1b85ebbaa21ace83e67c59b56c567237caacb69",
+    "pr_numbers": [
+      23
+    ],
+    "verified_masters": 1,
+    "verified_files": 3,
+    "verified_master_bytes": 2444747,
+    "verified_ref_camera_pairs": 1,
+    "active_handoffs_before": 1,
+    "active_handoffs_after": 0,
+    "new_generations": 0,
+    "new_done": 0,
+    "new_pixel_repairs": 0,
+    "production_ready": false,
+    "lease_released": true,
+    "method": "Commit-pinned full Base64 bytes independently SHA-256 verified in JS, known abc vector passed; three receipt files match both revisions; reference and camera match original pin and main. Native hashlib receipt independently corroborated; no production export or native audit. Main advanced through unrelated PR 22; re-read all registries and source blob identities, preserve changes with CAS.",
+    "evidence": [
+      {
+        "report": "docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json",
+        "pr_number": 23,
+        "pr_url": "https://github.com/husk007/AA-launcher-/pull/23",
+        "scene_id": "skierniewice-palac-prymasowski",
+        "handoff_id": "skierniewice-palac-prymasowski-20261204T2101Z-replacement",
+        "source_commit": "ea5003604ea6d5cdc9f29c3da2b79f49afd2caed",
+        "importer_source_commit": "c1b85ebbaa21ace83e67c59b56c567237caacb69",
+        "receipt_commit": "6725bd1963a7750fae19658a5962a53a7542cea2",
+        "intake_head": "1687ac64aa93b2c3b68270590f1d8c2efd1551f2",
+        "master_path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
+        "master_blob": "c171b97d8d6cf437f97f90f891a3bc4de0a09a02",
+        "receipt_path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/readback.json",
+        "receipt_blob": "c7e59094b0152d88b4d5a8ca4a2b6dc3dda3b313",
+        "sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+        "bytes": 2444747,
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB",
+        "termux_native_full_readback_reported": true,
+        "independent_cloud_binary_readback": true,
+        "independent_sha256_files": 3,
+        "scope_candidate_only_four_files": true,
+        "ref_camera_unchanged_at_source_intake_main": true,
+        "visual_decision": "ACCEPT_FOR_REPAIR",
+        "visual_findings": "Correct identity: pale ochre two-storey palace, weathered green roof, central round-arched upper window, balcony, entrance and continuous cobbled drive/lawn; right polygonal connector and pavilion recognizable. Compared full 1672x941 RGB with primary Commons photo and alternate oblique/entrance images. Added triangular central gable absent in references; balcony too wide, real pilaster/pediment rhythm simplified, entrance arch too round, right wing lacks actual intermediate small windows and tall pavilion attic proportions. Unlit wall lamps supported by entrance photograph; margins narrow but complete silhouette. Bare beds allow future plant placement; no baked water, weather or lights. Color and minor window differences tolerable. No fatal identity flaw. Chroma sky valid as repair input, not final alpha.",
+        "reference_views": [
+          "https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg",
+          "https://proszewycieczki.wordpress.com/2017/09/03/skierniewice-palac-prymasowski/",
+          "https://polaneis.pl/miejsca/palac-prymasowski-w-krajowej-stolicy-nauk-ogrodniczych-lodzkie",
+          "https://eglos.pl/aktualnosci/item/39612-w-skierniewicach-powstana-ogrody-nauki"
+        ],
+        "next_action": "Locally remove false central gable while retaining roof and chimney geometry, narrow balcony and restore actual central pilasters/window pediments; correct projecting wing small intermediate windows and pavilion attic/cornice. Verify conifer and shrub planting anchors and lateral margins before freeze; then soft matte and registered architecture/ground composites.",
+        "production_ready": false,
+        "main_full_native_readback": "PENDING before production DONE"
+      }
+    ]
   }
 }
