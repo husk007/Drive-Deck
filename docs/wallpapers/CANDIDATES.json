@@ -6426,6 +6426,67 @@
       "notes": "Right-bank silhouettes visibly removed in actual comparison, water texture continuous without obvious broad boundary, shoreline and foreground reeds remain; sand/roots and left side unchanged.",
       "next_action": "Keep the exact original RGB v2 as best scene master and the earlier pilot water as the replay base. Use the accepted right-bank broad donor patch (x1080..1671, y470..829) only on that exact pilot hash. The right-bank dark reed silhouettes are visibly removed over water; the left bank remains uncorrected and baked roots remain in terrain_near. Next apply an independently inspected broad donor on the left bank with safe same-water sources, then reconstruct continuous sand under both roots from registered source. Re-evaluate the lake camera against the actual irregular aerial reference or a documented coherent low viewpoint. Preserve alpha/shoreline, run native replay, optimization and actual production day/night audit/readback before any freeze or DONE.",
       "replay_script": "scripts/wallpapers/replay_mazury_right_bank_broad_donor.py"
+    },
+    {
+      "id": "region-mazury-20261205T0259Z-left-bank-broad-donor",
+      "task_id": "region-mazury:BASE",
+      "scene_id": "region-mazury",
+      "kind": "reversible_registered_water_repair",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "repo_path": "assets/wallpapers/fixtures/mazury-left-bank-broad-donor-20261205",
+      "source_commit": "9f6e163b1d3e414b7985a98b58782474f9f26d4f",
+      "source_path": "assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water.png",
+      "report": "docs/wallpapers/audit/2026-12-05/mazury-left-bank-broad-donor.json",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/fixtures/mazury-left-bank-broad-donor-20261205/left-bank-patch.png",
+          "git_blob_sha": "4842c651455b7f622d03f066c8fe88924b8844d6",
+          "sha256": "3fac09e33b9c9fe116e7d9ec2e87fc7d0a67ee4cbf486d8a71aed5b6277cf910",
+          "bytes": 634043,
+          "width": 480,
+          "height": 330,
+          "mode": "RGBA",
+          "media_type": "image/png",
+          "candidate": true,
+          "fixture": true,
+          "verified_at": "2026-12-05T02:59:17Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/10122827bfac57804200afb704a25f914fb38162/assets/wallpapers/fixtures/mazury-left-bank-broad-donor-20261205/left-bank-patch.png"
+        },
+        {
+          "path": "assets/wallpapers/fixtures/mazury-left-bank-broad-donor-20261205/left-bank-comparison.png",
+          "git_blob_sha": "4b1d25f30431c67d8e19d613d82e87ab9f25555b",
+          "sha256": "b4f7daab3da54763cad1d4b64513beb1979dbe8cb86c50c244e5fb288209ce40",
+          "bytes": 1901673,
+          "width": 960,
+          "height": 660,
+          "mode": "RGB",
+          "media_type": "image/png",
+          "candidate": true,
+          "fixture": true,
+          "verified_at": "2026-12-05T02:59:17Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/10122827bfac57804200afb704a25f914fb38162/assets/wallpapers/fixtures/mazury-left-bank-broad-donor-20261205/left-bank-comparison.png"
+        },
+        {
+          "path": "assets/wallpapers/fixtures/mazury-left-bank-broad-donor-20261205/whole-scene-comparison.png",
+          "git_blob_sha": "454f9312770bd358e32fb1026ce53de4e286f476",
+          "sha256": "2f2f2376e03defabf44d474b05e6ab5726fa4047495bc606858fe67adbea415e",
+          "bytes": 1179383,
+          "width": 836,
+          "height": 470,
+          "mode": "RGB",
+          "media_type": "image/png",
+          "candidate": true,
+          "fixture": true,
+          "verified_at": "2026-12-05T02:59:17Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/10122827bfac57804200afb704a25f914fb38162/assets/wallpapers/fixtures/mazury-left-bank-broad-donor-20261205/whole-scene-comparison.png"
+        }
+      ],
+      "created_at": "2026-12-05T02:59:17Z",
+      "notes": "Left-bank water donor; prior right patch unchanged. Reeds-off crop substantially cleaner; baked roots remain.",
+      "next_action": "Preserve exact original v2 RGB as best scene master and verified pilot+right+left water patch chain as best water candidate. Both reed ghost domains over water are substantially cleaner; roots and grass remain baked into terrain_near, shoreline and actual geographic camera unresolved. Next reconstruct continuous sand under both roots from inspected same-source sand with registered opaque donor and feathered local masks; compare full reeds-off/on and inspect shoreline, no repeat water passes unless new visible defect. Use replay_mazury_both_banks.py in native Python with exact source hashes; optimize and full production audit/readback before freeze or DONE.",
+      "replay_script": "scripts/wallpapers/replay_mazury_both_banks.py"
     }
   ],
   "last_reference_batch": {
@@ -16556,5 +16617,42 @@
     "active_handoffs": 1,
     "new_handoffs": 0,
     "next_action": "Keep the exact original RGB v2 as best scene master and the earlier pilot water as the replay base. Use the accepted right-bank broad donor patch (x1080..1671, y470..829) only on that exact pilot hash. The right-bank dark reed silhouettes are visibly removed over water; the left bank remains uncorrected and baked roots remain in terrain_near. Next apply an independently inspected broad donor on the left bank with safe same-water sources, then reconstruct continuous sand under both roots from registered source. Re-evaluate the lake camera against the actual irregular aerial reference or a documented coherent low viewpoint. Preserve alpha/shoreline, run native replay, optimization and actual production day/night audit/readback before any freeze or DONE."
+  },
+  "last_mazury_left_bank_broad_donor": {
+    "run_id": "wallpapers-20261205T0259Z-mazury-left-donor",
+    "task_id": "region-mazury:BASE",
+    "scene_id": "region-mazury",
+    "candidate_id": "region-mazury-20261205T0259Z-left-bank-broad-donor",
+    "report": "docs/wallpapers/audit/2026-12-05/mazury-left-bank-broad-donor.json",
+    "source_commit": "9f6e163b1d3e414b7985a98b58782474f9f26d4f",
+    "lease_commit": "006c5746b4946f8b4e8fdfe6ae1ec7ff62b65e0b",
+    "staged_readback_commit": "10122827bfac57804200afb704a25f914fb38162",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_LEFT_BANK_REED_GHOST_REMOVAL_BOTH_BANKS_WATER",
+    "source_full_hash_matches": 6,
+    "staged_binary_readback_matches": 3,
+    "changed_pixels": 100811,
+    "changed_under_reed_alpha_gt_3": 46420,
+    "alpha_changed_pixels": 0,
+    "outside_patch_changed_pixels": 0,
+    "donor_fallback_pixels": 543,
+    "donor_missing_pixels": 0,
+    "unchanged_pixels_under_left_reed_alpha_gt_3": 404,
+    "prior_replay_rgba_sha256": "5f9038e8e0b5067329ced5ff6c2ff01cb755be4c7d55c6e9c5f32edaecbd9261",
+    "full_rgba_sha256": "a94f95d4f11764edc1e9e4eda13d1ea1e2b0f612c5e02897f5c6d1b13eae8a0b",
+    "bounds": [
+      0,
+      500,
+      480,
+      830
+    ],
+    "patch_path": "assets/wallpapers/fixtures/mazury-left-bank-broad-donor-20261205/left-bank-patch.png",
+    "replay_script": "scripts/wallpapers/replay_mazury_both_banks.py",
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "active_handoffs": 1,
+    "new_handoffs": 0,
+    "next_action": "Preserve exact original v2 RGB as best scene master and verified pilot+right+left water patch chain as best water candidate. Both reed ghost domains over water are substantially cleaner; roots and grass remain baked into terrain_near, shoreline and actual geographic camera unresolved. Next reconstruct continuous sand under both roots from inspected same-source sand with registered opaque donor and feathered local masks; compare full reeds-off/on and inspect shoreline, no repeat water passes unless new visible defect. Use replay_mazury_both_banks.py in native Python with exact source hashes; optimize and full production audit/readback before freeze or DONE."
   }
 }
