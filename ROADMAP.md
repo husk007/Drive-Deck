@@ -1,5 +1,10 @@
 
 
+## 2026-12-05 — Gorzów: dzienny kadr alternatywny przed masterem
+
+Obejrzano poprzednią nocną fotografię i dzienny podgląd 960×1029 zdjęcia MOs810 (28.08.2022, CC BY-SA 4.0). Wybrano pojedynczą perspektywę z wieżą i lewą nawą; 12 orientacyjnych punktów, rzeczywiste donice, drzewa, torowisko i przewody. Pionowego zdjęcia nie przycinać mechanicznie; potrzebny szeroki autorski kadr z całym hełmem. REF bez zmiany DONE, BASE TODO, 62/610 DONE, 3/4 handoffy. Brak nowej generacji, naprawy i końcowego QA. Raport: docs/wallpapers/audit/2026-12-05/gorzow-daylight-camera-preflight.json.
+
+
 ## 2026-12-05 — Kalisz: odzyskanie pierwszego mastera
 
 Odzyskano rzeczywisty RGB PNG 1672×941, 2112964 B, SHA-256 `07af6a629b7bdca73b9253cc3af51b6ea4394d1bf0633c1b2827bf5e659d43ed`. Obejrzano oryginał oraz dokładny podgląd zdjęcia Peżota. ACCEPT_FOR_REPAIR: rozpoznawalny ratusz, trzy arkady, boczna arkada, dwie tarcze zegara; do korekty blok attyki za frontonem, proporcje wieży i bezpieczny margines. ZIP DriveDeck-20261205T2002Z-kalisz-first-master.zip (1978091 B) sprawdzony bajtowo, bez konwersji. BASE REWORK, handoff WAITING_UPLOAD, lease zwolniony. 62/610 DONE, 43 REWORK, 504 TODO, 1 REVIEW; 3/4 aktywne przekazania. Brak nowego DONE, napraw pikseli i pełnego QA. Raport: docs/wallpapers/audit/2026-12-05/kalisz-first-master-recovery.json.
