@@ -1488,3 +1488,8 @@ Zapisano nowy, pojedynczy kadr sopot-molo z rzeczywistego zdjęcia Sopot pier 2.
 ## 2026-12-05 — Skierniewice: odzyskany oryginał z PR #23
 
 Agent Termux dostarczył dokładny master Pałacu Prymasowskiego (2 444 747 bajtów, 1672×941 RGB). Pełny odczyt 3/3 plików z PR i rewizji receipt: zgodne SHA-256; REF/camera bez zmian. Obejrzano oryginał oraz fotografie referencyjne. ACCEPT_FOR_REPAIR, REWORK/QUEUED; skorygować fałszywy centralny szczyt, balkon, pilastry, okna i pawilon. Handoff REVIEWED, 0/4 aktywnych; bez nowej generacji, naprawy pikseli, produkcyjnej alfy, runtime lub nowego DONE. Assets-v1 62/610 DONE, BASE/QA 0/49; lokalne 4/48 DONE. Zmiany PR #22 zachowane (33 eksperymentalne ID runtime). Raport: docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json.
+
+
+## 2026-12-05 — Elbląg: dokładna referencja i szeroki kadr
+
+Zachowano osiowe zdjęcie Sławomira Milejskiego z 21.05.2014 (CC BY-SA 3.0 PL), obejrzano pełny podgląd 960×960, udokumentowano 7 punktów geometrii oraz kratę przejazdu. Wysokość bramy przekracza wysokość mechanicznego cropu 16:9; wymagany autorski szerszy kadr. Szersze ujęcie Aktron tylko alternatywne. Odrzucono jako główne dwa kadry 16:9 (ucięta wieża lub widok z wnętrza). REF pozostaje DONE; BASE TODO; 0 nowych DONE, generacji i handoffów. Raport: docs/wallpapers/audit/2026-12-05/elblag-exact-reference-preflight.json.
