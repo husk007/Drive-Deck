@@ -116,25 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261205T2200Z-gorzow-first-master",
-    "started_at": "2026-12-05T22:00:00Z",
-    "heartbeat_at": "2026-12-05T22:00:00Z",
-    "expires_at": "2026-12-05T22:57:00Z",
-    "previous_status": "TODO",
-    "source_commit": "f4d3270a963d28db273c8fc4ca2f3e46ecf91e17",
-    "task_ids": [
-      "gorzow-katedra:BASE"
-    ],
-    "mode": "manual_download_local_agent"
-  },
+  "active_run": null,
   "updated_on": "2026-12-05",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 43,
+    "REWORK": 44,
     "TODO": 503,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -19247,7 +19235,7 @@
       "id": "gorzow-katedra:BASE",
       "scene_id": "gorzow-katedra",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "gorzow-katedra:REF"
       ],
@@ -19263,7 +19251,8 @@
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "2026-12-05: dzienna referencja MOs810, rzeczywiście obejrzany podgląd 960x1029; wybrano kadr alternatywny przed freeze, udokumentowano 12 orientacyjnych punktów, nasadzenia i trakcję. docs/wallpapers/audit/2026-12-05/gorzow-daylight-camera-preflight.json"
+        "2026-12-05: dzienna referencja MOs810, rzeczywiście obejrzany podgląd 960x1029; wybrano kadr alternatywny przed freeze, udokumentowano 12 orientacyjnych punktów, nasadzenia i trakcję. docs/wallpapers/audit/2026-12-05/gorzow-daylight-camera-preflight.json",
+        "2026-12-05: recovered original master, ACCEPT_FOR_REPAIR; ZIP verified; awaiting local intake. docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json"
       ],
       "queue_order": 348,
       "reference_preflight": {
@@ -19278,24 +19267,27 @@
         "new_done": 0,
         "new_handoffs": 0
       },
-      "lease": {
-        "run_id": "wallpapers-20261205T2200Z-gorzow-first-master",
-        "started_at": "2026-12-05T22:00:00Z",
-        "heartbeat_at": "2026-12-05T22:00:00Z",
-        "expires_at": "2026-12-05T22:57:00Z",
-        "previous_status": "TODO",
-        "source_commit": "f4d3270a963d28db273c8fc4ca2f3e46ecf91e17"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "NEW_MASTER",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Generate one neutral master from the inspected single Gorzow 2022 daylight alternate reference. Recover actual output, visually compare with pinned reference and verify bytes before acceptance/transfer. No acceptance or transfer yet.",
+        "next_action": "Preserve original; widen framing reversibly to protect finial, restore taller upper clock block and projecting clock surround, simplify dome to actual silhouette and correct facade band/window/portal proportions locally against pinned photograph. Preserve real solid blind arches, separate true sky/lantern apertures, fine wires and branches with soft matte/despill; register ground and architecture, check actual composite and audit before BASE DONE.",
         "active_method": "ImageGen original art",
         "progress_evidence_required": true,
-        "accepted_for_repair": false
-      }
+        "accepted_for_repair": true,
+        "best_version": "gorzow-katedra-20261205T2200Z-first-master-v1",
+        "source_candidates": [
+          "gorzow-katedra-20261205T2200Z-first-master-v1"
+        ],
+        "last_result": "docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json",
+        "transfer_pending": true
+      },
+      "updated_at": "2026-12-05T23:04:46Z",
+      "latest_candidate": "gorzow-katedra-20261205T2200Z-first-master-v1",
+      "latest_report": "docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json",
+      "latest_review": "ACCEPT_FOR_REPAIR"
     },
     {
       "id": "gorzow-katedra:DEPTH",
@@ -29545,7 +29537,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Kalisz first master recovery; ACCEPT_FOR_REPAIR; verified ZIP and no new DONE.",
+  "last_run_note": "Gorzow first master recovery; ACCEPT_FOR_REPAIR; verified ZIP and no new DONE.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -34811,5 +34803,59 @@
     "quality_gate": "REF_ONLY",
     "new_done": 0,
     "new_handoffs": 0
+  },
+  "last_gorzow_first_master": {
+    "id": "wallpapers-20261205T2200Z-gorzow-first-master",
+    "completed_at": "2026-12-05T23:04:46Z",
+    "task_id": "gorzow-katedra:BASE",
+    "scene_id": "gorzow-katedra",
+    "source_commit": "f4d3270a963d28db273c8fc4ca2f3e46ecf91e17",
+    "lease_commit": "002b02f37ff87ed1de089550ba0137f0c185adae",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "handoff_id": "gorzow-katedra-20261205T2200Z-first-master",
+    "candidate_id": "gorzow-katedra-20261205T2200Z-first-master-v1",
+    "previous_status": "TODO",
+    "status": "REWORK",
+    "handoff_state": "WAITING_UPLOAD",
+    "recovered_generation": true,
+    "new_generations_this_run": 0,
+    "new_done": 0,
+    "lease_released": true,
+    "reference_observed": "https://commons.wikimedia.org/wiki/File:Katedra_Gorzow_2022.jpg",
+    "reference_blob": "f1f87c16d5fd5eae653863e64789fe60af1d3c3f",
+    "camera_blob": "7a37b693f4d5ff513dd153079ce2b097bb2c3d4b",
+    "master": {
+      "visual_accepted": true,
+      "production_ready": false,
+      "source_file_name": "gothic_cathedral_and_tram_tracks.png",
+      "conversation_file_id": "file_000000002d0481f5b875ef822ce01b21",
+      "actual_file_reference": "file_000000002d0481f5b875ef822ce01b21",
+      "generation_id": "d0395f5a-8053-4663-8b7a-07bf4fa7f80d",
+      "sha256": "9ce09192769fd54646358cc3d53771141cb893efc15fdb2abbae05dbaa9dd700",
+      "bytes": 2393202,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "download_name": "DriveDeck-gorzow-katedra-20261205T2200Z-first-master.png",
+      "batch": "DriveDeck-20261205T2200Z-gorzow-first-master.zip",
+      "download_artifact_name": "DriveDeck-20261205T2200Z-gorzow-first-master.zip",
+      "batch_bytes": 2269656,
+      "batch_sha256": "6a0c71a36a5d52e2d1a6442480cc788299c20983acba665de73b273810350115",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "origin": "ImageGen d0395f5a-8053-4663-8b7a-07bf4fa7f80d; recovered exact original, Pillow decoded native RGB; hashlib SHA-256, CRC, manifest and exact member readback PASS. No conversion.",
+      "note": "quality_gate: ACCEPT_FOR_REPAIR. Full original RGB and exact pinned 960x1029 MOs810 reference inspected. Recognizable rectangular Gothic tower, polygonal upper clock block, rounded dome, lantern, left receding nave, curved tram tracks, white planters and right signal mast. No wrong object or irreparable flaw. Tower approximately 90% of height with ~1% top margin; reference has taller clock block and projecting rectangular clock surround, more varied and shallower blind arches with actual narrow glazed openings, taller lower brick section and shorter visible nave. Generated dome is too bulbous, portal too prominent, tram wires too sparse. Secondary streetscape and equipment variation tolerable before freeze. Bare branches and wires require careful soft matte; no visible water, no N_A declared. repair_plan: Preserve original; widen framing reversibly to protect finial, restore taller upper clock block and projecting clock surround, simplify dome to actual silhouette and correct facade band/window/portal proportions locally against pinned photograph. Preserve real solid blind arches, separate true sky/lantern apertures, fine wires and branches with soft matte/despill; register ground and architecture, check actual composite and audit before BASE DONE.",
+      "repair_plan": "Preserve original; widen framing reversibly to protect finial, restore taller upper clock block and projecting clock surround, simplify dome to actual silhouette and correct facade band/window/portal proportions locally against pinned photograph. Preserve real solid blind arches, separate true sky/lantern apertures, fine wires and branches with soft matte/despill; register ground and architecture, check actual composite and audit before BASE DONE.",
+      "visual_decision": "Full original RGB and exact pinned 960x1029 MOs810 reference inspected. Recognizable rectangular Gothic tower, polygonal upper clock block, rounded dome, lantern, left receding nave, curved tram tracks, white planters and right signal mast. No wrong object or irreparable flaw. Tower approximately 90% of height with ~1% top margin; reference has taller clock block and projecting rectangular clock surround, more varied and shallower blind arches with actual narrow glazed openings, taller lower brick section and shorter visible nave. Generated dome is too bulbous, portal too prominent, tram wires too sparse. Secondary streetscape and equipment variation tolerable before freeze. Bare branches and wires require careful soft matte; no visible water, no N_A declared.",
+      "report": "docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json"
+    },
+    "remote_binary_verified": false,
+    "full_production_audit": false,
+    "report": "docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json",
+    "limitations": [
+      "Native GitHub DNS unavailable; connector metadata works",
+      "No pixel edits or production composite in this recovery",
+      "No open PR; three previous handoffs remain WAITING_UPLOAD",
+      "No audit_assets.py production run"
+    ]
   }
 }
