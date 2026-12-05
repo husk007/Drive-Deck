@@ -116,24 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261205T0358Z-mazury-sand-donor",
-    "started_at": "2026-12-05T03:58:10Z",
-    "heartbeat_at": "2026-12-05T03:58:10Z",
-    "expires_at": "2026-12-05T04:55:00Z",
-    "previous_status": "REWORK",
-    "task_ids": [
-      "region-mazury:BASE"
-    ],
-    "source_commit": "0ae1e9255378f22dd9f3e3f48837e4e6c5f305a0"
-  },
+  "active_run": null,
   "updated_on": "2026-12-05",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -24911,7 +24900,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -25313,7 +25302,7 @@
         "2026-12-05: left-bank donor repair accepted for repair only; docs/wallpapers/audit/2026-12-05/mazury-left-bank-broad-donor.json"
       ],
       "queue_order": 504,
-      "updated_at": "2026-12-05T02:59:17Z",
+      "updated_at": "2026-12-05T03:58:10Z",
       "attempts": 6,
       "failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
@@ -25321,12 +25310,12 @@
       "last_failed_condition_checked_at": "2026-11-25T23:09:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
         "original_resume_condition": "No repeat of v2 water alpha checks: native evidence establishes the candidate water alpha footprint and visible-only mask relationship, not correct camera/shoreline or clean water. Resume with new reference-consistent elevated camera/master, corrected water and ground under reeds, local occlusion and full native binary persistence; then inspect actual native reeds on/off.",
-        "next_action": "Preserve exact original v2 RGB as best scene master and verified pilot+right+left water patch chain as best water candidate. Both reed ghost domains over water are substantially cleaner; roots and grass remain baked into terrain_near, shoreline and actual geographic camera unresolved. Next reconstruct continuous sand under both roots from inspected same-source sand with registered opaque donor and feathered local masks; compare full reeds-off/on and inspect shoreline, no repeat water passes unless new visible defect. Use replay_mazury_both_banks.py in native Python with exact source hashes; optimize and full production audit/readback before freeze or DONE.",
+        "next_action": "Keep immutable v2 RGB as best scene master, both-bank water repair and near-sand patch as best partial registered layer candidates. Reeds-off sand is cleaner. Existing reeds_front ends along y~819, so the reeds-on contact with repaired ground is unnaturally abrupt; reconstruct a reversible separately owned root/grass extension using same-source near-terrain vegetation, with edge/ground occlusion and matched alpha. Do not copy entire removed sand as a root layer. Verify both on/off at native crop, resolve actual irregular shoreline and camera reference before freeze; do not redo clean water/sand absent new defect. Run both native replay scripts, optimization and production audit before DONE.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-mazury-v2/base_manifest.json",
           "assets/wallpapers/candidates/region-mazury-v2/preview_day.jpg",
@@ -25344,13 +25333,13 @@
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-05/mazury-left-bank-broad-donor.json",
-          "candidate_id": "region-mazury-20261205T0259Z-left-bank-broad-donor",
-          "decision": "PARTIAL_LEFT_BANK_REED_GHOST_REMOVAL_BOTH_BANKS_WATER",
-          "at": "2026-12-05T02:59:17Z",
-          "changed_pixels": 100811
+          "report": "docs/wallpapers/audit/2026-12-05/mazury-near-sand-donor.json",
+          "candidate_id": "region-mazury-20261205T0358Z-near-sand-donor",
+          "decision": "PARTIAL_REGISTERED_NEAR_SAND_RECONSTRUCTION",
+          "at": "2026-12-05T03:58:10Z",
+          "changed_pixels": 124155
         },
-        "active_method": "Registered same-source sand donor, near terrain only, preserve alpha and outside domain; inspect off/on composites; no production promotion.",
+        "active_method": null,
         "previous_water_pilot": {
           "report": "docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json",
           "candidate_id": "region-mazury-20261203T1957Z-water-reed-donor-pilot",
@@ -25430,6 +25419,41 @@
           "active_handoffs": 1,
           "new_handoffs": 0,
           "next_action": "Preserve exact original v2 RGB as best scene master and verified pilot+right+left water patch chain as best water candidate. Both reed ghost domains over water are substantially cleaner; roots and grass remain baked into terrain_near, shoreline and actual geographic camera unresolved. Next reconstruct continuous sand under both roots from inspected same-source sand with registered opaque donor and feathered local masks; compare full reeds-off/on and inspect shoreline, no repeat water passes unless new visible defect. Use replay_mazury_both_banks.py in native Python with exact source hashes; optimize and full production audit/readback before freeze or DONE."
+        },
+        "latest_near_sand_patch": {
+          "run_id": "wallpapers-20261205T0358Z-mazury-sand-donor",
+          "task_id": "region-mazury:BASE",
+          "scene_id": "region-mazury",
+          "candidate_id": "region-mazury-20261205T0358Z-near-sand-donor",
+          "report": "docs/wallpapers/audit/2026-12-05/mazury-near-sand-donor.json",
+          "source_commit": "0ae1e9255378f22dd9f3e3f48837e4e6c5f305a0",
+          "lease_commit": "ae44fa82d93af555e9f7118c990aa834026b91bf",
+          "staged_readback_commit": "434b76fdd8e6b9876c035f24fa8d116575f0dea6",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PARTIAL_REGISTERED_NEAR_SAND_RECONSTRUCTION",
+          "source_full_hash_matches": 6,
+          "patch_replay_hash_matches": 1,
+          "staged_binary_readback_matches": 4,
+          "changed_pixels": 124155,
+          "alpha_changed_pixels": 0,
+          "outside_patch_changed_pixels": 0,
+          "donor_missing_pixels": 0,
+          "bounds": [
+            0,
+            815,
+            1672,
+            941
+          ],
+          "full_rgba_sha256": "3b1a4d57f80d1d061a48ae85b10c367012269c51dd56d1a6f7c265940f5bb2f7",
+          "patch_rgba_sha256": "74d9bbdd257d97eda1a23cb504e0fef19161b0512403586aab6a6e6b61639b96",
+          "patch_path": "assets/wallpapers/fixtures/mazury-near-sand-donor-20261205/near-terrain-patch.png",
+          "replay_script": "scripts/wallpapers/replay_mazury_near_sand.py",
+          "production_ready": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 1,
+          "next_action": "Keep immutable v2 RGB as best scene master, both-bank water repair and near-sand patch as best partial registered layer candidates. Reeds-off sand is cleaner. Existing reeds_front ends along y~819, so the reeds-on contact with repaired ground is unnaturally abrupt; reconstruct a reversible separately owned root/grass extension using same-source near-terrain vegetation, with edge/ground occlusion and matched alpha. Do not copy entire removed sand as a root layer. Verify both on/off at native crop, resolve actual irregular shoreline and camera reference before freeze; do not redo clean water/sand absent new defect. Run both native replay scripts, optimization and production audit before DONE."
         }
       }
     },
@@ -29204,7 +29228,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Mazury left-bank registered donor repair; both-bank candidate water replay, no new DONE.",
+  "last_run_note": "Mazury registered near-sand repair; actual day/night on/off diagnostic composites, no new DONE.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -34093,5 +34117,40 @@
     "active_handoffs": 1,
     "new_handoffs": 0,
     "next_action": "Preserve exact original v2 RGB as best scene master and verified pilot+right+left water patch chain as best water candidate. Both reed ghost domains over water are substantially cleaner; roots and grass remain baked into terrain_near, shoreline and actual geographic camera unresolved. Next reconstruct continuous sand under both roots from inspected same-source sand with registered opaque donor and feathered local masks; compare full reeds-off/on and inspect shoreline, no repeat water passes unless new visible defect. Use replay_mazury_both_banks.py in native Python with exact source hashes; optimize and full production audit/readback before freeze or DONE."
+  },
+  "last_mazury_near_sand_donor": {
+    "run_id": "wallpapers-20261205T0358Z-mazury-sand-donor",
+    "task_id": "region-mazury:BASE",
+    "scene_id": "region-mazury",
+    "candidate_id": "region-mazury-20261205T0358Z-near-sand-donor",
+    "report": "docs/wallpapers/audit/2026-12-05/mazury-near-sand-donor.json",
+    "source_commit": "0ae1e9255378f22dd9f3e3f48837e4e6c5f305a0",
+    "lease_commit": "ae44fa82d93af555e9f7118c990aa834026b91bf",
+    "staged_readback_commit": "434b76fdd8e6b9876c035f24fa8d116575f0dea6",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_REGISTERED_NEAR_SAND_RECONSTRUCTION",
+    "source_full_hash_matches": 6,
+    "patch_replay_hash_matches": 1,
+    "staged_binary_readback_matches": 4,
+    "changed_pixels": 124155,
+    "alpha_changed_pixels": 0,
+    "outside_patch_changed_pixels": 0,
+    "donor_missing_pixels": 0,
+    "bounds": [
+      0,
+      815,
+      1672,
+      941
+    ],
+    "full_rgba_sha256": "3b1a4d57f80d1d061a48ae85b10c367012269c51dd56d1a6f7c265940f5bb2f7",
+    "patch_rgba_sha256": "74d9bbdd257d97eda1a23cb504e0fef19161b0512403586aab6a6e6b61639b96",
+    "patch_path": "assets/wallpapers/fixtures/mazury-near-sand-donor-20261205/near-terrain-patch.png",
+    "replay_script": "scripts/wallpapers/replay_mazury_near_sand.py",
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 1,
+    "next_action": "Keep immutable v2 RGB as best scene master, both-bank water repair and near-sand patch as best partial registered layer candidates. Reeds-off sand is cleaner. Existing reeds_front ends along y~819, so the reeds-on contact with repaired ground is unnaturally abrupt; reconstruct a reversible separately owned root/grass extension using same-source near-terrain vegetation, with edge/ground occlusion and matched alpha. Do not copy entire removed sand as a root layer. Verify both on/off at native crop, resolve actual irregular shoreline and camera reference before freeze; do not redo clean water/sand absent new defect. Run both native replay scripts, optimization and production audit before DONE."
   }
 }
