@@ -116,13 +116,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261205T2002Z-kalisz-first-master",
+    "started_at": "2026-12-05T20:02:48Z",
+    "heartbeat_at": "2026-12-05T20:02:48Z",
+    "expires_at": "2026-12-05T20:57:00Z",
+    "previous_status": "TODO",
+    "source_commit": "90f3070128329b826ca8cee040e541831b2ce337",
+    "task_ids": [
+      "kalisz-ratusz:BASE"
+    ],
+    "mode": "manual_download_local_agent"
+  },
   "updated_on": "2026-12-05",
   "status_counts": {
     "DONE": 62,
     "REWORK": 42,
-    "TODO": 505,
-    "REVIEW": 1
+    "TODO": 504,
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18852,7 +18864,7 @@
       "id": "kalisz-ratusz:BASE",
       "scene_id": "kalisz-ratusz",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "kalisz-ratusz:REF"
       ],
@@ -18882,6 +18894,24 @@
         "quality_gate": "REF_ONLY",
         "new_done": 0,
         "new_handoffs": 0
+      },
+      "lease": {
+        "run_id": "wallpapers-20261205T2002Z-kalisz-first-master",
+        "started_at": "2026-12-05T20:02:48Z",
+        "heartbeat_at": "2026-12-05T20:02:48Z",
+        "expires_at": "2026-12-05T20:57:00Z",
+        "previous_status": "TODO",
+        "source_commit": "90f3070128329b826ca8cee040e541831b2ce337"
+      },
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "NEW_MASTER",
+        "previous_status": "TODO",
+        "next_action": "Generate one neutral master from the inspected single Kalisz 2024 alternate reference. Recover actual output, visually compare with pinned reference and verify bytes before acceptance/transfer. No acceptance or transfer yet.",
+        "active_method": "ImageGen original art",
+        "progress_evidence_required": true,
+        "accepted_for_repair": false
       }
     },
     {
