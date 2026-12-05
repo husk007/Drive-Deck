@@ -1,5 +1,10 @@
 
 
+## 2026-12-05 — Mazury: pełne złożenie diagnostyczne i nowa referencja geograficzna
+
+Cztery rzeczywiste PNG 1672×941 dzień/noc z roślinnością on/off złożono z całego łańcucha napraw, osobnych korzeni i trzcin oraz oryginalnych shared sky_day/sky_night. 10/10 źródeł SHA-256, 4/4 zdekodowane hashe poprawek, 5/5 PNG pełny staging readback. Obejrzano rzeczywisty przegląd 4-up oraz cztery zdjęcia Mat86 z geotagiem Łuknajno (Commons, CC BY 3.0, 21.07.2016); nie kopiowano pikseli zdjęć. Widać, że prosta piaszczysta plaża i ciągły pas dalekiego brzegu nie oddają nieregularnych płytkich szuwarów. Kadr 03 jest nowym kandydatem referencyjnym do artystycznej korekty, nie zatwierdzonym zamrożonym kadrem. Zachowano oryginał v2 i wszystkie naprawy. ACCEPT_FOR_REPAIR, REWORK/QUEUED; 62/610 DONE, BASE/QA 0/49, handoff 1/4. Brak nowych generacji, zmian runtime i handoff; nocna barwa diagnostyczna, natywny replay, optymalizacja i audyt nadal wymagane. Raport: docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json.
+
+
 ## 2026-12-05 — Mazury: odwracalna warstwa kontaktu trzcin
 
 Z istniejącego zarejestrowanego terenu wydzielono osobny fragment RGBA korzeni i traw: 43 604 piksele alfa > 0 (5 647 pełna, 37 957 częściowa; lewy brzeg 19 944, prawy 23 660). Wcześniejszy piasek, woda i trzciny pozostają bez zmian. Obejrzano oryginał, fotografię Śniardw oraz rzeczywisty złożony wycinek przed/po i off/on; 4/4 źródła i 2/2 nowe PNG zgodne SHA-256 po odczycie staging. Poprawiono kontakt, nie zatwierdzono kamery, brzegu ani całego BASE. ACCEPT_FOR_REPAIR, REWORK/QUEUED; 62/610 DONE, BASE/QA 0/49, handoff 1/4. Brak nowej generacji, zmian runtime i handoff. Natywny replay, pełne złożenie dzień/noc, optymalizacja i audyt nadal wymagane. Raport: docs/wallpapers/audit/2026-12-05/mazury-root-contact.json.

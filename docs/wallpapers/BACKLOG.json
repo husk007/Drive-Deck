@@ -116,24 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261205T0556Z-mazury-registered-composite",
-    "started_at": "2026-12-05T05:56:54Z",
-    "heartbeat_at": "2026-12-05T05:56:54Z",
-    "expires_at": "2026-12-05T06:55:00Z",
-    "previous_status": "REWORK",
-    "task_ids": [
-      "region-mazury:BASE"
-    ],
-    "source_commit": "0e36841d0957bb38d031146ac5553b1498335568"
-  },
+  "active_run": null,
   "updated_on": "2026-12-05",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 39,
+    "REWORK": 40,
     "TODO": 507,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -24911,7 +24900,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -25311,26 +25300,24 @@
         "2026-11-25T23:09:00Z: Native water evidence on v2: full candidate water alpha 662225; exposed mask 536936; 125289 pixels under opaque reeds; zero visible formula mismatches; actual reeds-off still shows baked ghosts. New native diagnostic mask persisted and exact SHA-256 readback. docs/wallpapers/audit/2026-11-25/p0-mazury-native-water-evidence.json. Do not repeat without corrected camera/master.",
         "2026-12-03: Exact v2 RGB recovered, water donor pilot reduces bright reed outlines but dark silhouettes remain. docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json",
         "2026-12-05: left-bank donor repair accepted for repair only; docs/wallpapers/audit/2026-12-05/mazury-left-bank-broad-donor.json",
-        "2026-12-05: Reversible same-source root/grass patch restores some contact on both banks with 43604 supported alpha pixels; original water, sand and reeds unchanged. ACCEPT_FOR_REPAIR only; see docs/wallpapers/audit/2026-12-05/mazury-root-contact.json"
+        "2026-12-05: Reversible same-source root/grass patch restores some contact on both banks with 43604 supported alpha pixels; original water, sand and reeds unchanged. ACCEPT_FOR_REPAIR only; see docs/wallpapers/audit/2026-12-05/mazury-root-contact.json",
+        "2026-12-05: Four actual 1672x941 day/night on/off diagnostic composites using the complete repaired chain and verified shared skies; 10/10 source hashes and 5/5 staged PNG readback. Viewed overview, geotagged Commons 01–04 show a wetland shoreline rather than the current straight beach. No camera freeze or BASE DONE. docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json"
       ],
       "queue_order": 504,
-      "updated_at": "2026-12-05T04:59:00Z",
+      "updated_at": "2026-12-05T05:56:54Z",
       "attempts": 6,
       "failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
-      "lease": {
-        "run_id": "wallpapers-20261205T0556Z-mazury-registered-composite",
-        "expires_at": "2026-12-05T06:55:00Z"
-      },
+      "lease": null,
       "last_failed_condition_checked_at": "2026-11-25T23:09:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
         "original_resume_condition": "No repeat of v2 water alpha checks: native evidence establishes the candidate water alpha footprint and visible-only mask relationship, not correct camera/shoreline or clean water. Resume with new reference-consistent elevated camera/master, corrected water and ground under reeds, local occlusion and full native binary persistence; then inspect actual native reeds on/off.",
-        "next_action": "Preserve immutable original RGB v2 and the existing water and sand patch chain. Root-contact patch is an optional separate seasonal layer above repaired sand and below reeds_front at [0,815], never baked into the sand. The diagnostic crop improves contact on both banks; fine pale/dark grass strokes and very straight transition still need native-scale review. Next verify actual whole-scene day/night on/off at full registered resolution with the correct shared sky and candidate water chain, plus the camera/irregular shoreline against a documented real alternate low viewpoint or elevated reference. Do not spend further passes on clean sand/water without newly observed defect. Run native replay, optimization and production audit before freeze or DONE.",
+        "next_action": "Preserve the complete original RGB v2 and all registered repair patches. Full-canvas diagnostic on/off replay now succeeds using actual shared day/night sky; do not repeat cleanup or composite without a changed input. Newly inspected geotagged Commons 01–04 establish asymmetric, shallow irregular reed-water contact rather than a straight dry beach; 03 is a proposed single alternate open-water frame (not frozen). Next use genuinely new registered local art reconstruction of irregular shoreline/low distant land, preserving useful water/sky and separate wetland vegetation; if local reconstruction cannot produce coherent identity, independently generate the 03 viewpoint under new lease/verified transfer, retain v2 as separate best repair source. Do not mix multiple photographs, bake vegetation into water, change camera.json, mark BASE DONE or promote to runtime without approved geometry and production audit. Native Python replay/PNG optimization/audit still require authorized native source transport.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-mazury-v2/base_manifest.json",
           "assets/wallpapers/candidates/region-mazury-v2/preview_day.jpg",
@@ -25348,13 +25335,15 @@
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-05/mazury-root-contact.json",
-          "candidate_id": "region-mazury-20261205T0459Z-root-contact",
-          "decision": "PARTIAL_SOURCE_DERIVED_REVERSIBLE_ROOT_CONTACT",
-          "at": "2026-12-05T04:59:00Z",
-          "root_nonzero_alpha_pixels": 43604
+          "at": "2026-12-05T05:56:54Z",
+          "report": "docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json",
+          "decision": "FULL_REGISTERED_DIAGNOSTIC_COMPOSITE_AND_NEW_GEOGRAPHIC_REFERENCE_GATE",
+          "candidate_id": "region-mazury-20261205T0556Z-registered-composite",
+          "source_commit": "0e36841d0957bb38d031146ac5553b1498335568",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "production_ready": false
         },
-        "active_method": "Registered full-canvas diagnostic on/off with same-scene donor patch chain, actual verified shared day/night plates; geographic gate using newly viewed geotagged Commons 01–04, no camera freeze.",
+        "active_method": null,
         "previous_water_pilot": {
           "report": "docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json",
           "candidate_id": "region-mazury-20261203T1957Z-water-reed-donor-pilot",
@@ -25504,6 +25493,12 @@
           "new_handoffs": 0,
           "active_handoffs": 1,
           "next_action": "Preserve immutable original RGB v2 and the existing water and sand patch chain. Root-contact patch is an optional separate seasonal layer above repaired sand and below reeds_front at [0,815], never baked into the sand. The diagnostic crop improves contact on both banks; fine pale/dark grass strokes and very straight transition still need native-scale review. Next verify actual whole-scene day/night on/off at full registered resolution with the correct shared sky and candidate water chain, plus the camera/irregular shoreline against a documented real alternate low viewpoint or elevated reference. Do not spend further passes on clean sand/water without newly observed defect. Run native replay, optimization and production audit before freeze or DONE."
+        },
+        "latest_registered_composite": {
+          "report": "docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json",
+          "overview": "assets/wallpapers/fixtures/mazury-registered-composite-20261205/overview.png",
+          "four_full_resolution": true,
+          "new_reference_count": 4
         }
       }
     },
@@ -29278,7 +29273,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Mazury registered near-sand repair; actual day/night on/off diagnostic composites, no new DONE.",
+  "last_run_note": "Mazury full registered diagnostic day/night on/off composites and new geographic reference gate; no new DONE.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -34237,5 +34232,26 @@
     "new_handoffs": 0,
     "active_handoffs": 1,
     "next_action": "Preserve immutable original RGB v2 and the existing water and sand patch chain. Root-contact patch is an optional separate seasonal layer above repaired sand and below reeds_front at [0,815], never baked into the sand. The diagnostic crop improves contact on both banks; fine pale/dark grass strokes and very straight transition still need native-scale review. Next verify actual whole-scene day/night on/off at full registered resolution with the correct shared sky and candidate water chain, plus the camera/irregular shoreline against a documented real alternate low viewpoint or elevated reference. Do not spend further passes on clean sand/water without newly observed defect. Run native replay, optimization and production audit before freeze or DONE."
+  },
+  "last_mazury_registered_composite": {
+    "run_id": "wallpapers-20261205T0556Z-mazury-registered-composite",
+    "report": "docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json",
+    "decision": "FULL_REGISTERED_DIAGNOSTIC_COMPOSITE_AND_NEW_GEOGRAPHIC_REFERENCE_GATE",
+    "task_id": "region-mazury:BASE",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "source_full_hash_matches": 10,
+    "staged_readback_matches": 5,
+    "artifacts": [
+      "assets/wallpapers/fixtures/mazury-registered-composite-20261205/day-off.png",
+      "assets/wallpapers/fixtures/mazury-registered-composite-20261205/day-on.png",
+      "assets/wallpapers/fixtures/mazury-registered-composite-20261205/night-off.png",
+      "assets/wallpapers/fixtures/mazury-registered-composite-20261205/night-on.png",
+      "assets/wallpapers/fixtures/mazury-registered-composite-20261205/overview.png"
+    ],
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "active_handoffs": 1
   }
 }
