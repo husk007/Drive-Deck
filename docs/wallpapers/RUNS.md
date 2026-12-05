@@ -1508,3 +1508,8 @@ Odzyskano oryginał RGB PNG 1672×941 (2 738 306 B), obejrzano go i dokładny os
 ## 2026-12-05 — Kalisz: udokumentowany alternatywny kadr przed generacją
 
 Obejrzano dokładny podgląd 960×720 zdjęcia Peżota z 19.05.2024 (CC BY-SA 4.0, po rewitalizacji). Wybrano pojedynczą perspektywę trzy czwarte z prawą elewacją; 10 orientacyjnych punktów, rzeczywiste nasadzenia, podwójne latarnie, trzy frontowe i boczna arkada, granit/kostka. Brak widocznej wody nie stanowi N_A. Szeroki autorski 16:9 z zachowaniem całej wieży. REF DONE, BASE TODO, kamera niezamrożona. 62/610 DONE, 2/4 aktywne handoffy; brak nowego DONE. Raport: docs/wallpapers/audit/2026-12-05/kalisz-licensed-camera-preflight.json.
+
+
+## 2026-12-05 — Kalisz: odzyskanie pierwszego mastera
+
+Odzyskano rzeczywisty RGB PNG 1672×941, 2112964 B, SHA-256 `07af6a629b7bdca73b9253cc3af51b6ea4394d1bf0633c1b2827bf5e659d43ed`. Obejrzano oryginał oraz dokładny podgląd zdjęcia Peżota. ACCEPT_FOR_REPAIR: rozpoznawalny ratusz, trzy arkady, boczna arkada, dwie tarcze zegara; do korekty blok attyki za frontonem, proporcje wieży i bezpieczny margines. ZIP DriveDeck-20261205T2002Z-kalisz-first-master.zip (1978091 B) sprawdzony bajtowo, bez konwersji. BASE REWORK, handoff WAITING_UPLOAD, lease zwolniony. 62/610 DONE, 43 REWORK, 504 TODO, 1 REVIEW; 3/4 aktywne przekazania. Brak nowego DONE, napraw pikseli i pełnego QA. Raport: docs/wallpapers/audit/2026-12-05/kalisz-first-master-recovery.json.
