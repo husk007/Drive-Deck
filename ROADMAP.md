@@ -1,5 +1,10 @@
 
 
+## 2026-12-05 — Kalisz: udokumentowany alternatywny kadr przed generacją
+
+Obejrzano dokładny podgląd 960×720 zdjęcia Peżota z 19.05.2024 (CC BY-SA 4.0, po rewitalizacji). Wybrano pojedynczą perspektywę trzy czwarte z prawą elewacją; 10 orientacyjnych punktów, rzeczywiste nasadzenia, podwójne latarnie, trzy frontowe i boczna arkada, granit/kostka. Brak widocznej wody nie stanowi N_A. Szeroki autorski 16:9 z zachowaniem całej wieży. REF DONE, BASE TODO, kamera niezamrożona. 62/610 DONE, 2/4 aktywne handoffy; brak nowego DONE. Raport: docs/wallpapers/audit/2026-12-05/kalisz-licensed-camera-preflight.json.
+
+
 ## 2026-12-05 — Sopot: odzyskanie pierwszego mastera
 
 Odzyskano rzeczywisty RGB PNG z poprzedniego przebiegu (1672×941, 2 352 516 B), obejrzano pełny oryginał i przypiętą fotografię CC0. ACCEPT_FOR_REPAIR: miejscowo poprawić bryłę kościoła, pawilonów, Domu Zdrojowego i schodów, następnie maski i warstwy. ZIP z oryginałem bez konwersji, SHA-256/CRC/manifest i pełny odczyt zgodne. Handoff WAITING_UPLOAD, lease zwolniony, BASE REWORK. Bez finalnej alfy, bez nowych DONE, bez zmian runtime. Raport: docs/wallpapers/audit/2026-12-05/sopot-first-master-recovery.json.
