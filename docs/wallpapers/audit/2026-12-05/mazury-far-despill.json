@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "run_id": "wallpapers-20261205T0804Z-mazury-far-despill",
+  "report": "docs/wallpapers/audit/2026-12-05/mazury-far-despill.json",
+  "task_id": "region-mazury:BASE",
+  "scene_id": "region-mazury",
+  "candidate_id": "region-mazury-20261205T0804Z-far-despill",
+  "source_commit": "69c58f9aaf1e37b4ae6ac95b86e77a9d484c7f08",
+  "lease_commit": "f3d8937953fdf5ebe10529e6691e77571acf7efa",
+  "staged_readback_commit": "bf476c767e762cef15fd393d337f59a812e74ea1",
+  "decision": "PARTIAL_REGISTERED_FAR_SHORE_RGB_DESPILL",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "source_full_hash_matches": 3,
+  "staged_binary_readback_matches": 2,
+  "changed_pixels": 2725,
+  "changed_alpha_ge_32": 2478,
+  "alpha_changed_pixels": 0,
+  "outside_patch_changed_pixels": 0,
+  "weighted_magenta_score_before": 11168418,
+  "weighted_magenta_score_after": 0,
+  "bounds": [
+    0,
+    356,
+    1672,
+    373
+  ],
+  "result_rgba_sha256": "4a7a7bfb55cd7bd3c124769d570c1f4099e8f992dba8c24898e438e8453e97b2",
+  "patch_path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-patch.png",
+  "preview_path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-comparison.png",
+  "replay_script": "scripts/wallpapers/replay_mazury_far_despill.py",
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 1,
+  "next_action": "Preserve the exact v2 original, registered water/sand/root patch chain and optional far-shore RGB despill at [0,356,1672,373]. Do not repeat chroma cleanup or diagnostic compositing without a newly observed defect. Remaining critical work is a coherent, geographically supported irregular shoreline and low distant land; use genuinely new registered artistic repair or an independently generated documented Commons 03 alternate if necessary. Preserve original masters and camera until approved, no production BASE promotion. Native replay, full exact day/night composites, PNG optimization and production audit remain required. Continue independent eligible scenes when art/transport is unavailable.",
+  "source_layers": [
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2/terrain_far.png",
+      "sha256": "46a2eb1c914d45d0663b0083527673b823f15ff2154ee0856f59a754b33a8adb",
+      "bytes": 215036,
+      "mode": "RGBA",
+      "width": 1672,
+      "height": 941,
+      "full_hash_matches": true,
+      "viewed": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mazury-registered-composite-20261205/day-off.png",
+      "sha256": "07cc6d4f9f087baf443520601fd5cdaddffdcd47ce50a6b0a12afdd091ca2b20",
+      "full_hash_matches": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mazury-registered-composite-20261205/night-off.png",
+      "sha256": "c02cebfc6bad0e32e04b6e202c99c94a378e67e92a6fafff266be0fa6923b2c6",
+      "full_hash_matches": true
+    }
+  ],
+  "method": "Decoded actual source PNG with verified chunk CRC and zlib Adler checks. For each column inspect up to 7 pixels below first nonzero alpha and above y400. Where min(R-G,B-G)>=6 and alpha>0, replace RGB only from nearest source pixel within dx +/-5 and dy 1..10 with alpha>=230, G>=B+4, G>=R+1. Ties follow scan order. All alpha and RGB outside registered crop unchanged. Score is alpha-weighted positive minimum of R-G and B-G on changed pixels only; it is not a measurement of every fringe pixel or production readiness.",
+  "visual_review": {
+    "before": "Actual far terrain has thin magenta line along distant forest; registered day and night diagnostic crops show same issue.",
+    "after": "Viewed actual four-band 2x crop (day before, day after, night before, night after); central skyline fringe visibly reduced, silhouette unchanged. Minor isolated chroma/texture may remain outside observed crop; do not claim perfect global matte.",
+    "critical": "Geographic shoreline and camera still unresolved; no freeze.",
+    "repairable": "Irregular shoreline and low distant land; exact native composition and final export.",
+    "tolerated": "Small green-tone variations at canopy edge.",
+    "decision": "ACCEPT_FOR_REPAIR"
+  },
+  "reference": {
+    "reference_json": "assets/wallpapers/scenes/region-mazury/reference.json",
+    "camera_json": "assets/wallpapers/scenes/region-mazury/camera.json",
+    "previous_visual_evidence": "docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json",
+    "new_external_photo_review": false,
+    "geometry_changed": false
+  },
+  "comparison": {
+    "bounds": [
+      536,
+      349,
+      1136,
+      385
+    ],
+    "scale": 2,
+    "layout": "day before, day after, night before, night after",
+    "method": "RGB delta of corrected far layer scaled by its original alpha and diagnostic tint, added to actual source registered day/night off composites. Not exact full replay; rounding may differ by 1, occlusion not independently recalculated.",
+    "viewed": true
+  },
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-patch.png",
+      "git_blob_sha": "cb17adbe3d2b5034a7b8c33bcb085a95ec1cf2d5",
+      "sha256": "c75ed6435ec28adb0b5c4b1782ee87e6a680844b7c5fb0465f0ebfaff35d3fb6",
+      "bytes": 113786,
+      "width": 1672,
+      "height": 17,
+      "mode": "RGBA",
+      "placement_xy": [
+        0,
+        356
+      ],
+      "decoded_sha256": "6e860d8b17011b1312e0eb199efb75c6b7625e6f30789c0f0f22c5d2f4cae13b",
+      "media_type": "image/png",
+      "candidate": true,
+      "fixture": true,
+      "full_stage_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-comparison.png",
+      "git_blob_sha": "e6d9e2083fb7336d7c1791e23c0ee28a3e158a65",
+      "sha256": "0fa84d0a369e5d58465b0b341d1146b790841826912b76e9838575ea2a652a87",
+      "bytes": 1037231,
+      "width": 1200,
+      "height": 288,
+      "mode": "RGB",
+      "media_type": "image/png",
+      "candidate": true,
+      "fixture": true,
+      "full_stage_readback": true
+    }
+  ],
+  "script": {
+    "path": "scripts/wallpapers/replay_mazury_far_despill.py",
+    "git_blob_sha": "0bf23416c9d4687fd4b3dc59caab68ab776fcbac",
+    "sha256": "7cd626fdd5904c59f7b300a2bcdcd97757bc4e92202d410f284306ac5697d6b7",
+    "bytes": 2239,
+    "native_execution_verified": false
+  },
+  "limitations": [
+    "Native GitHub DNS unavailable in container. Full source and staged PNG bytes verified via connector and self-tested JavaScript SHA-256, not native hashlib. PNG CRC/Adler and exact decoded patch/result verified in JS; native replay script not run.",
+    "Native optimize_png_idat.py, audit_assets.py, production renderer and final registered composites remain unexecuted. Patch is reversible candidate fixture only, not runtime/BASE output.",
+    "No new ImageGen generation: prior source reusable for bounded pilot; no new generation handoff reserved. No new intake PR; existing Skierniewice WAITING_UPLOAD unchanged."
+  ],
+  "counters": {
+    "DONE": 62,
+    "REWORK": 40,
+    "TODO": 507,
+    "REVIEW": 1,
+    "BASE_DONE": 0,
+    "QA_DONE": 0,
+    "active_handoffs": 1
+  }
+}

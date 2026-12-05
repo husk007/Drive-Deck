@@ -1472,3 +1472,9 @@ Z istniejącego zarejestrowanego terenu wydzielono osobny fragment RGBA korzeni 
 ## 2026-12-05 — Mazury: pełne złożenie diagnostyczne i nowa referencja geograficzna
 
 Cztery rzeczywiste PNG 1672×941 dzień/noc z roślinnością on/off złożono z całego łańcucha napraw, osobnych korzeni i trzcin oraz oryginalnych shared sky_day/sky_night. 10/10 źródeł SHA-256, 4/4 zdekodowane hashe poprawek, 5/5 PNG pełny staging readback. Obejrzano rzeczywisty przegląd 4-up oraz cztery zdjęcia Mat86 z geotagiem Łuknajno (Commons, CC BY 3.0, 21.07.2016); nie kopiowano pikseli zdjęć. Widać, że prosta piaszczysta plaża i ciągły pas dalekiego brzegu nie oddają nieregularnych płytkich szuwarów. Kadr 03 jest nowym kandydatem referencyjnym do artystycznej korekty, nie zatwierdzonym zamrożonym kadrem. Zachowano oryginał v2 i wszystkie naprawy. ACCEPT_FOR_REPAIR, REWORK/QUEUED; 62/610 DONE, BASE/QA 0/49, handoff 1/4. Brak nowych generacji, zmian runtime i handoff; nocna barwa diagnostyczna, natywny replay, optymalizacja i audyt nadal wymagane. Raport: docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json.
+
+
+## 2026-12-05 — Mazury: usunięcie magentowej obwódki dalekiego lasu
+
+Naprawiono 2725 pikseli RGB (2478 z alfa ≥32), pobierając kolor z najbliższych zielonych pikseli rzeczywistej warstwy terrain_far. Alfa i obszar poza wycinkiem bez zmian; zarejestrowany patch 1672×17 w [0,356]. Obejrzano powiększony wycinek rzeczywistych kompozytów dziennych i nocnych przed/po; jest to diagnostyczna korekta różnicowa, nie pełny replay. 3/3 wejścia i 2/2 nowe PNG zgodne SHA-256 po pełnym odczycie staging. ACCEPT_FOR_REPAIR, REWORK/QUEUED; 62/610 DONE, BASE/QA 0/49, handoff 1/4. Brak nowych generacji i zmian runtime. Nadal konieczna artystyczna korekta nieregularnej linii brzegowej, natywny replay, optymalizacja i audyt. Raport: docs/wallpapers/audit/2026-12-05/mazury-far-despill.json.
+

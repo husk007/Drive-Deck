@@ -116,17 +116,7 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261205T0804Z-mazury-far-despill",
-    "started_at": "2026-12-05T08:04:00Z",
-    "heartbeat_at": "2026-12-05T08:04:00Z",
-    "expires_at": "2026-12-05T08:55:00Z",
-    "previous_status": "REWORK",
-    "task_ids": [
-      "region-mazury:BASE"
-    ],
-    "source_commit": "69c58f9aaf1e37b4ae6ac95b86e77a9d484c7f08"
-  },
+  "active_run": null,
   "updated_on": "2026-12-05",
   "status_counts": {
     "DONE": 62,
@@ -24910,7 +24900,7 @@
       "id": "region-mazury:BASE",
       "scene_id": "region-mazury",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-mazury:REF"
       ],
@@ -25297,6 +25287,42 @@
           "active_handoffs": 1,
           "new_handoffs": 0,
           "next_action": "Preserve exact original v2 RGB as best scene master and verified pilot+right+left water patch chain as best water candidate. Both reed ghost domains over water are substantially cleaner; roots and grass remain baked into terrain_near, shoreline and actual geographic camera unresolved. Next reconstruct continuous sand under both roots from inspected same-source sand with registered opaque donor and feathered local masks; compare full reeds-off/on and inspect shoreline, no repeat water passes unless new visible defect. Use replay_mazury_both_banks.py in native Python with exact source hashes; optimize and full production audit/readback before freeze or DONE."
+        },
+        "last_far_despill": {
+          "run_id": "wallpapers-20261205T0804Z-mazury-far-despill",
+          "report": "docs/wallpapers/audit/2026-12-05/mazury-far-despill.json",
+          "task_id": "region-mazury:BASE",
+          "scene_id": "region-mazury",
+          "candidate_id": "region-mazury-20261205T0804Z-far-despill",
+          "source_commit": "69c58f9aaf1e37b4ae6ac95b86e77a9d484c7f08",
+          "lease_commit": "f3d8937953fdf5ebe10529e6691e77571acf7efa",
+          "staged_readback_commit": "bf476c767e762cef15fd393d337f59a812e74ea1",
+          "decision": "PARTIAL_REGISTERED_FAR_SHORE_RGB_DESPILL",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "production_ready": false,
+          "source_full_hash_matches": 3,
+          "staged_binary_readback_matches": 2,
+          "changed_pixels": 2725,
+          "changed_alpha_ge_32": 2478,
+          "alpha_changed_pixels": 0,
+          "outside_patch_changed_pixels": 0,
+          "weighted_magenta_score_before": 11168418,
+          "weighted_magenta_score_after": 0,
+          "bounds": [
+            0,
+            356,
+            1672,
+            373
+          ],
+          "result_rgba_sha256": "4a7a7bfb55cd7bd3c124769d570c1f4099e8f992dba8c24898e438e8453e97b2",
+          "patch_path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-patch.png",
+          "preview_path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-comparison.png",
+          "replay_script": "scripts/wallpapers/replay_mazury_far_despill.py",
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 1,
+          "next_action": "Preserve the exact v2 original, registered water/sand/root patch chain and optional far-shore RGB despill at [0,356,1672,373]. Do not repeat chroma cleanup or diagnostic compositing without a newly observed defect. Remaining critical work is a coherent, geographically supported irregular shoreline and low distant land; use genuinely new registered artistic repair or an independently generated documented Commons 03 alternate if necessary. Preserve original masters and camera until approved, no production BASE promotion. Native replay, full exact day/night composites, PNG optimization and production audit remain required. Continue independent eligible scenes when art/transport is unavailable."
         }
       },
       "notes": [
@@ -25311,26 +25337,24 @@
         "2026-12-03: Exact v2 RGB recovered, water donor pilot reduces bright reed outlines but dark silhouettes remain. docs/wallpapers/audit/2026-12-03/mazury-water-reed-donor-pilot.json",
         "2026-12-05: left-bank donor repair accepted for repair only; docs/wallpapers/audit/2026-12-05/mazury-left-bank-broad-donor.json",
         "2026-12-05: Reversible same-source root/grass patch restores some contact on both banks with 43604 supported alpha pixels; original water, sand and reeds unchanged. ACCEPT_FOR_REPAIR only; see docs/wallpapers/audit/2026-12-05/mazury-root-contact.json",
-        "2026-12-05: Four actual 1672x941 day/night on/off diagnostic composites using the complete repaired chain and verified shared skies; 10/10 source hashes and 5/5 staged PNG readback. Viewed overview, geotagged Commons 01–04 show a wetland shoreline rather than the current straight beach. No camera freeze or BASE DONE. docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json"
+        "2026-12-05: Four actual 1672x941 day/night on/off diagnostic composites using the complete repaired chain and verified shared skies; 10/10 source hashes and 5/5 staged PNG readback. Viewed overview, geotagged Commons 01–04 show a wetland shoreline rather than the current straight beach. No camera freeze or BASE DONE. docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json",
+        "2026-12-05: Reversible source-derived far canopy despill, 2725 RGB pixels (2478 alpha>=32), no alpha or out-of-patch changes. Actual day/night crop inspected. ACCEPT_FOR_REPAIR, not production. docs/wallpapers/audit/2026-12-05/mazury-far-despill.json"
       ],
       "queue_order": 504,
-      "updated_at": "2026-12-05T05:56:54Z",
-      "attempts": 6,
+      "updated_at": "2026-12-05T08:04:00Z",
+      "attempts": 7,
       "failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
-      "lease": {
-        "run_id": "wallpapers-20261205T0804Z-mazury-far-despill",
-        "expires_at": "2026-12-05T08:55:00Z"
-      },
+      "lease": null,
       "last_failed_condition_checked_at": "2026-11-25T23:09:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "MAZURY_CAMERA_AND_REED_RESIDUE",
         "original_resume_condition": "No repeat of v2 water alpha checks: native evidence establishes the candidate water alpha footprint and visible-only mask relationship, not correct camera/shoreline or clean water. Resume with new reference-consistent elevated camera/master, corrected water and ground under reeds, local occlusion and full native binary persistence; then inspect actual native reeds on/off.",
-        "next_action": "Preserve the complete original RGB v2 and all registered repair patches. Full-canvas diagnostic on/off replay now succeeds using actual shared day/night sky; do not repeat cleanup or composite without a changed input. Newly inspected geotagged Commons 01–04 establish asymmetric, shallow irregular reed-water contact rather than a straight dry beach; 03 is a proposed single alternate open-water frame (not frozen). Next use genuinely new registered local art reconstruction of irregular shoreline/low distant land, preserving useful water/sky and separate wetland vegetation; if local reconstruction cannot produce coherent identity, independently generate the 03 viewpoint under new lease/verified transfer, retain v2 as separate best repair source. Do not mix multiple photographs, bake vegetation into water, change camera.json, mark BASE DONE or promote to runtime without approved geometry and production audit. Native Python replay/PNG optimization/audit still require authorized native source transport.",
+        "next_action": "Preserve the exact v2 original, registered water/sand/root patch chain and optional far-shore RGB despill at [0,356,1672,373]. Do not repeat chroma cleanup or diagnostic compositing without a newly observed defect. Remaining critical work is a coherent, geographically supported irregular shoreline and low distant land; use genuinely new registered artistic repair or an independently generated documented Commons 03 alternate if necessary. Preserve original masters and camera until approved, no production BASE promotion. Native replay, full exact day/night composites, PNG optimization and production audit remain required. Continue independent eligible scenes when art/transport is unavailable.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-mazury-v2/base_manifest.json",
           "assets/wallpapers/candidates/region-mazury-v2/preview_day.jpg",
@@ -25348,11 +25372,11 @@
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "at": "2026-12-05T05:56:54Z",
-          "report": "docs/wallpapers/audit/2026-12-05/mazury-registered-composite.json",
-          "decision": "FULL_REGISTERED_DIAGNOSTIC_COMPOSITE_AND_NEW_GEOGRAPHIC_REFERENCE_GATE",
-          "candidate_id": "region-mazury-20261205T0556Z-registered-composite",
-          "source_commit": "0e36841d0957bb38d031146ac5553b1498335568",
+          "at": "2026-12-05T08:04:00Z",
+          "report": "docs/wallpapers/audit/2026-12-05/mazury-far-despill.json",
+          "decision": "PARTIAL_REGISTERED_FAR_SHORE_RGB_DESPILL",
+          "candidate_id": "region-mazury-20261205T0804Z-far-despill",
+          "source_commit": "69c58f9aaf1e37b4ae6ac95b86e77a9d484c7f08",
           "quality_gate": "ACCEPT_FOR_REPAIR",
           "production_ready": false
         },
@@ -25512,6 +25536,42 @@
           "overview": "assets/wallpapers/fixtures/mazury-registered-composite-20261205/overview.png",
           "four_full_resolution": true,
           "new_reference_count": 4
+        },
+        "latest_far_despill": {
+          "run_id": "wallpapers-20261205T0804Z-mazury-far-despill",
+          "report": "docs/wallpapers/audit/2026-12-05/mazury-far-despill.json",
+          "task_id": "region-mazury:BASE",
+          "scene_id": "region-mazury",
+          "candidate_id": "region-mazury-20261205T0804Z-far-despill",
+          "source_commit": "69c58f9aaf1e37b4ae6ac95b86e77a9d484c7f08",
+          "lease_commit": "f3d8937953fdf5ebe10529e6691e77571acf7efa",
+          "staged_readback_commit": "bf476c767e762cef15fd393d337f59a812e74ea1",
+          "decision": "PARTIAL_REGISTERED_FAR_SHORE_RGB_DESPILL",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "production_ready": false,
+          "source_full_hash_matches": 3,
+          "staged_binary_readback_matches": 2,
+          "changed_pixels": 2725,
+          "changed_alpha_ge_32": 2478,
+          "alpha_changed_pixels": 0,
+          "outside_patch_changed_pixels": 0,
+          "weighted_magenta_score_before": 11168418,
+          "weighted_magenta_score_after": 0,
+          "bounds": [
+            0,
+            356,
+            1672,
+            373
+          ],
+          "result_rgba_sha256": "4a7a7bfb55cd7bd3c124769d570c1f4099e8f992dba8c24898e438e8453e97b2",
+          "patch_path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-patch.png",
+          "preview_path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-comparison.png",
+          "replay_script": "scripts/wallpapers/replay_mazury_far_despill.py",
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 1,
+          "next_action": "Preserve the exact v2 original, registered water/sand/root patch chain and optional far-shore RGB despill at [0,356,1672,373]. Do not repeat chroma cleanup or diagnostic compositing without a newly observed defect. Remaining critical work is a coherent, geographically supported irregular shoreline and low distant land; use genuinely new registered artistic repair or an independently generated documented Commons 03 alternate if necessary. Preserve original masters and camera until approved, no production BASE promotion. Native replay, full exact day/night composites, PNG optimization and production audit remain required. Continue independent eligible scenes when art/transport is unavailable."
         }
       }
     },
@@ -29286,7 +29346,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Mazury full registered diagnostic day/night on/off composites and new geographic reference gate; no new DONE.",
+  "last_run_note": "Mazury far-shore RGB despill pilot, 2725 pixels repaired; no new DONE.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -34266,5 +34326,41 @@
     "new_handoffs": 0,
     "new_done": 0,
     "active_handoffs": 1
+  },
+  "last_mazury_far_despill": {
+    "run_id": "wallpapers-20261205T0804Z-mazury-far-despill",
+    "report": "docs/wallpapers/audit/2026-12-05/mazury-far-despill.json",
+    "task_id": "region-mazury:BASE",
+    "scene_id": "region-mazury",
+    "candidate_id": "region-mazury-20261205T0804Z-far-despill",
+    "source_commit": "69c58f9aaf1e37b4ae6ac95b86e77a9d484c7f08",
+    "lease_commit": "f3d8937953fdf5ebe10529e6691e77571acf7efa",
+    "staged_readback_commit": "bf476c767e762cef15fd393d337f59a812e74ea1",
+    "decision": "PARTIAL_REGISTERED_FAR_SHORE_RGB_DESPILL",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "source_full_hash_matches": 3,
+    "staged_binary_readback_matches": 2,
+    "changed_pixels": 2725,
+    "changed_alpha_ge_32": 2478,
+    "alpha_changed_pixels": 0,
+    "outside_patch_changed_pixels": 0,
+    "weighted_magenta_score_before": 11168418,
+    "weighted_magenta_score_after": 0,
+    "bounds": [
+      0,
+      356,
+      1672,
+      373
+    ],
+    "result_rgba_sha256": "4a7a7bfb55cd7bd3c124769d570c1f4099e8f992dba8c24898e438e8453e97b2",
+    "patch_path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-patch.png",
+    "preview_path": "assets/wallpapers/fixtures/mazury-far-despill-20261205/far-despill-comparison.png",
+    "replay_script": "scripts/wallpapers/replay_mazury_far_despill.py",
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 1,
+    "next_action": "Preserve the exact v2 original, registered water/sand/root patch chain and optional far-shore RGB despill at [0,356,1672,373]. Do not repeat chroma cleanup or diagnostic compositing without a newly observed defect. Remaining critical work is a coherent, geographically supported irregular shoreline and low distant land; use genuinely new registered artistic repair or an independently generated documented Commons 03 alternate if necessary. Preserve original masters and camera until approved, no production BASE promotion. Native replay, full exact day/night composites, PNG optimization and production audit remain required. Continue independent eligible scenes when art/transport is unavailable."
   }
 }
