@@ -1,5 +1,10 @@
 
 
+## 2026-12-05 — Sopot: odzyskanie pierwszego mastera
+
+Odzyskano rzeczywisty RGB PNG z poprzedniego przebiegu (1672×941, 2 352 516 B), obejrzano pełny oryginał i przypiętą fotografię CC0. ACCEPT_FOR_REPAIR: miejscowo poprawić bryłę kościoła, pawilonów, Domu Zdrojowego i schodów, następnie maski i warstwy. ZIP z oryginałem bez konwersji, SHA-256/CRC/manifest i pełny odczyt zgodne. Handoff WAITING_UPLOAD, lease zwolniony, BASE REWORK. Bez finalnej alfy, bez nowych DONE, bez zmian runtime. Raport: docs/wallpapers/audit/2026-12-05/sopot-first-master-recovery.json.
+
+
 ## 2026-12-05 — Elbląg: dokładna referencja i szeroki kadr
 
 Zachowano osiowe zdjęcie Sławomira Milejskiego z 21.05.2014 (CC BY-SA 3.0 PL), obejrzano pełny podgląd 960×960, udokumentowano 7 punktów geometrii oraz kratę przejazdu. Wysokość bramy przekracza wysokość mechanicznego cropu 16:9; wymagany autorski szerszy kadr. Szersze ujęcie Aktron tylko alternatywne. Odrzucono jako główne dwa kadry 16:9 (ucięta wieża lub widok z wnętrza). REF pozostaje DONE; BASE TODO; 0 nowych DONE, generacji i handoffów. Raport: docs/wallpapers/audit/2026-12-05/elblag-exact-reference-preflight.json.
