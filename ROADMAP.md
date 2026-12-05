@@ -1,5 +1,10 @@
 
 
+## 2026-12-05 — Mazury: rzeczywista naprawa wody pod prawymi trzcinami
+
+Na przypiętym v2 i poprzednim pilocie (6/6 pełnych SHA-256 źródeł) wykonano szerszą ciągłą rekonstrukcję tekstury wody, z 64-pikselowym miękkim przejściem. 141629 zmienionych pikseli RGB, 78119 pod trzcinami (alfa > 3); 0 zmian alfy i poza domeną. W pierwszej próbie 529 nieprawidłowych donorów; druga próba dobrała poprawne donory dla wszystkich. Obejrzano faktyczny kadr źródłowy, fotografię Śniardw, kompozyt przed/po z trzcinami włączonymi i wyłączonymi oraz diagnostyczny dzień/noc. Ciemne kontury prawych trzcin w wodzie zniknęły wizualnie, zachowano brzeg; lewa strona i korzenie w piasku nadal wymagają pracy. Odwracalny patch RGBA 592×360, dwa porównania, 3/3 pełne SHA-256 po odczycie rewizji staging, skrypt replay (nieuruchomiony natywnie). ACCEPT_FOR_REPAIR, REWORK/QUEUED; kamera niezamrożona. 62/610 DONE, BASE i QA 0/49, 1/4 aktywne przekazania. Bez nowej generacji, eksportu runtime i handoff. Raport: docs/wallpapers/audit/2026-12-05/mazury-right-bank-broad-donor.json.
+
+
 ## 2026-12-05 — PR #22: pozostałe cztery wcześniejsze naprawy
 
 Gdańsk, Wrocław, Poznań i Szczecin: 20/20 SHA-256 zgodnych z indeksami (12 PNG 11017935 B, 8 WebP 2406728 B), 1672×941. Potwierdzono przypięte poprawione warstwy architektury i niezmienione grunty, obejrzano stare/nowe RGB runtime oraz rzeczywiste nowe ALPH. Zachowane detale dachów i wież; Szczecin nadal wymaga ustalenia własności prześwitów rotund i geometrii fontanny. ACCEPT_FOR_REPAIR bez awansu etapów; brak nowej naprawy artystycznej, generacji i kompozytu. Zamknięto ograniczoną kontrolę czterech pozostałych wcześniejszych poprawek PR22, nie produkcyjne QA. PR otwarty, mergeable=false w odczycie; bez zmian PR/runtime. Skierniewice: zarejestrowany blob zastępczy 404, bez nowego intake, 1/4 aktywne przekazania. 62/610 DONE, BASE i QA 0/49. Raport: docs/wallpapers/audit/2026-12-05/runtime-pr22-existing-repairs-four-final.json.

@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261205T0205Z-mazury-broad-donor",
+  "task_id": "region-mazury:BASE",
+  "scene_id": "region-mazury",
+  "candidate_id": "region-mazury-20261205T0205Z-right-bank-broad-donor",
+  "report": "docs/wallpapers/audit/2026-12-05/mazury-right-bank-broad-donor.json",
+  "source_commit": "2c9f6ac33a8a0b5c5d0c65fd542a68f72cd388a9",
+  "lease_commit": "60f017b745e28ead3691e44a960da39895d8d09a",
+  "staged_readback_commit": "3abc6851befdd95b387c918977d99fd60b755b00",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PARTIAL_RIGHT_BANK_REED_GHOST_REMOVAL",
+  "source_master_full_hash_matches": true,
+  "source_layer_full_hash_matches": 5,
+  "staged_binary_readback_matches": 3,
+  "changed_pixels": 141629,
+  "changed_under_reed_alpha_gt_3": 78119,
+  "alpha_changed_pixels": 0,
+  "outside_patch_changed_pixels": 0,
+  "donor_fallback_pixels": 529,
+  "donor_missing_pixels": 0,
+  "uncovered_right_reed_pixels": 0,
+  "full_rgba_sha256": "5f9038e8e0b5067329ced5ff6c2ff01cb755be4c7d55c6e9c5f32edaecbd9261",
+  "bounds": [
+    1080,
+    470,
+    1672,
+    830
+  ],
+  "patch_path": "assets/wallpapers/fixtures/mazury-right-bank-broad-donor-20261205/right-bank-patch.png",
+  "replay_script": "scripts/wallpapers/replay_mazury_right_bank_broad_donor.py",
+  "production_ready": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "active_handoffs": 1,
+  "new_handoffs": 0,
+  "next_action": "Keep the exact original RGB v2 as best scene master and the earlier pilot water as the replay base. Use the accepted right-bank broad donor patch (x1080..1671, y470..829) only on that exact pilot hash. The right-bank dark reed silhouettes are visibly removed over water; the left bank remains uncorrected and baked roots remain in terrain_near. Next apply an independently inspected broad donor on the left bank with safe same-water sources, then reconstruct continuous sand under both roots from registered source. Re-evaluate the lake camera against the actual irregular aerial reference or a documented coherent low viewpoint. Preserve alpha/shoreline, run native replay, optimization and actual production day/night audit/readback before any freeze or DONE.",
+  "date": "2026-12-05",
+  "reference": {
+    "path": "assets/wallpapers/scenes/region-mazury/reference.json",
+    "image_url": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/773206110.jpg?hp=1&k=e2a1f8cdfb0ae8e409bae27eee3de5bd10417dc442ff028ac9e41af19ddd2faf&o=",
+    "observed": true,
+    "findings": "Actual aerial image shows irregular near shore, open water and distant low horizon; v2 beach-level straight bank is not a camera match. No final frame approval; no photograph pixels used."
+  },
+  "source_master": {
+    "path": "assets/wallpapers/candidates/region-mazury-v2/source_master.png",
+    "sha256": "907a93d043414671f258c5de9da042c0ed863912e6bae5d7a09f75d78c775e00",
+    "bytes": 2216197,
+    "width": 1672,
+    "height": 941,
+    "viewed": true
+  },
+  "source_layers": [
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2/water.png",
+      "sha256": "956fa1d1380dab264e751b9718c751ec6afafe8021fe726ba43fd09ac5b26310",
+      "full_hash_matches": true,
+      "decoded_png_crc_adler_verified": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2/reeds_front.png",
+      "sha256": "ddb937bf8e76df9527a68f86cd209e17d55cb32b9a0d8f1410190ec241c1fe7a",
+      "full_hash_matches": true,
+      "decoded_png_crc_adler_verified": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2-water-reed-pilot-20261203/water.png",
+      "sha256": "faa16f0041cd3aadae7f87dc913b6e3de2dfb68589e95e2cb23d2fe7191f138e",
+      "full_hash_matches": true,
+      "decoded_png_crc_adler_verified": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2/terrain_near.png",
+      "sha256": "c1e178b8e4476b217c745ba6e0f82042b618fa46f47c55bc9b760c65bdfd6fa1",
+      "full_hash_matches": true,
+      "decoded_png_crc_adler_verified": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2/terrain_far.png",
+      "sha256": "46a2eb1c914d45d0663b0083527673b823f15ff2154ee0856f59a754b33a8adb",
+      "full_hash_matches": true,
+      "decoded_png_crc_adler_verified": true
+    }
+  ],
+  "method": "Source-registered right-bank contiguous donor from same row x-650 of original water, local reed envelope min over +/-30 rows, smoothstep feather 64px before edge, 26px protection margin, top fade y480..520. Preserve original/pilot alpha and crop bounds. First trial found 529 invalid donor pixels; second trial used nearest valid opaque non-reed donor with offsets [0,16,-16,32,-32,64,-64,96,-96,128,-128] and dy=0..12, x400..1050. No missing donor in selected trial. This is a pixel repair using existing water, not new art. Patch lossless PNG encode/decode roundtrip checked.",
+  "visual_review": {
+    "decision": "ACCEPT_FOR_REPAIR",
+    "critical": "No fatal landscape category mismatch; actual geographic camera remains unresolved.",
+    "repairable": "Left-bank reed ghosts, baked roots and sand, overly straight shore and horizon; right shore color/texture and root ownership still require production review.",
+    "tolerated": "Small texture differences in right water and flat chroma in original master before freeze.",
+    "before": "Dark reed-shaped ghosts in previous pilot water, visible in crop with foreground off.",
+    "after": "Right-bank silhouettes visibly removed in actual comparison, water texture continuous without obvious broad boundary, shoreline and foreground reeds remain; sand/roots and left side unchanged.",
+    "reviewed": [
+      "1184x720 native-pixel before/after right crop, rows reeds-off and reeds-on",
+      "1672x470 contact sheet with four 418x235 whole-scene panels before/after reeds-off/on in daylight, bottom same layer composites with illustrative dark tint"
+    ],
+    "composite_method": "Actual registered terrain_far, water, terrain_near, reeds_front in order, over solid diagnostic sky. Straight alpha blend. Whole-scene contact sheet samples native layers every four pixels. Night tint is diagnostic, not runtime or final production preview."
+  },
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/fixtures/mazury-right-bank-broad-donor-20261205/right-bank-patch.png",
+      "git_blob_sha": "8a39a7510ae08244a1ddb230954277c2a68c8cc8",
+      "sha256": "3bcd7743e664cdce02f220e75cd492b877a946bf320c68c6f254df2183a94818",
+      "bytes": 852973,
+      "width": 592,
+      "height": 360,
+      "mode": "RGBA",
+      "media_type": "image/png",
+      "candidate": true,
+      "fixture": true,
+      "verified_at": "2026-12-05T02:05:00Z",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3abc6851befdd95b387c918977d99fd60b755b00/assets/wallpapers/fixtures/mazury-right-bank-broad-donor-20261205/right-bank-patch.png"
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mazury-right-bank-broad-donor-20261205/right-bank-comparison.png",
+      "git_blob_sha": "16961826714d4603aa8791c8b463ed9f3ecefc42",
+      "sha256": "e6b8b5c9c530959e26a8517b5c3e4d14be0c9a43ab2c87a387059cf8c39a2708",
+      "bytes": 2558423,
+      "width": 1184,
+      "height": 720,
+      "mode": "RGB",
+      "media_type": "image/png",
+      "candidate": true,
+      "fixture": true,
+      "verified_at": "2026-12-05T02:05:00Z",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3abc6851befdd95b387c918977d99fd60b755b00/assets/wallpapers/fixtures/mazury-right-bank-broad-donor-20261205/right-bank-comparison.png"
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mazury-right-bank-broad-donor-20261205/full-comparison.png",
+      "git_blob_sha": "81baeb1637852b6904716e2e15b2ba331066a2f1",
+      "sha256": "3a4a568cfca1088d6b86508063790b04f427d60aa1025aebc73ed28851b6df0b",
+      "bytes": 2358233,
+      "width": 1672,
+      "height": 470,
+      "mode": "RGB",
+      "media_type": "image/png",
+      "candidate": true,
+      "fixture": true,
+      "verified_at": "2026-12-05T02:05:00Z",
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3abc6851befdd95b387c918977d99fd60b755b00/assets/wallpapers/fixtures/mazury-right-bank-broad-donor-20261205/full-comparison.png"
+    }
+  ],
+  "limitations": [
+    "No direct DNS for native Python retrieval. SHA-256 computed over exact bytes in JavaScript, tested against empty and abc standard vectors; staged files independently read back. Native Pillow/hashlib replay and final audit_assets.py/optimize_png_idat.py not executed.",
+    "Only right-bank water repair; no accepted final camera, roots or left-bank repair. No production BASE/QA, no runtime changes.",
+    "Hiellego source viewed but existing geometry donor has its own wall/planters, does not supply valid lower facade reconstruction; do not repeat exhausted strip method. No new intake PR; Skierniewice still waiting. No new generation because current image tool cannot guarantee post-generation QA and registered original transfer in same run."
+  ],
+  "counters": {
+    "DONE": 62,
+    "REWORK": 40,
+    "TODO": 507,
+    "REVIEW": 1,
+    "BASE_DONE": 0,
+    "QA_DONE": 0,
+    "active_handoffs": 1
+  }
+}
