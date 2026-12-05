@@ -1437,3 +1437,8 @@ Pełny odczyt 2 oryginalnych PNG (3 832 966 B) i 2 WebP (382 740 B): 4/4 SHA-256
 ## 2026-12-05 — PR #22: Częstochowa, Radom, Olsztyn, Wiskitki
 
 Pełny odczyt 4 PNG (8932755 B) i 4 WebP (1014706 B), 8/8 SHA-256 zgodne z indeksem, 1672×941. Obejrzano RGB runtime i rzeczywiste płaszczyzny ALPH (filtr 0), oryginał Wiskitek i fotografie. Częstochowa: miecz, relief, prześwit bramy i ciasna iglica; Radom: wieża/herb, drzewa; Olsztyn: kładka/próg/wierzba, woda i piana wciąż spłaszczone; Wiskitki: PR nie obejmuje późniejszego patcha żaluzji, zachować patch i skorygować szczyty. ACCEPT_FOR_REPAIR pozostaje, bez awansu etapów. Skierniewice: odnaleziono metadane ZIP w Bibliotece, ale brak autoryzowanej ścieżki odczytu bajtów; 1/4 WAITING_UPLOAD bez nowego PR. Bez generacji, naprawy, kompozytu, zmian runtime i DONE. Raport: docs/wallpapers/audit/2026-12-05/runtime-pr22-four-remaining-source-gate.json.
+
+
+## 2026-12-05 — PR #22: integracja wcześniejszych napraw Warszawy i Krakowa
+
+Nowy dowód: PR #22 oprócz 15 nowych ID zmienia 6 istniejących scen. Warszawa i Kraków: 10/10 pełnych SHA-256 zgodnych z indeksami (6 PNG 4419352 B, 4 WebP 983258 B), 1672×941. PR korzysta z dokładnych wcześniej poprawionych warstw architektury oraz niezmienionych warstw gruntu. Obejrzano stare/nowe RGB runtime, poprawione PNG i rzeczywiste nowe ALPH (filtr 0). Nie stwierdzono kwadratowych rozszerzeń sylwetek w ALPH widocznych w podglądzie RGB. Pozostają wcześniejsze naprawy geometrii i kadru; ACCEPT_FOR_REPAIR bez awansu etapów. Brak nowych generacji, napraw i kompozytów; 62/610 DONE, 1/4 aktywne przekazania. Nie zmieniano runtime ani PR. Raport: docs/wallpapers/audit/2026-12-05/runtime-pr22-existing-repairs-warsaw-krakow.json.
