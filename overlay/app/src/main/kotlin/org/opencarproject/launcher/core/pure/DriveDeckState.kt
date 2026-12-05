@@ -8,7 +8,8 @@ enum class DayPhase { DAWN, DAY, DUSK, NIGHT }
 enum class WeatherFreshness { LIVE, STALE, UNAVAILABLE, DEMO }
 
 /** Where the active scene came from. */
-enum class SceneSource { MANUAL, LOCATION, FALLBACK }
+/** LAST_LOCATION: no current fix, the last known place (stored on the phone) is shown. */
+enum class SceneSource { MANUAL, LOCATION, LAST_LOCATION, FALLBACK }
 
 /**
  * DriveDeck wallpaper preferences, stored separately from the upstream launcher settings.
@@ -105,10 +106,14 @@ object DriveDeckRules {
         WeatherCondition.UNKNOWN, null -> SkyCondition.UNKNOWN
     }
 
-    /** Manual scene first (if it exists), then the location, then the neutral fallback. */
-    fun scene(manualId: String?, located: RegionalScene?): Pair<RegionalScene, SceneSource> {
+    /**
+     * Manual scene first (if it exists), then the current location, then the last known place,
+     * then the neutral fallback.
+     */
+    fun scene(manualId: String?, located: RegionalScene?, remembered: RegionalScene? = null): Pair<RegionalScene, SceneSource> {
         RegionResolver.byId(manualId)?.let { return it to SceneSource.MANUAL }
         if (located != null && located != RegionResolver.DEFAULT) return located to SceneSource.LOCATION
+        if (remembered != null && remembered != RegionResolver.DEFAULT) return remembered to SceneSource.LAST_LOCATION
         return RegionResolver.DEFAULT to SceneSource.FALLBACK
     }
 
@@ -120,8 +125,9 @@ object DriveDeckRules {
         automaticSeason: Season,
         observedSky: SkyCondition,
         freshness: WeatherFreshness,
+        remembered: RegionalScene? = null,
     ): WallpaperState {
-        val (scene, source) = scene(settings.manualSceneId, located)
+        val (scene, source) = scene(settings.manualSceneId, located, remembered)
         val usableSky = if (freshness == WeatherFreshness.UNAVAILABLE) SkyCondition.UNKNOWN else observedSky
         return WallpaperState(
             scene = scene,

@@ -1,3 +1,5 @@
+**Aplikacja 2026-12-04 — kolejne malowane sceny i ostatnia lokalizacja (wydanie `drivedeck-2026-12-04`):** w APK 15 nowych malowanych miast z masterów runnera (Białystok, Bielsko-Biała, Bydgoszcz, Częstochowa, Gliwice, Grodzisk Mazowiecki, Kielce, Lublin, Mszczonów, Olsztyn, Opole, Radom, Rzeszów, Wiskitki, Zabrze) — `build_runtime_wallpapers.py` usuwa jednolite tło magenty (kolor klucza mierzony na górnym wierszu, rozmieszanie krawędzi i prześwitów); razem 25 miast + 7 regionów malowanych. Lokalne poprawki krawędzi runnera (Warszawa, Kraków, Gdańsk, Wrocław, Poznań, Szczecin) podmieniają warstwy architektury. Mastery mają status ACCEPT_FOR_REPAIR/REWORK — użycie w APK to decyzja właściciela, nie odbiór BASE; Skierniewice i Toruń nadal wektorowe (brak mastera w repo). Ostatnia lokalizacja: bez aktualnego odczytu GPS tapeta pokazuje ostatnie znane miejsce (ID sceny i pozycja zaokrąglona do 0,1° zapisane tylko w telefonie), w diagnostyce „ostatnia znana lokalizacja”; pogoda dla tego miejsca. Testy aplikacji w opisie wydania.
+
 
 
 ## 2026-12-05 — Sopot: wybrany licencjonowany kadr przed generacją

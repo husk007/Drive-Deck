@@ -74,7 +74,7 @@ fun RegionalWallpaper() {
                 withContext(Dispatchers.IO) { engine.updateLocation() }
                 locationTick++
                 nowMs = System.currentTimeMillis()
-                DriveDeckWeather.refreshIfOld(context, engine.located?.id ?: settings.manualSceneId)
+                DriveDeckWeather.refreshIfOld(context, engine.located?.id ?: settings.manualSceneId ?: engine.remembered?.sceneId)
                 delay(60_000L)
             }
         }
