@@ -1498,3 +1498,8 @@ Zachowano osiowe zdjęcie Sławomira Milejskiego z 21.05.2014 (CC BY-SA 3.0 PL),
 ## 2026-12-05 — Sopot: odzyskanie pierwszego mastera
 
 Odzyskano rzeczywisty RGB PNG z poprzedniego przebiegu (1672×941, 2 352 516 B), obejrzano pełny oryginał i przypiętą fotografię CC0. ACCEPT_FOR_REPAIR: miejscowo poprawić bryłę kościoła, pawilonów, Domu Zdrojowego i schodów, następnie maski i warstwy. ZIP z oryginałem bez konwersji, SHA-256/CRC/manifest i pełny odczyt zgodne. Handoff WAITING_UPLOAD, lease zwolniony, BASE REWORK. Bez finalnej alfy, bez nowych DONE, bez zmian runtime. Raport: docs/wallpapers/audit/2026-12-05/sopot-first-master-recovery.json.
+
+
+## 2026-12-05 — Elbląg: odzyskanie pierwszego mastera
+
+Odzyskano oryginał RGB PNG 1672×941 (2 738 306 B), obejrzano go i dokładny osiowy kadr referencyjny. ACCEPT_FOR_REPAIR: rozpoznawalna brama, zegar, wnęka z oculusem, trzy pary otworów, krata i dach. Do korekty zbyt duża skala i szerokość wieży, proporcje wnęki/przejazdu, margines nad finiałem i prawy szereg zabudowy; następnie maski i despill. ZIP bez konwersji, SHA-256/CRC/manifest i pełny odczyt zgodne. Handoff WAITING_UPLOAD, lease zwolniony, BASE REWORK/QUEUED. 62 DONE / 42 REWORK / 1 REVIEW / 505 TODO, BASE/QA 0/49, lokalne 4/48 DONE, 2/4 aktywne handoffy (Sopot i Elbląg). Brak nowego DONE, naprawy pikseli i zmian runtime. Raport: docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json.

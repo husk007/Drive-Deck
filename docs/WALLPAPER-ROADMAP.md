@@ -1090,3 +1090,8 @@ Odczyt pełnych PNG (3 542 338 B) z main i WebP (294 644 B) z przypiętego PR; 4
 ## 2026-12-04 — Skierniewice: ponowne przekazanie na prośbę właściciela
 
 Dwa wcześniejsze oryginały niedostępne w lokalnych archiwach i odczycie plików; oba Git blob 404. Nowy niezależny master Pałacu Prymasowskiego (nie ratusz), RGB 1672×941, 2 444 747 B, SHA-256 dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd. Oględziny referencji i mastera: ACCEPT_FOR_REPAIR; do korekty centralny tympanon, rytm okien, balkon, proporcje pawilonu i marginesy. Oryginał bez konwersji w ZIP DriveDeck-20261204T2101Z-skierniewice-replacement.zip; manifest, CRC i pełne bajty zgodne. Handoff WAITING_UPLOAD, lease zwolniony, BASE REWORK. Bez finalnej alfy/kompozytu, bez nowego DONE, bez zmian runtime/agenta. Raport: docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json.
+
+
+## 2026-12-05 — Elbląg: odzyskanie pierwszego mastera
+
+Odzyskano oryginał RGB PNG 1672×941 (2 738 306 B), obejrzano go i dokładny osiowy kadr referencyjny. ACCEPT_FOR_REPAIR: rozpoznawalna brama, zegar, wnęka z oculusem, trzy pary otworów, krata i dach. Do korekty zbyt duża skala i szerokość wieży, proporcje wnęki/przejazdu, margines nad finiałem i prawy szereg zabudowy; następnie maski i despill. ZIP bez konwersji, SHA-256/CRC/manifest i pełny odczyt zgodne. Handoff WAITING_UPLOAD, lease zwolniony, BASE REWORK/QUEUED. 62 DONE / 42 REWORK / 1 REVIEW / 505 TODO, BASE/QA 0/49, lokalne 4/48 DONE, 2/4 aktywne handoffy (Sopot i Elbląg). Brak nowego DONE, naprawy pikseli i zmian runtime. Raport: docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json.

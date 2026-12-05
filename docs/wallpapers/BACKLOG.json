@@ -116,25 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261205T1802Z-elblag-first-master",
-    "started_at": "2026-12-05T18:02:26Z",
-    "heartbeat_at": "2026-12-05T18:02:26Z",
-    "expires_at": "2026-12-05T18:57:00Z",
-    "previous_status": "TODO",
-    "source_commit": "802153f8a36012354d6993183cf78ba35df1817d",
-    "task_ids": [
-      "elblag-brama-targowa:BASE"
-    ],
-    "mode": "manual_download_local_agent"
-  },
+  "active_run": null,
   "updated_on": "2026-12-05",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 41,
+    "REWORK": 42,
     "TODO": 505,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18483,7 +18471,7 @@
       "id": "elblag-brama-targowa:BASE",
       "scene_id": "elblag-brama-targowa",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "elblag-brama-targowa:REF"
       ],
@@ -18499,7 +18487,8 @@
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "2026-12-05: exact axial reference inspected; documented 7 geometry landmarks, passage grate and physical opening, wider authored 16:9 without destructive crop; see docs/wallpapers/audit/2026-12-05/elblag-exact-reference-preflight.json"
+        "2026-12-05: exact axial reference inspected; documented 7 geometry landmarks, passage grate and physical opening, wider authored 16:9 without destructive crop; see docs/wallpapers/audit/2026-12-05/elblag-exact-reference-preflight.json",
+        "2026-12-05: recovered original master, ACCEPT_FOR_REPAIR, exact ZIP verified and registered; awaiting local intake. docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json"
       ],
       "queue_order": 324,
       "reference_preflight": {
@@ -18514,24 +18503,27 @@
         "new_done": 0,
         "new_handoffs": 0
       },
-      "lease": {
-        "run_id": "wallpapers-20261205T1802Z-elblag-first-master",
-        "started_at": "2026-12-05T18:02:26Z",
-        "heartbeat_at": "2026-12-05T18:02:26Z",
-        "expires_at": "2026-12-05T18:57:00Z",
-        "previous_status": "TODO",
-        "source_commit": "802153f8a36012354d6993183cf78ba35df1817d"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "NEW_MASTER",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Generate one neutral master from re-inspected exact axial reference; recover actual output, visually compare and verify bytes before acceptance/transfer. No acceptance or transfer yet.",
+        "next_action": "First reframe with a common reversible transform plus authored side/ground/sky extension to provide protected margin and bring tower closer to 65–75% height, retaining the entire gate. Locally correct tower slenderness, recess/passage proportions and right streetscape, preserve characteristic clock and openings. Compare before/after with pinned axial photograph, then separate actual sky and distant branches with soft alpha/despill, keep barred passage/brick ownership and lamp/rail silhouettes, register dry terrain and architecture. Do not mark BASE DONE until full audit, registered composites and remote readback.",
         "active_method": "ImageGen original art",
         "progress_evidence_required": true,
-        "accepted_for_repair": false
-      }
+        "accepted_for_repair": true,
+        "best_version": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
+        "source_candidates": [
+          "elblag-brama-targowa-20261205T1802Z-first-master-v1"
+        ],
+        "last_result": "docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json",
+        "transfer_pending": true
+      },
+      "updated_at": "2026-12-05T19:04:02Z",
+      "latest_candidate": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
+      "latest_report": "docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json",
+      "latest_review": "Observed actual original and matching Wikimedia axial photograph by Sławomir Milejski (thumbnail of exact source). Gate identifiable: brick rectangular tower, orange hipped roof with finial/dormer, clock, paired upper openings, tall recessed pointed arch with oculus and three pairs of openings, real barred passage and coherent paved street. No wrong landmark or irreparable topology identified. Tower fills about 88% of image height rather than planned 65–75%; too broad relative to height, finial margin only about 10 pixels, arch too wide and passage too large relative to facade. Foreground twin lamp is too close/left, right long brick building overly prominent, some facade gables differ and foreground steps/rails simplified. These are repairable framing and architecture defects, not pixel-exact rejection; minor masonry color/window positions tolerable. Unlit architecture, dry ground, no weather/water. Magenta and baked distant branches need segmentation and edge despill; preserve actual grille bars and masonry recess separately from true sky. Camera not frozen."
     },
     {
       "id": "elblag-brama-targowa:DEPTH",
@@ -29475,7 +29467,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Mazury far-shore RGB despill pilot, 2725 pixels repaired; no new DONE.",
+  "last_run_note": "Elblag first master recovery; ACCEPT_FOR_REPAIR; verified ZIP and no new DONE.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -34610,5 +34602,58 @@
     "remote_binary_verified": false,
     "full_production_audit": false,
     "report": "docs/wallpapers/audit/2026-12-05/sopot-first-master-recovery.json"
+  },
+  "last_elblag_first_master": {
+    "id": "wallpapers-20261205T1802Z-elblag-first-master",
+    "completed_at": "2026-12-05T19:04:02Z",
+    "task_id": "elblag-brama-targowa:BASE",
+    "scene_id": "elblag-brama-targowa",
+    "source_commit": "802153f8a36012354d6993183cf78ba35df1817d",
+    "lease_commit": "1d8a30fee2bc67281db59ff39b7fd40b085e6cf2",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "handoff_id": "elblag-brama-targowa-20261205T1802Z-first-master",
+    "candidate_id": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
+    "previous_status": "TODO",
+    "status": "REWORK",
+    "handoff_state": "WAITING_UPLOAD",
+    "recovered_generation": true,
+    "new_generations_this_run": 0,
+    "new_done": 0,
+    "lease_released": true,
+    "reference_observed": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/SM_Elbl%C4%85g_Brama_Targowa_%281%29_ID_644716.jpg/1280px-SM_Elbl%C4%85g_Brama_Targowa_%281%29_ID_644716.jpg",
+    "reference_blob": "b75f2a6fae110f7650eff73a5aca49963f84631b",
+    "camera_blob": "68a161ce2c7f61f4390e41c7c2cdff07bd7ea8fd",
+    "master": {
+      "source_file_name": "elbląg_market_gate_in_magenta_light.png",
+      "conversation_file_id": "file_00000000af3c8212b824292e904f4aa9",
+      "actual_file_reference": "file_00000000af3c8212b824292e904f4aa9",
+      "generation_id": "09309528-7a6e-4885-a42d-0e7877ff2145",
+      "sha256": "ab62f9357b0e50f385df6fd6934673e3ab08730579c079196f0421c5edca8908",
+      "bytes": 2738306,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "download_name": "DriveDeck-elblag-brama-targowa-20261205T1802Z-first-master.png",
+      "batch": "DriveDeck-20261205T1802Z-elblag-first-master.zip",
+      "download_artifact_name": "DriveDeck-20261205T1802Z-elblag-first-master.zip",
+      "batch_bytes": 2689590,
+      "batch_sha256": "5b4e5ce78a258d6405c59b92ccd54ad4f24054323b3a1b22453265c296ebde5c",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "origin": "ImageGen 09309528-7a6e-4885-a42d-0e7877ff2145, original from prior reserved run recovered locally; Pillow RGB decode, hashlib SHA-256, exact ZIP manifest/member readback and CRC PASS; no conversion.",
+      "note": "quality_gate: ACCEPT_FOR_REPAIR. Observed actual original and matching Wikimedia axial photograph by Sławomir Milejski (thumbnail of exact source). Gate identifiable: brick rectangular tower, orange hipped roof with finial/dormer, clock, paired upper openings, tall recessed pointed arch with oculus and three pairs of openings, real barred passage and coherent paved street. No wrong landmark or irreparable topology identified. Tower fills about 88% of image height rather than planned 65–75%; too broad relative to height, finial margin only about 10 pixels, arch too wide and passage too large relative to facade. Foreground twin lamp is too close/left, right long brick building overly prominent, some facade gables differ and foreground steps/rails simplified. These are repairable framing and architecture defects, not pixel-exact rejection; minor masonry color/window positions tolerable. Unlit architecture, dry ground, no weather/water. Magenta and baked distant branches need segmentation and edge despill; preserve actual grille bars and masonry recess separately from true sky. Camera not frozen. repair_plan: First reframe with a common reversible transform plus authored side/ground/sky extension to provide protected margin and bring tower closer to 65–75% height, retaining the entire gate. Locally correct tower slenderness, recess/passage proportions and right streetscape, preserve characteristic clock and openings. Compare before/after with pinned axial photograph, then separate actual sky and distant branches with soft alpha/despill, keep barred passage/brick ownership and lamp/rail silhouettes, register dry terrain and architecture. Do not mark BASE DONE until full audit, registered composites and remote readback.",
+      "repair_plan": "First reframe with a common reversible transform plus authored side/ground/sky extension to provide protected margin and bring tower closer to 65–75% height, retaining the entire gate. Locally correct tower slenderness, recess/passage proportions and right streetscape, preserve characteristic clock and openings. Compare before/after with pinned axial photograph, then separate actual sky and distant branches with soft alpha/despill, keep barred passage/brick ownership and lamp/rail silhouettes, register dry terrain and architecture. Do not mark BASE DONE until full audit, registered composites and remote readback.",
+      "visual_decision": "Observed actual original and matching Wikimedia axial photograph by Sławomir Milejski (thumbnail of exact source). Gate identifiable: brick rectangular tower, orange hipped roof with finial/dormer, clock, paired upper openings, tall recessed pointed arch with oculus and three pairs of openings, real barred passage and coherent paved street. No wrong landmark or irreparable topology identified. Tower fills about 88% of image height rather than planned 65–75%; too broad relative to height, finial margin only about 10 pixels, arch too wide and passage too large relative to facade. Foreground twin lamp is too close/left, right long brick building overly prominent, some facade gables differ and foreground steps/rails simplified. These are repairable framing and architecture defects, not pixel-exact rejection; minor masonry color/window positions tolerable. Unlit architecture, dry ground, no weather/water. Magenta and baked distant branches need segmentation and edge despill; preserve actual grille bars and masonry recess separately from true sky. Camera not frozen.",
+      "report": "docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json",
+      "production_ready": false
+    },
+    "remote_binary_verified": false,
+    "full_production_audit": false,
+    "report": "docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json",
+    "limitations": [
+      "No native GitHub DNS",
+      "No new pixel edits or production composite",
+      "No intake PR for Sopot or Elblag; local transfer pending",
+      "No audit_assets.py production run"
+    ]
   }
 }
