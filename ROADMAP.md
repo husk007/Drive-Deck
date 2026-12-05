@@ -1,5 +1,10 @@
 
 
+## 2026-12-05 — PR #22: pozostałe cztery wcześniejsze naprawy
+
+Gdańsk, Wrocław, Poznań i Szczecin: 20/20 SHA-256 zgodnych z indeksami (12 PNG 11017935 B, 8 WebP 2406728 B), 1672×941. Potwierdzono przypięte poprawione warstwy architektury i niezmienione grunty, obejrzano stare/nowe RGB runtime oraz rzeczywiste nowe ALPH. Zachowane detale dachów i wież; Szczecin nadal wymaga ustalenia własności prześwitów rotund i geometrii fontanny. ACCEPT_FOR_REPAIR bez awansu etapów; brak nowej naprawy artystycznej, generacji i kompozytu. Zamknięto ograniczoną kontrolę czterech pozostałych wcześniejszych poprawek PR22, nie produkcyjne QA. PR otwarty, mergeable=false w odczycie; bez zmian PR/runtime. Skierniewice: zarejestrowany blob zastępczy 404, bez nowego intake, 1/4 aktywne przekazania. 62/610 DONE, BASE i QA 0/49. Raport: docs/wallpapers/audit/2026-12-05/runtime-pr22-existing-repairs-four-final.json.
+
+
 ## 2026-12-05 — PR #22: integracja wcześniejszych napraw Warszawy i Krakowa
 
 Nowy dowód: PR #22 oprócz 15 nowych ID zmienia 6 istniejących scen. Warszawa i Kraków: 10/10 pełnych SHA-256 zgodnych z indeksami (6 PNG 4419352 B, 4 WebP 983258 B), 1672×941. PR korzysta z dokładnych wcześniej poprawionych warstw architektury oraz niezmienionych warstw gruntu. Obejrzano stare/nowe RGB runtime, poprawione PNG i rzeczywiste nowe ALPH (filtr 0). Nie stwierdzono kwadratowych rozszerzeń sylwetek w ALPH widocznych w podglądzie RGB. Pozostają wcześniejsze naprawy geometrii i kadru; ACCEPT_FOR_REPAIR bez awansu etapów. Brak nowych generacji, napraw i kompozytów; 62/610 DONE, 1/4 aktywne przekazania. Nie zmieniano runtime ani PR. Raport: docs/wallpapers/audit/2026-12-05/runtime-pr22-existing-repairs-warsaw-krakow.json.
