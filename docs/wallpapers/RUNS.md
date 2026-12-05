@@ -1478,3 +1478,8 @@ Cztery rzeczywiste PNG 1672×941 dzień/noc z roślinnością on/off złożono z
 
 Naprawiono 2725 pikseli RGB (2478 z alfa ≥32), pobierając kolor z najbliższych zielonych pikseli rzeczywistej warstwy terrain_far. Alfa i obszar poza wycinkiem bez zmian; zarejestrowany patch 1672×17 w [0,356]. Obejrzano powiększony wycinek rzeczywistych kompozytów dziennych i nocnych przed/po; jest to diagnostyczna korekta różnicowa, nie pełny replay. 3/3 wejścia i 2/2 nowe PNG zgodne SHA-256 po pełnym odczycie staging. ACCEPT_FOR_REPAIR, REWORK/QUEUED; 62/610 DONE, BASE/QA 0/49, handoff 1/4. Brak nowych generacji i zmian runtime. Nadal konieczna artystyczna korekta nieregularnej linii brzegowej, natywny replay, optymalizacja i audyt. Raport: docs/wallpapers/audit/2026-12-05/mazury-far-despill.json.
 
+
+
+## 2026-12-05 — Sopot: wybrany licencjonowany kadr przed generacją
+
+Zapisano nowy, pojedynczy kadr sopot-molo z rzeczywistego zdjęcia Sopot pier 2.jpg (CC0, 26.11.2017, 54.447756/18.576343, 220°), po obejrzeniu podglądu 960×660. Latarnia, plaża, woda i schody/balustrady po prawej; bez mieszania z wcześniejszym kadrem osiowym. Zapisano przybliżone punkty kontrolne i orientacyjny 16:9, inwentarz warstw oraz historię poprzedniego wyboru. REF pozostaje DONE; BASE TODO, kamera niezamrożona. Brak nowej grafiki, naprawy, handoff i zmian runtime. 62/610 DONE, BASE/QA 0/49, handoff 1/4. Raport: docs/wallpapers/audit/2026-12-05/sopot-licensed-camera-preflight.json.
