@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261205T0459Z-mazury-root-contact",
+  "task_id": "region-mazury:BASE",
+  "scene_id": "region-mazury",
+  "candidate_id": "region-mazury-20261205T0459Z-root-contact",
+  "report": "docs/wallpapers/audit/2026-12-05/mazury-root-contact.json",
+  "source_commit": "87b22a3b46d4ee78ba21333cd595a99ee3fbb93f",
+  "lease_commit": "57a7b36e2c609f6eb0c579f8553630f87a6ed175",
+  "staged_readback_commit": "2626efb26541c6683dae8fa675dd9bede4081b9f",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PARTIAL_SOURCE_DERIVED_REVERSIBLE_ROOT_CONTACT",
+  "source_full_hash_matches": 4,
+  "staged_binary_readback_matches": 2,
+  "root_nonzero_alpha_pixels": 43604,
+  "root_opaque_pixels": 5647,
+  "root_partial_alpha_pixels": 37957,
+  "left_root_pixels": 19944,
+  "right_root_pixels": 23660,
+  "root_max_y": 907,
+  "root_rgba_sha256": "6ce046b51c6dffe73c110fdbe28de4cf1d5f2fdb5bb5a528d83b51f9c4f8d9e6",
+  "bounds": [
+    0,
+    815,
+    1672,
+    941
+  ],
+  "patch_path": "assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-patch.png",
+  "replay_script": "scripts/wallpapers/replay_mazury_root_contact.py",
+  "production_ready": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 1,
+  "next_action": "Preserve immutable original RGB v2 and the existing water and sand patch chain. Root-contact patch is an optional separate seasonal layer above repaired sand and below reeds_front at [0,815], never baked into the sand. The diagnostic crop improves contact on both banks; fine pale/dark grass strokes and very straight transition still need native-scale review. Next verify actual whole-scene day/night on/off at full registered resolution with the correct shared sky and candidate water chain, plus the camera/irregular shoreline against a documented real alternate low viewpoint or elevated reference. Do not spend further passes on clean sand/water without newly observed defect. Run native replay, optimization and production audit before freeze or DONE.",
+  "date": "2026-12-05",
+  "reference": {
+    "path": "assets/wallpapers/scenes/region-mazury/reference.json",
+    "image_url": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/773206110.jpg?hp=1&k=e2a1f8cdfb0ae8e409bae27eee3de5bd10417dc442ff028ac9e41af19ddd2faf&o=",
+    "observed": true,
+    "findings": "Aerial Folwark Łuknajno view has irregular green shoreline and distant low wooded horizon. Candidate remains eye-level with near-straight sand/water edge; no camera freeze."
+  },
+  "source_master": {
+    "path": "assets/wallpapers/candidates/region-mazury-v2/source_master.png",
+    "sha256": "907a93d043414671f258c5de9da042c0ed863912e6bae5d7a09f75d78c775e00",
+    "bytes": 2216197,
+    "viewed": true,
+    "full_hash_matches": true
+  },
+  "source_layers": [
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2/terrain_near.png",
+      "sha256": "c1e178b8e4476b217c745ba6e0f82042b618fa46f47c55bc9b760c65bdfd6fa1",
+      "bytes": 519706,
+      "full_hash_matches": true,
+      "decoded_crc_adler_verified": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-mazury-v2/reeds_front.png",
+      "sha256": "ddb937bf8e76df9527a68f86cd209e17d55cb32b9a0d8f1410190ec241c1fe7a",
+      "bytes": 399580,
+      "full_hash_matches": true,
+      "decoded_crc_adler_verified": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mazury-near-sand-donor-20261205/near-terrain-patch.png",
+      "sha256": "7f74ba30d8667e72be96b5fca2dc7bd20ad46134c7ea9cc3d33fc09a037d2a5e",
+      "bytes": 842942,
+      "full_hash_matches": true,
+      "decoded_crc_adler_verified": true
+    }
+  ],
+  "method": "Source-derived root RGB from original near terrain. Score combines difference in green hue/darkness against repaired sand, original reeds alpha support within +/-16 px at y805..819, side domains, vertical taper, and local 3x3 support. Only original opaque ground and verified sand with alpha >=230; alpha from score, zeros elsewhere. Preserve original layers unchanged. Crop is registered to native [0,815,1672,941]; compare at 1/2 horizontal sampling and native vertical sampling, original before (top), repaired sand vegetation off (middle), repaired sand + candidate root + original reeds (bottom). Flat background for above-sand crop only; not a full scene composite. PNG CRC/Adler decoded and lossless RGBA re-encode verified. Source hashes and stage payload SHA-256 checked with JS implementation self-tested using abc.",
+  "visual_review": {
+    "decision": "ACCEPT_FOR_REPAIR",
+    "before": "Reeds ended abruptly along straight near shore after previous sand cleanup.",
+    "after": "Root/grass edge contact is visibly restored on both banks, with no change to off-state repaired sand. Some faint strokes and abrupt shoreline remain; does not establish correct geographic camera.",
+    "critical": "Geographic camera and shoreline remain unresolved; no production promotion.",
+    "repairable": "Full registered day/night composite and native-scale matte assessment; some sand texture and pale grass strokes may need adjustment.",
+    "tolerated": "Small source-derived color variations and reduced grass density in candidate."
+  },
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-patch.png",
+      "git_blob_sha": "59881ea7bebceb0309b695cb6655fdaacee12b9c",
+      "sha256": "9faca32f8553ff49054d158cf529310d14d77f5dc8de7d56ef9bc88aa96d4462",
+      "bytes": 842942,
+      "width": 1672,
+      "height": 126,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 167068,
+      "opaque_pixels": 5647,
+      "partial_alpha_pixels": 37957,
+      "placement_xy": [
+        0,
+        815
+      ],
+      "media_type": "image/png",
+      "candidate": true,
+      "fixture": true,
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/2626efb26541c6683dae8fa675dd9bede4081b9f/assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-patch.png"
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-comparison.png",
+      "git_blob_sha": "400adf3df9d6dd28aff4d502464243ffa360f4e8",
+      "sha256": "64bf904b1f54c8f1fb826ea909df04d9f42aa64cad3b6e0f85b16d11f10fa8d1",
+      "bytes": 1565643,
+      "width": 836,
+      "height": 468,
+      "mode": "RGBA",
+      "media_type": "image/png",
+      "candidate": true,
+      "fixture": true,
+      "durable_uri": "https://github.com/husk007/AA-launcher-/blob/2626efb26541c6683dae8fa675dd9bede4081b9f/assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-comparison.png"
+    }
+  ],
+  "script": {
+    "path": "scripts/wallpapers/replay_mazury_root_contact.py",
+    "git_blob_sha": "fa75be3d92953be77c640ef7d3a9007e210b3545",
+    "sha256": "c179b30bb13b50552518c03b987ea26acd78fdfff30a53afb43eaf7c31e554d9",
+    "bytes": 2778,
+    "native_execution_verified": false
+  },
+  "limitations": [
+    "Native repository DNS failed; JS repair and candidate PNG replay in memory only. Native Python replay, optimize_png_idat.py, audit_assets.py and whole-scene production day/night still not executed.",
+    "No new original generation, no new intake PR, no change to runtime or local agent. Four previously missing scenes have since been received as candidates; remaining independent generation needs verified reference and same-run output QA/transport. Skierniewice remains pending.",
+    "Diagnostic crop is not a PREVIEW deliverable."
+  ],
+  "counters": {
+    "DONE": 62,
+    "REWORK": 40,
+    "TODO": 507,
+    "REVIEW": 1,
+    "BASE_DONE": 0,
+    "QA_DONE": 0,
+    "active_handoffs": 1
+  }
+}

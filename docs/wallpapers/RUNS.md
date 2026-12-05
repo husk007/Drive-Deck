@@ -1462,3 +1462,8 @@ Na przypiętym pilocie i odtworzonym prawym patchu (6/6 pełnych SHA-256 źróde
 ## 2026-12-05 — Mazury: naprawa piasku pod trzcinami
 
 Na przypiętym v2 wykonano zarejestrowaną rekonstrukcję piasku na obu brzegach z ciągłego donora tej samej warstwy (124155 zmienionych pikseli RGB; 0 zmian alfy i poza domeną; 0 brakujących donorów). Obejrzano źródłowy master, fotografię Śniardw, porównanie piasku i pełne diagnostyczne kompozyty dzień/noc z trzcinami włączonymi/wyłączonymi; 6/6 źródeł i 4/4 nowe PNG zgodne SHA-256 po odczycie staging. Odtworzono wcześniejszy wodny patch obu brzegów bez zmian. Piasek oczyszczony, ale kontakt trzcin z podłożem nadal zbyt ostry; konieczna osobna warstwa korzeni/traw i geometria brzegu. ACCEPT_FOR_REPAIR, REWORK/QUEUED, 62/610 DONE, BASE/QA 0/49, 1/4 aktywne przekazania. Bez nowej generacji, runtime i handoff. Natywny replay, optymalizacja i audyt produkcyjny nieuruchomione. Raport: docs/wallpapers/audit/2026-12-05/mazury-near-sand-donor.json.
+
+
+## 2026-12-05 — Mazury: odwracalna warstwa kontaktu trzcin
+
+Z istniejącego zarejestrowanego terenu wydzielono osobny fragment RGBA korzeni i traw: 43 604 piksele alfa > 0 (5 647 pełna, 37 957 częściowa; lewy brzeg 19 944, prawy 23 660). Wcześniejszy piasek, woda i trzciny pozostają bez zmian. Obejrzano oryginał, fotografię Śniardw oraz rzeczywisty złożony wycinek przed/po i off/on; 4/4 źródła i 2/2 nowe PNG zgodne SHA-256 po odczycie staging. Poprawiono kontakt, nie zatwierdzono kamery, brzegu ani całego BASE. ACCEPT_FOR_REPAIR, REWORK/QUEUED; 62/610 DONE, BASE/QA 0/49, handoff 1/4. Brak nowej generacji, zmian runtime i handoff. Natywny replay, pełne złożenie dzień/noc, optymalizacja i audyt nadal wymagane. Raport: docs/wallpapers/audit/2026-12-05/mazury-root-contact.json.

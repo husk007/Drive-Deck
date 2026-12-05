@@ -6558,6 +6558,59 @@
       "notes": "Grass/root ghosts removed from near sand, original alpha and previous water repair preserved; root contact requires reconstruction.",
       "next_action": "Keep immutable v2 RGB as best scene master, both-bank water repair and near-sand patch as best partial registered layer candidates. Reeds-off sand is cleaner. Existing reeds_front ends along y~819, so the reeds-on contact with repaired ground is unnaturally abrupt; reconstruct a reversible separately owned root/grass extension using same-source near-terrain vegetation, with edge/ground occlusion and matched alpha. Do not copy entire removed sand as a root layer. Verify both on/off at native crop, resolve actual irregular shoreline and camera reference before freeze; do not redo clean water/sand absent new defect. Run both native replay scripts, optimization and production audit before DONE.",
       "replay_script": "scripts/wallpapers/replay_mazury_near_sand.py"
+    },
+    {
+      "id": "region-mazury-20261205T0459Z-root-contact",
+      "task_id": "region-mazury:BASE",
+      "scene_id": "region-mazury",
+      "kind": "reversible_registered_root_contact_layer",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "repo_path": "assets/wallpapers/fixtures/mazury-root-contact-20261205",
+      "source_commit": "87b22a3b46d4ee78ba21333cd595a99ee3fbb93f",
+      "source_path": "assets/wallpapers/candidates/region-mazury-v2/terrain_near.png",
+      "report": "docs/wallpapers/audit/2026-12-05/mazury-root-contact.json",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-patch.png",
+          "git_blob_sha": "59881ea7bebceb0309b695cb6655fdaacee12b9c",
+          "sha256": "9faca32f8553ff49054d158cf529310d14d77f5dc8de7d56ef9bc88aa96d4462",
+          "bytes": 842942,
+          "width": 1672,
+          "height": 126,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 167068,
+          "opaque_pixels": 5647,
+          "partial_alpha_pixels": 37957,
+          "placement_xy": [
+            0,
+            815
+          ],
+          "media_type": "image/png",
+          "candidate": true,
+          "fixture": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/2626efb26541c6683dae8fa675dd9bede4081b9f/assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-patch.png"
+        },
+        {
+          "path": "assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-comparison.png",
+          "git_blob_sha": "400adf3df9d6dd28aff4d502464243ffa360f4e8",
+          "sha256": "64bf904b1f54c8f1fb826ea909df04d9f42aa64cad3b6e0f85b16d11f10fa8d1",
+          "bytes": 1565643,
+          "width": 836,
+          "height": 468,
+          "mode": "RGBA",
+          "media_type": "image/png",
+          "candidate": true,
+          "fixture": true,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/2626efb26541c6683dae8fa675dd9bede4081b9f/assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-comparison.png"
+        }
+      ],
+      "created_at": "2026-12-05T04:59:00Z",
+      "notes": "Independent source-derived seasonal root contact patch, not production BASE; no change to prior sand/water patches.",
+      "next_action": "Preserve immutable original RGB v2 and the existing water and sand patch chain. Root-contact patch is an optional separate seasonal layer above repaired sand and below reeds_front at [0,815], never baked into the sand. The diagnostic crop improves contact on both banks; fine pale/dark grass strokes and very straight transition still need native-scale review. Next verify actual whole-scene day/night on/off at full registered resolution with the correct shared sky and candidate water chain, plus the camera/irregular shoreline against a documented real alternate low viewpoint or elevated reference. Do not spend further passes on clean sand/water without newly observed defect. Run native replay, optimization and production audit before freeze or DONE."
     }
   ],
   "last_reference_batch": {
@@ -16760,5 +16813,40 @@
     "new_handoffs": 0,
     "active_handoffs": 1,
     "next_action": "Keep immutable v2 RGB as best scene master, both-bank water repair and near-sand patch as best partial registered layer candidates. Reeds-off sand is cleaner. Existing reeds_front ends along y~819, so the reeds-on contact with repaired ground is unnaturally abrupt; reconstruct a reversible separately owned root/grass extension using same-source near-terrain vegetation, with edge/ground occlusion and matched alpha. Do not copy entire removed sand as a root layer. Verify both on/off at native crop, resolve actual irregular shoreline and camera reference before freeze; do not redo clean water/sand absent new defect. Run both native replay scripts, optimization and production audit before DONE."
+  },
+  "last_mazury_root_contact": {
+    "run_id": "wallpapers-20261205T0459Z-mazury-root-contact",
+    "task_id": "region-mazury:BASE",
+    "scene_id": "region-mazury",
+    "candidate_id": "region-mazury-20261205T0459Z-root-contact",
+    "report": "docs/wallpapers/audit/2026-12-05/mazury-root-contact.json",
+    "source_commit": "87b22a3b46d4ee78ba21333cd595a99ee3fbb93f",
+    "lease_commit": "57a7b36e2c609f6eb0c579f8553630f87a6ed175",
+    "staged_readback_commit": "2626efb26541c6683dae8fa675dd9bede4081b9f",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_SOURCE_DERIVED_REVERSIBLE_ROOT_CONTACT",
+    "source_full_hash_matches": 4,
+    "staged_binary_readback_matches": 2,
+    "root_nonzero_alpha_pixels": 43604,
+    "root_opaque_pixels": 5647,
+    "root_partial_alpha_pixels": 37957,
+    "left_root_pixels": 19944,
+    "right_root_pixels": 23660,
+    "root_max_y": 907,
+    "root_rgba_sha256": "6ce046b51c6dffe73c110fdbe28de4cf1d5f2fdb5bb5a528d83b51f9c4f8d9e6",
+    "bounds": [
+      0,
+      815,
+      1672,
+      941
+    ],
+    "patch_path": "assets/wallpapers/fixtures/mazury-root-contact-20261205/root-contact-patch.png",
+    "replay_script": "scripts/wallpapers/replay_mazury_root_contact.py",
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 1,
+    "next_action": "Preserve immutable original RGB v2 and the existing water and sand patch chain. Root-contact patch is an optional separate seasonal layer above repaired sand and below reeds_front at [0,815], never baked into the sand. The diagnostic crop improves contact on both banks; fine pale/dark grass strokes and very straight transition still need native-scale review. Next verify actual whole-scene day/night on/off at full registered resolution with the correct shared sky and candidate water chain, plus the camera/irregular shoreline against a documented real alternate low viewpoint or elevated reference. Do not spend further passes on clean sand/water without newly observed defect. Run native replay, optimization and production audit before freeze or DONE."
   }
 }
