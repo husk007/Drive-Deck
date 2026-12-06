@@ -1,5 +1,10 @@
 
 
+## 2026-12-06 — Zielona Góra: odzyskanie pierwszego mastera
+
+Odzyskano rzeczywisty oryginał RGB 1672×941, 2 363 848 B; SHA-256 `0e7285ccaaf4c6b68d81511c287a4be386678f84e0363b8f1ea550fb7f2ce3f3`. Ponownie obejrzano właściwą referencję i master. ACCEPT_FOR_REPAIR: rozpoznawalny ratusz z zieloną wieżą i czerwonym dachem, lecz brakuje trzeciej kondygnacji, proporcje elewacji i latarni wymagają rekonstrukcji, finiał za blisko brzegu. Zachować oryginał; korekta architektury przed zamrożeniem kadru i segmentacją. ZIP DriveDeck-20261206T1200Z-zielona-gora-first-master.zip ma wyłącznie manifest i oryginał; pełny lokalny readback PASS. WAITING_UPLOAD 1/4, BASE REWORK, 62 DONE / 45 REWORK / 1 REVIEW / 502 TODO. Lease zwolniony. Brak nowych generacji w przebiegu odzyskania, pełnego eksportu, zmian runtime i agenta. Raport: docs/wallpapers/audit/2026-12-06/zielona-gora-first-master-recovery.json.
+
+
 ## 2026-12-06 — Cztery zweryfikowane mastery trwale na main (kandydaci)
 
 Sopot, Elbląg, Kalisz, Gorzów: z PR #24–27 przeniesiono wyłącznie 16 uprzednio zweryfikowanych plików kandydatów (bez scalania pozostałej historii). Main `63e038065f9caf63a017e223ab91bc5e7d1ee210`: pełny readback 16/16, SHA-256 i rozmiary 12/12 zgodne z poprzednim niezależnym odczytem, 4 receipt zgodne z przypiętymi blobami, nowe pomiary SHA-256 zapisane. Cztery oryginały 9 596 988 B, 1672×941. ACCEPT_FOR_REPAIR, bez nowych DONE, bez zmian runtime. Native DNS nadal niedostępny, brak nowego artystycznego QA. Raport: docs/wallpapers/audit/2026-12-06/four-new-main-candidate-readback.json.
