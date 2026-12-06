@@ -1603,3 +1603,8 @@ Wybrano odwracalny V2 jako pomocniczy wzorzec geometrii: szerokość przekroju w
 ## 2026-12-06 — Elbląg: lokalna naprawa roślinności po rejestracji wieży
 
 Wariant V1 z nieprzekształconego własnego mastera zastępuje rozciągnięte gałęzie po lewej stronie bramy. 5094 zmienione piksele, 2806 zmian alfy, 0 poza domeną i 0 w chronionych rolach, 13/13 powtarzalnych plików. Zachowano oryginał. V2 ma wyraźniejszą widmową gałąź; V1 to pomocnicza korekta, nie zatwierdzone nasadzenia. Wciąż wymagany rzeczywisty donor/edycja prawego tylnego budynku i okapu. QA ZIP lokalny, nie do importu. 62 DONE / 46 REWORK / 1 REVIEW / 501 TODO; BASE 0/49, QA 0/49, 2/4 aktywne handoffy. Bez nowej generacji lub DONE. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/elblag-left-vegetation-donor.json).
+
+
+## 2026-12-06 — Legnica: odzyskanie pierwszego mastera
+
+Odzyskano oryginał 1672×941 RGB, 2777571 B, SHA-256 `4ec8f3a43abff59eb5263ec584af1d0a7c57bc82ec6a9df9d53416688340da9e`. Obejrzano oryginał oraz dokładną fotografię Krzychu6 i dzienną referencję PTTK. ACCEPT_FOR_REPAIR: osiem domów i arkad, dwa sgraffita, zróżnicowane szczyty i latarnia; poprawić obramowania, szczyty, otwory poddasza, tylny teatr i margines kadru. Bez konwersji, ZIP DriveDeck-20261206T1900Z-legnica-first-master.zip sprawdzony bajtowo. HANDOFF WAITING_UPLOAD (3/4), BASE REWORK/QUEUED, lease zwolniony. Stan: 62 DONE, 47 REWORK, 500 TODO, 1 REVIEW; 0/49 BASE i pełnych QA. Brak nowej generacji, naprawy pikseli i pełnego audytu. Bez zmian runtime, agenta i harmonogramu. Raport: docs/wallpapers/audit/2026-12-06/legnica-first-master-recovery.json.

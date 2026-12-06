@@ -1,5 +1,10 @@
 
 
+## 2026-12-06 — Legnica: odzyskanie pierwszego mastera
+
+Odzyskano oryginał 1672×941 RGB, 2777571 B, SHA-256 `4ec8f3a43abff59eb5263ec584af1d0a7c57bc82ec6a9df9d53416688340da9e`. Obejrzano oryginał oraz dokładną fotografię Krzychu6 i dzienną referencję PTTK. ACCEPT_FOR_REPAIR: osiem domów i arkad, dwa sgraffita, zróżnicowane szczyty i latarnia; poprawić obramowania, szczyty, otwory poddasza, tylny teatr i margines kadru. Bez konwersji, ZIP DriveDeck-20261206T1900Z-legnica-first-master.zip sprawdzony bajtowo. HANDOFF WAITING_UPLOAD (3/4), BASE REWORK/QUEUED, lease zwolniony. Stan: 62 DONE, 47 REWORK, 500 TODO, 1 REVIEW; 0/49 BASE i pełnych QA. Brak nowej generacji, naprawy pikseli i pełnego audytu. Bez zmian runtime, agenta i harmonogramu. Raport: docs/wallpapers/audit/2026-12-06/legnica-first-master-recovery.json.
+
+
 ## 2026-12-06 — Płock: odzyskanie pierwszego mastera
 
 Odzyskano oryginał RGB 1672×941, 2 477 148 B, SHA-256 `358b477e3a4f58f6f1bfd7af019ce8d33f111365927d9c1805972d8d8db1d959`. Obejrzano oryginał oraz dokładną panoramę Aquarius 24 z 9.11.2022. ACCEPT_FOR_REPAIR: pięć cech rozpoznawczych obecnych; wymagają poprawy wysokość kamery, położenie kopuły względem wież, skala katedry oraz orientacja i zakończenie molo. Zachować neutralną wodę i użyteczne fragmenty architektury. Bez zamrożenia kamery. ZIP DriveDeck-20261206T1358Z-plock-first-master.zip zawiera tylko manifest i oryginał, pełny lokalny readback PASS. WAITING_UPLOAD 2/4, BASE REWORK, 62 DONE / 46 REWORK / 1 REVIEW / 501 TODO. Lease zwolniony. Brak nowej generacji, napraw pikseli, końcowego QA i zmian runtime/agenta. Raport: docs/wallpapers/audit/2026-12-06/plock-first-master-recovery.json.
