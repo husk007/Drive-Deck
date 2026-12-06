@@ -116,7 +116,19 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261206T1800Z-elblag-local-donor",
+    "started_at": "2026-12-06T18:00:09Z",
+    "lease_expires_at": "2026-12-06T18:50:00Z",
+    "source_head": "7152c5a04299d4104628dc577aefe846540416d8",
+    "task_ids": [
+      "elblag-brama-targowa:BASE"
+    ],
+    "mode": "Bounded source-only vegetation donor repair on previous Elblag geometry guide",
+    "previous_statuses": {
+      "elblag-brama-targowa:BASE": "REWORK"
+    }
+  },
   "updated_on": "2026-12-06T16:01:00Z",
   "status_counts": {
     "DONE": 62,
@@ -18630,7 +18642,7 @@
       "id": "elblag-brama-targowa:BASE",
       "scene_id": "elblag-brama-targowa",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "elblag-brama-targowa:REF"
       ],
@@ -18666,11 +18678,11 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Keep exact original and prior role set. Use V2 geometry guide to reconstruct newly exposed background with registered art donor, correct rear-right building, repair eave and vegetation, then redo masks at final geometry. Do not repeat this warp without new source evidence; Hiellego first when suitable donor exists.",
-        "active_method": null,
+        "active_method": "Restore local stretched left vegetation from exact unwarped same-master donor, protect tower and foreground; no full regeneration",
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
@@ -19271,7 +19283,12 @@
       "latest_candidate": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
       "latest_report": "docs/wallpapers/audit/2026-12-06/elblag-tower-geometry.json",
       "latest_review": "Observed actual original and matching Wikimedia axial photograph by Sławomir Milejski (thumbnail of exact source). Gate identifiable: brick rectangular tower, orange hipped roof with finial/dormer, clock, paired upper openings, tall recessed pointed arch with oculus and three pairs of openings, real barred passage and coherent paved street. No wrong landmark or irreparable topology identified. Tower fills about 88% of image height rather than planned 65–75%; too broad relative to height, finial margin only about 10 pixels, arch too wide and passage too large relative to facade. Foreground twin lamp is too close/left, right long brick building overly prominent, some facade gables differ and foreground steps/rails simplified. These are repairable framing and architecture defects, not pixel-exact rejection; minor masonry color/window positions tolerable. Unlit architecture, dry ground, no weather/water. Magenta and baked distant branches need segmentation and edge despill; preserve actual grille bars and masonry recess separately from true sky. Camera not frozen.",
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261206T1800Z-elblag-local-donor",
+        "started_at": "2026-12-06T18:00:09Z",
+        "expires_at": "2026-12-06T18:50:00Z",
+        "source_head": "7152c5a04299d4104628dc577aefe846540416d8"
+      }
     },
     {
       "id": "elblag-brama-targowa:DEPTH",
