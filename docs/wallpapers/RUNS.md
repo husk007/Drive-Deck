@@ -1608,3 +1608,8 @@ Wariant V1 z nieprzekształconego własnego mastera zastępuje rozciągnięte ga
 ## 2026-12-06 — Legnica: odzyskanie pierwszego mastera
 
 Odzyskano oryginał 1672×941 RGB, 2777571 B, SHA-256 `4ec8f3a43abff59eb5263ec584af1d0a7c57bc82ec6a9df9d53416688340da9e`. Obejrzano oryginał oraz dokładną fotografię Krzychu6 i dzienną referencję PTTK. ACCEPT_FOR_REPAIR: osiem domów i arkad, dwa sgraffita, zróżnicowane szczyty i latarnia; poprawić obramowania, szczyty, otwory poddasza, tylny teatr i margines kadru. Bez konwersji, ZIP DriveDeck-20261206T1900Z-legnica-first-master.zip sprawdzony bajtowo. HANDOFF WAITING_UPLOAD (3/4), BASE REWORK/QUEUED, lease zwolniony. Stan: 62 DONE, 47 REWORK, 500 TODO, 1 REVIEW; 0/49 BASE i pełnych QA. Brak nowej generacji, naprawy pikseli i pełnego audytu. Bez zmian runtime, agenta i harmonogramu. Raport: docs/wallpapers/audit/2026-12-06/legnica-first-master-recovery.json.
+
+
+## 2026-12-06 — trzy importy: Zielona Góra, Płock, Legnica
+
+PR #28–30: trzy oryginalne mastery RGB zachowane na main (9dfd471d64f14f1c178222a2daaeae1996484fd6), pełny SHA-256 12/12 plików po publikacji, zgodność z lokalnymi ZIP i receipt, REF/camera bez zmian. ACCEPT_FOR_REPAIR utrzymane; nie zamrożono kadrów. HANDOFF REVIEWED, 0/4 aktywnych; 62 DONE / 47 REWORK / 1 REVIEW / 500 TODO. BASE 0/49, QA 0/49; bez nowej generacji lub naprawy pikseli. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/three-new-main-intake-readback.json).
