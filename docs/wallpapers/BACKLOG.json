@@ -116,13 +116,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-06T16:01:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261206T1900Z-legnica-first-master",
+    "started_at": "2026-12-06T19:00:44Z",
+    "lease_expires_at": "2026-12-06T19:55:00Z",
+    "source_head": "ce594ea495f5948705789c19bad13b6b87b6d3e2",
+    "task_ids": [
+      "legnica-kramy-sledziowe:BASE"
+    ],
+    "mode": "single new catalog BASE master; iterative art gate and native local-agent handoff",
+    "previous_statuses": {
+      "legnica-kramy-sledziowe:BASE": "TODO"
+    }
+  },
+  "updated_on": "2026-12-06",
   "status_counts": {
     "DONE": 62,
     "REWORK": 46,
-    "TODO": 501,
-    "REVIEW": 1
+    "TODO": 500,
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -21828,7 +21841,7 @@
       "id": "legnica-kramy-sledziowe:BASE",
       "scene_id": "legnica-kramy-sledziowe",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "legnica-kramy-sledziowe:REF"
       ],
@@ -21845,7 +21858,24 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
-      "queue_order": 384
+      "queue_order": 384,
+      "updated_at": "2026-12-06T19:00:44Z",
+      "attempts": 1,
+      "lease": {
+        "run_id": "wallpapers-20261206T1900Z-legnica-first-master",
+        "started_at": "2026-12-06T19:00:44Z",
+        "expires_at": "2026-12-06T19:55:00Z",
+        "source_head": "ce594ea495f5948705789c19bad13b6b87b6d3e2"
+      },
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "FIRST_MASTER",
+        "previous_status": "TODO",
+        "active_method": "Independent neutral master from reobserved public-domain full-row alternate; art gate pending",
+        "progress_evidence_required": true,
+        "next_action": "Inspect actual generated image against the public-domain alternate and verify actual eight houses, two sgraffito facades and arcade geometry; retain only a useful real original or cancel. No production BASE."
+      }
     },
     {
       "id": "legnica-kramy-sledziowe:DEPTH",
