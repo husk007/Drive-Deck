@@ -58,9 +58,9 @@
     "REVIEW": 1,
     "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 43,
+    "REWORK": 44,
     "BLOCKED": 0,
-    "TODO": 504,
+    "TODO": 503,
     "N_A": 0
   },
   "format": {
@@ -116,26 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261206T0104Z-kalisz-gorzow-matte",
-    "started_at": "2026-12-06T01:04:34Z",
-    "heartbeat_at": "2026-12-06T01:04:34Z",
-    "expires_at": "2026-12-06T01:57:00Z",
-    "previous_status": "REWORK",
-    "source_commit": "644432b1ef5cd8982804771654df51e49db30e6f",
-    "task_ids": [
-      "kalisz-ratusz:BASE",
-      "gorzow-katedra:BASE"
-    ],
-    "mode": "existing_original_technical_repair"
-  },
-  "updated_on": "2026-12-05",
+  "active_run": null,
+  "updated_on": "2026-12-06",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 42,
+    "REWORK": 44,
     "TODO": 503,
-    "REVIEW": 1,
-    "IN_PROGRESS": 2
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18947,7 +18934,7 @@
       "id": "kalisz-ratusz:BASE",
       "scene_id": "kalisz-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "kalisz-ratusz:REF"
       ],
@@ -18964,7 +18951,8 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-05: selected single licensed post-revitalization oblique reference, actual 960x720 preview inspected; 10 approximate landmarks, real trees/lights and safe framing documented; see docs/wallpapers/audit/2026-12-05/kalisz-licensed-camera-preflight.json",
-        "2026-12-05: recovered original master, ACCEPT_FOR_REPAIR; ZIP verified; awaiting local intake. docs/wallpapers/audit/2026-12-05/kalisz-first-master-recovery.json"
+        "2026-12-05: recovered original master, ACCEPT_FOR_REPAIR; ZIP verified; awaiting local intake. docs/wallpapers/audit/2026-12-05/kalisz-first-master-recovery.json",
+        "2026-12-06: local preliminary soft matte v2 inspected on neutral light/dark composites; exact reference re-observed; original remains best art source; docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json"
       ],
       "queue_order": 336,
       "reference_preflight": {
@@ -18979,33 +18967,27 @@
         "new_done": 0,
         "new_handoffs": 0
       },
-      "lease": {
-        "run_id": "wallpapers-20261206T0104Z-kalisz-gorzow-matte",
-        "started_at": "2026-12-06T01:04:34Z",
-        "heartbeat_at": "2026-12-06T01:04:34Z",
-        "expires_at": "2026-12-06T01:57:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "644432b1ef5cd8982804771654df51e49db30e6f"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Preserve original; first restore the raised rectangular attic/roof mass behind pediment and extend the white clock shaft/slender spire using localized art correction and common reversible wider framing (70–78% building height and protected top margin). Correct bell chamber and clock details, right wing and lamp placement only as needed. Compare before/after with exact pinned reference; then segment true sky and tower openings, trees/shrubs, lamps/windows and dry paving; check registered composites and full audit/readback before BASE DONE.",
-        "active_method": "Local source-pinned diagnostic soft chroma matte, compare hard-key vs soft alpha; no new handoff",
+        "next_action": "Retain original as best art source. Restore attic mass and clock shaft against pinned reference, protect finial margin; then replay matte and individually inspect glazing, apertures and tree ownership.",
+        "active_method": "Preliminary local soft matte (two trials; second selected)",
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "kalisz-ratusz-20261205T2002Z-first-master-v1",
         "source_candidates": [
           "kalisz-ratusz-20261205T2002Z-first-master-v1"
         ],
-        "last_result": "docs/wallpapers/audit/2026-12-05/kalisz-first-master-recovery.json",
-        "transfer_pending": true
+        "last_result": "docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json",
+        "transfer_pending": true,
+        "latest_technical_proof": "QA-20261206-Kalisz-Gorzow.zip"
       },
-      "updated_at": "2026-12-05T21:03:01Z",
+      "updated_at": "2026-12-06T01:06:56Z",
       "latest_candidate": "kalisz-ratusz-20261205T2002Z-first-master-v1",
-      "latest_report": "docs/wallpapers/audit/2026-12-05/kalisz-first-master-recovery.json",
+      "latest_report": "docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json",
       "latest_review": "ACCEPT_FOR_REPAIR"
     },
     {
@@ -19337,7 +19319,7 @@
       "id": "gorzow-katedra:BASE",
       "scene_id": "gorzow-katedra",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "gorzow-katedra:REF"
       ],
@@ -19354,7 +19336,8 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-05: dzienna referencja MOs810, rzeczywiście obejrzany podgląd 960x1029; wybrano kadr alternatywny przed freeze, udokumentowano 12 orientacyjnych punktów, nasadzenia i trakcję. docs/wallpapers/audit/2026-12-05/gorzow-daylight-camera-preflight.json",
-        "2026-12-05: recovered original master, ACCEPT_FOR_REPAIR; ZIP verified; awaiting local intake. docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json"
+        "2026-12-05: recovered original master, ACCEPT_FOR_REPAIR; ZIP verified; awaiting local intake. docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json",
+        "2026-12-06: local preliminary soft matte v2 inspected on neutral light/dark composites; exact reference re-observed; original remains best art source; docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json"
       ],
       "queue_order": 348,
       "reference_preflight": {
@@ -19369,33 +19352,27 @@
         "new_done": 0,
         "new_handoffs": 0
       },
-      "lease": {
-        "run_id": "wallpapers-20261206T0104Z-kalisz-gorzow-matte",
-        "started_at": "2026-12-06T01:04:34Z",
-        "heartbeat_at": "2026-12-06T01:04:34Z",
-        "expires_at": "2026-12-06T01:57:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "644432b1ef5cd8982804771654df51e49db30e6f"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Preserve original; widen framing reversibly to protect finial, restore taller upper clock block and projecting clock surround, simplify dome to actual silhouette and correct facade band/window/portal proportions locally against pinned photograph. Preserve real solid blind arches, separate true sky/lantern apertures, fine wires and branches with soft matte/despill; register ground and architecture, check actual composite and audit before BASE DONE.",
-        "active_method": "Local source-pinned diagnostic soft chroma matte, compare hard-key vs soft alpha; no new handoff",
+        "next_action": "Retain original as best art source. Correct clock block, dome, blind arches and wider framing against pinned reference; then replay matte with local wire and twig continuity/lantern aperture inspection.",
+        "active_method": "Preliminary local soft matte (two trials; second selected)",
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "gorzow-katedra-20261205T2200Z-first-master-v1",
         "source_candidates": [
           "gorzow-katedra-20261205T2200Z-first-master-v1"
         ],
-        "last_result": "docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json",
-        "transfer_pending": true
+        "last_result": "docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json",
+        "transfer_pending": true,
+        "latest_technical_proof": "QA-20261206-Kalisz-Gorzow.zip"
       },
-      "updated_at": "2026-12-05T23:04:46Z",
+      "updated_at": "2026-12-06T01:06:56Z",
       "latest_candidate": "gorzow-katedra-20261205T2200Z-first-master-v1",
-      "latest_report": "docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json",
+      "latest_report": "docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json",
       "latest_review": "ACCEPT_FOR_REPAIR"
     },
     {
@@ -35099,6 +35076,109 @@
       "Native GitHub DNS failure, no full remote binary output. Local outputs and diagnostic proof ZIP only; replay script and report durable. Pinned reference previews could not be re-opened, prior art review unchanged.",
       "Pilot uses solid neutral light/dark sky backgrounds, not actual shared day/night sky assets or final PREVIEW; no production audit_assets.py or optimize_png_idat.py. No claims of complete alpha quality or BASE DONE.",
       "Hiellego requires new registered lower-facade donor or bounded art reconstruction; no new native input. No new handoff while capacity full."
+    ]
+  },
+  "last_kalisz_gorzow_preliminary_matte": {
+    "run_id": "wallpapers-20261206T0104Z-kalisz-gorzow-matte",
+    "source_head": "644432b1ef5cd8982804771654df51e49db30e6f",
+    "lease_commit": "0d0d29dc3704fdef7171129be8ed273c2609178f",
+    "completed_at": "2026-12-06T01:06:56Z",
+    "report": "docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json",
+    "script": "scripts/wallpapers/pilot_kalisz_gorzow_matte_20261206.py",
+    "decision": "PARTIAL_PRELIMINARY_SOFT_MATTE_ONLY",
+    "method": "Two trials: source-pinned RGB; d=min(R,B)-G, first soft alpha within five pixels of strong key d>=240; second also includes isolated d>=80 pixels. Linear opacity (240-d)/220, inverse compositing against measured median key, preserve all pixels outside domain. Hard cutoff d>=230 comparison only. Keep original unmodified.",
+    "reviews": [
+      {
+        "scene_id": "kalisz-ratusz",
+        "source_sha256": "07af6a629b7bdca73b9253cc3af51b6ea4394d1bf0633c1b2827bf5e659d43ed",
+        "source_bytes": 2112964,
+        "key_rgb": [
+          249,
+          3,
+          249
+        ],
+        "transparent_pixels": 857177,
+        "partial_alpha_pixels": 23824,
+        "opaque_pixels": 692351,
+        "hard_key_erased_to_partial": 7044,
+        "hard_key_residual": 17009,
+        "v1_residual": 1073,
+        "soft_residual": 468,
+        "rgba_sha256": "d2f29ba462ca29692b7aa98cb92f79b4bd3a0c56bf49cabae4a5778391200d07",
+        "rgba_bytes": 1555438,
+        "alpha_sha256": "7d30a7e630089460adaae73082500a2a7103fa826b21d300ac3612bb7529dca0",
+        "alpha_bytes": 38429,
+        "reference": "https://commons.wikimedia.org/wiki/File:Kalisz_ratusz_2024.jpg",
+        "visual": "Day/dark diagnostic composites inspected: cleaner roof and lantern silhouettes, actual openings and bare branches retained; residual magenta around lamp glazing/distant branches. Exact pinned Peżot reference re-observed, confirms missing raised attic and shorter clock shaft. Geometry unchanged.",
+        "next": "Retain original as best art source. Restore attic mass and clock shaft against pinned reference, protect finial margin; then replay matte and individually inspect glazing, apertures and tree ownership.",
+        "canvas": [
+          1672,
+          941
+        ],
+        "decision": "PARTIAL_PRELIMINARY_SOFT_MATTE_ONLY",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "outside_key_domain_rgb_changes": 0,
+        "outside_key_domain_alpha_changes": 0,
+        "repeatability": "2/2 arrays identical",
+        "source_reference_reobserved": true,
+        "production_ready": false
+      },
+      {
+        "scene_id": "gorzow-katedra",
+        "source_sha256": "9ce09192769fd54646358cc3d53771141cb893efc15fdb2abbae05dbaa9dd700",
+        "source_bytes": 2393202,
+        "key_rgb": [
+          252,
+          2,
+          251
+        ],
+        "transparent_pixels": 857220,
+        "partial_alpha_pixels": 48788,
+        "opaque_pixels": 667344,
+        "hard_key_erased_to_partial": 11180,
+        "hard_key_residual": 38143,
+        "v1_residual": 3789,
+        "soft_residual": 1003,
+        "rgba_sha256": "0ee7d3ec11e91ed78a94c199ad6aa5c977d9dab2806d755ed16a131edd809410",
+        "rgba_bytes": 1828851,
+        "alpha_sha256": "1b9bf15011b38f19ace091d2b25b4c386a0a3af92fd91cf26c9d6cc017200577",
+        "alpha_bytes": 70552,
+        "reference": "https://commons.wikimedia.org/wiki/File:Katedra_Gorzow_2022.jpg",
+        "visual": "Day/dark diagnostic composites inspected: main wires visible against light sky, substantially reduced spill on branches/roof; thin wires/twigs still weak and residual magenta at distant vegetation. Exact pinned MOs810 reference re-observed, confirms taller projecting clock block, different dome and blind arch proportions. Geometry unchanged.",
+        "next": "Retain original as best art source. Correct clock block, dome, blind arches and wider framing against pinned reference; then replay matte with local wire and twig continuity/lantern aperture inspection.",
+        "canvas": [
+          1672,
+          941
+        ],
+        "decision": "PARTIAL_PRELIMINARY_SOFT_MATTE_ONLY",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "outside_key_domain_rgb_changes": 0,
+        "outside_key_domain_alpha_changes": 0,
+        "repeatability": "2/2 arrays identical",
+        "source_reference_reobserved": true,
+        "production_ready": false
+      }
+    ],
+    "proof": {
+      "file": "QA-20261206-Kalisz-Gorzow.zip",
+      "bytes": 14214726,
+      "sha256": "50cde09204a11ec558eabe21069097e417c8a0ffffff6dfa7c61f35fcc3cf68d",
+      "local_only": true,
+      "not_for_intake": true,
+      "exact_local_script_sha256": "57c94ca25d7b9915b9d6fe7a8c197ced8a4606bdf67f6fcb01e3be66a62dff5d"
+    },
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 4,
+    "lease_released": true,
+    "limitations": [
+      "No open PR at entry; 4 original handoffs pending. Combined original ZIP CRC and all four member SHA-256 verified locally.",
+      "Native GitHub DNS unavailable; no remote binary readback of diagnostic PNGs. Replay algorithm in repository; exact local script and evidence in QA ZIP.",
+      "Neutral solid light/dark composite only, not shared sky assets or final PREVIEW; residual spill and fine geometry remain. No production audit_assets.py or optimize_png_idat.py; no BASE DONE.",
+      "No new Hiellego donor available in mounted files. No new generation while handoff capacity full."
     ]
   }
 }

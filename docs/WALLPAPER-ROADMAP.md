@@ -1120,3 +1120,8 @@ Dwa wcześniejsze oryginały niedostępne w lokalnych archiwach i odczycie plik�
 ## 2026-12-05 — Elbląg: odzyskanie pierwszego mastera
 
 Odzyskano oryginał RGB PNG 1672×941 (2 738 306 B), obejrzano go i dokładny osiowy kadr referencyjny. ACCEPT_FOR_REPAIR: rozpoznawalna brama, zegar, wnęka z oculusem, trzy pary otworów, krata i dach. Do korekty zbyt duża skala i szerokość wieży, proporcje wnęki/przejazdu, margines nad finiałem i prawy szereg zabudowy; następnie maski i despill. ZIP bez konwersji, SHA-256/CRC/manifest i pełny odczyt zgodne. Handoff WAITING_UPLOAD, lease zwolniony, BASE REWORK/QUEUED. 62 DONE / 42 REWORK / 1 REVIEW / 505 TODO, BASE/QA 0/49, lokalne 4/48 DONE, 2/4 aktywne handoffy (Sopot i Elbląg). Brak nowego DONE, naprawy pikseli i zmian runtime. Raport: docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json.
+
+
+## 2026-12-06 — Kalisz i Gorzów: lokalna wstępna segmentacja masterów
+
+Dwa warianty miękkiej alfy na zweryfikowanych oryginałach (1672×941). Drugi obejmuje izolowane kieszenie chroma: Kalisz 23 824, Gorzów 48 788 pikseli częściowej alfy. Wskaźnik widocznej magenty (d>25, alfa>0) spadł odpowiednio z 17 009 do 468 oraz z 38 143 do 1 003 względem twardego klucza. Obejrzano jasne i ciemne kompozyty oraz ponownie przypięte zdjęcia Peżot/MOs810. Pozostały obwódki przy lampach/roślinności, cienkie przewody i korekty architektury. Oryginały zachowane, ACCEPT_FOR_REPAIR / REWORK; 4/4 WAITING_UPLOAD, bez nowych przekazań/generacji. 62 DONE / 44 REWORK / 1 REVIEW / 503 TODO; BASE 0/49, QA 0/49. Dowód lokalny, nie runtime, nie pełne QA. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json).

@@ -1,0 +1,103 @@
+{
+  "run_id": "wallpapers-20261206T0104Z-kalisz-gorzow-matte",
+  "source_head": "644432b1ef5cd8982804771654df51e49db30e6f",
+  "lease_commit": "0d0d29dc3704fdef7171129be8ed273c2609178f",
+  "completed_at": "2026-12-06T01:06:56Z",
+  "report": "docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json",
+  "script": "scripts/wallpapers/pilot_kalisz_gorzow_matte_20261206.py",
+  "decision": "PARTIAL_PRELIMINARY_SOFT_MATTE_ONLY",
+  "method": "Two trials: source-pinned RGB; d=min(R,B)-G, first soft alpha within five pixels of strong key d>=240; second also includes isolated d>=80 pixels. Linear opacity (240-d)/220, inverse compositing against measured median key, preserve all pixels outside domain. Hard cutoff d>=230 comparison only. Keep original unmodified.",
+  "reviews": [
+    {
+      "scene_id": "kalisz-ratusz",
+      "source_sha256": "07af6a629b7bdca73b9253cc3af51b6ea4394d1bf0633c1b2827bf5e659d43ed",
+      "source_bytes": 2112964,
+      "key_rgb": [
+        249,
+        3,
+        249
+      ],
+      "transparent_pixels": 857177,
+      "partial_alpha_pixels": 23824,
+      "opaque_pixels": 692351,
+      "hard_key_erased_to_partial": 7044,
+      "hard_key_residual": 17009,
+      "v1_residual": 1073,
+      "soft_residual": 468,
+      "rgba_sha256": "d2f29ba462ca29692b7aa98cb92f79b4bd3a0c56bf49cabae4a5778391200d07",
+      "rgba_bytes": 1555438,
+      "alpha_sha256": "7d30a7e630089460adaae73082500a2a7103fa826b21d300ac3612bb7529dca0",
+      "alpha_bytes": 38429,
+      "reference": "https://commons.wikimedia.org/wiki/File:Kalisz_ratusz_2024.jpg",
+      "visual": "Day/dark diagnostic composites inspected: cleaner roof and lantern silhouettes, actual openings and bare branches retained; residual magenta around lamp glazing/distant branches. Exact pinned Peżot reference re-observed, confirms missing raised attic and shorter clock shaft. Geometry unchanged.",
+      "next": "Retain original as best art source. Restore attic mass and clock shaft against pinned reference, protect finial margin; then replay matte and individually inspect glazing, apertures and tree ownership.",
+      "canvas": [
+        1672,
+        941
+      ],
+      "decision": "PARTIAL_PRELIMINARY_SOFT_MATTE_ONLY",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "outside_key_domain_rgb_changes": 0,
+      "outside_key_domain_alpha_changes": 0,
+      "repeatability": "2/2 arrays identical",
+      "source_reference_reobserved": true,
+      "production_ready": false
+    },
+    {
+      "scene_id": "gorzow-katedra",
+      "source_sha256": "9ce09192769fd54646358cc3d53771141cb893efc15fdb2abbae05dbaa9dd700",
+      "source_bytes": 2393202,
+      "key_rgb": [
+        252,
+        2,
+        251
+      ],
+      "transparent_pixels": 857220,
+      "partial_alpha_pixels": 48788,
+      "opaque_pixels": 667344,
+      "hard_key_erased_to_partial": 11180,
+      "hard_key_residual": 38143,
+      "v1_residual": 3789,
+      "soft_residual": 1003,
+      "rgba_sha256": "0ee7d3ec11e91ed78a94c199ad6aa5c977d9dab2806d755ed16a131edd809410",
+      "rgba_bytes": 1828851,
+      "alpha_sha256": "1b9bf15011b38f19ace091d2b25b4c386a0a3af92fd91cf26c9d6cc017200577",
+      "alpha_bytes": 70552,
+      "reference": "https://commons.wikimedia.org/wiki/File:Katedra_Gorzow_2022.jpg",
+      "visual": "Day/dark diagnostic composites inspected: main wires visible against light sky, substantially reduced spill on branches/roof; thin wires/twigs still weak and residual magenta at distant vegetation. Exact pinned MOs810 reference re-observed, confirms taller projecting clock block, different dome and blind arch proportions. Geometry unchanged.",
+      "next": "Retain original as best art source. Correct clock block, dome, blind arches and wider framing against pinned reference; then replay matte with local wire and twig continuity/lantern aperture inspection.",
+      "canvas": [
+        1672,
+        941
+      ],
+      "decision": "PARTIAL_PRELIMINARY_SOFT_MATTE_ONLY",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "outside_key_domain_rgb_changes": 0,
+      "outside_key_domain_alpha_changes": 0,
+      "repeatability": "2/2 arrays identical",
+      "source_reference_reobserved": true,
+      "production_ready": false
+    }
+  ],
+  "proof": {
+    "file": "QA-20261206-Kalisz-Gorzow.zip",
+    "bytes": 14214726,
+    "sha256": "50cde09204a11ec558eabe21069097e417c8a0ffffff6dfa7c61f35fcc3cf68d",
+    "local_only": true,
+    "not_for_intake": true,
+    "exact_local_script_sha256": "57c94ca25d7b9915b9d6fe7a8c197ced8a4606bdf67f6fcb01e3be66a62dff5d"
+  },
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "active_handoffs": 4,
+  "lease_released": true,
+  "limitations": [
+    "No open PR at entry; 4 original handoffs pending. Combined original ZIP CRC and all four member SHA-256 verified locally.",
+    "Native GitHub DNS unavailable; no remote binary readback of diagnostic PNGs. Replay algorithm in repository; exact local script and evidence in QA ZIP.",
+    "Neutral solid light/dark composite only, not shared sky assets or final PREVIEW; residual spill and fine geometry remain. No production audit_assets.py or optimize_png_idat.py; no BASE DONE.",
+    "No new Hiellego donor available in mounted files. No new generation while handoff capacity full."
+  ]
+}
