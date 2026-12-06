@@ -56,11 +56,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
     "REWORK": 44,
     "BLOCKED": 0,
-    "TODO": 503,
+    "TODO": 502,
     "N_A": 0
   },
   "format": {
@@ -116,13 +116,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261206T1200Z-zielona-gora-first-master",
+    "started_at": "2026-12-06T12:00:53Z",
+    "lease_expires_at": "2026-12-06T12:55:00Z",
+    "source_head": "fa5f21faa36fd3500f69fa983f2efcb446a12dc9",
+    "task_ids": [
+      "zielona-gora-ratusz:BASE"
+    ],
+    "mode": "single new catalog BASE master; iterative art gate and native local-agent handoff",
+    "previous_statuses": {
+      "zielona-gora-ratusz:BASE": "TODO"
+    }
+  },
   "updated_on": "2026-12-06",
   "status_counts": {
     "DONE": 62,
     "REWORK": 44,
-    "TODO": 503,
-    "REVIEW": 1
+    "TODO": 502,
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -20899,7 +20912,7 @@
       "id": "zielona-gora-ratusz:BASE",
       "scene_id": "zielona-gora-ratusz",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zielona-gora-ratusz:REF"
       ],
@@ -20916,7 +20929,24 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
-      "queue_order": 360
+      "queue_order": 360,
+      "updated_at": "2026-12-06T12:00:53Z",
+      "attempts": 1,
+      "lease": {
+        "run_id": "wallpapers-20261206T1200Z-zielona-gora-first-master",
+        "started_at": "2026-12-06T12:00:53Z",
+        "expires_at": "2026-12-06T12:55:00Z",
+        "source_head": "fa5f21faa36fd3500f69fa983f2efcb446a12dc9"
+      },
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "FIRST_MASTER",
+        "previous_status": "TODO",
+        "active_method": "Independent new neutral RGB master of verified selected reference, no inherited scene; visual gate pending",
+        "progress_evidence_required": true,
+        "next_action": "Inspect actual generator result against selected photo; preserve original, accept for repair only if recognizable; register real bytes and handoff or cancel if no evidence. No BASE DONE."
+      }
     },
     {
       "id": "zielona-gora-ratusz:DEPTH",
