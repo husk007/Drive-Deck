@@ -1563,3 +1563,8 @@ Na tym samym zweryfikowanym matte połączono niezależne rdzenie kraty (1825 px
 ## 2026-12-06 — Elbląg: lokalna rekonstrukcja chromatyki kory
 
 Z 240 pikseli nieprzezroczystej kory wyznaczono lokalną paletę, zachowano luminancję i alfę. Wybrany wariant zmienia 4623 piksele w dwóch ograniczonych obszarach; nadmiar B-G>15: 3018→0 wyłącznie w badanych obszarach. Nie zmieniono kraty, okien ani lampy. Obejrzano faktyczne kompozyty i ponownie właściwą referencję. Master pozostaje ACCEPT_FOR_REPAIR (proporcje wieży, zabudowa za bramą, margines finiału). Pełny PNG lokalny, skrypt i raport w repozytorium. 62 DONE / 44 REWORK / 1 REVIEW / 503 TODO; 4/4 handoffy; lease zwolniony. Raport: docs/wallpapers/audit/2026-12-06/elblag-bark-chroma.json.
+
+
+## 2026-12-06 — Elbląg: uzgodnienie wersji warstw z poprawionym matte
+
+Poprzedni zestaw trzech ról nadal zawierał 4623 piksele sprzed naprawy kory. Przeniesiono wyłącznie już poprawione piksele do warstwy resztowej; krata i okna pozostają identyczne bajtowo, alfa bez zmian, kompozycja RGBA zgodna z wybranym matte. Dwie niezależne próby dały identyczne pliki. To uzgodnienie wersji diagnostycznych, nie nowa korekta artystyczna ani BASE DONE. Pełne PNG lokalnie, brak nowego intake, 4/4 aktywne przekazania. Następna zmiana musi dotyczyć architektury; nie powtarzać filtrów. Raport: docs/wallpapers/audit/2026-12-06/elblag-repaired-ownership.json.

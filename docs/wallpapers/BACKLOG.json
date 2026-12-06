@@ -116,26 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261206T0901Z-elblag-version-integration",
-    "started_at": "2026-12-06T09:01:00Z",
-    "lease_expires_at": "2026-12-06T09:55:00Z",
-    "source_head": "ab0ee756b0c270244d43c83b64e71476d1c159b0",
-    "task_ids": [
-      "elblag-brama-targowa:BASE"
-    ],
-    "mode": "Reconcile stale rest layer with verified latest bark-corrected matte; preserve role pixels and alpha; no art regeneration",
-    "previous_statuses": {
-      "elblag-brama-targowa:BASE": "REWORK"
-    }
-  },
+  "active_run": null,
   "updated_on": "2026-12-06",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 43,
+    "REWORK": 44,
     "TODO": 503,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18625,7 +18612,7 @@
       "id": "elblag-brama-targowa:BASE",
       "scene_id": "elblag-brama-targowa",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "elblag-brama-targowa:REF"
       ],
@@ -18643,7 +18630,8 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-05: exact axial reference inspected; documented 7 geometry landmarks, passage grate and physical opening, wider authored 16:9 without destructive crop; see docs/wallpapers/audit/2026-12-05/elblag-exact-reference-preflight.json",
         "2026-12-05: recovered original master, ACCEPT_FOR_REPAIR, exact ZIP verified and registered; awaiting local intake. docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json",
-        "2026-12-06: local bark chroma reconstruction selected 4623 changed pixels; alpha and prior role masks unchanged; reference reobserved; diagnostic only. docs/wallpapers/audit/2026-12-06/elblag-bark-chroma.json"
+        "2026-12-06: local bark chroma reconstruction selected 4623 changed pixels; alpha and prior role masks unchanged; reference reobserved; diagnostic only. docs/wallpapers/audit/2026-12-06/elblag-bark-chroma.json",
+        "2026-12-06: integrated the already selected bark matte with prior grille/window ownership without changing those PNGs; 4623 stale residual pixels reconciled. Diagnostic only. docs/wallpapers/audit/2026-12-06/elblag-repaired-ownership.json"
       ],
       "queue_order": 324,
       "reference_preflight": {
@@ -18660,11 +18648,11 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Retain original, previous role masks and local selected bark matte at same geometry. Do not repeat this projection method without new evidence. Next substantial improvement is localized architecture repair (tower proportions, right rear building, finial clearance) against reobserved photo; then remap foliage and openings and perform final audit.",
-        "active_method": "version reconciliation after measured 4623 stale rest pixels",
+        "next_action": "Keep the exact original, protected role PNGs, and new reconciled residual-role working version; do not repeat chroma or diagnostic split trials. Next material improvement: isolated artistic correction of tower proportions, rear-right architecture and finial clearance from the pinned photo, then remap all affected roles. Hiellego retains higher priority when a registered art donor is available.",
+        "active_method": null,
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
@@ -18710,11 +18698,10 @@
           "original_master_preserved": true
         },
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-06/elblag-bark-chroma.json",
-          "decision": "PARTIAL_LOCAL_BARK_CHROMA_RECONSTRUCTION",
-          "source_sha256": "ab62f9357b0e50f385df6fd6934673e3ab08730579c079196f0421c5edca8908",
-          "changed_pixels": 4623,
-          "selected_sha256": "9aadd493974f2d31cc324dfd462068b021f4b7a41c898aea816fc72cd2bb4f8b"
+          "report": "docs/wallpapers/audit/2026-12-06/elblag-repaired-ownership.json",
+          "decision": "PASS_REPAIRED_MATTE_ROLE_VERSION_RECONCILIATION_DIAGNOSTIC_ONLY",
+          "selected_sha256": "857229fc61dd1442763c86b643a1f16cd46919707c28ad8baa50270bc8b50a9d",
+          "stale_pixels_fixed": 4623
         },
         "latest_material_ownership": {
           "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-material-ownership.json",
@@ -19044,6 +19031,103 @@
             "No production audit or actual shared sky composition; no change to runtime or agent."
           ],
           "next_action": "Retain original, previous role masks and local selected bark matte at same geometry. Do not repeat this projection method without new evidence. Next substantial improvement is localized architecture repair (tower proportions, right rear building, finial clearance) against reobserved photo; then remap foliage and openings and perform final audit."
+        },
+        "latest_repaired_ownership": {
+          "schema_version": 1,
+          "run_id": "wallpapers-20261206T0901Z-elblag-version-integration",
+          "source_head": "ab0ee756b0c270244d43c83b64e71476d1c159b0",
+          "lease_commit": "5c784ba48ce8d2730aad2c633eb864fd06644f6f",
+          "task_id": "elblag-brama-targowa:BASE",
+          "candidate_id": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
+          "decision": "PASS_REPAIRED_MATTE_ROLE_VERSION_RECONCILIATION_DIAGNOSTIC_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "report": "docs/wallpapers/audit/2026-12-06/elblag-repaired-ownership.json",
+          "replay_script": "scripts/wallpapers/replay_elblag_repaired_ownership.py",
+          "canvas": [
+            1672,
+            941
+          ],
+          "source_archives": [
+            "QA-20261206-Elblag-joint-ownership.zip",
+            "QA-20261206-Elblag-bark-chroma.zip"
+          ],
+          "source_sha256": {
+            "rest.png": "c122c9e4bbc0e8e96be1ac6f7af74b003d230109e48fea0c1b47cdf4e115c759",
+            "grille.png": "cf0c79e6bcabe47eb0222e8d13d16a62ea24d901a26a435e3045b2a5cc8186f9",
+            "windows.png": "298763b212c7e4baaae071ea58d75862720e2b3087178595480bdcfe511522ec",
+            "strong.png": "9aadd493974f2d31cc324dfd462068b021f4b7a41c898aea816fc72cd2bb4f8b"
+          },
+          "method": "The preceding joint role package still used the pre-bark matte. Measured 4623 stale RGBA pixels exclusively in the residual role, no alpha difference. Transfer exact already-repaired pixels to the residual role; no new color filtering, no geometry change, keep both isolated PNGs byte-identical.",
+          "metrics": {
+            "stale_rgba_pixels_before": 4623,
+            "stale_rgba_pixels_after": 0,
+            "changed_protected_pixels": 0,
+            "alpha_differences": 0,
+            "overlap_pixels": 0,
+            "grille_pixels": 1825,
+            "window_pixels": 3192,
+            "light_composite_before_to_target": 4547,
+            "light_composite_after_to_target": 0,
+            "dark_composite_before_to_target": 4532,
+            "dark_composite_after_to_target": 0,
+            "repeatability": "Two independent invocations produced byte-identical output directories"
+          },
+          "outputs": {
+            "rest-repaired.png": {
+              "bytes": 2519669,
+              "sha256": "857229fc61dd1442763c86b643a1f16cd46919707c28ad8baa50270bc8b50a9d"
+            },
+            "grille.png": {
+              "bytes": 13548,
+              "sha256": "cf0c79e6bcabe47eb0222e8d13d16a62ea24d901a26a435e3045b2a5cc8186f9"
+            },
+            "windows.png": {
+              "bytes": 16589,
+              "sha256": "298763b212c7e4baaae071ea58d75862720e2b3087178595480bdcfe511522ec"
+            },
+            "delta-mask.png": {
+              "bytes": 3336,
+              "sha256": "a29df54df4c12116599a76a035f2fe0a1c386b40299594f5989fc28437e637b7"
+            },
+            "light-composite.png": {
+              "bytes": 2202337,
+              "sha256": "da3c8f995da67a87c1c27f9f1bd75366c7eea360d76e0215caacad20c77e2fe0"
+            },
+            "dark-composite.png": {
+              "bytes": 2200620,
+              "sha256": "b4d80747733c2c4c11c4333eae83bb25d1dcecf407e3236c33c22b05c26dbe2e"
+            },
+            "light-before-after.png": {
+              "bytes": 110679,
+              "sha256": "31ef6168123ace28f8853e2688ea989befb5353e19bcd4c822ad45f0897cd255"
+            },
+            "dark-before-after.png": {
+              "bytes": 109755,
+              "sha256": "35eca0ac580abdbc9ab15435a13c6fee24ea01e6a2bbb3f0d5cf4153b2b4917e"
+            }
+          },
+          "visual": "Actual full repaired matte and enlarged light/dark comparisons inspected. The formerly stale residual role now preserves the previously selected neutral bark colors. Some purple tint at the edge/lower twigs remains; silhouette is unchanged, and the gate still needs art repair. No new artistic decision; prior pinned photo observation retained.",
+          "proof": {
+            "file": "QA-20261206-Elblag-repaired-ownership.zip",
+            "bytes": 7159835,
+            "sha256": "e6de775471c1a00cb94dd385110024e782e4da1d24bda80374ac29e3fe632e1c",
+            "zip_crc_and_full_readback": true,
+            "not_for_intake": true,
+            "local_only": true
+          },
+          "limitations": [
+            "No new intake PR; four originals still WAITING_UPLOAD. No safe additional handoff.",
+            "Native DNS lookup failed; full revised PNGs remain local. No source-reference photo reobservation this run; technical integration only, no camera or art change.",
+            "No new Hiellego donor, no art edit or new generation. No production audit or actual shared sky/DEPTH; solid test backgrounds only. No runtime, agent, or automation change."
+          ],
+          "next_action": "Keep the exact original, protected role PNGs, and new reconciled residual-role working version; do not repeat chroma or diagnostic split trials. Next material improvement: isolated artistic correction of tower proportions, rear-right architecture and finial clearance from the pinned photo, then remap all affected roles. Hiellego retains higher priority when a registered art donor is available.",
+          "production_ready": false,
+          "new_done": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 4
         }
       },
       "updated_at": "2026-12-06T05:04:13Z",
@@ -37016,5 +37100,102 @@
       "No production audit or actual shared sky composition; no change to runtime or agent."
     ],
     "next_action": "Retain original, previous role masks and local selected bark matte at same geometry. Do not repeat this projection method without new evidence. Next substantial improvement is localized architecture repair (tower proportions, right rear building, finial clearance) against reobserved photo; then remap foliage and openings and perform final audit."
+  },
+  "last_elblag_repaired_ownership": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261206T0901Z-elblag-version-integration",
+    "source_head": "ab0ee756b0c270244d43c83b64e71476d1c159b0",
+    "lease_commit": "5c784ba48ce8d2730aad2c633eb864fd06644f6f",
+    "task_id": "elblag-brama-targowa:BASE",
+    "candidate_id": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
+    "decision": "PASS_REPAIRED_MATTE_ROLE_VERSION_RECONCILIATION_DIAGNOSTIC_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "report": "docs/wallpapers/audit/2026-12-06/elblag-repaired-ownership.json",
+    "replay_script": "scripts/wallpapers/replay_elblag_repaired_ownership.py",
+    "canvas": [
+      1672,
+      941
+    ],
+    "source_archives": [
+      "QA-20261206-Elblag-joint-ownership.zip",
+      "QA-20261206-Elblag-bark-chroma.zip"
+    ],
+    "source_sha256": {
+      "rest.png": "c122c9e4bbc0e8e96be1ac6f7af74b003d230109e48fea0c1b47cdf4e115c759",
+      "grille.png": "cf0c79e6bcabe47eb0222e8d13d16a62ea24d901a26a435e3045b2a5cc8186f9",
+      "windows.png": "298763b212c7e4baaae071ea58d75862720e2b3087178595480bdcfe511522ec",
+      "strong.png": "9aadd493974f2d31cc324dfd462068b021f4b7a41c898aea816fc72cd2bb4f8b"
+    },
+    "method": "The preceding joint role package still used the pre-bark matte. Measured 4623 stale RGBA pixels exclusively in the residual role, no alpha difference. Transfer exact already-repaired pixels to the residual role; no new color filtering, no geometry change, keep both isolated PNGs byte-identical.",
+    "metrics": {
+      "stale_rgba_pixels_before": 4623,
+      "stale_rgba_pixels_after": 0,
+      "changed_protected_pixels": 0,
+      "alpha_differences": 0,
+      "overlap_pixels": 0,
+      "grille_pixels": 1825,
+      "window_pixels": 3192,
+      "light_composite_before_to_target": 4547,
+      "light_composite_after_to_target": 0,
+      "dark_composite_before_to_target": 4532,
+      "dark_composite_after_to_target": 0,
+      "repeatability": "Two independent invocations produced byte-identical output directories"
+    },
+    "outputs": {
+      "rest-repaired.png": {
+        "bytes": 2519669,
+        "sha256": "857229fc61dd1442763c86b643a1f16cd46919707c28ad8baa50270bc8b50a9d"
+      },
+      "grille.png": {
+        "bytes": 13548,
+        "sha256": "cf0c79e6bcabe47eb0222e8d13d16a62ea24d901a26a435e3045b2a5cc8186f9"
+      },
+      "windows.png": {
+        "bytes": 16589,
+        "sha256": "298763b212c7e4baaae071ea58d75862720e2b3087178595480bdcfe511522ec"
+      },
+      "delta-mask.png": {
+        "bytes": 3336,
+        "sha256": "a29df54df4c12116599a76a035f2fe0a1c386b40299594f5989fc28437e637b7"
+      },
+      "light-composite.png": {
+        "bytes": 2202337,
+        "sha256": "da3c8f995da67a87c1c27f9f1bd75366c7eea360d76e0215caacad20c77e2fe0"
+      },
+      "dark-composite.png": {
+        "bytes": 2200620,
+        "sha256": "b4d80747733c2c4c11c4333eae83bb25d1dcecf407e3236c33c22b05c26dbe2e"
+      },
+      "light-before-after.png": {
+        "bytes": 110679,
+        "sha256": "31ef6168123ace28f8853e2688ea989befb5353e19bcd4c822ad45f0897cd255"
+      },
+      "dark-before-after.png": {
+        "bytes": 109755,
+        "sha256": "35eca0ac580abdbc9ab15435a13c6fee24ea01e6a2bbb3f0d5cf4153b2b4917e"
+      }
+    },
+    "visual": "Actual full repaired matte and enlarged light/dark comparisons inspected. The formerly stale residual role now preserves the previously selected neutral bark colors. Some purple tint at the edge/lower twigs remains; silhouette is unchanged, and the gate still needs art repair. No new artistic decision; prior pinned photo observation retained.",
+    "proof": {
+      "file": "QA-20261206-Elblag-repaired-ownership.zip",
+      "bytes": 7159835,
+      "sha256": "e6de775471c1a00cb94dd385110024e782e4da1d24bda80374ac29e3fe632e1c",
+      "zip_crc_and_full_readback": true,
+      "not_for_intake": true,
+      "local_only": true
+    },
+    "limitations": [
+      "No new intake PR; four originals still WAITING_UPLOAD. No safe additional handoff.",
+      "Native DNS lookup failed; full revised PNGs remain local. No source-reference photo reobservation this run; technical integration only, no camera or art change.",
+      "No new Hiellego donor, no art edit or new generation. No production audit or actual shared sky/DEPTH; solid test backgrounds only. No runtime, agent, or automation change."
+    ],
+    "next_action": "Keep the exact original, protected role PNGs, and new reconciled residual-role working version; do not repeat chroma or diagnostic split trials. Next material improvement: isolated artistic correction of tower proportions, rear-right architecture and finial clearance from the pinned photo, then remap all affected roles. Hiellego retains higher priority when a registered art donor is available.",
+    "production_ready": false,
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 4
   }
 }
