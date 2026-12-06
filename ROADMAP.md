@@ -1,5 +1,10 @@
 
 
+## 2026-12-06 — Odbiór czterech rzeczywistych przekazań z telefonu
+
+PR #24–27: Sopot, Elbląg, Kalisz, Gorzów. Pełne SHA-256 i rozmiary 12 plików receipt zweryfikowane na przypiętych rewizjach; wszystkie cztery mastery zgodne z oryginalnym ZIP i Git blob, REF/camera bez zmian. Zachowano wcześniejszą ocenę ACCEPT_FOR_REPAIR po ponownym obejrzeniu identycznych oryginałów. HANDOFF REVIEWED, 4/4 → 0/4. Bez nowych DONE, zmian runtime, generacji lub napraw pikseli; PR pozostają draft, finalny readback main i produkcyjny QA oczekują. Następne kroki: korekta geometrii oraz niezależne TODO. Raport: docs/wallpapers/audit/2026-12-06/four-new-intake-reconciliation.json.
+
+
 ## 2026-12-06 — Elbląg: uzgodnienie wersji warstw z poprawionym matte
 
 Poprzedni zestaw trzech ról nadal zawierał 4623 piksele sprzed naprawy kory. Przeniesiono wyłącznie już poprawione piksele do warstwy resztowej; krata i okna pozostają identyczne bajtowo, alfa bez zmian, kompozycja RGBA zgodna z wybranym matte. Dwie niezależne próby dały identyczne pliki. To uzgodnienie wersji diagnostycznych, nie nowa korekta artystyczna ani BASE DONE. Pełne PNG lokalnie, brak nowego intake, 4/4 aktywne przekazania. Następna zmiana musi dotyczyć architektury; nie powtarzać filtrów. Raport: docs/wallpapers/audit/2026-12-06/elblag-repaired-ownership.json.
