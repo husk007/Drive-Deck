@@ -116,21 +116,7 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261206T0500Z-glazing-core",
-    "started_at": "2026-12-06T05:00:00Z",
-    "lease_expires_at": "2026-12-06T05:55:00Z",
-    "source_head": "bff4129d9df693d6d840f708ece5970b5729ebe2",
-    "task_ids": [
-      "elblag-brama-targowa:BASE",
-      "kalisz-ratusz:BASE"
-    ],
-    "mode": "native candidate glazing and aperture ownership core, preserve original",
-    "previous_statuses": {
-      "elblag-brama-targowa:BASE": "REWORK",
-      "kalisz-ratusz:BASE": "REWORK"
-    }
-  },
+  "active_run": null,
   "updated_on": "2026-12-06",
   "status_counts": {
     "DONE": 62,
@@ -18626,7 +18612,7 @@
       "id": "elblag-brama-targowa:BASE",
       "scene_id": "elblag-brama-targowa",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "elblag-brama-targowa:REF"
       ],
@@ -18660,11 +18646,11 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Keep original and prior matte; use grille core as a guard for later passage/background reconstruction only at this exact geometry. Correct tower framing, passage and right streetscape first, verify actual sky pockets separately from visible background building and foliage. No camera freeze or BASE DONE.",
-        "active_method": "bounded opaque glazing cores with visual inspection and reversible partition",
+        "next_action": "Preserve original and prior matte, reuse grille and opaque-insert cores only at their exact source geometry. Correct tower framing, passage and right streetscape against the pinned photograph, then remap dark window inserts and independently establish which surfaces may emit. No opening painted through the brick recess, no camera freeze.",
+        "active_method": null,
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
@@ -18710,10 +18696,10 @@
           "original_master_preserved": true
         },
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-material-ownership.json",
-          "decision": "PASS_REVERSIBLE_CANDIDATE_MATERIAL_CORE_ONLY",
+          "report": "docs/wallpapers/audit/2026-12-06/elblag-kalisz-window-inserts.json",
+          "decision": "PASS_PARTIAL_REVERSIBLE_OPAQUE_WINDOW_INSERT_CORE_ONLY",
           "source_sha256": "ab62f9357b0e50f385df6fd6934673e3ab08730579c079196f0421c5edca8908",
-          "confirmed_core_pixels": 1825
+          "confirmed_core_pixels": 3192
         },
         "latest_material_ownership": {
           "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-material-ownership.json",
@@ -18853,9 +18839,60 @@
             "outside_mask_overlay_changes": 0,
             "mask_repeatability": "2/2 identical arrays"
           }
+        },
+        "latest_window_insert_core": {
+          "scene_id": "elblag-brama-targowa",
+          "candidate_id": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
+          "handoff_id": "elblag-brama-targowa-20261205T1802Z-first-master",
+          "source_sha256": "ab62f9357b0e50f385df6fd6934673e3ab08730579c079196f0421c5edca8908",
+          "prior_matte_sha256": "1a4f9111c1fc9c7ac7f820e56452219aff329c97384cfd22d3d9e268f786f974",
+          "mask": {
+            "path": "assets/wallpapers/fixtures/elblag-kalisz-window-inserts-20261206/elblag-window-insert-core.png",
+            "bytes": 2118,
+            "sha256": "340c061ab327af2070a16299012dfb48beefdacc1c8419caf438bf691d58873d",
+            "git_blob": "3a11e7201afcfd004f8cea958a505c03cb7475b5",
+            "pixels": 3192
+          },
+          "strict": {
+            "pixels": 2092,
+            "bytes": 2119,
+            "sha256": "1f470e2ec239496f07b4d21c999760e247fc63432a9ff2b499d0daa4f8c8ed23"
+          },
+          "isolated": {
+            "bytes": 16589,
+            "sha256": "298763b212c7e4baaae071ea58d75862720e2b3087178595480bdcfe511522ec"
+          },
+          "rest": {
+            "bytes": 2520626,
+            "sha256": "c995537e45e374d72e56ee39933e84e7458f139a4e2b65210e8b7a5803122499"
+          },
+          "source_reference": "https://commons.wikimedia.org/wiki/File:SM_Elbl%C4%85g_Brama_Targowa_(1)_ID_644716.jpg",
+          "visual": "Seven dark painted inserts (oculus and three paired windows) inside the large brick recess. Broad variant is cohesive and stays inside the insert faces, excludes brick frame, clock, four upper louvers and passage. The opaque layer retains painted grille details, so this is not a glass-only or lighting mask. Strict trial fragments the inserts unnecessarily.",
+          "next": "Preserve original and prior matte, reuse grille and opaque-insert cores only at their exact source geometry. Correct tower framing, passage and right streetscape against the pinned photograph, then remap dark window inserts and independently establish which surfaces may emit. No opening painted through the brick recess, no camera freeze.",
+          "task_id": "elblag-brama-targowa:BASE",
+          "canvas": [
+            1672,
+            941
+          ],
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PASS_PARTIAL_REVERSIBLE_OPAQUE_WINDOW_INSERT_CORE_ONLY",
+          "selected": "broad",
+          "source_reference_reobserved": false,
+          "production_ready": false,
+          "report": "docs/wallpapers/audit/2026-12-06/elblag-kalisz-window-inserts.json",
+          "script": "scripts/wallpapers/replay_elblag_kalisz_window_inserts.py",
+          "metrics": {
+            "selected_all_alpha_255": true,
+            "layer_overlap_pixels": 0,
+            "recomposed_rgba_differences": 0,
+            "light_dark_recomposed_pixel_differences": 0,
+            "overlay_outside_mask_changes": 0,
+            "repeated_png_byte_equality": true
+          },
+          "local_proof": "QA-20261206-Elblag-Kalisz-window-inserts.zip"
         }
       },
-      "updated_at": "2026-12-06T02:01:00Z",
+      "updated_at": "2026-12-06T05:04:13Z",
       "latest_candidate": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
       "latest_report": "docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json",
       "latest_review": "Observed actual original and matching Wikimedia axial photograph by Sławomir Milejski (thumbnail of exact source). Gate identifiable: brick rectangular tower, orange hipped roof with finial/dormer, clock, paired upper openings, tall recessed pointed arch with oculus and three pairs of openings, real barred passage and coherent paved street. No wrong landmark or irreparable topology identified. Tower fills about 88% of image height rather than planned 65–75%; too broad relative to height, finial margin only about 10 pixels, arch too wide and passage too large relative to facade. Foreground twin lamp is too close/left, right long brick building overly prominent, some facade gables differ and foreground steps/rails simplified. These are repairable framing and architecture defects, not pixel-exact rejection; minor masonry color/window positions tolerable. Unlit architecture, dry ground, no weather/water. Magenta and baked distant branches need segmentation and edge despill; preserve actual grille bars and masonry recess separately from true sky. Camera not frozen.",
@@ -19188,7 +19225,7 @@
       "id": "kalisz-ratusz:BASE",
       "scene_id": "kalisz-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "kalisz-ratusz:REF"
       ],
@@ -19225,11 +19262,11 @@
       "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Preserve original; use new local matte only as technical work version. Restore attic mass and clock shaft against pinned photo, protect finial margin; then inspect true glazing opacity and local apertures. Do not repeat this chroma threshold pass without new source or targeted method.",
-        "active_method": "bounded opaque glazing cores with visual inspection and reversible partition",
+        "next_action": "Preserve original and prior matte. Correct attic mass, clock shaft and finial framing against the pinned photo. The current opaque pane core may protect unchanged facade regions; remap after art correction and independently resolve reflections, side windows, aperture versus glazing and actual emission. Do not repeat chroma/core trials without changed geometry.",
+        "active_method": null,
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "kalisz-ratusz-20261205T2002Z-first-master-v1",
@@ -19240,11 +19277,10 @@
         "transfer_pending": true,
         "latest_technical_proof": "QA-20261206-Kalisz-Gorzow.zip",
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-06/kalisz-gorzow-local-despill.json",
-          "decision": "PARTIAL_LOCAL_RESIDUAL_DESPILL",
+          "report": "docs/wallpapers/audit/2026-12-06/elblag-kalisz-window-inserts.json",
+          "decision": "PASS_PARTIAL_REVERSIBLE_OPAQUE_WINDOW_INSERT_CORE_ONLY",
           "source_sha256": "07af6a629b7bdca73b9253cc3af51b6ea4394d1bf0633c1b2827bf5e659d43ed",
-          "changed_pixels": 2935,
-          "selected_sha256": "e1fa6992328da5ea08165bfd8663aa547484a4056fe0cecddf878760d83cfc53"
+          "confirmed_core_pixels": 5458
         },
         "latest_local_despill": {
           "scene_id": "kalisz-ratusz",
@@ -19288,9 +19324,60 @@
           "light_dark_outside_gate_changes": 0,
           "replay": "Both independent selected PNG outputs byte-identical to compact replay output",
           "production_ready": false
+        },
+        "latest_window_insert_core": {
+          "scene_id": "kalisz-ratusz",
+          "candidate_id": "kalisz-ratusz-20261205T2002Z-first-master-v1",
+          "handoff_id": "kalisz-ratusz-20261205T2002Z-first-master",
+          "source_sha256": "07af6a629b7bdca73b9253cc3af51b6ea4394d1bf0633c1b2827bf5e659d43ed",
+          "prior_matte_sha256": "e1fa6992328da5ea08165bfd8663aa547484a4056fe0cecddf878760d83cfc53",
+          "mask": {
+            "path": "assets/wallpapers/fixtures/elblag-kalisz-window-inserts-20261206/kalisz-window-insert-core.png",
+            "bytes": 3084,
+            "sha256": "b6f2339f033f38085ebc6953e127d5b68b76bfd4f51cde6ec0d094f0765d9c60",
+            "git_blob": "c6a402a374a44007184d7224d589265c2e9c6c00",
+            "pixels": 5458
+          },
+          "strict": {
+            "pixels": 1976,
+            "bytes": 2501,
+            "sha256": "7b3f2291428d34184974bf609fde57346a00f7dbd6b780a6532f6aba3f933b70"
+          },
+          "isolated": {
+            "bytes": 23050,
+            "sha256": "8b59d8e0187f3458cd10dbad1fdcf4abf9c80a9b1b3a03a424dd0567885c065d"
+          },
+          "rest": {
+            "bytes": 1551909,
+            "sha256": "645c6102fbfedfb4024a6bde9b2d08eb8f385dc13a2bc753bf6accd3345f3e16"
+          },
+          "source_reference": "https://commons.wikimedia.org/wiki/File:Kalisz_ratusz_2024.jpg",
+          "visual": "Three tall central window axes and semicircular transoms examined in native crop. Broad variant separates blue-gray pane interiors from brown wood and pale stone; lower dark reflected shapes remain largely unassigned, a few isolated colored pixels remain. Strict variant erodes too much pane area. No upper tower aperture or side window claimed. Not a complete glazing/emission mask.",
+          "next": "Preserve original and prior matte. Correct attic mass, clock shaft and finial framing against the pinned photo. The current opaque pane core may protect unchanged facade regions; remap after art correction and independently resolve reflections, side windows, aperture versus glazing and actual emission. Do not repeat chroma/core trials without changed geometry.",
+          "task_id": "kalisz-ratusz:BASE",
+          "canvas": [
+            1672,
+            941
+          ],
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PASS_PARTIAL_REVERSIBLE_OPAQUE_WINDOW_INSERT_CORE_ONLY",
+          "selected": "broad",
+          "source_reference_reobserved": false,
+          "production_ready": false,
+          "report": "docs/wallpapers/audit/2026-12-06/elblag-kalisz-window-inserts.json",
+          "script": "scripts/wallpapers/replay_elblag_kalisz_window_inserts.py",
+          "metrics": {
+            "selected_all_alpha_255": true,
+            "layer_overlap_pixels": 0,
+            "recomposed_rgba_differences": 0,
+            "light_dark_recomposed_pixel_differences": 0,
+            "overlay_outside_mask_changes": 0,
+            "repeated_png_byte_equality": true
+          },
+          "local_proof": "QA-20261206-Elblag-Kalisz-window-inserts.zip"
         }
       },
-      "updated_at": "2026-12-06T01:06:56Z",
+      "updated_at": "2026-12-06T05:04:13Z",
       "latest_candidate": "kalisz-ratusz-20261205T2002Z-first-master-v1",
       "latest_report": "docs/wallpapers/audit/2026-12-06/kalisz-gorzow-existing-matte.json",
       "latest_review": "ACCEPT_FOR_REPAIR"
@@ -36601,5 +36688,15 @@
       "Native DNS unavailable; only small mask is published through connector; full layers local diagnostic ZIP. No production audit or actual shared sky composition.",
       "Exact pinned photo preview unavailable; prior art decision unchanged. No change to runtime or agent."
     ]
+  },
+  "last_elblag_kalisz_window_inserts": {
+    "report": "docs/wallpapers/audit/2026-12-06/elblag-kalisz-window-inserts.json",
+    "decision": "PASS_PARTIAL_REVERSIBLE_OPAQUE_WINDOW_INSERT_CORE_ONLY",
+    "scenes": [
+      "elblag-brama-targowa",
+      "kalisz-ratusz"
+    ],
+    "new_done": 0,
+    "production_ready": false
   }
 }
