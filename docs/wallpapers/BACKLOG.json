@@ -116,13 +116,28 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261206T0300Z-local-despill",
+    "started_at": "2026-12-06T03:00:06Z",
+    "lease_expires_at": "2026-12-06T03:55:00Z",
+    "source_head": "82c046f82eabaeda6ebf42b30622d3a5e46393d4",
+    "task_ids": [
+      "kalisz-ratusz:BASE",
+      "gorzow-katedra:BASE"
+    ],
+    "mode": "existing registered matte: bounded residual chroma repair",
+    "previous_statuses": {
+      "kalisz-ratusz:BASE": "REWORK",
+      "gorzow-katedra:BASE": "REWORK"
+    }
+  },
   "updated_on": "2026-12-06",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 44,
+    "REWORK": 42,
     "TODO": 503,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -19174,7 +19189,7 @@
       "id": "kalisz-ratusz:BASE",
       "scene_id": "kalisz-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "kalisz-ratusz:REF"
       ],
@@ -19210,11 +19225,11 @@
       "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Retain original as best art source. Restore attic mass and clock shaft against pinned reference, protect finial margin; then replay matte and individually inspect glazing, apertures and tree ownership.",
-        "active_method": "Preliminary local soft matte (two trials; second selected)",
+        "active_method": "Bounded local residual chroma correction (glass and vegetation), preserving alpha and native geometry",
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "kalisz-ratusz-20261205T2002Z-first-master-v1",
@@ -19559,7 +19574,7 @@
       "id": "gorzow-katedra:BASE",
       "scene_id": "gorzow-katedra",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "gorzow-katedra:REF"
       ],
@@ -19595,11 +19610,11 @@
       "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Retain original as best art source. Correct clock block, dome, blind arches and wider framing against pinned reference; then replay matte with local wire and twig continuity/lantern aperture inspection.",
-        "active_method": "Preliminary local soft matte (two trials; second selected)",
+        "active_method": "Bounded local residual chroma correction (glass and vegetation), preserving alpha and native geometry",
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "gorzow-katedra-20261205T2200Z-first-master-v1",
