@@ -116,26 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261206T2205Z-legnica-matte",
-    "started_at": "2026-12-06T22:05:00Z",
-    "lease_expires_at": "2026-12-06T22:55:00Z",
-    "source_head": "edce1d20d06d25b88fc5b3ff9bbba498bc0b7060",
-    "task_ids": [
-      "legnica-kramy-sledziowe:BASE"
-    ],
-    "mode": "bounded preliminary Legnica sky silhouette and protected arcade ownership pilot",
-    "previous_statuses": {
-      "legnica-kramy-sledziowe:BASE": "REWORK"
-    }
-  },
+  "active_run": null,
   "updated_on": "2026-12-06",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 46,
-    "TODO": 500,
+    "REWORK": 47,
     "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "TODO": 500
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -21861,7 +21848,7 @@
       "id": "legnica-kramy-sledziowe:BASE",
       "scene_id": "legnica-kramy-sledziowe",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "legnica-kramy-sledziowe:REF"
       ],
@@ -21878,28 +21865,24 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-06T20:02:08Z: Actual native RGB master, exact Krzychu6 public-domain night photo (800x574) and PTTK daylight facade viewed. All eight houses and arcades, two adjacent sgraffito facades, curved/triangular gables, market cobblestones and double lantern recognizable. Neutral unlit scene, no vegetation or water, flat chroma. Repairable: overly monumental stone surrounds, broader and deeper arcade vaults, invented lower sgraffito borders, circular attic windows instead of rectangular or semicircular openings, overly ornate gables and finials, rear theater mass/proportions and lamp placement, tight left/top crop and little foreground. No fatal identity defect. Minor colors, paving and individual window divisions tolerable before freeze. No N_A granted. Retain exact original. Locally simplify arcade surrounds and lower sgraffito, correct attic openings, gable silhouettes and rear theater; test coherent wider crop with safe top margin and more market foreground before camera freeze. Then separate sky, continuous architecture, paved ground and foreground lamp; retain opaque arcade interiors unless real apertures are evidenced; register window/light masks. Verify actual shared sky/depth composites, optimize, audit and full remote byte readback. docs/wallpapers/audit/2026-12-06/legnica-first-master-recovery.json",
-        "2026-12-06: PR #30, exact candidate master on main 9dfd471d64f14f1c178222a2daaeae1996484fd6; full SHA-256 readback PASS. Handoff REVIEWED. Continue existing local art repair plan, no production acceptance."
+        "2026-12-06: PR #30, exact candidate master on main 9dfd471d64f14f1c178222a2daaeae1996484fd6; full SHA-256 readback PASS. Handoff REVIEWED. Continue existing local art repair plan, no production acceptance.",
+        "2026-12-06: Actual full source and original reference inspected. V2 less pink, thin green contour and small pink residue; no architecture edits or camera freeze. docs/wallpapers/audit/2026-12-06/legnica-sky-matte.json"
       ],
       "queue_order": 384,
-      "updated_at": "2026-12-06T20:02:08Z",
-      "attempts": 1,
-      "lease": {
-        "run_id": "wallpapers-20261206T2205Z-legnica-matte",
-        "started_at": "2026-12-06T22:05:00Z",
-        "expires_at": "2026-12-06T22:55:00Z",
-        "source_head": "edce1d20d06d25b88fc5b3ff9bbba498bc0b7060"
-      },
+      "updated_at": "2026-12-06T22:05:00Z",
+      "attempts": 2,
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "native source-pinned sky matte; preserve opaque arcade interiors; compare edges on actual composites",
+        "active_method": null,
         "progress_evidence_required": true,
-        "next_action": "Retain exact original. Locally simplify arcade surrounds and lower sgraffito, correct attic openings, gable silhouettes and rear theater; test coherent wider crop with safe top margin and more market foreground before camera freeze. Then separate sky, continuous architecture, paved ground and foreground lamp; retain opaque arcade interiors unless real apertures are evidenced; register window/light masks. Verify actual shared sky/depth composites, optimize, audit and full remote byte readback.",
+        "next_action": "Preserve exact original and V2 preliminary matte fixture (only valid at original geometry). Do not repeat chroma passes without new evidence. Next use bounded artistic correction/registered donor for massive arcade surrounds, lower sgraffito, attic openings, gable silhouettes and rear theater; coherent wider framing before camera freeze. Then remap changed geometry, fix green/pink residual edges and separate architecture, ground and lamp, keep arcade interiors opaque. Full shared sky/depth/weather composites, native audit, optimization and exact remote readback before BASE DONE.",
         "best_master": "legnica-kramy-sledziowe-20261206T1900Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "progress_evidence": "Original native master preserved on main with full SHA-256 readback; docs/wallpapers/audit/2026-12-06/three-new-main-intake-readback.json. Art gate unchanged; not BASE DONE.",
+        "progress_evidence": "docs/wallpapers/audit/2026-12-06/legnica-sky-matte.json; V2 198 vs 2155 visible magenta-excess pixels, 570152 protected lower pixels unchanged; 7/7 exact replay. Preliminary only.",
         "main_candidate_readback": {
           "ref": "9dfd471d64f14f1c178222a2daaeae1996484fd6",
           "path": "assets/wallpapers/candidates/legnica-kramy-sledziowe-local-intake-4ec8f3a43abff59e/master.png",
@@ -21908,7 +21891,8 @@
           "report": "docs/wallpapers/audit/2026-12-06/three-new-main-intake-readback.json",
           "full_readback": true,
           "production_ready": false
-        }
+        },
+        "last_technical_fixture": "docs/wallpapers/audit/2026-12-06/legnica-sky-matte.json"
       }
     },
     {
@@ -31115,7 +31099,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Three pending exact originals reconciled and preserved on main, no new DONE.",
+  "last_run_note": "Legnica preliminary native matte, actual before/after composites, no production status change; lease released.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -38170,5 +38154,11 @@
       "No new geometry, alpha or art repair, no final production audit; retain existing repair plans and previous visual gate.",
       "No runtime, agent, workflow, secret or automation changes."
     ]
+  },
+  "last_legnica_sky_matte": {
+    "report": "docs/wallpapers/audit/2026-12-06/legnica-sky-matte.json",
+    "run_id": "wallpapers-20261206T2205Z-legnica-matte",
+    "decision": "ACCEPT_FOR_REPAIR; V2_PRELIMINARY_MATTE_PREFERRED",
+    "new_done": 0
   }
 }

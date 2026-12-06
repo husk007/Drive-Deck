@@ -1,5 +1,10 @@
 
 
+## 2026-12-06 — Legnica: wstępna segmentacja nieba
+
+Z dokładnego oryginału RGB (SHA-256 `4ec8f3a43abff59eb5263ec584af1d0a7c57bc82ec6a9df9d53416688340da9e`) wykonano dwa warianty matte; V2 preferowany roboczo: 2155 → 198 pikseli z widoczną przewagą magenty >40, 1039 → 21 >80, 9019 częściowo przezroczystych; 570152 pikseli dolnej strefy arkad bez zmian, 7/7 PNG zgodnych po powtórzeniu. Obejrzano kompozyty i referencję; pozostały cienkie zielonkawe obwódki i lokalna magenta oraz wady architektury. Oryginał pozostaje najlepszym trwałym masterem, V2 tylko fixture na niezmienionej geometrii. REWORK/QUEUED, lease zwolniony; 62 DONE / 47 REWORK / 1 REVIEW / 500 TODO; BASE i pełne QA 0/49; HANDOFF 0/4, bez nowych generacji. DNS nadal niedostępny, ZIP diagnostyczny lokalny; bez zmian agenta i runtime. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/legnica-sky-matte.json).
+
+
 ## 2026-12-06 — trzy importy: Zielona Góra, Płock, Legnica
 
 PR #28–30: trzy oryginalne mastery RGB zachowane na main (9dfd471d64f14f1c178222a2daaeae1996484fd6), pełny SHA-256 12/12 plików po publikacji, zgodność z lokalnymi ZIP i receipt, REF/camera bez zmian. ACCEPT_FOR_REPAIR utrzymane; nie zamrożono kadrów. HANDOFF REVIEWED, 0/4 aktywnych; 62 DONE / 47 REWORK / 1 REVIEW / 500 TODO. BASE 0/49, QA 0/49; bez nowej generacji lub naprawy pikseli. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/three-new-main-intake-readback.json).

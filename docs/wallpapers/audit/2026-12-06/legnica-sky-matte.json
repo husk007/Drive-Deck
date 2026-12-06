@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261206T2205Z-legnica-matte",
+  "source_head": "edce1d20d06d25b88fc5b3ff9bbba498bc0b7060",
+  "lease_commit": "d9612c02090c36cb40960259c7933cf113d810b5",
+  "task_id": "legnica-kramy-sledziowe:BASE",
+  "candidate_id": "legnica-kramy-sledziowe-20261206T1900Z-first-master-v1",
+  "decision": "ACCEPT_FOR_REPAIR; V2_PRELIMINARY_MATTE_PREFERRED",
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master_unchanged": true,
+    "lease_released": true
+  },
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:%C5%9Aledzi%C3%B3wki_legnica.jpg",
+    "author": "Krzychu6",
+    "license": "PD-self",
+    "observed": "2026-12-06; full 800x574 night image and independent daylight facade photographs inspected; no reference pixels copied"
+  },
+  "source": {
+    "path": "assets/wallpapers/candidates/legnica-kramy-sledziowe-local-intake-4ec8f3a43abff59e/master.png",
+    "main_commit": "9dfd471d64f14f1c178222a2daaeae1996484fd6",
+    "sha256": "4ec8f3a43abff59eb5263ec584af1d0a7c57bc82ec6a9df9d53416688340da9e",
+    "bytes": 2777571,
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "local_hash_match": true
+  },
+  "measurements": {
+    "strong_sky_components": [
+      {
+        "pixels": 311172,
+        "bbox": [
+          0,
+          0,
+          1672,
+          480
+        ]
+      },
+      {
+        "pixels": 288,
+        "bbox": [
+          742,
+          187,
+          769,
+          211
+        ]
+      }
+    ],
+    "edge_domain_pixels": 10364,
+    "protected_arcade_lower_pixels": 570152,
+    "protected_changed": 0,
+    "opaque_rgb_changed": 0,
+    "outside_sky_domain_alpha_changed": 0,
+    "v1": {
+      "transparent": 313236,
+      "partial": 0,
+      "opaque": 1260116,
+      "visible_magenta_excess_gt40": 2155,
+      "visible_magenta_excess_gt80": 1039,
+      "weighted_magenta_excess_gt40": 86751
+    },
+    "v2": {
+      "transparent": 307433,
+      "partial": 9019,
+      "opaque": 1256900,
+      "visible_magenta_excess_gt40": 198,
+      "visible_magenta_excess_gt80": 21,
+      "weighted_magenta_excess_gt40": 915.964705882353
+    },
+    "replay_exact_pngs": 7
+  },
+  "files": {
+    "sky_inverse_alpha.png": {
+      "bytes": 18509,
+      "sha256": "397baeeca2f21f85fbd2a271ba387d587ab85998f3bedf410468b3860be18ee0"
+    },
+    "v1_binary.png": {
+      "bytes": 2629589,
+      "sha256": "9ad2e1cff2ed4c7f9fa31f707d3ea88570a2b4251304eafd6242500df68dfa92"
+    },
+    "v1_binary_dark.png": {
+      "bytes": 2336094,
+      "sha256": "c2f1567c0acff113b602928f5e73a79b4573d8e0377d3f25e495db2c57966db6"
+    },
+    "v1_binary_light.png": {
+      "bytes": 2335194,
+      "sha256": "c4cf135ca6403ae5391ffa3f6cd72737a43bc751b7021fe3495080de3b9f8189"
+    },
+    "v2_soft.png": {
+      "bytes": 2655339,
+      "sha256": "bcf23d0f8d1f6aede804859b59bc05a39570dffd9d933994d74d2f3d4fb5f511"
+    },
+    "v2_soft_dark.png": {
+      "bytes": 2341183,
+      "sha256": "b2f84c17fc00cf002a2ddc3dd67a253095be3d5c3e961ac70c5ef5d8b44cf65d"
+    },
+    "v2_soft_light.png": {
+      "bytes": 2344038,
+      "sha256": "7c17140ea01e7190d6a975c192cee647243846d413e9deb1609ae6194c14dc71"
+    }
+  },
+  "diagnostic_archive": {
+    "filename": "QA-20261206-Legnica-sky-matte.zip",
+    "bytes": 14655978,
+    "sha256": "82e86a99c5308207cd249f08ceacd00cb28918f73554fed0c08154d879d138c3",
+    "zip_crc_and_exact_members": true,
+    "script_sha256": "adb2fcc7001938595dab008012060b3f5b648f0f65abfd13697f029c3f1b827d",
+    "local_measurements_sha256": "f39c6f7a1e1192bf89cbdb1e78892625c25fdcc48529d2624ea8cb2f5f47b406",
+    "runtime": false,
+    "handoff": false
+  },
+  "method": "Source native RGB. s=min(R,B)-G, strong s>=200; V1 binary s>=125; V2 strong eroded 2 pixels as definite sky, definite foreground s<=10 and distance from strong >=1, edge domain ds<=5 and df<=5 excluding definite foreground and eroded sky. Nearest interior sky and nearest definite foreground sampled by scipy ndimage distance transform. Project input color onto local background-to-foreground vector, clip alpha [0,1], quantize round(255*a). Unmix RGB on partial alpha only, clear fully transparent RGB, leave all opaque RGB unchanged. Compare actual composites over (176,205,228) and (15,25,48). Full replay script included in diagnostic ZIP.",
+  "visual": "Observed actual full V1 dark / V2 light and dark. V1 obvious pink silhouette fringe; V2 smoother and far less pink, but thin green/turquoise contours and small pink residue on finial and chimney. Eight arcades remain opaque, not sky apertures. Reference reveals correct identity but overmassive arcade surrounds, ornate wrong gables, circular attic windows, invented lower sgraffito and theater mass. No architecture edits or camera freeze.",
+  "limitations": [
+    "Hiellego registered new donor not available in local inputs; bounded Legnica technical pilot selected instead.",
+    "Native DNS api.github.com/raw.githubusercontent.com still failed; full generated PNGs remain local; no final production audit or optimization via repo tool.",
+    "Flat test backgrounds are diagnostic, not actual shared sky/depth/weather PREVIEW.",
+    "No new generation, full layer separation, BASE DONE or final QA. No agent/runtime/workflow/schedule changes."
+  ],
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "active_handoffs": 0,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 47,
+    "REVIEW": 1,
+    "TODO": 500
+  }
+}
