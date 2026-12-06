@@ -116,26 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261206T0158Z-material-ownership",
-    "started_at": "2026-12-06T01:58:00Z",
-    "heartbeat_at": "2026-12-06T01:58:00Z",
-    "expires_at": "2026-12-06T02:50:00Z",
-    "previous_status": "REWORK",
-    "source_commit": "e48c19547bd830486c87325d4bd28c9625044ab2",
-    "task_ids": [
-      "sopot-molo:BASE",
-      "elblag-brama-targowa:BASE"
-    ],
-    "mode": "existing_original_material_ownership_pilot"
-  },
+  "active_run": null,
   "updated_on": "2026-12-06",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 42,
+    "REWORK": 44,
     "TODO": 503,
-    "REVIEW": 1,
-    "IN_PROGRESS": 2
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18109,7 +18096,7 @@
       "id": "sopot-molo:BASE",
       "scene_id": "sopot-molo",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "sopot-molo:REF"
       ],
@@ -18135,14 +18122,14 @@
         "new_done": 0,
         "new_handoffs": 0
       },
-      "updated_at": "2026-12-05T16:56:43Z",
+      "updated_at": "2026-12-06T02:01:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Keep accepted RGB original and preliminary local matte proof; First restore left church upper silhouette and short green tower, correct pavilion and hotel massing and right stair direction/globe lamp with localized edits using pinned reference; preserve lighthouse, beach and sea contact. Then remove/segment vegetation and chroma with soft matte and despill, separate water/ground and pier ownership, verify root/shore/rail contact and registered composites. Camera not frozen. Do not mark BASE DONE until full audit and remote readback. Before repeating matte, use targeted branch/sky pocket ownership and preserve true solid architecture; reproduce the pilot only from the same exact original. No new intake for modified PNG.",
-        "active_method": "Candidate-specific conservative ownership pilot: Sopot visible open-water core, Elblag opaque gate ironwork core and uncertain aperture domain; preserve all source pixels, exact reconstruction, no camera freeze.",
+        "next_action": "Keep original and prior matte. New core may be reused only at this exact geometry; correct church/pavilion/shore stairs as already planned, then remap shoreline, foam and water around supports; actual shared-sky and depth composition before production.",
+        "active_method": null,
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "sopot-molo-20261205T1557Z-first-master-v1",
@@ -18188,23 +18175,115 @@
           "original_master_preserved": true
         },
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-existing-matte.json",
-          "decision": "PARTIAL_PRELIMINARY_SOFT_MATTE_ONLY",
+          "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-material-ownership.json",
+          "decision": "PASS_REVERSIBLE_CANDIDATE_MATERIAL_CORE_ONLY",
           "source_sha256": "cee3d1249fe53fdd80acd92b0e85082ef0387ffca83e053ea7c6593f842d70d0",
-          "partial_alpha_pixels": 24551
+          "confirmed_core_pixels": 300594
+        },
+        "latest_material_ownership": {
+          "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-material-ownership.json",
+          "scene_id": "sopot-molo",
+          "task_id": "sopot-molo:BASE",
+          "candidate_id": "sopot-molo-20261205T1557Z-first-master-v1",
+          "source_sha256": "cee3d1249fe53fdd80acd92b0e85082ef0387ffca83e053ea7c6593f842d70d0",
+          "prior_matte_sha256": "1299251ba62564f6a7660c76f2f2c726ceac9cc89c6352a2da097da229c121ae",
+          "mask": {
+            "path": "assets/wallpapers/fixtures/sopot-elblag-material-ownership-20261206/sopot-water-core.png",
+            "bytes": 2065,
+            "sha256": "eb152ad4ea50122415c2531c123805966163ed7b29088c2e3417d9ff45e199f1",
+            "git_blob": "55617bf7b17b4616d66df79861223d0d5dc5c4e1",
+            "pixels": 300594
+          },
+          "role": "visible open water core only",
+          "method": {
+            "polygon": [
+              [
+                0,
+                699
+              ],
+              [
+                260,
+                703
+              ],
+              [
+                550,
+                711
+              ],
+              [
+                830,
+                716
+              ],
+              [
+                1090,
+                722
+              ],
+              [
+                1219,
+                725
+              ],
+              [
+                1219,
+                803
+              ],
+              [
+                1300,
+                803
+              ],
+              [
+                1355,
+                818
+              ],
+              [
+                1381,
+                866
+              ],
+              [
+                1390,
+                940
+              ],
+              [
+                0,
+                940
+              ]
+            ],
+            "guard": "No foam, beach, timber or contact shadow region; conservative boundary intentionally leaves uncertain water unassigned."
+          },
+          "isolated_core": {
+            "bytes": 509830,
+            "sha256": "e7a694926b6f2842293df7224e73c025ec858bf0dcfa947438b9feb6c32be7e5"
+          },
+          "rest": {
+            "bytes": 1371318,
+            "sha256": "3060a7cf87de05dadfdeac761cef9e6bdc07f620370b87e57c7b5b0eb1bfd900"
+          },
+          "detail": {
+            "sha256": "c02ec3630442ecc83004474d24b4c22409f52e52937092096d8d6e6d6bd166b1",
+            "bytes": 1735580
+          },
+          "visual": "Full original and enlarged before/after ownership overlay inspected: teal water area stays below surf and to left of timber piles, excludes sand, foam and support contact. No recoloring of master. Remaining water between supports and shallow shoreline not assigned, no weather/reflection layer yet.",
+          "next": "Keep original and prior matte. New core may be reused only at this exact geometry; correct church/pavilion/shore stairs as already planned, then remap shoreline, foam and water around supports; actual shared-sky and depth composition before production.",
+          "canvas": [
+            1672,
+            941
+          ],
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PASS_REVERSIBLE_CANDIDATE_MATERIAL_CORE_ONLY",
+          "production_ready": false,
+          "metrics": {
+            "mask_nonopaque_pixels": 0,
+            "role_rest_overlap_pixels": 0,
+            "reconstructed_visible_rgba_differences": 0,
+            "light_composite_differences": 0,
+            "dark_composite_differences": 0,
+            "outside_mask_overlay_changes": 0,
+            "mask_repeatability": "2/2 identical arrays"
+          }
         }
       },
       "latest_candidate": "sopot-molo-20261205T1557Z-first-master-v1",
       "latest_report": "docs/wallpapers/audit/2026-12-05/sopot-first-master-recovery.json",
       "latest_review": "Compared the actual recovered RGB original with the exact CC0 Sopot_pier_2.jpg 960x660 view. Recognizable central green-roofed lighthouse, beach, Baltic water, right-hand white stair railings and dark timber supports. Neutral unlit architecture, complete tower and useful sky margin. Left church incorrectly has a tall Gothic needle instead of the real red gabled upper block and short green tower; spa pavilion roof/window massing and Dom Zdrojowy silhouette are over-ornate and too large; stairs run diagonally left rather than the reference's near-right descending configuration; globe lamp absent. These are local repair targets, not a reason to discard the recognizable shore composition. No painted weather; slight nonuniform magenta sky and baked bare branches/shrubs/foam require separation; no final alpha. Color and minor window differences tolerable.",
-      "lease": {
-        "run_id": "wallpapers-20261206T0158Z-material-ownership",
-        "started_at": "2026-12-06T01:58:00Z",
-        "heartbeat_at": "2026-12-06T01:58:00Z",
-        "expires_at": "2026-12-06T02:50:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "e48c19547bd830486c87325d4bd28c9625044ab2"
-      }
+      "lease": null
     },
     {
       "id": "sopot-molo:DEPTH",
@@ -18533,7 +18612,7 @@
       "id": "elblag-brama-targowa:BASE",
       "scene_id": "elblag-brama-targowa",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "elblag-brama-targowa:REF"
       ],
@@ -18567,11 +18646,11 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Keep accepted RGB original and preliminary local matte proof; First reframe with a common reversible transform plus authored side/ground/sky extension to provide protected margin and bring tower closer to 65–75% height, retaining the entire gate. Locally correct tower slenderness, recess/passage proportions and right streetscape, preserve characteristic clock and openings. Compare before/after with pinned axial photograph, then separate actual sky and distant branches with soft alpha/despill, keep barred passage/brick ownership and lamp/rail silhouettes, register dry terrain and architecture. Do not mark BASE DONE until full audit, registered composites and remote readback. Before repeating matte, use targeted branch/sky pocket ownership and preserve true solid architecture; reproduce the pilot only from the same exact original. No new intake for modified PNG.",
-        "active_method": "Candidate-specific conservative ownership pilot: Sopot visible open-water core, Elblag opaque gate ironwork core and uncertain aperture domain; preserve all source pixels, exact reconstruction, no camera freeze.",
+        "next_action": "Keep original and prior matte; use grille core as a guard for later passage/background reconstruction only at this exact geometry. Correct tower framing, passage and right streetscape first, verify actual sky pockets separately from visible background building and foliage. No camera freeze or BASE DONE.",
+        "active_method": null,
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
@@ -18617,24 +18696,156 @@
           "original_master_preserved": true
         },
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-existing-matte.json",
-          "decision": "PARTIAL_PRELIMINARY_SOFT_MATTE_ONLY",
+          "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-material-ownership.json",
+          "decision": "PASS_REVERSIBLE_CANDIDATE_MATERIAL_CORE_ONLY",
           "source_sha256": "ab62f9357b0e50f385df6fd6934673e3ab08730579c079196f0421c5edca8908",
-          "partial_alpha_pixels": 19404
+          "confirmed_core_pixels": 1825
+        },
+        "latest_material_ownership": {
+          "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-material-ownership.json",
+          "scene_id": "elblag-brama-targowa",
+          "task_id": "elblag-brama-targowa:BASE",
+          "candidate_id": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
+          "source_sha256": "ab62f9357b0e50f385df6fd6934673e3ab08730579c079196f0421c5edca8908",
+          "prior_matte_sha256": "1a4f9111c1fc9c7ac7f820e56452219aff329c97384cfd22d3d9e268f786f974",
+          "mask": {
+            "path": "assets/wallpapers/fixtures/sopot-elblag-material-ownership-20261206/elblag-grille-core.png",
+            "bytes": 2118,
+            "sha256": "dd11bc035a4fc502be02221072ebec14f9241b65a02fe7d826f3ddad94d06186",
+            "git_blob": "d3080bb3f135c4fda0543a13ceeb30e259c89259",
+            "pixels": 1825
+          },
+          "role": "solid grille bar cores only",
+          "method": {
+            "crop": [
+              765,
+              680,
+              915,
+              847
+            ],
+            "magnification": 4,
+            "vertical_bars_x_y_top": [
+              [
+                166,
+                315
+              ],
+              [
+                196,
+                280
+              ],
+              [
+                230,
+                249
+              ],
+              [
+                260,
+                218
+              ],
+              [
+                295,
+                200
+              ],
+              [
+                326,
+                191
+              ],
+              [
+                357,
+                214
+              ],
+              [
+                386,
+                242
+              ],
+              [
+                415,
+                278
+              ],
+              [
+                444,
+                334
+              ]
+            ],
+            "vertical_halfwidth": 2,
+            "top_inset": 8,
+            "bottom": 607,
+            "horizontal_y_xl_xr": [
+              [
+                218,
+                270,
+                352
+              ],
+              [
+                253,
+                239,
+                390
+              ],
+              [
+                289,
+                199,
+                421
+              ],
+              [
+                319,
+                180,
+                445
+              ],
+              [
+                373,
+                154,
+                457
+              ],
+              [
+                385,
+                154,
+                457
+              ],
+              [
+                546,
+                151,
+                459
+              ]
+            ],
+            "horizontal_halfwidth": 2,
+            "guard": "Draw native coordinates by x=765+x/4,y=680+y/4. Keep luminance (3R+6G+B)//10 <66. Only interior of observed solid dark rails; no erase of openings or masonry."
+          },
+          "isolated_core": {
+            "bytes": 13548,
+            "sha256": "cf0c79e6bcabe47eb0222e8d13d16a62ea24d901a26a435e3045b2a5cc8186f9"
+          },
+          "rest": {
+            "bytes": 2524541,
+            "sha256": "e075a3f4e2be00e8c004b0cda6105dd1a218b9396c49e7f1825429b65ef909a9"
+          },
+          "detail": {
+            "sha256": "7ce84a41d5e60edefedfbb1b385c2ac402f4485e3633b4ae47dd3493020491d8",
+            "bytes": 166520
+          },
+          "visual": "Full light/dark composition and magnified passage inspected. Dark grille cores selected without painting sky through the recess or changing masonry; inner bars and rails only, outer bars/endpoints remain unassigned. Pale blue upper cells and actual scene beyond bars remain opaque until verified ownership. Prior magenta/gray vegetation halo and tower framing defects remain.",
+          "next": "Keep original and prior matte; use grille core as a guard for later passage/background reconstruction only at this exact geometry. Correct tower framing, passage and right streetscape first, verify actual sky pockets separately from visible background building and foliage. No camera freeze or BASE DONE.",
+          "canvas": [
+            1672,
+            941
+          ],
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PASS_REVERSIBLE_CANDIDATE_MATERIAL_CORE_ONLY",
+          "production_ready": false,
+          "metrics": {
+            "mask_nonopaque_pixels": 0,
+            "role_rest_overlap_pixels": 0,
+            "reconstructed_visible_rgba_differences": 0,
+            "light_composite_differences": 0,
+            "dark_composite_differences": 0,
+            "outside_mask_overlay_changes": 0,
+            "mask_repeatability": "2/2 identical arrays"
+          }
         }
       },
-      "updated_at": "2026-12-05T19:04:02Z",
+      "updated_at": "2026-12-06T02:01:00Z",
       "latest_candidate": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
       "latest_report": "docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json",
       "latest_review": "Observed actual original and matching Wikimedia axial photograph by Sławomir Milejski (thumbnail of exact source). Gate identifiable: brick rectangular tower, orange hipped roof with finial/dormer, clock, paired upper openings, tall recessed pointed arch with oculus and three pairs of openings, real barred passage and coherent paved street. No wrong landmark or irreparable topology identified. Tower fills about 88% of image height rather than planned 65–75%; too broad relative to height, finial margin only about 10 pixels, arch too wide and passage too large relative to facade. Foreground twin lamp is too close/left, right long brick building overly prominent, some facade gables differ and foreground steps/rails simplified. These are repairable framing and architecture defects, not pixel-exact rejection; minor masonry color/window positions tolerable. Unlit architecture, dry ground, no weather/water. Magenta and baked distant branches need segmentation and edge despill; preserve actual grille bars and masonry recess separately from true sky. Camera not frozen.",
-      "lease": {
-        "run_id": "wallpapers-20261206T0158Z-material-ownership",
-        "started_at": "2026-12-06T01:58:00Z",
-        "heartbeat_at": "2026-12-06T01:58:00Z",
-        "expires_at": "2026-12-06T02:50:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "e48c19547bd830486c87325d4bd28c9625044ab2"
-      }
+      "lease": null
     },
     {
       "id": "elblag-brama-targowa:DEPTH",
@@ -35209,5 +35420,286 @@
       "Neutral solid light/dark composite only, not shared sky assets or final PREVIEW; residual spill and fine geometry remain. No production audit_assets.py or optimize_png_idat.py; no BASE DONE.",
       "No new Hiellego donor available in mounted files. No new generation while handoff capacity full."
     ]
+  },
+  "last_sopot_elblag_material_ownership": {
+    "run_id": "wallpapers-20261206T0158Z-material-ownership",
+    "source_head": "e48c19547bd830486c87325d4bd28c9625044ab2",
+    "lease_commit": "19178075560519a96e94035e1cb6d74bfe589c4a",
+    "completed_at": "2026-12-06T02:01:00Z",
+    "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-material-ownership.json",
+    "decision": "PARTIAL_REVERSIBLE_MATERIAL_OWNERSHIP_ONLY",
+    "reviews": [
+      {
+        "scene_id": "sopot-molo",
+        "task_id": "sopot-molo:BASE",
+        "candidate_id": "sopot-molo-20261205T1557Z-first-master-v1",
+        "source_sha256": "cee3d1249fe53fdd80acd92b0e85082ef0387ffca83e053ea7c6593f842d70d0",
+        "prior_matte_sha256": "1299251ba62564f6a7660c76f2f2c726ceac9cc89c6352a2da097da229c121ae",
+        "mask": {
+          "path": "assets/wallpapers/fixtures/sopot-elblag-material-ownership-20261206/sopot-water-core.png",
+          "bytes": 2065,
+          "sha256": "eb152ad4ea50122415c2531c123805966163ed7b29088c2e3417d9ff45e199f1",
+          "git_blob": "55617bf7b17b4616d66df79861223d0d5dc5c4e1",
+          "pixels": 300594
+        },
+        "role": "visible open water core only",
+        "method": {
+          "polygon": [
+            [
+              0,
+              699
+            ],
+            [
+              260,
+              703
+            ],
+            [
+              550,
+              711
+            ],
+            [
+              830,
+              716
+            ],
+            [
+              1090,
+              722
+            ],
+            [
+              1219,
+              725
+            ],
+            [
+              1219,
+              803
+            ],
+            [
+              1300,
+              803
+            ],
+            [
+              1355,
+              818
+            ],
+            [
+              1381,
+              866
+            ],
+            [
+              1390,
+              940
+            ],
+            [
+              0,
+              940
+            ]
+          ],
+          "guard": "No foam, beach, timber or contact shadow region; conservative boundary intentionally leaves uncertain water unassigned."
+        },
+        "isolated_core": {
+          "bytes": 509830,
+          "sha256": "e7a694926b6f2842293df7224e73c025ec858bf0dcfa947438b9feb6c32be7e5"
+        },
+        "rest": {
+          "bytes": 1371318,
+          "sha256": "3060a7cf87de05dadfdeac761cef9e6bdc07f620370b87e57c7b5b0eb1bfd900"
+        },
+        "detail": {
+          "sha256": "c02ec3630442ecc83004474d24b4c22409f52e52937092096d8d6e6d6bd166b1",
+          "bytes": 1735580
+        },
+        "visual": "Full original and enlarged before/after ownership overlay inspected: teal water area stays below surf and to left of timber piles, excludes sand, foam and support contact. No recoloring of master. Remaining water between supports and shallow shoreline not assigned, no weather/reflection layer yet.",
+        "next": "Keep original and prior matte. New core may be reused only at this exact geometry; correct church/pavilion/shore stairs as already planned, then remap shoreline, foam and water around supports; actual shared-sky and depth composition before production.",
+        "canvas": [
+          1672,
+          941
+        ],
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "decision": "PASS_REVERSIBLE_CANDIDATE_MATERIAL_CORE_ONLY",
+        "production_ready": false,
+        "metrics": {
+          "mask_nonopaque_pixels": 0,
+          "role_rest_overlap_pixels": 0,
+          "reconstructed_visible_rgba_differences": 0,
+          "light_composite_differences": 0,
+          "dark_composite_differences": 0,
+          "outside_mask_overlay_changes": 0,
+          "mask_repeatability": "2/2 identical arrays"
+        }
+      },
+      {
+        "scene_id": "elblag-brama-targowa",
+        "task_id": "elblag-brama-targowa:BASE",
+        "candidate_id": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
+        "source_sha256": "ab62f9357b0e50f385df6fd6934673e3ab08730579c079196f0421c5edca8908",
+        "prior_matte_sha256": "1a4f9111c1fc9c7ac7f820e56452219aff329c97384cfd22d3d9e268f786f974",
+        "mask": {
+          "path": "assets/wallpapers/fixtures/sopot-elblag-material-ownership-20261206/elblag-grille-core.png",
+          "bytes": 2118,
+          "sha256": "dd11bc035a4fc502be02221072ebec14f9241b65a02fe7d826f3ddad94d06186",
+          "git_blob": "d3080bb3f135c4fda0543a13ceeb30e259c89259",
+          "pixels": 1825
+        },
+        "role": "solid grille bar cores only",
+        "method": {
+          "crop": [
+            765,
+            680,
+            915,
+            847
+          ],
+          "magnification": 4,
+          "vertical_bars_x_y_top": [
+            [
+              166,
+              315
+            ],
+            [
+              196,
+              280
+            ],
+            [
+              230,
+              249
+            ],
+            [
+              260,
+              218
+            ],
+            [
+              295,
+              200
+            ],
+            [
+              326,
+              191
+            ],
+            [
+              357,
+              214
+            ],
+            [
+              386,
+              242
+            ],
+            [
+              415,
+              278
+            ],
+            [
+              444,
+              334
+            ]
+          ],
+          "vertical_halfwidth": 2,
+          "top_inset": 8,
+          "bottom": 607,
+          "horizontal_y_xl_xr": [
+            [
+              218,
+              270,
+              352
+            ],
+            [
+              253,
+              239,
+              390
+            ],
+            [
+              289,
+              199,
+              421
+            ],
+            [
+              319,
+              180,
+              445
+            ],
+            [
+              373,
+              154,
+              457
+            ],
+            [
+              385,
+              154,
+              457
+            ],
+            [
+              546,
+              151,
+              459
+            ]
+          ],
+          "horizontal_halfwidth": 2,
+          "guard": "Draw native coordinates by x=765+x/4,y=680+y/4. Keep luminance (3R+6G+B)//10 <66. Only interior of observed solid dark rails; no erase of openings or masonry."
+        },
+        "isolated_core": {
+          "bytes": 13548,
+          "sha256": "cf0c79e6bcabe47eb0222e8d13d16a62ea24d901a26a435e3045b2a5cc8186f9"
+        },
+        "rest": {
+          "bytes": 2524541,
+          "sha256": "e075a3f4e2be00e8c004b0cda6105dd1a218b9396c49e7f1825429b65ef909a9"
+        },
+        "detail": {
+          "sha256": "7ce84a41d5e60edefedfbb1b385c2ac402f4485e3633b4ae47dd3493020491d8",
+          "bytes": 166520
+        },
+        "visual": "Full light/dark composition and magnified passage inspected. Dark grille cores selected without painting sky through the recess or changing masonry; inner bars and rails only, outer bars/endpoints remain unassigned. Pale blue upper cells and actual scene beyond bars remain opaque until verified ownership. Prior magenta/gray vegetation halo and tower framing defects remain.",
+        "next": "Keep original and prior matte; use grille core as a guard for later passage/background reconstruction only at this exact geometry. Correct tower framing, passage and right streetscape first, verify actual sky pockets separately from visible background building and foliage. No camera freeze or BASE DONE.",
+        "canvas": [
+          1672,
+          941
+        ],
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "decision": "PASS_REVERSIBLE_CANDIDATE_MATERIAL_CORE_ONLY",
+        "production_ready": false,
+        "metrics": {
+          "mask_nonopaque_pixels": 0,
+          "role_rest_overlap_pixels": 0,
+          "reconstructed_visible_rgba_differences": 0,
+          "light_composite_differences": 0,
+          "dark_composite_differences": 0,
+          "outside_mask_overlay_changes": 0,
+          "mask_repeatability": "2/2 identical arrays"
+        }
+      }
+    ],
+    "source_reference_reobserved": false,
+    "reference_note": "Existing pinned REF files read; Sopot CC0 page metadata confirmed, exact thumbnail unavailable in current web tool. No new photographic/artistic approval; prior review retained. No reference pixels copied.",
+    "source_zip": {
+      "name": "DriveDeck-20261206-four-pending-masters.zip",
+      "four_members_verified": true,
+      "crc_verified": true,
+      "originals_unchanged": true
+    },
+    "diagnostic_zip": {
+      "name": "QA-20261206-Sopot-Elblag-ownership.zip",
+      "bytes": 9493400,
+      "sha256": "5c54e8d7c1191d7c275315866cd4c1c539831e1fd9044896469fe7ce0f9e8836",
+      "script_sha256": "01429fb06666dece45c41fd3fa14ab38c8d076acf44b5b3f5ecc60a7e9106bbb",
+      "local_only": true,
+      "not_for_intake": true
+    },
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 4,
+    "lease_released": true,
+    "limitations": [
+      "No new intake PR since merged #23; four existing WAITING_UPLOAD remain. No access to phone state.",
+      "Native DNS unavailable, full candidate outputs local only. Two small exact mask blobs prepared via connector; final commit and full readback required.",
+      "No new Hiellego lower-facade donor or registered material. No new handoff while capacity full.",
+      "No art repair, no final registered geometry, shared sky or production audit. Solid color backgrounds only. Current source-pinned RGB/alpha split diagnostic, not final material export."
+    ],
+    "runtime": {
+      "index_scene_ids": 33,
+      "sky_entries": 4,
+      "body_entries": 2,
+      "changed": false
+    }
   }
 }
