@@ -1598,3 +1598,8 @@ Z dwóch zweryfikowanych oryginałów RGB 1672×941 wykonano dwa warianty masek 
 ## 2026-12-06 — Elbląg: lokalna korekta proporcji wieży
 
 Wybrano odwracalny V2 jako pomocniczy wzorzec geometrii: szerokość przekroju wieży 290→205 px, widoczny margines 9→73 px, 241 778 zmienionych pikseli, 0 zmian poza domeną, 0 różnic ponownego złożenia i nakładania ról. 10/10 plików powtarzalnych. Oryginał zachowany; V1 odrzucono z powodu wygiętych słupków i eliptycznego zegara. V2 nadal wymaga rekonstrukcji tła, prawej oficyny i krawędzi okapu. ACCEPT_FOR_REPAIR, REWORK, bez nowego DONE. Raport: docs/wallpapers/audit/2026-12-06/elblag-tower-geometry.json. Pełne PNG i skrypt w lokalnym diagnostycznym ZIP, bez importu. Dwa aktywne przekazania bez zmian.
+
+
+## 2026-12-06 — Elbląg: lokalna naprawa roślinności po rejestracji wieży
+
+Wariant V1 z nieprzekształconego własnego mastera zastępuje rozciągnięte gałęzie po lewej stronie bramy. 5094 zmienione piksele, 2806 zmian alfy, 0 poza domeną i 0 w chronionych rolach, 13/13 powtarzalnych plików. Zachowano oryginał. V2 ma wyraźniejszą widmową gałąź; V1 to pomocnicza korekta, nie zatwierdzone nasadzenia. Wciąż wymagany rzeczywisty donor/edycja prawego tylnego budynku i okapu. QA ZIP lokalny, nie do importu. 62 DONE / 46 REWORK / 1 REVIEW / 501 TODO; BASE 0/49, QA 0/49, 2/4 aktywne handoffy. Bez nowej generacji lub DONE. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/elblag-left-vegetation-donor.json).
