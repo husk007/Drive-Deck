@@ -19226,5 +19226,144 @@
     "new_done": 0,
     "new_handoffs": 0,
     "new_generations": 0
+  },
+  "last_elblag_bark_chroma": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261206T0757Z-elblag-bark-reconstruction",
+    "source_head": "67d491822003a06c452632d06c401c68ba35aea3",
+    "lease_commit": "1b9cb042eb108cefb5bfcef1d94f9c6401c1c670",
+    "task_id": "elblag-brama-targowa:BASE",
+    "scene_id": "elblag-brama-targowa",
+    "candidate_id": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
+    "decision": "PARTIAL_LOCAL_BARK_CHROMA_RECONSTRUCTION",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "ab62f9357b0e50f385df6fd6934673e3ab08730579c079196f0421c5edca8908",
+    "prior_matte_sha256": "1a4f9111c1fc9c7ac7f820e56452219aff329c97384cfd22d3d9e268f786f974",
+    "canvas": [
+      1672,
+      941
+    ],
+    "method": "Same-master opaque bark sample (240 pixels); luminance-preserving local chroma projection only where B-G>5, bounded polygons excluding lamp and architecture. Two trials, 0.65 and 1.0; selected latter on actual light/dark crops. No alpha or geometry changes.",
+    "polygons": [
+      [
+        [
+          534,
+          684
+        ],
+        [
+          580,
+          684
+        ],
+        [
+          600,
+          709
+        ],
+        [
+          608,
+          736
+        ],
+        [
+          637,
+          722
+        ],
+        [
+          644,
+          746
+        ],
+        [
+          644,
+          782
+        ],
+        [
+          534,
+          782
+        ]
+      ],
+      [
+        [
+          661,
+          727
+        ],
+        [
+          688,
+          727
+        ],
+        [
+          688,
+          779
+        ],
+        [
+          661,
+          779
+        ]
+      ]
+    ],
+    "sample_xyxy": [
+      548,
+      766,
+      565,
+      790
+    ],
+    "bark_chroma_offsets": [
+      10.914944980000003,
+      -2.2294550200000014,
+      -10.055555019999998
+    ],
+    "selected": {
+      "strength": 1,
+      "sample_pixels": 240,
+      "domain_pixels": 10241,
+      "changed_pixels": 4623,
+      "blue_excess_gt15_before": 3018,
+      "blue_excess_gt15_after": 0,
+      "mean_positive_blue_excess_before": 24.0173047804456,
+      "mean_positive_blue_excess_after": 1.6106424399740429,
+      "max_luma_delta": 0.46559999999999907,
+      "alpha_changes": 0,
+      "outside_gate_changes": 0,
+      "sha256": "9aadd493974f2d31cc324dfd462068b021f4b7a41c898aea816fc72cd2bb4f8b",
+      "bytes": 2525842
+    },
+    "alternate": {
+      "strength": 0.65,
+      "changed_pixels": 4569,
+      "blue_excess_gt15_after": 203,
+      "sha256": "9acac3f666e6e28bcbf6500c1cdd36c6ea905f67b35a3c26ac04b0fd9da90ab1"
+    },
+    "mask": {
+      "bytes": 3336,
+      "sha256": "a29df54df4c12116599a76a035f2fe0a1c386b40299594f5989fc28437e637b7",
+      "local_only": true
+    },
+    "ownership_overlap_pixels": 0,
+    "light_dark_outside_gate_changes": 0,
+    "repeatability": "Two independently evaluated arrays per trial; selected PNG byte-identical across repeats",
+    "reference": "https://commons.wikimedia.org/wiki/File:SM_Elbl%C4%85g_Brama_Targowa_(1)_ID_644716.jpg",
+    "source_reference_reobserved": true,
+    "reference_observation": "Actual matching Wikimedia file image (1280px variant returned in image search); gate recognizable by clock, roof, pointed entrance and tall window niche. Tower drawn broader; finial lacks margin; right rear building/sightline differs. Retain master for repair, no geometry freeze. Leafless trees are seasonal interpretation; roots not approved.",
+    "visual": "Both light and dark crop comparisons and full dark comparison inspected; purple-blue edge less visible, bark more neutral brown, no loss of alpha or protected grille/windows. Residual pink in lower branches and right gap, existing soft twig matte and geometry still need attention.",
+    "proof": {
+      "file": "QA-20261206-Elblag-bark-chroma.zip",
+      "bytes": 6190727,
+      "sha256": "d9e860854b39bce5a111541d679600111c2618a589a9e5256928a86289e3745e",
+      "zip_crc_and_full_readback": true,
+      "not_for_intake": true
+    },
+    "script": "scripts/wallpapers/replay_elblag_bark.py",
+    "report": "docs/wallpapers/audit/2026-12-06/elblag-bark-chroma.json",
+    "production_ready": false,
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 4,
+    "lease_released": true,
+    "limitations": [
+      "No new intake PR; four original handoffs pending.",
+      "Native api.github.com and raw.githubusercontent.com DNS unavailable; corrected PNG and mask local, script/report only on repository.",
+      "No production audit or actual shared sky composition; no change to runtime or agent."
+    ],
+    "next_action": "Retain original, previous role masks and local selected bark matte at same geometry. Do not repeat this projection method without new evidence. Next substantial improvement is localized architecture repair (tower proportions, right rear building, finial clearance) against reobserved photo; then remap foliage and openings and perform final audit."
   }
 }

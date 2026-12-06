@@ -1558,3 +1558,8 @@ Na przypiętych masterach i najlepszych dostępnych matte wydzielono 3192 piksel
 ## 2026-12-06 — Elbląg: wspólna bramka dwóch masek
 
 Na tym samym zweryfikowanym matte połączono niezależne rdzenie kraty (1825 px) i okien (3192 px) z pozostałą grafiką. 5017 pikseli, 0 nakładania, 0 różnic widocznego RGBA/alfa i dwóch rzeczywistych kompozytów. Weryfikacja pięciu wcześniejszych rozdziałów również bez różnic. Wynik diagnostyczny, nie LIGHT ani BASE DONE; pełne PNG lokalnie, brak nowego intake, cztery przekazania bez zmian. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/elblag-joint-ownership.json).
+
+
+## 2026-12-06 — Elbląg: lokalna rekonstrukcja chromatyki kory
+
+Z 240 pikseli nieprzezroczystej kory wyznaczono lokalną paletę, zachowano luminancję i alfę. Wybrany wariant zmienia 4623 piksele w dwóch ograniczonych obszarach; nadmiar B-G>15: 3018→0 wyłącznie w badanych obszarach. Nie zmieniono kraty, okien ani lampy. Obejrzano faktyczne kompozyty i ponownie właściwą referencję. Master pozostaje ACCEPT_FOR_REPAIR (proporcje wieży, zabudowa za bramą, margines finiału). Pełny PNG lokalny, skrypt i raport w repozytorium. 62 DONE / 44 REWORK / 1 REVIEW / 503 TODO; 4/4 handoffy; lease zwolniony. Raport: docs/wallpapers/audit/2026-12-06/elblag-bark-chroma.json.
