@@ -1,5 +1,10 @@
 
 
+## 2026-12-06 — Płock: odzyskanie pierwszego mastera
+
+Odzyskano oryginał RGB 1672×941, 2 477 148 B, SHA-256 `358b477e3a4f58f6f1bfd7af019ce8d33f111365927d9c1805972d8d8db1d959`. Obejrzano oryginał oraz dokładną panoramę Aquarius 24 z 9.11.2022. ACCEPT_FOR_REPAIR: pięć cech rozpoznawczych obecnych; wymagają poprawy wysokość kamery, położenie kopuły względem wież, skala katedry oraz orientacja i zakończenie molo. Zachować neutralną wodę i użyteczne fragmenty architektury. Bez zamrożenia kamery. ZIP DriveDeck-20261206T1358Z-plock-first-master.zip zawiera tylko manifest i oryginał, pełny lokalny readback PASS. WAITING_UPLOAD 2/4, BASE REWORK, 62 DONE / 46 REWORK / 1 REVIEW / 501 TODO. Lease zwolniony. Brak nowej generacji, napraw pikseli, końcowego QA i zmian runtime/agenta. Raport: docs/wallpapers/audit/2026-12-06/plock-first-master-recovery.json.
+
+
 ## 2026-12-06 — Zielona Góra: odzyskanie pierwszego mastera
 
 Odzyskano rzeczywisty oryginał RGB 1672×941, 2 363 848 B; SHA-256 `0e7285ccaaf4c6b68d81511c287a4be386678f84e0363b8f1ea550fb7f2ce3f3`. Ponownie obejrzano właściwą referencję i master. ACCEPT_FOR_REPAIR: rozpoznawalny ratusz z zieloną wieżą i czerwonym dachem, lecz brakuje trzeciej kondygnacji, proporcje elewacji i latarni wymagają rekonstrukcji, finiał za blisko brzegu. Zachować oryginał; korekta architektury przed zamrożeniem kadru i segmentacją. ZIP DriveDeck-20261206T1200Z-zielona-gora-first-master.zip ma wyłącznie manifest i oryginał; pełny lokalny readback PASS. WAITING_UPLOAD 1/4, BASE REWORK, 62 DONE / 45 REWORK / 1 REVIEW / 502 TODO. Lease zwolniony. Brak nowych generacji w przebiegu odzyskania, pełnego eksportu, zmian runtime i agenta. Raport: docs/wallpapers/audit/2026-12-06/zielona-gora-first-master-recovery.json.
