@@ -1,5 +1,10 @@
 
 
+## 2026-12-06 — Sopot i Elbląg: robocze maski alfa, cztery oryginały w jednym ZIP
+
+Na dwóch dokładnych RGB masterach wykonano dwa warianty odcięcia klucza. Wybrany wariant obejmuje także izolowane kieszenie magenty: Sopot 24 551, Elbląg 19 404 piksele z częściową alfą, zero zmian poza dziedziną klucza. Obejrzano faktyczne kompozyty na jasnym i ciemnym tle; poprawiono krawędzie, gałęzie nadal wymagają lokalnej kontroli. Nie zmieniono geometrii ani decyzji artystycznych. Lokalne pliki RGBA/alpha i dowody z hashami; skrypt odtwarzający i raport w repo. Cztery oryginały zweryfikowano i połączono bez konwersji do DriveDeck-20261206-four-pending-masters.zip, 9143673 B, bez nowych ID i bez zmiany WAITING_UPLOAD. 62 DONE / 44 REWORK / 1 REVIEW / 503 TODO, 4/4 handoffy. Lease zwolniony. Brak pełnego produkcyjnego QA i zdalnego odczytu nowych PNG. Raport: docs/wallpapers/audit/2026-12-06/sopot-elblag-existing-matte.json.
+
+
 ## 2026-12-05 — Gorzów: odzyskanie pierwszego mastera
 
 Odzyskano RGB PNG 1672×941, 2393202 B, SHA-256 `9ce09192769fd54646358cc3d53771141cb893efc15fdb2abbae05dbaa9dd700`. Obejrzano oryginał i przypięty podgląd MOs810. ACCEPT_FOR_REPAIR: rozpoznawalna wieża, nawa, torowisko; do poprawy blok zegarowy, hełm, blendy, portal i bezpieczny margines. ZIP DriveDeck-20261205T2200Z-gorzow-first-master.zip (2269656 B) sprawdzony bajtowo, bez konwersji. BASE REWORK, WAITING_UPLOAD, lease zwolniony. 62/610 DONE, 44 REWORK, 503 TODO, 1 REVIEW; 4/4 aktywne przekazania. Brak nowego DONE, napraw pikseli i pełnego QA. Raport: docs/wallpapers/audit/2026-12-05/gorzow-first-master-recovery.json.
