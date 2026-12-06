@@ -116,19 +116,7 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261206T1659Z-elblag-geometry",
-    "started_at": "2026-12-06T16:59:32Z",
-    "lease_expires_at": "2026-12-06T17:50:00Z",
-    "source_head": "337244df65535590a289b133b847fe8d8970faf3",
-    "task_ids": [
-      "elblag-brama-targowa:BASE"
-    ],
-    "mode": "Reversible local geometric registration of tower only; no new generation or handoff",
-    "previous_statuses": {
-      "elblag-brama-targowa:BASE": "REWORK"
-    }
-  },
+  "active_run": null,
   "updated_on": "2026-12-06T16:01:00Z",
   "status_counts": {
     "DONE": 62,
@@ -18642,7 +18630,7 @@
       "id": "elblag-brama-targowa:BASE",
       "scene_id": "elblag-brama-targowa",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "elblag-brama-targowa:REF"
       ],
@@ -18678,18 +18666,18 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Keep the exact original, protected role PNGs, and new reconciled residual-role working version; do not repeat chroma or diagnostic split trials. Next material improvement: isolated artistic correction of tower proportions, rear-right architecture and finial clearance from the pinned photo, then remap all affected roles. Hiellego retains higher priority when a registered art donor is available.",
-        "active_method": "Registered bounded geometric tower proportion correction using source only; preserve outside domain and window/grille ownership; compare against pinned photo",
+        "next_action": "Keep exact original and prior role set. Use V2 geometry guide to reconstruct newly exposed background with registered art donor, correct rear-right building, repair eave and vegetation, then redo masks at final geometry. Do not repeat this warp without new source evidence; Hiellego first when suitable donor exists.",
+        "active_method": null,
         "progress_evidence_required": true,
         "accepted_for_repair": true,
         "best_version": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
         "source_candidates": [
           "elblag-brama-targowa-20261205T1802Z-first-master-v1"
         ],
-        "last_result": "docs/wallpapers/audit/2026-12-05/elblag-first-master-recovery.json",
+        "last_result": "PARTIAL_REGISTERED_TOWER_PROPORTION_PROGRESS",
         "transfer_pending": false,
         "latest_preliminary_matte": {
           "scene_id": "elblag-brama-targowa",
@@ -18727,12 +18715,7 @@
           "local_proof": "QA-20261206-Sopot-Elblag.zip",
           "original_master_preserved": true
         },
-        "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-06/elblag-repaired-ownership.json",
-          "decision": "PASS_REPAIRED_MATTE_ROLE_VERSION_RECONCILIATION_DIAGNOSTIC_ONLY",
-          "selected_sha256": "857229fc61dd1442763c86b643a1f16cd46919707c28ad8baa50270bc8b50a9d",
-          "stale_pixels_fixed": 4623
-        },
+        "last_progress": "docs/wallpapers/audit/2026-12-06/elblag-tower-geometry.json",
         "latest_material_ownership": {
           "report": "docs/wallpapers/audit/2026-12-06/sopot-elblag-material-ownership.json",
           "scene_id": "elblag-brama-targowa",
@@ -19176,18 +19159,119 @@
           "report": "docs/wallpapers/audit/2026-12-06/four-new-main-candidate-readback.json",
           "full_readback": true,
           "production_ready": false
+        },
+        "latest_geometry_pilot": {
+          "schema_version": 1,
+          "run_id": "wallpapers-20261206T1659Z-elblag-geometry",
+          "source_head": "337244df65535590a289b133b847fe8d8970faf3",
+          "lease_commit": "45c307ad4ebf9ba160891b8b9a7549004c740adb",
+          "task_id": "elblag-brama-targowa:BASE",
+          "candidate_id": "elblag-brama-targowa-20261206T1659Z-geometry-v2",
+          "report": "docs/wallpapers/audit/2026-12-06/elblag-tower-geometry.json",
+          "decision": "PARTIAL_REGISTERED_TOWER_PROPORTION_PROGRESS",
+          "quality_gate": "ACCEPT_FOR_REPAIR_UNCHANGED",
+          "production_ready": false,
+          "source": {
+            "archive": "QA-20261206-Elblag-repaired-ownership.zip",
+            "role_sha256": [
+              "857229fc61dd1442763c86b643a1f16cd46919707c28ad8baa50270bc8b50a9d",
+              "cf0c79e6bcabe47eb0222e8d13d16a62ea24d901a26a435e3045b2a5cc8186f9",
+              "298763b212c7e4baaae071ea58d75862720e2b3087178595480bdcfe511522ec"
+            ],
+            "original_retained": true
+          },
+          "reference": "https://commons.wikimedia.org/wiki/File:SM_Elbl%C4%85g_Brama_Targowa_(1)_ID_644716.jpg",
+          "reference_observed": "960px Sławomir Milejski photograph viewed; no photo pixels used. Narrower tower, steeper relative roof, round clock and safe top clearance.",
+          "method": "Bounded source-only inverse piecewise x and y registration; premultiplied-alpha bilinear resampling; greatest alpha contributor for exclusive provisional ownership. V1 bent bollards and flattened clock; V2 constrained left side and restored isotropic clock/oculus. Initial interp boundary implementation error fixed before visual trial.",
+          "parameters": {
+            "source_x": [
+              680,
+              690,
+              1005,
+              1047
+            ],
+            "target_x": [
+              680,
+              736,
+              959,
+              1047
+            ],
+            "base_y": 840,
+            "nominal_top_shift": 60,
+            "pavement_taper_end": 925,
+            "clock_oculus_centers_and_radii": [
+              [
+                847,
+                287,
+                36
+              ],
+              [
+                847,
+                436,
+                21
+              ]
+            ],
+            "canvas": [
+              1672,
+              941
+            ]
+          },
+          "metrics": {
+            "alpha_threshold": 127,
+            "tower_width_before": 290,
+            "tower_width_after": 205,
+            "source_row": 500,
+            "registered_row": 524,
+            "top_visible_before": 9,
+            "top_visible_after": 73,
+            "changed_pixels": 241778,
+            "domain_pixels": 338550,
+            "outside_domain_changes": 0,
+            "role_recompose_pixel_differences": 0,
+            "role_overlap_pixels": 0,
+            "repeatability": "10/10 outputs including metrics exact byte match"
+          },
+          "selected": {
+            "sha256": "45ee5df884185425554ad9890de48ca9a1e2d3885c4a6e32bd0a204a4ff4f6b2",
+            "bytes": 2350693,
+            "mode": "RGBA",
+            "local_only": true,
+            "filename": "selected/candidate.png"
+          },
+          "local_artifacts": {
+            "filename": "QA-20261206-Elblag-tower-geometry.zip",
+            "bytes": 9685715,
+            "sha256": "16f94b677e011b4790dfeedbff1768a7982ce2f2f4f40c509415fa11ad13ceea",
+            "entries": 13,
+            "zip_full_readback": true,
+            "script": {
+              "name": "tower_geometry.py",
+              "bytes": 4416,
+              "sha256": "664005d98ab7b2207219167631f35abb543441d571ce1b455ec4ca96cb5dd9e2"
+            },
+            "type": "diagnostic only; not importer ZIP"
+          },
+          "visual": "Both V2 light/dark and V1 light composites viewed. V2 narrower tower and round clock, foreground bollards straight; blurred vegetation in narrow strips immediately beside gate and small eave smear remain, right rear building still incorrect. Original stays best durable source; V2 is a geometry guide only.",
+          "next_action": "Keep exact original and prior role set. Use V2 geometry guide to reconstruct newly exposed background with registered art donor, correct rear-right building, repair eave and vegetation, then redo masks at final geometry. Do not repeat this warp without new source evidence; Hiellego first when suitable donor exists.",
+          "limitations": [
+            "No new intake; pending Zielona Gora and Plock unchanged.",
+            "Native DNS unavailable; full new PNGs and replay script remain in diagnostic ZIP.",
+            "No new generation, final audit, optimizer or actual shared sky/DEPTH; provisional role masks only."
+          ],
+          "new_done": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 2,
+          "lease_released": true
         }
       },
       "updated_at": "2026-12-06T05:04:13Z",
       "latest_candidate": "elblag-brama-targowa-20261205T1802Z-first-master-v1",
-      "latest_report": "docs/wallpapers/audit/2026-12-06/four-new-intake-reconciliation.json",
+      "latest_report": "docs/wallpapers/audit/2026-12-06/elblag-tower-geometry.json",
       "latest_review": "Observed actual original and matching Wikimedia axial photograph by Sławomir Milejski (thumbnail of exact source). Gate identifiable: brick rectangular tower, orange hipped roof with finial/dormer, clock, paired upper openings, tall recessed pointed arch with oculus and three pairs of openings, real barred passage and coherent paved street. No wrong landmark or irreparable topology identified. Tower fills about 88% of image height rather than planned 65–75%; too broad relative to height, finial margin only about 10 pixels, arch too wide and passage too large relative to facade. Foreground twin lamp is too close/left, right long brick building overly prominent, some facade gables differ and foreground steps/rails simplified. These are repairable framing and architecture defects, not pixel-exact rejection; minor masonry color/window positions tolerable. Unlit architecture, dry ground, no weather/water. Magenta and baked distant branches need segmentation and edge despill; preserve actual grille bars and masonry recess separately from true sky. Camera not frozen.",
-      "lease": {
-        "run_id": "wallpapers-20261206T1659Z-elblag-geometry",
-        "started_at": "2026-12-06T16:59:32Z",
-        "expires_at": "2026-12-06T17:50:00Z",
-        "source_head": "337244df65535590a289b133b847fe8d8970faf3"
-      }
+      "lease": null
     },
     {
       "id": "elblag-brama-targowa:DEPTH",
@@ -37619,6 +37703,112 @@
     "new_full_qa": 0,
     "active_handoffs": 2,
     "production_ready": false,
+    "lease_released": true
+  },
+  "last_elblag_tower_geometry": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261206T1659Z-elblag-geometry",
+    "source_head": "337244df65535590a289b133b847fe8d8970faf3",
+    "lease_commit": "45c307ad4ebf9ba160891b8b9a7549004c740adb",
+    "task_id": "elblag-brama-targowa:BASE",
+    "candidate_id": "elblag-brama-targowa-20261206T1659Z-geometry-v2",
+    "report": "docs/wallpapers/audit/2026-12-06/elblag-tower-geometry.json",
+    "decision": "PARTIAL_REGISTERED_TOWER_PROPORTION_PROGRESS",
+    "quality_gate": "ACCEPT_FOR_REPAIR_UNCHANGED",
+    "production_ready": false,
+    "source": {
+      "archive": "QA-20261206-Elblag-repaired-ownership.zip",
+      "role_sha256": [
+        "857229fc61dd1442763c86b643a1f16cd46919707c28ad8baa50270bc8b50a9d",
+        "cf0c79e6bcabe47eb0222e8d13d16a62ea24d901a26a435e3045b2a5cc8186f9",
+        "298763b212c7e4baaae071ea58d75862720e2b3087178595480bdcfe511522ec"
+      ],
+      "original_retained": true
+    },
+    "reference": "https://commons.wikimedia.org/wiki/File:SM_Elbl%C4%85g_Brama_Targowa_(1)_ID_644716.jpg",
+    "reference_observed": "960px Sławomir Milejski photograph viewed; no photo pixels used. Narrower tower, steeper relative roof, round clock and safe top clearance.",
+    "method": "Bounded source-only inverse piecewise x and y registration; premultiplied-alpha bilinear resampling; greatest alpha contributor for exclusive provisional ownership. V1 bent bollards and flattened clock; V2 constrained left side and restored isotropic clock/oculus. Initial interp boundary implementation error fixed before visual trial.",
+    "parameters": {
+      "source_x": [
+        680,
+        690,
+        1005,
+        1047
+      ],
+      "target_x": [
+        680,
+        736,
+        959,
+        1047
+      ],
+      "base_y": 840,
+      "nominal_top_shift": 60,
+      "pavement_taper_end": 925,
+      "clock_oculus_centers_and_radii": [
+        [
+          847,
+          287,
+          36
+        ],
+        [
+          847,
+          436,
+          21
+        ]
+      ],
+      "canvas": [
+        1672,
+        941
+      ]
+    },
+    "metrics": {
+      "alpha_threshold": 127,
+      "tower_width_before": 290,
+      "tower_width_after": 205,
+      "source_row": 500,
+      "registered_row": 524,
+      "top_visible_before": 9,
+      "top_visible_after": 73,
+      "changed_pixels": 241778,
+      "domain_pixels": 338550,
+      "outside_domain_changes": 0,
+      "role_recompose_pixel_differences": 0,
+      "role_overlap_pixels": 0,
+      "repeatability": "10/10 outputs including metrics exact byte match"
+    },
+    "selected": {
+      "sha256": "45ee5df884185425554ad9890de48ca9a1e2d3885c4a6e32bd0a204a4ff4f6b2",
+      "bytes": 2350693,
+      "mode": "RGBA",
+      "local_only": true,
+      "filename": "selected/candidate.png"
+    },
+    "local_artifacts": {
+      "filename": "QA-20261206-Elblag-tower-geometry.zip",
+      "bytes": 9685715,
+      "sha256": "16f94b677e011b4790dfeedbff1768a7982ce2f2f4f40c509415fa11ad13ceea",
+      "entries": 13,
+      "zip_full_readback": true,
+      "script": {
+        "name": "tower_geometry.py",
+        "bytes": 4416,
+        "sha256": "664005d98ab7b2207219167631f35abb543441d571ce1b455ec4ca96cb5dd9e2"
+      },
+      "type": "diagnostic only; not importer ZIP"
+    },
+    "visual": "Both V2 light/dark and V1 light composites viewed. V2 narrower tower and round clock, foreground bollards straight; blurred vegetation in narrow strips immediately beside gate and small eave smear remain, right rear building still incorrect. Original stays best durable source; V2 is a geometry guide only.",
+    "next_action": "Keep exact original and prior role set. Use V2 geometry guide to reconstruct newly exposed background with registered art donor, correct rear-right building, repair eave and vegetation, then redo masks at final geometry. Do not repeat this warp without new source evidence; Hiellego first when suitable donor exists.",
+    "limitations": [
+      "No new intake; pending Zielona Gora and Plock unchanged.",
+      "Native DNS unavailable; full new PNGs and replay script remain in diagnostic ZIP.",
+      "No new generation, final audit, optimizer or actual shared sky/DEPTH; provisional role masks only."
+    ],
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 2,
     "lease_released": true
   }
 }
