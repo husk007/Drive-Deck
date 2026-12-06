@@ -1593,3 +1593,8 @@ Odzyskano oryginał RGB 1672×941, 2 477 148 B, SHA-256 `358b477e3a4f58f6f1bfd7a
 ## 2026-12-06 — Zielona Góra i Płock: wstępna segmentacja nieba
 
 Z dwóch zweryfikowanych oryginałów RGB 1672×941 wykonano dwa warianty masek i rzeczywiste kompozyty na jasnym/ciemnym jednolitym tle. V2: Zielona Góra 630 759 pikseli przezroczystych, silna magenta 1198→19; Płock 675 242 przezroczystych, silna magenta 730→333. Brak zmian RGB/alfa poza domeną naprawy, 4/4 zgodność ponownego dekodowania i obliczenia pikseli. V2 ma wyższy błąd rekonstrukcji klucza po zamierzonej korekcie barw. W Płocku nadal widoczne różowe prześwity w gęstych gałęziach; w Zielonej Górze drobne kolorowe krawędzie. Zachowano oryginały, brak zmiany kamery, BASE REWORK, WAITING_UPLOAD 2/4, 62 DONE / 46 REWORK / 1 REVIEW / 501 TODO. Brak nowej generacji, pełnego eksportu i końcowego QA. Diagnostyczny ZIP lokalny, skrypt v2 i raport w repo. Następny krok: korekty architektury i kadru, nie kolejne ogólne filtry. Raport: docs/wallpapers/audit/2026-12-06/zielona-gora-plock-preliminary-mattes.json.
+
+
+## 2026-12-06 — Elbląg: lokalna korekta proporcji wieży
+
+Wybrano odwracalny V2 jako pomocniczy wzorzec geometrii: szerokość przekroju wieży 290→205 px, widoczny margines 9→73 px, 241 778 zmienionych pikseli, 0 zmian poza domeną, 0 różnic ponownego złożenia i nakładania ról. 10/10 plików powtarzalnych. Oryginał zachowany; V1 odrzucono z powodu wygiętych słupków i eliptycznego zegara. V2 nadal wymaga rekonstrukcji tła, prawej oficyny i krawędzi okapu. ACCEPT_FOR_REPAIR, REWORK, bez nowego DONE. Raport: docs/wallpapers/audit/2026-12-06/elblag-tower-geometry.json. Pełne PNG i skrypt w lokalnym diagnostycznym ZIP, bez importu. Dwa aktywne przekazania bez zmian.
