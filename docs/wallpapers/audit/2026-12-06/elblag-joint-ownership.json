@@ -1,0 +1,61 @@
+{
+  "report": "docs/wallpapers/audit/2026-12-06/elblag-joint-ownership.json",
+  "decision": "PASS_SIMULTANEOUS_OWNERSHIP_DIAGNOSTIC_ONLY",
+  "scene_id": "elblag-brama-targowa",
+  "task_id": "elblag-brama-targowa:BASE",
+  "source_head": "43f1b3c9f95fd4b262bf8c49f871a88fd2e3fdc2",
+  "source_matte_sha256": "1a4f9111c1fc9c7ac7f820e56452219aff329c97384cfd22d3d9e268f786f974",
+  "grille_mask_sha256": "dd11bc035a4fc502be02221072ebec14f9241b65a02fe7d826f3ddad94d06186",
+  "windows_mask_sha256": "340c061ab327af2070a16299012dfb48beefdacc1c8419caf438bf691d58873d",
+  "grille_pixels": 1825,
+  "window_pixels": 3192,
+  "union_pixels": 5017,
+  "overlap_pixels": 0,
+  "visible_rgba_differences": 0,
+  "alpha_differences": 0,
+  "light_dark_composite_differences": [
+    0,
+    0
+  ],
+  "replay_script": "scripts/wallpapers/replay_elblag_joint_ownership.py",
+  "production_ready": false,
+  "new_done": 0,
+  "new_handoffs": 0,
+  "new_generations": 0,
+  "review": "Actual light and dark composite images inspected; no geometric changes. Purple fringe on distant trees remains; lighting test is not a night renderer.",
+  "other_checks": "Five existing isolated role/rest pairs (Sopot water, Elblag grille, Elblag windows, Kalisz windows, Gorzow wire) independently recomposed with zero visible RGBA, alpha or mask-role support differences and zero overlap.",
+  "local_only": true,
+  "local_archive": "QA-20261206-Elblag-joint-ownership.zip",
+  "archive_bytes": 7533186,
+  "files": {
+    "rest.png": {
+      "bytes": 2519492,
+      "sha256": "c122c9e4bbc0e8e96be1ac6f7af74b003d230109e48fea0c1b47cdf4e115c759"
+    },
+    "grille.png": {
+      "bytes": 13548,
+      "sha256": "cf0c79e6bcabe47eb0222e8d13d16a62ea24d901a26a435e3045b2a5cc8186f9"
+    },
+    "windows.png": {
+      "bytes": 16589,
+      "sha256": "298763b212c7e4baaae071ea58d75862720e2b3087178595480bdcfe511522ec"
+    },
+    "ownership.png": {
+      "bytes": 2623,
+      "sha256": "0e3fb591fc5278c5b141276904ab9312c5a21ca0b62ac04990842b81bcbbdc34"
+    },
+    "light-composite.png": {
+      "bytes": 2496822,
+      "sha256": "4493fb65b54bcf67e89c0ec1cfebed645477c86e9066679454b0139b1a58f55f"
+    },
+    "dark-composite.png": {
+      "bytes": 2497290,
+      "sha256": "5471871a4c45908309d0978012960c9944682c1fd2819f02ffd5347692b94cd7"
+    }
+  },
+  "limitations": [
+    "Read-only diagnostic gate, no production editing or lease acquisition; no active run at source head.",
+    "Native DNS unavailable; full PNG outputs local only. No new intake PR, no new reference review or final audit. Four outstanding handoffs unchanged."
+  ],
+  "next_action": "Keep existing source and both masks; simultaneous use at this geometry only. Do not treat opaque window cores as light emissions. Correct architecture against pinned reference and remap after changes."
+}

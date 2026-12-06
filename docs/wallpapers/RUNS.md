@@ -1553,3 +1553,8 @@ Na przypiętym masterze i poprawionym matte wydzielono pięć odcinków przewod�
 ## 2026-12-06 — Elbląg i Kalisz: odwracalne rdzenie ciemnych wypełnień okien
 
 Na przypiętych masterach i najlepszych dostępnych matte wydzielono 3192 piksele siedmiu ciemnych wypełnień okien bramy Elbląga oraz 5458 pikseli wnętrz trzech osi okiennych ratusza w Kaliszu. Dwa warianty na scenę; szersze, obserwowane maski wybrano zamiast rozfragmentowanych ścisłych. Zero zmian RGBA i obu kompozytów po ponownym złożeniu, 8/8 PNG dekodowane i odtwarzalne bajtowo. Tylko robocza ochrona materiału, nie maska emisji, bez nowej oceny artystycznej. Referencje JSON odczytane, dokładne podglądy zdjęć niedostępne. Cztery WAITING_UPLOAD bez zmian, brak nowych PR; 62 DONE / 44 REWORK / 1 REVIEW / 503 TODO, BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/elblag-kalisz-window-inserts.json).
+
+
+## 2026-12-06 — Elbląg: wspólna bramka dwóch masek
+
+Na tym samym zweryfikowanym matte połączono niezależne rdzenie kraty (1825 px) i okien (3192 px) z pozostałą grafiką. 5017 pikseli, 0 nakładania, 0 różnic widocznego RGBA/alfa i dwóch rzeczywistych kompozytów. Weryfikacja pięciu wcześniejszych rozdziałów również bez różnic. Wynik diagnostyczny, nie LIGHT ani BASE DONE; pełne PNG lokalnie, brak nowego intake, cztery przekazania bez zmian. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/elblag-joint-ownership.json).

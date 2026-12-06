@@ -1,5 +1,10 @@
 
 
+## 2026-12-06 — Elbląg: wspólna bramka dwóch masek
+
+Na tym samym zweryfikowanym matte połączono niezależne rdzenie kraty (1825 px) i okien (3192 px) z pozostałą grafiką. 5017 pikseli, 0 nakładania, 0 różnic widocznego RGBA/alfa i dwóch rzeczywistych kompozytów. Weryfikacja pięciu wcześniejszych rozdziałów również bez różnic. Wynik diagnostyczny, nie LIGHT ani BASE DONE; pełne PNG lokalnie, brak nowego intake, cztery przekazania bez zmian. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/elblag-joint-ownership.json).
+
+
 ## 2026-12-06 — Sopot i Elbląg: robocze maski alfa, cztery oryginały w jednym ZIP
 
 Na dwóch dokładnych RGB masterach wykonano dwa warianty odcięcia klucza. Wybrany wariant obejmuje także izolowane kieszenie magenty: Sopot 24 551, Elbląg 19 404 piksele z częściową alfą, zero zmian poza dziedziną klucza. Obejrzano faktyczne kompozyty na jasnym i ciemnym tle; poprawiono krawędzie, gałęzie nadal wymagają lokalnej kontroli. Nie zmieniono geometrii ani decyzji artystycznych. Lokalne pliki RGBA/alpha i dowody z hashami; skrypt odtwarzający i raport w repo. Cztery oryginały zweryfikowano i połączono bez konwersji do DriveDeck-20261206-four-pending-masters.zip, 9143673 B, bez nowych ID i bez zmiany WAITING_UPLOAD. 62 DONE / 44 REWORK / 1 REVIEW / 503 TODO, 4/4 handoffy. Lease zwolniony. Brak pełnego produkcyjnego QA i zdalnego odczytu nowych PNG. Raport: docs/wallpapers/audit/2026-12-06/sopot-elblag-existing-matte.json.
