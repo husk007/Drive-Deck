@@ -116,13 +116,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-06",
+  "active_run": {
+    "run_id": "wallpapers-20261206T1358Z-plock-first-master",
+    "started_at": "2026-12-06T13:58:27Z",
+    "lease_expires_at": "2026-12-06T14:55:00Z",
+    "source_head": "ac0c74c4f87443145023ae250f5bad36bf9d8608",
+    "task_ids": [
+      "plock-wzgorze-tumskie:BASE"
+    ],
+    "mode": "single new catalog BASE master; iterative art gate and native local-agent handoff",
+    "previous_statuses": {
+      "plock-wzgorze-tumskie:BASE": "TODO"
+    }
+  },
+  "updated_on": "2026-12-06T13:58:27Z",
   "status_counts": {
     "DONE": 62,
     "REWORK": 45,
-    "TODO": 502,
-    "REVIEW": 1
+    "TODO": 501,
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -21263,7 +21276,7 @@
       "id": "plock-wzgorze-tumskie:BASE",
       "scene_id": "plock-wzgorze-tumskie",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "plock-wzgorze-tumskie:REF"
       ],
@@ -21280,7 +21293,24 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
-      "queue_order": 372
+      "queue_order": 372,
+      "updated_at": "2026-12-06T13:58:27Z",
+      "attempts": 1,
+      "lease": {
+        "run_id": "wallpapers-20261206T1358Z-plock-first-master",
+        "started_at": "2026-12-06T13:58:27Z",
+        "expires_at": "2026-12-06T14:55:00Z",
+        "source_head": "ac0c74c4f87443145023ae250f5bad36bf9d8608"
+      },
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "FIRST_MASTER",
+        "previous_status": "TODO",
+        "active_method": "Independent new neutral RGB master of inspected exact Płock panorama; actual visual gate pending",
+        "progress_evidence_required": true,
+        "next_action": "Inspect actual generated image against pinned reference; preserve original bytes; accept only for repair if recognizable; register real result or cancel without evidence. No BASE DONE."
+      }
     },
     {
       "id": "plock-wzgorze-tumskie:DEPTH",
