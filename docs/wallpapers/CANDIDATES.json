@@ -7090,6 +7090,224 @@
         "light_dark_outside_gate_changes": 0,
         "replay": "Both independent selected PNG outputs byte-identical to compact replay output",
         "production_ready": false
+      },
+      "latest_wire_ownership": {
+        "schema_version": 1,
+        "run_id": "wallpapers-20261206T0404Z-wire-ownership",
+        "source_head": "b1b5bc4cbc5d77a99e818ac73f3d8ac744a1ce37",
+        "lease_commit": "66e26cd3bd6ecf13b3a180d3bc0889cd93a06236",
+        "task_id": "gorzow-katedra:BASE",
+        "scene_id": "gorzow-katedra",
+        "candidate_id": "gorzow-katedra-20261205T2200Z-first-master-v1",
+        "decision": "PASS_PARTIAL_REVERSIBLE_WIRE_OWNERSHIP_ONLY",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "source_sha256": "9ce09192769fd54646358cc3d53771141cb893efc15fdb2abbae05dbaa9dd700",
+        "prior_matte_sha256": "5bbcdd85970571ecee558410b297bcfa8a2c4d8bb9c54b80702340c16bca926a",
+        "canvas": [
+          1672,
+          941
+        ],
+        "method": "Two bounded 9px corridor trials on prior matte, final excludes bracket near x195-215. Existing positive-alpha pixels only, no synthetic line, no RGB or alpha change; split into disjoint layers. Each segment tested for positive-alpha peak in each column.",
+        "segments": [
+          [
+            [
+              0,
+              297
+            ],
+            [
+              60,
+              331
+            ],
+            [
+              120,
+              366
+            ],
+            [
+              180,
+              402
+            ],
+            [
+              240,
+              438
+            ],
+            [
+              300,
+              474
+            ],
+            [
+              360,
+              510
+            ],
+            [
+              405,
+              537
+            ]
+          ],
+          [
+            [
+              0,
+              459
+            ],
+            [
+              60,
+              485
+            ],
+            [
+              120,
+              513
+            ]
+          ],
+          [
+            [
+              216,
+              557
+            ],
+            [
+              240,
+              570
+            ],
+            [
+              280,
+              591
+            ],
+            [
+              305,
+              604
+            ]
+          ],
+          [
+            [
+              250,
+              542
+            ],
+            [
+              320,
+              545
+            ],
+            [
+              380,
+              548
+            ],
+            [
+              405,
+              549
+            ]
+          ],
+          [
+            [
+              477,
+              553
+            ],
+            [
+              500,
+              555
+            ],
+            [
+              520,
+              557
+            ]
+          ]
+        ],
+        "continuity": [
+          {
+            "x_range": [
+              0,
+              405
+            ],
+            "columns": 406,
+            "columns_with_alpha": 406,
+            "min_peak_alpha": 132,
+            "owned_pixels": 1822
+          },
+          {
+            "x_range": [
+              0,
+              120
+            ],
+            "columns": 121,
+            "columns_with_alpha": 121,
+            "min_peak_alpha": 121,
+            "owned_pixels": 482
+          },
+          {
+            "x_range": [
+              216,
+              305
+            ],
+            "columns": 90,
+            "columns_with_alpha": 90,
+            "min_peak_alpha": 103,
+            "owned_pixels": 355
+          },
+          {
+            "x_range": [
+              250,
+              405
+            ],
+            "columns": 156,
+            "columns_with_alpha": 156,
+            "min_peak_alpha": 103,
+            "owned_pixels": 596
+          },
+          {
+            "x_range": [
+              477,
+              520
+            ],
+            "columns": 44,
+            "columns_with_alpha": 44,
+            "min_peak_alpha": 80,
+            "owned_pixels": 154
+          }
+        ],
+        "owned_pixels": 3409,
+        "owned_partial_alpha": 3409,
+        "owned_opaque": 0,
+        "overlap_pixels": 0,
+        "visible_rgba_differences": 0,
+        "alpha_differences": 0,
+        "light_composite_changed_pixels": 0,
+        "dark_composite_changed_pixels": 0,
+        "repeatability": "Two independently executed replays produced identical mask, isolated RGBA and rest RGBA PNG bytes.",
+        "mask": {
+          "path": "assets/wallpapers/fixtures/gorzow-wire-ownership-20261206/wire-ownership.png",
+          "sha256": "554b25dbd3d8361d57085d49793493897cafcd122a037b1a9e09a9d21280464c",
+          "bytes": 2978,
+          "git_blob": "30af5cc5a90e3e131ad58917fec50ebd3db60d87"
+        },
+        "isolated_rgba": {
+          "sha256": "5315abd15dc283f3905181bdcfa71a098a4413252df5eeab9cd62c7443842a1c",
+          "bytes": 23774
+        },
+        "rest_rgba": {
+          "sha256": "f42d1608b930bac0b14d23df8e8be41da962b4d1ccc7fddbda943579e556d8aa",
+          "bytes": 1808821
+        },
+        "visual": "Actual source and prior matte inspected, plus enlarged light/dark before/isolated/rest composites. Five spans preserve thin antialiased wire silhouettes; deliberately avoid roof, poles and intersections. Initial domain grazed support bracket, narrowed start from x195 to x216. Purple fringe and weak dark-sky visibility remain; no visual change after recomposition.",
+        "reference": "https://commons.wikimedia.org/wiki/File:Katedra_Gorzow_2022.jpg",
+        "source_reference_reobserved": false,
+        "next": "Keep the original and selected prior matte as the best art/technical inputs. The five bounded wire spans are now independently editable; remaining supports, crossings and roof-overlaid cables are explicitly unassigned. Before extending the mask, correct the clock block, dome, blind arches and wider framing against the pinned photograph. Then remap the complete network at the corrected geometry and address low contrast/purple fringe on dark sky; do not repeat the same ownership pilot. No production BASE or DEPTH approval.",
+        "script": "scripts/wallpapers/replay_gorzow_wire_ownership.py",
+        "report": "docs/wallpapers/audit/2026-12-06/gorzow-wire-ownership.json",
+        "proof": {
+          "file": "QA-20261206-Gorzow-wire-ownership.zip",
+          "bytes": 2535631,
+          "sha256": "0629e3913c852258312f5149c9ae8d6330cd5877cf87b359a4af3ea65071badb",
+          "local_zip_crc_full_readback": true,
+          "not_for_intake": true
+        },
+        "new_generations": 0,
+        "new_handoffs": 0,
+        "new_done": 0,
+        "new_base_done": 0,
+        "new_full_qa": 0,
+        "active_handoffs": 4,
+        "production_ready": false,
+        "limitations": [
+          "No open PR, four original handoffs pending; no new Hiellego donor in mounted inputs.",
+          "Native DNS unavailable; only small mask is published through connector; full layers local diagnostic ZIP. No production audit or actual shared sky composition.",
+          "Exact pinned photo preview unavailable; prior art decision unchanged. No change to runtime or agent."
+        ]
       }
     }
   ],
@@ -18544,6 +18762,224 @@
       "Exact photographic preview fetch failed this run; prior reference inventory and prior visual decisions retained, no fresh artistic acceptance.",
       "Hiellego lower facade donor not available in local inputs; no roots/crowns or repeated donor method.",
       "Native api.github.com DNS failure; selected PNG and masks local diagnostic only; replay script and report persisted via connector. No production audit or camera freeze."
+    ]
+  },
+  "last_gorzow_wire_ownership": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261206T0404Z-wire-ownership",
+    "source_head": "b1b5bc4cbc5d77a99e818ac73f3d8ac744a1ce37",
+    "lease_commit": "66e26cd3bd6ecf13b3a180d3bc0889cd93a06236",
+    "task_id": "gorzow-katedra:BASE",
+    "scene_id": "gorzow-katedra",
+    "candidate_id": "gorzow-katedra-20261205T2200Z-first-master-v1",
+    "decision": "PASS_PARTIAL_REVERSIBLE_WIRE_OWNERSHIP_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "9ce09192769fd54646358cc3d53771141cb893efc15fdb2abbae05dbaa9dd700",
+    "prior_matte_sha256": "5bbcdd85970571ecee558410b297bcfa8a2c4d8bb9c54b80702340c16bca926a",
+    "canvas": [
+      1672,
+      941
+    ],
+    "method": "Two bounded 9px corridor trials on prior matte, final excludes bracket near x195-215. Existing positive-alpha pixels only, no synthetic line, no RGB or alpha change; split into disjoint layers. Each segment tested for positive-alpha peak in each column.",
+    "segments": [
+      [
+        [
+          0,
+          297
+        ],
+        [
+          60,
+          331
+        ],
+        [
+          120,
+          366
+        ],
+        [
+          180,
+          402
+        ],
+        [
+          240,
+          438
+        ],
+        [
+          300,
+          474
+        ],
+        [
+          360,
+          510
+        ],
+        [
+          405,
+          537
+        ]
+      ],
+      [
+        [
+          0,
+          459
+        ],
+        [
+          60,
+          485
+        ],
+        [
+          120,
+          513
+        ]
+      ],
+      [
+        [
+          216,
+          557
+        ],
+        [
+          240,
+          570
+        ],
+        [
+          280,
+          591
+        ],
+        [
+          305,
+          604
+        ]
+      ],
+      [
+        [
+          250,
+          542
+        ],
+        [
+          320,
+          545
+        ],
+        [
+          380,
+          548
+        ],
+        [
+          405,
+          549
+        ]
+      ],
+      [
+        [
+          477,
+          553
+        ],
+        [
+          500,
+          555
+        ],
+        [
+          520,
+          557
+        ]
+      ]
+    ],
+    "continuity": [
+      {
+        "x_range": [
+          0,
+          405
+        ],
+        "columns": 406,
+        "columns_with_alpha": 406,
+        "min_peak_alpha": 132,
+        "owned_pixels": 1822
+      },
+      {
+        "x_range": [
+          0,
+          120
+        ],
+        "columns": 121,
+        "columns_with_alpha": 121,
+        "min_peak_alpha": 121,
+        "owned_pixels": 482
+      },
+      {
+        "x_range": [
+          216,
+          305
+        ],
+        "columns": 90,
+        "columns_with_alpha": 90,
+        "min_peak_alpha": 103,
+        "owned_pixels": 355
+      },
+      {
+        "x_range": [
+          250,
+          405
+        ],
+        "columns": 156,
+        "columns_with_alpha": 156,
+        "min_peak_alpha": 103,
+        "owned_pixels": 596
+      },
+      {
+        "x_range": [
+          477,
+          520
+        ],
+        "columns": 44,
+        "columns_with_alpha": 44,
+        "min_peak_alpha": 80,
+        "owned_pixels": 154
+      }
+    ],
+    "owned_pixels": 3409,
+    "owned_partial_alpha": 3409,
+    "owned_opaque": 0,
+    "overlap_pixels": 0,
+    "visible_rgba_differences": 0,
+    "alpha_differences": 0,
+    "light_composite_changed_pixels": 0,
+    "dark_composite_changed_pixels": 0,
+    "repeatability": "Two independently executed replays produced identical mask, isolated RGBA and rest RGBA PNG bytes.",
+    "mask": {
+      "path": "assets/wallpapers/fixtures/gorzow-wire-ownership-20261206/wire-ownership.png",
+      "sha256": "554b25dbd3d8361d57085d49793493897cafcd122a037b1a9e09a9d21280464c",
+      "bytes": 2978,
+      "git_blob": "30af5cc5a90e3e131ad58917fec50ebd3db60d87"
+    },
+    "isolated_rgba": {
+      "sha256": "5315abd15dc283f3905181bdcfa71a098a4413252df5eeab9cd62c7443842a1c",
+      "bytes": 23774
+    },
+    "rest_rgba": {
+      "sha256": "f42d1608b930bac0b14d23df8e8be41da962b4d1ccc7fddbda943579e556d8aa",
+      "bytes": 1808821
+    },
+    "visual": "Actual source and prior matte inspected, plus enlarged light/dark before/isolated/rest composites. Five spans preserve thin antialiased wire silhouettes; deliberately avoid roof, poles and intersections. Initial domain grazed support bracket, narrowed start from x195 to x216. Purple fringe and weak dark-sky visibility remain; no visual change after recomposition.",
+    "reference": "https://commons.wikimedia.org/wiki/File:Katedra_Gorzow_2022.jpg",
+    "source_reference_reobserved": false,
+    "next": "Keep the original and selected prior matte as the best art/technical inputs. The five bounded wire spans are now independently editable; remaining supports, crossings and roof-overlaid cables are explicitly unassigned. Before extending the mask, correct the clock block, dome, blind arches and wider framing against the pinned photograph. Then remap the complete network at the corrected geometry and address low contrast/purple fringe on dark sky; do not repeat the same ownership pilot. No production BASE or DEPTH approval.",
+    "script": "scripts/wallpapers/replay_gorzow_wire_ownership.py",
+    "report": "docs/wallpapers/audit/2026-12-06/gorzow-wire-ownership.json",
+    "proof": {
+      "file": "QA-20261206-Gorzow-wire-ownership.zip",
+      "bytes": 2535631,
+      "sha256": "0629e3913c852258312f5149c9ae8d6330cd5877cf87b359a4af3ea65071badb",
+      "local_zip_crc_full_readback": true,
+      "not_for_intake": true
+    },
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 4,
+    "production_ready": false,
+    "limitations": [
+      "No open PR, four original handoffs pending; no new Hiellego donor in mounted inputs.",
+      "Native DNS unavailable; only small mask is published through connector; full layers local diagnostic ZIP. No production audit or actual shared sky composition.",
+      "Exact pinned photo preview unavailable; prior art decision unchanged. No change to runtime or agent."
     ]
   }
 }
