@@ -1,5 +1,10 @@
 
 
+## 2026-12-06 — Cztery zweryfikowane mastery trwale na main (kandydaci)
+
+Sopot, Elbląg, Kalisz, Gorzów: z PR #24–27 przeniesiono wyłącznie 16 uprzednio zweryfikowanych plików kandydatów (bez scalania pozostałej historii). Main `63e038065f9caf63a017e223ab91bc5e7d1ee210`: pełny readback 16/16, SHA-256 i rozmiary 12/12 zgodne z poprzednim niezależnym odczytem, 4 receipt zgodne z przypiętymi blobami, nowe pomiary SHA-256 zapisane. Cztery oryginały 9 596 988 B, 1672×941. ACCEPT_FOR_REPAIR, bez nowych DONE, bez zmian runtime. Native DNS nadal niedostępny, brak nowego artystycznego QA. Raport: docs/wallpapers/audit/2026-12-06/four-new-main-candidate-readback.json.
+
+
 ## 2026-12-06 — Odbiór czterech rzeczywistych przekazań z telefonu
 
 PR #24–27: Sopot, Elbląg, Kalisz, Gorzów. Pełne SHA-256 i rozmiary 12 plików receipt zweryfikowane na przypiętych rewizjach; wszystkie cztery mastery zgodne z oryginalnym ZIP i Git blob, REF/camera bez zmian. Zachowano wcześniejszą ocenę ACCEPT_FOR_REPAIR po ponownym obejrzeniu identycznych oryginałów. HANDOFF REVIEWED, 4/4 → 0/4. Bez nowych DONE, zmian runtime, generacji lub napraw pikseli; PR pozostają draft, finalny readback main i produkcyjny QA oczekują. Następne kroki: korekta geometrii oraz niezależne TODO. Raport: docs/wallpapers/audit/2026-12-06/four-new-intake-reconciliation.json.
