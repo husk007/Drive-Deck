@@ -1693,3 +1693,8 @@ V2: trzy oddzielne maski istniejących latarni, 3368 + 1659 + 922 = 5949 nieprze
 ## 2026-12-07 — niezależny pełny odczyt bajtów Legnicy i Płocka
 
 PR #30 i #29: 6/6 pełnych plików (master PNG, intake JSON, review JPG dla każdej sceny) identycznych bajtowo na przypiętych HEAD PR i main; 6/6 SHA-256 i rozmiarów zgodnych z receipt, 2/2 receipt identyczne. Odczyt Base64 przez złącze GitHub i niezależne SHA-256 w JS (wektor abc PASS), nie tylko Git SHA-1. Mastery 1672×941 z nagłówków PNG; bez nowego dekodowania pikseli lub oceny artystycznej. PR #28 nieukończony z powodu limitu wywołań, nie odrzucony. Aktualne ścieżki packera i czterech plików renderera odczytane. 62/610 DONE, 51 REWORK, 1 REVIEW, 496 TODO, 4/4 aktywne handoffy; żadnej zmiany statusu produkcyjnego, nowych generacji ani QA. Raport: `docs/wallpapers/audit/2026-12-07/intake-independent-byte-readback.json`. Native DNS nadal niedostępny; odczyt w złączu nie stanowi natywnego dostępu kompozytora.
+
+
+## 2026-12-07 — domknięcie bieżącej bramki bajtowej Zielonej Góry i Hiellego
+
+PR #28: wszystkie cztery pełne pliki (w tym receipt) zgodne bajtowo z aktualnym main, SHA-256 i rozmiary zgodne z receipt. Hiellego: cztery pełne PNG (endpoint-v2, stary donor, zarejestrowany patch i porównanie) zgodne z raportem 04.12; nadal brak natywnego odtworzenia i nowego materiału artystycznego. Nie zmieniono wyboru mastera ani statusów. 62/610 DONE, 51 REWORK, 1 REVIEW, 496 TODO, 4/4 handoffy. Raport: `docs/wallpapers/audit/2026-12-07/zielona-hiellego-current-byte-gate.json`. Brak nowych generacji, zmian pikseli i pełnego QA.
