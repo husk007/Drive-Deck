@@ -1,5 +1,10 @@
 
 
+## 2026-12-07 — Wałbrzych: wykonalność szerszego kadru i wstępna segmentacja
+
+V2 lokalna estymacja alfy usuwa silny spill magenty (q>40: 4942 → 0), 8374 piksele częściowo przezroczyste, 737352 dolnych pikseli bez zmian. 14/14 powtórzeń PNG bajtowo identycznych. Obejrzano faktyczne kompozyty na jasnym/ciemnym tle oraz detale horyzontu i wieży; nadal lokalne różowo-zielone obwódki. Jednolita skala 0,75 daje szacowaną szerokość zamku 45,53% zamiast 60,71% i margines górny 126 px zamiast 70 px; 43,73% całego kadru bez źródłowych pikseli, w tym wymienne niebo. Wymaga rzeczywistego poszerzenia lasu, nie rozciągania. Oryginał nadal najlepszym masterem, REWORK/QUEUED, V2 jedynie odwracalna próba techniczna. ZIP diagnostyczny `QA-20261207-Walbrzych-framing-matte.zip` lokalnie, nie do importu. 4/4 aktywne przekazania bez zmian, 62/610 DONE, 51 REWORK, 1 REVIEW, 496 TODO. Brak nowej generacji, odbioru BASE i końcowego QA. Raport: `docs/wallpapers/audit/2026-12-07/walbrzych-framing-matte.json`.
+
+
 ## 2026-12-07 — zbiorcze przekazanie trzech oczekujących masterów
 
 Odtworzono jedną paczkę transportową `DriveDeck-20261207-three-pending-masters.zip` (8535550 B, SHA-256 `e37b0265b9b4e0c40979d15f18a1f0c7827a14234b4f7e81081734054b5e7631`) z trzema wcześniej zaakceptowanymi RGB masterami Koszalina, Słupska i Wałbrzycha. Pełne bajty zgodne z oryginałami, rejestrem i indywidualnymi ZIP; manifest, CRC i pełny odczyt nowego ZIP PASS. Tarnów pominięty: brak dokładnego oryginału, nie zastąpiono wersją naprawczą. Bez nowych handoffów/odbiorów, bez zmiany statusów, kolejka 4/4; 62/610 DONE. Brak nowego PR/receipt. Lokalna paczka opcjonalna; żadnych zmian agenta. Raport: `docs/wallpapers/audit/2026-12-07/three-pending-master-bundle.json`.

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261207T1258Z-walbrzych-frame",
+  "source_head": "ac9303b65015e8b48ca295c1d1bad0e4e4af9709",
+  "lease_commit": "a9a4e8281e2d24cb1dd3a8ca2583fd77c82fec13",
+  "task_id": "walbrzych-ksiaz:BASE",
+  "scene_id": "walbrzych-ksiaz",
+  "candidate_id": "walbrzych-ksiaz-20261207T0856Z-first-master-v1",
+  "fixture_id": "walbrzych-ksiaz-20261207T1258Z-framing-matte-v2",
+  "decision": "PASS_PRELIMINARY_MATTE_AND_FRAME_FEASIBILITY_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "walbrzych-ksiaz-20261207T0856Z-first-master-v1"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "walbrzych-ksiaz-20261207T0856Z-first-master-v1",
+    "lease_released": true
+  },
+  "source": {
+    "sha256": "7cc5cd5b93c378d2aaea80a23008c48baac91fd2fdb9dd2ea9fa83bf432df6ef",
+    "bytes": 2774799,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "full_native_decode": true,
+    "origin": "exact mounted previous ImageGen original, no new generation"
+  },
+  "reference": {
+    "reference_blob": "26d37df23a7601023e6435f9c48ff230a056e6b6",
+    "camera_blob": "58490b8bb43f7d0e073b4285a03480308801ceb2",
+    "observed": [
+      "https://is.waw.pl/wp-content/uploads/2025/06/zamek-ksiaz-10.jpg",
+      "https://krokzahoryzont.pl/wp-content/uploads/blog/Zamek-Ksiaz/punkt-widokowy-zamek-ksiaz-na-walbrzychu.webp",
+      "https://turystyka.wp.pl/kolejny-tunel-pod-zamkiem-ksiaz-francuz-twierdzi-ze-znalazl-do-niego-wjazd-6810110928628352a"
+    ],
+    "previous_marta_jelen_photo_open_failed": true,
+    "photo_pixels_copied": false,
+    "camera_frozen": false
+  },
+  "method": "Native RGB V1 hard threshold q=min(R,B)-G >=180; V2 local nearest confident foreground and sky samples, constrained mixing-model alpha, regularized unassociated foreground and bounded chroma reduction within 9 px of key or q>25 above y=500; preserve confidently non-key interior. V2 compared on light and dark backgrounds. Separate uniform 0.75 resize to 1254x706 with offset (209,74) and explicit missing-coverage mask. No invented forest, no production composite.",
+  "metrics": {
+    "V1": {
+      "transparent": 623176,
+      "partial": 0,
+      "opaque": 950176,
+      "visible_q_gt_40": 4942,
+      "visible_q_gt_8": 8669,
+      "outside_domain_changes": 0
+    },
+    "V2": {
+      "transparent": 621385,
+      "partial": 8374,
+      "opaque": 943593,
+      "visible_q_gt_40": 0,
+      "visible_q_gt_8": 4255,
+      "outside_domain_changes": 0
+    },
+    "domain_pixels": 648395,
+    "protected_lower_pixels": 737352,
+    "repeatability": "14/14 byte-identical PNGs across two complete runs; measurements.json identical",
+    "zip_entries": "16/16 full byte equality and CRC PASS"
+  },
+  "framing": {
+    "uniform_scale_requested": 0.75,
+    "resampled_dimensions": [
+      1254,
+      706
+    ],
+    "offset": [
+      209,
+      74
+    ],
+    "source_coverage_pixels": 885324,
+    "unknown_pixels": 688028,
+    "unknown_percent": 43.73,
+    "estimated_castle_width_before_percent": 60.71,
+    "estimated_castle_width_after_percent": 45.53,
+    "estimated_top_margin_before_px": 70,
+    "estimated_top_margin_after_px": 126,
+    "unknown_left_right_px": [
+      209,
+      209
+    ],
+    "unknown_bottom_px": 161,
+    "not_a_master": true
+  },
+  "outputs": {
+    "rgba": {
+      "name": "V2_rgba.png",
+      "bytes": 2344783,
+      "sha256": "d3a3efac0b69409b146ceaa2805409452903dca7c02eac2fbc78d7bdc2395863"
+    },
+    "alpha": {
+      "name": "V2_alpha.png",
+      "bytes": 20556,
+      "sha256": "6d6753c97311e054d63f3b67cf6fdd09bc2cf9e6701cec65e46839422bebff3f"
+    },
+    "light": {
+      "name": "V2_day.png",
+      "bytes": 2045306,
+      "sha256": "721d5f457a2eafb1939f509af4cc40408aa323ab9d87a9340ff39289f3dc5809"
+    },
+    "dark": {
+      "name": "V2_dark.png",
+      "bytes": 2042832,
+      "sha256": "f9203b7d29362901c46cffa5782a3a1dbeddf3b2417f064cfd994400f1967943"
+    },
+    "coverage": {
+      "name": "frame_075_coverage.png",
+      "bytes": 3038,
+      "sha256": "9d7df6c7898fc6d65771005524846af74a4bb75eb755731e66876bd7229e45b6"
+    },
+    "frame": {
+      "name": "frame_075_missing_context.png",
+      "bytes": 1195686,
+      "sha256": "485802fbeed90015e33ead15c4e62713f547879b58813cdef17941d256d5eb1b"
+    },
+    "script": {
+      "name": "pilot_walbrzych.py",
+      "bytes": 5304,
+      "sha256": "af9966f307310c068e9714f2a22c9f2f0adae5e67ccf2dc96fe291028cde3c00",
+      "git_blob_sha": "817310d03da1f96ce8e324f13634f813cda33ae1",
+      "local_only": true
+    },
+    "measurements": {
+      "name": "measurements.json",
+      "bytes": 3124,
+      "sha256": "e2572cfdc2b642feb6320b556690e4880868c59fa43c067b08445b8e32ddc1ce"
+    },
+    "local_archive": {
+      "name": "QA-20261207-Walbrzych-framing-matte.zip",
+      "bytes": 14375823,
+      "sha256": "881f51832ec40b21a8399a82d5a11008556ec9ee3f51cddb8ddb1fcdeb0c1647",
+      "importable": false
+    }
+  },
+  "visual": "Actual original, V2 light/dark composites, V1/V2 horizon detail, V2 tower detail and frame feasibility image viewed. Strong magenta horizon rim greatly reduced, main silhouette and ground maintained; some dull pink/green halo remains at distant canopy and tower lantern openings. Original retains recognizable castle but main tower dome and left turret are oversized and right wing perspective too flat. Wider framing looks proportionally better, but 43.73% of complete frame lacks source coverage (including replaceable sky), so not a valid new master. Dark background test not physically relit night scene.",
+  "next_action": "Retain original native RGB art master and pending handoff; V2 is a reversible preliminary matte for original geometry, not production BASE. Uniform 0.75 framing is feasible geometrically (estimated castle width 45.53%, upper margin 126 px), but requires new registered outpainting of forest at both edges and foreground (209 px on each side, 161 px below; source coverage 56.27% including sky). Do not stretch, mirror or fill unknown forest procedurally. Keep original camera until a genuinely new bounded art method or donor is available; correct tower silhouette, right wing perspective and terrace/foliage occlusion first, then decide frame and re-register all layers. Residual pink/green in lantern openings and distant canopy needs local edge review after selected geometry; do not repeat broad chroma passes. No freeze, final export or DONE until complete contract, real composites and remote full readback.",
+  "pr_check": "Latest PR #30 on Dec 6, #24–30 already open/recorded; no new intake in latest search, no new receipt or phone proof.",
+  "runtime_review": {
+    "packer": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+    "SceneArtRepository": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+    "WallpaperEngine": "aaad9ef03aec14a05b2a44287128aaa2410473b3",
+    "WallpaperPainter": "a0576909356af3f10a39a06758d5a8d70fa45942",
+    "CarSurfaceRenderer": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+    "contract": "Current pinned packer read, 1672x941 with despill; four previously registered runtime blobs re-read, direct paths not resolved, no code changes."
+  },
+  "limitations": [
+    "Native DNS unavailable for full binary transfer; archive and script local only, report/registers remote.",
+    "Hiellego new registered lower-facade donor not established; no new handoff while queue 4/4.",
+    "No new art generation, true outpainting, final audit_assets/optimize_png_idat for production output, final layer separation or fully lit night composite."
+  ],
+  "active_handoffs": 4,
+  "new_handoffs": 0,
+  "new_generations": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "production_ready": false
+}
