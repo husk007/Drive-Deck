@@ -8453,5 +8453,128 @@
       "DONE": 62,
       "N_A": 0
     }
+  },
+  "last_koszalin_branch_matte": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261207T0557Z-koszalin-branch-matte",
+    "source_head": "ca100bf5d2ee7e5a85973b6c5ff19884f91a7e48",
+    "lease_commit": "a9cb389f18bf849dee7f176d6b31aefdcbbdd050",
+    "task_id": "koszalin-katedra:BASE",
+    "scene_id": "koszalin-katedra",
+    "fixture": {
+      "id": "koszalin-katedra-20261207T0557Z-branch-matte-v3",
+      "scene_id": "koszalin-katedra",
+      "task_id": "koszalin-katedra:BASE",
+      "report": "docs/wallpapers/audit/2026-12-07/koszalin-branch-matte.json",
+      "source_sha256": "b9d10df6e38614b71367262359cce563811605a710a2edc02a6ea0594c6f1c4e",
+      "decision": "PARTIAL_LOCAL_BRANCH_MATTE_PROGRESS",
+      "preferred": "V3",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "local_zip": {
+        "name": "QA-20261207-Koszalin-branch-matte.zip",
+        "bytes": 23576488,
+        "sha256": "5589a43e40508cb7ff22b206a88d8bcc278aa85ad3cb7305835a8a3d0c431e1f",
+        "members": 13,
+        "exact_members_verified": true,
+        "script": "pilot_koszalin_branch_matte.py",
+        "script_sha256": "781b6e0a45dc1940d3f27b462f7f924118c9d45a605baff6a5d59b2dee8039e7",
+        "transport": "local diagnostic only; not a handoff"
+      },
+      "replay_exact_pngs": 11,
+      "production_ready": false
+    },
+    "reference": {
+      "url": "https://cikit.koszalin.pl/application/files/3416/6298/1241/20.14_Easy-Resize.com.jpg",
+      "reference_blob": "84804da52d48cb5d8e73b972b163683129d9fcff",
+      "camera_blob": "127353b5715bdf86a4d178fcd462952cc4087470",
+      "observed": true,
+      "inventory": "Single tower, brick Gothic nave, green roof, foreground monument; deciduous trees and evergreen, paved square and green margins. No water visible; lamp positions not verified. Monument, chapel geometry and planting differ from master. No photo pixels copied."
+    },
+    "source": {
+      "sha256": "b9d10df6e38614b71367262359cce563811605a710a2edc02a6ea0594c6f1c4e",
+      "bytes": 3260899,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "archive_crc_pass": true,
+      "original_png_equals_zip_member": true
+    },
+    "method": "Measured sky median RGB 248,2,252; q=min(R,B)-G, y<720. V1 binary q>=120. V2 local nearest stable foreground/chroma-interpolated alpha only near strong sky core (12px dilation), V3 removes connected and disconnected key-colored gaps via bounded full q>10 domain and nearest stable foreground color. Preserve original opaque RGB outside domain and all lower pixels. Not a physical ground-truth alpha solve.",
+    "metrics": {
+      "V1": {
+        "visible_magenta_gt40": 17118,
+        "visible_magenta_gt80": 9153,
+        "partial_alpha": 0,
+        "transparent": 512495
+      },
+      "V2": {
+        "visible_magenta_gt40": 3540,
+        "visible_magenta_gt80": 2703,
+        "partial_alpha": 68096,
+        "transparent": 463840
+      },
+      "V3": {
+        "visible_magenta_gt40": 0,
+        "visible_magenta_gt80": 0,
+        "partial_alpha": 72833,
+        "transparent": 463840,
+        "opaque": 1036679,
+        "changed_outside_domain": 0,
+        "protected_lower_pixels": 369512,
+        "protected_lower_changes": 0
+      },
+      "fine_branch_regions": {
+        "left": {
+          "V1_nonzero": 73748,
+          "V3_nonzero": 98075,
+          "V3_partial": 35064
+        },
+        "right": {
+          "V1_nonzero": 25994,
+          "V3_nonzero": 42466,
+          "V3_partial": 22927
+        }
+      }
+    },
+    "output_hashes": {
+      "V3_foreground": "077746caff672b4544d8a1ee218141fb29ada1eafa4a5811049746f8b8dfc808",
+      "V3_alpha": "6c8b28bc821c203937d97884960af0604e051b9639e54a694be2819d1980e536",
+      "V3_day": "2c835b0db1c72ac540411e9fc3b34a79463e5c9be1deca41ace3a8fa5f39c4dc",
+      "V3_night": "4f2467f4f264805053dc42bc2944cb4fc700bd799a85a7374b3848ac9ac08af4"
+    },
+    "visual_review": "Observed actual native original, official CIT photo, V1 and V2 night and V3 day/night. V1 pink edges; V2 isolated pink holes near evergreen and right trees; V3 removes these and preserves fine-branch silhouettes better than V1. Residual grey/green fringes, weak ghost-like branch edges and evergreen background haze are still visible. Metric q>40 zero is not proof of correct alpha. Day/night are flat-color diagnostic backdrops, not runtime lighting or full scene preview. Geometry not improved; retain original.",
+    "selection": "Hiellego needs genuinely new registered lower-facade donor or bounded art reconstruction; no corresponding new local source. Four recovered former TODO scenes now REWORK, not undelivered. Koszalin chosen as one concrete gate using verified local bytes; existing handoff untouched.",
+    "pr_check": "HEAD ca100bf; no intake newer than #30. PRs #24–30 still open; previous main receipts exist. No new intake receipts. Legnica readback metadata re-read; no new full remote binary readback.",
+    "runtime_review": "Packer and four Kotlin renderer components read at source HEAD; 1672x941, flattened foreground WebP, SHA-256 verified by repository code. No code change.",
+    "before": {
+      "status": "REWORK",
+      "iteration": "QUEUED",
+      "handoff": "WAITING_UPLOAD"
+    },
+    "after": {
+      "status": "REWORK",
+      "iteration": "QUEUED",
+      "handoff": "WAITING_UPLOAD",
+      "lease_released": true
+    },
+    "next_action": "Retain exact native RGB original (first-master-v1) as best master; V3 is a reversible diagnostic only, never production. Do not iterate the same chroma threshold method before geometry repair. Next bounded artistic correction of monument (head, staff, plaque) and side chapel roof/door topology against official CIT photo, then safe tower margin and tree footprints; reapply matte only to unchanged geometry. For revised matte use material-specific edge ownership or local foreground estimation near fine branches and evergreen, because grey/green halos remain. No roots/crowns or camera freeze until geometry registered; no BASE DONE without all outputs, real composites, audit and native readback.",
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 49,
+      "REVIEW": 1,
+      "TODO": 498,
+      "IN_PROGRESS": 0,
+      "BLOCKED": 0,
+      "N_A": 0
+    },
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "active_handoffs": 2,
+    "limitations": [
+      "Native DNS fails; diagnostic PNGs not uploaded; remote binary readback and production audit not performed.",
+      "No new artistic generation or geometry correction. No agent/runtime/workflow/schedule changes."
+    ]
   }
 }
