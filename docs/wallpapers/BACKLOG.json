@@ -116,13 +116,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261207T0557Z-koszalin-branch-matte",
+    "started_at": "2026-12-07T05:57:09Z",
+    "lease_expires_at": "2026-12-07T06:55:00Z",
+    "source_head": "ca100bf5d2ee7e5a85973b6c5ff19884f91a7e48",
+    "task_ids": [
+      "koszalin-katedra:BASE"
+    ],
+    "mode": "bounded technical branch-matte pilot on verified native RGB, not production",
+    "previous_statuses": {
+      "koszalin-katedra:BASE": "REWORK"
+    }
+  },
   "updated_on": "2026-12-07",
   "status_counts": {
     "TODO": 498,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "REVIEW": 1,
-    "REWORK": 49,
+    "REWORK": 48,
     "BLOCKED": 0,
     "DONE": 62,
     "N_A": 0
@@ -22636,7 +22648,7 @@
       "id": "koszalin-katedra:BASE",
       "scene_id": "koszalin-katedra",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "koszalin-katedra:REF"
       ],
@@ -22655,15 +22667,20 @@
         "2026-12-07: Actual native RGB master visually inspected and compared with actual official CIT 1000x750 photograph (same URL as reservation). All five identity landmarks are present: polygonal brick apse and nave, pointed windows, steep divided green roof, single square tower with dark pyramidal roof/onion lantern, foreground monument on raised platform. The wide scene is coherent and recognizable. Repairable: monument incorrectly has mitre and simple straight cross instead of the observed head/pastoral staff configuration; pedestal missing bronze plaque; side chapel roofs need steep transverse gables and actual door openings; tower too broad/forward, clock/inset panels and dormer details differ; church cross is only a few pixels below top edge, foreground narrow. Left foreground trunk much larger and displaced versus photograph; right deciduous trees and evergreen/hedges present but footprints must be aligned with actual source, not invented. Green ground remains to neutralize separately; no water or lit windows; lamps not proven. Flat magenta valid raw RGB, alpha not delivered. No fatal identity defect. Minor window divisions, stone color, paving and background facades tolerable before freeze; no N_A granted. Retain exact native original. First correct the monument silhouette, staff and plaque and side chapel roof/door topology via bounded art repair with actual CIT reference; preserve rest of scene, then adjust tower/dormer and safe cross margin before freezing. Inventory and register actual tree planting points, separate branches, evergreen and hedge ownership from architecture and near/far terrain. Matte sky including fine branch gaps; verify day/night edge composites, monument depth and window/light masks; neutralize seasonal green ground, no artificial water or lamps. Then export all BASE roles, audit_assets.py, optimize_png_idat.py, full remote byte readback; no DONE until production contract passes. docs/wallpapers/audit/2026-12-07/koszalin-first-master-recovery.json"
       ],
       "queue_order": 408,
-      "updated_at": "2026-12-07T04:59:17Z",
-      "attempts": 1,
-      "lease": null,
+      "updated_at": "2026-12-07T05:57:09Z",
+      "attempts": 2,
+      "lease": {
+        "run_id": "wallpapers-20261207T0557Z-koszalin-branch-matte",
+        "started_at": "2026-12-07T05:57:09Z",
+        "expires_at": "2026-12-07T06:55:00Z",
+        "source_head": "ca100bf5d2ee7e5a85973b6c5ff19884f91a7e48"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": null,
+        "active_method": "Compare binary chroma key against local-foreground color-line unmixing on fine branches; preserve opaque cores; render day/night QA",
         "progress_evidence_required": true,
         "next_action": "Retain exact native original. First correct the monument silhouette, staff and plaque and side chapel roof/door topology via bounded art repair with actual CIT reference; preserve rest of scene, then adjust tower/dormer and safe cross margin before freezing. Inventory and register actual tree planting points, separate branches, evergreen and hedge ownership from architecture and near/far terrain. Matte sky including fine branch gaps; verify day/night edge composites, monument depth and window/light masks; neutralize seasonal green ground, no artificial water or lamps. Then export all BASE roles, audit_assets.py, optimize_png_idat.py, full remote byte readback; no DONE until production contract passes.",
         "best_master": "koszalin-katedra-20261207T0358Z-first-master-v1",
