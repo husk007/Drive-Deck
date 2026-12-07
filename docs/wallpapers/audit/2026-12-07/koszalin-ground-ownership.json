@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261207T1500Z-koszalin-ground-ownership",
+  "source_head": "90c221318e5934acab15e7e37bd37b353e4bf93a",
+  "lease_commit": "fc4546a776312add1b49196e463cba0c609be0b6",
+  "task_id": "koszalin-katedra:BASE",
+  "scene_id": "koszalin-katedra",
+  "source_candidate_id": "koszalin-katedra-20261207T0358Z-first-master-v1",
+  "fixture_id": "koszalin-katedra-20261207T1500Z-ground-ownership-v3",
+  "decision": "PARTIAL_REVERSIBLE_GROUND_CHROMA_OWNERSHIP_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source": {
+    "sha256": "b9d10df6e38614b71367262359cce563811605a710a2edc02a6ea0594c6f1c4e",
+    "bytes": 3260899,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "full_native_decode": true
+  },
+  "reference": {
+    "observed": [
+      "https://cikit.koszalin.pl/application/files/3416/6298/1241/20.14_Easy-Resize.com.jpg",
+      "https://mynaszlaku.pl/wp-content/uploads/2021/10/koszalin-atrakcje-turystyczne-0006.jpg"
+    ],
+    "finding": "Official CIT image shows retaining wall and grass, rooted trees, hedges, paving, monument and cathedral; no water visible. Master right-hand grass patch has strongly baked yellow-green tone. Reference used only for semantic context; no photograph pixels copied."
+  },
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "koszalin-katedra-20261207T0358Z-first-master-v1"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "koszalin-katedra-20261207T0358Z-first-master-v1",
+    "preferred_local_fixture": "koszalin-katedra-20261207T1500Z-ground-ownership-v3",
+    "lease_released": true
+  },
+  "method": "Bounded manually registered ground polygon, root exclusions, luminance-preserving linear RGB attenuation toward muted earthy chromaticity. V1/V2 conservative root exclusions leave conspicuous green wedges; V3 adaptive grass chroma classification extends coverage around roots. Exact RGB restoration using opaque original-state overlay only over changed pixels. No geometry change.",
+  "metrics": {
+    "v1": {
+      "changed_pixels": 10980,
+      "outside_domain_changed": 0,
+      "restored_rgb_differences": 0,
+      "linear_chroma_spread_before": 0.24383579592375246,
+      "linear_chroma_spread_after": 0.16126000406164512
+    },
+    "v2": {
+      "changed_pixels": 10980,
+      "outside_domain_changed": 0,
+      "restored_rgb_differences": 0,
+      "linear_chroma_spread_before": 0.24383579592375246,
+      "linear_chroma_spread_after": 0.11172719286934522
+    },
+    "v3": {
+      "changed_pixels": 12724,
+      "outside_domain_changed": 0,
+      "restored_rgb_differences": 0,
+      "linear_chroma_spread_before": 0.2403314029773972,
+      "linear_chroma_spread_after": 0.13296415527385078,
+      "linear_luminance_mean_abs_error": 0.0006777313594106727,
+      "linear_luminance_max_abs_error": 0.0023000123638736714
+    },
+    "replay": "11 PNG + pre-annotation measurements JSON byte-identical across two executions; final archive 13/13 full readback and CRC PASS"
+  },
+  "outputs": {
+    "archive": {
+      "name": "QA-20261207-Koszalin-ground-ownership.zip",
+      "bytes": 9830690,
+      "sha256": "86694c71c628ff70e17ac9c405f7fcc062addb2c722d7e05835f879b90e53118",
+      "importable": false
+    },
+    "script": {
+      "path": "scripts/wallpapers/repair_koszalin_ground.py",
+      "bytes": 5271,
+      "sha256": "d70c51d4e22ec8ec3e6138e5f5d7597970747f158e3c27df57ea2048e5e18721",
+      "git_blob": "120929db0bd666c539d91cbf7f12466fb4b473e3"
+    },
+    "neutral": {
+      "name": "V3-neutral.png",
+      "bytes": 2877494,
+      "sha256": "64802482025b54e01218c9a59286adcfb2f3ca3a21e03192f1b75f8b922a1a01"
+    },
+    "overlay": {
+      "name": "V3-original-state-overlay.png",
+      "bytes": 37758,
+      "sha256": "44effeefa744ef5564cc9ab78c2b0a88c3d6b5ddbaf20ea3848c6cd61aa84c8f"
+    },
+    "mask": {
+      "name": "V3-ground-ownership.png",
+      "bytes": 3842,
+      "sha256": "fd8ec2bfe330e84a601e2f92e4ff620aa369cb590ff3bc4a3844c4fa467323f0"
+    },
+    "comparison": {
+      "name": "V3-comparison.png",
+      "bytes": 370945,
+      "sha256": "b4172e825e980df4fefe3a0923951fce3ec0f1ae001590535a3da9939e4b7f3d"
+    },
+    "measurements": {
+      "name": "measurements.json",
+      "bytes": 4367,
+      "sha256": "deb7752b47bfd8f9528c22cba7db78da322a3b43f75f7d32e39956813039e670"
+    }
+  },
+  "visual": "Actual master and official CIT photo inspected; V2 and V3 comparison crops opened. V3 reduces prominent artificial green wedges around trunks while retaining dark trunk silhouettes. Thin uncorrected grass band along retaining wall and residual chroma at root contacts remain; grass texture persists. Not final seasonal ground, true BASE alpha, or production weather/depth composite.",
+  "next_action": "Retain exact native RGB original as best durable master; V3 ground chroma/ownership is a source-specific reversible technical fixture only. Do not repeat sky chroma or grass neutralization without new input. Actual CIT monument head/staff/plaque and side chapel roof/door topology still require bounded registered artistic reconstruction; then tower margin and planting footprint. Reapply V3 only if exact geometry/source verified; resolve grass edge and root contact after camera freeze and separate foliage/ground from architecture. No roots/crowns or BASE DONE until full layer export, actual shared sky/depth/weather composite, audit and native readback.",
+  "pr_check": "Actual main and PR list inspected. Open #24–30 date from previously reconciled intake; no newer PR or receipt for four current WAITING_UPLOAD. No reimport or duplication.",
+  "runtime_review": {
+    "packer": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+    "SceneArtRepository": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+    "WallpaperEngine": "aaad9ef03aec14a05b2a44287128aaa2410473b3",
+    "WallpaperPainter": "a0576909356af3f10a39a06758d5a8d70fa45942",
+    "CarSurfaceRenderer": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+    "note": "All five actual paths resolved from current recursive tree and read. No runtime edits."
+  },
+  "limitations": [
+    "Full diagnostic binaries local; direct DNS temporary failure. No new registered Hiellego donor available in mounted files. Queue full; no new generation or handoff.",
+    "Technical ground color work chosen independently of blocked artistic correction; does not establish exact tree root geometry or neutral ground production acceptance. No complete production audit, optimization or BASE/full QA."
+  ],
+  "active_handoffs": 4,
+  "new_handoffs": 0,
+  "new_generations": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "production_ready": false
+}
