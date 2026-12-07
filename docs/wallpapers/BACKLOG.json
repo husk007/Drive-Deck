@@ -116,11 +116,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-07T06:00:24Z",
+  "active_run": {
+    "run_id": "wallpapers-20261207T0658Z-slupsk-first-master",
+    "started_at": "2026-12-07T06:58:50Z",
+    "lease_expires_at": "2026-12-07T07:55:00Z",
+    "source_head": "1a1ced571b0b767d0a5ebb5ab21a5e2fd37ffc71",
+    "task_ids": [
+      "slupsk-ratusz:BASE"
+    ],
+    "mode": "manual handoff; one new independent BASE master",
+    "previous_statuses": {
+      "slupsk-ratusz:BASE": "TODO"
+    }
+  },
+  "updated_on": "2026-12-07T06:58:50Z",
   "status_counts": {
-    "TODO": 498,
-    "IN_PROGRESS": 0,
+    "TODO": 497,
+    "IN_PROGRESS": 1,
     "REVIEW": 1,
     "REWORK": 49,
     "BLOCKED": 0,
@@ -22989,7 +23001,7 @@
       "id": "slupsk-ratusz:BASE",
       "scene_id": "slupsk-ratusz",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "slupsk-ratusz:REF"
       ],
@@ -23006,7 +23018,24 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
       ],
-      "queue_order": 420
+      "queue_order": 420,
+      "lease": {
+        "run_id": "wallpapers-20261207T0658Z-slupsk-first-master",
+        "started_at": "2026-12-07T06:58:50Z",
+        "expires_at": "2026-12-07T07:55:00Z",
+        "source_head": "1a1ced571b0b767d0a5ebb5ab21a5e2fd37ffc71"
+      },
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "FIRST_MASTER",
+        "previous_status": "TODO",
+        "active_method": "Independent reference-aware neutral RGB generation",
+        "progress_evidence_required": true,
+        "next_action": "Recover actual generator output, inspect against pinned city photo, preserve original, register only if visual gate passes."
+      },
+      "attempts": 1,
+      "updated_at": "2026-12-07T06:58:50Z"
     },
     {
       "id": "slupsk-ratusz:DEPTH",
