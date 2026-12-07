@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261207T2157Z-two-scene-viewport-gate",
+  "source_head": "bc01f93ddaa5c8940ca96ff923cf3e934fc7336f",
+  "report": "docs/wallpapers/audit/2026-12-07/slupsk-walbrzych-viewport-gate.json",
+  "decision": "FAIL_ULTRAWIDE_VIEWPORT_LANDMARK_VISIBILITY_DIAGNOSTIC",
+  "method": "Read-only independent technical gate. Pillow BILINEAR proxy of current SceneArt.coverBottom and WallpaperPainter.drawCover integer destination rectangle. Actual source-pinned existing day/dark composites, no fresh generation or art decision. Gray side margins indicate unknown material, not production output.",
+  "source_code": {
+    "packer": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+    "SceneArtRepository": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+    "WallpaperEngine": "aaad9ef03aec14a05b2a44287128aaa2410473b3",
+    "WallpaperPainter": "a0576909356af3f10a39a06758d5a8d70fa45942",
+    "CarSurfaceRenderer": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+    "SceneArt": "6f5b3dd0e553ddac5e06209794847feb763ea191"
+  },
+  "native_canvas": [
+    1672,
+    941
+  ],
+  "views": [
+    [
+      800,
+      480
+    ],
+    [
+      1024,
+      600
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      720
+    ]
+  ],
+  "draw_rects": [
+    [
+      -26,
+      0,
+      854,
+      482
+    ],
+    [
+      -21,
+      0,
+      1068,
+      601
+    ],
+    [
+      0,
+      0,
+      1281,
+      722
+    ],
+    [
+      0,
+      -360,
+      1921,
+      1082
+    ]
+  ],
+  "top_crop_native_px": [
+    0,
+    0,
+    0,
+    313.09
+  ],
+  "scenes": {
+    "slupsk-ratusz": {
+      "original_sha256": "c17197d0dd429948485275b63d400df060a1f0ceb62450debde7d11e569fa311",
+      "original_bytes": 2835190,
+      "matte_sha256": "7a74c2d41da025011c242f2adc9bb719d5747ecd0cdb709a7fac69b560412863",
+      "tip_native_xy": [
+        1070,
+        3
+      ],
+      "tip_dest_y": [
+        1.29,
+        1.74,
+        2.19,
+        -356.48
+      ],
+      "tip_clipped": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "comparison_sha256": "338c5f7e1773ec6841c76b58dc482ed6592f5a5cd7865a31d8bfeab0f9cbe8ba"
+    },
+    "walbrzych-ksiaz": {
+      "original_sha256": "7cc5cd5b93c378d2aaea80a23008c48baac91fd2fdb9dd2ea9fa83bf432df6ef",
+      "original_bytes": 2774799,
+      "matte_sha256": "d3a3efac0b69409b146ceaa2805409452903dca7c02eac2fbc78d7bdc2395863",
+      "tip_native_xy": [
+        960,
+        72
+      ],
+      "tip_dest_y": [
+        36.64,
+        45.8,
+        55.13,
+        -277.14
+      ],
+      "tip_clipped": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "comparison_sha256": "f1afa21b41952ac7c40351e3a6a03d9039c20403284eeb9764e2a0b885166259"
+    }
+  },
+  "wide_fit": {
+    "viewport": [
+      1920,
+      720
+    ],
+    "unknown_side_total_display_px": 641,
+    "full_height_8_3_canvas_width": 2510,
+    "extra_native_horizontal_px_total": 838,
+    "not_production_output": true
+  },
+  "local_archive": {
+    "name": "QA-20261207-Slupsk-Walbrzych-viewport.zip",
+    "bytes": 8443267,
+    "sha256": "04d05492d9f0fd24506fb3c3a4a8b9ef67f441ff46a7bb44f57d3f8348c65c88",
+    "members": 25,
+    "crc_and_byte_equality": "PASS",
+    "replay_script": {
+      "name": "replay_viewport_gate.py",
+      "bytes": 4805,
+      "sha256": "fa35ffc60b5052a2cfa24f7bbb7349202e7dbaf379f5947e2146467c2ea77503"
+    },
+    "full_local_report": {
+      "name": "repository-report.json",
+      "bytes": 6016,
+      "sha256": "134f59b951f51fe09fbc053a984721ba12a9c9de32a5355be01303070e2b22f1"
+    }
+  },
+  "repeatability": "22/22 byte-identical image outputs on independent replay",
+  "visual_review": "Both full comparison sheets inspected; all three narrow viewport tips remain, Słupsk has almost zero top margin; both major towers cropped on 1920x720. Fit keeps tips but shows unfilled side regions.",
+  "limitations": [
+    "Not actual Android/car screenshot, device-specific safe areas untested",
+    "Provisional mattes, flat diagnostic sky, not a new identity/reference or complete artistic review",
+    "No new art, no production layer or runtime change, no native DNS",
+    "No lease required for read-only independent low-cost diagnostic; CAS publication only after verifying no active run",
+    "Full graphics and replay script remain in actual local diagnostic archive; no claim of remote binary publication"
+  ],
+  "next_action": "Retain original masters and previously planned localized artistic corrections; incorporate landmark-safe framing before geometry freeze. For 1920x720, evaluate coherent registered side outpainting or a separately validated non-cover viewport policy. Never stretch, mirror or fill unknown context procedurally. Preserve one common transform for layers. Test on actual Android host before final QA.",
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 51,
+    "REVIEW": 1,
+    "TODO": 496
+  },
+  "active_handoffs": 4,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "production_ready": false
+}
