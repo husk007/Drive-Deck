@@ -1210,3 +1210,8 @@ Wybrano odwracalny V2 jako pomocniczy wzorzec geometrii: szerokość przekroju w
 ## 2026-12-06 — Elbląg: lokalna naprawa roślinności po rejestracji wieży
 
 Wariant V1 z nieprzekształconego własnego mastera zastępuje rozciągnięte gałęzie po lewej stronie bramy. 5094 zmienione piksele, 2806 zmian alfy, 0 poza domeną i 0 w chronionych rolach, 13/13 powtarzalnych plików. Zachowano oryginał. V2 ma wyraźniejszą widmową gałąź; V1 to pomocnicza korekta, nie zatwierdzone nasadzenia. Wciąż wymagany rzeczywisty donor/edycja prawego tylnego budynku i okapu. QA ZIP lokalny, nie do importu. 62 DONE / 46 REWORK / 1 REVIEW / 501 TODO; BASE 0/49, QA 0/49, 2/4 aktywne handoffy. Bez nowej generacji lub DONE. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/elblag-left-vegetation-donor.json).
+
+
+## 2026-12-07 — Tarnów: odzyskany pierwszy master
+
+Odzyskano wygasłą rezerwację tarnow-ratusz-20261206T2256Z-first-master z rzeczywistym RGB 1672×941, SHA-256 `c0ddd8da986366f0d48c8fa5075b471bc388261a92e960b40e09c9b019c95067`, 2357027 B. Obejrzano oryginał oraz aktualną fotografię północną Interii i źródła miejskie. ACCEPT_FOR_REPAIR: rozpoznawalny ratusz, poprawić fikcyjne drzwi północnej wieży, otwory prawej ściany, proporcje attyki i galerii oraz margines kadru. Oryginał bez konwersji; pełny ZIP/CRC/hash lokalnie PASS; WAITING_UPLOAD 1/4, lease zwolniony. 62 DONE / 48 REWORK / 1 REVIEW / 499 TODO; BASE 0/49, QA 0/49. PR #24–30 bez zmiany headów względem wcześniejszych odbiorów. Brak nowej generacji, naprawy pikseli lub końcowego QA. DNS nadal niedostępny; bez zmian agenta, runtime i harmonogramu. Raport: docs/wallpapers/audit/2026-12-07/tarnow-first-master-recovery.json.
