@@ -116,13 +116,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261207T0204Z-tarnow-clock-tone",
+    "started_at": "2026-12-07T02:04:00Z",
+    "expires_at": "2026-12-07T02:40:00Z",
+    "heartbeat_at": "2026-12-07T02:04:00Z",
+    "task_ids": [
+      "tarnow-ratusz:BASE"
+    ],
+    "mode": "candidate-only local tonal registration pilot"
+  },
   "updated_on": "2026-12-07",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 48,
+    "REWORK": 47,
     "TODO": 499,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -22224,7 +22234,7 @@
       "id": "tarnow-ratusz:BASE",
       "scene_id": "tarnow-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "tarnow-ratusz:REF"
       ],
@@ -22244,15 +22254,20 @@
         "2026-12-07: V2 preliminary matte preferred, original retained; docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json"
       ],
       "queue_order": 396,
-      "updated_at": "2026-12-07T00:58:32Z",
-      "attempts": 2,
-      "lease": null,
+      "updated_at": "2026-12-07T02:04:00Z",
+      "attempts": 3,
+      "lease": {
+        "run_id": "wallpapers-20261207T0204Z-tarnow-clock-tone",
+        "started_at": "2026-12-07T02:04:00Z",
+        "expires_at": "2026-12-07T02:40:00Z",
+        "heartbeat_at": "2026-12-07T02:04:00Z"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": null,
+        "active_method": "Conservative clock dial tonal registration only; compare pinned source with observed photo; no object removal, no geometry change, no new handoff",
         "progress_evidence_required": true,
         "next_action": "Keep exact original and V2 preliminary matte at original geometry only. No repeat broad chroma passes. Next distinct art method: correct invented north door and restore brick base/small opening, right lower-wall brick patch/openings and tower/attic and safe framing against pinned actual reference; re-register masks after geometry change. Final audit and remote readback required.",
         "best_master": "tarnow-ratusz-20261206T2256Z-first-master-v1",
