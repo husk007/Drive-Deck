@@ -116,23 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261207T0204Z-tarnow-clock-tone",
-    "started_at": "2026-12-07T02:04:00Z",
-    "expires_at": "2026-12-07T02:40:00Z",
-    "heartbeat_at": "2026-12-07T02:04:00Z",
-    "task_ids": [
-      "tarnow-ratusz:BASE"
-    ],
-    "mode": "candidate-only local tonal registration pilot"
-  },
+  "active_run": null,
   "updated_on": "2026-12-07",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 47,
-    "TODO": 499,
+    "REWORK": 48,
     "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "TODO": 499
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -22234,7 +22224,7 @@
       "id": "tarnow-ratusz:BASE",
       "scene_id": "tarnow-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "tarnow-ratusz:REF"
       ],
@@ -22251,28 +22241,42 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-07T00:05:47Z: Actual native RGB master and actual Interia 1000x666 north oblique reference re-observed, plus In Your Pocket view and municipal description. Recognizable rectangular cream lower hall, brick Renaissance attic, asymmetric north square-to-round clock tower, corbelled gallery and pointed roof, market square. No fatal identity defect. Repairable: invented pointed door at north tower foot (actual north shaft has small opening), right lower wall falsely populated with large windows instead of brick patch and sparse small openings; left/right facade proportions, oversize scrolls and double gallery arcade, roof eaves and tiny heraldic finial, near-top crop (~15px), narrow foreground. Movable planters and benches, paving and minor colors tolerable before geometry freeze. No rooted trees or water evident; no N_A granted. No weather or lit windows; flat magenta acceptable raw input, no alpha yet. Retain original exact PNG. First locally remove invented north door and restore brick base/small opening; correct right facade brick patch and openings using observed reference. Correct tower gallery/roof and attic silhouette proportion; widen coherent frame with safe finial margin and more square before freeze. Separate sky and terrain/architecture; inspect actual edge composites, register window/light masks and movable planter vegetation; no invented rooted trees or water. Then optimize, audit_assets.py and full remote byte readback; no production DONE yet. docs/wallpapers/audit/2026-12-07/tarnow-first-master-recovery.json",
-        "2026-12-07: V2 preliminary matte preferred, original retained; docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json"
+        "2026-12-07: V2 preliminary matte preferred, original retained; docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json",
+        "2026-12-07: V2 source-locked clock tone pilot; 2230 changed pixels, 0 outside panel, 0 alpha changes, 7/7 PNG replay. docs/wallpapers/audit/2026-12-07/tarnow-clock-tone.json"
       ],
       "queue_order": 396,
-      "updated_at": "2026-12-07T02:04:00Z",
+      "updated_at": "2026-12-07T02:10:00Z",
       "attempts": 3,
-      "lease": {
-        "run_id": "wallpapers-20261207T0204Z-tarnow-clock-tone",
-        "started_at": "2026-12-07T02:04:00Z",
-        "expires_at": "2026-12-07T02:40:00Z",
-        "heartbeat_at": "2026-12-07T02:04:00Z"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Conservative clock dial tonal registration only; compare pinned source with observed photo; no object removal, no geometry change, no new handoff",
+        "active_method": null,
         "progress_evidence_required": true,
-        "next_action": "Keep exact original and V2 preliminary matte at original geometry only. No repeat broad chroma passes. Next distinct art method: correct invented north door and restore brick base/small opening, right lower-wall brick patch/openings and tower/attic and safe framing against pinned actual reference; re-register masks after geometry change. Final audit and remote readback required.",
+        "next_action": "Keep exact master and V2 tonal pilot as optional source-locked patch; do not repeat broad chroma or dial tone. Next art correction must address north door/brick base and right facade, gallery, margin against observed reference. Re-register after art changes.",
         "best_master": "tarnow-ratusz-20261206T2256Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "progress_evidence": "docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json; V2 preliminary matte; 7/7 PNG replay, 1286 to 69 visible magenta pixels."
+        "progress_evidence": "docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json; V2 preliminary matte; 7/7 PNG replay, 1286 to 69 visible magenta pixels.",
+        "latest_clock_tone_pilot": {
+          "report": "docs/wallpapers/audit/2026-12-07/tarnow-clock-tone.json",
+          "source_sha256": "c0ddd8da986366f0d48c8fa5075b471bc388261a92e960b40e09c9b019c95067",
+          "decision": "PASS_LOCAL_CLOCK_TONE_PILOT_ONLY",
+          "preferred": "v2",
+          "changed_pixels": 2230,
+          "alpha_changes": 0,
+          "replay_exact_pngs": 7,
+          "local_zip": {
+            "name": "QA-20261207-Tarnow-clock-tone.zip",
+            "bytes": 9296857,
+            "sha256": "afda0ba83c4a9d869049ee49902f753e7d12bdf0d4f7fe71be5775c63bcda191",
+            "exact_members_verified": true,
+            "script": "pilot_tarnow_clock.py",
+            "transport": "local diagnostic only; not a handoff"
+          },
+          "production_ready": false
+        }
       }
     },
     {
@@ -38300,6 +38304,24 @@
       "sha256": "14368b004cb7238857ac4f90ac04a49508a1e0da136a99dd13a576421ee3707e",
       "local_only": true,
       "not_for_intake": true
+    },
+    "production_ready": false
+  },
+  "last_tarnow_clock_tone": {
+    "report": "docs/wallpapers/audit/2026-12-07/tarnow-clock-tone.json",
+    "source_sha256": "c0ddd8da986366f0d48c8fa5075b471bc388261a92e960b40e09c9b019c95067",
+    "decision": "PASS_LOCAL_CLOCK_TONE_PILOT_ONLY",
+    "preferred": "v2",
+    "changed_pixels": 2230,
+    "alpha_changes": 0,
+    "replay_exact_pngs": 7,
+    "local_zip": {
+      "name": "QA-20261207-Tarnow-clock-tone.zip",
+      "bytes": 9296857,
+      "sha256": "afda0ba83c4a9d869049ee49902f753e7d12bdf0d4f7fe71be5775c63bcda191",
+      "exact_members_verified": true,
+      "script": "pilot_tarnow_clock.py",
+      "transport": "local diagnostic only; not a handoff"
     },
     "production_ready": false
   }

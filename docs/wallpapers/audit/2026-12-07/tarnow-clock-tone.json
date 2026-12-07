@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261207T0204Z-tarnow-clock-tone",
+  "date": "2026-12-07",
+  "scene_id": "tarnow-ratusz",
+  "task_id": "tarnow-ratusz:BASE",
+  "source_head": "743ecabdd9dfca2972d81a8190c6b6303f0cc39d",
+  "reservation_commit": "9284b9f367d52a8741212ac52f2ef97ab8a7670e",
+  "source_candidate_id": "tarnow-ratusz-20261206T2256Z-first-master-v1",
+  "source_sha256": "c0ddd8da986366f0d48c8fa5075b471bc388261a92e960b40e09c9b019c95067",
+  "source_bytes": 2357027,
+  "source_size": [
+    1672,
+    941
+  ],
+  "reference_observed": "https://i.iplsc.com/000DLY6ECKUNM9D6-C323-F4.webp",
+  "reference_note": "North oblique photograph re-observed: lighter slate blue-gray dial, gold markings, pale outer frame. Real north tower foot has small openings rather than a large pointed portal. No reference pixels copied.",
+  "decision": "PASS_LOCAL_CLOCK_TONE_PILOT_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "preferred": "v2",
+  "method": "Source-locked interior quadrilateral (628,532),(678,528),(680,586),(628,590); polygon Gaussian 0.7 px; w = soft * clip((95-luma)/45,0,1)*clip((24-(R-B))/18,0,1)*domain; Rec.709 luma; RGB additions V1 [13,19,25], V2 [22,31,40] times w, rounded/clipped. No geometry or object changes. Apply to exact prior V2 matte only where opaque and identical to original RGB.",
+  "v1": {
+    "changed_pixels": 2226,
+    "protected_changes": 0,
+    "outside_panel_changes": 0,
+    "sha256": "636e9be258fa036cbc8953ed6956b481cb29f8f1d71c7c394a058f98f6b989c3",
+    "bytes": 2115394
+  },
+  "v2": {
+    "changed_pixels": 2230,
+    "protected_changes": 0,
+    "outside_panel_changes": 0,
+    "sha256": "dbbe6fa48f3b85e9c28ab762babf4c16bf2d9c92371f377cc132c4b4915bc14f",
+    "bytes": 2115274
+  },
+  "mask": {
+    "nonzero_pixels": 2232,
+    "sha256": "f493ff95bd5b5c90cfd885b514c19fbecb591f83ea5d0badf7f2d2d5a2d04777",
+    "bytes": 4029
+  },
+  "matte": {
+    "before_sha256": "895ed02ebd6783ae90ab8bd8957cf623864aa90dcfff178a11becd9ec2118d0b",
+    "after_sha256": "bfbd0e21bb80672dd9209e0da92529356fc69eeadd100438b6d915131be59ba4",
+    "alpha_changes": 0
+  },
+  "day": {
+    "changed_pixels": 2230,
+    "outside_panel_changes": 0,
+    "sha256": "2c6669aeb4e735600979fe9dc94c269abe1b0aa4a3e51d8b8f8ef35392958233"
+  },
+  "night": {
+    "changed_pixels": 2230,
+    "outside_panel_changes": 0,
+    "sha256": "6a0b84713e8550c76283570f9a1777f7e19dab8b6557197e2023ecd1a630a7e3"
+  },
+  "comparison_sha256": "018ca077ec6a2d70e303f0fa390e740084d3b4896ffd1bd99f32a42c2fe2f8a3",
+  "replay_exact_pngs": 7,
+  "decoded_pngs": 7,
+  "source_unchanged": true,
+  "visual_review": "Both crops and actual full flat day/dark-sky composites viewed. V2 closer to slate tone; numerals remain readable, surrounding masonry unchanged. Outer pale frame, invented portal, wrong openings and gallery still unresolved. Not a dynamic night renderer or production preview.",
+  "local_zip": {
+    "name": "QA-20261207-Tarnow-clock-tone.zip",
+    "bytes": 9296857,
+    "sha256": "afda0ba83c4a9d869049ee49902f753e7d12bdf0d4f7fe71be5775c63bcda191",
+    "exact_members_verified": true,
+    "script": "pilot_tarnow_clock.py",
+    "transport": "local diagnostic only; not a handoff"
+  },
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "production_ready": false,
+  "full_production_audit": false,
+  "remote_binary_readback": false,
+  "blockers": "Container DNS lookup api.github.com returned no address. No newer intake PR found; Tarnow WAITING_UPLOAD unchanged. Hiellego requires new registered lower-facade donor; no local Hiellego source available. Local pilot chosen, not new generation.",
+  "next_action": "Keep exact master and V2 tonal pilot as optional source-locked patch; do not repeat broad chroma or dial tone. Next art correction must address north door/brick base and right facade, gallery, margin against observed reference. Re-register after art changes."
+}
