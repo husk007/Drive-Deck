@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261207T1058Z-slupsk-matte",
+  "source_head": "bdb2314bc4e700b17ac87d265dbb8915a509580f",
+  "lease_commit": "fa4294fc4255af6467304407b8c1c653df2ff1ef",
+  "task_id": "slupsk-ratusz:BASE",
+  "scene_id": "slupsk-ratusz",
+  "candidate_id": "slupsk-ratusz-20261207T0658Z-first-master-v1",
+  "fixture_id": "slupsk-ratusz-20261207T1058Z-opening-matte-v3",
+  "decision": "PASS_PRELIMINARY_MATTE_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "slupsk-ratusz-20261207T0658Z-first-master-v1"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "slupsk-ratusz-20261207T0658Z-first-master-v1",
+    "lease_released": true
+  },
+  "source": {
+    "sha256": "c17197d0dd429948485275b63d400df060a1f0ceb62450debde7d11e569fa311",
+    "bytes": 2835190,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "full_native_decode": true,
+    "origin": "exact mounted previous ImageGen original, not a new generation"
+  },
+  "reference": {
+    "reference_blob": "af72849bc6e5ce1c4e585a97b1e34334f26e6b33",
+    "camera_blob": "7b0078d9646b6668b7f6ced5ec68db846c83ce69",
+    "observed": [
+      "https://www.slupsk.pl/var/site/storage/images/4/4/2/3/103244-1-pol-PL/ratusz-2.JPG",
+      "https://www.slupsk.pl/var/site/storage/images/4/6/7/5/25764-1-pol-PL/26ebc3fb91ac.jpg"
+    ],
+    "photo_pixels_copied": false
+  },
+  "method": "V1 hard q=min(R,B)-G >=180; V2 nearest confident foreground and sky, alpha projection plus chroma estimate, regularized foreground recovery within 12-pixel keyed neighborhood; V3 second bounded pass on shaded key in lantern/gallery, left gateway and side branches. Straight RGBA, source geometry unchanged, unkeyed regions protected.",
+  "metrics": {
+    "v1": {
+      "transparent": 640573,
+      "partial": 0,
+      "opaque": 932779,
+      "visible_q_gt_40": 41600,
+      "visible_q_gt_8": 51405
+    },
+    "v2": {
+      "transparent": 614119,
+      "partial": 69118,
+      "opaque": 890115,
+      "visible_q_gt_40": 6480,
+      "visible_q_gt_8": 10722
+    },
+    "v3": {
+      "transparent": 615446,
+      "partial": 77700,
+      "opaque": 880206,
+      "visible_q_gt_40": 0,
+      "visible_q_gt_8": 1272
+    },
+    "domain_pixels": 683237,
+    "extra_domain_pixels": 9909,
+    "outside_domain_changes": 0,
+    "v3_outside_extra_changes": 0,
+    "protected_lower_pixels": 235752,
+    "openings": {
+      "lantern": {
+        "v2_transparent": 770,
+        "v3_transparent": 829,
+        "v3_partial": 450
+      },
+      "tower_gallery": {
+        "v2_transparent": 168,
+        "v3_transparent": 171,
+        "v3_partial": 651
+      },
+      "left_gate": {
+        "v2_transparent": 0,
+        "v3_transparent": 574,
+        "v3_partial": 1828
+      }
+    },
+    "repeatability": "14/14 byte-identical across two complete runs",
+    "zip_entries": "15/15 full byte equality and CRC PASS"
+  },
+  "outputs": {
+    "rgba": {
+      "name": "V3_local.png",
+      "sha256": "2cbe33a893454bf3c00eb018e7fd66eeacfa1c6a010b362895023a3cdc4a0c20",
+      "bytes": 2456616
+    },
+    "alpha": {
+      "name": "V3_alpha.png",
+      "sha256": "8a7ce6dffe5913a2546d175850edefcf18ce81929e68270a3aaa01b0d08c3352",
+      "bytes": 116417
+    },
+    "day": {
+      "name": "V3_day.png",
+      "sha256": "8cac988dd4abab71854d1bd90c263f748b7d9bb3a4c38df60fab3f936fc154a3",
+      "bytes": 2093604
+    },
+    "dark": {
+      "name": "V3_night.png",
+      "sha256": "3efbfbb42b0453e557024203992f7097d9f2cb0381a3ce774be8975b573e15f4",
+      "bytes": 2046476
+    },
+    "script": {
+      "name": "pilot_slupsk_matte.py",
+      "sha256": "0dd1d0d82707a7ed3d93e856b0d3118e4d6d7be8a552f3ebe9fbaae7686a1ae4",
+      "bytes": 6177
+    },
+    "local_archive": {
+      "name": "QA-20261207-Slupsk-opening-matte.zip",
+      "sha256": "1ca797eb7b0a27431cf43a2e9082c21a603563a89c70d440041378bb7fa3dd3c",
+      "bytes": 19902291,
+      "importable": false
+    }
+  },
+  "visual": "Actual native original, V1 and V2 light composites, V3 light and dark-background composites viewed. V3 clears visible strong magenta in enclosed tower openings and left gate, preserves main silhouette and paving. Fine branches partly softened, residual green edge and pink/gray haze in distant tree clusters remain against dark background. Dark background test is not a physically lit night scene. Original still has inaccurate gallery roof/gables, central arcades instead of paired windows, white clock and insufficient finial margin. No geometry change or production readiness.",
+  "next_action": "Retain exact native RGB original as best art master. V3 local alpha is a reversible preliminary fixture only for this exact geometry; do not repeat broad chroma passes. Next bounded artistic reconstruction of tower gallery, pitched red roof and flanking gables, central upper paired-window rows and dormers against the viewed city photographs; then correct clock tone, portal and upper margin. Reapply matte only on unchanged geometry; refine green/brown twig edges and pink/gray distant canopy residue on actual day/dark composites. Register planting and lamp footprints after selecting geometry. No production export, roots/crowns, camera freeze, or DONE until contract and full native readback.",
+  "pr_check": "HEAD was bdb2314; newest PR #30 dated Dec 6, #24–30 already recorded. No new intake PR found in latest search. No new remote original-byte receipt, no assumption about phone.",
+  "runtime_review": {
+    "packer": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+    "SceneArtRepository": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+    "WallpaperEngine": "aaad9ef03aec14a05b2a44287128aaa2410473b3",
+    "WallpaperPainter": "a0576909356af3f10a39a06758d5a8d70fa45942",
+    "CarSurfaceRenderer": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+    "contract": "1672x941, flattened schema 1 with despill and SHA-256 verification; unchanged"
+  },
+  "limitations": [
+    "Native api.github.com DNS lookup did not resolve; local archive/PNG/script not published to repo; only report and registers are remote.",
+    "Hiellego requires new registered lower-facade donor; none established. Prioritised available Słupsk native original, one concrete diagnostic gate while all four handoffs pending.",
+    "No final audit_assets or optimize_png_idat for production output; no production layer separation or fully lit night composite."
+  ],
+  "active_handoffs": 4,
+  "new_handoffs": 0,
+  "new_generations": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "production_ready": false
+}

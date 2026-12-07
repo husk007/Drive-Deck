@@ -1,5 +1,11 @@
 
 
+## 2026-12-07 — Słupsk: wstępna segmentacja nieba i prześwitów
+
+V3 lokalna estymacja alfy usuwa silny spill magenty (q>40: 41600 → 6480 → 0), 77700 pikseli częściowo przezroczystych; 235752 dolnych pikseli bez zmian. 14/14 powtórzeń bajtowo identycznych. Obejrzano faktyczne kompozyty na jasnym/ciemnym tle; pozostały obwódki gałęzi i mgiełka dalszej roślinności. Oryginał nadal najlepszym masterem, REWORK/QUEUED; następna praca: lokalna rekonstrukcja galerii wieży i górnych okien. ZIP diagnostyczny `QA-20261207-Slupsk-opening-matte.zip` lokalnie, nie do importu. 4/4 aktywne przekazania bez zmian, 62/610 DONE, 51 REWORK, 1 REVIEW, 496 TODO. Brak nowej generacji, odbioru BASE i końcowego QA. Raport: `docs/wallpapers/audit/2026-12-07/slupsk-opening-matte.json`.
+
+
+
 ## 2026-12-07 — Wałbrzych: odzyskanie pierwszego mastera
 
 Odzyskano oryginał RGB 1672×941, 2774799 B, SHA-256 `7cc5cd5b93c378d2aaea80a23008c48baac91fd2fdb9dd2ea9fa83bf432df6ef`. Obejrzano oryginał i dwie rzeczywiste panoramy zamku. ACCEPT_FOR_REPAIR, REWORK/QUEUED; skorygować szerokość kadru, proporcje wież, prawą elewację, tarasy i przesłony lasu. ZIP `DriveDeck-20261207T0856Z-walbrzych-first-master.zip` zawiera dokładny oryginał i manifest; CRC oraz pełne bajty zweryfikowane. Handoff `walbrzych-ksiaz-20261207T0856Z-first-master` WAITING_UPLOAD, lease zwolniony; 4/4 aktywne. 62/610 DONE, 51 REWORK, 1 REVIEW, 496 TODO; 0 nowych DONE. Brak nowego PR intake, natywny DNS niedostępny. Brak nowych generacji i produkcyjnego QA. [Raport](docs/wallpapers/audit/2026-12-07/walbrzych-first-master-recovery.json).
