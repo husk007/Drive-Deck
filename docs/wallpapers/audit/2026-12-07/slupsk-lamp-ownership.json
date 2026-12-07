@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261207T1556Z-slupsk-lamp-ownership",
+  "source_head": "b3e75e6322031fa19d65dff5ac53d65d67537444",
+  "lease_commit": "4a9bed4c51e4aa3cfb3b30a0fd58bf58712b564c",
+  "task_id": "slupsk-ratusz:BASE",
+  "scene_id": "slupsk-ratusz",
+  "source_candidate_id": "slupsk-ratusz-20261207T0658Z-first-master-v1",
+  "fixture_id": "slupsk-ratusz-20261207T1556Z-lamp-ownership-v2",
+  "decision": "PARTIAL_REVERSIBLE_LAMP_CORE_OWNERSHIP_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source": {
+    "original_sha256": "c17197d0dd429948485275b63d400df060a1f0ceb62450debde7d11e569fa311",
+    "original_bytes": 2835190,
+    "original_full_decode": true,
+    "corrected_rgb_sha256": "9763a77d45c0e7297ead1f9a0293286e23c4681552e49ea78d2e94eb96c2cfa3",
+    "registered_matte_sha256": "7a74c2d41da025011c242f2adc9bb719d5747ecd0cdb709a7fac69b560412863",
+    "input_archive": "QA-20261207-Slupsk-clock-local.zip",
+    "canvas": [
+      1672,
+      941
+    ]
+  },
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "slupsk-ratusz-20261207T0658Z-first-master-v1"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "slupsk-ratusz-20261207T0658Z-first-master-v1",
+    "preferred_local_fixture": "slupsk-ratusz-20261207T1556Z-lamp-ownership-v2",
+    "lease_released": true
+  },
+  "reference": {
+    "observed": [
+      "https://www.slupsk.pl/var/site/storage/images/4/6/7/5/25764-1-pol-PL/26ebc3fb91ac.jpg",
+      "https://www.slupsk.pl/var/site/storage/images/4/4/2/3/103244-1-pol-PL/ratusz-2.JPG",
+      "https://www.slupsk.pl/turysta/trasy-turystyczne/spacer-po-slupsku"
+    ],
+    "finding": "Official photographs confirm tower gallery gables/roof and upper central facade differences. Exact three generated lamp locations not confirmed; the pilot only separates existing generated objects for possible editing, not authentication. No photographic pixels copied."
+  },
+  "method": "Manual row-wise envelopes at native geometry, one-pixel erosion, explicit brace gaps; only alpha=255 pixels identical to corrected RGB. V2 additionally rejects strong chroma or bright pixels in metal-only domains while retaining glass; disjoint extraction and exact recomposition, no generated pixels. Compared native zoomed crops V1/V2 and real light/dark flat-background composites.",
+  "metrics": {
+    "v1": {
+      "left": 3436,
+      "center": 1710,
+      "right": 961,
+      "total": 6107
+    },
+    "v2": {
+      "left": 3368,
+      "center": 1659,
+      "right": 922,
+      "total": 5949,
+      "excluded_vs_v1": 158
+    },
+    "overlap_pixels": 0,
+    "reconstructed_rgba_differences": 0,
+    "light_composite_differences": 0,
+    "dark_composite_differences": 0,
+    "repeatability": "12/12 files byte-identical in second V2 replay",
+    "zip_integrity": "16 entries CRC and 15 payload full SHA-256/size PASS"
+  },
+  "outputs": {
+    "mask": {
+      "path": "assets/wallpapers/fixtures/slupsk-lamp-ownership-20261207/union-mask.png",
+      "sha256": "54aeceed547171b9752c37a063d59c881c5c4e9f392b8968bb5c3db15431a7ed",
+      "bytes": 2647,
+      "git_blob": "a4c3c05ef61aeb0ef66dee77b51de5766355e918"
+    },
+    "script": {
+      "path": "scripts/wallpapers/replay_slupsk_lamp_ownership.py",
+      "bytes": 7428,
+      "sha256": "ee7b3c064dd53fb9b190cf651f0836e6cd8a14879a3a0eab9545e58005df9645",
+      "git_blob": "b55ea33d29904528ff11a9c41409a9009f92c964"
+    },
+    "archive": {
+      "name": "QA-20261207-Slupsk-lamp-ownership.zip",
+      "bytes": 7765897,
+      "sha256": "2c92c7c0fcfa2f9f083975ccd748f0b834ee5114e085dbc4a8945883358cb94e",
+      "importable": false
+    },
+    "individual_masks": [
+      {
+        "name": "left-core-mask.png",
+        "bytes": 2210,
+        "sha256": "1a7c353f2aa57d8fe73359132c95c19dad4c87bca568990602e9063459dc0da1"
+      },
+      {
+        "name": "center-core-mask.png",
+        "bytes": 2005,
+        "sha256": "dc9e0a4d6b44dd7e54e1e6101c52d547bf281d535a808289f60ef0c9381eb6fb"
+      },
+      {
+        "name": "right-core-mask.png",
+        "bytes": 1982,
+        "sha256": "5ef9bee4cc6fff52bfadcf3b5f10e16a9ecbb184287c5dcf75aac74177fd37e1"
+      }
+    ],
+    "comparison": {
+      "name": "core-comparison.png",
+      "bytes": 577294,
+      "sha256": "1a18eab563fa409e8e6d9ea6f14af711616b080f39f10cfe3eec2219ac143ad7"
+    }
+  },
+  "visual": "V1 had narrow orange masonry/background contamination around metal edges; V2 preferred for conservative protected cores. V2 retains warm glass but deliberately excludes some legitimate highlights and thin braces, leaves small holes and incomplete mixed boundaries, especially near right-hand branches and center downpipe. No complete standalone lamp, functional LIGHT, DEPTH or night lighting acceptance. Flat-background recomposition is exact; existing architecture/sky flaws remain.",
+  "pr_check": "Open intake PRs #24–30 are historical REVIEWED. Full readback.json text compared at current PR heads and main: 7/7 exact, SHA-256 declared and master size in current main matches register. No new PR for four pending masters; no new full master byte transfer from these seven in this run.",
+  "runtime_check": "All 5 current paths read at pinned source HEAD: scripts/build_runtime_wallpapers.py and SceneArtRepository.kt, WallpaperEngine.kt, WallpaperPainter.kt, CarSurfaceRenderer.kt under overlay/app/src/main/kotlin/org/opencarproject/launcher. Packer 1672x941; repository verifies SHA-256. No runtime changes.",
+  "limitations": [
+    "Native DNS unavailable; full individual PNGs and composites retained in local diagnostic ZIP; union mask and deterministic script stored on main.",
+    "Hiellego both historical candidate previews and registered reference metadata checked, no genuinely new lower facade donor found; no Hiellego art repair.",
+    "Exact Tarnow original/bundle not mounted or found in file search; no re-registration or substitute package.",
+    "No architecture correction, camera freeze, full production audit, complete scene or new generation. No changes to agent, schedule, workflow or runtime."
+  ],
+  "next_action": "Retain original RGB as durable art master and V1 local clock patch, V2 conservative lamp ownership as source-pinned diagnostic (not a complete occluder). Do not repeat lamp-core extraction or general chroma segmentation. Next perform genuinely bounded artistic reconstruction of tower gallery, flanking brick gables and pitched red roof, upper central paired windows/dormers and portal against official photos. Confirm actual lamp locations and planting before camera freeze; if geometry changes, re-register or discard provisional masks. Complete supports, mixed boundaries, glass emission mask only after accepted geometry, followed by full export, actual shared sky/depth composites, production audit and exact byte readback.",
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "active_handoffs": 4,
+  "production_ready": false
+}
