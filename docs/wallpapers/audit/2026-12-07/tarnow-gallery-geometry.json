@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261207T0304Z-tarnow-gallery-geometry",
+  "date": "2026-12-07",
+  "source_head": "29bf1112cc6cd53b3d1ae897425962c97d9bbadb",
+  "reservation_commit": "fe6f05067357ac3a33f1ecfbad9b8842424c7c16",
+  "task_id": "tarnow-ratusz:BASE",
+  "scene_id": "tarnow-ratusz",
+  "report": "docs/wallpapers/audit/2026-12-07/tarnow-gallery-geometry.json",
+  "decision": "PARTIAL_LOCAL_GALLERY_GEOMETRY_PROGRESS",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "preferred": "v1",
+  "source_rgb_sha256": "dbbe6fa48f3b85e9c28ab762babf4c16bf2d9c92371f377cc132c4b4915bc14f",
+  "source_matte_sha256": "bfbd0e21bb80672dd9209e0da92529356fc69eeadd100438b6d915131be59ba4",
+  "gallery_band_px_before": 120,
+  "gallery_band_px_after": 109,
+  "changed_rgb_pixels": 38406,
+  "changed_alpha_pixels": 1221,
+  "outside_domain_changes": 0,
+  "local_zip": {
+    "name": "QA-20261207-Tarnow-gallery-geometry.zip",
+    "bytes": 14746479,
+    "sha256": "b207d4e63fc7c0cdab88d70d3699c1e8c758b628518e4c4282065d6090aafa10",
+    "members": 12,
+    "exact_members_verified": true,
+    "script": "pilot_tarnow_gallery.py",
+    "script_sha256": "f351d31f8ec11700a6566525d7008b84734d60334987c4fda4d034260a0abf23",
+    "transport": "local diagnostic only; not a handoff"
+  },
+  "production_ready": false,
+  "reference": {
+    "url": "https://i.iplsc.com/000DLY6ECKUNM9D6-C323-F4.webp",
+    "observed": true,
+    "official": "https://www.it.tarnow.pl/object/ratusz/",
+    "findings": "North-oblique photo: relatively shallow upper gallery, simpler opening row, polygonal roof overhang, small openings at tower foot rather than pointed door, exposed brick patch on right plaster wall. No reference pixels copied."
+  },
+  "method": "Bounded monotonic piecewise-linear vertical remap; fixed endpoints; premultiplied alpha interpolation; raw RGB and matte in same registration; no unrelated object added or removed. Source is prior V2 clock-tone diagnostic, not final BASE.",
+  "bounds_xyxy_exclusive": [
+    570,
+    171,
+    784,
+    360
+  ],
+  "variants": [
+    {
+      "id": "v1",
+      "source_break_y": 291,
+      "output_break_y": 280,
+      "band_height": 109,
+      "changed_rgb_pixels": 38406,
+      "changed_rgba_pixels": 29904,
+      "changed_alpha_pixels": 1221,
+      "outside_domain_changes": 0,
+      "sha256_rgb": "362cfc72f4d2d86a680c55571cf615dabae35a06891e0c6a2d4e9440330e4c1d",
+      "sha256_rgba": "efecdff820c5a1db1f8b80db9257df9846e130f312caa47a556af148746a0020",
+      "decision": "SELECT AS OPTIONAL LOCAL GUIDE; gallery shallower, less shaft distortion than V2."
+    },
+    {
+      "id": "v2",
+      "source_break_y": 291,
+      "output_break_y": 273,
+      "band_height": 102,
+      "changed_rgb_pixels": 38650,
+      "changed_rgba_pixels": 29948,
+      "changed_alpha_pixels": 1500,
+      "outside_domain_changes": 0,
+      "sha256_rgb": "7b8052bd7a5d2b5e0bb149e49752f702110a7422cc56bba2a22b505a50c7e59f",
+      "sha256_rgba": "555fb9008897fb0e444ded12734099b65260e8a2bfb4ab85fff9f0fe90ae0b4f",
+      "decision": "NOT SELECTED; more stretching/softening of cylindrical shaft"
+    }
+  ],
+  "validation": {
+    "exact_png_replays": 4,
+    "full_png_decode": true,
+    "zip_crc": true,
+    "zip_members_exact": true,
+    "day_and_night_crop_review": true,
+    "full_day_preview_review": true,
+    "full_production_audit": false,
+    "remote_binary_readback": false
+  },
+  "limitations": [
+    "No current native Hiellego donor/master in container; native GitHub DNS fails.",
+    "Both variants retain two rows of gallery openings unlike real tower; brick texture softened by resampling; existing color fringes and flag remain.",
+    "No new intake PR; open PR 24–30 heads match registry. Tarnow WAITING_UPLOAD unchanged.",
+    "Four earlier undelivered masters already recovered to REWORK per current BACKLOG; no regeneration from obsolete TODO instruction. No production audit or optimization.",
+    "No agent, runtime or schedule changes."
+  ],
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 1,
+  "next_action": "Preserve exact original as best durable master; V1 gallery pilot and prior clock-tone remain separate optional local guides. Do not repeat chroma/dial or gallery compression. North door and right wall openings/brick patch, gallery topology and polygonal eaves need new bounded art method on actual source; preserve correct outside geometry. Prioritize Hiellego when native source/donor becomes available, and independent new BASE (Koszalin next TODO) rather than accumulating minor Tarnow iterations. No BASE DONE until full neutral roles, composites, audit and native remote readback."
+}

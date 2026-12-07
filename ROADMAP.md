@@ -1064,3 +1064,8 @@ Z dokładnego oryginału RGB wykonano dwa warianty matte; V2 preferowany roboczo
 ## 2026-12-07 — Tarnów: miejscowa korekta tonacji tarczy zegara
 
 Na przypiętym oryginale RGB wykonano dwie ograniczone korekty tonacji ciemnego wnętrza tarczy; V2 preferowany po obejrzeniu zdjęcia i kompozytów. 2230 zmienionych pikseli, 0 poza panelem, 0 zmian alfy, 7/7 PNG identycznych po powtórzeniu. Oryginał oraz WAITING_UPLOAD bez zmian. Jest to lokalny pilot, nie poprawka portalu, geometrii ani BASE DONE. Pełne PNG nieopublikowane; skrypt i dowody w zweryfikowanej lokalnej paczce diagnostycznej. Następna praca: portal i dolna elewacja, galeria wieży oraz margines; nie powtarzać korekty tarczy. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-07/tarnow-clock-tone.json).
+
+
+## 2026-12-07 — Tarnów: lokalna korekta proporcji galerii wieży
+
+Na przypiętej roboczej wersji RGB i matte po korekcie zegara wykonano dwie ograniczone rejestracje pionowe. V1 preferowany jako pomocniczy: pas galerii 120 → 109 px, 38 406 zmienionych pikseli RGB, 1 221 pikseli alfy, 0 zmian poza domeną; 4/4 powtórzenia PNG zgodne. Obejrzano jasny i ciemny kompozyt oraz pełny podgląd dzienny; V2 mocniej rozciąga cegły. Oba zachowują błędne podwójne arkady; wymagają dalszej korekty artystycznej, nie powtórzenia kompresji. Oryginał pozostaje najlepszym trwałym masterem. REWORK/QUEUED; 62 DONE / 48 REWORK / 1 REVIEW / 499 TODO; BASE/QA 0/49; HANDOFF 1/4 (Tarnów). Brak nowej generacji, DNS nadal niedostępny, pełne PNG w ZIP diagnostycznym lokalnie. Bez zmian agenta, runtime i harmonogramu. Raport: docs/wallpapers/audit/2026-12-07/tarnow-gallery-geometry.json.

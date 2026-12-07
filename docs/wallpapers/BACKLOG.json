@@ -116,23 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261207T0304Z-tarnow-gallery-geometry",
-    "started_at": "2026-12-07T03:04:22Z",
-    "expires_at": "2026-12-07T03:55:00Z",
-    "heartbeat_at": "2026-12-07T03:04:22Z",
-    "task_ids": [
-      "tarnow-ratusz:BASE"
-    ],
-    "mode": "candidate-only local geometry registration pilot"
-  },
+  "active_run": null,
   "updated_on": "2026-12-07",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 47,
-    "REVIEW": 1,
+    "REWORK": 48,
     "TODO": 499,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -22234,7 +22224,7 @@
       "id": "tarnow-ratusz:BASE",
       "scene_id": "tarnow-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "tarnow-ratusz:REF"
       ],
@@ -22252,25 +22242,21 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-07T00:05:47Z: Actual native RGB master and actual Interia 1000x666 north oblique reference re-observed, plus In Your Pocket view and municipal description. Recognizable rectangular cream lower hall, brick Renaissance attic, asymmetric north square-to-round clock tower, corbelled gallery and pointed roof, market square. No fatal identity defect. Repairable: invented pointed door at north tower foot (actual north shaft has small opening), right lower wall falsely populated with large windows instead of brick patch and sparse small openings; left/right facade proportions, oversize scrolls and double gallery arcade, roof eaves and tiny heraldic finial, near-top crop (~15px), narrow foreground. Movable planters and benches, paving and minor colors tolerable before geometry freeze. No rooted trees or water evident; no N_A granted. No weather or lit windows; flat magenta acceptable raw input, no alpha yet. Retain original exact PNG. First locally remove invented north door and restore brick base/small opening; correct right facade brick patch and openings using observed reference. Correct tower gallery/roof and attic silhouette proportion; widen coherent frame with safe finial margin and more square before freeze. Separate sky and terrain/architecture; inspect actual edge composites, register window/light masks and movable planter vegetation; no invented rooted trees or water. Then optimize, audit_assets.py and full remote byte readback; no production DONE yet. docs/wallpapers/audit/2026-12-07/tarnow-first-master-recovery.json",
         "2026-12-07: V2 preliminary matte preferred, original retained; docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json",
-        "2026-12-07: V2 source-locked clock tone pilot; 2230 changed pixels, 0 outside panel, 0 alpha changes, 7/7 PNG replay. docs/wallpapers/audit/2026-12-07/tarnow-clock-tone.json"
+        "2026-12-07: V2 source-locked clock tone pilot; 2230 changed pixels, 0 outside panel, 0 alpha changes, 7/7 PNG replay. docs/wallpapers/audit/2026-12-07/tarnow-clock-tone.json",
+        "2026-12-07: V1 local gallery geometry pilot (120 -> 109 px; 38406 raw RGB changes, 1221 alpha changes; none outside bounds; 4/4 exact PNG replay). V2 more stretched; both retain incorrect topology. Original remains best durable source; next bounded art method, not repeat compression. docs/wallpapers/audit/2026-12-07/tarnow-gallery-geometry.json"
       ],
       "queue_order": 396,
-      "updated_at": "2026-12-07T02:10:00Z",
+      "updated_at": "2026-12-07T03:08:06Z",
       "attempts": 3,
-      "lease": {
-        "run_id": "wallpapers-20261207T0304Z-tarnow-gallery-geometry",
-        "started_at": "2026-12-07T03:04:22Z",
-        "expires_at": "2026-12-07T03:55:00Z",
-        "heartbeat_at": "2026-12-07T03:04:22Z"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Bounded vertical registration of upper clock-tower gallery against north-oblique actual reference; retain clock-tone RGB and matte; no new generation, no handoff.",
+        "active_method": null,
         "progress_evidence_required": true,
-        "next_action": "Keep exact master and V2 tonal pilot as optional source-locked patch; do not repeat broad chroma or dial tone. Next art correction must address north door/brick base and right facade, gallery, margin against observed reference. Re-register after art changes.",
+        "next_action": "Preserve exact original as best durable master; V1 gallery pilot and prior clock-tone remain separate optional local guides. Do not repeat chroma/dial or gallery compression. North door and right wall openings/brick patch, gallery topology and polygonal eaves need new bounded art method on actual source; preserve correct outside geometry. Prioritize Hiellego when native source/donor becomes available, and independent new BASE (Koszalin next TODO) rather than accumulating minor Tarnow iterations. No BASE DONE until full neutral roles, composites, audit and native remote readback.",
         "best_master": "tarnow-ratusz-20261206T2256Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "progress_evidence": "docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json; V2 preliminary matte; 7/7 PNG replay, 1286 to 69 visible magenta pixels.",
@@ -22288,6 +22274,30 @@
             "sha256": "afda0ba83c4a9d869049ee49902f753e7d12bdf0d4f7fe71be5775c63bcda191",
             "exact_members_verified": true,
             "script": "pilot_tarnow_clock.py",
+            "transport": "local diagnostic only; not a handoff"
+          },
+          "production_ready": false
+        },
+        "latest_gallery_geometry": {
+          "report": "docs/wallpapers/audit/2026-12-07/tarnow-gallery-geometry.json",
+          "decision": "PARTIAL_LOCAL_GALLERY_GEOMETRY_PROGRESS",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "preferred": "v1",
+          "source_rgb_sha256": "dbbe6fa48f3b85e9c28ab762babf4c16bf2d9c92371f377cc132c4b4915bc14f",
+          "source_matte_sha256": "bfbd0e21bb80672dd9209e0da92529356fc69eeadd100438b6d915131be59ba4",
+          "gallery_band_px_before": 120,
+          "gallery_band_px_after": 109,
+          "changed_rgb_pixels": 38406,
+          "changed_alpha_pixels": 1221,
+          "outside_domain_changes": 0,
+          "local_zip": {
+            "name": "QA-20261207-Tarnow-gallery-geometry.zip",
+            "bytes": 14746479,
+            "sha256": "b207d4e63fc7c0cdab88d70d3699c1e8c758b628518e4c4282065d6090aafa10",
+            "members": 12,
+            "exact_members_verified": true,
+            "script": "pilot_tarnow_gallery.py",
+            "script_sha256": "f351d31f8ec11700a6566525d7008b84734d60334987c4fda4d034260a0abf23",
             "transport": "local diagnostic only; not a handoff"
           },
           "production_ready": false
@@ -38336,6 +38346,30 @@
       "sha256": "afda0ba83c4a9d869049ee49902f753e7d12bdf0d4f7fe71be5775c63bcda191",
       "exact_members_verified": true,
       "script": "pilot_tarnow_clock.py",
+      "transport": "local diagnostic only; not a handoff"
+    },
+    "production_ready": false
+  },
+  "last_tarnow_gallery_geometry": {
+    "report": "docs/wallpapers/audit/2026-12-07/tarnow-gallery-geometry.json",
+    "decision": "PARTIAL_LOCAL_GALLERY_GEOMETRY_PROGRESS",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "preferred": "v1",
+    "source_rgb_sha256": "dbbe6fa48f3b85e9c28ab762babf4c16bf2d9c92371f377cc132c4b4915bc14f",
+    "source_matte_sha256": "bfbd0e21bb80672dd9209e0da92529356fc69eeadd100438b6d915131be59ba4",
+    "gallery_band_px_before": 120,
+    "gallery_band_px_after": 109,
+    "changed_rgb_pixels": 38406,
+    "changed_alpha_pixels": 1221,
+    "outside_domain_changes": 0,
+    "local_zip": {
+      "name": "QA-20261207-Tarnow-gallery-geometry.zip",
+      "bytes": 14746479,
+      "sha256": "b207d4e63fc7c0cdab88d70d3699c1e8c758b628518e4c4282065d6090aafa10",
+      "members": 12,
+      "exact_members_verified": true,
+      "script": "pilot_tarnow_gallery.py",
+      "script_sha256": "f351d31f8ec11700a6566525d7008b84734d60334987c4fda4d034260a0abf23",
       "transport": "local diagnostic only; not a handoff"
     },
     "production_ready": false
