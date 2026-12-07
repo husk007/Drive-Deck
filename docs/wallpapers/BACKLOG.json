@@ -116,26 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261207T0058Z-tarnow-matte",
-    "started_at": "2026-12-07T00:58:32Z",
-    "lease_expires_at": "2026-12-07T01:48:32Z",
-    "source_head": "80f1ca0ccc3ee92e7e3f67137f7aa0ecff07feb9",
-    "task_ids": [
-      "tarnow-ratusz:BASE"
-    ],
-    "mode": "bounded preliminary Tarnow silhouette pilot on exact original",
-    "previous_statuses": {
-      "tarnow-ratusz:BASE": "REWORK"
-    }
-  },
+  "active_run": null,
   "updated_on": "2026-12-07",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 47,
+    "REWORK": 48,
     "TODO": 499,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -22237,7 +22224,7 @@
       "id": "tarnow-ratusz:BASE",
       "scene_id": "tarnow-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "tarnow-ratusz:REF"
       ],
@@ -22253,28 +22240,24 @@
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "2026-12-07T00:05:47Z: Actual native RGB master and actual Interia 1000x666 north oblique reference re-observed, plus In Your Pocket view and municipal description. Recognizable rectangular cream lower hall, brick Renaissance attic, asymmetric north square-to-round clock tower, corbelled gallery and pointed roof, market square. No fatal identity defect. Repairable: invented pointed door at north tower foot (actual north shaft has small opening), right lower wall falsely populated with large windows instead of brick patch and sparse small openings; left/right facade proportions, oversize scrolls and double gallery arcade, roof eaves and tiny heraldic finial, near-top crop (~15px), narrow foreground. Movable planters and benches, paving and minor colors tolerable before geometry freeze. No rooted trees or water evident; no N_A granted. No weather or lit windows; flat magenta acceptable raw input, no alpha yet. Retain original exact PNG. First locally remove invented north door and restore brick base/small opening; correct right facade brick patch and openings using observed reference. Correct tower gallery/roof and attic silhouette proportion; widen coherent frame with safe finial margin and more square before freeze. Separate sky and terrain/architecture; inspect actual edge composites, register window/light masks and movable planter vegetation; no invented rooted trees or water. Then optimize, audit_assets.py and full remote byte readback; no production DONE yet. docs/wallpapers/audit/2026-12-07/tarnow-first-master-recovery.json"
+        "2026-12-07T00:05:47Z: Actual native RGB master and actual Interia 1000x666 north oblique reference re-observed, plus In Your Pocket view and municipal description. Recognizable rectangular cream lower hall, brick Renaissance attic, asymmetric north square-to-round clock tower, corbelled gallery and pointed roof, market square. No fatal identity defect. Repairable: invented pointed door at north tower foot (actual north shaft has small opening), right lower wall falsely populated with large windows instead of brick patch and sparse small openings; left/right facade proportions, oversize scrolls and double gallery arcade, roof eaves and tiny heraldic finial, near-top crop (~15px), narrow foreground. Movable planters and benches, paving and minor colors tolerable before geometry freeze. No rooted trees or water evident; no N_A granted. No weather or lit windows; flat magenta acceptable raw input, no alpha yet. Retain original exact PNG. First locally remove invented north door and restore brick base/small opening; correct right facade brick patch and openings using observed reference. Correct tower gallery/roof and attic silhouette proportion; widen coherent frame with safe finial margin and more square before freeze. Separate sky and terrain/architecture; inspect actual edge composites, register window/light masks and movable planter vegetation; no invented rooted trees or water. Then optimize, audit_assets.py and full remote byte readback; no production DONE yet. docs/wallpapers/audit/2026-12-07/tarnow-first-master-recovery.json",
+        "2026-12-07: V2 preliminary matte preferred, original retained; docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json"
       ],
       "queue_order": 396,
       "updated_at": "2026-12-07T00:58:32Z",
       "attempts": 2,
-      "lease": {
-        "run_id": "wallpapers-20261207T0058Z-tarnow-matte",
-        "started_at": "2026-12-07T00:58:32Z",
-        "expires_at": "2026-12-07T01:48:32Z",
-        "source_head": "80f1ca0ccc3ee92e7e3f67137f7aa0ecff07feb9"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "native source-pinned sky matte; preserve tower clock, gallery apertures, roof edges and opaque ground; no geometry change",
+        "active_method": null,
         "progress_evidence_required": true,
-        "next_action": "Retain original exact PNG. First locally remove invented north door and restore brick base/small opening; correct right facade brick patch and openings using observed reference. Correct tower gallery/roof and attic silhouette proportion; widen coherent frame with safe finial margin and more square before freeze. Separate sky and terrain/architecture; inspect actual edge composites, register window/light masks and movable planter vegetation; no invented rooted trees or water. Then optimize, audit_assets.py and full remote byte readback; no production DONE yet.",
+        "next_action": "Keep exact original and V2 preliminary matte at original geometry only. No repeat broad chroma passes. Next distinct art method: correct invented north door and restore brick base/small opening, right lower-wall brick patch/openings and tower/attic and safe framing against pinned actual reference; re-register masks after geometry change. Final audit and remote readback required.",
         "best_master": "tarnow-ratusz-20261206T2256Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "progress_evidence": "docs/wallpapers/audit/2026-12-07/tarnow-first-master-recovery.json; native recovered original and byte-exact ZIP"
+        "progress_evidence": "docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json; V2 preliminary matte; 7/7 PNG replay, 1286 to 69 visible magenta pixels."
       }
     },
     {
@@ -38291,5 +38274,18 @@
       "No final production audit, no camera freeze, no actual production composites.",
       "No agent, runtime, workflow or schedule changes."
     ]
+  },
+  "last_tarnow_sky_matte": {
+    "run_id": "wallpapers-20261207T0058Z-tarnow-matte",
+    "report": "docs/wallpapers/audit/2026-12-07/tarnow-sky-matte.json",
+    "decision": "ACCEPT_FOR_REPAIR; V2_PRELIMINARY_MATTE_PREFERRED",
+    "diagnostic_archive": {
+      "name": "QA-20261207-Tarnow-sky-matte.zip",
+      "bytes": 10010463,
+      "sha256": "14368b004cb7238857ac4f90ac04a49508a1e0da136a99dd13a576421ee3707e",
+      "local_only": true,
+      "not_for_intake": true
+    },
+    "production_ready": false
   }
 }
