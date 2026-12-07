@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261207T1401Z-slupsk-clock-local",
+  "source_head": "97c8c4346eec89065c6d90e4073d82853b0c258a",
+  "lease_commit": "a635770b5bfcd789fa51c5d2c8c89496f58e0164",
+  "task_id": "slupsk-ratusz:BASE",
+  "scene_id": "slupsk-ratusz",
+  "source_candidate_id": "slupsk-ratusz-20261207T0658Z-first-master-v1",
+  "fixture_id": "slupsk-ratusz-20261207T1401Z-clock-local-v1",
+  "decision": "PARTIAL_REGISTERED_CLOCK_TONE_REPAIR_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source": {
+    "sha256": "c17197d0dd429948485275b63d400df060a1f0ceb62450debde7d11e569fa311",
+    "bytes": 2835190,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "full_native_decode": true
+  },
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "slupsk-ratusz-20261207T0658Z-first-master-v1"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_master": "slupsk-ratusz-20261207T0658Z-first-master-v1",
+    "preferred_local_patch": "slupsk-ratusz-20261207T1401Z-clock-local-v1",
+    "lease_released": true
+  },
+  "reference": {
+    "observed": [
+      "https://www.slupsk.pl/var/site/storage/images/4/6/7/5/25764-1-pol-PL/26ebc3fb91ac.jpg",
+      "https://i.iplsc.com/budynek-zabytkowego-ratusza-jest-dzis-miejscem-pracy-miejski/000FRLFAC3H336LH-C122-F4.jpg",
+      "https://www.evertrek.pl/pl/n/Co-warto-zobaczyc-w-Slupsku-Odkryj-jego-najpiekniejsze-atrakcje-turystyczne/223"
+    ],
+    "finding": "Dark blue/gray ring, light marks and gray central face; generated original had light ring and dark Roman marks.",
+    "photo_pixels_copied": false
+  },
+  "method": "Bounded feathered ellipse, luminance-to-dark-ring/light-mark mapping, cool central metal face; two variants; applied to original and exact previous V3 matte and day/dark composites only where opaque and source RGB matches. Exact RGB crop replay verified. No geometry change.",
+  "metrics": {
+    "v1": {
+      "changed_pixels": 1751,
+      "outside_domain_changes": 0,
+      "alpha_changes": 0,
+      "ring_luminance_before": 166.85682367021275,
+      "ring_luminance_after": 86.37124787234042,
+      "sha256": "9763a77d45c0e7297ead1f9a0293286e23c4681552e49ea78d2e94eb96c2cfa3",
+      "bytes": 2510001
+    },
+    "v2": {
+      "changed_pixels": 1749,
+      "outside_domain_changes": 0,
+      "alpha_changes": 0,
+      "ring_luminance_after": 90.36845265957447,
+      "sha256": "2f71a47c35ce76e162d48785c8d99bcf58dac3e2500f1df9778807dd747921f9",
+      "bytes": 2510046
+    },
+    "repeatability": "10/10 PNG encodings byte-identical in repeated encoding",
+    "zip_integrity": "16 entries CRC PASS, 15 payload SHA-256 verified against manifest",
+    "replay_pixel_equality": true
+  },
+  "outputs": {
+    "patch": {
+      "name": "v1-clock-patch.png",
+      "bounds": [
+        1075,
+        345,
+        1140,
+        410
+      ],
+      "bytes": 5020,
+      "sha256": "01f0fbf8ddaeac212e144eba14c6ccbab6c0f0ab220de20c4d93611f9cbae7e9"
+    },
+    "script": {
+      "path": "scripts/wallpapers/repair_slupsk_clock.py",
+      "bytes": 3954,
+      "sha256": "949102c0848e49acf40349870f14701fbd594f14380d41af3578b73b1b02e4f9"
+    },
+    "archive": {
+      "name": "QA-20261207-Slupsk-clock-local.zip",
+      "bytes": 18259833,
+      "sha256": "9286f3c73a4233f77cc535de9f2c4d97305610221860e812018351c69b177c42",
+      "importable": false
+    },
+    "v1_matte": {
+      "sha256": "7a74c2d41da025011c242f2adc9bb719d5747ecd0cdb709a7fac69b560412863",
+      "bytes": 2456598
+    },
+    "v1_day": {
+      "sha256": "47ca3c3f6a2200feb26192b378a6821791151fd95c2e485006fb4588ad07b8d0",
+      "bytes": 2093355
+    },
+    "v1_dark": {
+      "sha256": "debe744f3e2210ff68fbc5654ea8af8ef9d4360cc3d76fd9362bad81b9c6528e",
+      "bytes": 2045606
+    }
+  },
+  "visual": "Actual source and both zoomed before/after/mask strips inspected; V1 darker less conspicuous ring preferred; full V1 light and dark-background composites viewed. Original Roman stroke geometry remains unlike authentic clock marks, narrow light transition remains at bottom of dial; main gallery/roof and upper central facade still incorrect. No full night lighting.",
+  "next_action": "Retain original as durable master and V1 localized dial correction as preferred optional registered patch (replay only on source SHA-256 c17197d0...). Do not repeat clock recolor. Actual tower needs flanking brick gables, pitched red gallery roof and upper paired windows/dormers, then correct clock mark shape if geometry changes, portal and upper margin. Use a genuinely isolated registered artistic correction; reapply source-specific matte only where unchanged. Verify planting and occlusion after geometry; full layer export, audit and native readback before BASE DONE.",
+  "pr_check": "Open PRs #24–30 are historical, previously reconciled; none of 4 active handoffs found in new PR search. No new receipt.",
+  "runtime_review": {
+    "packer": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+    "SceneArtRepository": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+    "WallpaperEngine": "aaad9ef03aec14a05b2a44287128aaa2410473b3",
+    "CarSurfaceRenderer": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+    "note": "Actual current file paths resolved and read at pinned HEAD. 1672x941, SHA-256; no runtime modifications. Separate WallpaperPainter path not independently confirmed."
+  },
+  "limitations": [
+    "Full diagnostic binaries are local only; DNS still unavailable; no new registered lower-facade donor for Hiellego. No new handoff while queue full.",
+    "Clock tone addressed as bounded available pre-geometry repair; original remains best durable master; no art regeneration, no layer-role change, no final production audit or fully lit night composite."
+  ],
+  "active_handoffs": 4,
+  "new_handoffs": 0,
+  "new_generations": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "production_ready": false
+}
