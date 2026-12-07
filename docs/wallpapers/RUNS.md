@@ -1698,3 +1698,8 @@ PR #30 i #29: 6/6 pełnych plików (master PNG, intake JSON, review JPG dla każ
 ## 2026-12-07 — domknięcie bieżącej bramki bajtowej Zielonej Góry i Hiellego
 
 PR #28: wszystkie cztery pełne pliki (w tym receipt) zgodne bajtowo z aktualnym main, SHA-256 i rozmiary zgodne z receipt. Hiellego: cztery pełne PNG (endpoint-v2, stary donor, zarejestrowany patch i porównanie) zgodne z raportem 04.12; nadal brak natywnego odtworzenia i nowego materiału artystycznego. Nie zmieniono wyboru mastera ani statusów. 62/610 DONE, 51 REWORK, 1 REVIEW, 496 TODO, 4/4 handoffy. Raport: `docs/wallpapers/audit/2026-12-07/zielona-hiellego-current-byte-gate.json`. Brak nowych generacji, zmian pikseli i pełnego QA.
+
+
+## 2026-12-07 — odzyskanie dzierżawy naprawy pomnika w Koszalinie
+
+Potwierdzono niezależnie zakończenie poprzedniego wykonania i brak dalszego zapisu po commicie rezerwacji `03f9dc3`. Nie odnaleziono wyniku naprawy pomnika w dostępnych archiwach ani nowej publikacji. Zwolniono dzierżawę; `koszalin-katedra:BASE` przywrócono do REWORK/HOLD dla przerwanej metody. Oryginał RGB 1672×941 (3260899 B, SHA-256 zgodny z HANDOFF) i dotychczasowe poprawki zachowane, ACCEPT_FOR_REPAIR bez zmian. Wznowienie po rzeczywistym nowym materiale naprawczym lub alternatywnej metodzie artystycznej z dowodem przed/po; inne wykonalne naprawy nie są już blokowane dzierżawą. 62 DONE / 51 REWORK / 1 REVIEW / 496 TODO, BASE i QA 0/49, 4/4 aktywne przekazania. Nie odzyskano dokładnego oryginału Tarnowa. Brak nowych generacji, plików graficznych i odbiorów; agent, runtime i harmonogram bez zmian. Raport: `docs/wallpapers/audit/2026-12-07/koszalin-monument-lease-recovery.json`.
