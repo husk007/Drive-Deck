@@ -1713,3 +1713,8 @@ Na dwóch rzeczywistych, źródłowo przypiętych kompozytach sprawdzono aktualn
 ### 2026-12-07 — odzyskanie oryginalnego mastera Tarnowa (PR #34)
 
 Dokładny master RGB 1672×941 (2357027 B, SHA-256 `c0ddd8da986366f0d48c8fa5075b471bc388261a92e960b40e09c9b019c95067`) odzyskano z draft PR #34. Niezależny SHA-256 wszystkich 4 plików, zgodność REF/camera i pełny odczyt bajtowy z main `9dddab81060a22a9ed226c682790676574c70d04` PASS. Obejrzano JPEG kontrolny, utrzymano wcześniejsze ACCEPT_FOR_REPAIR dla tego samego oryginału, nie BASE DONE. HANDOFF WAITING_UPLOAD → REVIEWED; aktywne przekazania 3/4. PR #31–33 oczekują pełnego uzgodnienia, limit wywołań przerwał pakiet. 62 DONE / 51 REWORK / 1 REVIEW / 496 TODO; BASE i QA 0/49. Brak nowych generacji i napraw pikseli; agent, runtime i harmonogram bez zmian. Raport: `docs/wallpapers/audit/2026-12-07/tarnow-intake-recovered.json`.
+
+
+### 2026-12-07 — odzyskanie oryginałów Koszalina, Słupska i Wałbrzycha (PR #31–33)
+
+Wszystkie 12 plików z trzech intake PR z niezależnym SHA-256 i pełnym odczytem bajtowym z main `f7a043666e622d23bdaa1d003cc363b281d45431` PASS. Oryginały łącznie 8870888 B; 3/3 pary REF/camera zgodne z przypiętym źródłem. Obejrzano JPEG kontrolny każdej sceny i zachowano poprzednią decyzję ACCEPT_FOR_REPAIR dla identycznych oryginałów. HANDOFF WAITING_UPLOAD → REVIEWED; po wcześniejszym odzyskaniu Tarnowa wszystkie cztery przekazania rozliczone, aktywne 0/4. Nie oznacza BASE DONE, zachowano plany napraw i HOLD Koszalina dla przerwanej metody. 62 DONE / 51 REWORK / 1 REVIEW / 496 TODO; BASE i QA 0/49. Brak nowych generacji i napraw pikseli; agent, runtime i harmonogram bez zmian. Raport: `docs/wallpapers/audit/2026-12-07/three-intakes-reconciled.json`.
