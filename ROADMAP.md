@@ -1,5 +1,10 @@
 
 
+## 2026-12-07 — Słupsk: odzyskanie pierwszego mastera
+
+Odzyskano dokładny oryginał RGB 1672×941, 2 835 190 B, SHA-256 `c17197d0dd429948485275b63d400df060a1f0ceb62450debde7d11e569fa311`. Obejrzano master i alternatywne rzeczywiste fotografie ratusza (pierwotny URL niedostępny). ACCEPT_FOR_REPAIR, REWORK/QUEUED; naprawić galerię i dach wieży oraz górny rząd okien centralnej elewacji, zegar, margines i nasadzenia. ZIP `DriveDeck-20261207T0658Z-slupsk-first-master.zip` z manifestem i niezmienionym oryginałem, CRC i pełne porównanie bajtów PASS. WAITING_UPLOAD; 3/4 aktywne. 62 DONE / 50 REWORK / 1 REVIEW / 497 TODO; BASE/QA 0/49. Lease zwolniony; bez nowych generacji, napraw pikseli, końcowego QA i zdalnego odczytu PNG. Bez zmian agenta, runtime i harmonogramu. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-07/slupsk-first-master-recovery.json).
+
+
 ## 2026-12-06 — Legnica: wstępna segmentacja nieba
 
 Z dokładnego oryginału RGB (SHA-256 `4ec8f3a43abff59eb5263ec584af1d0a7c57bc82ec6a9df9d53416688340da9e`) wykonano dwa warianty matte; V2 preferowany roboczo: 2155 → 198 pikseli z widoczną przewagą magenty >40, 1039 → 21 >80, 9019 częściowo przezroczystych; 570152 pikseli dolnej strefy arkad bez zmian, 7/7 PNG zgodnych po powtórzeniu. Obejrzano kompozyty i referencję; pozostały cienkie zielonkawe obwódki i lokalna magenta oraz wady architektury. Oryginał pozostaje najlepszym trwałym masterem, V2 tylko fixture na niezmienionej geometrii. REWORK/QUEUED, lease zwolniony; 62 DONE / 47 REWORK / 1 REVIEW / 500 TODO; BASE i pełne QA 0/49; HANDOFF 0/4, bez nowych generacji. DNS nadal niedostępny, ZIP diagnostyczny lokalny; bez zmian agenta i runtime. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-06/legnica-sky-matte.json).
