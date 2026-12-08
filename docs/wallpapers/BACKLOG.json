@@ -116,26 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261208T1001Z-kaszuby-skyline-despill",
-    "started_at": "2026-12-08T10:01:15Z",
-    "lease_expires_at": "2026-12-08T10:55:00Z",
-    "source_head": "7b9943a13503d93761d99a5c5a63973e852a9bb5",
-    "task_ids": [
-      "region-kaszuby:BASE"
-    ],
-    "mode": "Source-pinned candidate skyline RGB despill; alpha unchanged",
-    "previous_statuses": {
-      "region-kaszuby:BASE": "REWORK"
-    }
-  },
-  "updated_on": "2026-12-08T10:01:15Z",
+  "active_run": null,
+  "updated_on": "2026-12-08T10:06:00Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 50,
+    "REWORK": 51,
     "TODO": 496,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -34911,7 +34898,7 @@
       "id": "region-kaszuby:BASE",
       "scene_id": "region-kaszuby",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-kaszuby:REF"
       ],
@@ -35072,21 +35059,22 @@
         "2026-11-24T05:04:31.197Z: Niska kamera i uproszczona zatoka zamiast wysokiego punktu widokowego; zielony fragment brzegu w wodzie, cztery skoki >=8 px, max 20 px. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md",
         "2026-12-03: 115 connected opaque green peninsula pixels transferred from water to terrain_far; exact visible RGBA and union alpha unchanged, no overlap. Three source layers and three staged output PNGs matched SHA-256. Partial role repair; geometry and remaining shoreline steps unresolved. docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json",
         "2026-12-08: Exact native RGB recovered, V2 registered shoreline patch 206 moves; full decoded source-layer replay has zero composite/alpha change and no overlap. V1 rejected. docs/wallpapers/audit/2026-12-08/kaszuby-native-shore-repair.json",
-        "2026-12-08: full native candidate layer recovery, prior 3/3 decoded RGBA exact, two shared sky PNGs byte-identical; 27 opaque sliver pixels moved far to water, zero neutral composite regression, 9/9 repeat. New visible skyline fringe and camera/seasonal geometry remain. docs/wallpapers/audit/2026-12-08/kaszuby-registered-layers.json"
+        "2026-12-08: full native candidate layer recovery, prior 3/3 decoded RGBA exact, two shared sky PNGs byte-identical; 27 opaque sliver pixels moved far to water, zero neutral composite regression, 9/9 repeat. New visible skyline fringe and camera/seasonal geometry remain. docs/wallpapers/audit/2026-12-08/kaszuby-registered-layers.json",
+        "2026-12-08: Exact registered layer archive verified. V2 source-local RGB despill changed 2094 skyline pixels, magenta excess >5 fell to zero, alpha and outside domain identical, exact day/night composites visually improved. V1 left bright rim; not selected. 9/9 repeat, 3/3 independent replay outputs. Candidate check_file PASS; no production audit or camera freeze. docs/wallpapers/audit/2026-12-08/kaszuby-skyline-despill.json"
       ],
       "queue_order": 516,
-      "updated_at": "2026-12-08T10:01:15Z",
+      "updated_at": "2026-12-08T10:06:00Z",
       "attempts": 5,
       "failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
         "original_resume_condition": "Wysoki kadr referencyjny, prawidlowa linia brzegowa, oddzielna sezonowa roslinnosc, kompozyt.",
-        "next_action": "Preserve exact native RGB and all three reconstituted registered candidate layers. Repair visible residual magenta fringe on the forest skyline against both shared skies using a bounded source-specific alpha-preserving despill; inspect full day/night composites. Do not repeat sliver/bank-core passes. Resolve camera and seasonal foreground relative to actual higher reference or documented alternative before freeze, then production audit/readback.",
+        "next_action": "Preserve V2 skyline despill and registered water/terrain ownership; no repeat of chroma or shoreline pilots without a new defect. Resolve elevated Jastrzebia Gora versus lower-shore camera via documented alternate camera evidence or bounded art correction; establish seasonal foreground vegetation, then production audit/readback. No camera freeze or BASE DONE.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-kaszuby-v1/base_manifest.json",
           "assets/wallpapers/candidates/region-kaszuby-v1/preview_layers.jpg",
@@ -35100,7 +35088,7 @@
           "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/patch.json"
         ],
         "prior_handoffs": [],
-        "best_version": "region-kaszuby-20261208T0901Z-registered-layers-v2",
+        "best_version": "region-kaszuby-20261208T1001Z-skyline-despill-v2",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "best_master_path": "assets/wallpapers/candidates/region-kaszuby-v1/source_master.png",
@@ -35199,14 +35187,46 @@
           "new_handoffs": 0,
           "next_action": "Preserve exact native RGB and all three reconstituted registered candidate layers. Repair visible residual magenta fringe on the forest skyline against both shared skies using a bounded source-specific alpha-preserving despill; inspect full day/night composites. Do not repeat sliver/bank-core passes. Resolve camera and seasonal foreground relative to actual higher reference or documented alternative before freeze, then production audit/readback."
         },
-        "active_method": "Bounded sky-connected skyline only; preserve alpha and replace chroma-contaminated RGB from nearby clean interior; compare exact day/night skies."
+        "active_method": null,
+        "latest_skyline_despill": {
+          "run_id": "wallpapers-20261208T1001Z-kaszuby-skyline-despill",
+          "task_id": "region-kaszuby:BASE",
+          "fixture_id": "region-kaszuby-20261208T1001Z-skyline-despill-v2",
+          "source_commit": "7b9943a13503d93761d99a5c5a63973e852a9bb5",
+          "lease_commit": "9081d2f09c2a18b6a61b8c4a897648e3cfaaca44",
+          "report": "docs/wallpapers/audit/2026-12-08/kaszuby-skyline-despill.json",
+          "replay_script": "scripts/wallpapers/replay_kaszuby_skyline_despill.py",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PARTIAL_ALPHA_PRESERVING_SKYLINE_DESPILL",
+          "selected": "v2",
+          "changed_rgb_pixels": 2094,
+          "magenta_excess_gt5_before": 2094,
+          "magenta_excess_gt5_after": 0,
+          "alpha_changed_pixels": 0,
+          "unmasked_changed_pixels": 0,
+          "partial_alpha_pixels_preserved": 1117,
+          "repeat_identical": "9/9",
+          "independent_replay_png_matches": "3/3",
+          "candidate_check_file": "PASS",
+          "lossless_optimizer": "PASS; no byte reduction",
+          "source_archive_sha256": "7b721023b9fa9524ea672ab5215eedf7d2f3f4febfe56868796c4b7f8e64f7e2",
+          "far_png_sha256": "afe2038db0613ea6ae8d2b583ae04f4119a5cc821efb904d629dcf8e265661f4",
+          "far_decoded_rgba_sha256": "ac0cc68621a02e809a776aa22fb62089f2bcd1c69da0ccd29a5363bfa962c071",
+          "local_archive": {
+            "name": "QA-20261208-Kaszuby-skyline-despill.zip",
+            "bytes": 10179111,
+            "sha256": "28f4ca63b10acc2e98d803b470133c93f6999d1f5b882490901c2b9a70cccdfc",
+            "importable": false,
+            "verified_members": 17
+          },
+          "production_ready": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "next_action": "Preserve V2 skyline despill and registered water/terrain ownership; no repeat of chroma or shoreline pilots without a new defect. Resolve elevated Jastrzebia Gora versus lower-shore camera via documented alternate camera evidence or bounded art correction; establish seasonal foreground vegetation, then production audit/readback. No camera freeze or BASE DONE."
+        }
       },
-      "lease": {
-        "run_id": "wallpapers-20261208T1001Z-kaszuby-skyline-despill",
-        "started_at": "2026-12-08T10:01:15Z",
-        "expires_at": "2026-12-08T10:55:00Z",
-        "source_head": "7b9943a13503d93761d99a5c5a63973e852a9bb5"
-      }
+      "lease": null
     },
     {
       "id": "region-kaszuby:DEPTH",
@@ -38440,7 +38460,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "2026-12-08: Kaszuby full registered candidate layer recovery and disconnected water sliver repair, no new DONE. docs/wallpapers/audit/2026-12-08/kaszuby-registered-layers.json",
+  "last_run_note": "Kaszuby source-pinned skyline V2; candidate only. docs/wallpapers/audit/2026-12-08/kaszuby-skyline-despill.json",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -47105,5 +47125,42 @@
     "new_generations": 0,
     "new_handoffs": 0,
     "next_action": "Preserve exact native RGB and all three reconstituted registered candidate layers. Repair visible residual magenta fringe on the forest skyline against both shared skies using a bounded source-specific alpha-preserving despill; inspect full day/night composites. Do not repeat sliver/bank-core passes. Resolve camera and seasonal foreground relative to actual higher reference or documented alternative before freeze, then production audit/readback."
+  },
+  "last_kaszuby_skyline_despill": {
+    "run_id": "wallpapers-20261208T1001Z-kaszuby-skyline-despill",
+    "task_id": "region-kaszuby:BASE",
+    "fixture_id": "region-kaszuby-20261208T1001Z-skyline-despill-v2",
+    "source_commit": "7b9943a13503d93761d99a5c5a63973e852a9bb5",
+    "lease_commit": "9081d2f09c2a18b6a61b8c4a897648e3cfaaca44",
+    "report": "docs/wallpapers/audit/2026-12-08/kaszuby-skyline-despill.json",
+    "replay_script": "scripts/wallpapers/replay_kaszuby_skyline_despill.py",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_ALPHA_PRESERVING_SKYLINE_DESPILL",
+    "selected": "v2",
+    "changed_rgb_pixels": 2094,
+    "magenta_excess_gt5_before": 2094,
+    "magenta_excess_gt5_after": 0,
+    "alpha_changed_pixels": 0,
+    "unmasked_changed_pixels": 0,
+    "partial_alpha_pixels_preserved": 1117,
+    "repeat_identical": "9/9",
+    "independent_replay_png_matches": "3/3",
+    "candidate_check_file": "PASS",
+    "lossless_optimizer": "PASS; no byte reduction",
+    "source_archive_sha256": "7b721023b9fa9524ea672ab5215eedf7d2f3f4febfe56868796c4b7f8e64f7e2",
+    "far_png_sha256": "afe2038db0613ea6ae8d2b583ae04f4119a5cc821efb904d629dcf8e265661f4",
+    "far_decoded_rgba_sha256": "ac0cc68621a02e809a776aa22fb62089f2bcd1c69da0ccd29a5363bfa962c071",
+    "local_archive": {
+      "name": "QA-20261208-Kaszuby-skyline-despill.zip",
+      "bytes": 10179111,
+      "sha256": "28f4ca63b10acc2e98d803b470133c93f6999d1f5b882490901c2b9a70cccdfc",
+      "importable": false,
+      "verified_members": 17
+    },
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "next_action": "Preserve V2 skyline despill and registered water/terrain ownership; no repeat of chroma or shoreline pilots without a new defect. Resolve elevated Jastrzebia Gora versus lower-shore camera via documented alternate camera evidence or bounded art correction; establish seasonal foreground vegetation, then production audit/readback. No camera freeze or BASE DONE."
   }
 }

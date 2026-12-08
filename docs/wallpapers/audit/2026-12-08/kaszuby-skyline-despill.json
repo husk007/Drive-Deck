@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "asset_version": "assets-v1",
+  "scene_id": "region-kaszuby",
+  "run": {
+    "run_id": "wallpapers-20261208T1001Z-kaszuby-skyline-despill",
+    "task_id": "region-kaszuby:BASE",
+    "fixture_id": "region-kaszuby-20261208T1001Z-skyline-despill-v2",
+    "source_commit": "7b9943a13503d93761d99a5c5a63973e852a9bb5",
+    "lease_commit": "9081d2f09c2a18b6a61b8c4a897648e3cfaaca44",
+    "report": "docs/wallpapers/audit/2026-12-08/kaszuby-skyline-despill.json",
+    "replay_script": "scripts/wallpapers/replay_kaszuby_skyline_despill.py",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_ALPHA_PRESERVING_SKYLINE_DESPILL",
+    "selected": "v2",
+    "changed_rgb_pixels": 2094,
+    "magenta_excess_gt5_before": 2094,
+    "magenta_excess_gt5_after": 0,
+    "alpha_changed_pixels": 0,
+    "unmasked_changed_pixels": 0,
+    "partial_alpha_pixels_preserved": 1117,
+    "repeat_identical": "9/9",
+    "independent_replay_png_matches": "3/3",
+    "candidate_check_file": "PASS",
+    "lossless_optimizer": "PASS; no byte reduction",
+    "source_archive_sha256": "7b721023b9fa9524ea672ab5215eedf7d2f3f4febfe56868796c4b7f8e64f7e2",
+    "far_png_sha256": "afe2038db0613ea6ae8d2b583ae04f4119a5cc821efb904d629dcf8e265661f4",
+    "far_decoded_rgba_sha256": "ac0cc68621a02e809a776aa22fb62089f2bcd1c69da0ccd29a5363bfa962c071",
+    "local_archive": {
+      "name": "QA-20261208-Kaszuby-skyline-despill.zip",
+      "bytes": 10179111,
+      "sha256": "28f4ca63b10acc2e98d803b470133c93f6999d1f5b882490901c2b9a70cccdfc",
+      "importable": false,
+      "verified_members": 17
+    },
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "next_action": "Preserve V2 skyline despill and registered water/terrain ownership; no repeat of chroma or shoreline pilots without a new defect. Resolve elevated Jastrzebia Gora versus lower-shore camera via documented alternate camera evidence or bounded art correction; establish seasonal foreground vegetation, then production audit/readback. No camera freeze or BASE DONE."
+  },
+  "source_reference": {
+    "url": "https://www.zwiedzajkaszuby.pl/upload/attractions/at-800-600-M.ZielinskiDSCF6095.jpg",
+    "reviewed_this_run": true,
+    "source_photo_copied": false,
+    "visual_inventory": "Elevated viewpoint, dense purple seasonal foreground flowers, branching lake and multiple wooded peninsulas, flatter distant horizon. Current lower shore version retains wooded peninsulas, lake and forested hills, but viewpoint and foreground differ materially. No identifiable nearby buildings, lights or windows; distant details not verified. No N_A or camera freeze."
+  },
+  "source_layers": {
+    "terrain_far": {
+      "sha256": "21edf340255191bc42ff6dabb62a8c00de486983bafb17bceff178d4982f51fb",
+      "decoded_rgba_sha256": "7259c93fcb0d59335a71e3991bba30e0f0bf120f53ebbdbfcd3ac86b70f0d5a4"
+    },
+    "terrain_near": {
+      "sha256": "1f2f5b1a4ba907f2fdac7fe1f19696d8f1d75cb84bcb2eb0ec6f0cd54ebeb7a6"
+    },
+    "water": {
+      "sha256": "41793c29ec679107195ae5a0935c2e94f8907d291e381e8f39783b19d264ff57"
+    }
+  },
+  "shared_sky_hashes": {
+    "day": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+    "night": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c"
+  },
+  "canvas": [
+    1672,
+    941
+  ],
+  "method": {
+    "domain": "First nonzero alpha per column, rows 0..3 below it, min(R,B)-G>5; y=267..326 at skyline",
+    "domain_pixels": 6688,
+    "selected_pixels": 2094,
+    "partial_alpha_selected": 1117,
+    "variants": {
+      "v1": {
+        "method": "raise G to min(R,B)",
+        "decision": "Not selected: bright gray rim remains, especially against night sky",
+        "magenta_excess_gt5_after": 0,
+        "max_channel_delta": 71
+      },
+      "v2": {
+        "method": "median of first three opaque, nonmagenta source-local interior samples within rows first+3..first+9 and strictly below target",
+        "actual_donor_offset_range": [
+          1,
+          7
+        ],
+        "decision": "ACCEPT_FOR_REPAIR; both sky composites visually inspected at enlarged edges; colored and gray halo markedly reduced; no changes to silhouette, water or near terrain",
+        "magenta_excess_gt5_after": 0,
+        "max_channel_delta": 142
+      }
+    }
+  },
+  "outputs": {
+    "far_v2": {
+      "bytes": 534324,
+      "sha256": "afe2038db0613ea6ae8d2b583ae04f4119a5cc821efb904d629dcf8e265661f4",
+      "decoded_rgba_sha256": "ac0cc68621a02e809a776aa22fb62089f2bcd1c69da0ccd29a5363bfa962c071",
+      "alpha_zero": 1290237,
+      "alpha_opaque": 281998,
+      "alpha_partial": 1117
+    },
+    "day_v2": {
+      "bytes": 1887104,
+      "sha256": "97b6b442cb1263f2768fc8031d8bcfe54c8f951f82abb708aad0ae1855dbd412"
+    },
+    "night_v2": {
+      "bytes": 1879628,
+      "sha256": "6775847c1f5a709633d7bf8e0b730bc38b68084dc79d170feda4165908999b88"
+    },
+    "mask": {
+      "bytes": 2839,
+      "sha256": "d4557bd4ac864902dcfaeeccaed41deeb4a2d93980d1c61570e7a1d8238eacf9"
+    },
+    "comparison": {
+      "sha256": "f8fe5293604c67d18c15efd7b4149f5979560d1d736d5e09a6abe1ea44c419bc"
+    }
+  },
+  "verification": {
+    "prior_archive_exact_sha256": true,
+    "three_registered_inputs_exact_sha256": true,
+    "sky_exact_png_sha256": "2/2",
+    "baseline_composites_exact_pixel_match": "2/2",
+    "alpha_unchanged": true,
+    "zero_role_overlap": true,
+    "repeat_files_byte_identical": "9/9",
+    "independent_replay_exact_png": "3/3",
+    "candidate_file_audit_errors": 0,
+    "optimizer_preserved_scanlines_non_idat_and_decoded_rgba": true,
+    "optimizer_saved_bytes": 0,
+    "replay_script_sha256": "fbf5f0a1e9f0a2c76dc39878efec0ada70aa52acddcef35792a2c38752df05d5",
+    "local_replay_receipt_sha256": "01aa834cb229bc033073e54c9e4dd002aaeeec57e2159fc5c149081a0061d438",
+    "scope": "Local test of exact replay script with functional excerpts from pinned audit_assets and optimize_png_idat; not full repo audit. Full native git binary transport unavailable, DNS failure persists. New PNGs in verified local diagnostic archive only; repo replay script and report are durable."
+  },
+  "intake": {
+    "open_draft_prs": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "already_reviewed": 11,
+    "new_prs": 0,
+    "active_handoffs": 0
+  },
+  "limitations": [
+    "No new generation; single executable bounded pilot with recovered exact registered source, Hiellego remains on prior HOLD until a new qualified donor or isolated art edit.",
+    "Native original master unchanged; local output is a derived candidate layer, not a BASE handoff.",
+    "Current camera lower than canonical viewpoint; seasonal foreground not separated, no night terrain lighting, no full production audit.",
+    "No runtime or agent changes, no final BASE/QA acceptance."
+  ],
+  "production_ready": false
+}
