@@ -116,13 +116,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-08T09:13:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261208T1001Z-kaszuby-skyline-despill",
+    "started_at": "2026-12-08T10:01:15Z",
+    "lease_expires_at": "2026-12-08T10:55:00Z",
+    "source_head": "7b9943a13503d93761d99a5c5a63973e852a9bb5",
+    "task_ids": [
+      "region-kaszuby:BASE"
+    ],
+    "mode": "Source-pinned candidate skyline RGB despill; alpha unchanged",
+    "previous_statuses": {
+      "region-kaszuby:BASE": "REWORK"
+    }
+  },
+  "updated_on": "2026-12-08T10:01:15Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 51,
+    "REWORK": 50,
     "TODO": 496,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -34898,7 +34911,7 @@
       "id": "region-kaszuby:BASE",
       "scene_id": "region-kaszuby",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-kaszuby:REF"
       ],
@@ -35062,13 +35075,13 @@
         "2026-12-08: full native candidate layer recovery, prior 3/3 decoded RGBA exact, two shared sky PNGs byte-identical; 27 opaque sliver pixels moved far to water, zero neutral composite regression, 9/9 repeat. New visible skyline fringe and camera/seasonal geometry remain. docs/wallpapers/audit/2026-12-08/kaszuby-registered-layers.json"
       ],
       "queue_order": 516,
-      "updated_at": "2026-12-08T09:13:00Z",
-      "attempts": 4,
+      "updated_at": "2026-12-08T10:01:15Z",
+      "attempts": 5,
       "failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
@@ -35185,7 +35198,14 @@
           "new_generations": 0,
           "new_handoffs": 0,
           "next_action": "Preserve exact native RGB and all three reconstituted registered candidate layers. Repair visible residual magenta fringe on the forest skyline against both shared skies using a bounded source-specific alpha-preserving despill; inspect full day/night composites. Do not repeat sliver/bank-core passes. Resolve camera and seasonal foreground relative to actual higher reference or documented alternative before freeze, then production audit/readback."
-        }
+        },
+        "active_method": "Bounded sky-connected skyline only; preserve alpha and replace chroma-contaminated RGB from nearby clean interior; compare exact day/night skies."
+      },
+      "lease": {
+        "run_id": "wallpapers-20261208T1001Z-kaszuby-skyline-despill",
+        "started_at": "2026-12-08T10:01:15Z",
+        "expires_at": "2026-12-08T10:55:00Z",
+        "source_head": "7b9943a13503d93761d99a5c5a63973e852a9bb5"
       }
     },
     {
