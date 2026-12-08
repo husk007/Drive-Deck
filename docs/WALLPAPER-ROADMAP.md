@@ -1316,3 +1316,8 @@ Wszystkie 12 plików z trzech intake PR z niezależnym SHA-256 i pełnym odczyte
 ## 2026-12-08 — Hiellego: kwalifikacja pięciu odzyskanych materiałów
 
 Odzyskano i obejrzano pięć pełnych grafik z biblioteki, potwierdzono ich SHA-256 oraz dokładny stary v2 jako natywne źródło geometrii. Aktualny endpoint-v2 odczytano wizualnie przez złącze. 15 prób lokalnego dopasowania SIFT/RANSAC, 1 przejście dla zachowanej górnej elewacji, 0 dla docelowej dolnej elewacji i zamknięcia ulicy. Najlepszy wynik dolnej strefy: 9 inlierów (próg 12), dodatkowo nocne oświetlenie. Nie zastosowano żadnego donora, zachowano najlepszy master i wcześniejszą poprawkę. HOLD dla tej metody; wznowienie po nowym lokalnym materiale artystycznym lub zgodnym neutralnym donorze. 62 DONE / 51 REWORK / 1 REVIEW / 496 TODO, BASE 0/49, QA 0/49, handoff 0/4, lease zwolniony. [Raport](wallpapers/audit/2026-12-08/hiellego-library-donor-qualification.json) — nie jest to gotowa warstwa.
+
+
+## 2026-12-08 — Słupsk: sześć okien, odwracalny pilot szyb
+
+Odzyskano rzeczywisty przypięty kadr DSC_8922, zachowano najlepszy oryginał. V1: 5188 pikseli szyb, zero nakładania i zmian poza maską, dokładne odtworzenie RGBA i obu kompozytów; V2: 2276 pikseli, fragmentacja, nie używać. 26/26 powtórzeń, 18/18 plików ZIP zgodnych. Pilot na odzyskanym widocznym RGBA (nie oryginalnym lokalnym RGB); nie jest finalnym LIGHT ani BASE. Kolejne: rejestrowana korekta architektury wieży/galerii/dachu i górnych okien, potem ponowna rejestracja masek. Bez nowego DONE/generacji/handoff; 62/610 DONE, 51 REWORK, 1 REVIEW, 496 TODO, BASE 0/49, QA 0/49; lease wolny, handoff 0/4. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-08/slupsk-middle-glazing.json).
