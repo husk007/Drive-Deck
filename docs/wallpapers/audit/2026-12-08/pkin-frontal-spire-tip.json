@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "run_id": "wallpapers-20261208T2157Z-pkin-spire-donor",
+  "task_id": "warszawa-pkin:BASE",
+  "scene_id": "warszawa-pkin",
+  "source_commit": "0e1e130c301bb2d79ee286bc00f38c4244fe5058",
+  "lease_commit": "e328959ff5e63c9bfdabc0820b6fbed603512272",
+  "report": "docs/wallpapers/audit/2026-12-08/pkin-frontal-spire-tip.json",
+  "id": "warszawa-pkin-20261208T2157Z-spire-tip-v3",
+  "kind": "alternate_donor_registered_spire_tip_fixture",
+  "source_task": "warszawa-pkin:BASE",
+  "source_sha256": "32c407099a948a895e2e96451cbf39171c72823770960234dc3c691a3b24be76",
+  "donor_sha256": "e827e1c35e7c89d8d27870fe652bfd5def9c78c03d6ef1219a5635f552150681",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PARTIAL_REGISTERED_ALTERNATE_DONOR_TIP_REPAIR",
+  "selected": "v3",
+  "output_sha256": "66ef0ff549f6d28016a2a28aca59f2817aa30c2a26cc1c753c9bcb78ed932b99",
+  "output_bytes": 975919,
+  "local_archive": {
+    "name": "QA-20261208-PKiN-spire-tip.zip",
+    "bytes": 2083493,
+    "sha256": "5da40e447891509127eb0141bdd01dc778a82519e87c66437c97f7b5097ac34c",
+    "manifest_files_verified": 10,
+    "crc": "PASS",
+    "importable": false
+  },
+  "replay_script": "scripts/wallpapers/replay_pkin_frontal_spire_tip.py",
+  "patch_path": "assets/wallpapers/fixtures/pkin-frontal-spire-tip-20261208/patch.json",
+  "patch_sha256": "642807e35d9757f44a1a3195b44db4007317bd66c74bea0f27160871c01316ef",
+  "production_ready": false,
+  "camera_frozen": false,
+  "primary_master_unchanged": true,
+  "source": {
+    "prior_report": "docs/wallpapers/audit/2026-12-08/pkin-frontal-donor-alpha.json",
+    "prior_archive_sha256": "b774620b5b29e093e4cdb324f5a97ad67e88e79370027332f344123f4e998edb",
+    "frontal_original_sha256": "acaa8766e18a51e95fa868d00407a18e9f39e14e6e8aa447460c9d1746cfbe50",
+    "frontal_v2_sha256": "32c407099a948a895e2e96451cbf39171c72823770960234dc3c691a3b24be76",
+    "frontal_v2_bytes": 975175,
+    "frontal_v2_canvas": [
+      1672,
+      941
+    ],
+    "source_archive_and_v2_hash_verified": true,
+    "donor_path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/architecture.png",
+    "donor_blob": "59c92012bf16753f573f14249c7d9c91c5fd0c12",
+    "donor_bytes": 1178983,
+    "donor_sha256": "e827e1c35e7c89d8d27870fe652bfd5def9c78c03d6ef1219a5635f552150681",
+    "donor_full_byte_hash_verified": true,
+    "donor_full_rgba_decode_adler_verified": true,
+    "donor_sample_count": 171,
+    "donor_sample_sha256": "5ce0989733b06666dbbac2a0f8bfc3538e4c00c90b9c8161604844f54dd4517c"
+  },
+  "reference": {
+    "canonical_photo_unavailable_this_run": true,
+    "supplementary_visual_views": [
+      "https://radiopolska.pl/wykaz/obiekt/160",
+      "https://pliki.radiopolska.iq.pl/galeria/getpict.php?country=1&filename=Warszawa_PKiN-5263.jpg&id_loc=160"
+    ],
+    "findings": "Real gold/bronze mast with base collar and narrower upper section; supplementary images visually consulted, no photographic pixels reused. Existing field art contains a complete tip; frontal v2 touches original top edge. The two art views are different; this is a bounded donor reconstruction, not exact photographic registration."
+  },
+  "method": "Integer registration over 17 native rows, 84 translations searched; select soft alpha IoU 0.706988 at dx=-78 dy=-29. Upward transparent canvas extension +48 rows preserves all original geometry except 4-row feathered join. 16 rows of original field artwork tip transplanted. V1 raw donor retained obvious yellow/magenta key contamination; V2 median RGB shift still visible spill, V3 remaps donor luminance with matched frontal chromaticity and preserves transferred alpha. Actual native daylike and dark solid-background composites inspected at full composition and magnified tip. V3 selected, no further color passes.",
+  "metrics": {
+    "source_canvas": [
+      1672,
+      941
+    ],
+    "pilot_canvas": [
+      1672,
+      989
+    ],
+    "original_top_margin": 0,
+    "new_top_margin": 32,
+    "extension_rows": 16,
+    "added_visible_pixels": 46,
+    "changed_original_pixels": 51,
+    "changes_outside_guarded_domain": 0,
+    "total_patch_pixels": 97,
+    "registration_soft_alpha_iou": 0.7069882440753871,
+    "registration_dx_dy": [
+      -78,
+      -29
+    ],
+    "matching_color_samples": 12,
+    "original_pixels_from_y4_unchanged": true,
+    "alpha_identical_across_variants": true,
+    "selected_decoded_rgba_sha256": "43beeec687502f8b978cf0a14dc3dd23a464b472eb83824859ca2afd7fd0d4f3",
+    "transparent_pixels": 1197676,
+    "opaque_pixels": 411977,
+    "partial_alpha_pixels": 43955
+  },
+  "qa": {
+    "visual_before_after_inspected": true,
+    "variant_1_and_2_not_selected": true,
+    "local_candidate_check_file": "PASS (excerpt from prior pinned audit script, camera size of pilot only)",
+    "lossless_idat_optimizer": "PASS, identical decoded RGBA and scanlines, no size reduction",
+    "local_patch_replay": "2/2 exact PNG bytes",
+    "archive_readback": "10/10 manifest member hashes plus CRC PASS",
+    "production_scene_audit": false,
+    "actual_shared_sky_composite": false,
+    "full_corrected_png_published": false
+  },
+  "limitations": [
+    "Registration is approximate and based on existing art; original reference failed retrieval. Padded canvas is not approved 16:9 scene camera.",
+    "Frontal alternate still lacks park and fountain; primary field master remains best. Color differences in fine antenna at extreme zoom remain tolerable for diagnostic input only.",
+    "Only crop samples moved from connector into Python; full field source read and SHA-256 verified in connector, not native Python. Main readback covers durable patch/reports, not full corrected PNG.",
+    "No generation or Termux handoff: this is a component donor and non-importable diagnostic archive."
+  ],
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "next_action": "Preserve the field-batch repaired architecture as best master; retain frontal donor V3 as optional bounded reconstruction input (padded 1672x989, not frozen). No repeat tip or chroma repairs without new evidence. Next distinct method: restore park fountain/paths and tree footprint using documented coherent PKiN park viewpoint and a source-registered art donor; agree common 16:9 transform for all roles, then actual shared-sky composites, audit and full binary readback."
+}
