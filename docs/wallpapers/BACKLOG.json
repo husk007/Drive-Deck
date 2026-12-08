@@ -116,26 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261208T1204Z-pkin-frontal-donor",
-    "started_at": "2026-12-08T12:04:09Z",
-    "lease_expires_at": "2026-12-08T12:59:00Z",
-    "source_head": "894dbb9d962ac55ad47a6b41117bca2977ffad6f",
-    "task_ids": [
-      "warszawa-pkin:BASE"
-    ],
-    "mode": "bounded reversible alternative frontal donor edge repair, not primary field master; native exact source verified",
-    "previous_statuses": {
-      "warszawa-pkin:BASE": "REWORK"
-    }
-  },
+  "active_run": null,
   "updated_on": "2026-12-08",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 50,
+    "REWORK": 51,
     "TODO": 496,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -13792,7 +13779,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -13954,27 +13941,23 @@
         "2026-11-25T13:01:21Z: P0 water footprint metadata preflight: INDEPENDENT_WATER_ART_MISSING, WATER_MASK_MISSING, LOCAL_WATER_OCCLUSION_NOT_ESTABLISHED. Prior visual evidence, no new master or water pixel checks. docs/wallpapers/audit/2026-11-25/p0-water-footprint-contract.json. Existing failure_key/resumption condition unchanged; do not repeat until changed inputs.",
         "2026-11-26T00:06:00Z: P0 M0 offline fixture contract enforcement: existing compositor silently accepted 20/20 invalid declarations across church/PKiN real BASE fixtures; fixed code rejects 20/20, correct native decoded RGBA exactly unchanged in both cases and equal to direct source-over; 6/6 source SHA-256 checks, 8/8 archived check_file passes, 3 synthetic sky opacity cases. 3 scripts exact remote readback, local PNGs not remote, no actual shared sky, device or animation QA. New art/DONE 0; original BASE REWORK and failure keys retained. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-26/p0-fixture-contract-enforcement.md",
         "2026-11-26: native PNG encoding fixture replay; actual 3 source RGBA8/sRGB hashes match, one native diagnostic composition unchanged, reject 16-bit and contradictory metadata; no new geometry, full binary publication or DONE. docs/wallpapers/audit/2026-11-26/p0-native-png-encoding-gate.json",
-        "2026-12-02: Field-batch v1 is a recognizable PKiN, full spire unlike frontal v1, usable as repair source, not a confirmed north park frame. Viewed all three native layers and archived day preview. Exact 3/3 manifest SHA-256 verified and full decode, 0 overlaps, 0 fully transparent ground pixels below y=800, 0 bottom-row gaps. Actual 756 bounded RGB edge corrections (70 magenta, 686 green), alpha unchanged, decoded roundtrip exact, dark crop before/after inspected; residual fringe and natural patina require semantic caution. Selected official photo failed retrieval; independently viewed supplementary park photos confirm fountain/trees and differing views. Missing basin, spire margin 13 px, unverified adjacent skyline, baked lawn: still REWORK. Report: docs/wallpapers/audit/2026-12-02/pkin-field-v1-edge.json"
+        "2026-12-02: Field-batch v1 is a recognizable PKiN, full spire unlike frontal v1, usable as repair source, not a confirmed north park frame. Viewed all three native layers and archived day preview. Exact 3/3 manifest SHA-256 verified and full decode, 0 overlaps, 0 fully transparent ground pixels below y=800, 0 bottom-row gaps. Actual 756 bounded RGB edge corrections (70 magenta, 686 green), alpha unchanged, decoded roundtrip exact, dark crop before/after inspected; residual fringe and natural patina require semantic caution. Selected official photo failed retrieval; independently viewed supplementary park photos confirm fountain/trees and differing views. Missing basin, spire margin 13 px, unverified adjacent skyline, baked lawn: still REWORK. Report: docs/wallpapers/audit/2026-12-02/pkin-field-v1-edge.json",
+        "2026-12-08: verified alternate frontal donor exact library bytes; V2 reversible alpha/low-alpha RGB repair, selected only as donor; field-batch best master unchanged. See docs/wallpapers/audit/2026-12-08/pkin-frontal-donor-alpha.json"
       ],
       "attempts": 4,
-      "updated_at": "2026-12-08T12:04:09Z",
+      "updated_at": "2026-12-08T12:09:00Z",
       "queue_order": 48,
-      "lease": {
-        "run_id": "wallpapers-20261208T1204Z-pkin-frontal-donor",
-        "started_at": "2026-12-08T12:04:09Z",
-        "expires_at": "2026-12-08T12:59:00Z",
-        "source_head": "894dbb9d962ac55ad47a6b41117bca2977ffad6f"
-      },
+      "lease": null,
       "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
         "original_resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes.",
-        "next_action": "Preserve repaired field-batch architecture and its two registered ground layers as ACCEPT_FOR_REPAIR; retain frontal v1 separately. Do not repeat chroma passes without new visible evidence. Select and document a real matching alternative park viewpoint with correct modern skyline and fountain/paths, or reconstruct the existing foreground with a correctly registered basin and provide safe spire margin via a common transform. No invented fountain coordinates, seasonal layers, camera freeze or runtime until actual visual and functional QA.",
+        "next_action": "Keep existing field-batch v1 repaired architecture as best master; retain exact frontal donor and V2 as optional art reconstruction input. No repeat alpha/chroma passes on either source absent a newly visible defect. Use documented park viewpoint, reconstruct correctly registered fountain/basin, skyline and paths; restore complete spire and safe margin by bounded art or common transform with valid geometry. Run actual shared-sky and full role compositing only after re-registration, then full audit/readback.",
         "source_candidates": [
           "assets/wallpapers/candidates/warszawa_pkin_architecture_v1.png",
           "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_near.png",
@@ -13990,7 +13973,7 @@
         "best_version": "warszawa-pkin-20261202T2103Z-field-v1-edge",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "active_method": "SOURCE_SPECIFIC_FRONTAL_DONOR_VISIBLE_RED_YELLOW_FRINGE",
+        "active_method": null,
         "best_master_path": "assets/wallpapers/candidates/warszawa-pkin-field-v1-edge-20261202/architecture.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_progress": {
@@ -14008,6 +13991,110 @@
           "repaired_architecture_sha256": "e827e1c35e7c89d8d27870fe652bfd5def9c78c03d6ef1219a5635f552150681",
           "production_ready": false,
           "visual": "Old and new runtime RGB, repaired architecture PNG, and actual new lossless ALPH viewed. The repaired architecture is used, ground unchanged; green edge fringe is less evident in the new RGB preview. New ALPH preserves thin spire, roof decorations and lamp; no square-block extensions visible in ALPH, unlike RGB-only preview. Retain prior camera/foreground repair: spire only ~13 px from top; documented viewpoint and fountain/paths unresolved. No new photographic review."
+        },
+        "latest_frontal_donor_alpha_repair": {
+          "schema_version": 1,
+          "date": "2026-12-08",
+          "run_id": "wallpapers-20261208T1204Z-pkin-frontal-donor",
+          "task_id": "warszawa-pkin:BASE",
+          "scene_id": "warszawa-pkin",
+          "source_commit": "894dbb9d962ac55ad47a6b41117bca2977ffad6f",
+          "lease_commit": "7c78eda578c3c2d424c6594f12b4c2dff086887e",
+          "report": "docs/wallpapers/audit/2026-12-08/pkin-frontal-donor-alpha.json",
+          "decision": "ACCEPT_FOR_REPAIR_ALTERNATE_DONOR_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "production_ready": false,
+          "camera_frozen": false,
+          "primary_master_unchanged": "warszawa-pkin-20261202T2103Z-field-v1-edge",
+          "source": {
+            "path": "assets/wallpapers/candidates/warszawa_pkin_architecture_v1.png",
+            "library_file_id": "file_00000000e29882108c9e518cb8f7adc5",
+            "sha256": "acaa8766e18a51e95fa868d00407a18e9f39e14e6e8aa447460c9d1746cfbe50",
+            "bytes": 1070392,
+            "canvas": [
+              1672,
+              941
+            ],
+            "mode": "RGBA",
+            "full_local_sha256_matches_registered": true
+          },
+          "findings": {
+            "critical": "Spire touches y=0 (15 pixels); full tip and safe framing unverified. Park, basin, seasonal trees and modern context absent; cannot replace field-batch master.",
+            "repairable": "Opaque architecture interior unintended nearly opaque alpha; low-alpha red/yellow chroma RGB outside real gold spire. Actual source and solid-background composites inspected.",
+            "tolerated": "Minor windows and facade textures; frontal version is isolated donor only, no assertion camera match."
+          },
+          "reference_review": {
+            "primary_unavailable": true,
+            "alternate_photos": [
+              {
+                "page": "https://architecturaldigest.pl/majowka-w-warszawie-ciekawe-pomysly-na-spedzenie-weekendu-majowego-w-stolicy/",
+                "observed": "Frontal monument, full spire, circular fountain basin and park trees."
+              },
+              {
+                "page": "https://www.nikon-fotografie.de/community/threads/warschau-ph%C3%B6nix-der-hauptst%C3%A4dte.293190/",
+                "observed": "Paved promenade, fountain, balanced park and lampposts, complete spire."
+              }
+            ],
+            "no_photo_pixels_copied": true,
+            "alternate_camera_approved": false
+          },
+          "metrics": {
+            "interior_alpha_changed": 411582,
+            "fringe_rgb_changed": 1185,
+            "opaque_before": 367,
+            "opaque_after": 411949,
+            "support_before": 455897,
+            "support_after": 455897,
+            "protected_partial_alpha_unchanged": 43948,
+            "outside_domain_changed": 0,
+            "top_occupied_pixels": 15,
+            "light_max_channel_delta": 4,
+            "dark_max_channel_delta": 5,
+            "light_fringe_only_max_delta": 3,
+            "dark_fringe_only_max_delta": 4
+          },
+          "variants": {
+            "v1": {
+              "sha256": "2ce1551bf68db81fb7d5e03a87ff4cb6809587c9b87ea2fdd13aea4db0d68052",
+              "note": "Interior alpha only."
+            },
+            "v2": {
+              "sha256": "32c407099a948a895e2e96451cbf39171c72823770960234dc3c691a3b24be76",
+              "bytes": 975175,
+              "note": "Selected alternate donor only; bounded low-alpha RGB change; upper 180 rows RGB protected."
+            }
+          },
+          "qa": {
+            "repeatability": "12/12 byte-identical",
+            "independent_replay": "PASS identical output PNG",
+            "candidate_check_file": "PASS functional excerpts of repository helpers",
+            "optimizer": "PASS, unchanged bytes; exact scanlines, non-IDAT, decoded RGBA and CRC verified",
+            "diagnostic_solid_backgrounds": true,
+            "real_shared_sky_composite": false,
+            "full_production_audit": false,
+            "remote_png_readback": false
+          },
+          "local_archive": {
+            "name": "QA-20261208-PKiN-frontal-donor.zip",
+            "bytes": 8201219,
+            "sha256": "b774620b5b29e093e4cdb324f5a97ad67e88e79370027332f344123f4e998edb",
+            "manifest_files_verified": 18,
+            "crc": "PASS",
+            "importable": false,
+            "replay_script_inside": "replay_pkin_frontal_donor.py",
+            "replay_script_sha256": "94a81cebf125bbce23c441801e4a0ccc6ff47dc9c5aece16a5c45952b9347856"
+          },
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "new_done": 0,
+          "new_full_qa": 0,
+          "limitations": [
+            "No fresh generation: mandatory autonomous post-generation visual QA and durable transfer not available in same run.",
+            "Native DNS unavailable for GitHub; local PNG exists in diagnostic archive only. No production binary publication.",
+            "Open PR search completed; full repeated receipt audit hit tool-call limit. Existing reviews not overridden.",
+            "No full scene or shared sky composite, no source-frame replacement or camera freeze."
+          ],
+          "next_action": "Keep existing field-batch v1 repaired architecture as best master; retain exact frontal donor and V2 as optional art reconstruction input. No repeat alpha/chroma passes on either source absent a newly visible defect. Use documented park viewpoint, reconstruct correctly registered fountain/basin, skyline and paths; restore complete spire and safe margin by bounded art or common transform with valid geometry. Run actual shared-sky and full role compositing only after re-registration, then full audit/readback."
         }
       }
     },
@@ -47389,5 +47476,109 @@
     "open_prs": 11,
     "open_pr_heads_registered": 11,
     "full_binary_readback_all_open_prs_repeated": false
+  },
+  "last_pkin_frontal_donor_alpha": {
+    "schema_version": 1,
+    "date": "2026-12-08",
+    "run_id": "wallpapers-20261208T1204Z-pkin-frontal-donor",
+    "task_id": "warszawa-pkin:BASE",
+    "scene_id": "warszawa-pkin",
+    "source_commit": "894dbb9d962ac55ad47a6b41117bca2977ffad6f",
+    "lease_commit": "7c78eda578c3c2d424c6594f12b4c2dff086887e",
+    "report": "docs/wallpapers/audit/2026-12-08/pkin-frontal-donor-alpha.json",
+    "decision": "ACCEPT_FOR_REPAIR_ALTERNATE_DONOR_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "camera_frozen": false,
+    "primary_master_unchanged": "warszawa-pkin-20261202T2103Z-field-v1-edge",
+    "source": {
+      "path": "assets/wallpapers/candidates/warszawa_pkin_architecture_v1.png",
+      "library_file_id": "file_00000000e29882108c9e518cb8f7adc5",
+      "sha256": "acaa8766e18a51e95fa868d00407a18e9f39e14e6e8aa447460c9d1746cfbe50",
+      "bytes": 1070392,
+      "canvas": [
+        1672,
+        941
+      ],
+      "mode": "RGBA",
+      "full_local_sha256_matches_registered": true
+    },
+    "findings": {
+      "critical": "Spire touches y=0 (15 pixels); full tip and safe framing unverified. Park, basin, seasonal trees and modern context absent; cannot replace field-batch master.",
+      "repairable": "Opaque architecture interior unintended nearly opaque alpha; low-alpha red/yellow chroma RGB outside real gold spire. Actual source and solid-background composites inspected.",
+      "tolerated": "Minor windows and facade textures; frontal version is isolated donor only, no assertion camera match."
+    },
+    "reference_review": {
+      "primary_unavailable": true,
+      "alternate_photos": [
+        {
+          "page": "https://architecturaldigest.pl/majowka-w-warszawie-ciekawe-pomysly-na-spedzenie-weekendu-majowego-w-stolicy/",
+          "observed": "Frontal monument, full spire, circular fountain basin and park trees."
+        },
+        {
+          "page": "https://www.nikon-fotografie.de/community/threads/warschau-ph%C3%B6nix-der-hauptst%C3%A4dte.293190/",
+          "observed": "Paved promenade, fountain, balanced park and lampposts, complete spire."
+        }
+      ],
+      "no_photo_pixels_copied": true,
+      "alternate_camera_approved": false
+    },
+    "metrics": {
+      "interior_alpha_changed": 411582,
+      "fringe_rgb_changed": 1185,
+      "opaque_before": 367,
+      "opaque_after": 411949,
+      "support_before": 455897,
+      "support_after": 455897,
+      "protected_partial_alpha_unchanged": 43948,
+      "outside_domain_changed": 0,
+      "top_occupied_pixels": 15,
+      "light_max_channel_delta": 4,
+      "dark_max_channel_delta": 5,
+      "light_fringe_only_max_delta": 3,
+      "dark_fringe_only_max_delta": 4
+    },
+    "variants": {
+      "v1": {
+        "sha256": "2ce1551bf68db81fb7d5e03a87ff4cb6809587c9b87ea2fdd13aea4db0d68052",
+        "note": "Interior alpha only."
+      },
+      "v2": {
+        "sha256": "32c407099a948a895e2e96451cbf39171c72823770960234dc3c691a3b24be76",
+        "bytes": 975175,
+        "note": "Selected alternate donor only; bounded low-alpha RGB change; upper 180 rows RGB protected."
+      }
+    },
+    "qa": {
+      "repeatability": "12/12 byte-identical",
+      "independent_replay": "PASS identical output PNG",
+      "candidate_check_file": "PASS functional excerpts of repository helpers",
+      "optimizer": "PASS, unchanged bytes; exact scanlines, non-IDAT, decoded RGBA and CRC verified",
+      "diagnostic_solid_backgrounds": true,
+      "real_shared_sky_composite": false,
+      "full_production_audit": false,
+      "remote_png_readback": false
+    },
+    "local_archive": {
+      "name": "QA-20261208-PKiN-frontal-donor.zip",
+      "bytes": 8201219,
+      "sha256": "b774620b5b29e093e4cdb324f5a97ad67e88e79370027332f344123f4e998edb",
+      "manifest_files_verified": 18,
+      "crc": "PASS",
+      "importable": false,
+      "replay_script_inside": "replay_pkin_frontal_donor.py",
+      "replay_script_sha256": "94a81cebf125bbce23c441801e4a0ccc6ff47dc9c5aece16a5c45952b9347856"
+    },
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "limitations": [
+      "No fresh generation: mandatory autonomous post-generation visual QA and durable transfer not available in same run.",
+      "Native DNS unavailable for GitHub; local PNG exists in diagnostic archive only. No production binary publication.",
+      "Open PR search completed; full repeated receipt audit hit tool-call limit. Existing reviews not overridden.",
+      "No full scene or shared sky composite, no source-frame replacement or camera freeze."
+    ],
+    "next_action": "Keep existing field-batch v1 repaired architecture as best master; retain exact frontal donor and V2 as optional art reconstruction input. No repeat alpha/chroma passes on either source absent a newly visible defect. Use documented park viewpoint, reconstruct correctly registered fountain/basin, skyline and paths; restore complete spire and safe margin by bounded art or common transform with valid geometry. Run actual shared-sky and full role compositing only after re-registration, then full audit/readback."
   }
 }
