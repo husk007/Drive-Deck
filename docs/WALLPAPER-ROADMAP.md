@@ -1369,3 +1369,8 @@ Odzyskano dokładny RGBA v1 (1672×941, 1 070 392 B, SHA-256 zgodny z rejestrem)
 ## 2026-12-08 — PKiN: zarejestrowany donor końcówki iglicy
 
 Na podstawie dokładnie zweryfikowanego field-batch i frontalnego V2 odtworzono 16 wierszy końcówki iglicy; V3 usuwa widoczne przebarwienie donora. Po dodaniu 48 wierszy przezroczystego marginesu: 32 px wolnej przestrzeni nad iglicą, 46 nowych pikseli widocznych i 51 zmienionych pikseli źródła, zero zmian poza dziedziną. Płótno 1672x989 jest wyłącznie wariantem pomocniczym, nie zamrożonym kadrem produkcyjnym. Zachowano najlepszy field master, bez nowych BASE DONE, bez nowych handoffów. [Raport](wallpapers/audit/2026-12-08/pkin-frontal-spire-tip.json).
+
+
+### 2026-12-08 — PKiN: rejestracja dawcy architektury na osi parku
+
+Z istniejącego V3 wydzielono architekturę (bez nieodpowiedniego bruku i odłączonych bloków), zachowując dokładnie piksele w obrębie maski. Roboczy transform 0,54 + (287,121) na 1672×941, iglica około x836, margines górny 136 px; 97 998 widocznych pikseli poza konserwatywną domeną usunięto. 6/6 PNG odtworzono identycznie, 2/2 lokalne kontrole PNG i IDAT PASS, 9/9 plików archiwum. Brak rzeczywistego dawcy parku/fontanny i kompozytu z właściwym niebem. REWORK/QUEUED, najlepszy master bez zmian; 62/610 DONE, 0 nowych BASE/QA, 0 przekazań. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-08/pkin-park-axis-registration.json).
