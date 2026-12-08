@@ -1,0 +1,99 @@
+{
+  "run_id": "wallpapers-20261208T0803Z-kaszuby-shore-source",
+  "task_id": "region-kaszuby:BASE",
+  "scene_id": "region-kaszuby",
+  "source_commit": "ff9b0941060c0814ee074a549533395a18f8011a",
+  "lease_commit": "f80b664b3aaa9b76b958d68c37f97e3df409f2be",
+  "report": "docs/wallpapers/audit/2026-12-08/kaszuby-native-shore-repair.json",
+  "fixture_id": "region-kaszuby-20261208T0803Z-native-shore-v2",
+  "decision": "PARTIAL_REGISTERED_WATER_OWNERSHIP_REPAIR",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "source_rgb_sha256": "a6b03e3e68d14d24b7cc9a93cee198940d7af488914bdbbe5ddad9d638e45701",
+  "patch_path": "assets/wallpapers/fixtures/kaszuby-native-shore-20261208/patch.json",
+  "patch_sha256": "a167522d346e07726aa1ffe06202da64acdda84063eab122e9b54377789a4e6a",
+  "patch_git_blob": "628da76dff16407efa5463927550659fd4f5242b",
+  "local_archive": {
+    "name": "QA-20261208-Kaszuby-native-shore.zip",
+    "bytes": 4142698,
+    "sha256": "2e034839f25118d73117940b675affef7e92b3476511be763fcab91812a9df01",
+    "importable": false,
+    "verified_members": 15
+  },
+  "old_water_pixels": 480200,
+  "new_water_pixels": 480386,
+  "far_to_water": 196,
+  "water_to_far": 10,
+  "changed_pixels": 206,
+  "invalid_transfers": 0,
+  "visible_composite_differences": 0,
+  "union_alpha_differences": 0,
+  "overlap_pixels": 0,
+  "repeat_identical": "11/11",
+  "new_done": 0,
+  "new_generations": 0,
+  "active_handoffs": 0,
+  "next_action": "Replay selected 33-span patch on three pinned full verified layers, preserve original RGB and prior candidate, export corrected far + water when native full far input is accessible. Next trace disconnected blue sliver behind right peninsula and mixed shore reflection boundaries with a new bounded method; do not repeat broad threshold pass V1. Document coherent real lower viewpoint or correct camera and seasonal foreground. No camera freeze or BASE DONE before final audit/readback and shared-sky compositions.",
+  "created_at": "2026-12-08T08:15:00Z",
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_version": "region-kaszuby-20261203T1456Z-bank-core"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_version": "region-kaszuby-20261203T1456Z-bank-core",
+    "best_art": "assets/wallpapers/candidates/region-kaszuby-v1/source_master.png"
+  },
+  "reference": "https://www.zwiedzajkaszuby.pl/upload/attractions/at-800-600-M.ZielinskiDSCF6095.jpg",
+  "visual_review": {
+    "reference": "Elevated camera, purple flowers, wooded peninsulas and branched lake.",
+    "candidate": "Recognizable lake motif, lower camera, grass, tall hills. Viewpoint and seasonal foreground remain unresolved.",
+    "v1": "Rejected as excessive transfer of water reflection/shadow into terrain (2252 changes).",
+    "v2": "Accepted for repair, not final; bounded shoreline domains x350-420 and x665-715; 206 ownership changes; residual disconnected sliver and mixed edges.",
+    "no_reference_pixels_copied": true
+  },
+  "verified_inputs": [
+    {
+      "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/terrain_far.png",
+      "bytes": 895915,
+      "sha256": "ae9d571e706220107f27e6241b3f7534d5177a959da148b0e954e9f92195aadb"
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
+      "bytes": 1229588,
+      "sha256": "61766f09a72930c632faa61439e9ad03b556f4c5347f75e3b074a1919579e600"
+    },
+    {
+      "path": "assets/wallpapers/candidates/region-kaszuby-v1/terrain_near.png",
+      "bytes": 683957,
+      "sha256": "d459ebee3a3929a0c61f3513d22f6d4b5c6f2620889bfd693388379fbd3f041b"
+    }
+  ],
+  "decoded_after": {
+    "far": "aaa9b737b12f1f8a84c6a49a5f5fd6ccaef662f3f259904268bfc5079bb12530",
+    "water": "2bef0ae8c14b7d2c4ebf6dc107535ea7bed78adc57f88c667018065ccde06ce2",
+    "near": "a7ec1f2b3b2d906a2606e26c1e54547359b9c9c033cd9c39932d1985ea3454ca"
+  },
+  "native_water": {
+    "bytes": 681184,
+    "sha256": "702ace2b3e5d2f632c1b0ba184ca89e943440f4b254bd98ddde40e7b5f7c75ac",
+    "decoded_match": true,
+    "alpha_opaque": 480386,
+    "alpha_zero": 1092966,
+    "alpha_partial": 0
+  },
+  "native_mask": {
+    "bytes": 2441,
+    "sha256": "ad77d8a149e7bab8e07fe55112d3bb260a419a9b7d09d8d8f955bc57967945bf"
+  },
+  "optimizer": "Both mask and water passed IDAT optimizer, unchanged bytes; CRC and decoded equality.",
+  "receipt_checks": "PR 31-34 receipts matched pinned main exact content and git blob; no new intake.",
+  "limitations": [
+    "Full far after transfer numerically verified on decoded remote source but native full corrected far not exported; actual shared-sky preview not made.",
+    "No production audit on incomplete output set; no final BASE/QA.",
+    "No new generation: same-run post-generation original retrieval/inspection not established. Hiellego donor unchanged and still HOLD.",
+    "Only exact patch and report published; full candidate water and comparison in diagnostic archive, not runtime."
+  ]
+}

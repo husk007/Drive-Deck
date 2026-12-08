@@ -116,26 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261208T0803Z-kaszuby-shore-source",
-    "started_at": "2026-12-08T08:03:00Z",
-    "lease_expires_at": "2026-12-08T08:55:00Z",
-    "source_head": "ff9b0941060c0814ee074a549533395a18f8011a",
-    "task_ids": [
-      "region-kaszuby:BASE"
-    ],
-    "mode": "Native recovered exact RGB master; independent traced shoreline ownership with source-aligned boundaries, no handoff",
-    "previous_statuses": {
-      "region-kaszuby:BASE": "REWORK"
-    }
-  },
-  "updated_on": "2026-12-08T08:03:00Z",
+  "active_run": null,
+  "updated_on": "2026-12-08T08:15:00Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 50,
+    "REWORK": 51,
     "TODO": 496,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -34911,7 +34898,7 @@
       "id": "region-kaszuby:BASE",
       "scene_id": "region-kaszuby",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-kaszuby:REF"
       ],
@@ -35070,27 +35057,23 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Pierwszy kandydat BASE i podgląd zapisane w repozytorium. Kadr produkcyjny pozostaje do odbioru.",
         "2026-11-24T05:04:31.197Z: Niska kamera i uproszczona zatoka zamiast wysokiego punktu widokowego; zielony fragment brzegu w wodzie, cztery skoki >=8 px, max 20 px. docs/wallpapers/audit/2026-11-24/p0-regional-native-review.md",
-        "2026-12-03: 115 connected opaque green peninsula pixels transferred from water to terrain_far; exact visible RGBA and union alpha unchanged, no overlap. Three source layers and three staged output PNGs matched SHA-256. Partial role repair; geometry and remaining shoreline steps unresolved. docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json"
+        "2026-12-03: 115 connected opaque green peninsula pixels transferred from water to terrain_far; exact visible RGBA and union alpha unchanged, no overlap. Three source layers and three staged output PNGs matched SHA-256. Partial role repair; geometry and remaining shoreline steps unresolved. docs/wallpapers/audit/2026-12-03/kaszuby-bank-core-pilot.json",
+        "2026-12-08: Exact native RGB recovered, V2 registered shoreline patch 206 moves; full decoded source-layer replay has zero composite/alpha change and no overlap. V1 rejected. docs/wallpapers/audit/2026-12-08/kaszuby-native-shore-repair.json"
       ],
       "queue_order": 516,
       "updated_at": "2026-12-03T14:56:22Z",
       "attempts": 3,
-      "lease": {
-        "run_id": "wallpapers-20261208T0803Z-kaszuby-shore-source",
-        "started_at": "2026-12-08T08:03:00Z",
-        "expires_at": "2026-12-08T08:55:00Z",
-        "source_head": "ff9b0941060c0814ee074a549533395a18f8011a"
-      },
+      "lease": null,
       "failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
         "original_resume_condition": "Wysoki kadr referencyjny, prawidlowa linia brzegowa, oddzielna sezonowa roslinnosc, kompozyt.",
-        "next_action": "Preserve the registered v1 RGB content and two repaired role layers as a reversible partial repair. Do not repeat this green-core pass. Trace both real shoreline boundaries including remaining blue water assigned to far terrain and the staircase near x392, x688; use source color and connected geometry, not a smoothed artificial shore. Document a coherent lower camera of Ostrzyckie Lake or correct the high viewpoint and seasonal foreground. No camera freeze or BASE DONE until full art, water footprint and seasonal QA, optimized PNG and native audit/readback.",
+        "next_action": "Replay selected 33-span patch on three pinned full verified layers, preserve original RGB and prior candidate, export corrected far + water when native full far input is accessible. Next trace disconnected blue sliver behind right peninsula and mixed shore reflection boundaries with a new bounded method; do not repeat broad threshold pass V1. Document coherent real lower viewpoint or correct camera and seasonal foreground. No camera freeze or BASE DONE before final audit/readback and shared-sky compositions.",
         "source_candidates": [
           "assets/wallpapers/candidates/region-kaszuby-v1/base_manifest.json",
           "assets/wallpapers/candidates/region-kaszuby-v1/preview_layers.jpg",
@@ -35107,7 +35090,6 @@
         "best_version": "region-kaszuby-20261203T1456Z-bank-core",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "active_method": "Native source-pinned water footprint trace; compare prior repaired ownership if accessible, preserve all original art and RGB; source SHA a6b03e3e68d14d24b7cc9a93cee198940d7af488914bdbbe5ddad9d638e45701.",
         "best_master_path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_progress": {
@@ -35133,6 +35115,43 @@
           "new_generations": 0,
           "active_handoffs": 4,
           "next_action": "Preserve the registered v1 RGB content and two repaired role layers as a reversible partial repair. Do not repeat this green-core pass. Trace both real shoreline boundaries including remaining blue water assigned to far terrain and the staircase near x392, x688; use source color and connected geometry, not a smoothed artificial shore. Document a coherent lower camera of Ostrzyckie Lake or correct the high viewpoint and seasonal foreground. No camera freeze or BASE DONE until full art, water footprint and seasonal QA, optimized PNG and native audit/readback."
+        },
+        "latest_native_shore_repair": {
+          "run_id": "wallpapers-20261208T0803Z-kaszuby-shore-source",
+          "task_id": "region-kaszuby:BASE",
+          "scene_id": "region-kaszuby",
+          "source_commit": "ff9b0941060c0814ee074a549533395a18f8011a",
+          "lease_commit": "f80b664b3aaa9b76b958d68c37f97e3df409f2be",
+          "report": "docs/wallpapers/audit/2026-12-08/kaszuby-native-shore-repair.json",
+          "fixture_id": "region-kaszuby-20261208T0803Z-native-shore-v2",
+          "decision": "PARTIAL_REGISTERED_WATER_OWNERSHIP_REPAIR",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "production_ready": false,
+          "source_rgb_sha256": "a6b03e3e68d14d24b7cc9a93cee198940d7af488914bdbbe5ddad9d638e45701",
+          "patch_path": "assets/wallpapers/fixtures/kaszuby-native-shore-20261208/patch.json",
+          "patch_sha256": "a167522d346e07726aa1ffe06202da64acdda84063eab122e9b54377789a4e6a",
+          "patch_git_blob": "628da76dff16407efa5463927550659fd4f5242b",
+          "local_archive": {
+            "name": "QA-20261208-Kaszuby-native-shore.zip",
+            "bytes": 4142698,
+            "sha256": "2e034839f25118d73117940b675affef7e92b3476511be763fcab91812a9df01",
+            "importable": false,
+            "verified_members": 15
+          },
+          "old_water_pixels": 480200,
+          "new_water_pixels": 480386,
+          "far_to_water": 196,
+          "water_to_far": 10,
+          "changed_pixels": 206,
+          "invalid_transfers": 0,
+          "visible_composite_differences": 0,
+          "union_alpha_differences": 0,
+          "overlap_pixels": 0,
+          "repeat_identical": "11/11",
+          "new_done": 0,
+          "new_generations": 0,
+          "active_handoffs": 0,
+          "next_action": "Replay selected 33-span patch on three pinned full verified layers, preserve original RGB and prior candidate, export corrected far + water when native full far input is accessible. Next trace disconnected blue sliver behind right peninsula and mixed shore reflection boundaries with a new bounded method; do not repeat broad threshold pass V1. Document coherent real lower viewpoint or correct camera and seasonal foreground. No camera freeze or BASE DONE before final audit/readback and shared-sky compositions."
         }
       }
     },
@@ -46963,5 +46982,42 @@
     "new_generations": 0,
     "active_handoffs": 0,
     "production_ready": false
+  },
+  "last_kaszuby_native_shore_repair": {
+    "run_id": "wallpapers-20261208T0803Z-kaszuby-shore-source",
+    "task_id": "region-kaszuby:BASE",
+    "scene_id": "region-kaszuby",
+    "source_commit": "ff9b0941060c0814ee074a549533395a18f8011a",
+    "lease_commit": "f80b664b3aaa9b76b958d68c37f97e3df409f2be",
+    "report": "docs/wallpapers/audit/2026-12-08/kaszuby-native-shore-repair.json",
+    "fixture_id": "region-kaszuby-20261208T0803Z-native-shore-v2",
+    "decision": "PARTIAL_REGISTERED_WATER_OWNERSHIP_REPAIR",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "source_rgb_sha256": "a6b03e3e68d14d24b7cc9a93cee198940d7af488914bdbbe5ddad9d638e45701",
+    "patch_path": "assets/wallpapers/fixtures/kaszuby-native-shore-20261208/patch.json",
+    "patch_sha256": "a167522d346e07726aa1ffe06202da64acdda84063eab122e9b54377789a4e6a",
+    "patch_git_blob": "628da76dff16407efa5463927550659fd4f5242b",
+    "local_archive": {
+      "name": "QA-20261208-Kaszuby-native-shore.zip",
+      "bytes": 4142698,
+      "sha256": "2e034839f25118d73117940b675affef7e92b3476511be763fcab91812a9df01",
+      "importable": false,
+      "verified_members": 15
+    },
+    "old_water_pixels": 480200,
+    "new_water_pixels": 480386,
+    "far_to_water": 196,
+    "water_to_far": 10,
+    "changed_pixels": 206,
+    "invalid_transfers": 0,
+    "visible_composite_differences": 0,
+    "union_alpha_differences": 0,
+    "overlap_pixels": 0,
+    "repeat_identical": "11/11",
+    "new_done": 0,
+    "new_generations": 0,
+    "active_handoffs": 0,
+    "next_action": "Replay selected 33-span patch on three pinned full verified layers, preserve original RGB and prior candidate, export corrected far + water when native full far input is accessible. Next trace disconnected blue sliver behind right peninsula and mixed shore reflection boundaries with a new bounded method; do not repeat broad threshold pass V1. Document coherent real lower viewpoint or correct camera and seasonal foreground. No camera freeze or BASE DONE before final audit/readback and shared-sky compositions."
   }
 }
