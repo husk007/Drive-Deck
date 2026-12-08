@@ -116,13 +116,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-08T04:58:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261208T0600Z-slupsk-paving-core",
+    "started_at": "2026-12-08T06:00:00Z",
+    "lease_expires_at": "2026-12-08T06:55:00Z",
+    "source_head": "4a58e4b90ef88337f85b600cae6acfd2751108cb",
+    "task_ids": [
+      "slupsk-ratusz:BASE"
+    ],
+    "mode": "bounded reversible paving material ownership pilot on registered V3 fixture; no handoff",
+    "previous_statuses": {
+      "slupsk-ratusz:BASE": "REWORK"
+    }
+  },
+  "updated_on": "2026-12-08",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 51,
+    "REWORK": 50,
     "TODO": 496,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -29690,7 +29703,7 @@
       "id": "slupsk-ratusz:BASE",
       "scene_id": "slupsk-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "slupsk-ratusz:REF"
       ],
@@ -29713,10 +29726,15 @@
         "2026-12-08: V1 six-window middle facade ownership, 5188 source-specific pixels. V2 2276 fragmented cores not suitable. Recovered actual pinned reference. Diagnostic only; no BASE/LIGHT DONE. docs/wallpapers/audit/2026-12-08/slupsk-middle-glazing.json"
       ],
       "queue_order": 420,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261208T0600Z-slupsk-paving-core",
+        "started_at": "2026-12-08T06:00:00Z",
+        "expires_at": "2026-12-08T06:55:00Z",
+        "source_head": "4a58e4b90ef88337f85b600cae6acfd2751108cb"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "progress_evidence_required": true,
