@@ -116,13 +116,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-08T08:15:00Z",
+  "active_run": {
+    "run_id": "wallpapers-20261208T0901Z-kaszuby-sliver",
+    "started_at": "2026-12-08T09:01:29Z",
+    "lease_expires_at": "2026-12-08T09:55:00Z",
+    "source_head": "96d82f965772e633d08b43efb3c4121e76c84e15",
+    "task_ids": [
+      "region-kaszuby:BASE"
+    ],
+    "mode": "Native source-pinned disconnected sliver repair pilot",
+    "previous_statuses": {
+      "region-kaszuby:BASE": "REWORK"
+    }
+  },
+  "updated_on": "2026-12-08T09:01:29Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 51,
+    "REWORK": 50,
     "TODO": 496,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -34898,7 +34911,7 @@
       "id": "region-kaszuby:BASE",
       "scene_id": "region-kaszuby",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-kaszuby:REF"
       ],
@@ -35061,14 +35074,19 @@
         "2026-12-08: Exact native RGB recovered, V2 registered shoreline patch 206 moves; full decoded source-layer replay has zero composite/alpha change and no overlap. V1 rejected. docs/wallpapers/audit/2026-12-08/kaszuby-native-shore-repair.json"
       ],
       "queue_order": 516,
-      "updated_at": "2026-12-03T14:56:22Z",
-      "attempts": 3,
-      "lease": null,
+      "updated_at": "2026-12-08T09:01:29Z",
+      "attempts": 4,
+      "lease": {
+        "run_id": "wallpapers-20261208T0901Z-kaszuby-sliver",
+        "started_at": "2026-12-08T09:01:29Z",
+        "expires_at": "2026-12-08T09:55:00Z",
+        "source_head": "96d82f965772e633d08b43efb3c4121e76c84e15"
+      },
       "failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
@@ -35152,7 +35170,8 @@
           "new_generations": 0,
           "active_handoffs": 0,
           "next_action": "Replay selected 33-span patch on three pinned full verified layers, preserve original RGB and prior candidate, export corrected far + water when native full far input is accessible. Next trace disconnected blue sliver behind right peninsula and mixed shore reflection boundaries with a new bounded method; do not repeat broad threshold pass V1. Document coherent real lower viewpoint or correct camera and seasonal foreground. No camera freeze or BASE DONE before final audit/readback and shared-sky compositions."
-        }
+        },
+        "active_method": "Native exact source, bounded visually confirmed disconnected water sliver behind right peninsula; compare registered mask V2; no broad threshold."
       }
     },
     {
