@@ -116,13 +116,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-08",
+  "active_run": {
+    "run_id": "wallpapers-20261208T0803Z-kaszuby-shore-source",
+    "started_at": "2026-12-08T08:03:00Z",
+    "lease_expires_at": "2026-12-08T08:55:00Z",
+    "source_head": "ff9b0941060c0814ee074a549533395a18f8011a",
+    "task_ids": [
+      "region-kaszuby:BASE"
+    ],
+    "mode": "Native recovered exact RGB master; independent traced shoreline ownership with source-aligned boundaries, no handoff",
+    "previous_statuses": {
+      "region-kaszuby:BASE": "REWORK"
+    }
+  },
+  "updated_on": "2026-12-08T08:03:00Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 51,
+    "REWORK": 50,
     "TODO": 496,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -34898,7 +34911,7 @@
       "id": "region-kaszuby:BASE",
       "scene_id": "region-kaszuby",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-kaszuby:REF"
       ],
@@ -35062,12 +35075,17 @@
       "queue_order": 516,
       "updated_at": "2026-12-03T14:56:22Z",
       "attempts": 3,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261208T0803Z-kaszuby-shore-source",
+        "started_at": "2026-12-08T08:03:00Z",
+        "expires_at": "2026-12-08T08:55:00Z",
+        "source_head": "ff9b0941060c0814ee074a549533395a18f8011a"
+      },
       "failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
@@ -35089,7 +35107,7 @@
         "best_version": "region-kaszuby-20261203T1456Z-bank-core",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "active_method": "Completed bounded shoreline ownership correction; next geometry and edge-specific role repair",
+        "active_method": "Native source-pinned water footprint trace; compare prior repaired ownership if accessible, preserve all original art and RGB; source SHA a6b03e3e68d14d24b7cc9a93cee198940d7af488914bdbbe5ddad9d638e45701.",
         "best_master_path": "assets/wallpapers/candidates/region-kaszuby-v1-bank-core-20261203/water.png",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_progress": {
