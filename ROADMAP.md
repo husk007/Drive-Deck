@@ -1185,3 +1185,8 @@ Potwierdzono zakończenie poprzedniego wykonania i wygaśnięcie lease, brak wyn
 ## 2026-12-08 — Kaszuby: naprawa klasyfikacji brzegu na oryginalnym masterze
 
 `region-kaszuby:BASE` REWORK/QUEUED, V2 ACCEPT_FOR_REPAIR. Odzyskano dokładny RGB, zweryfikowano pełne trzy warstwy, 196 px teren→woda i 10 px woda→teren; kompozyt i alfa bez zmian, brak nakładania. V1 odrzucony (refleksy i cienie). 11/11 powtórzeń identycznych, optymalizacja maski i warstwy wody PASS. Patch 33 przedziałów zapisany w repo; pełna woda i porównania w diagnostycznym ZIP, nie do importu. Nadal brak pełnego natywnego eksportu far, właściwego kadru i finalnego QA. 62 DONE / 51 REWORK / 1 REVIEW / 496 TODO; BASE/QA 0/49, HANDOFF 0/4. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-08/kaszuby-native-shore-repair.json).
+
+
+## 2026-12-08 — Kaszuby: pełne zarejestrowane warstwy i niezależna woda
+
+Odtworzono trzy poprzednie warstwy RGBA z dokładnego RGB mastera (3/3 SHA-256 zdekodowanych danych), a także oba rzeczywiste wspólne nieba (2/2 SHA-256 całych oryginalnych PNG). V2 przenosi 27 pikseli odległego prześwitu tafli do wody; 0 nakładania i zmian neutralnych kompozytów dziennych/nocnych; 9/9 plików powtarzalnych. Wariant V1 niepełny. Pakiet lokalny diagnostyczny, bez handoffu. Nowy widoczny problem: magentowa obwódka linii lasu. Nadal różnica kadru względem referencji, brak finalnej warstwy sezonowej i QA. BASE REWORK/QUEUED; 62/610 DONE, 0 nowych DONE. Raport: docs/wallpapers/audit/2026-12-08/kaszuby-registered-layers.json. Replay: scripts/wallpapers/replay_kaszuby_registered_layers.py.

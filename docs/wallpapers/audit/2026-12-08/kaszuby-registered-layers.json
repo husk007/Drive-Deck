@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261208T0901Z-kaszuby-sliver",
+  "task_id": "region-kaszuby:BASE",
+  "scene_id": "region-kaszuby",
+  "source_commit": "96d82f965772e633d08b43efb3c4121e76c84e15",
+  "lease_commit": "7953a51efecba519d887e4ff39f791d3b0b1b0d9",
+  "fixture_id": "region-kaszuby-20261208T0901Z-registered-layers-v2",
+  "decision": "PARTIAL_REGISTERED_NATIVE_LAYER_RECOVERY_AND_WATER_OWNERSHIP",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "source_rgb_sha256": "a6b03e3e68d14d24b7cc9a93cee198940d7af488914bdbbe5ddad9d638e45701",
+  "patch_path": "assets/wallpapers/fixtures/kaszuby-registered-layers-20261208/patch.json",
+  "patch_sha256": "b896f6bdb1cafe3cdb53bdd50e93dc25b98686d30ac7f06f73f3708da7b59bb6",
+  "replay_script": "scripts/wallpapers/replay_kaszuby_registered_layers.py",
+  "local_archive": {
+    "name": "QA-20261208-Kaszuby-registered-layers.zip",
+    "bytes": 9347604,
+    "sha256": "7b721023b9fa9524ea672ab5215eedf7d2f3f4febfe56868796c4b7f8e64f7e2",
+    "importable": false,
+    "verified_members": 16
+  },
+  "old_water_pixels": 480386,
+  "new_water_pixels": 480413,
+  "far_to_water": 27,
+  "water_to_far": 0,
+  "visible_composite_differences": 0,
+  "union_alpha_differences": 0,
+  "overlap_pixels": 0,
+  "prior_exact_decoded_rgba_hashes": {
+    "far": "aaa9b737b12f1f8a84c6a49a5f5fd6ccaef662f3f259904268bfc5079bb12530",
+    "near": "a7ec1f2b3b2d906a2606e26c1e54547359b9c9c033cd9c39932d1985ea3454ca",
+    "water": "2bef0ae8c14b7d2c4ebf6dc107535ea7bed78adc57f88c667018065ccde06ce2"
+  },
+  "sky_exact_original_png_hashes": {
+    "day": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+    "night": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c"
+  },
+  "new_layer_files": {
+    "terrain_far": {
+      "bytes": 536656,
+      "png_sha256": "21edf340255191bc42ff6dabb62a8c00de486983bafb17bceff178d4982f51fb",
+      "decoded_rgba_sha256": "7259c93fcb0d59335a71e3991bba30e0f0bf120f53ebbdbfcd3ac86b70f0d5a4",
+      "alpha_zero": 1290237,
+      "alpha_opaque": 281998,
+      "alpha_partial": 1117
+    },
+    "terrain_near": {
+      "bytes": 668652,
+      "png_sha256": "1f2f5b1a4ba907f2fdac7fe1f19696d8f1d75cb84bcb2eb0ec6f0cd54ebeb7a6",
+      "decoded_rgba_sha256": "a7ec1f2b3b2d906a2606e26c1e54547359b9c9c033cd9c39932d1985ea3454ca",
+      "alpha_zero": 1262524,
+      "alpha_opaque": 310828,
+      "alpha_partial": 0
+    },
+    "water": {
+      "bytes": 681315,
+      "png_sha256": "41793c29ec679107195ae5a0935c2e94f8907d291e381e8f39783b19d264ff57",
+      "decoded_rgba_sha256": "085e26c46e424ecee3af6496ed642720faa72c329332b951e004f5d90624f560",
+      "alpha_zero": 1092939,
+      "alpha_opaque": 480413,
+      "alpha_partial": 0
+    }
+  },
+  "composites": {
+    "day": {
+      "neutral_before_after_identical": true,
+      "sha256": "96bf4e0610e99ff840cf537527d8ebd3cecb5790a2f5bf94ecf4aa492c4acd3e"
+    },
+    "night": {
+      "neutral_before_after_identical": true,
+      "sha256": "42300465db9ccd1f778325140e5a8a87cb9553df5a6d3b1fe31043424720a482"
+    }
+  },
+  "repeat_identical": "9/9",
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "reference": "https://www.zwiedzajkaszuby.pl/upload/attractions/at-800-600-M.ZielinskiDSCF6095.jpg",
+  "visual_review": {
+    "reference": "Viewed original photo: higher camera, flowers, two wooded peninsulas.",
+    "candidate": "Recognizable lake motif, lower viewpoint, grassy foreground. Exact original RGB reopened from Library, no reference pixels used.",
+    "v1": "20 pixel conservative core; omitted clearly blue mixed edge pixels.",
+    "v2": "27 pixels in disconnected visible blue sliver, selected after inspected before/after effect and exact three-layer replay. No outside domain changes.",
+    "newly_visible_defect": "Actual shared sky composites reveal thin residual magenta fringe along skyline; scene not production-ready.",
+    "night_scope": "Actual shared night sky composite with neutral foreground, not complete night lighting."
+  },
+  "recovery_method": "Full native RGB source SHA-256 matched; independent connector PNG decoding of previous far and near guided exact reconstruction. Source chroma alpha round((163-min(R,B)+G)*255/92), clipped, partial RGB channels capped at G+16. Near from pinned baseline bottom boundaries. Reconstructed three prior decoded RGBA arrays match previous report exactly, including all 1117 partial alpha pixels. Shared indexed sky PNGs recreated from inspected repeated row patterns and exact palettes; both full original PNG SHA-256 hashes match.",
+  "export_checks": "3/3 PNG CRC, exact IDAT scanlines, non-IDAT chunk equality, decoded RGBA, dimensions, and alpha checks via equivalent local optimizer/file validation. Local near PNG recompressed 683957 -> 668652 bytes. Full production audit not run for incomplete output set.",
+  "receipt_checks": "No new intake PR; read back four existing receipt documents from pinned main, not a new binary receipt re-verification.",
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_version": "region-kaszuby-20261203T1456Z-bank-core"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_version": "region-kaszuby-20261208T0901Z-registered-layers-v2",
+    "best_art": "assets/wallpapers/candidates/region-kaszuby-v1/source_master.png"
+  },
+  "next_action": "Repair observed magenta fringe in bounded skyline domain with alpha-preserving despill and inspect actual shared day/night compositions. Camera/foreground mismatch remains (higher reference camera and seasonal flowers); find coherent alternate or art repair before freeze. Preserve exact master and all three reconstituted candidate layers. No repeat sliver/bank-core passes.",
+  "limitations": [
+    "Corrected PNGs are local diagnostic candidate layers only; patch/report/source replay are durable in repository, not PNG payloads.",
+    "No final BASE/QA, geometry not frozen, foliage and lighting unfinished, visible magenta edge remains.",
+    "No new generation; same-run post-generation original retrieval/inspection not established. Hiellego donor remains HOLD; selected Kaszuby due to exact source and genuinely new sliver domain.",
+    "Repository replay script is provided for native repo; local evidence from separately executed reconstruction and validation scripts."
+  ]
+}
