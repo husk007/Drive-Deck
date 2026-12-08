@@ -1180,3 +1180,8 @@ Bezpośrednie odpowiedzi obrazowe z przypiętych adresów obejrzano dla Beskidó
 ## 2026-12-08 — Słupsk: odzyskanie przerwanej dzierżawy nawierzchni
 
 Potwierdzono zakończenie poprzedniego wykonania i wygaśnięcie lease, brak wyniku w aktualnym drzewie oraz czterech lokalnych archiwach. `slupsk-ratusz:BASE` REWORK/HOLD dla przerwanej metody; zachowano oryginalny RGB i V3, bez nowych napraw pikseli i generacji. Cztery ostatnie receipts zgodne z PR i zapisanym blobem. 62 DONE / 51 REWORK / 1 REVIEW / 496 TODO; BASE/QA 0/49, HANDOFF 0/4, lease zwolniony. Następna praca wymaga nowej metody, nie powtórki przerwanej ekstrakcji nawierzchni. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-08/slupsk-paving-lease-recovery.json).
+
+
+## 2026-12-08 — Kaszuby: naprawa klasyfikacji brzegu na oryginalnym masterze
+
+`region-kaszuby:BASE` REWORK/QUEUED, V2 ACCEPT_FOR_REPAIR. Odzyskano dokładny RGB, zweryfikowano pełne trzy warstwy, 196 px teren→woda i 10 px woda→teren; kompozyt i alfa bez zmian, brak nakładania. V1 odrzucony (refleksy i cienie). 11/11 powtórzeń identycznych, optymalizacja maski i warstwy wody PASS. Patch 33 przedziałów zapisany w repo; pełna woda i porównania w diagnostycznym ZIP, nie do importu. Nadal brak pełnego natywnego eksportu far, właściwego kadru i finalnego QA. 62 DONE / 51 REWORK / 1 REVIEW / 496 TODO; BASE/QA 0/49, HANDOFF 0/4. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-08/kaszuby-native-shore-repair.json).
