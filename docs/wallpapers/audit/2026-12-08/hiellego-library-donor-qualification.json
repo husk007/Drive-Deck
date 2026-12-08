@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261208T0002Z-hiellego-donor-qualification",
+  "task_id": "zyrardow-hiellego:BASE",
+  "source_head": "d52e62d35b2580b646ce070f19f4b336fd196d6e",
+  "lease_commit": "b5982b159098fbb9cc16676ef168ccabe15012d0",
+  "decision": "NO_SAFE_REGISTERED_LOWER_FACADE_OR_CLOSURE_DONOR",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "source": {
+    "best_candidate_id": "zyrardow-hiellego-20261203T0105Z-endpoint-v2",
+    "path": "assets/wallpapers/candidates/zyrardow-hiellego-local-intake-7550dc5a5dfdf4c6/master.png",
+    "sha256": "7550dc5a5dfdf4c60c8a8245c1cc2f80083b92c8e56594220603baae9b467fa6",
+    "bytes": 2837910,
+    "git_blob": "a47c0cffaa94c9896dbfc7e58aa0b512d134dfac",
+    "full_connector_image_viewed": true,
+    "native_bytes_available": false
+  },
+  "native_geometry_source": {
+    "path": "assets/wallpapers/candidates/zyrardow_hiellego_architecture_v2.png",
+    "sha256": "0537c450c8ec5e8950b0b22b843bfb85dcb6f1a3a86595b37c3b1a80bb53da65",
+    "bytes": 2955266,
+    "full_decode": true
+  },
+  "references": [
+    "https://podroze.onet.pl/polska/mazowieckie/zyrardow-miasto-ogrod-miasto-idealne/qc6gsnx",
+    "https://mwfc.pl/wp-content/uploads/812.jpg"
+  ],
+  "observed": "Selected photograph shows dark left railing, paved street, right planted trees and built distant closure; endpoint still has artificial brick barrier and transparent distant gap.",
+  "method": {
+    "opencv": "4.13.0",
+    "matcher": "SIFT ratio 0.72; RANSAC homography 3 native px; >=12 inliers, >=12% hull coverage, <=2 px median error; heuristic not production gate",
+    "regions": {
+      "intact_left": [
+        0,
+        200,
+        415,
+        650
+      ],
+      "lower_left": [
+        0,
+        480,
+        425,
+        720
+      ],
+      "distant_closure": [
+        395,
+        475,
+        620,
+        690
+      ]
+    },
+    "metric_order": [
+      "ratio_matches",
+      "inliers",
+      "hull_coverage_fraction",
+      "median_error_px"
+    ],
+    "tested_against": "Native exact older v2 geometry, not current endpoint pixels in Python."
+  },
+  "donors": [
+    {
+      "name": "Industrialna ulica z łącznikiem nadziemnym.png",
+      "sha256": "e9abbff735fda4639c51bc501d164b5ca5f62edb28759f973bf99d42c7765c65",
+      "bytes": 2672320,
+      "metrics": [
+        [
+          3,
+          0,
+          0,
+          null
+        ],
+        [
+          4,
+          4,
+          0.0528,
+          352.08
+        ],
+        [
+          0,
+          0,
+          0,
+          null
+        ]
+      ],
+      "decision": "Different geometry."
+    },
+    {
+      "name": "Nocna ulica Hiellego w Żyrardowie(2).png",
+      "sha256": "4a4b1e650ca5ec8e194dba9142ba8e123500b13704a1d2d56e139f95aa707122",
+      "bytes": 2781742,
+      "metrics": [
+        [
+          14,
+          5,
+          0.1303,
+          0.625
+        ],
+        [
+          6,
+          4,
+          0.1708,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          null
+        ]
+      ],
+      "decision": "Baked lights, foliage and wet pavement."
+    },
+    {
+      "name": "Nocna ulica Hiellego w Żyrardowie.png",
+      "sha256": "4f39aff01005f137bb7b1c9d4f03f00ad1352254f2acfad88a1b61fb9e5a590e",
+      "bytes": 3053100,
+      "metrics": [
+        [
+          29,
+          13,
+          0.2776,
+          0.357
+        ],
+        [
+          16,
+          9,
+          0.1915,
+          0.209
+        ],
+        [
+          0,
+          0,
+          0,
+          null
+        ]
+      ],
+      "decision": "Intact upper facade passes numerical gate only; lower facade fails and night illumination/planters prevent a neutral donor."
+    },
+    {
+      "name": "Przemysłowy korytarz z cegły i szkła.png",
+      "sha256": "b4cccb66e9bb0dd5cebf164bada468f4e6bc20d419e551f5fac38010db529e49",
+      "bytes": 2650192,
+      "metrics": [
+        [
+          7,
+          4,
+          0.0635,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          null
+        ],
+        [
+          0,
+          0,
+          0,
+          null
+        ]
+      ],
+      "decision": "Different bridge and lower facade."
+    },
+    {
+      "name": "Żyrardowska fabryczna kładka.png",
+      "sha256": "e00172ba055fb3cabeb0412013ddd5f976c8d28861d65ac55064ccff3a66d2b1",
+      "bytes": 2504105,
+      "metrics": [
+        [
+          6,
+          4,
+          0.1928,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          null
+        ],
+        [
+          1,
+          0,
+          0,
+          null
+        ]
+      ],
+      "decision": "Different camera and facade."
+    }
+  ],
+  "findings": {
+    "donor_files_viewed": 5,
+    "domains_tested": 15,
+    "upper_intact_geometry_pass": 1,
+    "lower_target_geometry_pass": 0,
+    "distant_target_geometry_pass": 0,
+    "usable_target_donors": 0,
+    "best_lower_inliers": 9,
+    "repeatability": "3/3 byte-identical across two executions",
+    "archive_members_verified": 3,
+    "changes_to_master": 0
+  },
+  "artifacts_local": [
+    {
+      "name": "registration.json",
+      "bytes": 6716,
+      "sha256": "4334bf7fe5f284cf5bd838a62c1765e8fe9f314c50aa7eab1aa4c0c4b9cd02a2"
+    },
+    {
+      "name": "registration.png",
+      "bytes": 771357,
+      "sha256": "2789c23c6d7a3bae58bcf6b9a59c5f57677055fca89f8ceac51c9b67ebb1ba0e"
+    },
+    {
+      "name": "qualify_donors.py",
+      "bytes": 4616,
+      "sha256": "8e489d7a8f26e0a869c9e0c52d8b1905078460f8eeef1644c8bb6011e81dc933"
+    },
+    {
+      "name": "QA-20261208-Hiellego-donor-qualification.zip",
+      "bytes": 766831,
+      "sha256": "f4cbff58fb11a55e789443e9f74ac4853b581a88eb88975d770bab952ecd599f"
+    }
+  ],
+  "runtime_code_readbacks": 6,
+  "active_handoffs": 0,
+  "new_handoffs": 0,
+  "new_generations": 0,
+  "new_pixel_repairs": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "limitations": [
+    "No current endpoint native Python bytes; DNS lookup failed. No pixel edit, composite or production approval.",
+    "Beskidy pinned Commons image itself inaccessible; no blind generation.",
+    "Threshold is conservative heuristic, not production contract change. Local diagnostic archive is not a Termux master package."
+  ],
+  "next_action": "HOLD this recovered-library-donor method. Keep endpoint-v2 and existing upper masonry patch. Resume on a new bounded source-specific art edit or new neutral donor with target-domain correspondence, actual before/after, intact railing, ground and bridge. Do not retry the five tested donors or repeated chroma, pavement or upper strip passes. Continue independent executable work; no roots/crowns or camera freeze.",
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 51,
+    "TODO": 496,
+    "REVIEW": 1
+  }
+}
