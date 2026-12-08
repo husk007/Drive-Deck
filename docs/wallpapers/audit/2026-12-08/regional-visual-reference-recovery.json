@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261208T0159Z-regional-reference-recovery",
+  "source_head": "95497830ba7ad48db7d0bda890bbf413c97b53ff",
+  "decision": "RECOVER_VISUAL_REFERENCE_ROUTES_ONLY",
+  "source_policy": "docs/wallpapers/ITERATIVE-QA.md",
+  "scenes": [
+    {
+      "task_id": "region-beskidy:BASE",
+      "queue_order": 456,
+      "canonical_reference": "https://commons.wikimedia.org/wiki/File:BgPN_chmury.jpg",
+      "canonical_direct_image_open": "FAILED",
+      "alternative": {
+        "page": "https://commons.wikimedia.org/wiki/File:Babia_G%C3%B3ra_%E2%80%93_najwy%C5%BCszy_szczyt_Diablak_(1725m)_02.jpg",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Babia_G%C3%B3ra_%E2%80%93_najwy%C5%BCszy_szczyt_Diablak_%281725m%29_02.jpg",
+        "author": "Trybus",
+        "license": "CC BY-SA 3.0 PL",
+        "date": "2011-07-28",
+        "source_dimensions": [
+          3872,
+          2592
+        ],
+        "location": [
+          49.594133,
+          19.500046
+        ],
+        "inspection": "Actual image-search preview visually observed; full original and thumbnail direct open failed. Do not claim original bytes."
+      },
+      "visual_inventory": {
+        "landmark": "summit cairn, rock scree in foreground, rounded grassy ridge and layered forested ridges behind",
+        "sky": "cloudy reference only; remove weather from neutral geometry",
+        "vegetation": "grassy upper belt, low scrub and distant woodland",
+        "architecture": "no building visible in observed preview; cairn is fixed stone feature",
+        "water": "none visible",
+        "lights": "none visible"
+      },
+      "next_action": "Use the full canonical frame if recovered; otherwise document the verified Trybus alternative camera before reservation, with cairn and rounded ridge, neutral illumination, no cloud band baked in. Preview is adequate for identity but full framing must be rechecked or clearly choose preview-based view. Do not mix photos or fabricate alpine spires."
+    },
+    {
+      "task_id": "region-karkonosze:BASE",
+      "queue_order": 480,
+      "canonical_reference": "https://commons.wikimedia.org/wiki/File:Sniezne_Kotly_Karkonosze_1.jpg",
+      "canonical_direct_image_open": "FAILED",
+      "recovered_mirror": {
+        "page": "https://www.polskie-gory.pl/sniezne-kotly.php",
+        "image": "https://www.polskie-gory.pl/images/sniezne-kotly-1280.jpg",
+        "attribution": "Semper_lupus, CC BY-SA 2.5, attribution displayed directly beside image",
+        "inspection": "Actual image-search preview inspected; attribution and caption match canonical photo author/license. Direct image URL fails; no original byte identity claim."
+      },
+      "visual_inventory": {
+        "landmark": "granite cirque wall with descending right slope and tiny transmitter at top, scree at foot",
+        "vegetation": "foreground dwarf pine and tall sparse sapling at right, visible turf",
+        "architecture": "small transmitter on upper rim; preserve scale",
+        "water": "none visible in this frame",
+        "lights": "unverified"
+      },
+      "next_action": "Recover full frame if possible; use the observed attributed mirror as visual geometry input without copying its pixels; preserve single bowl, upper building, scree and right sapling. No invented second bowl, ponds or reverse camera. Keep terrain, dwarf pine and building separate."
+    },
+    {
+      "task_id": "region-bialowieza:BASE",
+      "queue_order": 540,
+      "canonical_reference": "https://podroze.onet.pl/przyroda/puszcza-bialowieska-ostatni-pierwotny-las-europy/c8130l0",
+      "canonical_direct_image_open": "FAILED",
+      "alternative": {
+        "page": "https://commons.wikimedia.org/wiki/File:Bialowieza_National_Park_in_Poland0012.JPG",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Bialowieza_National_Park_in_Poland0012.JPG",
+        "author": "Jacek Karczmarz",
+        "license": "CC BY-SA 3.0 / GFDL as listed on Commons",
+        "date": "2010",
+        "source_dimensions": [
+          4288,
+          2848
+        ],
+        "inspection": "Actual direct image response displayed and visually inspected at 1000x664. Native container download failed; no original bytes hashed."
+      },
+      "visual_inventory": {
+        "landmark": "large broken fallen trunk runs from bottom left toward center, splintered wood and branching debris across lower half; dense upright forest and understory",
+        "vegetation": "living trunks, saplings, leaves, ground plants, no visible sky opening",
+        "architecture": "none",
+        "water": "none visible",
+        "lights": "none"
+      },
+      "next_action": "Preferred accessible alternate if primary Onet photo cannot reopen. Record selected alternate before generation; keep diagonally fallen wood, exact contact and depth relationships, low neutral diffuse light and separate green understory from deadwood/terrain. No bison, water, structures or fabricated sky openings."
+    },
+    {
+      "task_id": "region-pojezierze-pomorskie:BASE",
+      "queue_order": 564,
+      "canonical_reference": "https://rowery.wzp.pl/497-pomorze-zachodnie-punkt-widokowy-nad-jeziorem-drawsko",
+      "canonical_direct_image_open": "FAILED",
+      "decision": "BLOCKED_INPUT for actual photo in this run; official text confirms viewpoint, but no visual inspection in this run",
+      "next_action": "Do not generate from description alone; recover exact panorama or a coherent documented alternative."
+    }
+  ],
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 51,
+    "TODO": 496,
+    "REVIEW": 1
+  },
+  "active_handoffs": 0,
+  "lease": null,
+  "new_generations": 0,
+  "new_pixel_repairs": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "production_ready": false,
+  "limitations": [
+    "No current art generator path that guarantees post-generation visual acceptance and real original attachment before the run ends; no reservation or generation attempted rather than leaving unreviewed output or orphan lease.",
+    "Native DNS failed for github.com, raw.githubusercontent.com, upload.wikimedia.org and rowery.wzp.pl. Bialowieza original local download failed, despite visual response. No native binary transport claimed.",
+    "The two previews are not full-frame byte verification. No source pixels copied, no REF/camera frozen or modified, no N_A or art acceptance. Existing Hiellego donor method remains HOLD; no suitable new bounded art source in this run.",
+    "No new PR detected beyond already reconciled #34; existing receipts retained, no duplicate imports.",
+    "Actual packer and four runtime Kotlin files fetched at pinned HEAD; no code changes."
+  ]
+}
