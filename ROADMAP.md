@@ -1175,3 +1175,8 @@ Odtworzono dokładnie robocze RGBA z paczki V1 szyb (17/17 payloadów). Wspólne
 ## 2026-12-08 — odzyskanie trzech kanonicznych zdjęć regionalnych
 
 Bezpośrednie odpowiedzi obrazowe z przypiętych adresów obejrzano dla Beskidów (BgPN_chmury.jpg), Karkonoszy (Sniezne_Kotly_Karkonosze_1.jpg) oraz Doliny Wisły (Projekt Pulsar / Shutterstock). W dwóch pierwszych przypadkach nie trzeba używać wcześniejszego kadru alternatywnego lub przyciętego lustra; Dolina Wisły odzyskała wcześniej niedostępny obraz. Zapisano oddzielne plany neutralizacji i inwentarz. Nie potwierdzono lokalnych pełnych bajtów; zdjęcia tylko jako referencje, bez kopiowania pikseli. Brak nowych masterów, napraw, handoff i DONE; 62/610 DONE, 51 REWORK, 1 REVIEW, 496 TODO, BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-08/canonical-regional-reference-recovery.json).
+
+
+## 2026-12-08 — Słupsk: odzyskanie przerwanej dzierżawy nawierzchni
+
+Potwierdzono zakończenie poprzedniego wykonania i wygaśnięcie lease, brak wyniku w aktualnym drzewie oraz czterech lokalnych archiwach. `slupsk-ratusz:BASE` REWORK/HOLD dla przerwanej metody; zachowano oryginalny RGB i V3, bez nowych napraw pikseli i generacji. Cztery ostatnie receipts zgodne z PR i zapisanym blobem. 62 DONE / 51 REWORK / 1 REVIEW / 496 TODO; BASE/QA 0/49, HANDOFF 0/4, lease zwolniony. Następna praca wymaga nowej metody, nie powtórki przerwanej ekstrakcji nawierzchni. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-08/slupsk-paving-lease-recovery.json).
