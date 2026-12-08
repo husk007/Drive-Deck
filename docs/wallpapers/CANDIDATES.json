@@ -23118,5 +23118,109 @@
     },
     "replay_script": "scripts/wallpapers/replay_kaszuby_skyline_despill.py",
     "production_ready": false
+  },
+  "last_kaszuby_alternate_camera_gate": {
+    "schema_version": 1,
+    "date": "2026-12-08",
+    "run_id": "wallpapers-20261208T1103Z-kaszuby-alternate-camera-gate",
+    "task_id": "region-kaszuby:BASE",
+    "scene_id": "region-kaszuby",
+    "source_commit": "941a1db942cb81584a24966751e73b0212aa1943",
+    "report": "docs/wallpapers/audit/2026-12-08/kaszuby-alternate-camera-gate.json",
+    "scope": "Read-only visual camera qualification, not pixel repair or production QA; no production lease acquired for generation/export",
+    "decision": "HOLD_LOW_CAMERA_SUBSTITUTION_PRESERVE_BEST_MASTER",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "camera_frozen": false,
+    "previous_iteration_state": "QUEUED",
+    "new_iteration_state": "HOLD",
+    "previous_failure_key": "KASZUBY_VIEW_AND_BANK_OWNERSHIP",
+    "previous_resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
+    "source": {
+      "path": "assets/wallpapers/candidates/region-kaszuby-v1/source_master.png",
+      "git_blob": "5b6dfa170549d2d04a0582a935b1e3cd145c8968",
+      "sha256": "a6b03e3e68d14d24b7cc9a93cee198940d7af488914bdbbe5ddad9d638e45701",
+      "bytes": 2318911,
+      "canvas": [
+        1672,
+        941
+      ],
+      "full_readback": true,
+      "sha256_verified": true,
+      "visual_inspection": true
+    },
+    "retained_version": "region-kaszuby-20261208T1001Z-skyline-despill-v2",
+    "local_diagnostic_archive": {
+      "name": "QA-20261208-Kaszuby-skyline-despill.zip",
+      "sha256": "28f4ca63b10acc2e98d803b470133c93f6999d1f5b882490901c2b9a70cccdfc",
+      "manifest_files_verified": 17,
+      "crc_test": "PASS",
+      "importable": false,
+      "composite_visually_inspected": true
+    },
+    "references": [
+      {
+        "role": "canonical_unchanged",
+        "url": "https://www.zwiedzajkaszuby.pl/upload/attractions/at-800-600-M.ZielinskiDSCF6095.jpg",
+        "visual_inspected": true,
+        "findings": "Elevated viewpoint, branched lake, multiple staggered wooded promontories, steep nearby foreground with purple flowers and right-side tree. Master lower camera lacks these geometric relationships. Seasonal flowers should remain separate.",
+        "license": "Unconfirmed; no photo pixels copied."
+      },
+      {
+        "role": "alternate_not_selected",
+        "page": "https://commons.wikimedia.org/wiki/File:Jezoro_%C3%92strz%C3%ABccz%C3%A9_(21).JPG",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Jezoro_%C3%92strz%C3%ABccz%C3%A9_(21).JPG/960px-Jezoro_%C3%92strz%C3%ABccz%C3%A9_(21).JPG",
+        "author": "Gdaniec",
+        "license": "CC BY-SA 3.0",
+        "visual_inspected": true,
+        "viewpoint": "Kolano toward Ostrzyce",
+        "findings": "Lower view and forested shores corroborate regional plausibility. Distant settlement, dominant right shore and water to bottom edge, not the broad meadow foreground or central branch geometry of candidate. Insufficient correspondence for alternate camera lock; no photo pixels copied."
+      },
+      {
+        "role": "alternate_not_selected",
+        "page": "https://foto.miemiec.eu/jezioro-ostrzyckie-i-widoki-z-reboszewa/",
+        "image": "https://foto.miemiec.eu/wp-content/uploads/2025/09/IMG_0505.webp",
+        "author": "Piotr Miemiec",
+        "visual_inspected": true,
+        "findings": "Low shoreline view through rooted trees with reeds and kayaks, different occlusion and shoreline. Supports authentic low viewpoint but cannot validate candidate camera.",
+        "license": "Reuse not confirmed; no photo pixels copied."
+      },
+      {
+        "role": "context",
+        "page": "https://pomorskie.travel/obiekt/gora-jastrzebia-w-ostrzycach/",
+        "findings": "Official tourism description locates the actual 227 m vantage and branched lake near Ostrzycki Las reserve."
+      }
+    ],
+    "geometry": {
+      "candidate_center_x": 836,
+      "candidate_canvas_height": 941,
+      "far_alpha_top_y": 309,
+      "water_alpha_first_y": 483,
+      "near_alpha_first_y": 759,
+      "reference_center_estimates_normalized": {
+        "skyline": 0.12,
+        "far_water_edge": 0.28
+      },
+      "candidate_center_normalized": {
+        "skyline": 0.3283740701381509,
+        "water_first": 0.5132837407013815,
+        "near_first": 0.8065887353878852
+      },
+      "method": "Candidate coordinates measured from actual nonzero alpha of exact V2 diagnostic archive; reference estimates visually read from displayed photograph, not pixel registration; aspect/crop difference precludes exact metric match."
+    },
+    "findings": {
+      "critical": "No wrong lake proved; low-camera substitution not justified for pinned elevated motif. No freeze.",
+      "repairable": "High-view branching/peninsula placement, foreground slope and seasonal plant roles. Preserve useful forest and water material.",
+      "tolerated": "Minor tree counts, colors and texture variation."
+    },
+    "failure_key": "KASZUBY_LOW_VIEW_ALTERNATES_NO_GEOMETRIC_CORRESPONDENCE",
+    "next_action": "HOLD the low-camera substitution method: the two newly inspected lower-angle Ostrzyckie Lake photographs do not establish correspondence to the current master. Preserve exact RGB and repaired V2 registered layers as ACCEPT_FOR_REPAIR; do not repeat chroma, water ownership or minor grass passes. Resume on a real bounded artistic high-vantage correction of branch/peninsula geometry and foreground slope against the pinned Jastrzebia Gora reference, or a newly documented coherent alternate viewpoint matching the existing geometry and regional motif. Re-register changed roles, inspect neutral composite and seasonal plants before freeze. Move to independent feasible BASE/repair tasks meanwhile.",
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "active_handoffs": 0,
+    "open_prs": 11,
+    "open_pr_heads_registered": 11,
+    "full_binary_readback_all_open_prs_repeated": false
   }
 }
