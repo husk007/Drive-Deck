@@ -1777,3 +1777,8 @@ Odzyskano dokładny RGBA v1 (1672×941, 1 070 392 B, SHA-256 zgodny z rejestrem)
 ## 2026-12-08 — Uzgodnienie potwierdzeń importu dla sprzątania agenta (PR 28–30)
 
 W trzech REVIEWED wpisach (Zielona Góra, Płock, Legnica) brakowało `upload_evidence`, mimo wcześniejszego pełnego odbioru transportu. Agent v5 wymaga tego pola w ścieżce bez lokalnego receipt. Odtworzono je wyłącznie na podstawie rzeczywistych potwierdzeń, 9/9 świeżych SHA-256 plików PR i 6/6 metadanych REF/camera; zgodność 9/9 blobów i rozmiarów na main (PR 28 również 3/3 pełne SHA-256 na main). Sprawdzono rzeczywiste intake i readback na main. Pozostałe 4 wpisy wymagają analogicznego uzgodnienia. Bez zmian statusów, sztuki, agenta, runtime, harmonogramu i bez potwierdzenia usunięcia pobrań na telefonie. Raport: `docs/wallpapers/audit/2026-12-08/agent-upload-evidence-reconciliation-pr28-30.json`.
+
+
+## 2026-12-08 — Dokładne referencje Drawska, Żuław i Mazowsza
+
+Odzyskano rzeczywisty render przypiętej fotografii Drawska (wcześniej BLOCKED_INPUT) oraz obejrzano pełne wyświetlone kadry Pałczewa i wierzb mazowieckich. 6/6 blobów REF/camera zgodnych z BACKLOG. Raport zawiera inwentarz, przybliżone niezarejestrowane punkty kompozycyjne i odrębne plany generacji. Nie kopiowano pikseli źródeł. Statusy BASE pozostają TODO, bez zamrożenia geometrii, nowych generacji, napraw i DONE. Handoff 0/4, lease wolny; brak możliwości pełnego odbioru nowej generacji w tym przebiegu. Raport: `docs/wallpapers/audit/2026-12-08/drawsko-zulawy-mazowsze-visual-input.json`.
