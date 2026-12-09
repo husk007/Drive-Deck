@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": "wallpapers-20261209T0007Z-pkin-night-viewport",
+  "id": "warszawa-pkin-20261209T0007Z-night-viewport",
+  "task_id": "warszawa-pkin:BASE",
+  "scene_id": "warszawa-pkin",
+  "kind": "source_pinned_runtime_night_viewport_fixture",
+  "source_commit": "1b46d7c58eea8e74fcc7ca49983cc199617b87b1",
+  "lease_commit": "4b32a3f7883dfd6f58ae13b4936fc4facc99ccb0",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "FAIL_COVER_ON_WIDE_VIEWPORT_PASS_CONTAIN_GEOMETRY_ONLY",
+  "production_ready": false,
+  "primary_master_unchanged": true,
+  "camera_frozen": false,
+  "reference_context": {
+    "selected_view": "Park Swietokrzyski",
+    "reference_path": "assets/wallpapers/scenes/warszawa-pkin/reference.json",
+    "prior_visual_reference_report": "docs/wallpapers/audit/2026-12-08/pkin-park-axis-registration.json",
+    "field_preview_observed": "The existing off-axis field preview contains curving paving, grass and no circular basin; it is not a coherent frontal park donor. No photo pixels reused.",
+    "new_reference_photo_viewed": false
+  },
+  "inputs": {
+    "architecture": {
+      "sha256": "8799b193bf1bc7f77e642002b0f638b1462df5d1dd168ffa810079e17d11d8dc",
+      "bytes": 269795,
+      "canvas": [
+        1672,
+        941
+      ],
+      "source_archive": "QA-20261208-PKiN-park-register.zip"
+    },
+    "night": {
+      "path": "overlay/app/src/main/assets/drivedeck/sky/night.webp",
+      "git_blob": "dd7784da9d88a71ab3128f85270d7518db75d4cf",
+      "sha256": "dece8d4680e5213df1bca9171dde25b9e5762dd2f0111bd93acca8840807aa46",
+      "bytes": 2390,
+      "native_size": [
+        1024,
+        576
+      ],
+      "index_sha256_matches": true,
+      "canonical_shared_png": false
+    }
+  },
+  "method": "Pillow approximation of SceneArt.coverBottom / coverCenter and NIGHT/CLEAR Rec.709 saturation .6, RGB factors .42/.46/.62; compare bottom-aligned contain, with unchanged alpha and source. Integer-rounded placement, not Android device capture.",
+  "results": [
+    {
+      "viewport": [
+        1672,
+        941
+      ],
+      "cover_lost_nonzero_alpha_pixels": 0,
+      "contain_lost_nonzero_alpha_pixels": 0,
+      "cover_top_margin": 136,
+      "contain_top_margin": 136
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "cover_lost_nonzero_alpha_pixels": 0,
+      "contain_lost_nonzero_alpha_pixels": 0,
+      "cover_top_margin": 104,
+      "contain_top_margin": 104
+    },
+    {
+      "viewport": [
+        1600,
+        720
+      ],
+      "cover_lost_nonzero_alpha_pixels": 489,
+      "cover_lost_alpha_sum": 34381,
+      "cover_top_border_nonzero": 13,
+      "contain_lost_nonzero_alpha_pixels": 0,
+      "contain_top_margin": 104,
+      "contain_uncovered_canvas_side_px": 321
+    },
+    {
+      "viewport": [
+        1920,
+        720
+      ],
+      "cover_lost_nonzero_alpha_pixels": 7969,
+      "cover_lost_alpha_sum": 1367306,
+      "cover_top_border_nonzero": 125,
+      "contain_lost_nonzero_alpha_pixels": 0,
+      "contain_top_margin": 104,
+      "contain_uncovered_canvas_side_px": 641
+    },
+    {
+      "viewport": [
+        800,
+        480
+      ],
+      "cover_lost_nonzero_alpha_pixels": 0,
+      "contain_lost_nonzero_alpha_pixels": 0,
+      "cover_top_margin": 70,
+      "contain_top_margin": 95
+    }
+  ],
+  "edge_diagnostic": {
+    "high_chroma_red_yellow_partial_alpha_max": 6,
+    "visible_composite_red_yellow_fringe_not_observed": true,
+    "decision": "No broad despill or alpha alteration justified; preserve fine silhouette."
+  },
+  "qa": {
+    "tint_alpha_exact": true,
+    "source_unchanged": true,
+    "repeatability": "12/12 outputs byte-identical across two executions",
+    "visual_before_after_inspected": true,
+    "night_runtime_sky_composite": true,
+    "canonical_shared_sky_composite": false,
+    "full_scene_audit": false,
+    "pr_receipts": "11/11 current PR head, receipt master SHA-256 and length match existing upload evidence; no new PR; no fresh master SHA-256"
+  },
+  "local_archive": {
+    "name": "QA-20261209-PKiN-night-viewport.zip",
+    "bytes": 1073714,
+    "sha256": "6b16a5106ecced00f0bbec58f5a7e68b4c96c6503c09ec99644068cd4d86cc88",
+    "manifest_files_verified": 10,
+    "crc": "PASS",
+    "importable": false,
+    "replay_script_sha256": "9f0d5830655e27e826c953bdf696795b371f2fa98cbb02baefac1bd39c8de2ab",
+    "comparison_sha256": "2010bbd9f110a56595c95cb205e7a9625133ccaae2ab1e1bc2226a1e5b49b8be"
+  },
+  "limitations": [
+    "Only isolated architecture donor; no park, water, depth, ground or light masks.",
+    "No actual Android viewport/device test; sample dimensions are diagnostic.",
+    "Contain exposes lateral space; must use one common transform for complete scene and resolve ground coverage. No runtime source changes.",
+    "Native direct GitHub DNS unavailable; verified small WebP was transferred via connector base64 and checked against both Git blob and index SHA-256. Diagnostic archive local; no new candidate master publication."
+  ],
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "next_action": "Keep best field architecture and the optional frontal V3 + park-axis donor. Obtain a coherent registered park donor, then recheck one protected common scene transform and canonical shared sky with all layers; no freeze or DONE."
+}

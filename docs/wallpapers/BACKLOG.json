@@ -120,10 +120,9 @@
   "updated_on": "2026-12-09",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 50,
+    "REWORK": 51,
     "TODO": 496,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -13780,7 +13779,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -13948,24 +13947,19 @@
         "2026-12-08: PKiN alternate architecture donor isolated from unrelated paving and registered to unfrozen 1672x941 park-axis canvas; 97,998 visible source pixels excluded, original domain exact, 6/6 local replay; park donor missing. No production promotion. Local QA archive, no handoff."
       ],
       "attempts": 5,
-      "updated_at": "2026-12-09T00:07:10Z",
+      "updated_at": "2026-12-09T00:08:31Z",
       "queue_order": 48,
-      "lease": {
-        "run_id": "wallpapers-20261209T0007Z-pkin-night-viewport",
-        "acquired_at": "2026-12-09T00:07:10Z",
-        "expires_at": "2026-12-09T00:50:00Z",
-        "previous_status": "REWORK"
-      },
+      "lease": null,
       "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
         "original_resume_condition": "Corrected artwork with basin/fontanna geometry from selected north-side photo, safe spire margin and actual recomposition; compare with original master and verify full remote bytes.",
-        "next_action": "Keep best field architecture and the optional frontal V3 + park-axis donor registration; do not repeat tip, generic matte, or framing without new source. Obtain a real registered park donor (circular basin, paths, tree foot positions and ground at facade) matching coherent documented viewpoint. Then resolve occlusion and actual shared-sky compositing before production export.",
+        "next_action": "Keep best field architecture and the optional frontal V3 + park-axis donor. New viewport finding: bottom cover crops the protected tower at 1600x720 and 1920x720; diagnostic contain preserves the motif but exposes lateral terrain coverage. Do not repeat this fixture or generic matte without changed source. Next obtain a coherent registered park donor (basin, paths, trees, ground), then recheck a single protected common scene transform and canonical shared sky with all layers; no freeze or DONE.",
         "source_candidates": [
           "assets/wallpapers/candidates/warszawa_pkin_architecture_v1.png",
           "assets/wallpapers/candidates/field-batch-v1/warszawa-pkin/terrain_near.png",
@@ -14160,7 +14154,16 @@
           "patch_sha256": "642807e35d9757f44a1a3195b44db4007317bd66c74bea0f27160871c01316ef",
           "production_ready": false
         },
-        "active_method": "New exact runtime night WebP recovered and verified against index. Bounded viewport test of registered architecture: compare coverBottom and protected contain at 1920x720; no new art, no runtime code change."
+        "active_method": null,
+        "latest_night_viewport_fixture": {
+          "report": "docs/wallpapers/audit/2026-12-09/pkin-night-viewport.json",
+          "decision": "FAIL_COVER_ON_WIDE_VIEWPORT_PASS_CONTAIN_GEOMETRY_ONLY",
+          "source_sha256": "8799b193bf1bc7f77e642002b0f638b1462df5d1dd168ffa810079e17d11d8dc",
+          "sky_sha256": "dece8d4680e5213df1bca9171dde25b9e5762dd2f0111bd93acca8840807aa46",
+          "production_ready": false,
+          "new_done": 0,
+          "new_handoffs": 0
+        }
       }
     },
     {
@@ -47813,5 +47816,14 @@
     "primary_master_unchanged": true,
     "reference": "https://wawanet.pl/storage/1167/Projekt-bez-tytu%C5%82u-%2823%29.jpg",
     "limitations": "Approximate donor-only registration, no real park/fountain/trees, no actual shared sky, native Git DNS failure; binary local only."
+  },
+  "last_pkin_night_viewport": {
+    "report": "docs/wallpapers/audit/2026-12-09/pkin-night-viewport.json",
+    "decision": "FAIL_COVER_ON_WIDE_VIEWPORT_PASS_CONTAIN_GEOMETRY_ONLY",
+    "source_sha256": "8799b193bf1bc7f77e642002b0f638b1462df5d1dd168ffa810079e17d11d8dc",
+    "sky_sha256": "dece8d4680e5213df1bca9171dde25b9e5762dd2f0111bd93acca8840807aa46",
+    "production_ready": false,
+    "new_done": 0,
+    "new_handoffs": 0
   }
 }
