@@ -116,26 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261209T0701Z-beskidy-first-master",
-    "started_at": "2026-12-09T07:01:00Z",
-    "lease_expires_at": "2026-12-09T07:56:00Z",
-    "source_head": "d441962980317d99bcecbf1c317bb872ffad6763",
-    "task_ids": [
-      "region-beskidy:BASE"
-    ],
-    "mode": "one independent first-master artistic pilot; retain exact result for autonomous review; no transfer until actual visual decision and file",
-    "previous_statuses": {
-      "region-beskidy:BASE": "TODO"
-    }
-  },
+  "active_run": null,
   "updated_on": "2026-12-09",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 51,
+    "REWORK": 52,
     "TODO": 495,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -31542,7 +31529,7 @@
       "id": "region-beskidy:BASE",
       "scene_id": "region-beskidy",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-beskidy:REF"
       ],
@@ -31559,10 +31546,11 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-08 visual reference preflight: Use the full canonical frame if recovered; otherwise document the verified Trybus alternative camera before reservation, with cairn and rounded ridge, neutral illumination, no cloud band baked in. Preview is adequate for identity but full framing must be rechecked or clearly choose preview-based view. Do not mix photos or fabricate alpine spires. Evidence: docs/wallpapers/audit/2026-12-08/regional-visual-reference-recovery.json",
-        "2026-12-08 canonical visual input recovered: Use original camera rather than the fallback cairn view. Keep the rounded ridgeline and tussock grass, reconstruct only plausible cloud-obscured distant slope in neutral daylight; leave low clouds to shared weather, no cairn or spires. Keep turf, distant forest and terrain ownership distinct. Evidence: docs/wallpapers/audit/2026-12-08/canonical-regional-reference-recovery.json"
+        "2026-12-08 canonical visual input recovered: Use original camera rather than the fallback cairn view. Keep the rounded ridgeline and tussock grass, reconstruct only plausible cloud-obscured distant slope in neutral daylight; leave low clouds to shared weather, no cairn or spires. Keep turf, distant forest and terrain ownership distinct. Evidence: docs/wallpapers/audit/2026-12-08/canonical-regional-reference-recovery.json",
+        "2026-12-09 first native RGB master recovered after generation; ACCEPT_FOR_REPAIR, original handoff pending, no BASE acceptance. docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json"
       ],
       "queue_order": 456,
-      "updated_at": "2026-12-09T07:01:00Z",
+      "updated_at": "2026-12-09T07:58:27Z",
       "reference_preflight": {
         "run_id": "wallpapers-20261208T0458Z-canonical-reference-recovery",
         "report": "docs/wallpapers/audit/2026-12-08/canonical-regional-reference-recovery.json",
@@ -31571,11 +31559,28 @@
         "canonical_direct": "https://upload.wikimedia.org/wikipedia/commons/c/cb/BgPN_chmury.jpg",
         "next_action": "Use original camera rather than the fallback cairn view. Keep the rounded ridgeline and tussock grass, reconstruct only plausible cloud-obscured distant slope in neutral daylight; leave low clouds to shared weather, no cairn or spires. Keep turf, distant forest and terrain ownership distinct."
       },
-      "lease": {
-        "run_id": "wallpapers-20261209T0701Z-beskidy-first-master",
-        "started_at": "2026-12-09T07:01:00Z",
-        "expires_at": "2026-12-09T07:56:00Z",
-        "source_head": "d441962980317d99bcecbf1c317bb872ffad6763"
+      "lease": null,
+      "attempts": 1,
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
+        "previous_status": "TODO",
+        "active_method": null,
+        "progress_evidence_required": true,
+        "next_action": "Retain exact native master. First segment magenta sky with a soft matte and localized despill; inspect ridge edges on actual shared day/night sky. Then register the near grassy ridge and far wooded slopes, preserve plausible occlusion, adjust grass tufts/seasonal ownership and distant ridge shapes only if needed; cloud-hidden terrain is approximate. No invented architecture, water, lamps or individual foreground trees. No camera freeze or BASE DONE until full layer exports, actual composites, optimizer, audit and native remote SHA-256 readback.",
+        "best_master": "region-beskidy-20261209T0701Z-first-master-v1",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "progress_evidence": "docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json",
+        "active_source": {
+          "candidate_id": "region-beskidy-20261209T0701Z-first-master-v1",
+          "handoff_id": "region-beskidy-20261209T0701Z-first-master",
+          "sha256": "14fcff1dde244174d099e4dc6700a932cb938208067ddfaefd279e28570feb01",
+          "bytes": 2302545,
+          "width": 1672,
+          "height": 941,
+          "availability": "WAITING_UPLOAD; original in verified ZIP"
+        }
       }
     },
     {
@@ -47844,5 +47849,27 @@
     "production_ready": false,
     "new_done": 0,
     "new_handoffs": 0
+  },
+  "last_beskidy_first_master": {
+    "run_id": "wallpapers-20261209T0701Z-beskidy-first-master",
+    "report": "docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json",
+    "source_head": "9c0687aa3de6164d7935dc258a530bea404553e7",
+    "task_id": "region-beskidy:BASE",
+    "handoff_id": "region-beskidy-20261209T0701Z-first-master",
+    "candidate_id": "region-beskidy-20261209T0701Z-first-master-v1",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "new_generations": 1,
+    "new_handoffs": 1,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "lease_released": true,
+    "active_handoffs": 1,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 52,
+      "TODO": 495,
+      "REVIEW": 1
+    }
   }
 }

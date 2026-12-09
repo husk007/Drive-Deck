@@ -1382,3 +1382,8 @@ Odzyskano rzeczywisty WebP nieba NIGHT z runtime; SHA-256 zgodny z index, Git bl
 ### 2026-12-09 — Skierniewice: brakujący dowód importu dla agenta v5
 
 Uzupełniono jedyny brakujący `upload_evidence` w stanie REVIEWED, dla PR #23 (merged). 6/6 pełnych odczytów SHA-256 i długości (trzy pliki na main i na PR), 2/2 REF/camera zgodne z pinami. Potwierdzenia PR #24–34: 11/11 metadanych zgodnych. Agent bez lokalnego receipt może teraz wykonać własną weryfikację i usunąć tylko identyczny pobrany pakiet; nie potwierdzono operacji na telefonie. Bez zmian grafiki, agenta, statusów lub harmonogramu; BASE REWORK/QUEUED, 62/610 DONE, rozszerzenie lokalne 4/48 DONE. Raport: [agent-skierniewice-upload-evidence.json](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-09/agent-skierniewice-upload-evidence.json).
+
+
+## 2026-12-09 — Beskidy: odzyskany pierwszy master, przekazanie do Termux
+
+Odzyskano rzeczywisty oryginał 1672×941 RGB, porównano z fotografią BgPN_chmury.jpg (960×720). ACCEPT_FOR_REPAIR: zachowany układ trawiastego grzbietu i zalesionych wzniesień, wymagane maski nieba, rozdzielenie roślinności i terenu; rekonstruowany stok pod chmurami przybliżony. ZIP `DriveDeck-20261209T0858-beskidy-first-master.zip` (2127029 B) zweryfikowany bajtowo, WAITING_UPLOAD 1/4, lease zwolniony. 62 DONE / 52 REWORK / 1 REVIEW / 495 TODO, 0 nowych DONE. Raport: `docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json`. Brak produkcyjnego BASE, nie zmieniono runtime ani agenta.

@@ -4441,7 +4441,7 @@
       "handoff_id": "region-beskidy-20261209T0701Z-first-master",
       "task_id": "region-beskidy:BASE",
       "scene_id": "region-beskidy",
-      "state": "RESERVED",
+      "state": "WAITING_UPLOAD",
       "previous_status": "TODO",
       "run_id": "wallpapers-20261209T0701Z-beskidy-first-master",
       "source_commit": "d441962980317d99bcecbf1c317bb872ffad6763",
@@ -4454,13 +4454,33 @@
       "reference_preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/BgPN_chmury.jpg/1280px-BgPN_chmury.jpg",
       "reference_observed": "Both 960x720 and 1280x960 actual previews visually inspected 2026-12-09; canonical camera, not fallback cairn view. Source used only for geometry/identity.",
       "prompt": "Generate exactly ONE original 16:9 painterly-realistic neutral RGB DriveDeck art master, region-beskidy:BASE, Babia Góra National Park, view from the ridge between Diablak and Gówniak. Use the actual observed Andrzej Otrębski BgPN_chmury.jpg 960x720 and 1280x960 previews only as visual identity/composition references; do not copy photographic pixels. Wide landscape, low rounded forested mountain ridges behind a gently undulating grassy foreground that rises from left to right. At approximately half frame height, the middle-distance broad dark-green ridge has a smooth rounded central summit, descending to lower left with a smaller crest to the right, and layered subdued distant wooded slopes. Near rolling open ridge fills lower 42–48% of image, with closely spaced naturally rounded clumps of muted straw-ochre tussock grass, dark olive low turf, a few subtle small stones; no path dominating scene, no cairn, no rocky alpine peaks, no individual foreground trees, no towers, buildings, water, people or text. Reconstruct plausible mountain continuation where clouds obscure slopes, but NO painted clouds, fog, precipitation, sun, moon, glow, directional hard shadows or sky gradients. Use single perfectly flat solid magenta #ff00ff sky above every ridge silhouette for later segmentation, opaque RGB, NOT transparency or checkerboard. Realistic softly detailed painted terrain textures, neutral diffuse daylight, subdued natural earth/forest color, rich depth but readable clean silhouette and generous upper sky margin. Landscape 16:9, 1672x941 if available. No borders, UI, captions, logos, or panels. This is a raw artistic candidate only, not an accepted production BASE.",
-      "visual_accepted": false,
+      "visual_accepted": true,
       "production_ready": false,
-      "sha256": null,
-      "bytes": null,
-      "width": null,
-      "height": null,
-      "note": "Pre-generation reservation only. Image generation may terminate this run; recover actual output by exact artifact evidence, inspect and hash before WAITING_UPLOAD. If no real result can be recovered, CANCELLED and restore TODO after confirming run stopped. No master/transfer/acceptance claimed."
+      "sha256": "14fcff1dde244174d099e4dc6700a932cb938208067ddfaefd279e28570feb01",
+      "bytes": 2302545,
+      "width": 1672,
+      "height": 941,
+      "note": "quality_gate: ACCEPT_FOR_REPAIR. Exact PNG reopened and compared with current actual 960x720 canonical BgPN_chmury.jpg photograph. Rounded grassy foreground rises to right, broad low wooded ridge and smaller right crest, distant forest, no invented buildings, water, cairn or trees in open foreground. No fatal defect. Grass is longer and less rounded than the source and main distant summit is somewhat broader; cloud-hidden terrain necessarily reconstructed. The chroma is near-magenta rather than perfectly uniform, no alpha; terrain has a mildly golden seasonal bias. Tolerable differences before camera freeze, correct ownership and neutralization in next iteration. repair_plan: Retain exact native master. First segment magenta sky with a soft matte and localized despill; inspect ridge edges on actual shared day/night sky. Then register the near grassy ridge and far wooded slopes, preserve plausible occlusion, adjust grass tufts/seasonal ownership and distant ridge shapes only if needed; cloud-hidden terrain is approximate. No invented architecture, water, lamps or individual foreground trees. No camera freeze or BASE DONE until full layer exports, actual composites, optimizer, audit and native remote SHA-256 readback.",
+      "source_file_name": "magenta_sky_over_alpine_ridges.png",
+      "conversation_file_id": "file_00000000c1ac82069271a058e05a6c71",
+      "actual_file_reference": "file_00000000c1ac82069271a058e05a6c71",
+      "generation_id": "ecd9f918-a4cd-4ee4-a110-526de643551b",
+      "mode": "RGB",
+      "download_name": "DriveDeck-region-beskidy-20261209T0701Z-first-master.png",
+      "batch": "DriveDeck-20261209T0858-beskidy-first-master.zip",
+      "download_artifact_name": "DriveDeck-20261209T0858-beskidy-first-master.zip",
+      "batch_bytes": 2127029,
+      "batch_sha256": "ac4b7e3bad592857f7c82b8f4e791abfd92a6ec8c7b3e9aaaa2c372a28a02c4f",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "origin": "ImageGen ecd9f918-a4cd-4ee4-a110-526de643551b; exact mounted original PNG reopened; Pillow full decode and hashlib SHA-256; ZIP CRC, manifest and original byte equality verified; no conversion.",
+      "repair_plan": "Retain exact native master. First segment magenta sky with a soft matte and localized despill; inspect ridge edges on actual shared day/night sky. Then register the near grassy ridge and far wooded slopes, preserve plausible occlusion, adjust grass tufts/seasonal ownership and distant ridge shapes only if needed; cloud-hidden terrain is approximate. No invented architecture, water, lamps or individual foreground trees. No camera freeze or BASE DONE until full layer exports, actual composites, optimizer, audit and native remote SHA-256 readback.",
+      "visual_decision": "Exact PNG reopened and compared with current actual 960x720 canonical BgPN_chmury.jpg photograph. Rounded grassy foreground rises to right, broad low wooded ridge and smaller right crest, distant forest, no invented buildings, water, cairn or trees in open foreground. No fatal defect. Grass is longer and less rounded than the source and main distant summit is somewhat broader; cloud-hidden terrain necessarily reconstructed. The chroma is near-magenta rather than perfectly uniform, no alpha; terrain has a mildly golden seasonal bias. Tolerable differences before camera freeze, correct ownership and neutralization in next iteration.",
+      "report": "docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json",
+      "reviewed_on": "2026-12-09",
+      "lease_released": true,
+      "candidate_ids": [
+        "region-beskidy-20261209T0701Z-first-master-v1"
+      ]
     }
   ],
   "generated_file_drive_egress": {
@@ -10958,5 +10978,27 @@
     "new_handoffs": 0,
     "production_ready": false,
     "local_cleanup_confirmed": false
+  },
+  "last_beskidy_first_master": {
+    "run_id": "wallpapers-20261209T0701Z-beskidy-first-master",
+    "report": "docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json",
+    "source_head": "9c0687aa3de6164d7935dc258a530bea404553e7",
+    "task_id": "region-beskidy:BASE",
+    "handoff_id": "region-beskidy-20261209T0701Z-first-master",
+    "candidate_id": "region-beskidy-20261209T0701Z-first-master-v1",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "new_generations": 1,
+    "new_handoffs": 1,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "lease_released": true,
+    "active_handoffs": 1,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 52,
+      "TODO": 495,
+      "REVIEW": 1
+    }
   }
 }

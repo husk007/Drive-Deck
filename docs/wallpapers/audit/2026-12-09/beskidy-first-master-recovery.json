@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": "wallpapers-20261209T0701Z-beskidy-first-master",
+  "report": "docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json",
+  "source_head": "9c0687aa3de6164d7935dc258a530bea404553e7",
+  "task_id": "region-beskidy:BASE",
+  "handoff_id": "region-beskidy-20261209T0701Z-first-master",
+  "candidate_id": "region-beskidy-20261209T0701Z-first-master-v1",
+  "decision": "ACCEPT_FOR_REPAIR",
+  "new_generations": 1,
+  "new_handoffs": 1,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "lease_released": true,
+  "active_handoffs": 1,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 52,
+    "TODO": 495,
+    "REVIEW": 1
+  },
+  "source_commit": "d441962980317d99bcecbf1c317bb872ffad6763",
+  "source_reference": "https://commons.wikimedia.org/wiki/File:BgPN_chmury.jpg",
+  "reference_blob": "2ccf07e600e135b1ef4a8105ff608c0ef55ec782",
+  "camera_blob": "1e23d9463bbe4644c6386d837a1ed4ec91d85ddd",
+  "reference_visual": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/BgPN_chmury.jpg/960px-BgPN_chmury.jpg",
+  "reference_reopened": true,
+  "master": {
+    "source_file_name": "magenta_sky_over_alpine_ridges.png",
+    "conversation_file_id": "file_00000000c1ac82069271a058e05a6c71",
+    "actual_file_reference": "file_00000000c1ac82069271a058e05a6c71",
+    "generation_id": "ecd9f918-a4cd-4ee4-a110-526de643551b",
+    "sha256": "14fcff1dde244174d099e4dc6700a932cb938208067ddfaefd279e28570feb01",
+    "bytes": 2302545,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "download_name": "DriveDeck-region-beskidy-20261209T0701Z-first-master.png",
+    "batch": "DriveDeck-20261209T0858-beskidy-first-master.zip",
+    "download_artifact_name": "DriveDeck-20261209T0858-beskidy-first-master.zip",
+    "batch_bytes": 2127029,
+    "batch_sha256": "ac4b7e3bad592857f7c82b8f4e791abfd92a6ec8c7b3e9aaaa2c372a28a02c4f",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "visual_accepted": true,
+    "production_ready": false,
+    "origin": "ImageGen ecd9f918-a4cd-4ee4-a110-526de643551b; exact mounted original PNG reopened; Pillow full decode and hashlib SHA-256; ZIP CRC, manifest and original byte equality verified; no conversion.",
+    "note": "quality_gate: ACCEPT_FOR_REPAIR. Exact PNG reopened and compared with current actual 960x720 canonical BgPN_chmury.jpg photograph. Rounded grassy foreground rises to right, broad low wooded ridge and smaller right crest, distant forest, no invented buildings, water, cairn or trees in open foreground. No fatal defect. Grass is longer and less rounded than the source and main distant summit is somewhat broader; cloud-hidden terrain necessarily reconstructed. The chroma is near-magenta rather than perfectly uniform, no alpha; terrain has a mildly golden seasonal bias. Tolerable differences before camera freeze, correct ownership and neutralization in next iteration. repair_plan: Retain exact native master. First segment magenta sky with a soft matte and localized despill; inspect ridge edges on actual shared day/night sky. Then register the near grassy ridge and far wooded slopes, preserve plausible occlusion, adjust grass tufts/seasonal ownership and distant ridge shapes only if needed; cloud-hidden terrain is approximate. No invented architecture, water, lamps or individual foreground trees. No camera freeze or BASE DONE until full layer exports, actual composites, optimizer, audit and native remote SHA-256 readback.",
+    "repair_plan": "Retain exact native master. First segment magenta sky with a soft matte and localized despill; inspect ridge edges on actual shared day/night sky. Then register the near grassy ridge and far wooded slopes, preserve plausible occlusion, adjust grass tufts/seasonal ownership and distant ridge shapes only if needed; cloud-hidden terrain is approximate. No invented architecture, water, lamps or individual foreground trees. No camera freeze or BASE DONE until full layer exports, actual composites, optimizer, audit and native remote SHA-256 readback.",
+    "visual_decision": "Exact PNG reopened and compared with current actual 960x720 canonical BgPN_chmury.jpg photograph. Rounded grassy foreground rises to right, broad low wooded ridge and smaller right crest, distant forest, no invented buildings, water, cairn or trees in open foreground. No fatal defect. Grass is longer and less rounded than the source and main distant summit is somewhat broader; cloud-hidden terrain necessarily reconstructed. The chroma is near-magenta rather than perfectly uniform, no alpha; terrain has a mildly golden seasonal bias. Tolerable differences before camera freeze, correct ownership and neutralization in next iteration.",
+    "report": "docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json",
+    "reviewed_on": "2026-12-09"
+  },
+  "metrics": {
+    "chroma_like_pixels": 780582,
+    "chroma_like_fraction": 0.49612674086917613,
+    "top_row_all_chroma_like": true,
+    "bottom_row_chroma_like_pixels": 0,
+    "threshold": "R>180 B>180 G<80, diagnostic only",
+    "top_left_rgb": [
+      238,
+      11,
+      241
+    ]
+  },
+  "inventory": {
+    "foreground": "golden grass and sparse small stones",
+    "far": "forested slopes",
+    "architecture": "not visible",
+    "water": "not visible",
+    "windows": "not visible",
+    "lamps": "not visible"
+  },
+  "qa": {
+    "actual_master_viewed": true,
+    "source_photo_viewed": true,
+    "full_local_png_decode": true,
+    "sha256_measured": true,
+    "zip_crc_pass": true,
+    "zip_exact_original": true,
+    "production_audit": false,
+    "remote_master_readback": false,
+    "camera_frozen": false
+  },
+  "limitations": [
+    "One recovered generation pilot, no independent repair of another scene in this run.",
+    "No completed matte, full role separation, production composites or remote original bytes; phone import not yet confirmed.",
+    "Cloud-obscured distant slope approximated; no N_A assigned.",
+    "Recent PR search showed no PR newer than #34; earlier receipts not independently rehashed in this run."
+  ]
+}
