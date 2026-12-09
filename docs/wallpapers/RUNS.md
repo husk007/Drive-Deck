@@ -1795,3 +1795,8 @@ Z istniejącego V3 wydzielono architekturę (bez nieodpowiedniego bruku i odłą
 
 ### 2026-12-09 — PKiN: nocny test chronionego kadru
 Odzyskano rzeczywisty WebP nieba NIGHT z runtime; SHA-256 zgodny z index, Git blob i rozmiar zweryfikowane. Z istniejącą zarejestrowaną architekturą wykonano przybliżony test coverBottom i contain. 1600×720: 489 pikseli z alfą wypada poza ekran; 1920×720: 7969, ucięta górna wieża. Contain: 0 w obu, margines 104 px, ale pozostaje odpowiednio 321/641 px bocznego obszaru poza płótnem. 12/12 wyjść powtarzalnych. Brak nowej grafiki parku i pełnego QA, nie zmieniono mastera ani runtime. ACCEPT_FOR_REPAIR / REWORK / QUEUED, lease zwolniony, 62/610 DONE, 0 nowych DONE i handoffów. Raport: [pkin-night-viewport.json](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-09/pkin-night-viewport.json). Archiwum diagnostyczne QA-20261209-PKiN-night-viewport.zip (nie do importu).
+
+
+### 2026-12-09 — Skierniewice: brakujący dowód importu dla agenta v5
+
+Uzupełniono jedyny brakujący `upload_evidence` w stanie REVIEWED, dla PR #23 (merged). 6/6 pełnych odczytów SHA-256 i długości (trzy pliki na main i na PR), 2/2 REF/camera zgodne z pinami. Potwierdzenia PR #24–34: 11/11 metadanych zgodnych. Agent bez lokalnego receipt może teraz wykonać własną weryfikację i usunąć tylko identyczny pobrany pakiet; nie potwierdzono operacji na telefonie. Bez zmian grafiki, agenta, statusów lub harmonogramu; BASE REWORK/QUEUED, 62/610 DONE, rozszerzenie lokalne 4/48 DONE. Raport: [agent-skierniewice-upload-evidence.json](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-09/agent-skierniewice-upload-evidence.json).
