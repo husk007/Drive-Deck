@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": "wallpapers-20261209T1904Z-karkonosze-material",
+  "source_head": "a4bb93d4a2cdc4cfdb0ff66067818d8d64e8fd1f",
+  "lease_commit": "7f4ced7ae9d4f057492bd149f606b23b90aa0f10",
+  "task_id": "region-karkonosze:BASE",
+  "candidate_id": "region-karkonosze-20261209T1904Z-material-ownership",
+  "report": "docs/wallpapers/audit/2026-12-09/karkonosze-material-ownership.json",
+  "decision": "PARTIAL_VISIBLE_MATERIAL_OWNERSHIP_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source": {
+    "archive": "QA-20261209-Karkonosze-broadcaster-registration.zip",
+    "manifest_files_verified": 10,
+    "geometry_candidate_sha256": "e6aa31c4beddcbc0abb7b3ae778732522f4c331d185a1160abbae597de9fca4b",
+    "terrain_sha256": "47ab55c5fd27f474ddd9e19cb31d0fb607596458bf466566e107dd05be5f34b7",
+    "architecture_sha256": "37b320bd20afd99d0f9ed079e6d88072bf88fa792fb9490a7020780bede70240"
+  },
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:Sniezne_Kotly_Karkonosze_1.jpg",
+    "actual_viewed_thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Sniezne_Kotly_Karkonosze_1.jpg/960px-Sniezne_Kotly_Karkonosze_1.jpg",
+    "reference_blob": "10206432a13046352fe6c410f4d5f5e8491ff3fd",
+    "camera_blob": "fced47beae7b27f4a52a865a9ad429613c841756",
+    "findings": "Canonical photo re-viewed: granite, scree, dwarf pines and deciduous sapling at right. No photo pixels imported."
+  },
+  "method": "Registered polygons, HSV/local-neighborhood confidence, strict opaque seeds. Initial near-green seed included fern and right sapling; explicit exclusion removes 25461 pixels to unresolved terrain. Keep every unresolved pixel in residual; exact visible RGBA recomposition with unchanged separate architecture.",
+  "metrics": {
+    "width": 1672,
+    "height": 941,
+    "rock_core": 167858,
+    "near_evergreen_core": 272561,
+    "bowl_green_core": 141824,
+    "unresolved_terrain": 527958,
+    "visible_terrain_pixels": 1110201,
+    "fern_sapling_excluded": 25461,
+    "overlap_pixels": 0,
+    "unassigned_visible_terrain_pixels": 0,
+    "visible_recomposition_pixel_differences": 0,
+    "alpha_differences": 0,
+    "architecture_unchanged": true
+  },
+  "visual": "Actual full candidate, initial and revised diagnostic material panels inspected. Rock seed follows bare granite and scree, near evergreen seed broadly follows foreground pine mass but some other greenery remains, bowl green seed includes both turf and shrubs. Hard cutoffs and fragments are not final contours. No hidden ground reconstructed; no physical DEPTH or species certainty.",
+  "archive": {
+    "name": "QA-20261209-Karkonosze-material-ownership.zip",
+    "bytes": 4905143,
+    "sha256": "21f08ab96b8b1d1ea44e1b81de0e5a4ef0f5582bfd497918fc549330988e403a",
+    "manifest_files_verified": 7,
+    "repeat_verified": 7,
+    "importable": false
+  },
+  "files": [
+    {
+      "file": "rock_core.png",
+      "bytes": 542574,
+      "sha256": "c0eb6f37a3398f6ff10da29218d3885665edac7910085acd8e4c39f9828e9f52"
+    },
+    {
+      "file": "near_evergreen_core.png",
+      "bytes": 803057,
+      "sha256": "f36a98a2f8f430183765524d6808115763378f0c8cd3749d9bc7fd087bbfc9e0"
+    },
+    {
+      "file": "bowl_green_core.png",
+      "bytes": 410641,
+      "sha256": "3cc9e87a6ecf547b63c255485f239e6e217f9ba30d3fabd2b65923a2cf641fc5"
+    },
+    {
+      "file": "unresolved_terrain.png",
+      "bytes": 1653020,
+      "sha256": "e1b27278efb696f3052f0b39347f9f5c52eae6c5bc00a5a307ba28ed7a2ba3f6"
+    },
+    {
+      "file": "material_review.png",
+      "bytes": 1515736,
+      "sha256": "ad6dc08eb11b7f853d16f2eb62d0212e4403d0284658dc2a4cbe11d46342714f"
+    },
+    {
+      "file": "metrics.json",
+      "bytes": 659,
+      "sha256": "a793e8c71f042c083620753c8ec949269f3fb21bd4cf85f02a733d85f21e5fc6"
+    },
+    {
+      "file": "replay_material.py",
+      "bytes": 5725,
+      "sha256": "4e9cf2dee05fd0b086ee3c8be4aac208437febce94660d2f9e96e266197fc085"
+    }
+  ],
+  "qa": {
+    "source_archive_full_hash_verified": true,
+    "reference_viewed": true,
+    "visual_before_after_inspected": true,
+    "exact_visible_recomposition": true,
+    "full_production_audit": false,
+    "remote_binary_readback": false,
+    "full_prior_receipt_rehash": false,
+    "new_pr_found": false
+  },
+  "limitations": [
+    "One repair pilot; no independent generation. Four formerly undelivered city masters are currently REWORK, not TODO, per pinned backlog.",
+    "No complete season, depth or hidden surface, no final production audit or optimization script. Local diagnostic binaries only, no runtime changes.",
+    "Current packer path guessed under scripts/wallpapers returned 404; current runtime code not independently verified. Recent PR search found no new PR beyond #34; prior full receipts not all rehashed.",
+    "Initial seven-file publish failed h2; release and report are being retried as smaller commit."
+  ],
+  "next_action": "Retain registered V2 geometry and conservative visible material cores. Next isolate deciduous sapling and fern/rock contacts with soft alpha and new registered neutral-ground donor or bounded art edit; no blanket color threshold expansion or repeated antenna repair. Continue other eligible scene if no such input. Preserve both pending originals, no camera freeze.",
+  "production_ready": false,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "active_handoffs": 2,
+  "lease_released": true,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 53,
+    "TODO": 494,
+    "REVIEW": 1
+  }
+}
