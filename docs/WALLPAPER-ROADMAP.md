@@ -1392,3 +1392,8 @@ Odzyskano rzeczywisty oryginał 1672×941 RGB, porównano z fotografią BgPN_chm
 ## 2026-12-09 — Beskidy: odwracalna maska horyzontu
 
 Z rzeczywistego RGB 1672×941 (SHA-256 zgodny z oryginalnym ZIP) wydzielono alfę: 778719 przezroczystych, 5159 częściowo przezroczystych, 789474 nieprzezroczystych pikseli; 778682 piksele wnętrza zachowane bez zmiany. Widoczny silny spill q>40 względem prostego klucza 273 → 0. Obejrzano porównanie krawędzi i kompozyt na prawdziwym runtime NIGHT; jasne/ciemne tła diagnostyczne, nie produkcyjne DAY. 8/8 powtórzeń, 9/9 plików archiwum. REWORK/QUEUED, ACCEPT_FOR_REPAIR, 62/610 DONE, WAITING_UPLOAD 1/4 bez duplikatu. Brak podziału terenu/roślinności, pełnego QA, nowej generacji lub potwierdzenia importu. Raport: `docs/wallpapers/audit/2026-12-09/beskidy-skyline-matte.json`. Diagnostyczny ZIP nie jest paczką importera.
+
+
+## 2026-12-09 — Beskidy: rejestracja widocznego pierwszego i dalszego planu
+
+Z istniejącego mastera i zweryfikowanej alfy wydzielono 514609 pikseli bliskiego grzbietu oraz 280024 piksele dalszego lasu; brak luk i nakładania. GrabCut w ograniczonym pasie i odzyskanie 518 pikseli ciepłych końcówek traw; złożenie na archiwalnym rzeczywistym NIGHT identyczne pikselowo z wyjściem poprzedniej iteracji. Obejrzano referencję, kompozyt i trzy detale; pozostają drobne mieszane źdźbła, brak neutralnego gruntu i odtworzenia zasłoniętego tła. 9/9 powtórzeń, 10/10 plików ZIP. ACCEPT_FOR_REPAIR, REWORK/QUEUED, 62/610 DONE, WAITING_UPLOAD 1/4 bez duplikatu. Brak nowych generacji, pełnego QA i nowych potwierdzeń importu. Archiwum diagnostyczne nie do importu. Raport: `docs/wallpapers/audit/2026-12-09/beskidy-ridge-ownership.json`.
