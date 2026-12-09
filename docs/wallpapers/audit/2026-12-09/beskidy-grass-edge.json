@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": "wallpapers-20261209T1102Z-beskidy-grass-edge",
+  "report": "docs/wallpapers/audit/2026-12-09/beskidy-grass-edge.json",
+  "source_head": "daa3ccd74d9fd0fc934ee9ced803ff1df74a8775",
+  "lease_commit": "ea1b0b28f8308b896e16ce315b0bc384eed70a48",
+  "task_id": "region-beskidy:BASE",
+  "candidate_id": "region-beskidy-20261209T1102Z-grass-edge",
+  "decision": "ACCEPT_FOR_REPAIR",
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "lease_released": true,
+  "active_handoffs": 1,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 52,
+    "TODO": 495,
+    "REVIEW": 1
+  },
+  "source_master": "region-beskidy-20261209T0701Z-first-master-v1",
+  "source_sha256": "14fcff1dde244174d099e4dc6700a932cb938208067ddfaefd279e28570feb01",
+  "matte_sha256": "d2cc6bc858532ea465a622a20427121e1ac217f096c0a7322a740c74936e6906",
+  "previous_ownership_report": "docs/wallpapers/audit/2026-12-09/beskidy-ridge-ownership.json",
+  "reference": "https://commons.wikimedia.org/wiki/File:BgPN_chmury.jpg",
+  "method": "Source-specific mixture projection using nearest opaque forest and warm grass core colors in bounded 5px near / 9px far domain; donor distances <=18/25px; confidence gates and RGB gamut bound; quantized straight alpha; exact source composite. Local reconstructed background only beneath selected mixed pixels. Replay and exact inputs in local diagnostic ZIP.",
+  "metrics": {
+    "domain_pixels": 5953,
+    "prior_far_pixels_now_soft_near": 3859,
+    "prior_near_pixels_now_soft_near": 2094,
+    "partial_near_pixels": 5953,
+    "outside_domain_rgba_diff": 0,
+    "alpha_diff": 0,
+    "max_visible_rgb_difference": 0,
+    "visible_rgb_pixels_changed": 0,
+    "near_alpha_range": [
+      24,
+      244
+    ]
+  },
+  "local_archive": {
+    "name": "QA-20261209-Beskidy-grass-edge.zip",
+    "bytes": 5892724,
+    "sha256": "af1dee90586f3b34742bde4f4c5c988219c706dd594c11db36d18086fea04f8e",
+    "importable": false,
+    "manifest_files_verified": 12,
+    "repeat_verified": 7
+  },
+  "outputs": [
+    {
+      "name": "near_soft.png",
+      "bytes": 1280604,
+      "sha256": "97af1dddaf068e23b8c94b0dd8f19b91aac0c0f494ecba6949f1ac6fa8590108"
+    },
+    {
+      "name": "far_local_donor.png",
+      "bytes": 520865,
+      "sha256": "2bf47ff484b6ddac52a38636eb8c7cf9c61c9527e206af79d82adb7e215a83a4"
+    },
+    {
+      "name": "night_recombined.png",
+      "bytes": 1731778,
+      "sha256": "d58e4b768de05a32062e57df78e05c4612fc3cfff7abdde86a7bb3d5b91bd6af"
+    },
+    {
+      "name": "replay.py",
+      "bytes": 5149,
+      "sha256": "8d95d3605ba8f6ebbf8c8cac9fb09e4920856b78bdefc8621a886a939ae51f5f"
+    }
+  ],
+  "visual": "Three enlarged registered crops and full archived runtime NIGHT composite inspected. More fine grass tips visible in near layer; reduced grass imprint on far. Some mixed tips and ragged far boundary persist, no general clean far donor. No regression in visible original recombination.",
+  "qa": {
+    "prior_archives_verified_files": 19,
+    "actual_master_viewed": true,
+    "reference_metadata_rechecked": true,
+    "reference_photo_prior_review_not_fresh_view": true,
+    "visual_before_after_inspected": true,
+    "actual_night_composite_inspected": true,
+    "night_byte_identical_to_prior": true,
+    "pr_latest": 34,
+    "new_pr": false,
+    "receipt_metadata_pr23_34": "12/12",
+    "full_master_hashes_recomputed_for_prior_prs": false,
+    "packer_and_renderer_read": true,
+    "full_production_audit": false,
+    "remote_binary_readback": false
+  },
+  "limitations": [
+    "One repair pilot, no independent generation. Fine grass mattes improved, no seasonal grass/forest material separation or full hidden terrain.",
+    "Local diagnostic RGB reconstruction; night sky only, not physically rendered night lighting; canonical day not tested.",
+    "Full PNG outputs and replay remain in local diagnostic archive. Existing WAITING_UPLOAD unchanged; no phone confirmation."
+  ],
+  "next_action": "Retain soft edge and exact original; do not repeat narrow matte alone. Next qualify neutral ground/forest donor or bounded seasonal grass material mask and reconstruct continuous hidden terrain. No BASE/DEPTH DONE until full audit and canonical composites. Await existing intake; no duplicate."
+}
