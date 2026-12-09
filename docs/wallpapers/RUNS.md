@@ -1815,3 +1815,8 @@ Z rzeczywistego RGB 1672×941 (SHA-256 zgodny z oryginalnym ZIP) wydzielono alf�
 ## 2026-12-09 — Beskidy: rejestracja widocznego pierwszego i dalszego planu
 
 Z istniejącego mastera i zweryfikowanej alfy wydzielono 514609 pikseli bliskiego grzbietu oraz 280024 piksele dalszego lasu; brak luk i nakładania. GrabCut w ograniczonym pasie i odzyskanie 518 pikseli ciepłych końcówek traw; złożenie na archiwalnym rzeczywistym NIGHT identyczne pikselowo z wyjściem poprzedniej iteracji. Obejrzano referencję, kompozyt i trzy detale; pozostają drobne mieszane źdźbła, brak neutralnego gruntu i odtworzenia zasłoniętego tła. 9/9 powtórzeń, 10/10 plików ZIP. ACCEPT_FOR_REPAIR, REWORK/QUEUED, 62/610 DONE, WAITING_UPLOAD 1/4 bez duplikatu. Brak nowych generacji, pełnego QA i nowych potwierdzeń importu. Archiwum diagnostyczne nie do importu. Raport: `docs/wallpapers/audit/2026-12-09/beskidy-ridge-ownership.json`.
+
+
+## 2026-12-09 — Beskidy: miękka alfa końcówek traw
+
+Lokalna dekompozycja koloru na granicy bliskiego grzbietu i lasu: 5953 piksele miękkiej alfy, w tym 3859 dawniej przypisanych dalszemu planowi. Lokalny donor z tego samego mastera; 0 różnic widocznych pikseli po złożeniu, 0 zmian poza domeną, kompozyt na archiwalnym NIGHT identyczny bajtowo. Obejrzano trzy porównania krawędzi i pełny kompozyt; część źdźbeł i ciągłość dalszego terenu pozostają do naprawy. 7/7 powtórzeń, 12/12 plików archiwum, 12/12 potwierdzeń PR #23–34 (metadane, nie ponowny pełny hash masterów). ACCEPT_FOR_REPAIR, REWORK/QUEUED, 62/610 DONE, WAITING_UPLOAD 1/4 bez duplikatu. Brak nowej generacji, sezonowej separacji, pełnego QA i potwierdzenia importu. Archiwum diagnostyczne nie do importu. Raport: `docs/wallpapers/audit/2026-12-09/beskidy-grass-edge.json`.
