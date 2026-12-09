@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": "wallpapers-20261209T1159Z-beskidy-material",
+  "report": "docs/wallpapers/audit/2026-12-09/beskidy-material-confidence.json",
+  "source_head": "53d4d658d0b8d57e379cb0dccc1c281d155c4ad1",
+  "lease_commit": "4419243d8d471945344d6d1f8616f637c150b845",
+  "task_id": "region-beskidy:BASE",
+  "candidate_id": "region-beskidy-20261209T1159Z-material-confidence",
+  "decision": "ACCEPT_FOR_REPAIR",
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "lease_released": true,
+  "active_handoffs": 1,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 52,
+    "TODO": 495,
+    "REVIEW": 1
+  },
+  "source_master": "region-beskidy-20261209T0701Z-first-master-v1",
+  "source_sha256": "14fcff1dde244174d099e4dc6700a932cb938208067ddfaefd279e28570feb01",
+  "previous_report": "docs/wallpapers/audit/2026-12-09/beskidy-grass-edge.json",
+  "reference": "https://commons.wikimedia.org/wiki/File:BgPN_chmury.jpg",
+  "method": "Warm dry-tussock confidence selection on opaque near pixels only: smooth R-G, G-B, luma and local luma contrast ramps (Gaussian sigma 3); 3 approximate manually drawn rock-protection polygons. Diagnostic weighted RGB shift [-18,+9,-2]; no alpha or geometry change. Actual archived NIGHT composite. No full material ownership or neutral donor.",
+  "metrics": {
+    "near_opaque_pixels": 512515,
+    "mask_nonzero_pixels": 222198,
+    "mask_high_confidence_pixels": 46902,
+    "mask_full_pixels": 21964,
+    "mask_equivalent_opaque_pixels": 88461.94,
+    "rock_protected_pixels": 6323,
+    "changed_outside_mask": 0,
+    "alpha_changes": 0,
+    "changed_colour_pixels": 196171,
+    "hidden_ground_reconstruction": false
+  },
+  "local_archive": {
+    "name": "QA-20261209-Beskidy-material-confidence.zip",
+    "bytes": 6599938,
+    "sha256": "4d60a4e058f1368c27a3835aa72ea7ba909a8c9f964ad1de4a4fb5c0ba89b9a7",
+    "manifest_files_verified": 10,
+    "repeat_verified": 6,
+    "importable": false
+  },
+  "outputs": {
+    "tussock_confidence.png": {
+      "bytes": 284074,
+      "sha256": "694c3b7e7e7323e4394c4222c999de7abce46348c6d5e2abe34997ebade63423"
+    },
+    "rock_protect.png": {
+      "bytes": 2394,
+      "sha256": "1cc35a1a2317adbffddddc913002f928b3fbc85cf1608d696ad69390e65f0f27"
+    },
+    "near_colour_probe.png": {
+      "bytes": 1280706,
+      "sha256": "3d507e83c1c4e86e1b288d9a8214032825238985f22641cca1bb4ecb0ef0fa24"
+    },
+    "colour_probe_composite.png": {
+      "bytes": 1745213,
+      "sha256": "8e6026b58371b5e6f8be1e0d034881c5446e5f1a39db909a56de67869d0fa11a"
+    },
+    "material_review.png": {
+      "bytes": 1528390,
+      "sha256": "1db2c70eefb6a0b492c61198cfc2bc212b8feb19c5d448c23cf3e7ae2eeef543"
+    },
+    "metrics.json": {
+      "bytes": 371,
+      "sha256": "a21f891f4428dfea865bccd33f98b23bb69c82e41fa4d965df50196bc85f6e6e"
+    },
+    "replay_material.py": {
+      "bytes": 3416,
+      "sha256": "e9d596c3259648ae9795bc9958a40af10abd79b3de33aa44423f121e0dfaf40e"
+    }
+  },
+  "visual": "Actual source and fresh 960x720 canonical Commons photograph viewed. Visible terrain shape and identity consistent. Review of full before/after, grayscale mask and enlarged crop shows selected bright dry stems, some incomplete/mixed turf, targeted colour shift. Large continuous unoccluded bare ground not visible; no credible general neutral donor recovered. Original remains best artistic master.",
+  "qa": {
+    "source_zip_and_original_sha256_match": true,
+    "prior_diagnostic_archive_files_verified": 31,
+    "prior_diagnostic_archive_crc_pass": 3,
+    "reference_photo_freshly_viewed": true,
+    "visual_before_after_inspected": true,
+    "archived_night_composite_inspected": true,
+    "receipt_metadata_pr23_34": "12/12 recorded hash and size match",
+    "full_master_hashes_recomputed_for_prior_prs": false,
+    "new_pr_found": false,
+    "packer_renderer_read": true,
+    "full_production_audit": false,
+    "remote_binary_readback": false
+  },
+  "limitations": [
+    "One repair pilot, no independent generation/second scene. Partial material confidence, not complete ownership or approved season.",
+    "No neutral ground or far hidden terrain reconstruction, day composite or physical night lighting. Three approximate protected rock polygons. No new donor.",
+    "Existing WAITING_UPLOAD unchanged; no phone confirmation. Full local diagnostic PNG/ZIP, no binary remote publication because native DNS is unavailable. No BASE/DEPTH/QA DONE."
+  ],
+  "next_action": "Keep the original, skyline, soft edge and conservative dry-tussock confidence mask as selection seed, not complete vegetation ownership. Stop narrow matte/recolour passes. Require a real registered neutral ground/forest donor or targeted art inpainting removing seasonal tufts without changing ridge geometry; qualify and reconstruct continuous hidden terrain before BASE export. If donor/targeted art input is unavailable, choose an independent eligible scene rather than repeat this probe. Existing intake pending; no duplicate."
+}

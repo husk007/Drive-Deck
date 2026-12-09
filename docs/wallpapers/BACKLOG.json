@@ -116,22 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261209T1159Z-beskidy-material",
-    "started_at": "2026-12-09T11:59:12Z",
-    "expires_at": "2026-12-09T12:59:12Z",
-    "task_ids": [
-      "region-beskidy:BASE"
-    ],
-    "source_commit": "53d4d658d0b8d57e379cb0dccc1c281d155c4ad1"
-  },
+  "active_run": null,
   "updated_on": "2026-12-09",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 51,
+    "REWORK": 52,
     "TODO": 495,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -31538,7 +31529,7 @@
       "id": "region-beskidy:BASE",
       "scene_id": "region-beskidy",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-beskidy:REF"
       ],
@@ -31568,27 +31559,19 @@
         "canonical_direct": "https://upload.wikimedia.org/wikipedia/commons/c/cb/BgPN_chmury.jpg",
         "next_action": "Use original camera rather than the fallback cairn view. Keep the rounded ridgeline and tussock grass, reconstruct only plausible cloud-obscured distant slope in neutral daylight; leave low clouds to shared weather, no cairn or spires. Keep turf, distant forest and terrain ownership distinct."
       },
-      "lease": {
-        "run_id": "wallpapers-20261209T1159Z-beskidy-material",
-        "started_at": "2026-12-09T11:59:12Z",
-        "expires_at": "2026-12-09T12:59:12Z",
-        "task_ids": [
-          "region-beskidy:BASE"
-        ],
-        "source_commit": "53d4d658d0b8d57e379cb0dccc1c281d155c4ad1"
-      },
+      "lease": null,
       "attempts": 1,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Conservative seasonal tussock material mask and neutral donor qualification, preserving the original near/far geometry and soft edge",
+        "active_method": null,
         "progress_evidence_required": true,
-        "next_action": "Retain soft edge and exact original; do not repeat narrow matte alone. Next qualify neutral ground/forest donor or bounded seasonal grass material mask and reconstruct continuous hidden terrain. No BASE/DEPTH DONE until full audit and canonical composites. Await existing intake; no duplicate.",
+        "next_action": "Keep the original, skyline, soft edge and conservative dry-tussock confidence mask as selection seed, not complete vegetation ownership. Stop narrow matte/recolour passes. Require a real registered neutral ground/forest donor or targeted art inpainting removing seasonal tufts without changing ridge geometry; qualify and reconstruct continuous hidden terrain before BASE export. If donor/targeted art input is unavailable, choose an independent eligible scene rather than repeat this probe. Existing intake pending; no duplicate.",
         "best_master": "region-beskidy-20261209T0701Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "progress_evidence": "docs/wallpapers/audit/2026-12-09/beskidy-grass-edge.json",
+        "progress_evidence": "docs/wallpapers/audit/2026-12-09/beskidy-material-confidence.json",
         "active_source": {
           "candidate_id": "region-beskidy-20261209T0701Z-first-master-v1",
           "handoff_id": "region-beskidy-20261209T0701Z-first-master",
@@ -31598,7 +31581,7 @@
           "height": 941,
           "availability": "WAITING_UPLOAD; original in verified ZIP"
         },
-        "latest_technical_fixture": "region-beskidy-20261209T1102Z-grass-edge"
+        "latest_technical_fixture": "region-beskidy-20261209T1159Z-material-confidence"
       }
     },
     {
@@ -47941,6 +47924,28 @@
     "lease_commit": "ea1b0b28f8308b896e16ce315b0bc384eed70a48",
     "task_id": "region-beskidy:BASE",
     "candidate_id": "region-beskidy-20261209T1102Z-grass-edge",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "lease_released": true,
+    "active_handoffs": 1,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 52,
+      "TODO": 495,
+      "REVIEW": 1
+    }
+  },
+  "last_beskidy_material_confidence": {
+    "run_id": "wallpapers-20261209T1159Z-beskidy-material",
+    "report": "docs/wallpapers/audit/2026-12-09/beskidy-material-confidence.json",
+    "source_head": "53d4d658d0b8d57e379cb0dccc1c281d155c4ad1",
+    "lease_commit": "4419243d8d471945344d6d1f8616f637c150b845",
+    "task_id": "region-beskidy:BASE",
+    "candidate_id": "region-beskidy-20261209T1159Z-material-confidence",
     "decision": "ACCEPT_FOR_REPAIR",
     "new_generations": 0,
     "new_handoffs": 0,
