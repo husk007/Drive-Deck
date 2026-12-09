@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": "wallpapers-20261209T1803Z-karkonosze-lease-recovery",
+  "report": "docs/wallpapers/audit/2026-12-09/karkonosze-broadcaster-registration.json",
+  "task_id": "region-karkonosze:BASE",
+  "candidate_id": "region-karkonosze-20261209T1803Z-broadcaster-v2",
+  "decision": "PARTIAL_REGISTERED_BROADCASTER_GEOMETRY_REPAIR",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "lease_released": true,
+  "active_handoffs": 2,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 53,
+    "TODO": 494,
+    "REVIEW": 1
+  },
+  "source_head": "5db4e122fc454300af14c6c02744c12b07f6e945",
+  "lease_commit": "e86f367c80d628d5884372900b81457b8767cda5",
+  "source_matte_sha256": "af5a9827e60d7f93d7065de305d3de6643abe547f3782b19df5a20e232c1da53",
+  "source_original_sha256": "eb6ab23dcaf3d3d18983ab53d374d0c080574e117f7cf061e0f036e9b8e13d58",
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:Sniezne_Kotly_Karkonosze_1.jpg",
+    "actual_viewed_thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Sniezne_Kotly_Karkonosze_1.jpg/960px-Sniezne_Kotly_Karkonosze_1.jpg",
+    "reference_blob": "10206432a13046352fe6c410f4d5f5e8491ff3fd",
+    "camera_blob": "fced47beae7b27f4a52a865a9ad429613c841756",
+    "findings": "Canonical photo shows tower left of compact gabled roof; no disproportionately tall aerial. Native candidate has tower right and elongated low roof. One bowl, dwarf pines and cliff preserved. No photo pixels reused."
+  },
+  "lease_recovery": {
+    "previous_run": "wallpapers-20261209T1603Z-karkonosze-broadcaster",
+    "decision": "Expired lease, prior scheduled runs recorded completed; no corrected candidate or final report at pinned HEAD."
+  },
+  "method": {
+    "kind": "Same-master isolated architecture silhouette reflection, vertical registration to original ridge line, premultiplied-alpha bilinear resampling; V2 compresses heights above 34px to 42%, including some upper tower. No global flip or new art.",
+    "domain_x": [
+      1321,
+      1427
+    ],
+    "base_x": [
+      1321,
+      1327,
+      1340,
+      1360,
+      1380,
+      1400,
+      1427
+    ],
+    "base_y": [
+      274,
+      273,
+      271,
+      268,
+      265,
+      262,
+      259
+    ],
+    "mirror_sum_x": 2748,
+    "height_break": 34,
+    "height_scale": 0.42,
+    "source_archive": "QA-20261209-Karkonosze-skyline-matte.zip",
+    "replay_script_inside": "replay.py",
+    "script_sha256": "71c91d0a77f25a807b27445ace0c9c3f65acb3c25dfaf93f08d2377d9b2d90e7"
+  },
+  "metrics": {
+    "dimensions": [
+      1672,
+      941
+    ],
+    "changed_pixels": 3689,
+    "outside_domain_changed": 0,
+    "source_arch_support": 2813,
+    "output_arch_support": 2532,
+    "bbox_before": [
+      1322,
+      183,
+      1428,
+      274
+    ],
+    "bbox_after": [
+      1321,
+      220,
+      1427,
+      274
+    ],
+    "visible_composite_pixel_differences": 0,
+    "overlap_pixels": 0,
+    "repeat_verified": 12
+  },
+  "output": {
+    "candidate_sha256": "e6aa31c4beddcbc0abb7b3ae778732522f4c331d185a1160abbae597de9fca4b",
+    "candidate_bytes": 2844167,
+    "architecture_sha256": "37b320bd20afd99d0f9ed079e6d88072bf88fa792fb9490a7020780bede70240",
+    "architecture_bytes": 15056,
+    "terrain_sha256": "47ab55c5fd27f474ddd9e19cb31d0fb607596458bf466566e107dd05be5f34b7",
+    "terrain_bytes": 2836856
+  },
+  "archive": {
+    "name": "QA-20261209-Karkonosze-broadcaster-registration.zip",
+    "bytes": 10711156,
+    "sha256": "31b30fb448746b81550ca89899603dcdae956c6f90cf6e2e9eebd8a09de4d2bb",
+    "manifest_files_verified": 10,
+    "repeat_verified": 12,
+    "importable": false
+  },
+  "visual": "Actual source and canonical thumbnail inspected. Compared V1 (mirrored, long antenna) and V2 (shortened antenna; selected). Native night diagnostic visually inspected. V2 tower is now on correct side, overall silhouette smaller; elongated roof, gable, mast tint and small base-contact transitions still differ. No scenery changes outside localized edit. Retain prior original and V2 pilot, not production BASE.",
+  "qa": {
+    "source_matte_hash_verified": true,
+    "reference_viewed": true,
+    "visual_before_after_inspected": true,
+    "night_runtime_composite_viewed": true,
+    "night_illumination_verified": false,
+    "full_production_audit": false,
+    "optimizer_script_executed": false,
+    "remote_binary_readback": false,
+    "new_pr_found": false,
+    "full_prior_receipt_rehash": false
+  },
+  "next_action": "Retain original, previous skyline matte and registered V2 as best local geometry pilot. Do not repeat mirror/mast-only corrections without a new donor. Verify residual base contact and roof gable with an isolated registered art donor if available; next distinct work is rock/ground and dwarf-pine ownership, preserving architecture. No duplicate handoff; use another eligible scene if no new input.",
+  "limitations": [
+    "Only one repair pilot, no independent generation. No final BASE or camera freeze.",
+    "No full audit_assets.py or optimizer; local PNG optimized by Pillow only. Archive is diagnostic and not importable.",
+    "Reference native download DNS failed; viewed actual web thumbnail. No production binary publication; local archive contains replay and output.",
+    "Recent PR search only; no new full receipt rehash. No phone import confirmation."
+  ]
+}
