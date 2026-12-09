@@ -116,13 +116,22 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261209T1502Z-karkonosze-matte",
+    "started_at": "2026-12-09T15:02:09Z",
+    "expires_at": "2026-12-09T16:02:09Z",
+    "task_ids": [
+      "region-karkonosze:BASE"
+    ],
+    "source_commit": "8e23f47645cf7ea45391fabe8014b9a13fc1fdd9"
+  },
   "updated_on": "2026-12-09T13:59:07Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 53,
+    "REWORK": 52,
     "TODO": 494,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -32418,7 +32427,7 @@
       "id": "region-karkonosze:BASE",
       "scene_id": "region-karkonosze",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-karkonosze:REF"
       ],
@@ -32451,10 +32460,10 @@
       "attempts": 1,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": null,
+        "active_method": "Native master skyline matte with antenna-aware local chroma unmix and actual runtime night composite",
         "progress_evidence_required": true,
         "next_action": "Retain exact native master. First isolate sky with soft matte and despill around granite and antenna. Locally correct broadcaster tower/roof orientation against reference, preserving terrain and scale; review depth/foreground pine coverage and separate terrain_far, terrain_near, architecture and vegetation. Do not invent windows/lights or water; record evidence before waivers. No camera freeze or BASE DONE until full exports, actual shared sky composites, optimizer, audit and native remote SHA-256 readback.",
         "best_master": "region-karkonosze-20261209T1259Z-first-master-v1",
