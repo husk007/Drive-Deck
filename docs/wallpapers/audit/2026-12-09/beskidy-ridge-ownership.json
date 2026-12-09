@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": "wallpapers-20261209T0958Z-beskidy-ridge-ownership",
+  "report": "docs/wallpapers/audit/2026-12-09/beskidy-ridge-ownership.json",
+  "source_head": "38aad6252118feade4a67fe2a56b93f44854b12a",
+  "lease_commit": "122a26eb2912dadea306ecc4afe77e4dc4364bab",
+  "task_id": "region-beskidy:BASE",
+  "candidate_id": "region-beskidy-20261209T0958Z-ridge-ownership",
+  "decision": "ACCEPT_FOR_REPAIR",
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "lease_released": true,
+  "active_handoffs": 1,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 52,
+    "TODO": 495,
+    "REVIEW": 1
+  },
+  "source_master": "region-beskidy-20261209T0701Z-first-master-v1",
+  "source_sha256": "14fcff1dde244174d099e4dc6700a932cb938208067ddfaefd279e28570feb01",
+  "matte_sha256": "d2cc6bc858532ea465a622a20427121e1ac217f096c0a7322a740c74936e6906",
+  "reference": "https://commons.wikimedia.org/wiki/File:BgPN_chmury.jpg",
+  "method": "Manual 22 anchor boundary at native 1672x941; 52px band GrabCut with fixed seed, recover warm grass tips within 12px of near ownership. Exclusive visible ownership, no invented hidden terrain.",
+  "metrics": {
+    "near_visible": 514609,
+    "far_visible": 280024,
+    "unowned_visible": 0,
+    "overlap": 0,
+    "alpha_differences": 0,
+    "night_composite_differences": 0,
+    "warm_tip_pixels_reassigned": 518,
+    "changed_from_initial_boundary": 9104
+  },
+  "local_archive": {
+    "name": "QA-20261209-Beskidy-ridge-ownership.zip",
+    "bytes": 6749626,
+    "sha256": "3c55d9a426a0e9bbda21841eee9af01500f6b8392a44ade01660134f434f0846",
+    "importable": false,
+    "manifest_files_verified": 10,
+    "repeat_verified": 9
+  },
+  "outputs": [
+    {
+      "name": "near_ownership.png",
+      "bytes": 3798,
+      "sha256": "847d438217108ddc2093e3b83a74633d6d66f27f27478400414addae09e0e293"
+    },
+    {
+      "name": "far_ownership.png",
+      "bytes": 4275,
+      "sha256": "9c7fecb2b9771382fc20d8f3eaa459a64be10ad1b0eabe93b50831d3c1c877d2"
+    },
+    {
+      "name": "near_visible.png",
+      "bytes": 1251732,
+      "sha256": "6baf210658586547d2f0b66941ccc45af3a3138688e402f0605ad644bee5b539"
+    },
+    {
+      "name": "far_visible.png",
+      "bytes": 518803,
+      "sha256": "3f5ccba06d83a13761f13e9ebc22f824702a9ad1831d90fdea6c0e0f0a567897"
+    },
+    {
+      "name": "night_recombined.png",
+      "bytes": 1731778,
+      "sha256": "d58e4b768de05a32062e57df78e05c4612fc3cfff7abdde86a7bb3d5b91bd6af"
+    }
+  ],
+  "qa": {
+    "exact_original": true,
+    "prior_archive_files_verified": 9,
+    "actual_reference_viewed": true,
+    "actual_master_viewed": true,
+    "actual_composites_viewed": true,
+    "edge_crops_viewed": true,
+    "new_pr": false,
+    "latest_pr": 34,
+    "receipt_metadata_list_checked": true,
+    "full_receipts_rechecked": false,
+    "remote_binary_readback": false,
+    "full_production_audit": false
+  },
+  "limitations": [
+    "Only one repair pilot; no independent regeneration. Some fine mixed grass tips still in far layer; local soft matte and donor needed. No neutral bare terrain, seasonal ownership or production DEPTH.",
+    "Night is diagnostic only; no canonical day or final lighting. Binary artifacts are in local diagnostic ZIP, not published production assets. Existing handoff unchanged; phone import unconfirmed.",
+    "Full receipt recheck interrupted by tool call limit."
+  ],
+  "next_action": "Retain exact skyline matte and registered near/far ownership. Mixed grass tips need local soft matte and background donor reconstruction; separate seasonal grass/forest from neutral terrain; no BASE/DEPTH DONE until full audit and canonical composites. Await existing intake; no duplicate."
+}

@@ -116,22 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261209T0958Z-beskidy-ridge-ownership",
-    "started_at": "2026-12-09T09:58:21Z",
-    "expires_at": "2026-12-09T10:58:21Z",
-    "task_ids": [
-      "region-beskidy:BASE"
-    ],
-    "source_commit": "38aad6252118feade4a67fe2a56b93f44854b12a"
-  },
+  "active_run": null,
   "updated_on": "2026-12-09",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 51,
+    "REWORK": 52,
     "TODO": 495,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -31538,7 +31529,7 @@
       "id": "region-beskidy:BASE",
       "scene_id": "region-beskidy",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-beskidy:REF"
       ],
@@ -31568,27 +31559,19 @@
         "canonical_direct": "https://upload.wikimedia.org/wikipedia/commons/c/cb/BgPN_chmury.jpg",
         "next_action": "Use original camera rather than the fallback cairn view. Keep the rounded ridgeline and tussock grass, reconstruct only plausible cloud-obscured distant slope in neutral daylight; leave low clouds to shared weather, no cairn or spires. Keep turf, distant forest and terrain ownership distinct."
       },
-      "lease": {
-        "run_id": "wallpapers-20261209T0958Z-beskidy-ridge-ownership",
-        "started_at": "2026-12-09T09:58:21Z",
-        "expires_at": "2026-12-09T10:58:21Z",
-        "task_ids": [
-          "region-beskidy:BASE"
-        ],
-        "source_commit": "38aad6252118feade4a67fe2a56b93f44854b12a"
-      },
+      "lease": null,
       "attempts": 1,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Registered near/far ownership matte from actual archived skyline foreground; reversible split, no fabricated hidden terrain",
+        "active_method": null,
         "progress_evidence_required": true,
-        "next_action": "Preserve exact RGB and reversible skyline matte; register near grass/far forest, including grass tips, separate seasonal ownership and neutralize terrain. Verify canonical shared day/night and layer composites. No freeze or DONE without complete audit. Await existing original intake; no duplicate.",
+        "next_action": "Retain exact skyline matte and registered near/far ownership. Mixed grass tips need local soft matte and background donor reconstruction; separate seasonal grass/forest from neutral terrain; no BASE/DEPTH DONE until full audit and canonical composites. Await existing intake; no duplicate.",
         "best_master": "region-beskidy-20261209T0701Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "progress_evidence": "docs/wallpapers/audit/2026-12-09/beskidy-skyline-matte.json",
+        "progress_evidence": "docs/wallpapers/audit/2026-12-09/beskidy-ridge-ownership.json",
         "active_source": {
           "candidate_id": "region-beskidy-20261209T0701Z-first-master-v1",
           "handoff_id": "region-beskidy-20261209T0701Z-first-master",
@@ -31598,7 +31581,7 @@
           "height": 941,
           "availability": "WAITING_UPLOAD; original in verified ZIP"
         },
-        "latest_technical_fixture": "region-beskidy-20261209T0904Z-skyline-matte"
+        "latest_technical_fixture": "region-beskidy-20261209T0958Z-ridge-ownership"
       }
     },
     {
@@ -47897,6 +47880,28 @@
     "lease_commit": "1fbef486d3f004133119a5cdd9d08b9dbd398acf",
     "task_id": "region-beskidy:BASE",
     "candidate_id": "region-beskidy-20261209T0904Z-skyline-matte",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "lease_released": true,
+    "active_handoffs": 1,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 52,
+      "TODO": 495,
+      "REVIEW": 1
+    }
+  },
+  "last_beskidy_ridge_ownership": {
+    "run_id": "wallpapers-20261209T0958Z-beskidy-ridge-ownership",
+    "report": "docs/wallpapers/audit/2026-12-09/beskidy-ridge-ownership.json",
+    "source_head": "38aad6252118feade4a67fe2a56b93f44854b12a",
+    "lease_commit": "122a26eb2912dadea306ecc4afe77e4dc4364bab",
+    "task_id": "region-beskidy:BASE",
+    "candidate_id": "region-beskidy-20261209T0958Z-ridge-ownership",
     "decision": "ACCEPT_FOR_REPAIR",
     "new_generations": 0,
     "new_handoffs": 0,
