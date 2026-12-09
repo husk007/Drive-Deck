@@ -116,22 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261209T1502Z-karkonosze-matte",
-    "started_at": "2026-12-09T15:02:09Z",
-    "expires_at": "2026-12-09T16:02:09Z",
-    "task_ids": [
-      "region-karkonosze:BASE"
-    ],
-    "source_commit": "8e23f47645cf7ea45391fabe8014b9a13fc1fdd9"
-  },
+  "active_run": null,
   "updated_on": "2026-12-09T13:59:07Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 52,
+    "REWORK": 53,
     "TODO": 494,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -32427,7 +32418,7 @@
       "id": "region-karkonosze:BASE",
       "scene_id": "region-karkonosze",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-karkonosze:REF"
       ],
@@ -32448,7 +32439,7 @@
         "2026-12-09 recovered native RGB master, ACCEPT_FOR_REPAIR; broadcaster local repair and matte pending; docs/wallpapers/audit/2026-12-09/karkonosze-first-master-recovery.json"
       ],
       "queue_order": 480,
-      "updated_at": "2026-12-09T13:59:07Z",
+      "updated_at": "2026-12-09T15:02:09Z",
       "reference_preflight": {
         "run_id": "wallpapers-20261208T0458Z-canonical-reference-recovery",
         "report": "docs/wallpapers/audit/2026-12-08/canonical-regional-reference-recovery.json",
@@ -32460,15 +32451,15 @@
       "attempts": 1,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Native master skyline matte with antenna-aware local chroma unmix and actual runtime night composite",
+        "active_method": null,
         "progress_evidence_required": true,
-        "next_action": "Retain exact native master. First isolate sky with soft matte and despill around granite and antenna. Locally correct broadcaster tower/roof orientation against reference, preserving terrain and scale; review depth/foreground pine coverage and separate terrain_far, terrain_near, architecture and vegetation. Do not invent windows/lights or water; record evidence before waivers. No camera freeze or BASE DONE until full exports, actual shared sky composites, optimizer, audit and native remote SHA-256 readback.",
+        "next_action": "Keep exact original and verified skyline matte; locally correct broadcaster tower/roof using reference, preserving terrain; then separate architecture, rock terrain and seasonal vegetation. No duplicate handoff or BASE DONE.",
         "best_master": "region-karkonosze-20261209T1259Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "progress_evidence": "docs/wallpapers/audit/2026-12-09/karkonosze-first-master-recovery.json",
+        "progress_evidence": "docs/wallpapers/audit/2026-12-09/karkonosze-skyline-matte.json",
         "active_source": {
           "candidate_id": "region-karkonosze-20261209T1259Z-first-master-v1",
           "handoff_id": "region-karkonosze-20261209T1259Z-first-master",
@@ -32477,7 +32468,8 @@
           "width": 1672,
           "height": 941,
           "availability": "WAITING_UPLOAD; original in verified ZIP"
-        }
+        },
+        "latest_technical_fixture": "region-karkonosze-20261209T1502Z-skyline-matte"
       }
     },
     {
@@ -38795,7 +38787,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Kaszuby source-pinned skyline V2; candidate only. docs/wallpapers/audit/2026-12-08/kaszuby-skyline-despill.json",
+  "last_run_note": "Karkonosze skyline alpha repair; no new DONE; see docs/wallpapers/audit/2026-12-09/karkonosze-skyline-matte.json",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -48003,6 +47995,28 @@
     "decision": "ACCEPT_FOR_REPAIR",
     "new_generations": 1,
     "new_handoffs": 1,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "lease_released": true,
+    "active_handoffs": 2,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 53,
+      "TODO": 494,
+      "REVIEW": 1
+    }
+  },
+  "last_karkonosze_skyline_matte": {
+    "run_id": "wallpapers-20261209T1502Z-karkonosze-matte",
+    "report": "docs/wallpapers/audit/2026-12-09/karkonosze-skyline-matte.json",
+    "source_head": "8e23f47645cf7ea45391fabe8014b9a13fc1fdd9",
+    "lease_commit": "2b27421bef766f87d43539f8c4a47b9379505f04",
+    "task_id": "region-karkonosze:BASE",
+    "candidate_id": "region-karkonosze-20261209T1502Z-skyline-matte",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "new_generations": 0,
+    "new_handoffs": 0,
     "new_done": 0,
     "new_full_qa": 0,
     "lease_released": true,

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": "wallpapers-20261209T1502Z-karkonosze-matte",
+  "report": "docs/wallpapers/audit/2026-12-09/karkonosze-skyline-matte.json",
+  "source_head": "8e23f47645cf7ea45391fabe8014b9a13fc1fdd9",
+  "lease_commit": "2b27421bef766f87d43539f8c4a47b9379505f04",
+  "task_id": "region-karkonosze:BASE",
+  "candidate_id": "region-karkonosze-20261209T1502Z-skyline-matte",
+  "decision": "ACCEPT_FOR_REPAIR",
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "lease_released": true,
+  "active_handoffs": 2,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 53,
+    "TODO": 494,
+    "REVIEW": 1
+  },
+  "source_master": "region-karkonosze-20261209T1259Z-first-master-v1",
+  "source_sha256": "eb6ab23dcaf3d3d18983ab53d374d0c080574e117f7cf061e0f036e9b8e13d58",
+  "source_bytes": 3235566,
+  "reference_blob": "10206432a13046352fe6c410f4d5f5e8491ff3fd",
+  "camera_blob": "fced47beae7b27f4a52a865a9ad429613c841756",
+  "reference_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Sniezne_Kotly_Karkonosze_1.jpg",
+  "reference_review": "Actual canonical photo inspected again: one cirque, left buttress, broadcaster tower left of roof, dense dwarf pines and right sapling. Current wider illustration recognizable; tower and roof still need geometry correction.",
+  "method": "Nearest high-confidence foreground chroma model, 12px normal domain and up to 30px in antenna ROI, connected foreground filter, soft alpha/unmix/despill; no resampling.",
+  "metrics": {
+    "size": [
+      1672,
+      941
+    ],
+    "fully_transparent": 460338,
+    "partial_alpha": 3805,
+    "opaque": 1109209,
+    "interior_unchanged_pixels": 904552,
+    "visible_q_gt_40_before_hard_key": 361,
+    "visible_q_gt_40_after": 0,
+    "mast_roi_visible_before_hard_key": 73,
+    "mast_roi_visible_after": 509
+  },
+  "archive": {
+    "name": "QA-20261209-Karkonosze-skyline-matte.zip",
+    "bytes": 10530960,
+    "sha256": "07784424979a4518e8cfb6bfe19e10fd3c835e61df8426de0356d2995c19bb4f",
+    "repeat_verified": 8,
+    "manifest_files_verified": 9,
+    "importable": false,
+    "matte_sha256": "af5a9827e60d7f93d7065de305d3de6643abe547f3782b19df5a20e232c1da53",
+    "alpha_sha256": "7810f1837c165aee63405fec31cbfe727f7c766bbc387290cc3ce35485930bc3"
+  },
+  "qa": {
+    "actual_master_viewed": true,
+    "reference_viewed": true,
+    "edge_comparison_viewed": true,
+    "night_runtime_composite_viewed": true,
+    "night_sha256": "dece8d4680e5213df1bca9171dde25b9e5762dd2f0111bd93acca8840807aa46",
+    "canonical_shared_composites": false,
+    "full_production_audit": false,
+    "remote_binary_readback": false,
+    "new_intake_pr": false,
+    "old_receipts_rehashed": false,
+    "local_pending_master_zip_hash_checks": 2
+  },
+  "limitations": [
+    "One repair pilot, no independent generation. No geometry repair or neutral terrain/vegetation separation.",
+    "Antenna edge retained but soft with residual green fringe; coverage count not geometry verification.",
+    "Archival runtime night texture, not newly checked against current runtime index; diagnostic alpha test, not night illumination.",
+    "Native DNS unavailable; full asset audit, optimizer and remote binary readback not performed. No phone import confirmation."
+  ],
+  "next_action": "Keep exact original and verified skyline matte; locally correct broadcaster tower/roof using reference, preserving terrain; then separate architecture, rock terrain and seasonal vegetation. No duplicate handoff or BASE DONE."
+}
