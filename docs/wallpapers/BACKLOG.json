@@ -116,13 +116,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261209T0904Z-beskidy-matte",
+    "started_at": "2026-12-09T09:04:25Z",
+    "lease_expires_at": "2026-12-09T09:55:00Z",
+    "source_head": "cae272eca29cc21bd01bb1282f55cad5c37790a3",
+    "task_ids": [
+      "region-beskidy:BASE"
+    ],
+    "mode": "reversible matte pilot from exact local original; no duplicate handoff",
+    "previous_statuses": {
+      "region-beskidy:BASE": "REWORK"
+    }
+  },
   "updated_on": "2026-12-09",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 52,
+    "REWORK": 51,
     "TODO": 495,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -31529,7 +31542,7 @@
       "id": "region-beskidy:BASE",
       "scene_id": "region-beskidy",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-beskidy:REF"
       ],
@@ -31550,7 +31563,7 @@
         "2026-12-09 first native RGB master recovered after generation; ACCEPT_FOR_REPAIR, original handoff pending, no BASE acceptance. docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json"
       ],
       "queue_order": 456,
-      "updated_at": "2026-12-09T07:58:27Z",
+      "updated_at": "2026-12-09T09:04:25Z",
       "reference_preflight": {
         "run_id": "wallpapers-20261208T0458Z-canonical-reference-recovery",
         "report": "docs/wallpapers/audit/2026-12-08/canonical-regional-reference-recovery.json",
@@ -31559,14 +31572,19 @@
         "canonical_direct": "https://upload.wikimedia.org/wikipedia/commons/c/cb/BgPN_chmury.jpg",
         "next_action": "Use original camera rather than the fallback cairn view. Keep the rounded ridgeline and tussock grass, reconstruct only plausible cloud-obscured distant slope in neutral daylight; leave low clouds to shared weather, no cairn or spires. Keep turf, distant forest and terrain ownership distinct."
       },
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261209T0904Z-beskidy-matte",
+        "started_at": "2026-12-09T09:04:25Z",
+        "expires_at": "2026-12-09T09:55:00Z",
+        "source_head": "cae272eca29cc21bd01bb1282f55cad5c37790a3"
+      },
       "attempts": 1,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": null,
+        "active_method": "local chroma separation with per-column skyline and soft edge despill",
         "progress_evidence_required": true,
         "next_action": "Retain exact native master. First segment magenta sky with a soft matte and localized despill; inspect ridge edges on actual shared day/night sky. Then register the near grassy ridge and far wooded slopes, preserve plausible occlusion, adjust grass tufts/seasonal ownership and distant ridge shapes only if needed; cloud-hidden terrain is approximate. No invented architecture, water, lamps or individual foreground trees. No camera freeze or BASE DONE until full layer exports, actual composites, optimizer, audit and native remote SHA-256 readback.",
         "best_master": "region-beskidy-20261209T0701Z-first-master-v1",
