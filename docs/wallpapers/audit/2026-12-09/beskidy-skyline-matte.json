@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "run_id": "wallpapers-20261209T0904Z-beskidy-matte",
+  "report": "docs/wallpapers/audit/2026-12-09/beskidy-skyline-matte.json",
+  "source_head": "cae272eca29cc21bd01bb1282f55cad5c37790a3",
+  "lease_commit": "1fbef486d3f004133119a5cdd9d08b9dbd398acf",
+  "task_id": "region-beskidy:BASE",
+  "candidate_id": "region-beskidy-20261209T0904Z-skyline-matte",
+  "decision": "ACCEPT_FOR_REPAIR",
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "lease_released": true,
+  "active_handoffs": 1,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 52,
+    "TODO": 495,
+    "REVIEW": 1
+  },
+  "source_master": "region-beskidy-20261209T0701Z-first-master-v1",
+  "source_sha256": "14fcff1dde244174d099e4dc6700a932cb938208067ddfaefd279e28570feb01",
+  "source_bytes": 2302545,
+  "reference_blob": "2ccf07e600e135b1ef4a8105ff608c0ef55ec782",
+  "camera_blob": "1e23d9463bbe4644c6386d837a1ed4ec91d85ddd",
+  "method": "Per-column sky/foreground chroma estimates; 15px local band, straight-alpha unmix, local residual despill. No resampling, no interior RGB changes.",
+  "metrics": {
+    "size": [
+      1672,
+      941
+    ],
+    "skyline_y_min_max": [
+      416,
+      495
+    ],
+    "fully_transparent": 778719,
+    "partial_alpha": 5159,
+    "opaque": 789474,
+    "interior_unchanged_pixels": 778682,
+    "interior_total": 778682,
+    "visible_q_gt_40_before_hard_key": 273,
+    "visible_q_gt_40_after": 0,
+    "top_all_transparent": true,
+    "bottom_all_opaque": true
+  },
+  "local_archive": {
+    "name": "QA-20261209-Beskidy-skyline-matte.zip",
+    "bytes": 6425209,
+    "sha256": "cb9e69a3afe3ea45f88972ea30914f659644a9f06c2879ee77b4bfab6fe742c7",
+    "importable": false,
+    "manifest_files_verified": 9,
+    "repeat_verified": 8,
+    "crc": "PASS",
+    "matte": {
+      "name": "foreground_matte.png",
+      "bytes": 1752687,
+      "sha256": "d2cc6bc858532ea465a622a20427121e1ac217f096c0a7322a740c74936e6906"
+    },
+    "alpha": {
+      "name": "skyline_alpha.png",
+      "bytes": 8749,
+      "sha256": "39246eb509f7f385e895aab00403ff7e9149918a96505a5ed3bfbfb6f8385c5f"
+    },
+    "replay_sha256": "4cf0a43bbbc2ac05f11881c714b56662d17b3b070de013a174505460f83914d4",
+    "comparison_sha256": "e2d7a4928a1269d29bb62d455baa2bf9e2207d0e570426c7dd8e7dd63e9b50ed"
+  },
+  "qa": {
+    "exact_source_zip_match": true,
+    "actual_master_viewed": true,
+    "edge_comparison_viewed": true,
+    "night_runtime_composite_viewed": true,
+    "night_sha256": "dece8d4680e5213df1bca9171dde25b9e5762dd2f0111bd93acca8840807aa46",
+    "night_matches_current_runtime_index": true,
+    "light_dark_backgrounds": "synthetic diagnostics only",
+    "canonical_shared_composites": false,
+    "day_transfer": "Base64 decode failed; discarded, not used",
+    "full_production_audit": false,
+    "new_pr": false,
+    "latest_pr": 34,
+    "old_receipts_rehashed": false,
+    "remote_binary_readback": false
+  },
+  "limitations": [
+    "Only one repair pilot, no independent generation. Reference and camera blobs match earlier inspected reference; new source photo not reopened in this run.",
+    "Night test checks alpha edge, not nighttime illumination. No production day sky due failed byte transfer. Small soft edges are approximate, not a geometric registration.",
+    "No separation of seasonal vegetation from near/far terrain; no final BASE output or waiver.",
+    "No new PR; phone import still unconfirmed. Direct DNS failed. Diagnostic binaries remain local, no new intake package."
+  ],
+  "next_action": "Preserve original and matte; separate grass/forest ownership, verify canonical skies and actual layer compositions; await existing intake."
+}

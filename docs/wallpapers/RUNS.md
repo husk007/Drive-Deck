@@ -1805,3 +1805,8 @@ Uzupełniono jedyny brakujący `upload_evidence` w stanie REVIEWED, dla PR #23 (
 ## 2026-12-09 — Beskidy: odzyskany pierwszy master, przekazanie do Termux
 
 Odzyskano rzeczywisty oryginał 1672×941 RGB, porównano z fotografią BgPN_chmury.jpg (960×720). ACCEPT_FOR_REPAIR: zachowany układ trawiastego grzbietu i zalesionych wzniesień, wymagane maski nieba, rozdzielenie roślinności i terenu; rekonstruowany stok pod chmurami przybliżony. ZIP `DriveDeck-20261209T0858-beskidy-first-master.zip` (2127029 B) zweryfikowany bajtowo, WAITING_UPLOAD 1/4, lease zwolniony. 62 DONE / 52 REWORK / 1 REVIEW / 495 TODO, 0 nowych DONE. Raport: `docs/wallpapers/audit/2026-12-09/beskidy-first-master-recovery.json`. Brak produkcyjnego BASE, nie zmieniono runtime ani agenta.
+
+
+## 2026-12-09 — Beskidy: odwracalna maska horyzontu
+
+Z rzeczywistego RGB 1672×941 (SHA-256 zgodny z oryginalnym ZIP) wydzielono alfę: 778719 przezroczystych, 5159 częściowo przezroczystych, 789474 nieprzezroczystych pikseli; 778682 piksele wnętrza zachowane bez zmiany. Widoczny silny spill q>40 względem prostego klucza 273 → 0. Obejrzano porównanie krawędzi i kompozyt na prawdziwym runtime NIGHT; jasne/ciemne tła diagnostyczne, nie produkcyjne DAY. 8/8 powtórzeń, 9/9 plików archiwum. REWORK/QUEUED, ACCEPT_FOR_REPAIR, 62/610 DONE, WAITING_UPLOAD 1/4 bez duplikatu. Brak podziału terenu/roślinności, pełnego QA, nowej generacji lub potwierdzenia importu. Raport: `docs/wallpapers/audit/2026-12-09/beskidy-skyline-matte.json`. Diagnostyczny ZIP nie jest paczką importera.
