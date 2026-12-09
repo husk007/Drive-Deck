@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "decision": "TWO_EXACT_INTAKES_REVIEWED_AND_PRESERVED_ON_MAIN",
+  "input_head": "2dfc4f95cb0880222e3b103ff9749f00ad4005f6",
+  "candidate_commit": "dff062e6dc9d15bbe0dbd82d0ea5075762295bf6",
+  "pr_numbers": [
+    35,
+    36
+  ],
+  "verified_masters": 2,
+  "verified_master_bytes": 5538111,
+  "verified_receipt_payloads": 6,
+  "verified_main_files": 8,
+  "verified_ref_camera_pairs": 2,
+  "active_handoffs_before": 3,
+  "active_handoffs_after": 1,
+  "scenes": [
+    {
+      "scene": "region-beskidy",
+      "pr": 35,
+      "head": "eef64d7971c3fae7766c1e19da4e37a810c11479",
+      "receipt_commit": "b9c674decef26fd3f710a6ce852431f180fbba99",
+      "master_sha256": "14fcff1dde244174d099e4dc6700a932cb938208067ddfaefd279e28570feb01",
+      "bytes": 2302545,
+      "master_blob": "67dce3df001622b4d5456ef45ad4439ab035a483",
+      "visual": "Actual JPEG: rounded wooded ridges, grassy foreground rising right, raw magenta sky. Same exact original as prior reference-reviewed master.",
+      "decision": "ACCEPT_FOR_REPAIR"
+    },
+    {
+      "scene": "region-karkonosze",
+      "pr": 36,
+      "head": "4242676c43a52978ea904f9bfcd9f0879d0dfefc",
+      "receipt_commit": "460e0a70a97e861bfb6de306a8f493809ca72e34",
+      "master_sha256": "eb6ab23dcaf3d3d18983ab53d374d0c080574e117f7cf061e0f036e9b8e13d58",
+      "bytes": 3235566,
+      "master_blob": "800e27db078fa80c577ae6fe66ba37c10e4f9565",
+      "visual": "Actual JPEG: cirque, scree, dwarf pines and broadcaster with original uncorrected tower; raw magenta sky. Retain newer local V2 repair evidence.",
+      "decision": "ACCEPT_FOR_REPAIR"
+    }
+  ],
+  "method": "Full independent JS SHA-256 decoded PR payloads, abc test passed; receipt commit blob identities; all eight pinned main files exact normalized Base64 equality; pinned REF/camera SHA-256 and blob IDs match. Both PR review JPEGs inspected.",
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 54,
+    "TODO": 493,
+    "REVIEW": 1
+  },
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_pixel_repairs": 0,
+  "production_ready": false,
+  "limitations": [
+    "No fresh reference photo inspection; inherited prior exact-original reference assessments.",
+    "No new pixel repair, full production audit or fresh runtime verification.",
+    "Draft PRs left open; copied only verified candidate blobs, not stale branch trees. No runtime, agent, workflows, secrets or automation changes."
+  ]
+}
