@@ -4486,7 +4486,7 @@
       "handoff_id": "region-karkonosze-20261209T1259Z-first-master",
       "task_id": "region-karkonosze:BASE",
       "scene_id": "region-karkonosze",
-      "state": "RESERVED",
+      "state": "WAITING_UPLOAD",
       "previous_status": "TODO",
       "run_id": "wallpapers-20261209T1259Z-karkonosze-first-master",
       "source_commit": "1e15c3b2a2eab1a8a6f4f37996d42335ec77c75e",
@@ -4499,13 +4499,33 @@
       "reference_preview": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Sniezne_Kotly_Karkonosze_1.jpg",
       "reference_observed": "Actual full 4:3 image viewed on 2026-12-09; one bowl, broadcaster on upper right, scree, dwarf pines and right sapling. No photographed pixels reused.",
       "prompt": "Generate exactly ONE original 16:9 painterly-realistic neutral RGB DriveDeck master for region-karkonosze:BASE, the Śnieżne Kotły glacial cirque in Karkonosze, from the documented lower slope viewpoint in Semper_lupus's Sniezne_Kotly_Karkonosze_1.jpg. Reference observed again 2026-12-09: a single dramatic broad U-shaped granite amphitheatre, high cliff walls across upper half, jagged left buttress, vertical striated slate-gray central walls, right wall sloping up, one very small dark-roofed former mountain shelter/broadcaster with rectangular stone tower on the upper right ridge at roughly 80% of width. Pale scree fans descend toward green rocky turf at the base. Dense dwarf mountain pine fills lower foreground, scattered short saplings (one taller slender deciduous sapling on the right), boulders and sparse ferns. Keep recognizable bowl geometry and tiny broadcaster; widen composition naturally to 16:9 without stretching, ample upper sky clearance and preserve depth. Neutral diffuse daylight, muted natural tones, detailed painterly-realistic granite and vegetation matching the landscape catalogue. No second cirque, no Śnieżka peak, no additional buildings, lakes, snow, paths, people, letters, sun, moon, clouds, fog, precipitation, dramatic directional shadows or illuminated windows. All sky above ridge and building should be perfectly flat solid magenta #ff00ff for later segmentation, opaque RGB, never a checkerboard. Foreground terrain/vegetation and building will be separated later; original illustration, not copying photographic pixels. 1672x941 if possible, otherwise native wide aspect. No borders, UI or panels. Raw artistic candidate only; not production BASE.",
-      "visual_accepted": false,
+      "visual_accepted": true,
       "production_ready": false,
-      "sha256": null,
-      "bytes": null,
-      "width": null,
-      "height": null,
-      "note": "Reserved only. Pilot for independent TODO because Beskidy requires actual registered neutral ground art donor; no new Hiellego donor available. Prior four returned city masters are already REWORK, not undelivered TODO. No visual acceptance or file reference yet. Verify result, recover lease, record CANCELLED if absent, or review exact source and handoff."
+      "sha256": "eb6ab23dcaf3d3d18983ab53d374d0c080574e117f7cf061e0f036e9b8e13d58",
+      "bytes": 3235566,
+      "width": 1672,
+      "height": 941,
+      "note": "quality_gate: ACCEPT_FOR_REPAIR. Actual native RGB PNG reopened and viewed; compared to canonical Semper_lupus 960x720 photo preview from Wikimedia. Recognizable single granite cirque with left buttress, vertical walls, scree, dwarf pines and right sapling, broadcaster at upper right. No invented second cirque, lake or extra building. Wider field of view and lower foreground pine coverage than reference, smoother central skyline; tower is on right of building instead of left and antenna/roof shape require local geometry correction. No fatal defect: preserve terrain, correct station silhouette using reference. Magenta sky is intentional raw segmentation input. repair_plan: Retain exact native master. First isolate sky with soft matte and despill around granite and antenna. Locally correct broadcaster tower/roof orientation against reference, preserving terrain and scale; review depth/foreground pine coverage and separate terrain_far, terrain_near, architecture and vegetation. Do not invent windows/lights or water; record evidence before waivers. No camera freeze or BASE DONE until full exports, actual shared sky composites, optimizer, audit and native remote SHA-256 readback.",
+      "source_file_name": "mountain_cirque_beneath_a_magenta_sky.png",
+      "conversation_file_id": "file_000000000f2c8212b69ce6b5ff5d349f",
+      "actual_file_reference": "file_000000000f2c8212b69ce6b5ff5d349f",
+      "generation_id": "e8d36d7e-d7fa-4719-adf7-2afed569a398",
+      "mode": "RGB",
+      "download_name": "DriveDeck-region-karkonosze-20261209T1259Z-first-master.png",
+      "batch": "DriveDeck-20261209T1359-karkonosze-first-master.zip",
+      "download_artifact_name": "DriveDeck-20261209T1359-karkonosze-first-master.zip",
+      "batch_bytes": 3092987,
+      "batch_sha256": "a14c35efeabe82dc14dc4f50ea0952ba8bb86d7b48bf86f11b741e0ce3f9ecfa",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "origin": "ImageGen e8d36d7e-d7fa-4719-adf7-2afed569a398; exact mounted original PNG decoded with Pillow and hashed with hashlib; ZIP CRC, manifest and original byte equality verified; no conversion.",
+      "repair_plan": "Retain exact native master. First isolate sky with soft matte and despill around granite and antenna. Locally correct broadcaster tower/roof orientation against reference, preserving terrain and scale; review depth/foreground pine coverage and separate terrain_far, terrain_near, architecture and vegetation. Do not invent windows/lights or water; record evidence before waivers. No camera freeze or BASE DONE until full exports, actual shared sky composites, optimizer, audit and native remote SHA-256 readback.",
+      "visual_decision": "Actual native RGB PNG reopened and viewed; compared to canonical Semper_lupus 960x720 photo preview from Wikimedia. Recognizable single granite cirque with left buttress, vertical walls, scree, dwarf pines and right sapling, broadcaster at upper right. No invented second cirque, lake or extra building. Wider field of view and lower foreground pine coverage than reference, smoother central skyline; tower is on right of building instead of left and antenna/roof shape require local geometry correction. No fatal defect: preserve terrain, correct station silhouette using reference. Magenta sky is intentional raw segmentation input.",
+      "report": "docs/wallpapers/audit/2026-12-09/karkonosze-first-master-recovery.json",
+      "reviewed_on": "2026-12-09",
+      "lease_released": true,
+      "candidate_ids": [
+        "region-karkonosze-20261209T1259Z-first-master-v1"
+      ]
     }
   ],
   "generated_file_drive_egress": {
@@ -10696,7 +10716,7 @@
     ],
     "next_action": "Keep existing field-batch v1 repaired architecture as best master; retain exact frontal donor and V2 as optional art reconstruction input. No repeat alpha/chroma passes on either source absent a newly visible defect. Use documented park viewpoint, reconstruct correctly registered fountain/basin, skyline and paths; restore complete spire and safe margin by bounded art or common transform with valid geometry. Run actual shared-sky and full role compositing only after re-registration, then full audit/readback."
   },
-  "updated_on": "2026-12-09T12:59:07Z",
+  "updated_on": "2026-12-09T13:59:07Z",
   "last_agent_upload_evidence_reconciliation": {
     "report": "docs/wallpapers/audit/2026-12-08/agent-upload-evidence-reconciliation-pr28-30.json",
     "source_commit": "016241fbe7361eea0f8889ed2bd7a70e3d6fb52f",
@@ -11111,6 +11131,28 @@
       "DONE": 62,
       "REWORK": 52,
       "TODO": 495,
+      "REVIEW": 1
+    }
+  },
+  "last_karkonosze_first_master": {
+    "run_id": "wallpapers-20261209T1259Z-karkonosze-first-master",
+    "report": "docs/wallpapers/audit/2026-12-09/karkonosze-first-master-recovery.json",
+    "source_head": "62e732e7c4f0b79b7268a28aebe2cfb4cd95eedf",
+    "task_id": "region-karkonosze:BASE",
+    "handoff_id": "region-karkonosze-20261209T1259Z-first-master",
+    "candidate_id": "region-karkonosze-20261209T1259Z-first-master-v1",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "new_generations": 1,
+    "new_handoffs": 1,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "lease_released": true,
+    "active_handoffs": 2,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 53,
+      "TODO": 494,
       "REVIEW": 1
     }
   }
