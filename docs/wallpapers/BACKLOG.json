@@ -117,12 +117,13 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-12-08",
+  "updated_on": "2026-12-09",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 51,
+    "REWORK": 50,
     "TODO": 496,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -13779,7 +13780,7 @@
       "id": "warszawa-pkin:BASE",
       "scene_id": "warszawa-pkin",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "warszawa-pkin:REF"
       ],
@@ -13947,14 +13948,19 @@
         "2026-12-08: PKiN alternate architecture donor isolated from unrelated paving and registered to unfrozen 1672x941 park-axis canvas; 97,998 visible source pixels excluded, original domain exact, 6/6 local replay; park donor missing. No production promotion. Local QA archive, no handoff."
       ],
       "attempts": 5,
-      "updated_at": "2026-12-08T22:03:00Z",
+      "updated_at": "2026-12-09T00:07:10Z",
       "queue_order": 48,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261209T0007Z-pkin-night-viewport",
+        "acquired_at": "2026-12-09T00:07:10Z",
+        "expires_at": "2026-12-09T00:50:00Z",
+        "previous_status": "REWORK"
+      },
       "failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "PKIN_SELECTED_FOUNTAIN_BASIN_MISSING",
@@ -14153,7 +14159,8 @@
           "patch_path": "assets/wallpapers/fixtures/pkin-frontal-spire-tip-20261208/patch.json",
           "patch_sha256": "642807e35d9757f44a1a3195b44db4007317bd66c74bea0f27160871c01316ef",
           "production_ready": false
-        }
+        },
+        "active_method": "New exact runtime night WebP recovered and verified against index. Bounded viewport test of registered architecture: compare coverBottom and protected contain at 1920x720; no new art, no runtime code change."
       }
     },
     {
