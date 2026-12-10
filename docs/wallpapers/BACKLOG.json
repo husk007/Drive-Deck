@@ -116,13 +116,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261210T0902Z-zulawy-first-master",
+    "task_ids": [
+      "region-zulawy:BASE"
+    ],
+    "started_at": "2026-12-10T09:02:15Z",
+    "heartbeat_at": "2026-12-10T09:02:15Z",
+    "expires_at": "2026-12-10T09:57:15Z",
+    "source_commit": "745d28128ea23beca13630df1f7aa52fbc9aa492",
+    "mode": "manual_download_local_agent"
+  },
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
     "REWORK": 55,
-    "TODO": 492,
-    "REVIEW": 1
+    "TODO": 491,
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38069,7 +38080,7 @@
       "id": "region-zulawy:BASE",
       "scene_id": "region-zulawy",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-zulawy:REF"
       ],
@@ -38084,9 +38095,20 @@
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
-        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody."
+        "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
+        "2026-12-10: Actual pinned 2022 Pomorskie.eu aerial photograph reobserved, distinct brick passage and shingled octagonal body, broken timber remnants only, old farm buildings to left, flat agricultural fields and tree groups, no water/lights. Independent master, no copied pixels. No artistic acceptance yet."
       ],
-      "queue_order": 576
+      "queue_order": 576,
+      "updated_at": "2026-12-10T09:02:15Z",
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "NEW_BASE",
+        "previous_status": "TODO",
+        "active_method": "Independent first native RGB master from newly reobserved pinned primary photo",
+        "progress_evidence_required": true,
+        "next_action": "Generate one original, inspect actual result and compare to the selected source; no handoff unless original is accessible and visual QA passes. If generation terminates turn, recover same reservation from actual result, never duplicate."
+      }
     },
     {
       "id": "region-zulawy:DEPTH",
