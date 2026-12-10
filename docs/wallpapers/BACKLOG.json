@@ -116,22 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T0556Z-drawsko-contact",
-    "started_at": "2026-12-10T05:57:22.800Z",
-    "expires_at": "2026-12-10T06:57:22.800Z",
-    "task_ids": [
-      "region-pojezierze-pomorskie:BASE"
-    ],
-    "source_commit": "f54883bd4992daf5d54c4aa1c6514b503f754d26"
-  },
+  "active_run": null,
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 54,
+    "REWORK": 55,
     "TODO": 492,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -37520,7 +37511,7 @@
       "id": "region-pojezierze-pomorskie:BASE",
       "scene_id": "region-pojezierze-pomorskie",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-pojezierze-pomorskie:REF"
       ],
@@ -37539,26 +37530,19 @@
         "2026-12-08 visual reference preflight: Do not generate from description alone; recover exact panorama or a coherent documented alternative. Evidence: docs/wallpapers/audit/2026-12-08/regional-visual-reference-recovery.json",
         "2026-12-10: independent first master visually accepted for repair; exact native PNG and transfer ZIP verified. docs/wallpapers/audit/2026-12-10/drawsko-first-master.json",
         "2026-12-10: V2 reversible soft skyline matte chosen on actual day/dark composites. Original retained; no production BASE. docs/wallpapers/audit/2026-12-10/drawsko-skyline-matte.json",
-        "2026-12-10: Native visible-water ownership V2, reversible diagnostic; not BASE DONE. docs/wallpapers/audit/2026-12-10/drawsko-water-ownership.json"
+        "2026-12-10: Native visible-water ownership V2, reversible diagnostic; not BASE DONE. docs/wallpapers/audit/2026-12-10/drawsko-water-ownership.json",
+        "2026-12-10: Partial visible shore/crown contact ownership, V2 reed 9158 px, crown contact 20729 px, 943 unapproved gap candidates, 5242 uncertain px. Preserved original/skyline/water core; exact RGBA reconstruction and no changes outside ownership. docs/wallpapers/audit/2026-12-10/drawsko-shore-crown-contact.json"
       ],
       "queue_order": 564,
-      "updated_at": "2026-12-10T04:05:00Z",
-      "lease": {
-        "run_id": "wallpapers-20261210T0556Z-drawsko-contact",
-        "started_at": "2026-12-10T05:57:22.800Z",
-        "expires_at": "2026-12-10T06:57:22.800Z",
-        "task_ids": [
-          "region-pojezierze-pomorskie:BASE"
-        ],
-        "source_commit": "f54883bd4992daf5d54c4aa1c6514b503f754d26"
-      },
+      "updated_at": "2026-12-10T05:59:58.004Z",
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Local bounded shore-reed material and near-crown contact separation on verified original and prior skyline/water masks; inspect native edge crops and selective composite.",
-        "next_action": "Retain original, V2 skyline and V2 visible-water mask. Separate mixed reed/shore transition and foreground crown occlusion, reconstruct hidden water only with documented source-specific method; no depth inference or camera freeze.",
+        "active_method": null,
+        "next_action": "Keep exact master and skyline/water/contact evidence. Do not repeat broad threshold edge passes. Next reconstruct occluded water using registered source-specific lake texture donor from same scene or targeted art input; separate full foreground crowns, verify occlusion and actual composites. If unavailable, advance independent executable BASE instead; no camera freeze.",
         "progress_evidence_required": true,
         "active_source": {
           "candidate_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
@@ -37584,7 +37568,7 @@
         "best_version": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
         "accepted_for_repair": true,
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "progress_evidence": "docs/wallpapers/audit/2026-12-10/drawsko-water-ownership.json",
+        "progress_evidence": "docs/wallpapers/audit/2026-12-10/drawsko-shore-crown-contact.json",
         "latest_technical_fixture": {
           "schema_version": 1,
           "run_id": "wallpapers-20261210T0457Z-drawsko-water",
@@ -37644,9 +37628,87 @@
           },
           "production_ready": false,
           "next_action": "Retain original, V2 skyline and V2 visible-water mask. Separate mixed reed/shore transition and foreground crown occlusion, reconstruct hidden water only with documented source-specific method; no depth inference or camera freeze."
+        },
+        "latest_contact_fixture": {
+          "schema_version": 1,
+          "run_id": "wallpapers-20261210T0556Z-drawsko-contact",
+          "task_id": "region-pojezierze-pomorskie:BASE",
+          "source_head": "f54883bd4992daf5d54c4aa1c6514b503f754d26",
+          "lease_commit": "ae0315bd37bd995777cdabae325c2cce4071bc39",
+          "decision": "PARTIAL_VISIBLE_SHORE_AND_CROWN_CONTACT_OWNERSHIP",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "source_sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+          "source_bytes": 2965759,
+          "reference": {
+            "url": "https://rowery.wzp.pl/media/photos/941/original.jpg",
+            "reference_blob": "cb016331c77fac7721877a4bd81e92896995f50a",
+            "camera_blob": "e19de1bc2d877138a881f8b269562ef3b417523a",
+            "visual": "Actual reference photo reopened; two wooded headlands, open lake, reed fringes, foreground tree crowns, dry sloping grass. Master broadly preserves topology but lower grass area and shoreline curves differ; tolerable alternate before freeze. No copied reference pixels."
+          },
+          "method": "Bounded hand-traced shore bands, near-water distance restricted V1/V2 reed masks, local color match for uncertain near-crown water gaps, separate near-crown edge and uncertainty masks. Native exact prior matte/core checked by SHA-256; actual four edge crops and full color probe viewed. V2 retained as conservative partial reed ownership; mixed edge and crown interior not solved. Candidate gaps not production accepted.",
+          "metrics": {
+            "reed_v1_pixels": 12411,
+            "reed_v2_pixels": 9158,
+            "reed_v1_excluded_v2": 3253,
+            "crown_contact_pixels": 20729,
+            "water_gap_candidate_pixels": 943,
+            "uncertain_pixels": 5242,
+            "water_core_preserved_pixels": 230472,
+            "outside_owned_changed": 0,
+            "skyline_overlap": 0,
+            "reconstruction_differences": 0,
+            "mask_export_repeat_pass": 7,
+            "archive_readback_entries": 11
+          },
+          "archive": {
+            "name": "QA-20261210-Drawsko-contact.zip",
+            "bytes": 6802277,
+            "sha256": "ff825c539d0c83532ba117caafc2c6ee3ba40617e14fcf14b5cde090c617698b",
+            "entries": 11,
+            "visual_review": "contact-review.png",
+            "detail": "contact-edge-review.png",
+            "reproduction_script": "pilot_drawsko_contact.py",
+            "script_sha256": "782a02acf118e2d4bde8d417a0216bda81101992526efe2a3129adf70a8498d0",
+            "mask_sha256": {
+              "contact-uncertain.png": "72108192b921f6cc01ed124e4bed66e9f2e89a49cf37dd22193dcd84ff7c9c9c",
+              "crown-contact.png": "789581909a144080607971377ddd1c5db09f6bfe336e5921bdfff5bb115cdda1",
+              "shore-reed-v2.png": "c0a1e5e98fabdd9c75093c0e35cae6fe0fdbdb6b4809a6955f34dc10b6447a78",
+              "water-gap-candidates.png": "12a234a9f588654d364cec08077fd38cec1a68cdaaae3fe292501a85a08b0a17"
+            },
+            "production_handoff": false
+          },
+          "runtime_review": {
+            "packer": "scripts/build_runtime_wallpapers.py",
+            "packer_blob": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+            "canvas": [
+              1672,
+              941
+            ],
+            "schema": 1,
+            "repository_blob": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+            "car_renderer_blob": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+            "note": "Read actual code, SHA-256 checks and draw pipeline; no runtime changes or tests."
+          },
+          "limitations": [
+            "Only contact/ownership diagnostics, not alpha, depth or full reed/crown layers; 943 gap candidates not accepted as production water, shoreline mixed pixels and hidden water remain.",
+            "Hiellego HOLD without new registered donor. No new master generation or second scene. No new PR after #36 at initial check, prior receipts not rehashed this run.",
+            "No binary publication or production audit. Local archive readback only."
+          ],
+          "new_done": 0,
+          "new_full_qa": 0,
+          "new_generations": 0,
+          "active_handoffs": 2,
+          "status_counts": {
+            "DONE": 62,
+            "REWORK": 55,
+            "TODO": 492,
+            "REVIEW": 1
+          },
+          "production_ready": false,
+          "next_action": "Keep exact master and skyline/water/contact evidence. Do not repeat broad threshold edge passes. Next reconstruct occluded water using registered source-specific lake texture donor from same scene or targeted art input; separate full foreground crowns, verify occlusion and actual composites. If unavailable, advance independent executable BASE instead; no camera freeze."
         }
       },
-      "resume_condition": "Retain original, V2 skyline and V2 visible-water mask. Separate mixed reed/shore transition and foreground crown occlusion, reconstruct hidden water only with documented source-specific method; no depth inference or camera freeze."
+      "resume_condition": "Keep exact master and skyline/water/contact evidence. Do not repeat broad threshold edge passes. Next reconstruct occluded water using registered source-specific lake texture donor from same scene or targeted art input; separate full foreground crowns, verify occlusion and actual composites. If unavailable, advance independent executable BASE instead; no camera freeze."
     },
     {
       "id": "region-pojezierze-pomorskie:DEPTH",
@@ -48846,5 +48908,83 @@
     },
     "production_ready": false,
     "next_action": "Retain original, V2 skyline and V2 visible-water mask. Separate mixed reed/shore transition and foreground crown occlusion, reconstruct hidden water only with documented source-specific method; no depth inference or camera freeze."
+  },
+  "last_drawsko_shore_crown_contact": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261210T0556Z-drawsko-contact",
+    "task_id": "region-pojezierze-pomorskie:BASE",
+    "source_head": "f54883bd4992daf5d54c4aa1c6514b503f754d26",
+    "lease_commit": "ae0315bd37bd995777cdabae325c2cce4071bc39",
+    "decision": "PARTIAL_VISIBLE_SHORE_AND_CROWN_CONTACT_OWNERSHIP",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+    "source_bytes": 2965759,
+    "reference": {
+      "url": "https://rowery.wzp.pl/media/photos/941/original.jpg",
+      "reference_blob": "cb016331c77fac7721877a4bd81e92896995f50a",
+      "camera_blob": "e19de1bc2d877138a881f8b269562ef3b417523a",
+      "visual": "Actual reference photo reopened; two wooded headlands, open lake, reed fringes, foreground tree crowns, dry sloping grass. Master broadly preserves topology but lower grass area and shoreline curves differ; tolerable alternate before freeze. No copied reference pixels."
+    },
+    "method": "Bounded hand-traced shore bands, near-water distance restricted V1/V2 reed masks, local color match for uncertain near-crown water gaps, separate near-crown edge and uncertainty masks. Native exact prior matte/core checked by SHA-256; actual four edge crops and full color probe viewed. V2 retained as conservative partial reed ownership; mixed edge and crown interior not solved. Candidate gaps not production accepted.",
+    "metrics": {
+      "reed_v1_pixels": 12411,
+      "reed_v2_pixels": 9158,
+      "reed_v1_excluded_v2": 3253,
+      "crown_contact_pixels": 20729,
+      "water_gap_candidate_pixels": 943,
+      "uncertain_pixels": 5242,
+      "water_core_preserved_pixels": 230472,
+      "outside_owned_changed": 0,
+      "skyline_overlap": 0,
+      "reconstruction_differences": 0,
+      "mask_export_repeat_pass": 7,
+      "archive_readback_entries": 11
+    },
+    "archive": {
+      "name": "QA-20261210-Drawsko-contact.zip",
+      "bytes": 6802277,
+      "sha256": "ff825c539d0c83532ba117caafc2c6ee3ba40617e14fcf14b5cde090c617698b",
+      "entries": 11,
+      "visual_review": "contact-review.png",
+      "detail": "contact-edge-review.png",
+      "reproduction_script": "pilot_drawsko_contact.py",
+      "script_sha256": "782a02acf118e2d4bde8d417a0216bda81101992526efe2a3129adf70a8498d0",
+      "mask_sha256": {
+        "contact-uncertain.png": "72108192b921f6cc01ed124e4bed66e9f2e89a49cf37dd22193dcd84ff7c9c9c",
+        "crown-contact.png": "789581909a144080607971377ddd1c5db09f6bfe336e5921bdfff5bb115cdda1",
+        "shore-reed-v2.png": "c0a1e5e98fabdd9c75093c0e35cae6fe0fdbdb6b4809a6955f34dc10b6447a78",
+        "water-gap-candidates.png": "12a234a9f588654d364cec08077fd38cec1a68cdaaae3fe292501a85a08b0a17"
+      },
+      "production_handoff": false
+    },
+    "runtime_review": {
+      "packer": "scripts/build_runtime_wallpapers.py",
+      "packer_blob": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+      "canvas": [
+        1672,
+        941
+      ],
+      "schema": 1,
+      "repository_blob": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+      "car_renderer_blob": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+      "note": "Read actual code, SHA-256 checks and draw pipeline; no runtime changes or tests."
+    },
+    "limitations": [
+      "Only contact/ownership diagnostics, not alpha, depth or full reed/crown layers; 943 gap candidates not accepted as production water, shoreline mixed pixels and hidden water remain.",
+      "Hiellego HOLD without new registered donor. No new master generation or second scene. No new PR after #36 at initial check, prior receipts not rehashed this run.",
+      "No binary publication or production audit. Local archive readback only."
+    ],
+    "new_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "active_handoffs": 2,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 55,
+      "TODO": 492,
+      "REVIEW": 1
+    },
+    "production_ready": false,
+    "next_action": "Keep exact master and skyline/water/contact evidence. Do not repeat broad threshold edge passes. Next reconstruct occluded water using registered source-specific lake texture donor from same scene or targeted art input; separate full foreground crowns, verify occlusion and actual composites. If unavailable, advance independent executable BASE instead; no camera freeze."
   }
 }
