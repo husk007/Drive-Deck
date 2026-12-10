@@ -116,22 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T0000Z-bialowieza-deadwood",
-    "started_at": "2026-12-10T00:05:00Z",
-    "expires_at": "2026-12-10T01:05:00Z",
-    "task_ids": [
-      "region-bialowieza:BASE"
-    ],
-    "source_commit": "42ddf31f4b21e9a301bc07b1e88cdfa3d39ce58d"
-  },
+  "active_run": null,
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 53,
+    "REWORK": 54,
     "TODO": 493,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -36530,7 +36521,7 @@
       "id": "region-bialowieza:BASE",
       "scene_id": "region-bialowieza",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-bialowieza:REF"
       ],
@@ -36548,19 +36539,20 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-08 visual reference preflight: Preferred accessible alternate if primary Onet photo cannot reopen. Record selected alternate before generation; keep diagonally fallen wood, exact contact and depth relationships, low neutral diffuse light and separate green understory from deadwood/terrain. No bison, water, structures or fabricated sky openings. Evidence: docs/wallpapers/audit/2026-12-08/regional-visual-reference-recovery.json",
         "2026-12-09: Selected inspected Commons alternate before generation; Onet primary unavailable. Actual 960x638 preview inspected 2026-12-09. Jacek Karczmarz, 2010, CC BY-SA 3.0. Onet primary photo URL returned error. Selected documented alternative before camera freeze, for independent original illustration only: prominent diagonally fallen trunk from foreground lower left toward middle left and shattered exposed ochre/brown timber spreading from central break toward right; tall living trunks behind, green understory, no visible sky opening, water, structures or wildlife. No copying photo pixels. First original master reserved; no production QA or transfer approval.",
-        "2026-12-09: Actual native PNG reopened and viewed. Compared with actual 1280x850 preview and original of Jacek Karczmarz's 2010 Commons photograph in this run. Recognizable old-growth forest, massive diagonal fallen trunk, central splintered exposed wood, scattered debris, moss, upright trunks at multiple depths and understory. No buildings, water, sky opening, path, wildlife, precipitation or artificial illumination. Candidate has a more intact and mossy left trunk, less shattered wood extending toward lower left and less dense understory than reference; wider alternative composition, more diffuse illumination and thicker right tree acceptable before camera freeze, not exact photographic reconstruction. No fatal defect. Baked green foliage/moss, contacts and hidden substrate need separation; not a neutral production BASE. Retain exact native master. First delineate visible deadwood footprint and preserve wood-to-ground contacts, with moss distinct from deciduous leaves and understory; use actual source-aware masks and inspect edge and recomposition evidence. Next separate living trunks/roots at correct depths, leaf/understory and reconstructed neutral ground/occluded wood; do not infer depth solely from color. Assess more fragmented foreground wood only if locally useful, preserve good geometry. No invented sky, architecture, lights or water; evidence for any future waivers. Do not freeze camera or mark BASE DONE until full layers, registered composites, production audit and remote full SHA-256 readback. Report: docs/wallpapers/audit/2026-12-09/bialowieza-first-master-recovery.json"
+        "2026-12-09: Actual native PNG reopened and viewed. Compared with actual 1280x850 preview and original of Jacek Karczmarz's 2010 Commons photograph in this run. Recognizable old-growth forest, massive diagonal fallen trunk, central splintered exposed wood, scattered debris, moss, upright trunks at multiple depths and understory. No buildings, water, sky opening, path, wildlife, precipitation or artificial illumination. Candidate has a more intact and mossy left trunk, less shattered wood extending toward lower left and less dense understory than reference; wider alternative composition, more diffuse illumination and thicker right tree acceptable before camera freeze, not exact photographic reconstruction. No fatal defect. Baked green foliage/moss, contacts and hidden substrate need separation; not a neutral production BASE. Retain exact native master. First delineate visible deadwood footprint and preserve wood-to-ground contacts, with moss distinct from deciduous leaves and understory; use actual source-aware masks and inspect edge and recomposition evidence. Next separate living trunks/roots at correct depths, leaf/understory and reconstructed neutral ground/occluded wood; do not infer depth solely from color. Assess more fragmented foreground wood only if locally useful, preserve good geometry. No invented sky, architecture, lights or water; evidence for any future waivers. Do not freeze camera or mark BASE DONE until full layers, registered composites, production audit and remote full SHA-256 readback. Report: docs/wallpapers/audit/2026-12-09/bialowieza-first-master-recovery.json",
+        "2026-12-10: Actual master and reference reopened; V2 visible deadwood and moss masks, 287723 protected core pixels, no overlap, exact reconstruction, no changes within protected footprint in diagnostic tone probe. Not final alpha or depth; Preserve the exact RGB master and V2 conservative wood/moss ownership. Next trace living foreground trunk/root contacts and distinguish moss on living trunks from deciduous undergrowth; fill missed branches and uncertain gaps using localized contours, not another global hue threshold. Hidden ground reconstruction requires a registered donor/edit; do not treat visible ownership as a standalone alpha layer or depth. No camera freeze or BASE DONE. Report: docs/wallpapers/audit/2026-12-10/bialowieza-deadwood-ownership.json"
       ],
       "queue_order": 540,
-      "updated_at": "2026-12-10T00:05:00Z",
+      "updated_at": "2026-12-10T00:04:11Z",
       "attempts": 1,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Manual source-specific deadwood footprint with conservative moss and visible wood ownership, preserve source pixels",
+        "active_method": null,
         "progress_evidence_required": true,
-        "next_action": "Retain exact native master. First delineate visible deadwood footprint and preserve wood-to-ground contacts, with moss distinct from deciduous leaves and understory; use actual source-aware masks and inspect edge and recomposition evidence. Next separate living trunks/roots at correct depths, leaf/understory and reconstructed neutral ground/occluded wood; do not infer depth solely from color. Assess more fragmented foreground wood only if locally useful, preserve good geometry. No invented sky, architecture, lights or water; evidence for any future waivers. Do not freeze camera or mark BASE DONE until full layers, registered composites, production audit and remote full SHA-256 readback.",
+        "next_action": "Preserve the exact RGB master and V2 conservative wood/moss ownership. Next trace living foreground trunk/root contacts and distinguish moss on living trunks from deciduous undergrowth; fill missed branches and uncertain gaps using localized contours, not another global hue threshold. Hidden ground reconstruction requires a registered donor/edit; do not treat visible ownership as a standalone alpha layer or depth. No camera freeze or BASE DONE.",
         "best_master": "region-bialowieza-20261209T2100Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "progress_evidence": "docs/wallpapers/audit/2026-12-09/bialowieza-first-master-recovery.json",
@@ -36584,6 +36576,32 @@
             "source_commit": "80f2a01886afb2af5c91f0315c6d8d61575809fd"
           },
           "decision": "Original from completed generation present in prior turn and reopened. Recover same reservation, not duplicate generation; release before physical transfer."
+        },
+        "last_progress": {
+          "report": "docs/wallpapers/audit/2026-12-10/bialowieza-deadwood-ownership.json",
+          "source_sha256": "7358cc36dff8e5a287225e4f73294fd205b6b541899b91d7ff0138710bfbe659",
+          "metrics": {
+            "footprint_v1": 323344,
+            "core_v2": 287723,
+            "wood_core": 235920,
+            "moss_core": 51803,
+            "uncertain_footprint": 35621,
+            "manual_exclusions_in_core": 5477,
+            "leaf_like_exclusions_in_core": 2499,
+            "core_overlap": 0,
+            "recomposition_different_pixels": 0,
+            "probe_changed_pixels": 789891,
+            "probe_changed_inside_footprint": 0
+          },
+          "archive": {
+            "name": "QA-20261210-Bialowieza-deadwood-ownership.zip",
+            "bytes": 8321316,
+            "sha256": "5e321617e38464f4e1ab811d440549a1d7c22d297940ca8bb0b88dc45529072f",
+            "manifest_files_verified": 12,
+            "generated_outputs_replayed": 11,
+            "importable": false
+          },
+          "decision": "PARTIAL_VISIBLE_DEADWOOD_OWNERSHIP_ONLY"
         }
       }
     },
@@ -48462,5 +48480,48 @@
     "active_handoffs_before": 3,
     "active_handoffs_after": 1,
     "production_ready": false
+  },
+  "last_bialowieza_deadwood_ownership": {
+    "run_id": "wallpapers-20261210T0000Z-bialowieza-deadwood",
+    "report": "docs/wallpapers/audit/2026-12-10/bialowieza-deadwood-ownership.json",
+    "task_id": "region-bialowieza:BASE",
+    "source_head": "42ddf31f4b21e9a301bc07b1e88cdfa3d39ce58d",
+    "lease_commit": "d9ccc4fb0132e36cdd5fda35b878dcf5b4f15576",
+    "decision": "PARTIAL_VISIBLE_DEADWOOD_OWNERSHIP_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "7358cc36dff8e5a287225e4f73294fd205b6b541899b91d7ff0138710bfbe659",
+    "source_bytes": 4043687,
+    "archive": {
+      "name": "QA-20261210-Bialowieza-deadwood-ownership.zip",
+      "bytes": 8321316,
+      "sha256": "5e321617e38464f4e1ab811d440549a1d7c22d297940ca8bb0b88dc45529072f",
+      "manifest_files_verified": 12,
+      "generated_outputs_replayed": 11,
+      "importable": false
+    },
+    "metrics": {
+      "footprint_v1": 323344,
+      "core_v2": 287723,
+      "wood_core": 235920,
+      "moss_core": 51803,
+      "uncertain_footprint": 35621,
+      "manual_exclusions_in_core": 5477,
+      "leaf_like_exclusions_in_core": 2499,
+      "core_overlap": 0,
+      "recomposition_different_pixels": 0,
+      "probe_changed_pixels": 789891,
+      "probe_changed_inside_footprint": 0
+    },
+    "new_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "active_handoffs": 1,
+    "lease_released": true,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 54,
+      "TODO": 493,
+      "REVIEW": 1
+    }
   }
 }

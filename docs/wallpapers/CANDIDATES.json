@@ -15974,6 +15974,39 @@
         "alpha_changes": 0,
         "exact_visible_terrain_reconstruction": true
       }
+    },
+    {
+      "id": "region-bialowieza-20261210T0000Z-deadwood-v2",
+      "task_id": "region-bialowieza:BASE",
+      "scene_id": "region-bialowieza",
+      "status": "REWORK",
+      "production_ready": false,
+      "source_master": "region-bialowieza-20261209T2100Z-first-master-v1",
+      "source_sha256": "7358cc36dff8e5a287225e4f73294fd205b6b541899b91d7ff0138710bfbe659",
+      "report": "docs/wallpapers/audit/2026-12-10/bialowieza-deadwood-ownership.json",
+      "archive": {
+        "name": "QA-20261210-Bialowieza-deadwood-ownership.zip",
+        "bytes": 8321316,
+        "sha256": "5e321617e38464f4e1ab811d440549a1d7c22d297940ca8bb0b88dc45529072f",
+        "manifest_files_verified": 12,
+        "generated_outputs_replayed": 11,
+        "importable": false
+      },
+      "decision": "PARTIAL_VISIBLE_DEADWOOD_OWNERSHIP_ONLY",
+      "output": {
+        "footprint_v1": 323344,
+        "core_v2": 287723,
+        "wood_core": 235920,
+        "moss_core": 51803,
+        "uncertain_footprint": 35621,
+        "manual_exclusions_in_core": 5477,
+        "leaf_like_exclusions_in_core": 2499,
+        "core_overlap": 0,
+        "recomposition_different_pixels": 0,
+        "probe_changed_pixels": 789891,
+        "probe_changed_inside_footprint": 0
+      },
+      "next_action": "Preserve the exact RGB master and V2 conservative wood/moss ownership. Next trace living foreground trunk/root contacts and distinguish moss on living trunks from deciduous undergrowth; fill missed branches and uncertain gaps using localized contours, not another global hue threshold. Hidden ground reconstruction requires a registered donor/edit; do not treat visible ownership as a standalone alpha layer or depth. No camera freeze or BASE DONE."
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -24392,5 +24425,48 @@
     "active_handoffs_before": 3,
     "active_handoffs_after": 1,
     "production_ready": false
+  },
+  "last_bialowieza_deadwood_ownership": {
+    "run_id": "wallpapers-20261210T0000Z-bialowieza-deadwood",
+    "report": "docs/wallpapers/audit/2026-12-10/bialowieza-deadwood-ownership.json",
+    "task_id": "region-bialowieza:BASE",
+    "source_head": "42ddf31f4b21e9a301bc07b1e88cdfa3d39ce58d",
+    "lease_commit": "d9ccc4fb0132e36cdd5fda35b878dcf5b4f15576",
+    "decision": "PARTIAL_VISIBLE_DEADWOOD_OWNERSHIP_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "7358cc36dff8e5a287225e4f73294fd205b6b541899b91d7ff0138710bfbe659",
+    "source_bytes": 4043687,
+    "archive": {
+      "name": "QA-20261210-Bialowieza-deadwood-ownership.zip",
+      "bytes": 8321316,
+      "sha256": "5e321617e38464f4e1ab811d440549a1d7c22d297940ca8bb0b88dc45529072f",
+      "manifest_files_verified": 12,
+      "generated_outputs_replayed": 11,
+      "importable": false
+    },
+    "metrics": {
+      "footprint_v1": 323344,
+      "core_v2": 287723,
+      "wood_core": 235920,
+      "moss_core": 51803,
+      "uncertain_footprint": 35621,
+      "manual_exclusions_in_core": 5477,
+      "leaf_like_exclusions_in_core": 2499,
+      "core_overlap": 0,
+      "recomposition_different_pixels": 0,
+      "probe_changed_pixels": 789891,
+      "probe_changed_inside_footprint": 0
+    },
+    "new_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "active_handoffs": 1,
+    "lease_released": true,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 54,
+      "TODO": 493,
+      "REVIEW": 1
+    }
   }
 }

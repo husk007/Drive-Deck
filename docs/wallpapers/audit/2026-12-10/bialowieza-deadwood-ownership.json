@@ -1,0 +1,80 @@
+{
+  "run_id": "wallpapers-20261210T0000Z-bialowieza-deadwood",
+  "report": "docs/wallpapers/audit/2026-12-10/bialowieza-deadwood-ownership.json",
+  "task_id": "region-bialowieza:BASE",
+  "source_head": "42ddf31f4b21e9a301bc07b1e88cdfa3d39ce58d",
+  "lease_commit": "d9ccc4fb0132e36cdd5fda35b878dcf5b4f15576",
+  "decision": "PARTIAL_VISIBLE_DEADWOOD_OWNERSHIP_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source_sha256": "7358cc36dff8e5a287225e4f73294fd205b6b541899b91d7ff0138710bfbe659",
+  "source_bytes": 4043687,
+  "archive": {
+    "name": "QA-20261210-Bialowieza-deadwood-ownership.zip",
+    "bytes": 8321316,
+    "sha256": "5e321617e38464f4e1ab811d440549a1d7c22d297940ca8bb0b88dc45529072f",
+    "manifest_files_verified": 12,
+    "generated_outputs_replayed": 11,
+    "importable": false
+  },
+  "metrics": {
+    "footprint_v1": 323344,
+    "core_v2": 287723,
+    "wood_core": 235920,
+    "moss_core": 51803,
+    "uncertain_footprint": 35621,
+    "manual_exclusions_in_core": 5477,
+    "leaf_like_exclusions_in_core": 2499,
+    "core_overlap": 0,
+    "recomposition_different_pixels": 0,
+    "probe_changed_pixels": 789891,
+    "probe_changed_inside_footprint": 0
+  },
+  "new_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "active_handoffs": 1,
+  "lease_released": true,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 54,
+    "TODO": 493,
+    "REVIEW": 1
+  },
+  "date": "2026-12-10T00:04:11Z",
+  "source": {
+    "candidate_id": "region-bialowieza-20261209T2100Z-first-master-v1",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "handoff_id": "region-bialowieza-20261209T2100Z-first-master",
+    "original_zip_full_byte_match": true,
+    "reference": "https://commons.wikimedia.org/wiki/File:Bialowieza_National_Park_in_Poland0012.JPG",
+    "reference_preview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Bialowieza_National_Park_in_Poland0012.JPG/1280px-Bialowieza_National_Park_in_Poland0012.JPG",
+    "reference_observed": "actual preview visually reopened; recognizable splintered fallen trunk and dense understory, alternative camera wider and less fragmented; accepted for repair unchanged"
+  },
+  "method": "Five manually traced footprint polygons; 7x7 erosion, seven hand-marked occlusions, conservative HSV leaf exclusion and 3x3 moss opening; no changes to original. Disjoint ownership reconstruction exact; contrast probe only outside footprint. Source and before/after review visually inspected; final contact sheet aspect corrected.",
+  "visual_limitations": [
+    "V2 is conservative partial visible ownership, not final silhouette: some thin dead branches and vegetation occlusions unassigned; mixed bark/moss and ground near contacts need detailed contours.",
+    "Global color probe also changes some moss and bark outside protected footprint; deliberately not a season layer.",
+    "No reconstruction of occluded ground, no depth inference, no neutral BASE, no production audit or binary remote readback."
+  ],
+  "next_action": "Preserve the exact RGB master and V2 conservative wood/moss ownership. Next trace living foreground trunk/root contacts and distinguish moss on living trunks from deciduous undergrowth; fill missed branches and uncertain gaps using localized contours, not another global hue threshold. Hidden ground reconstruction requires a registered donor/edit; do not treat visible ownership as a standalone alpha layer or depth. No camera freeze or BASE DONE.",
+  "artifacts": {
+    "review": "deadwood-review.png",
+    "review_sha256": "7a24f993ca14368cf5e559d4d767038e998c010d4f7ac8fef1acce2037b09040",
+    "wood_mask_sha256": "33f92aba5b5e2afa3f0084c2fef1624a83bc637d79d62fd8718cf3426fc92f6f",
+    "moss_mask_sha256": "ca83749c27ddb8ce3552887755c60e4ecc381727c285a9fe4a38a3e2888113f8",
+    "script_sha256": "b9df3ffa3a82bd2a8fbbfc8e4f5d928e65d85fd993012fa469170b574d35490f",
+    "availability": "actual conversation diagnostic archive; not committed binary assets"
+  },
+  "pr_check": "latest PR #36, no #37 (404), no new intake",
+  "runtime_checked": [
+    "scripts/build_runtime_wallpapers.py",
+    "SceneArtRepository.kt",
+    "WallpaperEngine.kt",
+    "CarSurfaceRenderer.kt"
+  ],
+  "limits": "Reference direct container DNS failed, actual web preview reopened; no fresh generation or second scene. Hiellego HOLD needs new registered donor. No repeated existing TODO regeneration because four historical missing masters now recovered; remaining independent TODO not generated in this pilot. No agent, runtime, workflow or schedule change."
+}
