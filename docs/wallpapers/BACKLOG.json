@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,23 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T2103Z-mazowsze-local-color",
-    "started_at": "2026-12-10T21:03:00Z",
-    "heartbeat": "2026-12-10T21:03:00Z",
-    "expires_at": "2026-12-10T21:55:00Z",
-    "task_ids": [
-      "region-mazowsze:BASE"
-    ],
-    "source_commit": "1a1e542ae2ca2dfbddd563ccf44a3ce9aa713fda"
-  },
+  "active_run": null,
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "TODO": 489,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38981,7 +38971,7 @@
       "id": "region-mazowsze:BASE",
       "scene_id": "region-mazowsze",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-mazowsze:REF"
       ],
@@ -38998,43 +38988,38 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-10: recovered actual prior generation, viewed canonical photograph and native master, ACCEPT_FOR_REPAIR; exact original ZIP verified, WAITING_UPLOAD. docs/wallpapers/audit/2026-12-10/mazowsze-first-master.json",
-        "2026-12-10: local V2 fractional branch matte selected after light/dark and native crop inspection. Exact original unchanged; diagnostic only. docs/wallpapers/audit/2026-12-10/mazowsze-branch-matte.json"
+        "2026-12-10: local V2 fractional branch matte selected after light/dark and native crop inspection. Exact original unchanged; diagnostic only. docs/wallpapers/audit/2026-12-10/mazowsze-branch-matte.json",
+        "2026-12-10: optional V3 bounded blue-only correction on 19090 partial-alpha pixels; exact V2 alpha/opaque ground preserved, V4 not selected. docs/wallpapers/audit/2026-12-10/mazowsze-local-color.json"
       ],
       "queue_order": 600,
-      "lease": {
-        "run_id": "wallpapers-20261210T2103Z-mazowsze-local-color",
-        "started_at": "2026-12-10T21:03:00Z",
-        "heartbeat": "2026-12-10T21:03:00Z",
-        "expires_at": "2026-12-10T21:55:00Z",
-        "task_ids": [
-          "region-mazowsze:BASE"
-        ],
-        "source_commit": "1a1e542ae2ca2dfbddd563ccf44a3ce9aa713fda"
-      },
+      "lease": null,
       "updated_at": "2026-12-10",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
-        "active_method": "Registered partial-alpha edge foreground color regularization using local observed opaque twig colors; preserve original and V2 alpha/opaque ground",
-        "next_action": "Keep exact RGB original and V2 as reversible diagnostic best. Next use localized foreground color estimates around narrow branches to address remaining blue/white spill, or separate woody stems and seasonal foliage with independently verified support masks and root/grass contacts. Do not repeat hard color threshold. Preserve lower landscape and original handoff; no camera freeze or BASE DONE.",
+        "active_method": null,
+        "next_action": "Preserve exact native RGB and original V2 alpha plus optional bounded V3 RGB correction. The remaining thin pale fringes require a different method: independently trace localized branch/leaf coverage and solve foreground/alpha together on confirmed mixed pixels, or separate woody stems from seasonal foliage. Do not repeat fixed-alpha donor chroma correction without a new defect domain. No camera freeze or BASE DONE.",
         "best_master": "region-mazowsze-20261210T1503Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "progress_evidence": {
+          "report": "docs/wallpapers/audit/2026-12-10/mazowsze-local-color.json",
+          "candidate_id": "region-mazowsze-20261210T2103Z-local-color-v3",
+          "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+          "foreground_sha256": "0f0ec9a4f9844885c02ec81f62f8159933dfe39b7a82365c600178d9e0f3f28d",
+          "local_only": true
+        },
+        "previous_progress_evidence": {
           "report": "docs/wallpapers/audit/2026-12-10/mazowsze-branch-matte.json",
           "candidate_id": "region-mazowsze-20261210T1655Z-branch-matte-v2",
           "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
           "foreground_sha256": "8060d11671e1698b999dc18eb78e516b37568637ce7997589ed799391b05625d",
           "local_only": true
         },
-        "previous_progress_evidence": {
-          "report": "docs/wallpapers/audit/2026-12-10/mazowsze-first-master.json",
-          "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
-          "candidate_id": "region-mazowsze-20261210T1503Z-first-master-v1"
-        },
-        "best_local_matte": "region-mazowsze-20261210T1655Z-branch-matte-v2"
+        "best_local_matte": "region-mazowsze-20261210T1655Z-branch-matte-v2",
+        "best_local_color": "region-mazowsze-20261210T2103Z-local-color-v3"
       }
     },
     {
@@ -39389,7 +39374,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Retain V4 and V2 skyline with exact RGB original. Do not repeat nearest-core growth V5; trace actual water/sand contact curves and ambiguous reflection fringe with separate registered occlusion and water support constraints, or switch to another executable scene. Hiellego priority only with a new verified donor. No camera freeze or BASE DONE.",
+  "last_run_note": "Preserve exact native RGB and original V2 alpha plus optional bounded V3 RGB correction. The remaining thin pale fringes require a different method: independently trace localized branch/leaf coverage and solve foreground/alpha together on confirmed mixed pixels, or separate woody stems from seasonal foliage. Do not repeat fixed-alpha donor chroma correction without a new defect domain. No camera freeze or BASE DONE.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -49802,5 +49787,62 @@
       "DNS api.github.com failed with temporary name resolution. No binary upload or full production audit; diagnostic PNGs only. No new PR identified; existing remote receipts not independently rehashed."
     ],
     "lease_released": true
+  },
+  "last_mazowsze_local_color": {
+    "id": "region-mazowsze-20261210T2103Z-local-color-v3",
+    "run_id": "wallpapers-20261210T2103Z-mazowsze-local-color",
+    "report": "docs/wallpapers/audit/2026-12-10/mazowsze-local-color.json",
+    "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+    "foreground_sha256": "0f0ec9a4f9844885c02ec81f62f8159933dfe39b7a82365c600178d9e0f3f28d",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "OPTIONAL_BOUNDED_BLUE_DESPILL_V3",
+    "local_only": true,
+    "production_ready": false,
+    "archive": {
+      "name": "QA-20261210-Mazowsze-local-color.zip",
+      "bytes": 19037106,
+      "sha256": "cd86576f8202ac608ea9ae754f9bad1bc3f1b854778833aae7ddcd99cda41ca7",
+      "entries": 11,
+      "visual_review": "edge-review.png",
+      "detail": "light-dark-detail.png",
+      "script": "repair.py",
+      "selected": {
+        "name": "foreground-v3.png",
+        "bytes": 3153089,
+        "sha256": "0f0ec9a4f9844885c02ec81f62f8159933dfe39b7a82365c600178d9e0f3f28d",
+        "mode": "RGBA"
+      },
+      "production_handoff": false
+    },
+    "metrics": {
+      "domain_pixels": 19090,
+      "alpha_changed": 0,
+      "opaque_changed": 0,
+      "protected_lower_changed": 0,
+      "outside_domain_changed": 0,
+      "v2": {
+        "weighted_positive_blue_excess": 6.9818620681762695,
+        "model_mae_domain": 2.9989609718322754,
+        "model_mae_partial": 2.246968984603882
+      },
+      "v3": {
+        "changed_pixels": 19090,
+        "weighted_positive_blue_excess": 3.5130348205566406,
+        "model_mae_domain": 4.139400482177734,
+        "model_mae_partial": 2.5003321170806885,
+        "max_composite_delta": 10.439215660095215
+      },
+      "v4": {
+        "changed_pixels": 19090,
+        "weighted_positive_blue_excess": 4.4453630447387695,
+        "model_mae_domain": 8.200298309326172,
+        "model_mae_partial": 3.402512311935425,
+        "max_composite_delta": 14.470588684082031
+      },
+      "repeat_png": 8,
+      "archive_entries_verified": 11
+    },
+    "next_action": "Preserve exact native RGB and original V2 alpha plus optional bounded V3 RGB correction. The remaining thin pale fringes require a different method: independently trace localized branch/leaf coverage and solve foreground/alpha together on confirmed mixed pixels, or separate woody stems from seasonal foliage. Do not repeat fixed-alpha donor chroma correction without a new defect domain. No camera freeze or BASE DONE.",
+    "new_done": 0
   }
 }
