@@ -1,0 +1,75 @@
+{
+  "run_id": "wallpapers-20261210T0058Z-bialowieza-living-trunks",
+  "report": "docs/wallpapers/audit/2026-12-10/bialowieza-living-trunks.json",
+  "task_id": "region-bialowieza:BASE",
+  "source_head": "8375341371587384c5c89dca3eb0328d7921cfb5",
+  "lease_commit": "3a4a15901b82e0ed319723ff579df70a3e539ff1",
+  "decision": "PARTIAL_VISIBLE_LIVING_TRUNK_OWNERSHIP_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source_sha256": "7358cc36dff8e5a287225e4f73294fd205b6b541899b91d7ff0138710bfbe659",
+  "source_bytes": 4043687,
+  "archive": {
+    "name": "QA-20261210-Bialowieza-living-trunks.zip",
+    "bytes": 9281792,
+    "sha256": "d4a471a583bf6cb3587d42e74394dfe038bc4792e75da26a9adeab6924335931",
+    "manifest_files_verified": 10,
+    "generated_outputs_replayed": 9,
+    "importable": false
+  },
+  "metrics": {
+    "trunk_domains": 10,
+    "root_contact_domains": 2,
+    "local_leaf_exclusions": 9,
+    "domain_pixels": 201868,
+    "living_bark_core": 113008,
+    "root_contact_bark_core": 5096,
+    "living_moss_core": 22230,
+    "unresolved_domain": 61286,
+    "protected_deadwood_core": 287723,
+    "overlap_pixels": 0,
+    "recomposition_different_pixels": 0,
+    "probe_changed_pixels": 562057,
+    "probe_changed_inside_protected_domain": 0
+  },
+  "new_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "active_handoffs": 1,
+  "lease_released": true,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 54,
+    "TODO": 493,
+    "REVIEW": 1
+  },
+  "production_ready": false,
+  "next_action": "Preserve exact original and both ownership pilots. Resolve leaf/bark mixed edges on the central and small distant trunks with localized contours; do not repeat broad color thresholds. Hidden substrate and occluded bark require registered donor/art edit, or select an independent executable scene. No standalone root/crown layers or camera freeze until geometry and contacts pass.",
+  "source": {
+    "candidate_id": "region-bialowieza-20261209T2100Z-first-master-v1",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "reference": "https://commons.wikimedia.org/wiki/File:Bialowieza_National_Park_in_Poland0012.JPG",
+    "reference_observed": "Actual 1280px photograph reopened and visually compared. Splintered log and surrounding standing trees match the forest motif; wider independent framing and less fragmented wood remain tolerated. No photo pixels reused.",
+    "previous_wood_mask_verified": "33f92aba5b5e2afa3f0084c2fef1624a83bc637d79d62fd8718cf3426fc92f6f",
+    "previous_moss_mask_verified": "ca83749c27ddb8ce3552887755c60e4ecc381727c285a9fe4a38a3e2888113f8"
+  },
+  "method": "Ten manually traced visible trunk domains, two root-contact domains and nine local leaf occlusion polygons. 5px erosion, constrained HSV conservative exclusions, disjoint bark/root-contact/moss assignment. Prior deadwood footprint protected. Exact recomposition; color probe demonstrates protection only. Actual before/after ownership contact sheet inspected.",
+  "visual_limitations": [
+    "Some green bark and overlapping leaves remain unassigned, especially central and distant narrow trunks. Root contact is visible-only, not an approved root anchor. Moss core not final semantic segmentation.",
+    "Color probe is not a seasonal asset; background foliage and unseen bark/ground not reconstructed. No production alpha or depth inferred. No production audit, binary publication or full runtime review."
+  ],
+  "artifacts": {
+    "review": "living-trunks-review.png",
+    "review_sha256": "6c88ebbff6c8e8bed77f2f637fd31de75e6e0d087f5baed7292ba119192f1f26",
+    "living_bark_mask_sha256": "bf0e8b11f2f44cbc98bd8bfb871bfa392f341ee4c423a57ddb5abe24fd401773",
+    "root_contact_mask_sha256": "5033053280c46fe69861b380be8ec56d10dcb3bbfde236dae0c535c152b0b5f3",
+    "living_moss_mask_sha256": "d9c67425bf1be3fab149f01d9f2460bf94f36521253c5c8ae96a5e1ed23a3f74",
+    "script_sha256": "4203921b2f62c9d3c0e85a66a2b68b0d31f24c286863ac4990fe375091c33eb4",
+    "availability": "Actual conversation diagnostic ZIP, not committed production assets"
+  },
+  "pr_check": "Latest PR #36, no new intake #37; no new native remote master receipt.",
+  "limits": "Hiellego HOLD until new registered donor. No second scene, generation, new handoff, agent, runtime, workflow or schedule changes. Container GitHub DNS unavailable; authorized connector for text metadata. Packer inspected, full runtime not reverified."
+}
