@@ -116,24 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T1758Z-wisla-water",
-    "task_ids": [
-      "region-dolina-wisly:BASE"
-    ],
-    "started_at": "2026-12-10T17:58:05Z",
-    "heartbeat_at": "2026-12-10T17:58:05Z",
-    "expires_at": "2026-12-10T18:48:05Z",
-    "source_commit": "6f31ea946b07a1ef24ad14c3965ee5b699b54345",
-    "mode": "native_local_candidate_mask"
-  },
+  "active_run": null,
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "TODO": 489,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38462,7 +38451,7 @@
       "id": "region-dolina-wisly:BASE",
       "scene_id": "region-dolina-wisly",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-dolina-wisly:REF"
       ],
@@ -38493,18 +38482,15 @@
         "next_action": "Use canonical image, not substitute Annopol. Preserve connected water channels around the island and separate wet sand from permanent land, fixed vegetation islands and floodplain. Do not bake the cloud reflections, sunshine, sky or weather; no exact shooting location claim. No source pixels copied."
       },
       "updated_at": "2026-12-10",
-      "lease": {
-        "run_id": "wallpapers-20261210T1758Z-wisla-water",
-        "expires_at": "2026-12-10T18:48:05Z"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
-        "next_action": "Retain exact native master and V2 matte; delineate continuous water branches and narrow channels, dry/wet sand and vegetation separately with registered source-specific contours and local color evidence. Do not equate color/material to depth; preserve all opaque foreground. Advance independent Mazowsze or eligible master if feasible. No camera freeze or BASE DONE.",
-        "active_method": "Registered source-specific water/sand/vegetation contours with local color confidence, no depth assignment",
+        "next_action": "Retain exact native master, V2 skyline and V3 conservative role cores. Trace ambiguous dry/wet sand and shoreline/reflection boundaries with source-specific registered contours and a genuinely new localized boundary method, then verify water under occlusion, seasonal vegetation and depth separately. Do not equate role to depth, freeze camera or mark DONE. Hiellego remains HOLD pending new target-registered donor.",
+        "active_method": null,
         "best_master": "region-dolina-wisly-20261210T1201Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "progress_evidence": {
@@ -38533,6 +38519,60 @@
             "edge_model_mae_v2": 1.8786905738607778,
             "repeat_png": 9,
             "manifest_files_verified": 11
+          }
+        },
+        "latest_local_material_ownership": {
+          "report": "docs/wallpapers/audit/2026-12-10/wisla-material-ownership.json",
+          "candidate_id": "region-dolina-wisly-20261210T1758Z-material-cores-v3",
+          "source_sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
+          "archive_sha256": "3fc0beff5272bc410466b467683fd9cbb4a0d29de56104963959658700f0e9f7",
+          "decision": "PARTIAL_REGISTERED_MATERIAL_CORES_V3",
+          "metrics": {
+            "roi_pixels": 1076268,
+            "seed_pixels": {
+              "water": 225162,
+              "dry_sand": 27921,
+              "wet_sand": 4766,
+              "vegetation": 173555
+            },
+            "v1": {
+              "water": 443069,
+              "dry_sand": 153011,
+              "wet_sand": 64667,
+              "vegetation": 415521
+            },
+            "v2": {
+              "water": 361607,
+              "dry_sand": 77743,
+              "wet_sand": 15483,
+              "vegetation": 352589
+            },
+            "v3": {
+              "water": 375942,
+              "dry_sand": 77743,
+              "wet_sand": 15458,
+              "vegetation": 352589
+            },
+            "v2_unresolved_inside_roi": 268846,
+            "unresolved_inside_roi": 254536,
+            "registered_water_domain_pixels": 282224,
+            "registered_water_added_by_previous_label": {
+              "unknown": 14310,
+              "water": 267889,
+              "dry_sand": 0,
+              "wet_sand": 25,
+              "vegetation": 0
+            },
+            "v3_changes_outside_manual": 0,
+            "actual_composite_changed_pixels": {
+              "light": 0,
+              "dark": 0
+            },
+            "overlap_pixels": 0,
+            "recompose_rgba_changed_pixels": 0,
+            "changed_outside_roi": 0,
+            "repeat_png": 20,
+            "archive_files_verified": 22
           }
         }
       }
@@ -49448,5 +49488,133 @@
       "Native DNS failed. Diagnostic ZIP and script locally verified; no binary main publication. Original WAITING_UPLOAD unchanged."
     ],
     "next_action": "Keep exact RGB original and V2 as reversible diagnostic best. Next use localized foreground color estimates around narrow branches to address remaining blue/white spill, or separate woody stems and seasonal foliage with independently verified support masks and root/grass contacts. Do not repeat hard color threshold. Preserve lower landscape and original handoff; no camera freeze or BASE DONE."
+  },
+  "last_wisla_material_ownership": {
+    "report": "docs/wallpapers/audit/2026-12-10/wisla-material-ownership.json",
+    "schema_version": 1,
+    "run_id": "wallpapers-20261210T1758Z-wisla-water",
+    "task_id": "region-dolina-wisly:BASE",
+    "source_head": "6f31ea946b07a1ef24ad14c3965ee5b699b54345",
+    "lease_commit": "c905fcc6ac4cd6f918a8aed82dd8d3ac0fe95b5a",
+    "source_sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
+    "source_bytes": 2452997,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sky_v2_sha256": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6",
+    "reference": {
+      "url": "https://static.polityka.pl/_resource/res/path/8a/e0/8ae06ddc-c3a7-407d-b625-07bb91dee5ac_900x",
+      "reference_blob": "80884625931e8f009989131009588803d02e1de8",
+      "camera_blob": "05bf3dad41bfbac0eb008c42b26078e5a404fed4",
+      "photo_reopened": true
+    },
+    "decision": "PARTIAL_REGISTERED_MATERIAL_CORES_V3",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "candidate_id": "region-dolina-wisly-20261210T1758Z-material-cores-v3",
+    "method": "Read original native handoff and prior skyline V2 RGBA; manually sampled source-registered RGB/Lab+local texture random forest. V1 forced labels, V2 confidence and margin gating plus two-pixel fringe exclusion and component filtering, V3 registered conservative water-interior polygons in broad channel and narrow near channel. Five mutually exclusive RGBA domains including preserved unknown. Actual light/dark composition of all five pieces, exact equality with V2 skyline foreground on same backdrop; no depth or production claim.",
+    "metrics": {
+      "roi_pixels": 1076268,
+      "seed_pixels": {
+        "water": 225162,
+        "dry_sand": 27921,
+        "wet_sand": 4766,
+        "vegetation": 173555
+      },
+      "v1": {
+        "water": 443069,
+        "dry_sand": 153011,
+        "wet_sand": 64667,
+        "vegetation": 415521
+      },
+      "v2": {
+        "water": 361607,
+        "dry_sand": 77743,
+        "wet_sand": 15483,
+        "vegetation": 352589
+      },
+      "v3": {
+        "water": 375942,
+        "dry_sand": 77743,
+        "wet_sand": 15458,
+        "vegetation": 352589
+      },
+      "v2_unresolved_inside_roi": 268846,
+      "unresolved_inside_roi": 254536,
+      "registered_water_domain_pixels": 282224,
+      "registered_water_added_by_previous_label": {
+        "unknown": 14310,
+        "water": 267889,
+        "dry_sand": 0,
+        "wet_sand": 25,
+        "vegetation": 0
+      },
+      "v3_changes_outside_manual": 0,
+      "actual_composite_changed_pixels": {
+        "light": 0,
+        "dark": 0
+      },
+      "overlap_pixels": 0,
+      "recompose_rgba_changed_pixels": 0,
+      "changed_outside_roi": 0,
+      "repeat_png": 20,
+      "archive_files_verified": 22
+    },
+    "visual_review": {
+      "source_reference_inspected": true,
+      "source_and_v1_v2_v3_inspected": true,
+      "light_dark_compared": true,
+      "selected": "V3; manual interior regions close clear-water gaps and preserve sand/vegetation. V1 overlabels water-sand boundary; V2 leaves gaps. V3 still leaves shore reflections, distant branch, narrow channel edges and wet/dry sand fringes unresolved; conservative cores only. Dark sky test is not a night render."
+    },
+    "archive": {
+      "name": "QA-20261210-Wisla-material-ownership.zip",
+      "bytes": 16830654,
+      "sha256": "3fc0beff5272bc410466b467683fd9cbb4a0d29de56104963959658700f0e9f7",
+      "script": "pilot_wisla_material.py",
+      "script_sha256": "8942d16e46af494f6b430b95492eee075ee8b26d05cc4139e0950e12c07713d1",
+      "v3_label_sha256": "49c87e3aa3c8a0a54a6757a3bbb22f441d17925319c5bfa2e94155e208868cea",
+      "visual_review": "material-review.png",
+      "visual_review_sha256": "99aaa7b90e9b7901219534024a488c920548d45f361c86bdd0845f6430cdc490",
+      "detail": "material-detail.png",
+      "detail_sha256": "3b5d783e33954e5c3f82ec474a914165cce9ecae2d973f1f6c53bf78f836deba",
+      "importable": false
+    },
+    "runtime_review": {
+      "packer_blob": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+      "repository_blob": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+      "engine_blob": "aaad9ef03aec14a05b2a44287128aaa2410473b3",
+      "painter_blob": "a0576909356af3f10a39a06758d5a8d70fa45942",
+      "renderer_blob": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+      "note": "Pinned current sources read; no execution or runtime mutation."
+    },
+    "intake_review": {
+      "latest_pr": 38,
+      "new_prs": 0,
+      "pr37_head": "0e342298df06fcb266fdc38040adaad35a9f9fb4",
+      "pr38_head": "e94039374608b4c06b92597f5f78e291429be126",
+      "latest_two_intake_and_receipt_metadata_reopened": true,
+      "remote_native_bytes_rehashed": false,
+      "active_handoff_original_archives_full_sha256_crc_verified": 3
+    },
+    "original_handoff_unchanged": true,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 3,
+    "production_ready": false,
+    "lease_released": true,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 58,
+      "REVIEW": 1,
+      "TODO": 489
+    },
+    "next_action": "Retain exact native master, V2 skyline and V3 conservative role cores. Trace ambiguous dry/wet sand and shoreline/reflection boundaries with source-specific registered contours and a genuinely new localized boundary method, then verify water under occlusion, seasonal vegetation and depth separately. Do not equate role to depth, freeze camera or mark DONE. Hiellego remains HOLD pending new target-registered donor.",
+    "limitations": [
+      "One repair pilot, no second scene or generation; all 49 BASE already REWORK, no TODO BASE; no new PR after #38.",
+      "Source-specific seed polygons, model thresholds and hand-drawn water cores chosen autonomously; no independent ground-truth labels; counts are assigned pixels, not measured segmentation accuracy. Wet sand and shore transitions incomplete; vegetation is not separated into seasonal layers.",
+      "Native DNS lookup failed; no binary upload or production audit. Local diagnostic archive only; not a Termux handoff. No new production BASE, no full QA. Prior PR receipt metadata reopened but no independent remote master rehash in this run."
+    ]
   }
 }
