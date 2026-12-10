@@ -1338,3 +1338,8 @@ Raport: docs/wallpapers/audit/2026-12-10/zulawy-sky-matte.json — ACCEPT_FOR_RE
 ## 2026-12-10 — Dolina Wisły: odzyskany master
 
 `region-dolina-wisly:BASE` — ACCEPT_FOR_REPAIR / REWORK / QUEUED; HANDOFF WAITING_UPLOAD. Obejrzano oryginał i kanoniczne zdjęcie Polityka/Pulsar. Dwa połączone ramiona, zielona wyspa, łachy i łęgi; alternatywny niższy kadr, większe zadrzewienie wyspy i łachy z prawej tolerowane przed zamrożeniem. PNG RGB 1672×941, SHA-256 i pełny odczyt ZIP PASS; lease zwolniony. 62 DONE / 57 REWORK / 1 REVIEW / 490 TODO; BASE/QA 0/49; 2/4 aktywnych handoffów. Następnie separacja nieba, wody, piasku i roślinności lub niezależna scena. Bez nowej generacji, napraw pikselowych i produkcyjnego QA. Raport: `docs/wallpapers/audit/2026-12-10/wisla-first-master.json`.
+
+
+## 2026-12-10 — Dolina Wisły: odwracalna alfa horyzontu V2
+
+Oryginał SHA-256 `982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e` zgodny z ZIP, ponownie obejrzano kanoniczną fotografię. V2: 296298 przezroczystych, 5711 częściowo przezroczystych, 1271343 nieprzezroczystych pikseli; 0 zmian RGB nieprzezroczystych i poniżej y=195. Modelowy MAE krawędzi 4,315 → 1,879; 9/9 powtórzeń PNG i 11/11 plików manifestu. Kompozyty jasnego i ciemnego nieba sprawdzone; ciemny to test krawędzi, nie nocne oświetlenie. ACCEPT_FOR_REPAIR / REWORK / QUEUED; oryginalny WAITING_UPLOAD bez zmian, 2/4 aktywne. 62 DONE / 57 REWORK / 1 REVIEW / 490 TODO; 0 nowych DONE. Raport: `docs/wallpapers/audit/2026-12-10/wisla-skyline.json`. Następnie osobne maski wody, piasku i roślinności lub niezależny master Mazowsza. Brak nowej generacji, binarnej publikacji i finalnego QA.
