@@ -116,13 +116,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261210T1105Z-zulawy-sky-matte",
+    "task_ids": [
+      "region-zulawy:BASE"
+    ],
+    "started_at": "2026-12-10T11:05:00Z",
+    "heartbeat_at": "2026-12-10T11:05:00Z",
+    "expires_at": "2026-12-10T11:55:00Z",
+    "source_commit": "519411373f985a6628b98242b9dd718d2c2d02f7",
+    "mode": "native_local_candidate_mask"
+  },
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 56,
+    "REWORK": 55,
     "TODO": 491,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38069,7 +38080,7 @@
       "id": "region-zulawy:BASE",
       "scene_id": "region-zulawy",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-zulawy:REF"
       ],
@@ -38092,9 +38103,9 @@
       "updated_at": "2026-12-10T10:02:04Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "NEW_BASE",
-        "previous_status": "TODO",
+        "previous_status": "REWORK",
         "progress_evidence_required": true,
         "next_action": "Keep exact original; locally correct simple open brick arch and mound contact, lower door and timber remnants as needed. Soft sky matte preserving timbers and trees, then registered architecture, ground and seasonal foliage masks, inventory dark windows; verify composites. No camera freeze or BASE DONE.",
         "best_master": "region-zulawy-20261210T0902Z-first-master-v1",
@@ -38103,9 +38114,13 @@
           "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
           "candidate_id": "region-zulawy-20261210T0902Z-first-master-v1"
         },
-        "quality_gate": "ACCEPT_FOR_REPAIR"
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "active_method": "Source-pinned spatially bounded sky model and soft alpha, preserving timber and vegetation; compare actual day/night composites"
       },
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261210T1105Z-zulawy-sky-matte",
+        "expires_at": "2026-12-10T11:55:00Z"
+      }
     },
     {
       "id": "region-zulawy:DEPTH",
