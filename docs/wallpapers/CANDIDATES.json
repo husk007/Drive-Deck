@@ -25350,4 +25350,89 @@
     "production_ready": false,
     "next_action": "Keep exact RGB original; document alternate frame before camera freeze. Start sky matte using local blue-sky model preserving thin branches and translucent leaves, then distinguish woody trunks/shoots from seasonal leaves, verify actual root/grass contacts and occlusion, separate road and ground materials. Inspect registered light/dark sky composites and seasonal variants; no camera freeze, N_A or BASE DONE yet."
   }
+,
+  "last_mazowsze_branch_matte": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261210T1655Z-mazowsze-branch-matte",
+    "report": "docs/wallpapers/audit/2026-12-10/mazowsze-branch-matte.json",
+    "task_id": "region-mazowsze:BASE",
+    "scene_id": "region-mazowsze",
+    "candidate_id": "region-mazowsze-20261210T1655Z-branch-matte-v2",
+    "source_head": "676c9eb27d142b28b1850359220e41f8ead7a688",
+    "lease_commit": "b428a9e14d1a6291a41eefbe164346c8007b4d3e",
+    "decision": "PARTIAL_FRACTIONAL_BRANCH_MATTE_V2",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+    "source_bytes": 3392976,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "reference": {
+      "url": "https://oko.press/polskie-wierzby-glowiaste-oazy-zycia-dzien-wierzby",
+      "reference_blob": "9efc1d708a00235ce95ea9a1aba84e9766a27f0a",
+      "camera_blob": "d41c812cb97d6c430a790c4434ac8c42c39da875",
+      "photo_reopened": true
+    },
+    "method": "Local row sky RGB medians from clean upper right, bounded sky domain; compare hard color threshold V1 and nearest opaque foreground projection/fractional straight-alpha unmixing V2. Actual light/dark composites and native-pixel crop inspected. Preserve ground and opaque RGB.",
+    "metrics": {
+      "v1_transparent": 498341,
+      "v2_transparent": 438940,
+      "v2_partial": 85928,
+      "v2_opaque": 1048484,
+      "protected_pixels": 538798,
+      "protected_changed": 0,
+      "opaque_rgb_changed": 0,
+      "model_edge_pixels": 127486,
+      "model_edge_mae_v1": 4.512705941762774,
+      "model_edge_mae_v2": 1.9726790189743042,
+      "repeat_png": 8,
+      "manifest_files_verified": 13,
+      "edge_note": "Modeled reconstruction metric only; not independent alpha truth."
+    },
+    "archive": {
+      "name": "QA-20261210-Mazowsze-branch-matte.zip",
+      "bytes": 20566402,
+      "sha256": "68d1cd6ebc6e6cd0959bf6d3784eca58c08103425c28f9fa4c4e79a3655a1684",
+      "entries": 14,
+      "script": "pilot_mazowsze_matte.py",
+      "script_sha256": "58e4819963baba7f79ee57a92b218fcc0e2f4f56ae8fdb7432fd4b98a0069f49",
+      "alpha_sha256": "3f182f78c995b779d70b165528e005914a1cbdbdc35d51d3322f8042dc6c8f5a",
+      "foreground_sha256": "8060d11671e1698b999dc18eb78e516b37568637ce7997589ed799391b05625d",
+      "visual_review": "sky-review.png",
+      "detail": "sky-detail.png",
+      "importable": false,
+      "local_only": true
+    },
+    "runtime_review": {
+      "packer_blob": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+      "repository_blob": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+      "engine_blob": "aaad9ef03aec14a05b2a44287128aaa2410473b3",
+      "renderer_blob": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+      "note": "Actual sources read, not executed; standalone painter not located."
+    },
+    "original_zip_full_bytes_verified": true,
+    "original_handoff_unchanged": true,
+    "full_remote_candidate_persisted": false,
+    "full_production_audit": false,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 3,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 58,
+      "TODO": 489,
+      "REVIEW": 1
+    },
+    "production_ready": false,
+    "visual_findings": "V2 visibly reduces hard white/blue outlines, preserves fine shoots and silhouette; remaining pale fringe, especially dense distant crowns and low horizon. No critical identity defect; master is an independently framed regional motif, not exact photo. Reference foreground trunks narrower, denser crowns, more directional light; alternate before freeze retained.",
+    "limitations": [
+      "One executable pilot; no independent new BASE TODO remains in 49-scene scope; Hiellego HOLD without new donor. No new PR after #38 at initial check; prior receipts not rehashed this run.",
+      "Remaining blue/white fringe on thin shoots and distant crowns. Dark background is edge diagnostic, not night illumination. No foliage/wood or root/ground separation, no production audit_assets.py/optimize_png_idat.py or final production readback.",
+      "Native DNS failed. Diagnostic ZIP and script locally verified; no binary main publication. Original WAITING_UPLOAD unchanged."
+    ],
+    "next_action": "Keep exact RGB original and V2 as reversible diagnostic best. Next use localized foreground color estimates around narrow branches to address remaining blue/white spill, or separate woody stems and seasonal foliage with independently verified support masks and root/grass contacts. Do not repeat hard color threshold. Preserve lower landscape and original handoff; no camera freeze or BASE DONE."
+  }
 }
