@@ -1504,3 +1504,8 @@ Raport: docs/wallpapers/audit/2026-12-10/zulawy-sky-matte.json — ACCEPT_FOR_RE
 ## 2026-12-10 — Dolina Wisły: odwracalna alfa horyzontu V2
 
 Oryginał SHA-256 `982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e` zgodny z ZIP, ponownie obejrzano kanoniczną fotografię. V2: 296298 przezroczystych, 5711 częściowo przezroczystych, 1271343 nieprzezroczystych pikseli; 0 zmian RGB nieprzezroczystych i poniżej y=195. Modelowy MAE krawędzi 4,315 → 1,879; 9/9 powtórzeń PNG i 11/11 plików manifestu. Kompozyty jasnego i ciemnego nieba sprawdzone; ciemny to test krawędzi, nie nocne oświetlenie. ACCEPT_FOR_REPAIR / REWORK / QUEUED; oryginalny WAITING_UPLOAD bez zmian, 2/4 aktywne. 62 DONE / 57 REWORK / 1 REVIEW / 490 TODO; 0 nowych DONE. Raport: `docs/wallpapers/audit/2026-12-10/wisla-skyline.json`. Następnie osobne maski wody, piasku i roślinności lub niezależny master Mazowsza. Brak nowej generacji, binarnej publikacji i finalnego QA.
+
+
+## 2026-12-10 — Mazowsze: odzyskanie pierwszego mastera
+
+Odzyskano oryginał RGB 1672×941, 3392976 B, SHA-256 `9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03`. Obejrzano kanoniczne zdjęcie OKO.press i master: głowiaste wierzby, polna droga, otwarte pola. Szerszy kadr i rzadsze pędy tolerowane. ACCEPT_FOR_REPAIR / REWORK / QUEUED; ZIP `DriveDeck-20261210T1503-mazowsze-first-master.zip` (3311773 B) z manifestem i pełnym odczytem PASS, WAITING_UPLOAD, lease zwolniony. 3/4 aktywne; 62/610 DONE, 58 REWORK, 1 REVIEW, 489 TODO; 0 nowych DONE. Następnie alfa gałązek, liście, pnie i styk korzeni z trawą. Brak nowego PR po #38, nowej generacji, pełnego QA i publikacji binarnej. Raport: `docs/wallpapers/audit/2026-12-10/mazowsze-first-master.json`.
