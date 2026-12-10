@@ -116,13 +116,22 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-10T02:01:15Z",
+  "active_run": {
+    "run_id": "wallpapers-20261210T0400Z-drawsko-skyline",
+    "started_at": "2026-12-10T04:00:54Z",
+    "expires_at": "2026-12-10T05:00:54Z",
+    "task_ids": [
+      "region-pojezierze-pomorskie:BASE"
+    ],
+    "source_commit": "53659d2e10cd33f4e63b5684e4cdcb2268bfff29"
+  },
+  "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 55,
+    "REWORK": 54,
     "TODO": 492,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -37511,7 +37520,7 @@
       "id": "region-pojezierze-pomorskie:BASE",
       "scene_id": "region-pojezierze-pomorskie",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-pojezierze-pomorskie:REF"
       ],
@@ -37531,14 +37540,22 @@
         "2026-12-10: independent first master visually accepted for repair; exact native PNG and transfer ZIP verified. docs/wallpapers/audit/2026-12-10/drawsko-first-master.json"
       ],
       "queue_order": 564,
-      "updated_at": "2026-12-10T02:01:15Z",
-      "lease": null,
+      "updated_at": "2026-12-10T04:00:54Z",
+      "lease": {
+        "run_id": "wallpapers-20261210T0400Z-drawsko-skyline",
+        "started_at": "2026-12-10T04:00:54Z",
+        "expires_at": "2026-12-10T05:00:54Z",
+        "task_ids": [
+          "region-pojezierze-pomorskie:BASE"
+        ],
+        "source_commit": "53659d2e10cd33f4e63b5684e4cdcb2268bfff29"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": null,
+        "active_method": "Native skyline-only, top-connected sky matte; local edge estimation and despill with protected lake/terrain; compare dark and day composites",
         "next_action": "Retain exact native master. First obtain soft sky matte at forest skyline without eroding dark far tree tops; check day and dark composites. Then delineate continuous lake and shoreline/reeds including occlusions behind foreground crowns; separate stable terrain from live trunks, seasonal crowns and meadow, reconstruct hidden ground only with suitable registered donor. Verify actual layer registration, neutral surface, production audit and full remote byte readback; no camera freeze or BASE DONE now.",
         "progress_evidence_required": true,
         "active_source": {
