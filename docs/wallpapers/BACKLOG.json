@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,13 +116,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261210T2103Z-mazowsze-local-color",
+    "started_at": "2026-12-10T21:03:00Z",
+    "heartbeat": "2026-12-10T21:03:00Z",
+    "expires_at": "2026-12-10T21:55:00Z",
+    "task_ids": [
+      "region-mazowsze:BASE"
+    ],
+    "source_commit": "1a1e542ae2ca2dfbddd563ccf44a3ce9aa713fda"
+  },
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38971,7 +38981,7 @@
       "id": "region-mazowsze:BASE",
       "scene_id": "region-mazowsze",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-mazowsze:REF"
       ],
@@ -38991,15 +39001,24 @@
         "2026-12-10: local V2 fractional branch matte selected after light/dark and native crop inspection. Exact original unchanged; diagnostic only. docs/wallpapers/audit/2026-12-10/mazowsze-branch-matte.json"
       ],
       "queue_order": 600,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261210T2103Z-mazowsze-local-color",
+        "started_at": "2026-12-10T21:03:00Z",
+        "heartbeat": "2026-12-10T21:03:00Z",
+        "expires_at": "2026-12-10T21:55:00Z",
+        "task_ids": [
+          "region-mazowsze:BASE"
+        ],
+        "source_commit": "1a1e542ae2ca2dfbddd563ccf44a3ce9aa713fda"
+      },
       "updated_at": "2026-12-10",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
-        "active_method": null,
+        "active_method": "Registered partial-alpha edge foreground color regularization using local observed opaque twig colors; preserve original and V2 alpha/opaque ground",
         "next_action": "Keep exact RGB original and V2 as reversible diagnostic best. Next use localized foreground color estimates around narrow branches to address remaining blue/white spill, or separate woody stems and seasonal foliage with independently verified support masks and root/grass contacts. Do not repeat hard color threshold. Preserve lower landscape and original handoff; no camera freeze or BASE DONE.",
         "best_master": "region-mazowsze-20261210T1503Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
