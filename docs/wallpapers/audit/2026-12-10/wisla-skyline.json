@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "report": "docs/wallpapers/audit/2026-12-10/wisla-skyline.json",
+  "run_id": "wallpapers-20261210T1404Z-wisla-skyline",
+  "task_id": "region-dolina-wisly:BASE",
+  "source_head": "ddbbee3804e5a36a85012c6b5a3c7bc18db018d9",
+  "lease_commit": "e8d4d49a390746dbf438d92cfd8fadbf580856a6",
+  "decision": "REVERSIBLE_FRACTIONAL_SKYLINE_V2",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source_sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
+  "source_bytes": 2452997,
+  "dimensions": [
+    1672,
+    941
+  ],
+  "reference": {
+    "url": "https://static.polityka.pl/_resource/res/path/8a/e0/8ae06ddc-c3a7-407d-b625-07bb91dee5ac_900x",
+    "reference_blob": "80884625931e8f009989131009588803d02e1de8",
+    "camera_blob": "05bf3dad41bfbac0eb008c42b26078e5a404fed4",
+    "photo_reopened": true
+  },
+  "method": "Local RGB edge transition and column-local sky/forest estimates, fractional coverage and unmixing within five-pixel band. V2 compared with V1 on actual light/dark sky composites and native-pixel crop.",
+  "metrics": {
+    "horizon_edge_range": [
+      176,
+      181
+    ],
+    "v1_transparent": 297622,
+    "v2_transparent": 296298,
+    "v2_partial": 5711,
+    "v2_opaque": 1271343,
+    "opaque_rgb_changed": 0,
+    "protected_below_y195_pixels": 1247312,
+    "protected_below_y195_changed": 0,
+    "edge_model_mae_v1": 4.315369207857275,
+    "edge_model_mae_v2": 1.8786905738607778,
+    "repeat_png": 9,
+    "manifest_files_verified": 11
+  },
+  "archive": {
+    "name": "QA-20261210-Wisla-skyline.zip",
+    "bytes": 12671023,
+    "sha256": "42af42dab762ff0c9c0d6fd6cee6b17d0370a4009a542ee948949af59e4b1578",
+    "entries": 12,
+    "script": "pilot_wisla_skyline.py",
+    "script_sha256": "885220a5b9217eb43d83d4b01a1c862a46301bb4f147b05eb129bf67840ee278",
+    "alpha_sha256": "37e69a24aa5d106a6608a1a4d3db8083053424a08abeb48265a48e19140b6154",
+    "foreground_sha256": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6",
+    "visual_review": "sky-review.png",
+    "detail": "sky-detail.png",
+    "importable": false
+  },
+  "original_zip_full_bytes_verified": true,
+  "original_handoff_unchanged": true,
+  "runtime_review": {
+    "packer_blob": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+    "repository_blob": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+    "engine_blob": "aaad9ef03aec14a05b2a44287128aaa2410473b3",
+    "painter_blob": "a0576909356af3f10a39a06758d5a8d70fa45942",
+    "renderer_blob": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+    "note": "Read actual source; not executed."
+  },
+  "new_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 2,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 57,
+    "TODO": 490,
+    "REVIEW": 1
+  },
+  "limitations": [
+    "One repair pilot, no new generation or second scene. Hiellego HOLD without new donor; no new PR after #38 at initial check; prior receipts not rehashed.",
+    "Some blue haze retained below horizon; dark sky composite is edge diagnostic, not night illumination. No separate water, sand or vegetation, no final production audit.",
+    "Local DNS failed; reference reopened via web. No binary publication; original transfer unchanged. Initial atomic documentation update failed with HTTP/2 connection error."
+  ],
+  "next_action": "Retain exact native master and V2 matte; delineate continuous water branches and narrow channels, dry/wet sand and vegetation separately with registered source-specific contours and local color evidence. Do not equate color/material to depth; preserve all opaque foreground. Advance independent Mazowsze or eligible master if feasible. No camera freeze or BASE DONE."
+}
