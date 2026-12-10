@@ -1489,3 +1489,8 @@ Dwa dokładne oryginały RGB z Termuxa zapisano jako kandydatów na main `fe0e9a
 ## 2026-12-10 — Żuławy: odzyskany master Palczewa
 
 `region-zulawy:BASE` — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Odzyskano rzeczywisty PNG RGB 1672×941 z przerwanej generacji, ponownie obejrzano zdjęcie Pomorskie.eu i master. Rozpoznawalny holender, uszkodzone resztki skrzydeł, ceglany portal, płaskie pola. Niższy kadr tolerowany; portal wymaga uproszczenia i korekty otworu, następnie miękka maska nieba i separacja roślinności. ZIP z identycznym oryginałem, manifest i SHA-256 PASS, HANDOFF WAITING_UPLOAD 1/4; lease zwolniony. 62 DONE / 56 REWORK / 1 REVIEW / 491 TODO, BASE/QA 0/49. Bez nowej generacji w przebiegu odzyskania, pełnego QA i publikacji binarnej. Raport: `docs/wallpapers/audit/2026-12-10/zulawy-first-master.json`.
+
+
+## 2026-12-10 — Żuławy: odwracalna maska nieba V2
+
+Raport: docs/wallpapers/audit/2026-12-10/zulawy-sky-matte.json — ACCEPT_FOR_REPAIR / REWORK / QUEUED. V2: 699128 transparentnych, 6470 częściowych, 867754 nieprzezroczystych pikseli; 0 zmian RGB nieprzezroczystych i poniżej y491. Obejrzano faktyczne kompozyty dzienne/nocne i trzy krawędzie; słabsza obwódka, pozostały końcówki liści/horyzont. 8/8 powtórzeń i 9/9 odczytów archiwum. Oryginał i WAITING_UPLOAD bez zmian, 1/4 aktywnych; 62/610 DONE, 0 nowych BASE/QA. Następnie lokalna korekta portalu lub niezależna Dolina Wisły (kanoniczne zdjęcie ponownie obejrzane). Bez publikacji binarnej, bez zmian runtime/agent/harmonogram.

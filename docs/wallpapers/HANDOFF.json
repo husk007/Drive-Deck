@@ -4892,7 +4892,13 @@
       "lease_released": true,
       "candidate_ids": [
         "region-zulawy-20261210T0902Z-first-master-v1"
-      ]
+      ],
+      "latest_local_sky_matte": {
+        "report": "docs/wallpapers/audit/2026-12-10/zulawy-sky-matte.json",
+        "decision": "REVERSIBLE_SOFT_SKY_MATTE_V2_PARTIAL",
+        "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+        "archive_sha256": "e81b7603dbc70a2aa6e1c0a2322223ebdf762647a08975f430a1d994ec753d36"
+      }
     }
   ],
   "generated_file_drive_egress": {
@@ -12064,5 +12070,69 @@
       "REVIEW": 1,
       "TODO": 491
     }
+  },
+  "last_zulawy_sky_matte": {
+    "run_id": "wallpapers-20261210T1105Z-zulawy-sky-matte",
+    "report": "docs/wallpapers/audit/2026-12-10/zulawy-sky-matte.json",
+    "task_id": "region-zulawy:BASE",
+    "source_head": "519411373f985a6628b98242b9dd718d2c2d02f7",
+    "lease_commit": "9b4dbb291a4513b699f2d242d9e6c577aa4ea49f",
+    "decision": "REVERSIBLE_SOFT_SKY_MATTE_V2_PARTIAL",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+    "source_bytes": 2870658,
+    "reference": {
+      "url": "https://pomorskie.eu/wp-content/uploads/2022/07/palczewo-1024x767.jpg",
+      "reference_blob": "6bdc4fca63e0628da00767df139d2dd963eba636",
+      "camera_blob": "0a41f430551cd22588c8a5eb676d4aabfce66956",
+      "photo_reopened": true
+    },
+    "method": "Spatial polynomial sky estimate from clear RGB pixels, y<491; V1 hard threshold, V2 projected fractional alpha from nearest foreground and narrow edge RGB recovery. Actual day/night composites and 3 edge crops inspected.",
+    "metrics": {
+      "v1_transparent": 701176,
+      "v2_transparent": 699128,
+      "v2_partial": 6470,
+      "v2_opaque": 867754,
+      "opaque_rgb_changed": 0,
+      "protected_below_y491_changed": 0,
+      "protected_below_y491_nonopaque": 0,
+      "edge_mae_v1": 1.031599449926753,
+      "edge_mae_v2": 1.0413783199145505,
+      "repeat_outputs_verified": 8,
+      "archive_entries_verified": 9
+    },
+    "archive": {
+      "name": "QA-20261210-Zulawy-sky-matte.zip",
+      "bytes": 7800473,
+      "sha256": "e81b7603dbc70a2aa6e1c0a2322223ebdf762647a08975f430a1d994ec753d36",
+      "script": "pilot_zulawy_matte.py",
+      "script_sha256": "4ceb31e3ce161602045d184c6e85052de77a7cf93c691ed4f74ec8d022a89ced",
+      "alpha_sha256": "92187bb3994ad77012269138331b7e9b20354204933e26ea2b59d0136ebca750",
+      "foreground_sha256": "31aee0f0080f2e19bec2932b729f1fb54594a4e97bbd56778054215c7f725b75",
+      "importable": false,
+      "visual_review": "sky-review.png",
+      "detail": "sky-detail.png"
+    },
+    "original_handoff_unchanged": true,
+    "original_zip_crc_manifest_and_byte_identity": true,
+    "production_ready": false,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "active_handoffs": 1,
+    "lease_released": true,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 56,
+      "REVIEW": 1,
+      "TODO": 491
+    },
+    "next_action": "Retain exact native RGB and provisional V2 matte. Local art correction of simple open brick arch, door and mound contact before camera freeze, re-register affected domains; refine mixed timber/leaf tips and far-horizon haze only on localized evidence. Advance independent region-dolina-wisly:BASE: canonical photo reopened 2026-12-10, preserve connected branches around vegetated sand island, dry/wet sand and vegetation; no baked clouds/reflections. REF and camera blobs unchanged. Separate RESERVED lease before generation.",
+    "limitations": [
+      "One repair pilot, no second scene or generation. No new PR after #38; original WAITING_UPLOAD unchanged.",
+      "V2 improves visual halo but model-based edge recompose error marginally higher; pale leaf tips and distant haze remain. No full role separation, portal edit, final QA.",
+      "Local DNS failed; no binary upload or production audit. Hiellego donor unavailable in mounted inputs. Runtime and packer read, not executed."
+    ]
   }
 }
