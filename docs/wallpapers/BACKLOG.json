@@ -116,24 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T0757Z-drawsko-backing-water",
-    "task_ids": [
-      "region-pojezierze-pomorskie:BASE"
-    ],
-    "started_at": "2026-12-10T07:57:03Z",
-    "heartbeat_at": "2026-12-10T07:57:03Z",
-    "expires_at": "2026-12-10T08:52:03Z",
-    "source_commit": "0b7e05725ca07e927a3f7884cb9c339096eab307",
-    "mode": "native_local_donor_pilot"
-  },
+  "active_run": null,
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 54,
+    "REWORK": 55,
     "TODO": 492,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -37525,7 +37514,7 @@
       "id": "region-pojezierze-pomorskie:BASE",
       "scene_id": "region-pojezierze-pomorskie",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-pojezierze-pomorskie:REF"
       ],
@@ -37553,11 +37542,11 @@
       "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "HOLD",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Registered same-image water donor, bounded backing test and withheld visible-water validation; no full crown or geometry approval",
-        "next_action": "Keep exact master and skyline/water/contact evidence. Do not repeat broad threshold edge passes. Next reconstruct occluded water using registered source-specific lake texture donor from same scene or targeted art input; separate full foreground crowns, verify occlusion and actual composites. If unavailable, advance independent executable BASE instead; no camera freeze.",
+        "active_method": null,
+        "next_action": "HOLD repeated local backing-donor method: retain original RGB, skyline/water/contact evidence and bounded V3 backing (15,737 pixels, covered by unchanged foreground), but exposed seams and incomplete crown ownership remain. Resume only on a registered full foreground/crown alpha and source-specific larger backing art/texture repair with actual exposed-water continuity; do not expand the same strip or repeat the same threshold/donor variants. Advance independent eligible BASE (region-zulawy, region-dolina-wisly, region-mazowsze; REF DONE) meanwhile. No camera freeze or BASE DONE.",
         "progress_evidence_required": true,
         "active_source": {
           "candidate_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
@@ -37723,6 +37712,22 @@
           },
           "production_ready": false,
           "next_action": "Keep exact master and skyline/water/contact evidence. Do not repeat broad threshold edge passes. Next reconstruct occluded water using registered source-specific lake texture donor from same scene or targeted art input; separate full foreground crowns, verify occlusion and actual composites. If unavailable, advance independent executable BASE instead; no camera freeze."
+        },
+        "failure_key": "DRAWSKO_BOUNDED_DONOR_EXPOSED_SEAMS_AND_CROWN_ALPHA",
+        "resume_condition": "HOLD repeated local backing-donor method: retain original RGB, skyline/water/contact evidence and bounded V3 backing (15,737 pixels, covered by unchanged foreground), but exposed seams and incomplete crown ownership remain. Resume only on a registered full foreground/crown alpha and source-specific larger backing art/texture repair with actual exposed-water continuity; do not expand the same strip or repeat the same threshold/donor variants. Advance independent eligible BASE (region-zulawy, region-dolina-wisly, region-mazowsze; REF DONE) meanwhile. No camera freeze or BASE DONE.",
+        "last_bounded_backing": {
+          "report": "docs/wallpapers/audit/2026-12-10/drawsko-bounded-backing-water.json",
+          "run_id": "wallpapers-20261210T0757Z-drawsko-backing-water",
+          "source_sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+          "decision": "PARTIAL_BACKING_CANDIDATE_ONLY_HOLD_EXPOSED_SEAMS",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "new_backing_pixels": 15737,
+          "water_core_preserved_pixels": 230472,
+          "reconstruction_differences": 0,
+          "selected_variant": "v3",
+          "archive_sha256": "6cec85edd1b4f999dbd3f4410b3937859d11a7d96e4c8db89e7b5df260dc4b8f",
+          "production_ready": false,
+          "next_action": "HOLD repeated local backing-donor method: retain original RGB, skyline/water/contact evidence and bounded V3 backing (15,737 pixels, covered by unchanged foreground), but exposed seams and incomplete crown ownership remain. Resume only on a registered full foreground/crown alpha and source-specific larger backing art/texture repair with actual exposed-water continuity; do not expand the same strip or repeat the same threshold/donor variants. Advance independent eligible BASE (region-zulawy, region-dolina-wisly, region-mazowsze; REF DONE) meanwhile. No camera freeze or BASE DONE."
         }
       },
       "resume_condition": "Keep exact master and skyline/water/contact evidence. Do not repeat broad threshold edge passes. Next reconstruct occluded water using registered source-specific lake texture donor from same scene or targeted art input; separate full foreground crowns, verify occlusion and actual composites. If unavailable, advance independent executable BASE instead; no camera freeze."
@@ -49015,5 +49020,19 @@
     "active_handoffs": 0,
     "new_done": 0,
     "new_generations": 0
+  },
+  "last_drawsko_bounded_backing": {
+    "report": "docs/wallpapers/audit/2026-12-10/drawsko-bounded-backing-water.json",
+    "run_id": "wallpapers-20261210T0757Z-drawsko-backing-water",
+    "source_sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+    "decision": "PARTIAL_BACKING_CANDIDATE_ONLY_HOLD_EXPOSED_SEAMS",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "new_backing_pixels": 15737,
+    "water_core_preserved_pixels": 230472,
+    "reconstruction_differences": 0,
+    "selected_variant": "v3",
+    "archive_sha256": "6cec85edd1b4f999dbd3f4410b3937859d11a7d96e4c8db89e7b5df260dc4b8f",
+    "production_ready": false,
+    "next_action": "HOLD repeated local backing-donor method: retain original RGB, skyline/water/contact evidence and bounded V3 backing (15,737 pixels, covered by unchanged foreground), but exposed seams and incomplete crown ownership remain. Resume only on a registered full foreground/crown alpha and source-specific larger backing art/texture repair with actual exposed-water continuity; do not expand the same strip or repeat the same threshold/donor variants. Advance independent eligible BASE (region-zulawy, region-dolina-wisly, region-mazowsze; REF DONE) meanwhile. No camera freeze or BASE DONE."
   }
 }

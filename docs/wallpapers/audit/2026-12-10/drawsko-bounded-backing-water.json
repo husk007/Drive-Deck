@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261210T0757Z-drawsko-backing-water",
+  "task_id": "region-pojezierze-pomorskie:BASE",
+  "scene_id": "region-pojezierze-pomorskie",
+  "source_head": "0b7e05725ca07e927a3f7884cb9c339096eab307",
+  "lease_commit": "31fce713cc09c9d61e6ee08ea548657a7470a04a",
+  "decision": "PARTIAL_BACKING_CANDIDATE_ONLY_HOLD_EXPOSED_SEAMS",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "source": {
+    "master_path": "assets/wallpapers/candidates/region-pojezierze-pomorskie-local-intake-3fa0404700e767a2/master.png",
+    "handoff_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master",
+    "handoff_state": "REVIEWED",
+    "sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+    "bytes": 2965759,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "receipt_blob": "4980bd416a04ded930a4b0e43a7c5f8632a5d67f",
+    "local_original_sha256_matches_receipt": true,
+    "reference_url": "https://rowery.wzp.pl/media/photos/941/original.jpg",
+    "reference_blob": "cb016331c77fac7721877a4bd81e92896995f50a",
+    "camera_blob": "e19de1bc2d877138a881f8b269562ef3b417523a",
+    "reference_reobserved": true,
+    "reference_visual": "Reference and native master both show low forested hills, left peninsula, water and foreground slope. Master is a wider interpretation with more symmetrical headlands; no change to scene identity or original camera in this pilot. Reference pixels not used."
+  },
+  "method": {
+    "prior_water_core_sha256": "eec0a9ab9bc0996f4671505b5d49d2c852ee90f2c3800f2d1b1945622f3fe241",
+    "prior_skyline_rgba_sha256": "94b0656e6c8a8cc98435773da12dc3637a5033ad20c95f51c58f4b82965fc047",
+    "prior_contact_sha256": "789581909a144080607971377ddd1c5db09f6bfe336e5921bdfff5bb115cdda1",
+    "bounds_xyxy": [
+      740,
+      455,
+      1300,
+      551
+    ],
+    "donor_x_half_open": [
+      580,
+      640
+    ],
+    "max_extension_px": 18,
+    "donor": "Same scanline real water texture from 5px-eroded core, mirrored indexing; V1 low-pass local tone correction; V2 boundary anchoring, visibly contaminated by mixed edge; V3 uses only eroded core normalized Gaussian lowpass (sigma 7), clipped per-channel correction +/-18. Existing water core and original foreground remain exact.",
+    "holdout_rectangles_xyxy": [
+      [
+        780,
+        425,
+        804,
+        449
+      ],
+      [
+        900,
+        420,
+        924,
+        444
+      ],
+      [
+        1170,
+        425,
+        1194,
+        449
+      ]
+    ],
+    "selected": "V3 visually less green ghosting than V2; not approved exposed-water layer, V2 has lower numerical error. V1 and V2 retained in diagnostic archive."
+  },
+  "metrics": {
+    "backing_before_px": 0,
+    "backing_after_px": 15737,
+    "water_core_preserved_px": 230472,
+    "contact_overlap_px": 6920,
+    "unapproved_gap_candidates_under_backing_px": 95,
+    "withheld_visible_water_pixels": 1728,
+    "withheld_mae_8bit": {
+      "nearest_pixel": 4.39,
+      "v1": 4.937,
+      "v2": 4.266,
+      "v3": 5.045
+    },
+    "recomposed_rgba_differences": 0,
+    "outside_domain_nonzero_pixels": 0,
+    "repeat_encode_decode_pass": "8/8",
+    "zip_readback": "10/10",
+    "new_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0
+  },
+  "artifacts": {
+    "archive": {
+      "name": "QA-20261210-Drawsko-backing.zip",
+      "bytes": 14107455,
+      "sha256": "6cec85edd1b4f999dbd3f4410b3937859d11a7d96e4c8db89e7b5df260dc4b8f",
+      "scope": "Conversation diagnostic attachment; not Termux production handoff, not remote binary persistence"
+    },
+    "script": {
+      "name": "pilot_drawsko_backing.py",
+      "sha256": "9d75d763850aa04d7aac606b2699b7b89ca951a0a0862d1c466a2b934180e506"
+    },
+    "outputs": {
+      "water-backing-rgba.png": {
+        "sha256": "a3c6b18849dc0a8368d242c183d192bd6a1826f8e44cd26d4e2040061f7c32c5",
+        "bytes": 400553
+      },
+      "foreground-complement-rgba.png": {
+        "sha256": "e3b55fbfd2813a49010897a5b0319104e707635a1651cf48ec268116e3909dbf",
+        "bytes": 2338640
+      },
+      "backing-domain.png": {
+        "sha256": "9e9b77cd31d5570eb6a47141f20a81d8349d81e8d1faa8c5b2f574d803a28cd5",
+        "bytes": 3477
+      },
+      "recomposition.png": {
+        "sha256": "94b0656e6c8a8cc98435773da12dc3637a5033ad20c95f51c58f4b82965fc047",
+        "bytes": 2691869
+      },
+      "backing-review.png": {
+        "sha256": "96b1fd258000518c9746dffd727fb1082a3baa7b38c62c5446d46514dc264657",
+        "bytes": 1014935
+      }
+    }
+  },
+  "runtime_review": {
+    "packer_blob": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+    "canvas": [
+      1672,
+      941
+    ],
+    "schema": 1,
+    "repository_blob": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+    "renderer_blob": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81",
+    "note": "Actual code read, no change or runtime test."
+  },
+  "limitations": [
+    "Exposed preview still contains small visible seams and hard cut at end of bounded region. Hidden shoreline/bed is not known truth; full crown alpha and hidden terrain not reconstructed.",
+    "No full new binary remote readback; existing local master matches actual receipt. DNS in local Python environment unavailable. No native production audit/optimizer or complete day/night previews.",
+    "Hiellego remains HOLD pending new registered art donor. No second scene, no new generation. Latest PR #38; zero active handoffs."
+  ],
+  "next_action": "HOLD repeated local backing-donor method: retain original RGB, skyline/water/contact evidence and bounded V3 backing (15,737 pixels, covered by unchanged foreground), but exposed seams and incomplete crown ownership remain. Resume only on a registered full foreground/crown alpha and source-specific larger backing art/texture repair with actual exposed-water continuity; do not expand the same strip or repeat the same threshold/donor variants. Advance independent eligible BASE (region-zulawy, region-dolina-wisly, region-mazowsze; REF DONE) meanwhile. No camera freeze or BASE DONE.",
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 55,
+    "TODO": 492,
+    "REVIEW": 1
+  }
+}

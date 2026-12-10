@@ -1479,3 +1479,8 @@ Odzyskano rzeczywisty master 1672×941 RGB, 2965759 B, SHA-256 3fa0404700e767a2f
 ## 2026-12-10 — Białowieża i Drawsko: odbiór intake #37/#38
 
 Dwa dokładne oryginały RGB z Termuxa zapisano jako kandydatów na main `fe0e9a2a6cc4e7cc33a7362fe47dc895e44634a3`. Niezależne SHA-256 6/6 danych receipt, 8/8 pełnych odczytów main identycznych z PR, 2/2 pary REF/camera i 2/2 lokalne oryginały. Obejrzano oba JPEG; zachowano wcześniejszą ocenę referencji i wszystkie dowody napraw. ACCEPT_FOR_REPAIR / REWORK / QUEUED; HANDOFF REVIEWED, kolejka 2/4 → 0/4. 62/610 DONE, 55 REWORK, 1 REVIEW, 492 TODO; BASE/QA 0/49. Bez nowych generacji, napraw pikselowych i produkcyjnego QA. PR pozostawiono jako draft. Raport: `docs/wallpapers/audit/2026-12-10/bialowieza-drawsko-intake-reconciliation.json`.
+
+
+## 2026-12-10 — Drawsko: ograniczona rekonstrukcja wody za koronami
+
+- region-pojezierze-pomorskie:BASE: 15 737 pikseli roboczego podkładu z rzeczywistej tafli tej samej sceny; zachowano 230 472 piksele rdzenia i identyczny kompozyt RGBA (0 różnic). V1/V2/V3 sprawdzone; V3 ogranicza kolorowe obwódki względem V2, ale odsłonięty podkład nadal ma widoczne szwy. HOLD tej metody, zachować master ACCEPT_FOR_REPAIR. Bez zamrożenia kamery i BASE DONE. Następne niezależne TODO: Żuławy, Dolina Wisły, Mazowsze (REF DONE). Raport: `docs/wallpapers/audit/2026-12-10/drawsko-bounded-backing-water.json`; ZIP diagnostyczny 10/10, nie do importu. 62 DONE / 55 REWORK / 1 REVIEW / 492 TODO; 0/4 aktywnych handoffów.
