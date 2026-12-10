@@ -116,13 +116,22 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261210T0000Z-bialowieza-deadwood",
+    "started_at": "2026-12-10T00:05:00Z",
+    "expires_at": "2026-12-10T01:05:00Z",
+    "task_ids": [
+      "region-bialowieza:BASE"
+    ],
+    "source_commit": "42ddf31f4b21e9a301bc07b1e88cdfa3d39ce58d"
+  },
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 54,
+    "REWORK": 53,
     "TODO": 493,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -36521,7 +36530,7 @@
       "id": "region-bialowieza:BASE",
       "scene_id": "region-bialowieza",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-bialowieza:REF"
       ],
@@ -36542,14 +36551,14 @@
         "2026-12-09: Actual native PNG reopened and viewed. Compared with actual 1280x850 preview and original of Jacek Karczmarz's 2010 Commons photograph in this run. Recognizable old-growth forest, massive diagonal fallen trunk, central splintered exposed wood, scattered debris, moss, upright trunks at multiple depths and understory. No buildings, water, sky opening, path, wildlife, precipitation or artificial illumination. Candidate has a more intact and mossy left trunk, less shattered wood extending toward lower left and less dense understory than reference; wider alternative composition, more diffuse illumination and thicker right tree acceptable before camera freeze, not exact photographic reconstruction. No fatal defect. Baked green foliage/moss, contacts and hidden substrate need separation; not a neutral production BASE. Retain exact native master. First delineate visible deadwood footprint and preserve wood-to-ground contacts, with moss distinct from deciduous leaves and understory; use actual source-aware masks and inspect edge and recomposition evidence. Next separate living trunks/roots at correct depths, leaf/understory and reconstructed neutral ground/occluded wood; do not infer depth solely from color. Assess more fragmented foreground wood only if locally useful, preserve good geometry. No invented sky, architecture, lights or water; evidence for any future waivers. Do not freeze camera or mark BASE DONE until full layers, registered composites, production audit and remote full SHA-256 readback. Report: docs/wallpapers/audit/2026-12-09/bialowieza-first-master-recovery.json"
       ],
       "queue_order": 540,
-      "updated_at": "2026-12-09T21:59:32Z",
+      "updated_at": "2026-12-10T00:05:00Z",
       "attempts": 1,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": null,
+        "active_method": "Manual source-specific deadwood footprint with conservative moss and visible wood ownership, preserve source pixels",
         "progress_evidence_required": true,
         "next_action": "Retain exact native master. First delineate visible deadwood footprint and preserve wood-to-ground contacts, with moss distinct from deciduous leaves and understory; use actual source-aware masks and inspect edge and recomposition evidence. Next separate living trunks/roots at correct depths, leaf/understory and reconstructed neutral ground/occluded wood; do not infer depth solely from color. Assess more fragmented foreground wood only if locally useful, preserve good geometry. No invented sky, architecture, lights or water; evidence for any future waivers. Do not freeze camera or mark BASE DONE until full layers, registered composites, production audit and remote full SHA-256 readback.",
         "best_master": "region-bialowieza-20261209T2100Z-first-master-v1",
