@@ -16476,6 +16476,67 @@
         "archive_entry_readback_pass": 12
       },
       "next_action": "Keep native RGB and selected V2 skyline as reversible source-specific matte. Delineate visible continuous lake and shoreline/reed contact with foreground crown occlusion; preserve skyline and opaque forest. Do not treat water color as depth; later repair small mixed crown tips only with new evidence. No camera freeze or BASE DONE until neutral layers, actual production composite, audit and native main readback."
+    },
+    {
+      "id": "region-mazowsze-20261210T2103Z-local-color-v3",
+      "run_id": "wallpapers-20261210T2103Z-mazowsze-local-color",
+      "report": "docs/wallpapers/audit/2026-12-10/mazowsze-local-color.json",
+      "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+      "foreground_sha256": "0f0ec9a4f9844885c02ec81f62f8159933dfe39b7a82365c600178d9e0f3f28d",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "decision": "OPTIONAL_BOUNDED_BLUE_DESPILL_V3",
+      "local_only": true,
+      "production_ready": false,
+      "archive": {
+        "name": "QA-20261210-Mazowsze-local-color.zip",
+        "bytes": 19037106,
+        "sha256": "cd86576f8202ac608ea9ae754f9bad1bc3f1b854778833aae7ddcd99cda41ca7",
+        "entries": 11,
+        "visual_review": "edge-review.png",
+        "detail": "light-dark-detail.png",
+        "script": "repair.py",
+        "selected": {
+          "name": "foreground-v3.png",
+          "bytes": 3153089,
+          "sha256": "0f0ec9a4f9844885c02ec81f62f8159933dfe39b7a82365c600178d9e0f3f28d",
+          "mode": "RGBA"
+        },
+        "production_handoff": false
+      },
+      "metrics": {
+        "domain_pixels": 19090,
+        "alpha_changed": 0,
+        "opaque_changed": 0,
+        "protected_lower_changed": 0,
+        "outside_domain_changed": 0,
+        "v2": {
+          "weighted_positive_blue_excess": 6.9818620681762695,
+          "model_mae_domain": 2.9989609718322754,
+          "model_mae_partial": 2.246968984603882
+        },
+        "v3": {
+          "changed_pixels": 19090,
+          "weighted_positive_blue_excess": 3.5130348205566406,
+          "model_mae_domain": 4.139400482177734,
+          "model_mae_partial": 2.5003321170806885,
+          "max_composite_delta": 10.439215660095215
+        },
+        "v4": {
+          "changed_pixels": 19090,
+          "weighted_positive_blue_excess": 4.4453630447387695,
+          "model_mae_domain": 8.200298309326172,
+          "model_mae_partial": 3.402512311935425,
+          "max_composite_delta": 14.470588684082031
+        },
+        "repeat_png": 8,
+        "archive_entries_verified": 11
+      },
+      "next_action": "Preserve exact native RGB and original V2 alpha plus optional bounded V3 RGB correction. The remaining thin pale fringes require a different method: independently trace localized branch/leaf coverage and solve foreground/alpha together on confirmed mixed pixels, or separate woody stems from seasonal foliage. Do not repeat fixed-alpha donor chroma correction without a new defect domain. No camera freeze or BASE DONE.",
+      "new_done": 0,
+      "task_id": "region-mazowsze:BASE",
+      "scene_id": "region-mazowsze",
+      "status": "REWORK",
+      "source_master": "region-mazowsze-20261210T1503Z-first-master-v1"
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -25783,5 +25844,62 @@
       "DNS api.github.com failed with temporary name resolution. No binary upload or full production audit; diagnostic PNGs only. No new PR identified; existing remote receipts not independently rehashed."
     ],
     "lease_released": true
+  },
+  "last_mazowsze_local_color": {
+    "id": "region-mazowsze-20261210T2103Z-local-color-v3",
+    "run_id": "wallpapers-20261210T2103Z-mazowsze-local-color",
+    "report": "docs/wallpapers/audit/2026-12-10/mazowsze-local-color.json",
+    "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+    "foreground_sha256": "0f0ec9a4f9844885c02ec81f62f8159933dfe39b7a82365c600178d9e0f3f28d",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "OPTIONAL_BOUNDED_BLUE_DESPILL_V3",
+    "local_only": true,
+    "production_ready": false,
+    "archive": {
+      "name": "QA-20261210-Mazowsze-local-color.zip",
+      "bytes": 19037106,
+      "sha256": "cd86576f8202ac608ea9ae754f9bad1bc3f1b854778833aae7ddcd99cda41ca7",
+      "entries": 11,
+      "visual_review": "edge-review.png",
+      "detail": "light-dark-detail.png",
+      "script": "repair.py",
+      "selected": {
+        "name": "foreground-v3.png",
+        "bytes": 3153089,
+        "sha256": "0f0ec9a4f9844885c02ec81f62f8159933dfe39b7a82365c600178d9e0f3f28d",
+        "mode": "RGBA"
+      },
+      "production_handoff": false
+    },
+    "metrics": {
+      "domain_pixels": 19090,
+      "alpha_changed": 0,
+      "opaque_changed": 0,
+      "protected_lower_changed": 0,
+      "outside_domain_changed": 0,
+      "v2": {
+        "weighted_positive_blue_excess": 6.9818620681762695,
+        "model_mae_domain": 2.9989609718322754,
+        "model_mae_partial": 2.246968984603882
+      },
+      "v3": {
+        "changed_pixels": 19090,
+        "weighted_positive_blue_excess": 3.5130348205566406,
+        "model_mae_domain": 4.139400482177734,
+        "model_mae_partial": 2.5003321170806885,
+        "max_composite_delta": 10.439215660095215
+      },
+      "v4": {
+        "changed_pixels": 19090,
+        "weighted_positive_blue_excess": 4.4453630447387695,
+        "model_mae_domain": 8.200298309326172,
+        "model_mae_partial": 3.402512311935425,
+        "max_composite_delta": 14.470588684082031
+      },
+      "repeat_png": 8,
+      "archive_entries_verified": 11
+    },
+    "next_action": "Preserve exact native RGB and original V2 alpha plus optional bounded V3 RGB correction. The remaining thin pale fringes require a different method: independently trace localized branch/leaf coverage and solve foreground/alpha together on confirmed mixed pixels, or separate woody stems from seasonal foliage. Do not repeat fixed-alpha donor chroma correction without a new defect domain. No camera freeze or BASE DONE.",
+    "new_done": 0
   }
 }
