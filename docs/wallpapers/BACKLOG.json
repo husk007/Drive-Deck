@@ -116,13 +116,22 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261210T0058Z-bialowieza-living-trunks",
+    "started_at": "2026-12-10T00:58:10Z",
+    "expires_at": "2026-12-10T01:58:10Z",
+    "task_ids": [
+      "region-bialowieza:BASE"
+    ],
+    "source_commit": "8375341371587384c5c89dca3eb0328d7921cfb5"
+  },
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 54,
+    "REWORK": 53,
     "TODO": 493,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -36521,7 +36530,7 @@
       "id": "region-bialowieza:BASE",
       "scene_id": "region-bialowieza",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-bialowieza:REF"
       ],
@@ -36547,10 +36556,10 @@
       "attempts": 1,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": null,
+        "active_method": "Manual source-specific visible living-trunk and root-contact ownership; protect prior deadwood/moss and preserve all source pixels",
         "progress_evidence_required": true,
         "next_action": "Preserve the exact RGB master and V2 conservative wood/moss ownership. Next trace living foreground trunk/root contacts and distinguish moss on living trunks from deciduous undergrowth; fill missed branches and uncertain gaps using localized contours, not another global hue threshold. Hidden ground reconstruction requires a registered donor/edit; do not treat visible ownership as a standalone alpha layer or depth. No camera freeze or BASE DONE.",
         "best_master": "region-bialowieza-20261209T2100Z-first-master-v1",
