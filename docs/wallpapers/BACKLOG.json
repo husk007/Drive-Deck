@@ -116,9 +116,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261210T1758Z-wisla-water",
+    "task_ids": [
+      "region-dolina-wisly:BASE"
+    ],
+    "started_at": "2026-12-10T17:58:05Z",
+    "heartbeat_at": "2026-12-10T17:58:05Z",
+    "expires_at": "2026-12-10T18:48:05Z",
+    "source_commit": "6f31ea946b07a1ef24ad14c3965ee5b699b54345",
+    "mode": "native_local_candidate_mask"
+  },
   "updated_on": "2026-12-10",
-  "status_counts": {"DONE":62,"REWORK":58,"TODO":489,"REVIEW":1},
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 57,
+    "TODO": 489,
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
+  },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
     "attempts": 0,
@@ -38446,7 +38462,7 @@
       "id": "region-dolina-wisly:BASE",
       "scene_id": "region-dolina-wisly",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-dolina-wisly:REF"
       ],
@@ -38477,15 +38493,18 @@
         "next_action": "Use canonical image, not substitute Annopol. Preserve connected water channels around the island and separate wet sand from permanent land, fixed vegetation islands and floodplain. Do not bake the cloud reflections, sunshine, sky or weather; no exact shooting location claim. No source pixels copied."
       },
       "updated_at": "2026-12-10",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261210T1758Z-wisla-water",
+        "expires_at": "2026-12-10T18:48:05Z"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
         "next_action": "Retain exact native master and V2 matte; delineate continuous water branches and narrow channels, dry/wet sand and vegetation separately with registered source-specific contours and local color evidence. Do not equate color/material to depth; preserve all opaque foreground. Advance independent Mazowsze or eligible master if feasible. No camera freeze or BASE DONE.",
-        "active_method": null,
+        "active_method": "Registered source-specific water/sand/vegetation contours with local color confidence, no depth assignment",
         "best_master": "region-dolina-wisly-20261210T1201Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "progress_evidence": {
@@ -49345,8 +49364,7 @@
     },
     "production_ready": false,
     "next_action": "Keep exact RGB original; document alternate frame before camera freeze. Start sky matte using local blue-sky model preserving thin branches and translucent leaves, then distinguish woody trunks/shoots from seasonal leaves, verify actual root/grass contacts and occlusion, separate road and ground materials. Inspect registered light/dark sky composites and seasonal variants; no camera freeze, N_A or BASE DONE yet."
-  }
-,
+  },
   "last_mazowsze_branch_matte": {
     "schema_version": 1,
     "run_id": "wallpapers-20261210T1655Z-mazowsze-branch-matte",
