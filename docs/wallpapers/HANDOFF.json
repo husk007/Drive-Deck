@@ -4789,6 +4789,12 @@
           "REVIEW": 1
         },
         "next_action": "Keep native RGB and selected V2 skyline as reversible source-specific matte. Delineate visible continuous lake and shoreline/reed contact with foreground crown occlusion; preserve skyline and opaque forest. Do not treat water color as depth; later repair small mixed crown tips only with new evidence. No camera freeze or BASE DONE until neutral layers, actual production composite, audit and native main readback."
+      },
+      "latest_local_water_qa": {
+        "report": "docs/wallpapers/audit/2026-12-10/drawsko-water-ownership.json",
+        "decision": "VISIBLE_WATER_OWNERSHIP_V2_PARTIAL",
+        "production_ready": false,
+        "archive": "QA-20261210-Drawsko-water.zip"
       }
     }
   ],
@@ -11773,5 +11779,65 @@
       "REVIEW": 1
     },
     "next_action": "Keep native RGB and selected V2 skyline as reversible source-specific matte. Delineate visible continuous lake and shoreline/reed contact with foreground crown occlusion; preserve skyline and opaque forest. Do not treat water color as depth; later repair small mixed crown tips only with new evidence. No camera freeze or BASE DONE until neutral layers, actual production composite, audit and native main readback."
+  },
+  "last_drawsko_water_ownership": {
+    "schema_version": 1,
+    "run_id": "wallpapers-20261210T0457Z-drawsko-water",
+    "report": "docs/wallpapers/audit/2026-12-10/drawsko-water-ownership.json",
+    "task_id": "region-pojezierze-pomorskie:BASE",
+    "source_head": "ea098d288e99b0645f7ca74fd2d5a4ab507242c1",
+    "lease_commit": "80439f11b308fed166acac25e8ac74095b2a1aea",
+    "decision": "VISIBLE_WATER_OWNERSHIP_V2_PARTIAL",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+    "source_bytes": 2965759,
+    "reference": {
+      "reference_blob": "cb016331c77fac7721877a4bd81e92896995f50a",
+      "camera_blob": "e19de1bc2d877138a881f8b269562ef3b417523a",
+      "previous_visual_review_retained": true,
+      "reference_photo_not_reobserved": true
+    },
+    "method": "Bounded native RGB connected-component water classification; initial polygon clipped headland water, replaced with broad y311–670 corridor. One-pixel soft fringe V2 conservative; exact hard core/complement split of prior RGBA matte; selective color probe inspected full and two edge crops.",
+    "metrics": {
+      "initial_core_pixels": 228285,
+      "core_pixels": 230472,
+      "soft_v1_pixels": 4128,
+      "soft_v2_pixels": 3392,
+      "v2_support": 233864,
+      "outside_mask_changed": 0,
+      "skyline_overlap": 0,
+      "reconstruction_differences": 0,
+      "repeat_decode_pass": 6,
+      "archive_entry_readback_pass": 10
+    },
+    "archive": {
+      "name": "QA-20261210-Drawsko-water.zip",
+      "bytes": 6297302,
+      "sha256": "22e09dbbbce16aff9d011f06549f79b1e661349e6aea502e90398c743e094b71",
+      "entries": 10,
+      "visual_review": "water-review.png",
+      "detail": "water-edge-review.png",
+      "reproduction_script": "pilot_drawsko_water.py",
+      "script_sha256": "3d44358e727a854ff70fa4d8ab4bc6ac7714f6ca3400fa8aa2d4bb7c9cf280e5",
+      "water_mask_sha256": "293d5d49faec5664c74a013e6a20d7e7fa706fd6d4f846372014a28fd2c944ac",
+      "production_handoff": false
+    },
+    "limitations": [
+      "Visible lake only; small gaps inside crowns, mixed water/green shoreline pixels not solved, no hidden water reconstruction or depth classification.",
+      "Original master retained; no final production audit, no new generation, no second scene, packer fetch at attempted path 404; runtime not reverified.",
+      "No new PR after #36 at initial check; prior intake receipts not rehashed this run."
+    ],
+    "new_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "active_handoffs": 2,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 55,
+      "TODO": 492,
+      "REVIEW": 1
+    },
+    "production_ready": false,
+    "next_action": "Retain original, V2 skyline and V2 visible-water mask. Separate mixed reed/shore transition and foreground crown occlusion, reconstruct hidden water only with documented source-specific method; no depth inference or camera freeze."
   }
 }
