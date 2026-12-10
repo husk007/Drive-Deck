@@ -1,3 +1,7 @@
+## 2026-12-10 — Mazowsze, miejscowa korekta barwy gałęzi
+
+`region-mazowsze:BASE`: V3 jako opcjonalna korekta RGB przy niezmienionej alfie V2. Zweryfikowany oryginał i V2, ponownie obejrzana fotografia oraz kompozyty na jasnym i ciemnym tle. 19 090 pikseli częściowej alfy zmienionych; 0 zmian alfy, nieprzezroczystych pikseli i dolnego krajobrazu. Wskaźnik ważonego nadmiaru niebieskiego względem lokalnego donora 6,982 → 3,513; błąd modelowej rekonstrukcji na obszarze korekty 2,999 → 4,139 (kompromis, nie dowód prawdziwej alfy). V4 niewybrany (większy błąd 8,200). Nadal jasne obwódki cienkich pędów; nie powtarzać tej samej metody, następnie lokalne wspólne oszacowanie pokrycia i koloru lub separacja drewna/liści. Zachować V2 i oryginał. ZIP diagnostyczny `QA-20261210-Mazowsze-local-color.zip` 19 037 106 B, SHA-256 `cd86576f8202ac608ea9ae754f9bad1bc3f1b854778833aae7ddcd99cda41ca7`, 8/8 PNG i 11/11 wpisów odczytanych. Raport: `docs/wallpapers/audit/2026-12-10/mazowsze-local-color.json`. Brak nowego PR po #38, 3/4 handoffy, 62/610 DONE, 0 BASE/QA, brak publikacji binarnej. Lease zwolniony, ACCEPT_FOR_REPAIR / REWORK / QUEUED.
+
 
 
 ## 2026-12-10 — Dolina Wisły: odzyskana iteracja brzegu, rdzenie V4
