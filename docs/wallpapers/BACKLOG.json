@@ -116,14 +116,9 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {"run_id":"wallpapers-20261210T1655Z-mazowsze-branch-matte","started_at":"2026-12-10T16:55:08Z","heartbeat_at":"2026-12-10T16:55:08Z","expires_at":"2026-12-10T18:55:08Z","task_ids":["region-mazowsze:BASE"],"source_head":"676c9eb27d142b28b1850359220e41f8ead7a688"},
   "updated_on": "2026-12-10",
-  "status_counts": {
-    "DONE": 62,
-    "REWORK": 58,
-    "TODO": 489,
-    "REVIEW": 1
-  },
+  "status_counts": {"DONE":62,"REWORK":57,"TODO":489,"REVIEW":1,"IN_PROGRESS":1},
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
     "attempts": 0,
@@ -38860,7 +38855,7 @@
       "id": "region-mazowsze:BASE",
       "scene_id": "region-mazowsze",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-mazowsze:REF"
       ],
@@ -38879,15 +38874,24 @@
         "2026-12-10: recovered actual prior generation, viewed canonical photograph and native master, ACCEPT_FOR_REPAIR; exact original ZIP verified, WAITING_UPLOAD. docs/wallpapers/audit/2026-12-10/mazowsze-first-master.json"
       ],
       "queue_order": 600,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261210T1655Z-mazowsze-branch-matte",
+        "started_at": "2026-12-10T16:55:08Z",
+        "heartbeat_at": "2026-12-10T16:55:08Z",
+        "expires_at": "2026-12-10T18:55:08Z",
+        "task_ids": [
+          "region-mazowsze:BASE"
+        ],
+        "source_head": "676c9eb27d142b28b1850359220e41f8ead7a688"
+      },
       "updated_at": "2026-12-10",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
-        "active_method": null,
+        "active_method": "Local blue-sky model, fractional matte for willow shoots; verify exact source, compare two variants, preserve ground and opaque trunk.",
         "next_action": "Keep exact RGB original; document alternate frame before camera freeze. Start sky matte using local blue-sky model preserving thin branches and translucent leaves, then distinguish woody trunks/shoots from seasonal leaves, verify actual root/grass contacts and occlusion, separate road and ground materials. Inspect registered light/dark sky composites and seasonal variants; no camera freeze, N_A or BASE DONE yet.",
         "best_master": "region-mazowsze-20261210T1503Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
