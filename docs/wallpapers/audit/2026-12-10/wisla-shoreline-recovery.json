@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261210T2000Z-wisla-shoreline-recovery",
+  "task_id": "region-dolina-wisly:BASE",
+  "source_head": "2b727547e2b1e9587cbe0f9d454e1486bbea9c53",
+  "lease_commit": "d498cc2b4ad7abf9fb4f6816b837b92ee78c62b1",
+  "recovered_expired_run": "wallpapers-20261210T1904Z-wisla-shoreline",
+  "expired_at": "2026-12-10T19:55:00Z",
+  "source_sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
+  "source_bytes": 2452997,
+  "dimensions": [
+    1672,
+    941
+  ],
+  "sky_v2_sha256": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6",
+  "prior_label_sha256": "49c87e3aa3c8a0a54a6757a3bbb22f441d17925319c5bfa2e94155e208868cea",
+  "reference": {
+    "url": "https://static.polityka.pl/_resource/res/path/8a/e0/8ae06ddc-c3a7-407d-b625-07bb91dee5ac_900x",
+    "reference_blob": "80884625931e8f009989131009588803d02e1de8",
+    "camera_blob": "05bf3dad41bfbac0eb008c42b26078e5a404fed4",
+    "photo_reopened": true
+  },
+  "decision": "PARTIAL_REGISTERED_SAND_CORES_V4",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "candidate_id": "region-dolina-wisly-20261210T2000Z-sand-cores-v4",
+  "method": "Verified original and previous V3 archive. V4 registers ten conservative manually traced wet/dry sand interior polygons with robust Lab gate; only formerly unknown pixels within bounded foreground region. V5 experiments with nearest-core distance, Lab color and local gradient gates; reject V5 due to visible overgrowth into shallow water, retain V4. Export five mutually exclusive diagnostic RGBA ownership roles and recompose on two backgrounds using unchanged V2 skyline.",
+  "metrics": {
+    "domain_pixels": 164663,
+    "v3_unknown_domain": 83587,
+    "v4_unknown_domain": 78839,
+    "v5_unknown_domain": 49997,
+    "selected_added_pixels": 4748,
+    "dry_sand_added": 3462,
+    "wet_sand_added": 1286,
+    "v5_extra_growth_not_selected": 28842,
+    "previous_core_changes": 0,
+    "outside_domain_changes": 0,
+    "v3_counts": [
+      751620,
+      375942,
+      77743,
+      15458,
+      352589
+    ],
+    "v4_counts": [
+      746872,
+      375942,
+      81205,
+      16744,
+      352589
+    ],
+    "v5_counts": [
+      718030,
+      375942,
+      95772,
+      31019,
+      352589
+    ],
+    "reconstruction_differences": 0,
+    "overlap_pixels": 0,
+    "light_dark_composite_differences": 0,
+    "repeat_png": 12,
+    "archive_files_verified": 19
+  },
+  "visual_review": {
+    "source_reference_inspected": true,
+    "source_and_v3_v4_v5_inspected": true,
+    "light_dark_composites_inspected": true,
+    "selected": "V4: improves conservative dry and wet sand ownership without replacing any V3 label. V5 fills more dry interior but visibly overextends wet sand into shallow water at front-left and bottom edge; do not promote. Both remain incomplete, reflection and shore contours require targeted tracing."
+  },
+  "archive": {
+    "name": "QA-20261210-Wisla-shoreline-recovery.zip",
+    "bytes": 8657809,
+    "sha256": "0c183deb16add5f33025fb1b3e9d412e4a4e826bfe168f9617a5b8f9f2d71ead",
+    "selected_label_sha256": "bce64354f3449cf1da86801cb2bca0864624d606fd0a9065bb848455e34df2ac",
+    "review_sha256": "863f9d9003457ec251542c521e63b104e1cf676a94f389decaba6bb66c87cc9f",
+    "importable": false
+  },
+  "runtime_review": {
+    "packer_blob": "58fafac99f95f2a807e32cbd61ea85705b29992e",
+    "repository_blob": "f0e04c8fcd23d34e13793dd61bc11348635cdf1d",
+    "engine_blob": "aaad9ef03aec14a05b2a44287128aaa2410473b3",
+    "painter_blob": "a0576909356af3f10a39a06758d5a8d70fa45942",
+    "renderer_blob": "e0344cb71f63ac196acbe0eccdcc2f5eff88bd81"
+  },
+  "intake_review": {
+    "new_prs_detected": 0,
+    "active_handoff_original_archives_full_sha256_crc_verified": 3,
+    "remote_native_bytes_rehashed": false
+  },
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "active_handoffs": 3,
+  "production_ready": false,
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 58,
+    "REVIEW": 1,
+    "TODO": 489
+  },
+  "next_action": "Retain V4 and V2 skyline with exact RGB original. Do not repeat nearest-core growth V5; trace actual water/sand contact curves and ambiguous reflection fringe with separate registered occlusion and water support constraints, or switch to another executable scene. Hiellego priority only with a new verified donor. No camera freeze or BASE DONE.",
+  "limitations": [
+    "One recovered pilot; no new generation or second scene. Manually chosen polygons and color/gradient thresholds; assigned pixels not ground-truth accuracy. Remaining 78,839 unknown in local domain. V5 deliberately not adopted.",
+    "DNS api.github.com failed with temporary name resolution. No binary upload or full production audit; diagnostic PNGs only. No new PR identified; existing remote receipts not independently rehashed."
+  ]
+}
