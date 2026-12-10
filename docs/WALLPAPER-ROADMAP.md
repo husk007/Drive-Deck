@@ -1494,3 +1494,8 @@ Dwa dokładne oryginały RGB z Termuxa zapisano jako kandydatów na main `fe0e9a
 ## 2026-12-10 — Żuławy: odwracalna maska nieba V2
 
 Raport: docs/wallpapers/audit/2026-12-10/zulawy-sky-matte.json — ACCEPT_FOR_REPAIR / REWORK / QUEUED. V2: 699128 transparentnych, 6470 częściowych, 867754 nieprzezroczystych pikseli; 0 zmian RGB nieprzezroczystych i poniżej y491. Obejrzano faktyczne kompozyty dzienne/nocne i trzy krawędzie; słabsza obwódka, pozostały końcówki liści/horyzont. 8/8 powtórzeń i 9/9 odczytów archiwum. Oryginał i WAITING_UPLOAD bez zmian, 1/4 aktywnych; 62/610 DONE, 0 nowych BASE/QA. Następnie lokalna korekta portalu lub niezależna Dolina Wisły (kanoniczne zdjęcie ponownie obejrzane). Bez publikacji binarnej, bez zmian runtime/agent/harmonogram.
+
+
+## 2026-12-10 — Dolina Wisły: odzyskany master
+
+`region-dolina-wisly:BASE` — ACCEPT_FOR_REPAIR / REWORK / QUEUED; HANDOFF WAITING_UPLOAD. Obejrzano oryginał i kanoniczne zdjęcie Polityka/Pulsar. Dwa połączone ramiona, zielona wyspa, łachy i łęgi; alternatywny niższy kadr, większe zadrzewienie wyspy i łachy z prawej tolerowane przed zamrożeniem. PNG RGB 1672×941, SHA-256 i pełny odczyt ZIP PASS; lease zwolniony. 62 DONE / 57 REWORK / 1 REVIEW / 490 TODO; BASE/QA 0/49; 2/4 aktywnych handoffów. Następnie separacja nieba, wody, piasku i roślinności lub niezależna scena. Bez nowej generacji, napraw pikselowych i produkcyjnego QA. Raport: `docs/wallpapers/audit/2026-12-10/wisla-first-master.json`.

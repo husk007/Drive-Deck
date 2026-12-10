@@ -116,24 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T1201Z-wisla-first-master",
-    "task_ids": [
-      "region-dolina-wisly:BASE"
-    ],
-    "started_at": "2026-12-10T12:01:06Z",
-    "heartbeat_at": "2026-12-10T12:01:06Z",
-    "expires_at": "2026-12-10T12:51:06Z",
-    "source_commit": "dc586e7593f49a054507a13521248da15992117b",
-    "mode": "manual_download_local_agent"
-  },
-  "updated_on": "2026-12-10T12:01:06Z",
+  "active_run": null,
+  "updated_on": "2026-12-10T12:58:50Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 56,
+    "REWORK": 57,
     "TODO": 490,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38462,7 +38451,7 @@
       "id": "region-dolina-wisly:BASE",
       "scene_id": "region-dolina-wisly",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-dolina-wisly:REF"
       ],
@@ -38479,7 +38468,8 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-08 canonical visual input recovered: Use canonical image, not substitute Annopol. Preserve connected water channels around the island and separate wet sand from permanent land, fixed vegetation islands and floodplain. Do not bake the cloud reflections, sunshine, sky or weather; no exact shooting location claim. No source pixels copied. Evidence: docs/wallpapers/audit/2026-12-08/canonical-regional-reference-recovery.json",
-        "2026-12-10: Actual canonical Polityka/Pulsar photograph reopened: low flat horizon, wide oblique aerial view downriver, broad left/main channel and narrower right channel surrounding green central island with pale sand apron, exposed foreground sand tongues and wet ochre sand, wooded floodplain on both sides and rectangular farm fields beyond. Connected channel topology essential. Exact location unknown. Source photograph has strong sunlight and cloud reflections; omit these in neutral original. No source pixels copied."
+        "2026-12-10: Actual canonical Polityka/Pulsar photograph reopened: low flat horizon, wide oblique aerial view downriver, broad left/main channel and narrower right channel surrounding green central island with pale sand apron, exposed foreground sand tongues and wet ochre sand, wooded floodplain on both sides and rectangular farm fields beyond. Connected channel topology essential. Exact location unknown. Source photograph has strong sunlight and cloud reflections; omit these in neutral original. No source pixels copied.",
+        "2026-12-10: recovered original from interrupted generation, actual canonical reference and native master viewed; alternate framing tolerated, ACCEPT_FOR_REPAIR, exact ZIP checked, WAITING_UPLOAD. docs/wallpapers/audit/2026-12-10/wisla-first-master.json"
       ],
       "queue_order": 588,
       "reference_preflight": {
@@ -38490,18 +38480,23 @@
         "canonical_direct": "https://static.polityka.pl/_resource/res/path/8a/e0/8ae06ddc-c3a7-407d-b625-07bb91dee5ac_900x",
         "next_action": "Use canonical image, not substitute Annopol. Preserve connected water channels around the island and separate wet sand from permanent land, fixed vegetation islands and floodplain. Do not bake the cloud reflections, sunshine, sky or weather; no exact shooting location claim. No source pixels copied."
       },
-      "updated_at": "2026-12-10T12:01:06Z",
-      "lease": {
-        "run_id": "wallpapers-20261210T1201Z-wisla-first-master",
-        "expires_at": "2026-12-10T12:51:06Z"
-      },
+      "updated_at": "2026-12-10T12:58:50Z",
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
-        "next_action": "Generate one independent neutral RGB master from visually inspected canonical reference; recover and assess original, never mark BASE DONE on generation."
+        "next_action": "Keep original; document alternate camera without freezing. Separate sky at flat horizon; map connected water, dry/wet sand and vegetation ownership independently, preserve narrow channels and reed contacts, neutralize local reflections where needed. Separate seasonal crowns and actual occlusions; review registered day/night composites before production BASE. Advance independent Mazowsze or eligible repair if available.",
+        "active_method": null,
+        "best_master": "region-dolina-wisly-20261210T1201Z-first-master-v1",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "progress_evidence": {
+          "report": "docs/wallpapers/audit/2026-12-10/wisla-first-master.json",
+          "source_sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
+          "candidate_id": "region-dolina-wisly-20261210T1201Z-first-master-v1"
+        }
       }
     },
     {
@@ -49172,5 +49167,29 @@
       "V2 improves visual halo but model-based edge recompose error marginally higher; pale leaf tips and distant haze remain. No full role separation, portal edit, final QA.",
       "Local DNS failed; no binary upload or production audit. Hiellego donor unavailable in mounted inputs. Runtime and packer read, not executed."
     ]
+  },
+  "last_wisla_first_master": {
+    "report": "docs/wallpapers/audit/2026-12-10/wisla-first-master.json",
+    "run_id": "wallpapers-20261210T1201Z-wisla-first-master",
+    "task_id": "region-dolina-wisly:BASE",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "handoff_id": "region-dolina-wisly-20261210T1201Z-first-master",
+    "candidate_id": "region-dolina-wisly-20261210T1201Z-first-master-v1",
+    "source_sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
+    "archive": "DriveDeck-20261210T1201-wisla-first-master.zip",
+    "archive_sha256": "145beff755fe343ec42c3c96c0187d2739ece44b8a2d418b95ec0d96e006b74f",
+    "new_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "recovered_generations": 1,
+    "active_handoffs": 2,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 57,
+      "TODO": 490,
+      "REVIEW": 1
+    },
+    "production_ready": false,
+    "next_action": "Keep original; document alternate camera without freezing. Separate sky at flat horizon; map connected water, dry/wet sand and vegetation ownership independently, preserve narrow channels and reed contacts, neutralize local reflections where needed. Separate seasonal crowns and actual occlusions; review registered day/night composites before production BASE. Advance independent Mazowsze or eligible repair if available."
   }
 }
