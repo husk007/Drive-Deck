@@ -116,22 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T0400Z-drawsko-skyline",
-    "started_at": "2026-12-10T04:00:54Z",
-    "expires_at": "2026-12-10T05:00:54Z",
-    "task_ids": [
-      "region-pojezierze-pomorskie:BASE"
-    ],
-    "source_commit": "53659d2e10cd33f4e63b5684e4cdcb2268bfff29"
-  },
+  "active_run": null,
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 54,
+    "REWORK": 55,
     "TODO": 492,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -37520,7 +37511,7 @@
       "id": "region-pojezierze-pomorskie:BASE",
       "scene_id": "region-pojezierze-pomorskie",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-pojezierze-pomorskie:REF"
       ],
@@ -37537,26 +37528,19 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-08 visual reference preflight: Do not generate from description alone; recover exact panorama or a coherent documented alternative. Evidence: docs/wallpapers/audit/2026-12-08/regional-visual-reference-recovery.json",
-        "2026-12-10: independent first master visually accepted for repair; exact native PNG and transfer ZIP verified. docs/wallpapers/audit/2026-12-10/drawsko-first-master.json"
+        "2026-12-10: independent first master visually accepted for repair; exact native PNG and transfer ZIP verified. docs/wallpapers/audit/2026-12-10/drawsko-first-master.json",
+        "2026-12-10: V2 reversible soft skyline matte chosen on actual day/dark composites. Original retained; no production BASE. docs/wallpapers/audit/2026-12-10/drawsko-skyline-matte.json"
       ],
       "queue_order": 564,
-      "updated_at": "2026-12-10T04:00:54Z",
-      "lease": {
-        "run_id": "wallpapers-20261210T0400Z-drawsko-skyline",
-        "started_at": "2026-12-10T04:00:54Z",
-        "expires_at": "2026-12-10T05:00:54Z",
-        "task_ids": [
-          "region-pojezierze-pomorskie:BASE"
-        ],
-        "source_commit": "53659d2e10cd33f4e63b5684e4cdcb2268bfff29"
-      },
+      "updated_at": "2026-12-10T04:05:00Z",
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Native skyline-only, top-connected sky matte; local edge estimation and despill with protected lake/terrain; compare dark and day composites",
-        "next_action": "Retain exact native master. First obtain soft sky matte at forest skyline without eroding dark far tree tops; check day and dark composites. Then delineate continuous lake and shoreline/reeds including occlusions behind foreground crowns; separate stable terrain from live trunks, seasonal crowns and meadow, reconstruct hidden ground only with suitable registered donor. Verify actual layer registration, neutral surface, production audit and full remote byte readback; no camera freeze or BASE DONE now.",
+        "active_method": null,
+        "next_action": "Keep native RGB and selected V2 skyline as reversible source-specific matte. Delineate visible continuous lake and shoreline/reed contact with foreground crown occlusion; preserve skyline and opaque forest. Do not treat water color as depth; later repair small mixed crown tips only with new evidence. No camera freeze or BASE DONE until neutral layers, actual production composite, audit and native main readback.",
         "progress_evidence_required": true,
         "active_source": {
           "candidate_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
@@ -37582,9 +37566,64 @@
         "best_version": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
         "accepted_for_repair": true,
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "progress_evidence": "docs/wallpapers/audit/2026-12-10/drawsko-first-master.json"
+        "progress_evidence": "docs/wallpapers/audit/2026-12-10/drawsko-skyline-matte.json",
+        "latest_technical_fixture": {
+          "run_id": "wallpapers-20261210T0400Z-drawsko-skyline",
+          "report": "docs/wallpapers/audit/2026-12-10/drawsko-skyline-matte.json",
+          "task_id": "region-pojezierze-pomorskie:BASE",
+          "source_head": "53659d2e10cd33f4e63b5684e4cdcb2268bfff29",
+          "lease_commit": "a00ed86438952f3a671280e243466a203c80b44b",
+          "decision": "REVERSIBLE_SOFT_SKYLINE_MATTE_V2",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "source_sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+          "source_bytes": 2965759,
+          "archive": {
+            "name": "QA-20261210-Drawsko-skyline.zip",
+            "bytes": 15764941,
+            "sha256": "44872d058605b816d30c733732eced98caf7d489cbdb07f3bf2b4e37f9d5adf9",
+            "entries": 12,
+            "visual_review": "skyline-review.png",
+            "detail": "skyline-detail.png",
+            "reproduction_script": "pilot_drawsko_skyline.py",
+            "production_handoff": false
+          },
+          "metrics": {
+            "contour_range": [
+              239,
+              258
+            ],
+            "hard_removed_pixels": 419759,
+            "soft_removed_pixels": 419679,
+            "partial_alpha_pixels": 3204,
+            "soft_opaque_pixels": 1150469,
+            "opaque_rgb_changed": 0,
+            "protected_lower_pixels": 1121912,
+            "protected_lower_changed": 0,
+            "edge_mae_hard_recompose": 1.273051236044657,
+            "edge_mae_soft_recompose": 1.3486592902711323,
+            "alpha_range": [
+              0,
+              255
+            ],
+            "repeat_and_decode_pass": 8,
+            "archive_entry_readback_pass": 12
+          },
+          "new_done": 0,
+          "new_full_qa": 0,
+          "new_generations": 0,
+          "active_handoffs": 2,
+          "lease_released": true,
+          "status_counts": {
+            "DONE": 62,
+            "REWORK": 55,
+            "TODO": 492,
+            "REVIEW": 1
+          },
+          "production_ready": false,
+          "next_action": "Keep native RGB and selected V2 skyline as reversible source-specific matte. Delineate visible continuous lake and shoreline/reed contact with foreground crown occlusion; preserve skyline and opaque forest. Do not treat water color as depth; later repair small mixed crown tips only with new evidence. No camera freeze or BASE DONE until neutral layers, actual production composite, audit and native main readback."
+        }
       },
-      "resume_condition": "Retain exact native master. First obtain soft sky matte at forest skyline without eroding dark far tree tops; check day and dark composites. Then delineate continuous lake and shoreline/reeds including occlusions behind foreground crowns; separate stable terrain from live trunks, seasonal crowns and meadow, reconstruct hidden ground only with suitable registered donor. Verify actual layer registration, neutral surface, production audit and full remote byte readback; no camera freeze or BASE DONE now."
+      "resume_condition": "Keep native RGB and selected V2 skyline as reversible source-specific matte. Delineate visible continuous lake and shoreline/reed contact with foreground crown occlusion; preserve skyline and opaque forest. Do not treat water color as depth; later repair small mixed crown tips only with new evidence. No camera freeze or BASE DONE until neutral layers, actual production composite, audit and native main readback."
     },
     {
       "id": "region-pojezierze-pomorskie:DEPTH",
@@ -48669,5 +48708,60 @@
     },
     "decision": "EXACT_ORIGINAL_REDELIVERY",
     "new_done": 0
+  },
+  "last_drawsko_skyline_matte": {
+    "run_id": "wallpapers-20261210T0400Z-drawsko-skyline",
+    "report": "docs/wallpapers/audit/2026-12-10/drawsko-skyline-matte.json",
+    "task_id": "region-pojezierze-pomorskie:BASE",
+    "source_head": "53659d2e10cd33f4e63b5684e4cdcb2268bfff29",
+    "lease_commit": "a00ed86438952f3a671280e243466a203c80b44b",
+    "decision": "REVERSIBLE_SOFT_SKYLINE_MATTE_V2",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+    "source_bytes": 2965759,
+    "archive": {
+      "name": "QA-20261210-Drawsko-skyline.zip",
+      "bytes": 15764941,
+      "sha256": "44872d058605b816d30c733732eced98caf7d489cbdb07f3bf2b4e37f9d5adf9",
+      "entries": 12,
+      "visual_review": "skyline-review.png",
+      "detail": "skyline-detail.png",
+      "reproduction_script": "pilot_drawsko_skyline.py",
+      "production_handoff": false
+    },
+    "metrics": {
+      "contour_range": [
+        239,
+        258
+      ],
+      "hard_removed_pixels": 419759,
+      "soft_removed_pixels": 419679,
+      "partial_alpha_pixels": 3204,
+      "soft_opaque_pixels": 1150469,
+      "opaque_rgb_changed": 0,
+      "protected_lower_pixels": 1121912,
+      "protected_lower_changed": 0,
+      "edge_mae_hard_recompose": 1.273051236044657,
+      "edge_mae_soft_recompose": 1.3486592902711323,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "repeat_and_decode_pass": 8,
+      "archive_entry_readback_pass": 12
+    },
+    "new_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "active_handoffs": 2,
+    "lease_released": true,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 55,
+      "TODO": 492,
+      "REVIEW": 1
+    },
+    "production_ready": false,
+    "next_action": "Keep native RGB and selected V2 skyline as reversible source-specific matte. Delineate visible continuous lake and shoreline/reed contact with foreground crown occlusion; preserve skyline and opaque forest. Do not treat water color as depth; later repair small mixed crown tips only with new evidence. No camera freeze or BASE DONE until neutral layers, actual production composite, audit and native main readback."
   }
 }
