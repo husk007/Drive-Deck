@@ -116,24 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T0902Z-zulawy-first-master",
-    "task_ids": [
-      "region-zulawy:BASE"
-    ],
-    "started_at": "2026-12-10T09:02:15Z",
-    "heartbeat_at": "2026-12-10T09:02:15Z",
-    "expires_at": "2026-12-10T09:57:15Z",
-    "source_commit": "745d28128ea23beca13630df1f7aa52fbc9aa492",
-    "mode": "manual_download_local_agent"
-  },
+  "active_run": null,
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 55,
+    "REWORK": 56,
     "TODO": 491,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38080,7 +38069,7 @@
       "id": "region-zulawy:BASE",
       "scene_id": "region-zulawy",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-zulawy:REF"
       ],
@@ -38096,19 +38085,27 @@
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "2026-12-10: Actual pinned 2022 Pomorskie.eu aerial photograph reobserved, distinct brick passage and shingled octagonal body, broken timber remnants only, old farm buildings to left, flat agricultural fields and tree groups, no water/lights. Independent master, no copied pixels. No artistic acceptance yet."
+        "2026-12-10: Actual pinned 2022 Pomorskie.eu aerial photograph reobserved, distinct brick passage and shingled octagonal body, broken timber remnants only, old farm buildings to left, flat agricultural fields and tree groups, no water/lights. Independent master, no copied pixels. No artistic acceptance yet.",
+        "2026-12-10: Recovered interrupted original generation, visually compared actual master and pinned primary photo. ACCEPT_FOR_REPAIR; exact original in registered ZIP, WAITING_UPLOAD. Not BASE DONE."
       ],
       "queue_order": 576,
-      "updated_at": "2026-12-10T09:02:15Z",
+      "updated_at": "2026-12-10T10:02:04Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "NEW_BASE",
         "previous_status": "TODO",
-        "active_method": "Independent first native RGB master from newly reobserved pinned primary photo",
         "progress_evidence_required": true,
-        "next_action": "Generate one original, inspect actual result and compare to the selected source; no handoff unless original is accessible and visual QA passes. If generation terminates turn, recover same reservation from actual result, never duplicate."
-      }
+        "next_action": "Keep exact original; locally correct simple open brick arch and mound contact, lower door and timber remnants as needed. Soft sky matte preserving timbers and trees, then registered architecture, ground and seasonal foliage masks, inventory dark windows; verify composites. No camera freeze or BASE DONE.",
+        "best_master": "region-zulawy-20261210T0902Z-first-master-v1",
+        "progress_evidence": {
+          "report": "docs/wallpapers/audit/2026-12-10/zulawy-first-master.json",
+          "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+          "candidate_id": "region-zulawy-20261210T0902Z-first-master-v1"
+        },
+        "quality_gate": "ACCEPT_FOR_REPAIR"
+      },
+      "lease": null
     },
     {
       "id": "region-zulawy:DEPTH",
@@ -49056,5 +49053,29 @@
     "archive_sha256": "6cec85edd1b4f999dbd3f4410b3937859d11a7d96e4c8db89e7b5df260dc4b8f",
     "production_ready": false,
     "next_action": "HOLD repeated local backing-donor method: retain original RGB, skyline/water/contact evidence and bounded V3 backing (15,737 pixels, covered by unchanged foreground), but exposed seams and incomplete crown ownership remain. Resume only on a registered full foreground/crown alpha and source-specific larger backing art/texture repair with actual exposed-water continuity; do not expand the same strip or repeat the same threshold/donor variants. Advance independent eligible BASE (region-zulawy, region-dolina-wisly, region-mazowsze; REF DONE) meanwhile. No camera freeze or BASE DONE."
+  },
+  "last_zulawy_first_master": {
+    "run_id": "wallpapers-20261210T0902Z-zulawy-first-master",
+    "report": "docs/wallpapers/audit/2026-12-10/zulawy-first-master.json",
+    "task_id": "region-zulawy:BASE",
+    "handoff_id": "region-zulawy-20261210T0902Z-first-master",
+    "candidate_id": "region-zulawy-20261210T0902Z-first-master-v1",
+    "source_head": "745d28128ea23beca13630df1f7aa52fbc9aa492",
+    "lease_commit": "9dba744b2334ff5bd8849c26e65334ff2120b7e0",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "new_generations": 0,
+    "recovered_generations": 1,
+    "new_handoffs": 1,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "lease_released": true,
+    "active_handoffs": 1,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 56,
+      "REVIEW": 1,
+      "TODO": 491
+    }
   }
 }
