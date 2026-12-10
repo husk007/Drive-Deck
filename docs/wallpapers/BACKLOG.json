@@ -116,22 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T0157Z-drawsko-first-master",
-    "started_at": "2026-12-10T01:57:56Z",
-    "expires_at": "2026-12-10T02:57:56Z",
-    "task_ids": [
-      "region-pojezierze-pomorskie:BASE"
-    ],
-    "source_commit": "1320fa876c4001b398c2ac439b14da1920826e3a"
-  },
-  "updated_on": "2026-12-10T01:57:56Z",
+  "active_run": null,
+  "updated_on": "2026-12-10T02:01:15Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 54,
+    "REWORK": 55,
     "TODO": 492,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -37520,7 +37511,7 @@
       "id": "region-pojezierze-pomorskie:BASE",
       "scene_id": "region-pojezierze-pomorskie",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-pojezierze-pomorskie:REF"
       ],
@@ -37536,34 +37527,36 @@
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "2026-12-08 visual reference preflight: Do not generate from description alone; recover exact panorama or a coherent documented alternative. Evidence: docs/wallpapers/audit/2026-12-08/regional-visual-reference-recovery.json"
+        "2026-12-08 visual reference preflight: Do not generate from description alone; recover exact panorama or a coherent documented alternative. Evidence: docs/wallpapers/audit/2026-12-08/regional-visual-reference-recovery.json",
+        "2026-12-10: independent first master visually accepted for repair; exact native PNG and transfer ZIP verified. docs/wallpapers/audit/2026-12-10/drawsko-first-master.json"
       ],
       "queue_order": 564,
-      "updated_at": "2026-12-10T01:57:56Z",
-      "lease": {
-        "run_id": "wallpapers-20261210T0157Z-drawsko-first-master",
-        "started_at": "2026-12-10T01:57:56Z",
-        "expires_at": "2026-12-10T02:57:56Z",
-        "task_ids": [
-          "region-pojezierze-pomorskie:BASE"
-        ],
-        "source_commit": "1320fa876c4001b398c2ac439b14da1920826e3a"
-      },
+      "updated_at": "2026-12-10T02:01:15Z",
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
-        "route": "FIRST_MASTER",
+        "state": "QUEUED",
+        "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": "Independent original illustration based on re-inspected exact pinned photo",
-        "next_action": "Generate one neutral master, then inspect actual bytes and source for quality gate; no transfer until confirmed",
+        "active_method": null,
+        "next_action": "Retain exact native master. First obtain soft sky matte at forest skyline without eroding dark far tree tops; check day and dark composites. Then delineate continuous lake and shoreline/reeds including occlusions behind foreground crowns; separate stable terrain from live trunks, seasonal crowns and meadow, reconstruct hidden ground only with suitable registered donor. Verify actual layer registration, neutral surface, production audit and full remote byte readback; no camera freeze or BASE DONE now.",
         "progress_evidence_required": true,
         "active_source": {
-          "source_commit": "1320fa876c4001b398c2ac439b14da1920826e3a",
-          "reference_blob": "cb016331c77fac7721877a4bd81e92896995f50a",
-          "camera_blob": "e19de1bc2d877138a881f8b269562ef3b417523a",
-          "reference_url": "https://rowery.wzp.pl/media/photos/941/original.jpg"
-        }
-      }
+          "candidate_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
+          "handoff_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master",
+          "sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+          "bytes": 2965759,
+          "width": 1672,
+          "height": 941,
+          "availability": "WAITING_UPLOAD; original in verified ZIP"
+        },
+        "best_master": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
+        "best_version": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
+        "accepted_for_repair": true,
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "progress_evidence": "docs/wallpapers/audit/2026-12-10/drawsko-first-master.json"
+      },
+      "resume_condition": "Retain exact native master. First obtain soft sky matte at forest skyline without eroding dark far tree tops; check day and dark composites. Then delineate continuous lake and shoreline/reeds including occlusions behind foreground crowns; separate stable terrain from live trunks, seasonal crowns and meadow, reconstruct hidden ground only with suitable registered donor. Verify actual layer registration, neutral surface, production audit and full remote byte readback; no camera freeze or BASE DONE now."
     },
     {
       "id": "region-pojezierze-pomorskie:DEPTH",
@@ -48608,5 +48601,28 @@
     },
     "production_ready": false,
     "next_action": "Preserve exact original and both ownership pilots. Resolve leaf/bark mixed edges on the central and small distant trunks with localized contours; do not repeat broad color thresholds. Hidden substrate and occluded bark require registered donor/art edit, or select an independent executable scene. No standalone root/crown layers or camera freeze until geometry and contacts pass."
+  },
+  "last_drawsko_first_master": {
+    "run_id": "wallpapers-20261210T0157Z-drawsko-first-master",
+    "report": "docs/wallpapers/audit/2026-12-10/drawsko-first-master.json",
+    "source_head": "1320fa876c4001b398c2ac439b14da1920826e3a",
+    "lease_commit": "c0932557744b536ec6fe3126bdb8d27c82d42614",
+    "task_id": "region-pojezierze-pomorskie:BASE",
+    "handoff_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master",
+    "candidate_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "new_generations": 1,
+    "new_handoffs": 1,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "lease_released": true,
+    "active_handoffs": 2,
+    "production_ready": false,
+    "status_counts": {
+      "DONE": 62,
+      "REWORK": 55,
+      "TODO": 492,
+      "REVIEW": 1
+    }
   }
 }
