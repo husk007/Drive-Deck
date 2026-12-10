@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261210T2103Z-mazowsze-local-color",
+  "task_id": "region-mazowsze:BASE",
+  "scene_id": "region-mazowsze",
+  "candidate_id": "region-mazowsze-20261210T2103Z-local-color-v3",
+  "source_head": "1a1e542ae2ca2dfbddd563ccf44a3ce9aa713fda",
+  "lease_commit": "20b84708e9d0cc9a3c69f1fa4b87bd5733411104",
+  "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+  "source_bytes": 3392976,
+  "dimensions": [
+    1672,
+    941
+  ],
+  "prior_foreground_sha256": "8060d11671e1698b999dc18eb78e516b37568637ce7997589ed799391b05625d",
+  "alpha_sha256": "3f182f78c995b779d70b165528e005914a1cbdbdc35d51d3322f8042dc6c8f5a",
+  "reference": {
+    "url": "https://oko.press/polskie-wierzby-glowiaste-oazy-zycia-dzien-wierzby",
+    "photo_url": "https://cdn.oko.press/cdn-cgi/image/trim%3D255%3B0%3B258%3B0%2Cwidth%3D3840%2Cquality%3D80/https%3A/cdn.oko.press/2026/03/PRZ110504_031.jpg",
+    "reference_blob": "9efc1d708a00235ce95ea9a1aba84e9766a27f0a",
+    "camera_blob": "d41c812cb97d6c430a790c4434ac8c42c39da875",
+    "photo_reopened": true
+  },
+  "decision": "OPTIONAL_BOUNDED_BLUE_DESPILL_V3",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "method": "Read original and V2 exact bytes; select partial alpha only, y<550, within 3 px of opaque same-image plant core with sky distance >=100, donor-relative blue excess >12 and brightness excess >4. V3 reduces blue excess only; V4 regularizes all RGB toward nearest core. Bound composite perturbation. Inspect native detail and light/dark test composites. No source pixels from photo used.",
+  "metrics": {
+    "domain_pixels": 19090,
+    "alpha_changed": 0,
+    "opaque_changed": 0,
+    "protected_lower_changed": 0,
+    "outside_domain_changed": 0,
+    "v2": {
+      "weighted_positive_blue_excess": 6.9818620681762695,
+      "model_mae_domain": 2.9989609718322754,
+      "model_mae_partial": 2.246968984603882
+    },
+    "v3": {
+      "changed_pixels": 19090,
+      "weighted_positive_blue_excess": 3.5130348205566406,
+      "model_mae_domain": 4.139400482177734,
+      "model_mae_partial": 2.5003321170806885,
+      "max_composite_delta": 10.439215660095215
+    },
+    "v4": {
+      "changed_pixels": 19090,
+      "weighted_positive_blue_excess": 4.4453630447387695,
+      "model_mae_domain": 8.200298309326172,
+      "model_mae_partial": 3.402512311935425,
+      "max_composite_delta": 14.470588684082031
+    },
+    "repeat_png": 8,
+    "archive_entries_verified": 11
+  },
+  "visual_review": "V3 gives modest reduction of blue fringe on narrow shoots, retains same coverage and bark. Some pale fringe persists in both alternatives, including opacity-related artifacts. V4 more aggressive, worse modeled reconstruction, not preferred. Metric is donor-relative proxy, not independent truth; reconstruction error rises in V3. V2 remains baseline, V3 is optional registered correction, not replacement master.",
+  "archive": {
+    "name": "QA-20261210-Mazowsze-local-color.zip",
+    "bytes": 19037106,
+    "sha256": "cd86576f8202ac608ea9ae754f9bad1bc3f1b854778833aae7ddcd99cda41ca7",
+    "entries": 11,
+    "visual_review": "edge-review.png",
+    "detail": "light-dark-detail.png",
+    "script": "repair.py",
+    "selected": {
+      "name": "foreground-v3.png",
+      "bytes": 3153089,
+      "sha256": "0f0ec9a4f9844885c02ec81f62f8159933dfe39b7a82365c600178d9e0f3f28d",
+      "mode": "RGBA"
+    },
+    "production_handoff": false
+  },
+  "limitations": [
+    "Local DNS temporary failure api.github.com and raw.githubusercontent.com; no binary publication",
+    "No full production audit or camera freeze, seasonal separation, or root support QA",
+    "No new generation or second scene; all 49 BASE already REWORK",
+    "No new PR after #38; three WAITING_UPLOAD entries unchanged"
+  ],
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "production_ready": false,
+  "next_action": "Preserve exact native RGB and original V2 alpha plus optional bounded V3 RGB correction. The remaining thin pale fringes require a different method: independently trace localized branch/leaf coverage and solve foreground/alpha together on confirmed mixed pixels, or separate woody stems from seasonal foliage. Do not repeat fixed-alpha donor chroma correction without a new defect domain. No camera freeze or BASE DONE."
+}
