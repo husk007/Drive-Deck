@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261210T0400Z-drawsko-skyline",
+  "source_head": "53659d2e10cd33f4e63b5684e4cdcb2268bfff29",
+  "lease_commit": "a00ed86438952f3a671280e243466a203c80b44b",
+  "task_id": "region-pojezierze-pomorskie:BASE",
+  "handoff_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master",
+  "candidate_id": "region-pojezierze-pomorskie-20261210T0157Z-first-master-v1",
+  "decision": "ACCEPT_FOR_REPAIR",
+  "preferred": "soft matte (V2), reversible diagnostic",
+  "production_ready": false,
+  "reference": {
+    "url": "https://rowery.wzp.pl/media/photos/941/original.jpg",
+    "reference_blob": "cb016331c77fac7721877a4bd81e92896995f50a",
+    "camera_blob": "e19de1bc2d877138a881f8b269562ef3b417523a",
+    "visual_reinspection": true,
+    "native_reference_bytes": false,
+    "rights": "Not cleared; no reference pixel reuse."
+  },
+  "source": {
+    "zip": "DriveDeck-20261210-drawsko-redelivery.zip",
+    "sha256": "3fa0404700e767a2f65843ad610211af5e0037cd09d6e8f4dfa363cb184fb9af",
+    "bytes": 2965759,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "zip_crc_pass": true,
+    "manifest_original_match": true
+  },
+  "method": "Compare binary first-departure contour against source-derived local straight-alpha estimation. Median sky RGB 158,202,244; first departure Euclidean distance >19, within rows 225..269; V2 local opaque forest estimate 3..7 pixels below each contour, projection along foreground/sky vector, alpha cutoffs and local decontamination. No edits at/below row 270; opaque RGB identical. Native dimensions retained. Original untouched.",
+  "metrics": {
+    "contour_range": [
+      239,
+      258
+    ],
+    "hard_removed_pixels": 419759,
+    "soft_removed_pixels": 419679,
+    "partial_alpha_pixels": 3204,
+    "soft_opaque_pixels": 1150469,
+    "opaque_rgb_changed": 0,
+    "protected_lower_pixels": 1121912,
+    "protected_lower_changed": 0,
+    "edge_mae_hard_recompose": 1.273051236044657,
+    "edge_mae_soft_recompose": 1.3486592902711323,
+    "alpha_range": [
+      0,
+      255
+    ],
+    "repeat_and_decode_pass": 8,
+    "archive_entry_readback_pass": 12
+  },
+  "outputs": {
+    "skyline-hard-alpha.png": {
+      "bytes": 3263,
+      "sha256": "0282207302da177fded17071ebfb87129adb73982898448e422fa18947b61611"
+    },
+    "skyline-soft-alpha.png": {
+      "bytes": 7770,
+      "sha256": "e39bf061254bc1b8580b61724fe54a09d9eef601d92bd2254977ddda534faca8"
+    },
+    "foreground-soft.png": {
+      "bytes": 2691869,
+      "sha256": "94b0656e6c8a8cc98435773da12dc3637a5033ad20c95f51c58f4b82965fc047"
+    },
+    "day-hard.png": {
+      "bytes": 2363226,
+      "sha256": "d96d736e9ff058b4d61ef35af55ff51b0d583089853f76b017b3314d944ad1d0"
+    },
+    "night-hard.png": {
+      "bytes": 2363802,
+      "sha256": "67ec7e356041a4bf0ee5a004902d3667f7877febbfb2af6c3decb30fd95359c3"
+    },
+    "day-soft.png": {
+      "bytes": 2363258,
+      "sha256": "f4b7d49396768bc0684d452a7f39e3caab136da128b28e006a6772289de9e43b"
+    },
+    "night-soft.png": {
+      "bytes": 2363042,
+      "sha256": "553b6133377192a5be33b9554adc67e48425635d4cc18cfb34007f5f5dc5442c"
+    },
+    "reconstructed-source-sky.png": {
+      "bytes": 2362826,
+      "sha256": "9a9ceeae85c8dbfadf389b310e7aee3c01464e8373605933550bf591341aad5f"
+    }
+  },
+  "diagnostic_archive": {
+    "name": "QA-20261210-Drawsko-skyline.zip",
+    "bytes": 15764941,
+    "sha256": "44872d058605b816d30c733732eced98caf7d489cbdb07f3bf2b4e37f9d5adf9",
+    "entries": 12,
+    "visual_review": "skyline-review.png",
+    "detail": "skyline-detail.png",
+    "reproduction_script": "pilot_drawsko_skyline.py",
+    "production_handoff": false
+  },
+  "visual_review": {
+    "before_after_viewed": true,
+    "day_dark_composites_viewed": true,
+    "result": "V2 visibly reduces the bright hard edge on dark replacement sky, preserving the rolling distant ridge and irregular near left crown. Some small pale flecks remain at near left tree tips, and blue atmospheric haze remains integral to distant foliage. Source re-composition MAE is slightly higher in V2; visual halo improvement rather than exact pixel identity. No geography change. Reference and master retain lake, opposed wooded headlands, low hills and foreground dry meadow; higher horizon and wider gap remain previously tolerated. No new fatal defect.",
+    "remaining": "Small residual mixed tips; water is still baked into foreground and reflects daylight tone, and all vegetation remains merged. Dark background test is not a finished night scene."
+  },
+  "next_action": "Keep native RGB and selected V2 skyline as reversible source-specific matte. Delineate visible continuous lake and shoreline/reed contact with foreground crown occlusion; preserve skyline and opaque forest. Do not treat water color as depth; later repair small mixed crown tips only with new evidence. No camera freeze or BASE DONE until neutral layers, actual production composite, audit and native main readback.",
+  "new_generations": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "active_handoffs": 2,
+  "prs": "Latest PR #36; no new intake in latest search. Existing imports not rehashed.",
+  "limitations": [
+    "One concrete pilot, no second scene or generation.",
+    "No binary persistence to GitHub from container (temporary DNS failure); local archive is diagnostic only, not a Termux input.",
+    "No production export, audit_assets.py full run, optimize_png_idat.py run or camera freeze; packer and three runtime source files read, no APK execution.",
+    "Lease acquired via blob-SHA contents update after checking HEAD, not atomic multi-file expected-HEAD CAS; file-level CAS and sequential publication preserve unrelated changes."
+  ]
+}
