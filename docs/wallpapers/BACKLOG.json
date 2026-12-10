@@ -116,13 +116,22 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-10",
+  "active_run": {
+    "run_id": "wallpapers-20261210T0157Z-drawsko-first-master",
+    "started_at": "2026-12-10T01:57:56Z",
+    "expires_at": "2026-12-10T02:57:56Z",
+    "task_ids": [
+      "region-pojezierze-pomorskie:BASE"
+    ],
+    "source_commit": "1320fa876c4001b398c2ac439b14da1920826e3a"
+  },
+  "updated_on": "2026-12-10T01:57:56Z",
   "status_counts": {
     "DONE": 62,
     "REWORK": 54,
-    "TODO": 493,
-    "REVIEW": 1
+    "TODO": 492,
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -37511,7 +37520,7 @@
       "id": "region-pojezierze-pomorskie:BASE",
       "scene_id": "region-pojezierze-pomorskie",
       "stage": "BASE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-pojezierze-pomorskie:REF"
       ],
@@ -37530,7 +37539,31 @@
         "2026-12-08 visual reference preflight: Do not generate from description alone; recover exact panorama or a coherent documented alternative. Evidence: docs/wallpapers/audit/2026-12-08/regional-visual-reference-recovery.json"
       ],
       "queue_order": 564,
-      "updated_at": "2026-12-08T02:00:00Z"
+      "updated_at": "2026-12-10T01:57:56Z",
+      "lease": {
+        "run_id": "wallpapers-20261210T0157Z-drawsko-first-master",
+        "started_at": "2026-12-10T01:57:56Z",
+        "expires_at": "2026-12-10T02:57:56Z",
+        "task_ids": [
+          "region-pojezierze-pomorskie:BASE"
+        ],
+        "source_commit": "1320fa876c4001b398c2ac439b14da1920826e3a"
+      },
+      "iteration": {
+        "policy_version": "2026-11-29-iterative-qa-v3",
+        "state": "ACTIVE",
+        "route": "FIRST_MASTER",
+        "previous_status": "TODO",
+        "active_method": "Independent original illustration based on re-inspected exact pinned photo",
+        "next_action": "Generate one neutral master, then inspect actual bytes and source for quality gate; no transfer until confirmed",
+        "progress_evidence_required": true,
+        "active_source": {
+          "source_commit": "1320fa876c4001b398c2ac439b14da1920826e3a",
+          "reference_blob": "cb016331c77fac7721877a4bd81e92896995f50a",
+          "camera_blob": "e19de1bc2d877138a881f8b269562ef3b417523a",
+          "reference_url": "https://rowery.wzp.pl/media/photos/941/original.jpg"
+        }
+      }
     },
     {
       "id": "region-pojezierze-pomorskie:DEPTH",
