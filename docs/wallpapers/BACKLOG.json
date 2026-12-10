@@ -116,23 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T2259Z-wisla-channel-contour",
-    "started_at": "2026-12-10T22:59:00Z",
-    "heartbeat": "2026-12-10T22:59:00Z",
-    "expires_at": "2026-12-10T23:50:00Z",
-    "task_ids": [
-      "region-dolina-wisly:BASE"
-    ],
-    "source_commit": "344d485ab384173f98cae073bba6f32d5ee1de6b"
-  },
+  "active_run": null,
   "updated_on": "2026-12-10",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "TODO": 489,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38474,7 +38464,7 @@
       "id": "region-dolina-wisly:BASE",
       "scene_id": "region-dolina-wisly",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-dolina-wisly:REF"
       ],
@@ -38506,24 +38496,15 @@
         "canonical_direct": "https://static.polityka.pl/_resource/res/path/8a/e0/8ae06ddc-c3a7-407d-b625-07bb91dee5ac_900x",
         "next_action": "Use canonical image, not substitute Annopol. Preserve connected water channels around the island and separate wet sand from permanent land, fixed vegetation islands and floodplain. Do not bake the cloud reflections, sunshine, sky or weather; no exact shooting location claim. No source pixels copied."
       },
-      "updated_at": "2026-12-10T21:58:01Z",
-      "lease": {
-        "run_id": "wallpapers-20261210T2259Z-wisla-channel-contour",
-        "started_at": "2026-12-10T22:59:00Z",
-        "heartbeat": "2026-12-10T22:59:00Z",
-        "expires_at": "2026-12-10T23:50:00Z",
-        "task_ids": [
-          "region-dolina-wisly:BASE"
-        ],
-        "source_commit": "344d485ab384173f98cae073bba6f32d5ee1de6b"
-      },
+      "updated_at": "2026-12-10T23:02:23Z",
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
-        "next_action": "Retain V4 and V2 skyline with exact RGB original. Do not repeat nearest-core growth V5; trace actual water/sand contact curves and ambiguous reflection fringe with separate registered occlusion and water support constraints, or switch to another executable scene. Hiellego priority only with a new verified donor. No camera freeze or BASE DONE.",
+        "next_action": "Keep exact RGB, skyline V2 and V4 plus reversible V6 water delta. Do not expand by nearest-core growth or repeat this narrow contour. The 282 already labelled non-water pixels within the manually traced domain and remaining shallow-water reflection/contact fringe require semantic review before changing any prior assignments. Reconstruct wider mixed boundaries and vegetation backing only on new visible evidence; prioritize independent local art correction and Hiellego when suitable source exists. No camera freeze or BASE DONE.",
         "active_method": "Manual conservative water-channel contour on exact native RGB; only fill unresolved V4 pixels inside visible water support; compare full registered composite",
         "best_master": "region-dolina-wisly-20261210T1201Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
@@ -38664,7 +38645,7 @@
             "archive_files_verified": 19
           }
         },
-        "last_method_outcome": "V4 retained, V5 rejected for visibly overgrown water. Recovered expired lease; source master unchanged.",
+        "last_method_outcome": "V6 selected as reversible 543-pixel water-support patch; preserve original and V4. No prior class changed.",
         "active_source": {
           "candidate_id": "region-dolina-wisly-20261210T1201Z-first-master-v1",
           "handoff_id": "region-dolina-wisly-20261210T1201Z-first-master",
@@ -38676,7 +38657,31 @@
           "path": "assets/wallpapers/candidates/region-dolina-wisly-local-intake-982f33ff629477ab/master.png",
           "ref": "e76e2fff99a9a483491e1dd17231bb847499fd99"
         },
-        "accepted_for_repair": true
+        "accepted_for_repair": true,
+        "latest_local_channel_contour": {
+          "report": "docs/wallpapers/audit/2026-12-10/wisla-channel-contour.json",
+          "candidate_id": "region-dolina-wisly-20261210T2259Z-channel-contour-v6",
+          "source_sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
+          "archive_sha256": "961a7ec49b2802eb4bfc06b4dc93f0e40aac20d11a302b317cc678204e55edc9",
+          "decision": "PARTIAL_REGISTERED_WATER_CHANNEL_CONTOUR_V6",
+          "metrics": {
+            "domain_pixels": 3367,
+            "prior_water_in_domain": 2542,
+            "prior_other_classes_in_domain": 282,
+            "prior_unknown_in_domain": 543,
+            "added_water_pixels": 543,
+            "remaining_unknown_in_domain": 0,
+            "water_before": 375942,
+            "water_after": 376485,
+            "outside_domain_changes": 0,
+            "previous_core_changes": 0,
+            "rgba_reconstruction_differences": 0,
+            "composite_differences": {
+              "light": 0,
+              "dark": 0
+            }
+          }
+        }
       }
     },
     {
@@ -49915,5 +49920,29 @@
     "active_handoffs": 0,
     "new_done": 0,
     "new_generations": 0
+  },
+  "last_wisla_channel_contour": {
+    "report": "docs/wallpapers/audit/2026-12-10/wisla-channel-contour.json",
+    "candidate_id": "region-dolina-wisly-20261210T2259Z-channel-contour-v6",
+    "source_sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
+    "archive_sha256": "961a7ec49b2802eb4bfc06b4dc93f0e40aac20d11a302b317cc678204e55edc9",
+    "decision": "PARTIAL_REGISTERED_WATER_CHANNEL_CONTOUR_V6",
+    "metrics": {
+      "domain_pixels": 3367,
+      "prior_water_in_domain": 2542,
+      "prior_other_classes_in_domain": 282,
+      "prior_unknown_in_domain": 543,
+      "added_water_pixels": 543,
+      "remaining_unknown_in_domain": 0,
+      "water_before": 375942,
+      "water_after": 376485,
+      "outside_domain_changes": 0,
+      "previous_core_changes": 0,
+      "rgba_reconstruction_differences": 0,
+      "composite_differences": {
+        "light": 0,
+        "dark": 0
+      }
+    }
   }
 }
