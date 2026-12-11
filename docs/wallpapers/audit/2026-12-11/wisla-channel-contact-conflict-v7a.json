@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "id": "region-dolina-wisly-20261211-contact-conflict-v7a",
+  "run_id": "wallpapers-20261211T0358Z-wisla-channel-edge",
+  "report": "docs/wallpapers/audit/2026-12-11/wisla-channel-contact-conflict-v7a.json",
+  "task_id": "region-dolina-wisly:BASE",
+  "scene_id": "region-dolina-wisly",
+  "source_head": "f07da1451ad70d475e26056282d5edf2c6aa6f12",
+  "lease_commit": "5e68ecef0b2fb90e2f179ac1e9e9006823a3a9bd",
+  "decision": "PARTIAL_LOCAL_WATER_CONTACT_CONFLICT_V7A",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source_foreground_sha256": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6",
+  "metrics": {
+    "conflicts_before": 282,
+    "conflict_old_class": 3,
+    "variants": {
+      "V7a": 136,
+      "V7b": 128
+    },
+    "selected": "V7a",
+    "reassigned_wet_sand_to_water": 136,
+    "retained_conflicts": 146,
+    "water_before": 376485,
+    "water_after": 376621,
+    "wet_sand_before": 16744,
+    "wet_sand_after": 16608,
+    "outside_conflict_changes": 0,
+    "reconstruction_differences_rgba_pixels": 0,
+    "composite_differences": {
+      "light": 0,
+      "dark": 0
+    },
+    "png_roundtrip_pass": 7,
+    "source_archive_members_verified": 17,
+    "output_archive_members_verified": 13
+  },
+  "archive": {
+    "name": "QA-20261211-Wisla-contact-conflict-V7a.zip",
+    "bytes": 5013310,
+    "sha256": "72158c145b39d8a07f0332c59f06f1db008012b68a10ac2de7c691307e11315a",
+    "local_only": true,
+    "not_handoff": true,
+    "script": "review_contact.py",
+    "script_sha256": "1f7aa0052ad29ca210b69888f927ccfea3cd3c39d32b31b7f0ed8c8d5af159d0"
+  },
+  "production_ready": false,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "next_action": "Preserve the exact RGB master, recovered foreground V2 and V7a reversible class delta. Do not extend the same narrow method or use color as a general water classifier. The 146 retained wet-sand/contact pixels remain ambiguous; the wider upper bank has possible brown land included in prior V6 water and the lower bank is undercovered. Next use a distinct edge/contact-domain method only with actual source evidence, or prioritize independent art edits (Zulawy portal / Hiellego when native source and registered edit available). No camera freeze or BASE DONE.",
+  "source": {
+    "kind": "exact recovered foreground V2, not original RGB",
+    "bytes": 2341685,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sha256": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6",
+    "original_rgb_available_locally": false,
+    "original_master_sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
+    "reference": "https://static.polityka.pl/_resource/res/path/8a/e0/8ae06ddc-c3a7-407d-b625-07bb91dee5ac_900x",
+    "reference_observed": "Actual photograph reopened, compared with actual recovered foreground. Recognizable central island, sandy bars, low horizon and branching river; lower alternate camera retained."
+  },
+  "prior": {
+    "labels": "v6-labels.png",
+    "sha256": "626ae356fe0d34bf05e80798f72af71aff1e4619644a005c3e542e9fa3d55415",
+    "archive": "QA-20261210-Wisla-channel-contour.zip",
+    "archive_sha256": "961a7ec49b2802eb4bfc06b4dc93f0e40aac20d11a302b317cc678204e55edc9",
+    "foreground_archive": "QA-20261211-Wisla-Mazowsze-foreground-recovery.zip",
+    "foreground_archive_sha256": "3d44ddaa25fddb2a309aa95789c783a62407a664e8d1293477780affb9dab69a"
+  },
+  "method": "Bounded profile on previously disputed 282 class-3 pixels only, all opaque. Select B-R >=0 (V7a) or >=3 (V7b), B>=G, connected to local previously labelled cool water with at least one vertical neighbor. Compare actual raster at 8x and full light/dark composite. V7a preferred as contiguous gray-blue water core, V7b omits eight additional edge pixels and leaves minor gaps. No general color classifier or physical alpha.",
+  "exact_delta": {
+    "encoding": "inclusive row spans [y,x_first,x_last], prior class 3 to class 1",
+    "spans": [
+      [
+        782,
+        1011,
+        1011
+      ],
+      [
+        782,
+        1013,
+        1022
+      ],
+      [
+        783,
+        997,
+        1003
+      ],
+      [
+        783,
+        1012,
+        1020
+      ],
+      [
+        784,
+        971,
+        984
+      ],
+      [
+        784,
+        997,
+        1017
+      ],
+      [
+        785,
+        961,
+        1000
+      ],
+      [
+        786,
+        954,
+        987
+      ]
+    ],
+    "pixels": 136,
+    "output_label_sha256": "c828396a1fe72a3a9d5684043816b120cb8f8ed955a632c975e028232b555f4c",
+    "delta_mask_sha256": "337b2c9c32741506e201ecbbf53b9c663234f75ed984bd4cd19e5bca4bdc63c7",
+    "retained_conflict_mask_sha256": "58a2ed0bbf4b7fd53d6cf12ae5521a16f74c07887b15b4600d1f9aebfc2db1ab",
+    "water_rgba_sha256": "12cf670ffe0e9aa4235dee0da4f45370fc63c26f446f998f4cf82f2a1da0ab76",
+    "wet_sand_rgba_sha256": "1d453b900ce31f0b01596bf344f0d07a02e313a03b9cf1388f3fa5625dc48056"
+  },
+  "limitations": [
+    "Original RGB not mounted; work based on exact recovered V2 foreground, no assertion of original RGB readback in this run.",
+    "Thresholds manually selected for this specific visually observed contact. 136 pixels are preferred semantic assignment, not measured ground-truth accuracy. Other 146 retain prior labels, uncertain.",
+    "Diagnostic composites preserve original RGBA and use solid neutral backgrounds, not final PREVIEW; no final production audit, no binary publication and no new generation.",
+    "No new PR after #41; current packer and renderer inspected, unchanged. DNS unavailable for direct transport. All 49 BASE already REWORK with candidates; no undelivered TODO regeneration warranted."
+  ]
+}
