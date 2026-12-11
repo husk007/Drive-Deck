@@ -19,7 +19,7 @@
     "note": "Read-only review of independently prepared app PR. Four WebP payloads SHA-256/size/RIFF/canvas match index, actual ALPH payloads visually decoded as lossless green-channel planes. No fresh native day/night composite, no source modification or status change. Keep existing repair plans."
   },
   "schema_version": 1,
-  "updated_on": "2026-12-10",
+  "updated_on": "2026-12-11",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -16626,6 +16626,70 @@
       "scene_id": "region-dolina-wisly",
       "status": "REWORK",
       "source_master": "region-dolina-wisly-20261210T1201Z-first-master-v1"
+    },
+    {
+      "id": "region-mazowsze-20261211-wood-leaf-ownership-v2",
+      "run_id": "wallpapers-20261210T2359Z-mazowsze-woody-ownership",
+      "report": "docs/wallpapers/audit/2026-12-11/mazowsze-wood-leaf-ownership.json",
+      "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+      "matte_sha256": "8060d11671e1698b999dc18eb78e516b37568637ce7997589ed799391b05625d",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "decision": "PARTIAL_VISIBLE_WOOD_LEAF_OWNERSHIP_V2",
+      "local_only": true,
+      "production_ready": false,
+      "archive": {
+        "name": "QA-20261211-Mazowsze-wood-leaf-ownership.zip",
+        "bytes": 17851111,
+        "sha256": "2c84b1131ab09fe2c614981156e6b3dc0ec5c5019124e6c76d30ad5cc04bb36c",
+        "entries": 15,
+        "production_handoff": false,
+        "selected": {
+          "name": "ownership.png",
+          "bytes": 6313,
+          "sha256": "aa1e0be490248c4d719c94705fd613c8056b1dcce7de11fa6b5bf2a456160b01",
+          "mode": "L",
+          "width": 1672,
+          "height": 941
+        },
+        "wood_mask": {
+          "bytes": 4765,
+          "sha256": "5745497fb6e7aa2a7665c6d0c6dc7bc5b8cca206640097a0d34f4101f9228cfb"
+        },
+        "leaf_mask": {
+          "bytes": 2926,
+          "sha256": "66f2eef390c672922cbc5dafcf07c74a816ecf447d3ed11ff5b7b59f167712cd"
+        },
+        "script": "pilot.py",
+        "visual_review": "review.png",
+        "detail": "detail.png"
+      },
+      "metrics": {
+        "v1": {
+          "wood_core_pixels": 76175,
+          "leaf_core_pixels": 2086,
+          "paths": 12,
+          "decision": "Not selected: right paths drift into mixed or pale edges"
+        },
+        "v2": {
+          "wood_core_pixels": 71289,
+          "leaf_core_pixels": 1137,
+          "unresolved_visible_pixels": 1061986,
+          "paths": 7,
+          "leaf_domains": 12,
+          "overlap": 0,
+          "nonopaque_owned": 0,
+          "rgba_reconstruction_differing_pixels": 0,
+          "day_night_composite_differences": 0
+        },
+        "archive_entries_verified": 15,
+        "png_reencode_pixel_equal": 12
+      },
+      "next_action": "Preserve RGB, V2 matte, optional V3 edge-color and V2 ownership seeds. Do not equate cores with complete seasonal alpha or enlarge by broad chroma. Trace remaining visible wood/leaf boundaries and separate root/grass occlusion, or prioritize another actionable art correction (Zulawy arch or an available Hiellego donor). Reconstruct occluded background only from a new registered donor. No camera freeze or BASE DONE.",
+      "new_done": 0,
+      "task_id": "region-mazowsze:BASE",
+      "scene_id": "region-mazowsze",
+      "status": "REWORK",
+      "source_master": "region-mazowsze-20261210T1503Z-first-master-v1"
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -26027,5 +26091,33 @@
         "dark": 0
       }
     }
+  },
+  "last_mazowsze_wood_leaf_ownership": {
+    "report": "docs/wallpapers/audit/2026-12-11/mazowsze-wood-leaf-ownership.json",
+    "candidate_id": "region-mazowsze-20261211-wood-leaf-ownership-v2",
+    "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+    "ownership_sha256": "aa1e0be490248c4d719c94705fd613c8056b1dcce7de11fa6b5bf2a456160b01",
+    "metrics": {
+      "v1": {
+        "wood_core_pixels": 76175,
+        "leaf_core_pixels": 2086,
+        "paths": 12,
+        "decision": "Not selected: right paths drift into mixed or pale edges"
+      },
+      "v2": {
+        "wood_core_pixels": 71289,
+        "leaf_core_pixels": 1137,
+        "unresolved_visible_pixels": 1061986,
+        "paths": 7,
+        "leaf_domains": 12,
+        "overlap": 0,
+        "nonopaque_owned": 0,
+        "rgba_reconstruction_differing_pixels": 0,
+        "day_night_composite_differences": 0
+      },
+      "archive_entries_verified": 15,
+      "png_reencode_pixel_equal": 12
+    },
+    "decision": "PARTIAL_VISIBLE_WOOD_LEAF_OWNERSHIP_V2"
   }
 }

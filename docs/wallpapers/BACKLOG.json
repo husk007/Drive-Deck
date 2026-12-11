@@ -116,23 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261210T2359Z-mazowsze-woody-ownership",
-    "started_at": "2026-12-10T23:59:23Z",
-    "heartbeat": "2026-12-10T23:59:23Z",
-    "expires_at": "2026-12-11T00:50:00Z",
-    "task_ids": [
-      "region-mazowsze:BASE"
-    ],
-    "source_commit": "63c5d52bd435831f72bbc8b8d9ce44e24c348b2e"
-  },
-  "updated_on": "2026-12-10",
+  "active_run": null,
+  "updated_on": "2026-12-11",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "TODO": 489,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -39031,7 +39021,7 @@
       "id": "region-mazowsze:BASE",
       "scene_id": "region-mazowsze",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-mazowsze:REF"
       ],
@@ -39054,29 +39044,29 @@
       ],
       "queue_order": 600,
       "lease": null,
-      "updated_at": "2026-12-10T23:59:23Z",
+      "updated_at": "2026-12-11T00:08:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
-        "active_method": "Source-pinned manual conservative ownership cores for persistent wood and seasonal leaves; no chroma-only matte pass, no change to source pixels or camera",
-        "next_action": "Preserve exact native RGB and original V2 alpha plus optional bounded V3 RGB correction. The remaining thin pale fringes require a different method: independently trace localized branch/leaf coverage and solve foreground/alpha together on confirmed mixed pixels, or separate woody stems from seasonal foliage. Do not repeat fixed-alpha donor chroma correction without a new defect domain. No camera freeze or BASE DONE.",
+        "active_method": null,
+        "next_action": "Preserve RGB, V2 matte, optional V3 edge-color and V2 ownership seeds. Do not equate cores with complete seasonal alpha or enlarge by broad chroma. Trace remaining visible wood/leaf boundaries and separate root/grass occlusion, or prioritize another actionable art correction (Zulawy arch or an available Hiellego donor). Reconstruct occluded background only from a new registered donor. No camera freeze or BASE DONE.",
         "best_master": "region-mazowsze-20261210T1503Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "progress_evidence": {
+          "report": "docs/wallpapers/audit/2026-12-11/mazowsze-wood-leaf-ownership.json",
+          "candidate_id": "region-mazowsze-20261211-wood-leaf-ownership-v2",
+          "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+          "ownership_sha256": "aa1e0be490248c4d719c94705fd613c8056b1dcce7de11fa6b5bf2a456160b01",
+          "local_only": true
+        },
+        "previous_progress_evidence": {
           "report": "docs/wallpapers/audit/2026-12-10/mazowsze-local-color.json",
           "candidate_id": "region-mazowsze-20261210T2103Z-local-color-v3",
           "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
           "foreground_sha256": "0f0ec9a4f9844885c02ec81f62f8159933dfe39b7a82365c600178d9e0f3f28d",
-          "local_only": true
-        },
-        "previous_progress_evidence": {
-          "report": "docs/wallpapers/audit/2026-12-10/mazowsze-branch-matte.json",
-          "candidate_id": "region-mazowsze-20261210T1655Z-branch-matte-v2",
-          "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
-          "foreground_sha256": "8060d11671e1698b999dc18eb78e516b37568637ce7997589ed799391b05625d",
           "local_only": true
         },
         "best_local_matte": "region-mazowsze-20261210T1655Z-branch-matte-v2",
@@ -39092,7 +39082,8 @@
           "path": "assets/wallpapers/candidates/region-mazowsze-local-intake-9286a93561a1cccf/master.png",
           "ref": "e76e2fff99a9a483491e1dd17231bb847499fd99"
         },
-        "accepted_for_repair": true
+        "accepted_for_repair": true,
+        "best_local_ownership": "region-mazowsze-20261211-wood-leaf-ownership-v2"
       }
     },
     {
@@ -39447,7 +39438,7 @@
     "resume_condition": "Do not repeat these two manifest replays without a changed compositor or input. Hiellego four-layer replay requires exact native BASE/sky bytes; semantic BASE acceptance requires new verified planting/equipment evidence or corrected master, and native transport remains separately blocked. Continue other independent P0 work.",
     "created_at": "2026-11-25T09:06:00Z"
   },
-  "last_run_note": "Preserve exact native RGB and original V2 alpha plus optional bounded V3 RGB correction. The remaining thin pale fringes require a different method: independently trace localized branch/leaf coverage and solve foreground/alpha together on confirmed mixed pixels, or separate woody stems from seasonal foliage. Do not repeat fixed-alpha donor chroma correction without a new defect domain. No camera freeze or BASE DONE.",
+  "last_run_note": "Preserve RGB, V2 matte, optional V3 edge-color and V2 ownership seeds. Do not equate cores with complete seasonal alpha or enlarge by broad chroma. Trace remaining visible wood/leaf boundaries and separate root/grass occlusion, or prioritize another actionable art correction (Zulawy arch or an available Hiellego donor). Reconstruct occluded background only from a new registered donor. No camera freeze or BASE DONE.",
   "last_export_preflight": {
     "id": "wallpapers-20261125T1103Z-runtime-eligibility",
     "phase": "P0",
@@ -49954,5 +49945,33 @@
         "dark": 0
       }
     }
+  },
+  "last_mazowsze_wood_leaf_ownership": {
+    "report": "docs/wallpapers/audit/2026-12-11/mazowsze-wood-leaf-ownership.json",
+    "candidate_id": "region-mazowsze-20261211-wood-leaf-ownership-v2",
+    "source_sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
+    "ownership_sha256": "aa1e0be490248c4d719c94705fd613c8056b1dcce7de11fa6b5bf2a456160b01",
+    "metrics": {
+      "v1": {
+        "wood_core_pixels": 76175,
+        "leaf_core_pixels": 2086,
+        "paths": 12,
+        "decision": "Not selected: right paths drift into mixed or pale edges"
+      },
+      "v2": {
+        "wood_core_pixels": 71289,
+        "leaf_core_pixels": 1137,
+        "unresolved_visible_pixels": 1061986,
+        "paths": 7,
+        "leaf_domains": 12,
+        "overlap": 0,
+        "nonopaque_owned": 0,
+        "rgba_reconstruction_differing_pixels": 0,
+        "day_night_composite_differences": 0
+      },
+      "archive_entries_verified": 15,
+      "png_reencode_pixel_equal": 12
+    },
+    "decision": "PARTIAL_VISIBLE_WOOD_LEAF_OWNERSHIP_V2"
   }
 }
