@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,13 +116,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261211T0603Z-zulawy-portal-registration",
+    "started_at": "2026-12-11T06:03:23Z",
+    "heartbeat_at": "2026-12-11T06:03:23Z",
+    "expires_at": "2026-12-11T07:03:23Z",
+    "previous_status": "REWORK",
+    "task_ids": [
+      "region-zulawy:BASE"
+    ],
+    "source_head": "834001ba0f77a248d9893acf0be3bf020dfc9a55",
+    "goal": "Source-specific portal ownership and bounded art-edit domain; exact native source, no art edit or new master."
+  },
   "updated_on": "2026-12-11",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": null
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38069,7 +38081,7 @@
       "id": "region-zulawy:BASE",
       "scene_id": "region-zulawy",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-zulawy:REF"
       ],
@@ -38094,7 +38106,7 @@
       "updated_at": "2026-12-10T21:58:01Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "NEW_BASE",
         "previous_status": "REWORK",
         "progress_evidence_required": true,
@@ -38125,7 +38137,17 @@
         },
         "accepted_for_repair": true
       },
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261211T0603Z-zulawy-portal-registration",
+        "started_at": "2026-12-11T06:03:23Z",
+        "heartbeat_at": "2026-12-11T06:03:23Z",
+        "expires_at": "2026-12-11T07:03:23Z",
+        "previous_status": "REWORK",
+        "task_ids": [
+          "region-zulawy:BASE"
+        ],
+        "source_head": "834001ba0f77a248d9893acf0be3bf020dfc9a55"
+      }
     },
     {
       "id": "region-zulawy:DEPTH",
