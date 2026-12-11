@@ -80,7 +80,17 @@ object NewsText {
     /** Readable paragraphs of an HTML fragment (blocks and line breaks kept, markup dropped). */
     fun paragraphs(html: String): List<String> {
         if (html.isBlank()) return emptyList()
-        val body = Jsoup.parseBodyFragment(html).body()
+        var body = Jsoup.parseBodyFragment(html).body()
+        // Some feeds escape their HTML twice (RDC): tags and &nbsp; arrive as text. Decode again
+        // and keep every line, since real and once-escaped paragraphs can be mixed.
+        var decoded = false
+        repeat(2) {
+            if (MARKUP.findAll(body.wholeText()).take(2).count() < 2) return@repeat
+            body.select(BLOCK_SELECTOR + ", br").forEach { it.after("\n") }
+            body = Jsoup.parseBodyFragment(body.wholeText()).body()
+            decoded = true
+        }
+        if (decoded) return lines(body)
         body.select("script, style, iframe, figure, figcaption, img, video, audio, form, button, .sharedaddy, .wp-block-embed").remove()
         val blocks = body.select("p, h1, h2, h3, h4, h5, h6, li, blockquote").filter { b -> b.parents().none { it.tagName() in BLOCKS } }
         val texts = if (blocks.isNotEmpty()) blocks.map { it.text() } else {
@@ -91,6 +101,20 @@ object NewsText {
     }
 
     private val BLOCKS = setOf("p", "li", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6")
+    private const val BLOCK_SELECTOR = "p, li, blockquote, h1, h2, h3, h4, h5, h6, div, ul, ol"
+
+    /** Markup or entities left in what should be plain text. */
+    private val MARKUP = Regex(
+        "</?(p|h[1-6]|br|div|span|strong|em|b|i|a|li|ul|ol|blockquote|figure|img)\\b[^>]*>|&(nbsp|amp|quot|lt|gt|#\\d+|#x[0-9a-fA-F]+);",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /** Every block and line break of [body] as its own paragraph. */
+    private fun lines(body: Element): List<String> {
+        body.select("script, style, iframe, figure, figcaption, img, video, audio, form, button").remove()
+        body.select(BLOCK_SELECTOR + ", br").forEach { it.after("\n") }
+        return tidy(body.wholeText().split('\n'))
+    }
 
     private fun tidy(texts: List<String>): List<String> {
         val seen = HashSet<String>()

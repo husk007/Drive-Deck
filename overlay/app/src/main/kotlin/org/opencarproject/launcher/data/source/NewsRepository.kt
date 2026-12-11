@@ -148,7 +148,7 @@ object NewsRepository {
         return runCatching { Charset.forName(name ?: "UTF-8") }.getOrDefault(Charsets.UTF_8)
     }
 
-    private fun cache(context: Context) = File(context.applicationContext.cacheDir, "drivedeck_news.json")
+    private fun cache(context: Context) = File(context.applicationContext.cacheDir, "drivedeck_news_v2.json")
 
     private fun save(context: Context, key: String, list: List<NewsArticle>) = runCatching {
         val array = JSONArray()

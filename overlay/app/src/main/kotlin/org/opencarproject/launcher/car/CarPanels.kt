@@ -68,6 +68,8 @@ data class CarHitTargets(
     val rail: List<Pair<RailAction, RectF>> = emptyList(),
     /** The news card (tap = next article). */
     val news: RectF? = null,
+    /** Next notifications under the clock (news on, wide screen). */
+    val noticesLeft: RectF? = null,
 )
 
 /** What [CarPanelPainter.drawColumn] drew: the notification list (tap target) and its bottom. */

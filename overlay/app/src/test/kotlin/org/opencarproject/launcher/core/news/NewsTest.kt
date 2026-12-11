@@ -63,6 +63,23 @@ class NewsTest {
         assertNull(NewsText.extractArticle("<html><body><p>Za krótko.</p></body></html>"))
     }
 
+    @Test fun htmlEscapedTwiceIsDecoded() {
+        // RDC: real paragraphs mixed with HTML that was escaped once more.
+        val html = "<p>Pierwszy akapit z prawdziwego HTML.</p>" +
+            "<p>Dotyczy to głównie Warszawy -&amp;nbsp;nie ma go w innych miastach regionu.&amp;nbsp;&lt;/p&gt;</p>" +
+            "&lt;h2&gt;&quot;Sytuacja jest do rozwiązania&quot;&lt;/h2&gt;&lt;p&gt;Ostatni akapit.&lt;/p&gt;"
+        val parts = NewsText.paragraphs(html)
+        assertEquals(
+            listOf(
+                "Pierwszy akapit z prawdziwego HTML.",
+                "Dotyczy to głównie Warszawy - nie ma go w innych miastach regionu.",
+                "\"Sytuacja jest do rozwiązania\"",
+                "Ostatni akapit.",
+            ),
+            parts,
+        )
+    }
+
     @Test fun articlePageWithLineBreaksOnly() {
         val sentence = "Zespół nagrał płytę w domowym studiu i zagrał kilka koncertów w regionie. "
         val html = """<html><body><div class='menu'><a href='/'>Start</a></div>

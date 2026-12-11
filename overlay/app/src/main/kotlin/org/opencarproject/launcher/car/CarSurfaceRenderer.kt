@@ -75,6 +75,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 
     private var container: SurfaceContainer? = null
     private var stableArea: Rect? = null
+    private var visibleArea: Rect? = null
     private var settings = DriveDeckSettings()
     private var frame: WallpaperFrame? = null
     private var art: PreparedArt? = null
@@ -131,6 +132,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     // The dashboard below the news card is recorded once per change and replayed every frame.
     private var baseNode: android.graphics.RenderNode? = null
     private var baseDirty = true
+    private var useBaseNode = true
 
     val currentSettings: DriveDeckSettings get() = settings
     val currentPanels: CarPanels get() = panels
@@ -244,7 +246,10 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         render()
     }
 
-    override fun onVisibleAreaChanged(visibleArea: Rect) = render()
+    override fun onVisibleAreaChanged(visibleArea: Rect) {
+        this.visibleArea = visibleArea
+        render()
+    }
 
     override fun onStableAreaChanged(stableArea: Rect) {
         this.stableArea = stableArea
@@ -273,6 +278,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
                 targets.playPause?.contains(x, y) == true -> togglePlayback()
                 targets.next?.contains(x, y) == true -> controls?.skipToNext()
                 targets.notices?.contains(x, y) == true -> onOpenNotifications?.invoke()
+                targets.noticesLeft?.contains(x, y) == true -> onOpenNotifications?.invoke()
                 targets.news?.contains(x, y) == true -> nextArticle()
             }
             return
@@ -490,9 +496,9 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         val current = frame ?: return
         val canvas = runCatching { surface.lockHardwareCanvas() }.getOrNull() ?: return
         try {
-            if (android.os.Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated) {
+            if (useBaseNode && android.os.Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated) {
                 val node = baseNode ?: android.graphics.RenderNode("DriveDeck-dashboard").also { baseNode = it }
-                if (baseDirty || node.width != c.width || node.height != c.height) {
+                if (baseDirty || !node.hasDisplayList() || node.width != c.width || node.height != c.height) {
                     node.setPosition(0, 0, c.width, c.height)
                     val recording = node.beginRecording(c.width, c.height)
                     try {
@@ -507,6 +513,14 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
                 drawDashboard(canvas, c, current)
             }
             targets.news?.let { box -> drawNewsContent(canvas, c, box) }
+        } catch (e: RuntimeException) {
+            // Never leave the car screen blank: draw the plain way from now on.
+            Log.e("DriveDeck/CarViewport", "dashboard frame failed", e)
+            if (useBaseNode) {
+                useBaseNode = false
+                baseDirty = true
+                runCatching { drawDashboard(canvas, c, current) }
+            }
         } finally {
             runCatching { surface.unlockCanvasAndPost(canvas) }
         }
@@ -522,7 +536,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
                 RailAction.NOTIFICATIONS,
             )
         }
-        targets = painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather, panels, rail, hostActions, settings.showNews)
+        targets = painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather, panels, rail, hostActions, settings.showNews, visibleArea)
     }
 
     // ---------------------------------------------------------------- news ticker
@@ -617,6 +631,7 @@ class CarDashboardPainter(private val context: android.content.Context) {
         rail: List<RailAction> = emptyList(),
         hostActions: Int = 1,
         showNews: Boolean = false,
+        visibleArea: Rect? = null,
     ): CarHitTargets {
         val density = (dpi / 160f).coerceAtLeast(0.5f)
         val spec = ViewportRules.fromPixels(width, height, dpi)
@@ -646,10 +661,13 @@ class CarDashboardPainter(private val context: android.content.Context) {
         val margin = unit * 0.035f
         // Split-screen card (narrower than ~7:4): one column instead of two.
         val compact = area.width().toFloat() / area.height() < 1.75f
-        // Top-right corner stays free for Android Auto's floating icon buttons.
+        // Top-right corner stays free for Android Auto's floating icon buttons. The stable area
+        // starts below them across the whole width; left of them the screen is free, so the
+        // newest notification goes to the very top.
         val reserveRight = carReservedRight(width, dpi, hostActions).toFloat()
-        val reserveBottom = area.top + 76f * density
-        val bar = panelPainter.drawBar(canvas, area.left + margin, area.top + margin * 0.6f, area.right - reserveRight, unit, panels)
+        val screenTop = (visibleArea?.top ?: 0).coerceAtMost(area.top).toFloat()
+        val reserveBottom = screenTop + 80f * density
+        val bar = panelPainter.drawBar(canvas, area.left + margin, screenTop + margin * 0.6f, area.right - reserveRight, unit, panels)
         val infoMax = if (compact) area.width() - 2 * margin else area.width() * 0.5f - unit * 0.1f
         val infoBottom = drawInfo(canvas, frame, area.left + unit * 0.06f, bar.bottom, unit, infoMax, density, celsius)
         val column = if (compact) {
@@ -657,20 +675,30 @@ class CarDashboardPainter(private val context: android.content.Context) {
         } else {
             RectF(area.left + area.width() * 0.52f, maxOf(bar.bottom, reserveBottom) + margin, area.right - margin, area.bottom - margin)
         }
-        // With news on, the column keeps the navigation card and two notifications; news below.
-        val used = panelPainter.drawColumn(canvas, column, unit, panels, maxRows = if (showNews) 2 else 4)
         val minNews = unit * 0.3f
+        // News on, wide screen: the next notifications go under the clock, the right column
+        // keeps the navigation card and gives the rest of its height to the news.
+        val under = RectF(area.left + margin, infoBottom + margin * 0.5f, column.left - margin, area.bottom - margin)
+        val noticesLeft = showNews && !compact && under.height() >= unit * 0.12f
+        val left = if (noticesLeft) panelPainter.drawColumn(canvas, under, unit, panels.copy(navigation = null), maxRows = 3) else null
+        val used = panelPainter.drawColumn(
+            canvas, column, unit,
+            if (noticesLeft) panels.copy(notices = panels.notices.take(1)) else panels,
+            maxRows = if (showNews) 2 else 4,
+        )
         val news = when {
             !showNews -> null
             column.bottom - used.bottom - margin >= minNews ->
                 RectF(column.left, if (used.bottom > column.top) used.bottom + margin * 0.7f else column.top, column.right, column.bottom)
-            // Column full (long guidance + notifications): the free space under the clock.
-            !compact && area.bottom - margin - (infoBottom + margin) >= minNews ->
-                RectF(area.left + margin, infoBottom + margin, column.left - margin, area.bottom - margin)
+            // Column full (long guidance): the free space under the clock, if the notices left it.
+            !compact && left?.list == null && under.height() >= minNews -> under
             else -> null
         }
         news?.let { newsPainter.drawCard(canvas, it, unit) }
-        return CarHitTargets(notices = used.list?.let { RectF(it).apply { union(bar) } } ?: bar, rail = railButtons, news = news)
+        val notices = RectF(bar).apply {
+            used.list?.let { union(it) }
+        }
+        return CarHitTargets(notices = notices, rail = railButtons, news = news, noticesLeft = left?.list)
     }
 
     /** Header and the article inside the card drawn by [draw] (called every scroll frame). */
