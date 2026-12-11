@@ -116,13 +116,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261211T0503Z-regional-viewport-pilot",
+    "started_at": "2026-12-11T05:03:34Z",
+    "heartbeat": "2026-12-11T05:03:34Z",
+    "expires_at": "2026-12-11T05:45:00Z",
+    "task_ids": [
+      "region-dolina-wisly:BASE",
+      "region-mazowsze:BASE"
+    ],
+    "source_commit": "f514d28566deb3afdb4dc661beb389a241ea2a90"
+  },
   "updated_on": "2026-12-11",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 56,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38464,7 +38475,7 @@
       "id": "region-dolina-wisly:BASE",
       "scene_id": "region-dolina-wisly",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-dolina-wisly:REF"
       ],
@@ -38497,16 +38508,26 @@
         "canonical_direct": "https://static.polityka.pl/_resource/res/path/8a/e0/8ae06ddc-c3a7-407d-b625-07bb91dee5ac_900x",
         "next_action": "Use canonical image, not substitute Annopol. Preserve connected water channels around the island and separate wet sand from permanent land, fixed vegetation islands and floodplain. Do not bake the cloud reflections, sunshine, sky or weather; no exact shooting location claim. No source pixels copied."
       },
-      "updated_at": "2026-12-11T04:00:00Z",
-      "lease": null,
+      "updated_at": "2026-12-11T05:03:34Z",
+      "lease": {
+        "run_id": "wallpapers-20261211T0503Z-regional-viewport-pilot",
+        "started_at": "2026-12-11T05:03:34Z",
+        "heartbeat": "2026-12-11T05:03:34Z",
+        "expires_at": "2026-12-11T05:45:00Z",
+        "task_ids": [
+          "region-dolina-wisly:BASE",
+          "region-mazowsze:BASE"
+        ],
+        "source_commit": "f514d28566deb3afdb4dc661beb389a241ea2a90"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
         "next_action": "Preserve the exact RGB master, recovered foreground V2 and V7a reversible class delta. Do not extend the same narrow method or use color as a general water classifier. The 146 retained wet-sand/contact pixels remain ambiguous; the wider upper bank has possible brown land included in prior V6 water and the lower bank is undercovered. Next use a distinct edge/contact-domain method only with actual source evidence, or prioritize independent art edits (Zulawy portal / Hiellego when native source and registered edit available). No camera freeze or BASE DONE.",
-        "active_method": "Inspect previously disputed channel pixels; local column-wise chromatic water-core profiles with explicit uncertain shore margin on exact recovered foreground V2; verify before/after, no original RGB claims.",
+        "active_method": "New protected-landmark viewport diagnostic using recovered exact native foreground V2; compare runtime coverBottom and bounded common crop on actual compositions; not runtime or final QA.",
         "best_master": "region-dolina-wisly-20261210T1201Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "progress_evidence": {
@@ -38647,15 +38668,7 @@
           }
         },
         "last_method_outcome": "PARTIAL_LOCAL_WATER_CONTACT_CONFLICT_V7A",
-        "active_source": {
-          "kind": "exact_recovered_foreground_v2",
-          "sha256": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6",
-          "bytes": 2341685,
-          "width": 1672,
-          "height": 941,
-          "archive": "QA-20261211-Wisla-Mazowsze-foreground-recovery.zip",
-          "original_rgb_available_locally": false
-        },
+        "active_source": "QA-20261211-Wisla-Mazowsze-foreground-recovery.zip, sha256 3d44ddaa25fddb2a309aa95789c783a62407a664e8d1293477780affb9dab69a",
         "accepted_for_repair": true,
         "latest_local_channel_contour": {
           "report": "docs/wallpapers/audit/2026-12-10/wisla-channel-contour.json",
@@ -39077,7 +39090,7 @@
       "id": "region-mazowsze:BASE",
       "scene_id": "region-mazowsze",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-mazowsze:REF"
       ],
@@ -39100,15 +39113,25 @@
         "2026-12-11: V2 reversible root/foreground plant contact cores for two nearest willows; 4124 wood + 2399 front plant pixels; 0 previous changes and composite differences. Diagnostic only. docs/wallpapers/audit/2026-12-11/mazowsze-root-contact.json"
       ],
       "queue_order": 600,
-      "lease": null,
-      "updated_at": "2026-12-11T02:05:00Z",
+      "lease": {
+        "run_id": "wallpapers-20261211T0503Z-regional-viewport-pilot",
+        "started_at": "2026-12-11T05:03:34Z",
+        "heartbeat": "2026-12-11T05:03:34Z",
+        "expires_at": "2026-12-11T05:45:00Z",
+        "task_ids": [
+          "region-dolina-wisly:BASE",
+          "region-mazowsze:BASE"
+        ],
+        "source_commit": "f514d28566deb3afdb4dc661beb389a241ea2a90"
+      },
+      "updated_at": "2026-12-11T05:03:34Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
-        "active_method": null,
+        "active_method": "New protected-landmark viewport diagnostic using recovered exact native foreground V2; compare runtime coverBottom and bounded common crop on actual compositions; not runtime or final QA.",
         "next_action": "Keep RGB, V2 matte, optional V3 edge-color, prior wood/leaf seeds and new V2 visible root/plant contact cores. Do not equate cores with complete masks or repeat this local polygon pass. Next prioritize independent art correction (Zulawy arch or suitable Hiellego donor), or complete mixed boundaries and registered backing from actual source; full DEPTH/TRUNKS and seasonal export not accepted.",
         "best_master": "region-mazowsze-20261210T1503Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
@@ -39128,17 +39151,7 @@
         },
         "best_local_matte": "region-mazowsze-20261210T1655Z-branch-matte-v2",
         "best_local_color": "region-mazowsze-20261210T2103Z-local-color-v3",
-        "active_source": {
-          "candidate_id": "region-mazowsze-20261210T1503Z-first-master-v1",
-          "handoff_id": "region-mazowsze-20261210T1503Z-first-master",
-          "sha256": "9286a93561a1cccf5732dafab9eb81afc405cd002d6b3bfad5382dcb2d198b03",
-          "bytes": 3392976,
-          "width": 1672,
-          "height": 941,
-          "availability": "Exact original persisted on main; independently verified complete payload.",
-          "path": "assets/wallpapers/candidates/region-mazowsze-local-intake-9286a93561a1cccf/master.png",
-          "ref": "e76e2fff99a9a483491e1dd17231bb847499fd99"
-        },
+        "active_source": "QA-20261211-Wisla-Mazowsze-foreground-recovery.zip, sha256 3d44ddaa25fddb2a309aa95789c783a62407a664e8d1293477780affb9dab69a",
         "accepted_for_repair": true,
         "best_local_ownership": "region-mazowsze-20261211-root-contact-v2",
         "latest_exact_foreground_recovery": {
