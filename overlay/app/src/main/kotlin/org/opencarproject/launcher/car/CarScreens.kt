@@ -37,6 +37,7 @@ class DashboardScreen(carContext: CarContext, private val renderer: CarSurfaceRe
         renderer.onOpenNotifications = { screenManager.push(NotificationsScreen(carContext, renderer)) }
         renderer.onAppsChanged = { invalidate(); renderer.render() }
         renderer.onOpenApps = { screenManager.push(AppsScreen(carContext, renderer)) }
+        renderer.onOpenApp = { app -> screenManager.push(MirrorScreen(carContext, renderer, app)) }
     }
 
     override fun onGetTemplate(): Template {

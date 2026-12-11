@@ -147,6 +147,16 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 
     /** Set by the dashboard screen: open the notification list / refresh its action strip. */
     var onOpenNotifications: (() -> Unit)? = null
+
+    /** Set by the dashboard screen: open a phone app on the car screen (like the Apps grid). */
+    var onOpenApp: ((CarApp) -> Unit)? = null
+
+    /** Navigation card tapped: launch the app that is guiding (Google Maps, Waze, ...). */
+    private fun openNavigationApp() {
+        val pkg = LauncherNotificationListener.navigation.value?.packageName
+        val app = pkg?.let { CarApps.forPackage(carContext, it) }
+        if (app != null && onOpenApp != null) onOpenApp?.invoke(app) else onOpenNotifications?.invoke()
+    }
     var onPlaybackChanged: (() -> Unit)? = null
 
     /** Called when the list of apps chosen for the car changes (shows/hides the Apps button). */
@@ -277,6 +287,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
                 targets.previous?.contains(x, y) == true -> controls?.skipToPrevious()
                 targets.playPause?.contains(x, y) == true -> togglePlayback()
                 targets.next?.contains(x, y) == true -> controls?.skipToNext()
+                targets.navigation?.contains(x, y) == true -> openNavigationApp()
                 targets.notices?.contains(x, y) == true -> onOpenNotifications?.invoke()
                 targets.noticesLeft?.contains(x, y) == true -> onOpenNotifications?.invoke()
                 targets.news?.contains(x, y) == true -> nextArticle()
@@ -698,7 +709,7 @@ class CarDashboardPainter(private val context: android.content.Context) {
         val notices = RectF(bar).apply {
             used.list?.let { union(it) }
         }
-        return CarHitTargets(notices = notices, rail = railButtons, news = news, noticesLeft = left?.list)
+        return CarHitTargets(notices = notices, rail = railButtons, news = news, noticesLeft = left?.list, navigation = used.nav)
     }
 
     /** Header and the article inside the card drawn by [draw] (called every scroll frame). */

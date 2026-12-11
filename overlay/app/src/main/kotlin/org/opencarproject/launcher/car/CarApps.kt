@@ -22,6 +22,14 @@ object CarApps {
             .sortedBy { it.label.lowercase() }
     }
 
+    /** The launcher activity of [packageName] (e.g. the navigation app), if it has one. */
+    fun forPackage(context: Context, packageName: String): CarApp? {
+        val pm = context.packageManager
+        val component = pm.getLaunchIntentForPackage(packageName)?.component ?: return null
+        val label = runCatching { pm.getActivityInfo(component, 0).loadLabel(pm).toString() }.getOrDefault(packageName)
+        return CarApp(component, label)
+    }
+
     /** Picked components that are still installed, in the saved order. */
     fun resolve(context: Context, saved: List<String>): List<CarApp> {
         val pm = context.packageManager

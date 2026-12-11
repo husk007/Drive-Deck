@@ -70,10 +70,12 @@ data class CarHitTargets(
     val news: RectF? = null,
     /** Next notifications under the clock (news on, wide screen). */
     val noticesLeft: RectF? = null,
+    /** The navigation card (tap = open the navigating app). */
+    val navigation: RectF? = null,
 )
 
 /** What [CarPanelPainter.drawColumn] drew: the notification list (tap target) and its bottom. */
-data class ColumnResult(val list: RectF?, val bottom: Float)
+data class ColumnResult(val list: RectF?, val bottom: Float, val nav: RectF? = null)
 
 /**
  * Draws the notification bar and the column with the navigation card and the next notifications.
@@ -136,17 +138,19 @@ internal class CarPanelPainter(private val context: Context) {
         val gap = unit * 0.025f
         val rowHeight = unit * 0.08f
         var top = box.top
+        var navCard: RectF? = null
         panels.navigation?.let { nav ->
             if (box.bottom - top < rowHeight * 2.3f) return ColumnResult(null, box.top)
             val navBox = RectF(box.left, top, box.right, top + rowHeight * 2.3f)
             canvas.drawRoundRect(navBox, radius, radius, card)
+            navCard = navBox
             line(canvas, nav.title.ifBlank { nav.app }, title, navBox.left + pad, navBox.top + rowHeight * 0.95f, navBox.right - pad)
             line(canvas, nav.text, body, navBox.left + pad, navBox.top + rowHeight * 1.9f, navBox.right - pad)
             top = navBox.bottom + gap
         }
         val more = panels.notices.drop(1)
         val available = box.bottom - top
-        if (!panels.noticeAccess || more.isEmpty() || available < rowHeight * 1.5f || maxRows <= 0) return ColumnResult(null, top - (if (top > box.top) gap else 0f))
+        if (!panels.noticeAccess || more.isEmpty() || available < rowHeight * 1.5f || maxRows <= 0) return ColumnResult(null, top - (if (top > box.top) gap else 0f), navCard)
         val rows = ((available - rowHeight * 0.5f) / rowHeight).toInt().coerceIn(1, maxRows)
         val shown = more.take(rows)
         val listBox = RectF(box.left, top, box.right, top + rowHeight * (shown.size + 0.5f))
@@ -157,7 +161,7 @@ internal class CarPanelPainter(private val context: Context) {
             line(canvas, label, body, listBox.left + pad, y, listBox.right - pad)
             y += rowHeight
         }
-        return ColumnResult(listBox, listBox.bottom)
+        return ColumnResult(listBox, listBox.bottom, navCard)
     }
 
     private fun drawBell(canvas: Canvas, cx: Float, cy: Float, s: Float) {
