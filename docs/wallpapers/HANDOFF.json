@@ -12912,5 +12912,149 @@
     "new_done": 0,
     "new_full_qa": 0,
     "next_action": "Preserve the exact RGB master, recovered foreground V2 and V7a reversible class delta. Do not extend the same narrow method or use color as a general water classifier. The 146 retained wet-sand/contact pixels remain ambiguous; the wider upper bank has possible brown land included in prior V6 water and the lower bank is undercovered. Next use a distinct edge/contact-domain method only with actual source evidence, or prioritize independent art edits (Zulawy portal / Hiellego when native source and registered edit available). No camera freeze or BASE DONE."
+  },
+  "last_regional_protected_viewport": {
+    "id": "regional-20261211-protected-viewport",
+    "run_id": "wallpapers-20261211T0503Z-regional-viewport-pilot",
+    "report": "docs/wallpapers/audit/2026-12-11/regional-protected-viewport.json",
+    "source_head": "f514d28566deb3afdb4dc661beb389a241ea2a90",
+    "lease_commit": "6748f68b5f01790d0a38e11c1e2843df462b5007",
+    "task_ids": [
+      "region-dolina-wisly:BASE",
+      "region-mazowsze:BASE"
+    ],
+    "decision": "PARTIAL_PROTECTED_VIEWPORT_DIAGNOSTIC",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "source_archive_sha256": "3d44ddaa25fddb2a309aa95789c783a62407a664e8d1293477780affb9dab69a",
+    "foregrounds": {
+      "wisla": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6",
+      "mazowsze": "8060d11671e1698b999dc18eb78e516b37568637ce7997589ed799391b05625d"
+    },
+    "method": "Actual V2 foregrounds on flat diagnostic sky, current SceneArt.coverBottom translated to crop coordinates, alternative same scale with shifted crop. Native sources preserved; ROI rectangles are visually selected provisional landmarks, not frozen camera or exact segmentation. Both pinned reference photos reopened. Neither original RGB transferred to compositor.",
+    "roi": {
+      "wisla": {
+        "horizon_band": [
+          430,
+          172,
+          1400,
+          206
+        ],
+        "central_island": [
+          390,
+          234,
+          1305,
+          622
+        ],
+        "near_sandbar_core": [
+          660,
+          565,
+          1400,
+          855
+        ]
+      },
+      "mazowsze": {
+        "near_willow_head": [
+          145,
+          276,
+          518,
+          455
+        ],
+        "near_root_contact": [
+          115,
+          700,
+          535,
+          850
+        ],
+        "road_vanishing_point": [
+          1180,
+          615,
+          1300,
+          675
+        ],
+        "second_willow_head": [
+          655,
+          470,
+          830,
+          605
+        ]
+      }
+    },
+    "metrics": {
+      "source_members_verified": 6,
+      "source_alpha_exact": 2,
+      "viewports": [
+        [
+          1280,
+          720
+        ],
+        [
+          1600,
+          720
+        ],
+        [
+          1920,
+          720
+        ],
+        [
+          1024,
+          768
+        ]
+      ],
+      "composites": 16,
+      "png_roundtrip_pass": 16,
+      "output_archive_members_verified": 20,
+      "wisla_1600_horizon": [
+        51.18,
+        100
+      ],
+      "wisla_1920_horizon": [
+        0,
+        100
+      ],
+      "wisla_1920_island": [
+        79.38,
+        100
+      ],
+      "wisla_1920_sandbar": [
+        100,
+        64.48
+      ],
+      "mazowsze_1920_head": [
+        78.77,
+        100
+      ],
+      "mazowsze_1024_head": [
+        82.93,
+        100
+      ],
+      "mazowsze_1024_root": [
+        77.7,
+        100
+      ],
+      "mazowsze_1024_road": [
+        100,
+        100
+      ]
+    },
+    "crop_rules": {
+      "wisla": "coverBottom unless source crop top >125, then top=125; centered horizontally",
+      "mazowsze": "coverBottom unless source crop top >235, then top=235; centered horizontally unless x>90 then x=90"
+    },
+    "visual_review": "Both contact sheets inspected. Wisla 1920 bottom cover removes horizon/sky and clips island; protected alternative restores horizon and island at cost of lower sandbar. 1600 improved without measured core losses. Mazowsze 1920 retains willow head and roots by shifting crop; 4:3 keeps head and root while road remains visible near right; loss of outer field is tradeoff. 1280 unchanged. Retain provisional alternatives only. No UI overlay or live viewport verification; no frozen camera.",
+    "archive": {
+      "name": "QA-20261211-regional-protected-viewport.zip",
+      "bytes": 29219269,
+      "sha256": "2455b3231d365814d7bf1aeca1ae47e18be3845b176c3381ad82b7719fd5a2f6",
+      "local_only": true,
+      "not_handoff": true
+    },
+    "limitations": [
+      "No native RGB or final layered exports, no full repo audit or binary publication, no APK projection. Original file IDs not visible to Files materializer, DNS lookup still fails. No new PR after #41; PRs #39-41 remain open despite prior documented main readback. No new generation. No agent/runtime changes."
+    ],
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_full_qa": 0
   }
 }
