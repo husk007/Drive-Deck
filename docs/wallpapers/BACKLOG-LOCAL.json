@@ -33,7 +33,8 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 4,
+    "REWORK": 3,
+    "IN_PROGRESS": 1,
     "TODO": 40
   },
   "scenes": [
@@ -1649,7 +1650,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -1684,12 +1685,19 @@
         "2026-12-05: PR #23 exact original received, full byte SHA-256 and receipt verified; ACCEPT_FOR_REPAIR; REWORK unchanged. docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json"
       ],
       "queue_order": -993,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261211T1302Z-skierniewice-replacement-matte",
+        "started_at": "2026-12-11T13:02:04Z",
+        "heartbeat_at": "2026-12-11T13:02:04Z",
+        "expires_at": "2026-12-11T13:50:00Z",
+        "previous_status": "REWORK",
+        "source_commit": "611ff425191e05ff00c3ca8f088d4ba2a641ad1c"
+      },
       "updated_at": "2026-12-05T13:59:26Z",
       "attempts": 4,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Locally remove false central gable while retaining roof and chimney geometry, narrow balcony and restore actual central pilasters/window pediments; correct projecting wing small intermediate windows and pavilion attic/cornice. Verify conifer and shrub planting anchors and lateral margins before freeze; then soft matte and registered architecture/ground composites.",
@@ -1706,7 +1714,7 @@
           "decision": "EXACT_ORIGINAL_INTAKE_RECONCILED",
           "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd"
         },
-        "active_method": "Local artistic correction of recovered original",
+        "active_method": "Full current replacement master source-pinned technical matte, no geometry change; preliminary only",
         "latest_technical_fixture": {
           "id": "skierniewice-roof-matte-20261201T0800Z",
           "kind": "candidate_soft_matte_fixture",
