@@ -116,13 +116,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261211T1156Z-mazowsze-source-contact",
+    "started_at": "2026-12-11T11:56:02Z",
+    "heartbeat": "2026-12-11T11:56:02Z",
+    "expires_at": "2026-12-11T12:50:00Z",
+    "task_ids": [
+      "region-mazowsze:BASE"
+    ],
+    "source_commit": "117d90f5817889db0af989b0fde158187fbc4e15"
+  },
   "updated_on": "2026-12-11",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -39225,7 +39235,7 @@
       "id": "region-mazowsze:BASE",
       "scene_id": "region-mazowsze",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-mazowsze:REF"
       ],
@@ -39252,15 +39262,24 @@
         "2026-12-11: actual V2 distant-track/central grass repair, 841 new core pixels (284 soil, 557 grass); 105 prior conflicts retained, zero prior changes and RGBA/composite difference; reversible 115 row spans in docs/wallpapers/audit/2026-12-11/mazowsze-track-continuity.json. No production promotion."
       ],
       "queue_order": 600,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261211T1156Z-mazowsze-source-contact",
+        "started_at": "2026-12-11T11:56:02Z",
+        "heartbeat": "2026-12-11T11:56:02Z",
+        "expires_at": "2026-12-11T12:50:00Z",
+        "task_ids": [
+          "region-mazowsze:BASE"
+        ],
+        "source_commit": "117d90f5817889db0af989b0fde158187fbc4e15"
+      },
       "updated_at": "2026-12-11T09:00:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
-        "active_method": null,
+        "active_method": "Native master full SHA256 and independently decoded 31x26 RGB contact crop matches recovered foreground; resolve only visibly confirmed grass/soil conflicts without broad reclassification.",
         "next_action": "Retain exact recovered V2 foreground and previous material labels plus reversible 841-pixel V2 distant-track delta. 105 conflicts between previous labels and manually traced domains require source-based semantic adjudication, especially central grass with previous soil. Do not repeat this trace or wetness preview without new source evidence. Prioritize a genuine isolated Zulawy/Hiellego art edit when accessible, or another independent scene. No BASE/SURFACE promotion.",
         "best_master": "region-mazowsze-20261210T1503Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
