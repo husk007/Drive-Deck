@@ -25,6 +25,8 @@ data class DriveDeckSettings(
     val useArtwork: Boolean = true,
     /** Launchable components ("package/class") shown on the car screen, in this order. */
     val carApps: List<String> = emptyList(),
+    /** Local news on the car screen (full articles, scrolling by length). */
+    val showNews: Boolean = true,
 ) {
     val isDemo: Boolean get() = demoDayPhase != null || demoSeason != null || demoSky != null
 

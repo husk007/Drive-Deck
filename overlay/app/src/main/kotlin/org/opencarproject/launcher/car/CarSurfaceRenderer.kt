@@ -23,7 +23,11 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.opencarproject.launcher.R
+import org.opencarproject.launcher.core.news.NewsArticle
+import org.opencarproject.launcher.core.news.NewsTiming
+import org.opencarproject.launcher.core.news.ScrollPlan
 import org.opencarproject.launcher.core.pure.DriveDeckSettings
+import org.opencarproject.launcher.data.source.NewsRepository
 import org.opencarproject.launcher.core.pure.SceneNames
 import org.opencarproject.launcher.core.pure.ViewportRules
 import org.opencarproject.launcher.core.pure.WeatherFreshness
@@ -115,6 +119,19 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     private var panels = CarPanels.EMPTY
     private var targets = CarHitTargets()
 
+    // News ticker: one article at a time, held, scrolled by its length, then the next (in a loop).
+    private var news: List<NewsArticle> = emptyList()
+    private var newsIndex = 0
+    private var newsStartMs = 0L
+    private var newsPlan: ScrollPlan? = null
+    private var newsDistance = 0f
+    private var newsPlanKey: String? = null
+    private var tickerJob: Job? = null
+
+    // The dashboard below the news card is recorded once per change and replayed every frame.
+    private var baseNode: android.graphics.RenderNode? = null
+    private var baseDirty = true
+
     val currentSettings: DriveDeckSettings get() = settings
     val currentPanels: CarPanels get() = panels
     val isMirroring: Boolean get() = mirrorDisplay >= 0 || projecting
@@ -161,11 +178,19 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
             }
         }
         jobs += scope.launch { DriveDeckWeather.state.collect { refresh() } }
+        jobs += scope.launch { NewsRepository.articles.collect { onNews(it) } }
+        jobs += scope.launch { NewsRepository.status.collect { render() } }
+        tickerJob = scope.launch { runTicker() }
+        jobs += tickerJob!!
         jobs += scope.launch {
             while (isActive) {
                 withContext(Dispatchers.IO) { engine.updateLocation() }
                 DriveDeckWeather.refreshIfOld(carContext, frame?.state?.scene?.id ?: engine.located?.id ?: engine.remembered?.sceneId)
                 MediaSessionSource.resync()
+                if (settings.showNews) {
+                    val place = frame?.state?.scene?.id ?: engine.located?.id ?: engine.remembered?.sceneId
+                    scope.launch { NewsRepository.refreshIfOld(carContext, place) }
+                }
                 refresh()
                 // Wake at the next minute so the clock is exact.
                 delay(60_000L - System.currentTimeMillis() % 60_000L + 50L)
@@ -248,6 +273,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
                 targets.playPause?.contains(x, y) == true -> togglePlayback()
                 targets.next?.contains(x, y) == true -> controls?.skipToNext()
                 targets.notices?.contains(x, y) == true -> onOpenNotifications?.invoke()
+                targets.news?.contains(x, y) == true -> nextArticle()
             }
             return
         }
@@ -450,7 +476,13 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 
     // ---------------------------------------------------------------- drawing
 
+    /** Something on the dashboard changed: record it again and draw. */
     fun render() {
+        baseDirty = true
+        drawFrame()
+    }
+
+    private fun drawFrame() {
         if (isMirroring) return
         val c = container ?: return
         val surface = c.surface ?: return
@@ -458,19 +490,110 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         val current = frame ?: return
         val canvas = runCatching { surface.lockHardwareCanvas() }.getOrNull() ?: return
         try {
-            val weather = DriveDeckWeather.state.value?.weather?.celsius
-            val rail = if (!surfaceTaps) {
-                emptyList()
+            if (android.os.Build.VERSION.SDK_INT >= 29 && canvas.isHardwareAccelerated) {
+                val node = baseNode ?: android.graphics.RenderNode("DriveDeck-dashboard").also { baseNode = it }
+                if (baseDirty || node.width != c.width || node.height != c.height) {
+                    node.setPosition(0, 0, c.width, c.height)
+                    val recording = node.beginRecording(c.width, c.height)
+                    try {
+                        drawDashboard(recording, c, current)
+                    } finally {
+                        node.endRecording()
+                    }
+                    baseDirty = false
+                }
+                canvas.drawRenderNode(node)
             } else {
-                listOfNotNull(
-                    RailAction.APPS.takeIf { CarApps.resolve(carContext, settings.carApps).isNotEmpty() },
-                    RailAction.NOTIFICATIONS,
-                )
+                drawDashboard(canvas, c, current)
             }
-            targets = painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather, panels, rail, hostActions)
+            targets.news?.let { box -> drawNewsContent(canvas, c, box) }
         } finally {
             runCatching { surface.unlockCanvasAndPost(canvas) }
         }
+    }
+
+    private fun drawDashboard(canvas: android.graphics.Canvas, c: SurfaceContainer, current: WallpaperFrame) {
+        val weather = DriveDeckWeather.state.value?.weather?.celsius
+        val rail = if (!surfaceTaps) {
+            emptyList()
+        } else {
+            listOfNotNull(
+                RailAction.APPS.takeIf { CarApps.resolve(carContext, settings.carApps).isNotEmpty() },
+                RailAction.NOTIFICATIONS,
+            )
+        }
+        targets = painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather, panels, rail, hostActions, settings.showNews)
+    }
+
+    // ---------------------------------------------------------------- news ticker
+
+    private fun onNews(list: List<NewsArticle>) {
+        val current = news.getOrNull(newsIndex)
+        news = list
+        // Keep the article being read; a new list takes over from the next article on.
+        newsIndex = current?.let { c -> list.indexOfFirst { it.link == c.link } }?.takeIf { it >= 0 } ?: 0
+        if (current == null || list.none { it.link == current.link }) startArticle()
+        render()
+    }
+
+    private fun startArticle() {
+        newsStartMs = System.currentTimeMillis()
+        newsPlan = null
+        newsPlanKey = null
+    }
+
+    private fun nextArticle() {
+        if (news.isEmpty()) return
+        newsIndex = (newsIndex + 1) % news.size
+        startArticle()
+        drawFrame()
+    }
+
+    private fun drawNewsContent(canvas: android.graphics.Canvas, c: SurfaceContainer, box: RectF) {
+        val article = news.getOrNull(newsIndex)
+        if (article == null) {
+            val placeholder = carContext.getString(
+                if (NewsRepository.status.value == NewsRepository.Status.OFFLINE) R.string.drivedeck_news_offline else R.string.drivedeck_news_loading,
+            )
+            painter.drawNews(canvas, box, c.height, c.width, null, "", 0f, placeholder)
+            return
+        }
+        val key = article.link + "|" + box.width() + "x" + box.height()
+        if (newsPlanKey != key) {
+            val (content, visible) = painter.newsGeometry(box, c.height, c.width, article)
+            newsDistance = (content - visible).coerceAtLeast(0f)
+            newsPlan = NewsTiming.plan(article.length, content, visible)
+            newsPlanKey = key
+        }
+        val plan = newsPlan ?: return
+        val offset = NewsTiming.offset(plan, newsDistance, System.currentTimeMillis() - newsStartMs)
+        painter.drawNews(canvas, box, c.height, c.width, article, (newsIndex + 1).toString() + "/" + news.size, offset, null)
+    }
+
+    /** Frames only while the text moves (~25 fps); during holds it sleeps until the next change. */
+    private suspend fun runTicker() {
+        while (scope.isActive) {
+            val wait = tick()
+            delay(wait)
+        }
+    }
+
+    private fun tick(): Long {
+        if (!settings.showNews || isMirroring || container == null || targets.news == null || news.isEmpty()) return 1_000L
+        val plan = newsPlan ?: run { drawFrame(); newsPlan } ?: return 500L
+        val elapsed = System.currentTimeMillis() - newsStartMs
+        if (elapsed >= plan.totalMs) {
+            nextArticle()
+            return 40L
+        }
+        if (NewsTiming.isScrolling(plan, elapsed)) {
+            drawFrame()
+            return 40L
+        }
+        // Holding: draw the final position once, then sleep until the hold ends.
+        drawFrame()
+        val holdEnds = if (elapsed < plan.holdTopMs) plan.holdTopMs else plan.totalMs
+        return (holdEnds - elapsed).coerceIn(40L, 1_000L)
     }
 }
 
@@ -479,6 +602,7 @@ class CarDashboardPainter(private val context: android.content.Context) {
     private val drawScope = CanvasDrawScope()
     private val panelPainter = CarPanelPainter(context)
     private val railPainter = CarRailPainter(context)
+    private val newsPainter = CarNewsPainter(context)
 
     fun draw(
         canvas: android.graphics.Canvas,
@@ -492,6 +616,7 @@ class CarDashboardPainter(private val context: android.content.Context) {
         panels: CarPanels = CarPanels.EMPTY,
         rail: List<RailAction> = emptyList(),
         hostActions: Int = 1,
+        showNews: Boolean = false,
     ): CarHitTargets {
         val density = (dpi / 160f).coerceAtLeast(0.5f)
         val spec = ViewportRules.fromPixels(width, height, dpi)
@@ -517,6 +642,7 @@ class CarDashboardPainter(private val context: android.content.Context) {
         val full = stableArea ?: Rect(0, 0, width, height)
         val area = if (railButtons.isEmpty()) full else Rect(maxOf(full.left, railPainter.width(dpi).toInt()), full.top, full.right, full.bottom)
         val unit = minOf(area.width(), area.height()).toFloat()
+        lastUnit = unit
         val margin = unit * 0.035f
         // Split-screen card (narrower than ~7:4): one column instead of two.
         val compact = area.width().toFloat() / area.height() < 1.75f
@@ -531,9 +657,36 @@ class CarDashboardPainter(private val context: android.content.Context) {
         } else {
             RectF(area.left + area.width() * 0.52f, maxOf(bar.bottom, reserveBottom) + margin, area.right - margin, area.bottom - margin)
         }
-        val list = panelPainter.drawColumn(canvas, column, unit, panels)
-        return CarHitTargets(notices = list?.let { RectF(it).apply { union(bar) } } ?: bar, rail = railButtons)
+        // With news on, the column keeps the navigation card and two notifications; news below.
+        val used = panelPainter.drawColumn(canvas, column, unit, panels, maxRows = if (showNews) 2 else 4)
+        val minNews = unit * 0.3f
+        val news = when {
+            !showNews -> null
+            column.bottom - used.bottom - margin >= minNews ->
+                RectF(column.left, if (used.bottom > column.top) used.bottom + margin * 0.7f else column.top, column.right, column.bottom)
+            // Column full (long guidance + notifications): the free space under the clock.
+            !compact && area.bottom - margin - (infoBottom + margin) >= minNews ->
+                RectF(area.left + margin, infoBottom + margin, column.left - margin, area.bottom - margin)
+            else -> null
+        }
+        news?.let { newsPainter.drawCard(canvas, it, unit) }
+        return CarHitTargets(notices = used.list?.let { RectF(it).apply { union(bar) } } ?: bar, rail = railButtons, news = news)
     }
+
+    /** Header and the article inside the card drawn by [draw] (called every scroll frame). */
+    fun drawNews(canvas: android.graphics.Canvas, box: RectF, height: Int, width: Int, article: NewsArticle?, position: String, offset: Float, placeholder: String?) =
+        newsPainter.drawContent(canvas, box, unit(width, height, box), article, position, offset, placeholder)
+
+    /** Scroll geometry of [article] in [box]: content height and visible height in pixels. */
+    fun newsGeometry(box: RectF, height: Int, width: Int, article: NewsArticle): Pair<Float, Float> {
+        val unit = unit(width, height, box)
+        val area = newsPainter.textArea(box, unit)
+        return newsPainter.layout(article, area.width().toInt(), unit).height.toFloat() to area.height()
+    }
+
+    // Same unit as [draw]: the content area's shorter side (the card's height is a lower bound).
+    private var lastUnit = 0f
+    private fun unit(width: Int, height: Int, box: RectF): Float = lastUnit.takeIf { it > 0f } ?: minOf(width, height).toFloat()
 
     private val shadow = 0x99000000.toInt()
     private val clockPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

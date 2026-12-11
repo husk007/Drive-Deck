@@ -66,7 +66,12 @@ data class CarHitTargets(
     val notices: RectF? = null,
     /** DriveDeck's own buttons on the left (see [CarRailPainter]). */
     val rail: List<Pair<RailAction, RectF>> = emptyList(),
+    /** The news card (tap = next article). */
+    val news: RectF? = null,
 )
+
+/** What [CarPanelPainter.drawColumn] drew: the notification list (tap target) and its bottom. */
+data class ColumnResult(val list: RectF?, val bottom: Float)
 
 /**
  * Draws the notification bar and the column with the navigation card and the next notifications.
@@ -121,8 +126,8 @@ internal class CarPanelPainter(private val context: Context) {
         return bar
     }
 
-    /** Navigation card (if guiding) and the next notifications, inside [box]; returns the list card. */
-    fun drawColumn(canvas: Canvas, box: RectF, unit: Float, panels: CarPanels): RectF? {
+    /** Navigation card (if guiding) and up to [maxRows] next notifications, inside [box]. */
+    fun drawColumn(canvas: Canvas, box: RectF, unit: Float, panels: CarPanels, maxRows: Int = 4): ColumnResult {
         sizes(unit)
         val radius = unit * 0.03f
         val pad = unit * 0.03f
@@ -130,7 +135,7 @@ internal class CarPanelPainter(private val context: Context) {
         val rowHeight = unit * 0.08f
         var top = box.top
         panels.navigation?.let { nav ->
-            if (box.bottom - top < rowHeight * 2.3f) return null
+            if (box.bottom - top < rowHeight * 2.3f) return ColumnResult(null, box.top)
             val navBox = RectF(box.left, top, box.right, top + rowHeight * 2.3f)
             canvas.drawRoundRect(navBox, radius, radius, card)
             line(canvas, nav.title.ifBlank { nav.app }, title, navBox.left + pad, navBox.top + rowHeight * 0.95f, navBox.right - pad)
@@ -139,8 +144,8 @@ internal class CarPanelPainter(private val context: Context) {
         }
         val more = panels.notices.drop(1)
         val available = box.bottom - top
-        if (!panels.noticeAccess || more.isEmpty() || available < rowHeight * 1.5f) return null
-        val rows = ((available - rowHeight * 0.5f) / rowHeight).toInt().coerceIn(1, 4)
+        if (!panels.noticeAccess || more.isEmpty() || available < rowHeight * 1.5f || maxRows <= 0) return ColumnResult(null, top - (if (top > box.top) gap else 0f))
+        val rows = ((available - rowHeight * 0.5f) / rowHeight).toInt().coerceIn(1, maxRows)
         val shown = more.take(rows)
         val listBox = RectF(box.left, top, box.right, top + rowHeight * (shown.size + 0.5f))
         canvas.drawRoundRect(listBox, radius, radius, card)
@@ -150,7 +155,7 @@ internal class CarPanelPainter(private val context: Context) {
             line(canvas, label, body, listBox.left + pad, y, listBox.right - pad)
             y += rowHeight
         }
-        return listBox
+        return ColumnResult(listBox, listBox.bottom)
     }
 
     private fun drawBell(canvas: Canvas, cx: Float, cy: Float, s: Float) {

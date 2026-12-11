@@ -17,6 +17,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -104,6 +105,14 @@ fun DriveDeckCarSettingsSection() {
             OutlinedButton(onClick = { picking = true }, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.drivedeck_aa_pick))
             }
+        }
+
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.drivedeck_news), style = MaterialTheme.typography.bodyLarge)
+                Hint(stringResource(R.string.drivedeck_news_desc))
+            }
+            Switch(checked = settings.showNews, onCheckedChange = { v -> scope.launch { prefs.update { it.copy(showNews = v) } } })
         }
 
         Text(stringResource(R.string.drivedeck_shizuku_title), style = MaterialTheme.typography.titleSmall)
