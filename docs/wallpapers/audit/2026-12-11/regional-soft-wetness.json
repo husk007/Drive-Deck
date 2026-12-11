@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261211T0805Z-regional-soft-wetness",
+  "source_head": "ffc2972bcdee22e4d8e8e6ddc75f67217bcfeb41",
+  "lease_commit": "ae2725d5f35324ac02527d1ba1531cb77581f9d9",
+  "report": "docs/wallpapers/audit/2026-12-11/regional-soft-wetness.json",
+  "fixture_id": "regional-soft-wetness-v2-20261211",
+  "task_ids": [
+    "region-dolina-wisly:BASE",
+    "region-mazowsze:BASE"
+  ],
+  "decision": "PASS_PROVISIONAL_INWARD_SOFT_WETNESS_CORE_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "canvas": [
+    1672,
+    941
+  ],
+  "reference_observed": [
+    {
+      "scene_id": "region-dolina-wisly",
+      "url": "https://static.polityka.pl/_resource/res/path/8a/e0/8ae06ddc-c3a7-407d-b625-07bb91dee5ac_900x",
+      "finding": "Actual reference and recovered V2 image inspected; braided river, sandbars and central vegetated island. Existing ownership incomplete; no photograph pixels used."
+    },
+    {
+      "scene_id": "region-mazowsze",
+      "url": "https://cdn.oko.press/cdn-cgi/image/trim%3D255%3B0%3B258%3B0%2Cwidth%3D3840%2Cquality%3D80/https%3A/cdn.oko.press/2026/03/PRZ110504_031.jpg",
+      "finding": "Actual reference and recovered V2 image inspected; pollarded willows, grass verge, unpaved tracks. No photograph pixels used."
+    }
+  ],
+  "method": "Use source-specific existing opaque ownership. V1 constant 8-bit susceptibility per material; V2 inward Euclidean distance / 5 pixels smoothstep, no extension into unclassified pixels. For actual diffuse wetness preview, multiply linear RGB by (1 - 0.42 * weight/255), preserve alpha. No reflections, rain, snow, art or runtime changes.",
+  "source_archives": {
+    "QA-20261211-Wisla-Mazowsze-foreground-recovery.zip": {
+      "sha256": "3d44ddaa25fddb2a309aa95789c783a62407a664e8d1293477780affb9dab69a",
+      "verified_members": 6
+    },
+    "QA-20261211-Wisla-contact-conflict-V7a.zip": {
+      "sha256": "72158c145b39d8a07f0332c59f06f1db008012b68a10ac2de7c691307e11315a",
+      "verified_members": 13
+    },
+    "QA-20261211-Mazowsze-road-material.zip": {
+      "sha256": "0bd6899c9f55b4a0e6dd516a18edeaaf2b822f642099e875ebf104d0ad458e84",
+      "verified_members": 17
+    }
+  },
+  "scenes": {
+    "region-dolina-wisly": {
+      "foreground_sha256": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6",
+      "labels_sha256": "c828396a1fe72a3a9d5684043816b120cb8f8ed955a632c975e028232b555f4c",
+      "classes": [
+        [
+          2,
+          0.64
+        ],
+        [
+          3,
+          0.28
+        ]
+      ],
+      "eligible_pixels": 97813,
+      "softened_pixels": 75777,
+      "changed_rgb_pixels": 97809,
+      "hard_gradient_sum": 7618064,
+      "soft_gradient_sum": 2798220,
+      "hard_steps_gt_80": 42014,
+      "soft_steps_gt_80": 0,
+      "hard_max_step": 163,
+      "soft_max_step": 49,
+      "unassigned_visible_opaque": 444320,
+      "alpha_changes": 0,
+      "outside_class_changes": 0,
+      "mask": {
+        "file": "wisla-wetness-soft.png",
+        "bytes": 54100,
+        "sha256": "781ea656862e37c66a2c96eef1b90c105a9b04d898e9e7dca10b086a08c95d6c"
+      },
+      "visual": "V2 visibly avoids harsh V1 patches but still mottled on incompletely classified sand; conservative diagnostic only."
+    },
+    "region-mazowsze": {
+      "foreground_sha256": "8060d11671e1698b999dc18eb78e516b37568637ce7997589ed799391b05625d",
+      "labels_sha256": "9f1236f7e973d04646e8da2a036cff06f3d31d7f75049b2a0ec98d8e232cce65",
+      "classes": [
+        [
+          4,
+          0.76
+        ]
+      ],
+      "eligible_pixels": 76368,
+      "softened_pixels": 17039,
+      "changed_rgb_pixels": 76368,
+      "hard_gradient_sum": 891236,
+      "soft_gradient_sum": 943924,
+      "hard_steps_gt_80": 4594,
+      "soft_steps_gt_80": 0,
+      "hard_max_step": 194,
+      "soft_max_step": 58,
+      "unassigned_visible_opaque": 888335,
+      "alpha_changes": 0,
+      "outside_class_changes": 0,
+      "mask": {
+        "file": "mazowsze-wetness-soft.png",
+        "bytes": 13006,
+        "sha256": "a18a8298963e79f067db3de5176989a80501be8082496378f5a6720180da1c61"
+      },
+      "visual": "V2 preferred provisional road core; softer boundaries, road dampens without changes to grass/trees. Some mask holes and distant road remain unclassified; sum of steps increases despite peak step reduction."
+    }
+  },
+  "selected": "V2 candidate-only; never production-ready",
+  "source_manifest_members_verified": 36,
+  "png_repeat_and_roundtrip": 12,
+  "independent_replay_exact": 2,
+  "outside_class_day_dark_composite_changes": 0,
+  "archive": {
+    "name": "QA-20261211-regional-soft-wetness.zip",
+    "bytes": 19608168,
+    "sha256": "5e6c73555c2479e9f7fd00a3b465691e355d130acef0568a8ca71942bc527350",
+    "verified_members": 18,
+    "production_handoff": false
+  },
+  "script": {
+    "path": "scripts/wallpapers/replay_regional_soft_wetness.py",
+    "local_sha256": "cc61fb54f00dd2fbc5f744d62be92a03f0cc2cfed72daf940f3007631ba8dcc2",
+    "exact_mask_replay": 2,
+    "requires": [
+      "numpy 2.3.5",
+      "Pillow 12.3.0",
+      "scipy 1.17.0",
+      "zlib 1.3.1"
+    ]
+  },
+  "priorities": {
+    "hiellego": "HOLD; no new registered art/donor.",
+    "zulawy": "Full original displayed through connector and current photo viewed. Exact local source/isolated art-edit QA path not available; no duplicate mask registration, no art generation.",
+    "all_49_base": "REWORK; the four originally undelivered masters now have repairable sources; no blind regeneration."
+  },
+  "limitations": [
+    "Both exact recovered V2 foregrounds, not the native RGB masters, used in local Python. Native DNS resolution failed.",
+    "Not complete wetness; not SURFACE DONE or new BASE/DEPTH. Ownership and underlying hidden substrate incomplete; parameters provisional. No external reflected lighting/snow.",
+    "Binary PNGs are local diagnostic ZIP only; not published remotely. Production audit_assets and optimize_png_idat not run; local Pillow lossless optimized encoding/readback and exact replay performed.",
+    "No new PR beyond #41; current 3 receipt JSON read, previous candidate readbacks retained. No full fresh remote binary rehash for both scenes in this run."
+  ],
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "next_action": "Retain exact master, V2 ownership and conditional soft mask. Do not repeat wetness preview or mask feather without new ownership evidence. Complete genuine art correction of Zulawy/Hiellego on newly usable source; complete mixed surface/vegetation geometry before final BASE and SURFACE. No camera freeze or runtime."
+}
