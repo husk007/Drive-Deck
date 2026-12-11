@@ -116,15 +116,7 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261211T0957Z-zulawy-portal-local-donor",
-    "started_at": "2026-12-11T09:57:19Z",
-    "expires_at": "2026-12-11T10:57:19Z",
-    "task_ids": [
-      "region-zulawy:BASE"
-    ],
-    "source_commit": "23053b91883b7d3f406fc37fd4c863ba5d1aa70f"
-  },
+  "active_run": null,
   "updated_on": "2026-12-11",
   "status_counts": {
     "DONE": 62,
@@ -38077,7 +38069,7 @@
       "id": "region-zulawy:BASE",
       "scene_id": "region-zulawy",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-zulawy:REF"
       ],
@@ -38097,17 +38089,18 @@
         "2026-12-10: Recovered interrupted original generation, visually compared actual master and pinned primary photo. ACCEPT_FOR_REPAIR; exact original in registered ZIP, WAITING_UPLOAD. Not BASE DONE.",
         "2026-12-10: Native reversible V2 sky matte. Original handoff unchanged; no BASE DONE. docs/wallpapers/audit/2026-12-10/zulawy-sky-matte.json",
         "2026-12-10: PR #39 verified original, receipt and source metadata, published as candidate only. Retained previous local repair evidence and quality gate ACCEPT_FOR_REPAIR. docs/wallpapers/audit/2026-12-10/zulawy-wisla-mazowsze-intake-reconciliation.json",
-        "2026-12-11: exact connector-native RGB decode, registered local portal edit/ownership masks, actual reference/crop and overlay inspected. No art edit or production promotion. docs/wallpapers/audit/2026-12-11/zulawy-portal-registration.json"
+        "2026-12-11: exact connector-native RGB decode, registered local portal edit/ownership masks, actual reference/crop and overlay inspected. No art edit or production promotion. docs/wallpapers/audit/2026-12-11/zulawy-portal-registration.json",
+        "2026-12-11: Actual registered V1 door-shadow donor crop, 1966 changed pixels, original retained; V2 23494 px rejected due visibly stretched terrain and seams. docs/wallpapers/audit/2026-12-11/zulawy-portal-local-donor.json"
       ],
       "queue_order": 576,
       "updated_at": "2026-12-11T06:03:23Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "NEW_BASE",
         "previous_status": "REWORK",
         "progress_evidence_required": true,
-        "next_action": "Perform bounded artistic edit using this exact source and registered domain: simplify ornamental parapet and wings into the real open brick arch, remove closed door, restore correct grassy contact. Keep mill body and surroundings outside domain pixel-identical (composite corrected crop with original). Recheck real photo, visual before/after, masks and native day/night composites. Do not repeat mask registration absent new geometry. Hiellego remains HOLD pending new registered art/donor. No camera freeze or BASE DONE.",
+        "next_action": "Retain exact native master and optional source-locked V1 door-shadow crop; visible plank texture is substantially subdued, but opening remains a dark recess, not a fully confirmed open passage. V2 broad terrain donor rejected: visibly stretched fields/stripes and masonry fragments. Do not retry the same donor warp or mask registration. Resume on a new isolated registered art donor for simple brick arch, grassy wings and natural opening with actual reference; reconstruct full before/after, matte and day/night layered composites. No BASE promotion, camera freeze or runtime changes.",
         "best_master": "region-zulawy-20261210T0902Z-first-master-v1",
         "progress_evidence": {
           "report": "docs/wallpapers/audit/2026-12-10/zulawy-first-master.json",
@@ -38116,10 +38109,11 @@
         },
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-11/zulawy-portal-registration.json",
-          "decision": "PASS_REGISTERED_PORTAL_EDIT_DOMAIN_ONLY",
+          "report": "docs/wallpapers/audit/2026-12-11/zulawy-portal-local-donor.json",
+          "decision": "PARTIAL_REGISTERED_DOOR_SHADOW_DONOR_ONLY",
           "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
-          "edit_pixels": 40694
+          "changed_pixels": 1966,
+          "production_ready": false
         },
         "active_source": {
           "candidate_id": "region-zulawy-20261210T0902Z-first-master-v1",
@@ -38147,17 +38141,31 @@
           "new_base_done": 0,
           "next_action": "Perform bounded artistic edit using this exact source and registered domain: simplify ornamental parapet and wings into the real open brick arch, remove closed door, restore correct grassy contact. Keep mill body and surroundings outside domain pixel-identical (composite corrected crop with original). Recheck real photo, visual before/after, masks and native day/night composites. Do not repeat mask registration absent new geometry. Hiellego remains HOLD pending new registered art/donor. No camera freeze or BASE DONE."
         },
-        "active_method": "Bounded same-master registered terrain and shadow donor trial for existing portal; compare exact source with reference; no whole-scene generation."
+        "active_method": null,
+        "last_portal_local_donor": {
+          "run_id": "wallpapers-20261211T0957Z-zulawy-portal-local-donor",
+          "report": "docs/wallpapers/audit/2026-12-11/zulawy-portal-local-donor.json",
+          "task_id": "region-zulawy:BASE",
+          "decision": "PARTIAL_REGISTERED_DOOR_SHADOW_DONOR_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+          "selected": "v1",
+          "selected_changed_pixels": 1966,
+          "rejected_v2_changed_pixels": 23494,
+          "selected_outside_changes": 0,
+          "patch_path": "assets/wallpapers/fixtures/zulawy-portal-local-donor/door-shadow-v1-crop.png",
+          "patch_sha256": "66ed359698b48fa167387e0e2bc0c273ef41b5af0e1d9334268dde9f0c3e3aa8",
+          "patch_pixel_sha256": "5663f2df2bd4c39e706631daea3c16baf757afd416c74758f65fcde6d4f6eefd",
+          "patch_bytes": 273928,
+          "replay_script": "scripts/wallpapers/replay_zulawy_door_shadow.py",
+          "production_ready": false,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "new_done": 0,
+          "next_action": "Retain exact native master and optional source-locked V1 door-shadow crop; visible plank texture is substantially subdued, but opening remains a dark recess, not a fully confirmed open passage. V2 broad terrain donor rejected: visibly stretched fields/stripes and masonry fragments. Do not retry the same donor warp or mask registration. Resume on a new isolated registered art donor for simple brick arch, grassy wings and natural opening with actual reference; reconstruct full before/after, matte and day/night layered composites. No BASE promotion, camera freeze or runtime changes."
+        }
       },
-      "lease": {
-        "run_id": "wallpapers-20261211T0957Z-zulawy-portal-local-donor",
-        "started_at": "2026-12-11T09:57:19Z",
-        "expires_at": "2026-12-11T10:57:19Z",
-        "task_ids": [
-          "region-zulawy:BASE"
-        ],
-        "source_commit": "23053b91883b7d3f406fc37fd4c863ba5d1aa70f"
-      }
+      "lease": null
     },
     {
       "id": "region-zulawy:DEPTH",
@@ -50690,5 +50698,27 @@
     "new_handoffs": 0,
     "new_done": 0,
     "next_action": "Retain exact recovered V2 foreground and previous material labels plus reversible 841-pixel V2 distant-track delta. 105 conflicts between previous labels and manually traced domains require source-based semantic adjudication, especially central grass with previous soil. Do not repeat this trace or wetness preview without new source evidence. Prioritize a genuine isolated Zulawy/Hiellego art edit when accessible, or another independent scene. No BASE/SURFACE promotion."
+  },
+  "last_zulawy_portal_local_donor": {
+    "run_id": "wallpapers-20261211T0957Z-zulawy-portal-local-donor",
+    "report": "docs/wallpapers/audit/2026-12-11/zulawy-portal-local-donor.json",
+    "task_id": "region-zulawy:BASE",
+    "decision": "PARTIAL_REGISTERED_DOOR_SHADOW_DONOR_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+    "selected": "v1",
+    "selected_changed_pixels": 1966,
+    "rejected_v2_changed_pixels": 23494,
+    "selected_outside_changes": 0,
+    "patch_path": "assets/wallpapers/fixtures/zulawy-portal-local-donor/door-shadow-v1-crop.png",
+    "patch_sha256": "66ed359698b48fa167387e0e2bc0c273ef41b5af0e1d9334268dde9f0c3e3aa8",
+    "patch_pixel_sha256": "5663f2df2bd4c39e706631daea3c16baf757afd416c74758f65fcde6d4f6eefd",
+    "patch_bytes": 273928,
+    "replay_script": "scripts/wallpapers/replay_zulawy_door_shadow.py",
+    "production_ready": false,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "next_action": "Retain exact native master and optional source-locked V1 door-shadow crop; visible plank texture is substantially subdued, but opening remains a dark recess, not a fully confirmed open passage. V2 broad terrain donor rejected: visibly stretched fields/stripes and masonry fragments. Do not retry the same donor warp or mask registration. Resume on a new isolated registered art donor for simple brick arch, grassy wings and natural opening with actual reference; reconstruct full before/after, matte and day/night layered composites. No BASE promotion, camera freeze or runtime changes."
   }
 }

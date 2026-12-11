@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261211T0957Z-zulawy-portal-local-donor",
+  "report": "docs/wallpapers/audit/2026-12-11/zulawy-portal-local-donor.json",
+  "task_id": "region-zulawy:BASE",
+  "decision": "PARTIAL_REGISTERED_DOOR_SHADOW_DONOR_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+  "selected": "v1",
+  "selected_changed_pixels": 1966,
+  "rejected_v2_changed_pixels": 23494,
+  "selected_outside_changes": 0,
+  "patch_path": "assets/wallpapers/fixtures/zulawy-portal-local-donor/door-shadow-v1-crop.png",
+  "patch_sha256": "66ed359698b48fa167387e0e2bc0c273ef41b5af0e1d9334268dde9f0c3e3aa8",
+  "patch_pixel_sha256": "5663f2df2bd4c39e706631daea3c16baf757afd416c74758f65fcde6d4f6eefd",
+  "patch_bytes": 273928,
+  "replay_script": "scripts/wallpapers/replay_zulawy_door_shadow.py",
+  "production_ready": false,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "next_action": "Retain exact native master and optional source-locked V1 door-shadow crop; visible plank texture is substantially subdued, but opening remains a dark recess, not a fully confirmed open passage. V2 broad terrain donor rejected: visibly stretched fields/stripes and masonry fragments. Do not retry the same donor warp or mask registration. Resume on a new isolated registered art donor for simple brick arch, grassy wings and natural opening with actual reference; reconstruct full before/after, matte and day/night layered composites. No BASE promotion, camera freeze or runtime changes.",
+  "scene_id": "region-zulawy",
+  "source_head": "23053b91883b7d3f406fc37fd4c863ba5d1aa70f",
+  "lease_commit": "6c037cda5f61c77b5c420978b09a9a6d0acf9437",
+  "candidate_id": "region-zulawy-20261210T0902Z-first-master-v1",
+  "source": {
+    "path": "assets/wallpapers/candidates/region-zulawy-local-intake-cb1b50c32489728d/master.png",
+    "sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+    "bytes": 2870658,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "full_native_decode": true,
+    "decoded_rgb_bytes": 4720056,
+    "verified_sha256_method": "Independent pure JS SHA-256, standard abc vector PASS; PNG CRCs, zlib Adler-32, full pixel decode, previous exact native crop pixel hash matched.",
+    "source_crop_pixel_sha256": "5d7a42b503087bc94beec828369f5346330b15b2b36a84b13b5674bcf4135902"
+  },
+  "reference": {
+    "photo_url": "https://pomorskie.eu/wp-content/uploads/2022/07/palczewo-1024x767.jpg",
+    "observed": true,
+    "reference_blob": "6bdc4fca63e0628da00767df139d2dd963eba636",
+    "camera_blob": "0a41f430551cd22588c8a5eb676d4aabfce66956",
+    "finding": "Actual drone view shows low simple freestanding open brick arch embedded in grassy slope. Existing master has recognizable mill and buildings but raised ornamental parapet, lateral retaining walls and wooden door. No reference photo pixels copied."
+  },
+  "crop": {
+    "x": 1040,
+    "y": 630,
+    "width": 380,
+    "height": 240
+  },
+  "method": "Bounded same-master donor: V1 substitutes existing arch-ceiling shadow texture into the registered door polygon with 3px inward feather; source RGB retained outside. V2 additionally attempts broad terrain donor to remove decorative parapet/wings with 4px feather, retaining smaller arch polygon. Both actual native-size crops viewed against source and photo; V1 retained as reversible partial art correction, V2 rejected. Not a new generative image.",
+  "trials": [
+    {
+      "variant": 1,
+      "changed_pixels": 1966,
+      "terrain_changes": 0,
+      "shadow_changes": 1966,
+      "changed_outside_registered_masonry": 0,
+      "decision": "SELECTED_PARTIAL",
+      "visual": "Vertical plank/grain much less visible, opening appears dark; slight rectangular jamb and residual door geometry remain. Original brick ring, wings, parapet and surroundings unchanged. No claim of fully open arch or production BASE.",
+      "crop_sha256": "66ed359698b48fa167387e0e2bc0c273ef41b5af0e1d9334268dde9f0c3e3aa8",
+      "crop_pixel_sha256": "5663f2df2bd4c39e706631daea3c16baf757afd416c74758f65fcde6d4f6eefd",
+      "bytes": 273928,
+      "blob": "609a877a4346e7b5ed88adf51b7b25e2a9437ac3"
+    },
+    {
+      "variant": 2,
+      "changed_pixels": 23494,
+      "terrain_changes": 21528,
+      "shadow_changes": 1966,
+      "changed_outside_registered_masonry": 0,
+      "decision": "REJECTED_LOCAL_DONOR_TRIAL",
+      "visual": "Visible stretched horizontal field texture across top, mismatched slope and residual brick outlines/seams. Better outer silhouette alone insufficient; retain original masonry instead.",
+      "crop_sha256": "2af31dd5a3a567d55121fbbcf1f936999899864a7b6aa8e06184c9ee86363f8c",
+      "crop_pixel_sha256": "c36e4b932d86e22d38947f36f1f1e76dc1f4971fb5a7997d057af757e178e132",
+      "bytes": 273928,
+      "blob": "1edcdcad490bbe7d359929d4e642fe033b94db83",
+      "published_path": null
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/fixtures/zulawy-portal-local-donor/door-shadow-v1-crop.png",
+      "blob": "609a877a4346e7b5ed88adf51b7b25e2a9437ac3",
+      "sha256": "66ed359698b48fa167387e0e2bc0c273ef41b5af0e1d9334268dde9f0c3e3aa8",
+      "pixel_sha256": "5663f2df2bd4c39e706631daea3c16baf757afd416c74758f65fcde6d4f6eefd",
+      "bytes": 273928,
+      "width": 380,
+      "height": 240,
+      "mode": "RGB",
+      "kind": "registered_candidate_crop",
+      "source_crop_pixel_sha256": "5d7a42b503087bc94beec828369f5346330b15b2b36a84b13b5674bcf4135902",
+      "production_ready": false
+    }
+  ],
+  "metrics": {
+    "selected_changed_pixels": 1966,
+    "source_canvas_pixels": 1573352,
+    "selected_pct_of_canvas": 0.12495614458811505,
+    "changed_outside_registered_masonry": 0,
+    "local_crop_png_roundtrip": 2,
+    "full_master_persisted": false
+  },
+  "intake": {
+    "pr": 39,
+    "pr_url": "https://github.com/husk007/AA-launcher-/pull/39",
+    "source_master_blob": "008353755e15a134e381c9757961da85c5851c87",
+    "previously_reconciled": true,
+    "new_prs_after_41": 0,
+    "active_handoffs": 0
+  },
+  "limitations": [
+    "Local container tool unavailable; Python runtime does not have native source. Full native bytes decoded in connector JS; final crop SHA-256 computed by standard-tested JS, not locally with hashlib. Replay script not yet run on the full master in Python.",
+    "V1 is a partial visible local change; residual door geometry, decorative wings/parapet, camera/planting and matte still require repair. No new standalone master, no production layer or layered day/night composite, no final audit_assets or optimize_png_idat for production output.",
+    "One concrete pilot only; no new generation because all 49 BASE already have candidate REWORK. Hiellego remains HOLD pending new registered art donor; no runtime, agent, workflow or schedule changes."
+  ],
+  "new_full_qa": 0
+}
