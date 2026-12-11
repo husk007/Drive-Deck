@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,13 +116,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261211T0358Z-wisla-channel-edge",
+    "started_at": "2026-12-11T03:58:00Z",
+    "heartbeat": "2026-12-11T03:58:00Z",
+    "expires_at": "2026-12-11T04:45:00Z",
+    "task_ids": [
+      "region-dolina-wisly:BASE"
+    ],
+    "source_commit": "f07da1451ad70d475e26056282d5edf2c6aa6f12"
+  },
   "updated_on": "2026-12-11",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38464,7 +38474,7 @@
       "id": "region-dolina-wisly:BASE",
       "scene_id": "region-dolina-wisly",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-dolina-wisly:REF"
       ],
@@ -38497,15 +38507,24 @@
         "next_action": "Use canonical image, not substitute Annopol. Preserve connected water channels around the island and separate wet sand from permanent land, fixed vegetation islands and floodplain. Do not bake the cloud reflections, sunshine, sky or weather; no exact shooting location claim. No source pixels copied."
       },
       "updated_at": "2026-12-10T23:02:23Z",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261211T0358Z-wisla-channel-edge",
+        "started_at": "2026-12-11T03:58:00Z",
+        "heartbeat": "2026-12-11T03:58:00Z",
+        "expires_at": "2026-12-11T04:45:00Z",
+        "task_ids": [
+          "region-dolina-wisly:BASE"
+        ],
+        "source_commit": "f07da1451ad70d475e26056282d5edf2c6aa6f12"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "NEW_BASE",
         "previous_status": "TODO",
         "progress_evidence_required": true,
         "next_action": "Keep exact RGB, skyline V2 and V4 plus reversible V6 water delta. Do not expand by nearest-core growth or repeat this narrow contour. The 282 already labelled non-water pixels within the manually traced domain and remaining shallow-water reflection/contact fringe require semantic review before changing any prior assignments. Reconstruct wider mixed boundaries and vegetation backing only on new visible evidence; prioritize independent local art correction and Hiellego when suitable source exists. No camera freeze or BASE DONE.",
-        "active_method": "Manual conservative water-channel contour on exact native RGB; only fill unresolved V4 pixels inside visible water support; compare full registered composite",
+        "active_method": "Inspect previously disputed channel pixels; local column-wise chromatic water-core profiles with explicit uncertain shore margin on exact recovered foreground V2; verify before/after, no original RGB claims.",
         "best_master": "region-dolina-wisly-20261210T1201Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "progress_evidence": {
@@ -38647,15 +38666,13 @@
         },
         "last_method_outcome": "V6 selected as reversible 543-pixel water-support patch; preserve original and V4. No prior class changed.",
         "active_source": {
-          "candidate_id": "region-dolina-wisly-20261210T1201Z-first-master-v1",
-          "handoff_id": "region-dolina-wisly-20261210T1201Z-first-master",
-          "sha256": "982f33ff629477abb58d95a9dba33d76e8e05015fbf800ef7b67071d09e1054e",
-          "bytes": 2452997,
+          "kind": "exact_recovered_foreground_v2",
+          "sha256": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6",
+          "bytes": 2341685,
           "width": 1672,
           "height": 941,
-          "availability": "Exact original persisted on main; independently verified complete payload.",
-          "path": "assets/wallpapers/candidates/region-dolina-wisly-local-intake-982f33ff629477ab/master.png",
-          "ref": "e76e2fff99a9a483491e1dd17231bb847499fd99"
+          "archive": "QA-20261211-Wisla-Mazowsze-foreground-recovery.zip",
+          "original_rgb_available_locally": false
         },
         "accepted_for_repair": true,
         "latest_local_channel_contour": {
