@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "wisla-mazowsze-foreground-recovery-20261211",
+  "report": "docs/wallpapers/audit/2026-12-11/wisla-mazowsze-foreground-recovery.json",
+  "source_head": "96b0c71f8c0777a6d7318bcc08a67c8af8763dfe",
+  "decision": "PASS_EXACT_CANDIDATE_FOREGROUND_RECOVERY_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "scenes": [
+    "region-dolina-wisly",
+    "region-mazowsze"
+  ],
+  "canvas": [
+    1672,
+    941
+  ],
+  "source_archives": {
+    "QA-20261210-Wisla-shoreline-recovery.zip": {
+      "sha256": "0c183deb16add5f33025fb1b3e9d412e4a4e826bfe168f9617a5b8f9f2d71ead",
+      "members_verified": 19
+    },
+    "QA-20261210-Wisla-channel-contour.zip": {
+      "sha256": "961a7ec49b2802eb4bfc06b4dc93f0e40aac20d11a302b317cc678204e55edc9",
+      "members_verified": 11
+    },
+    "QA-20261210-Mazowsze-branch-matte.zip": {
+      "sha256": "68d1cd6ebc6e6cd0959bf6d3784eca58c08103425c28f9fa4c4e79a3655a1684",
+      "members_verified": 13
+    },
+    "QA-20261211-Mazowsze-root-contact.zip": {
+      "sha256": "688db9f0e7b97dc82e9cc81555833050f18d772381eabba421ec1a06851a9a16",
+      "members_verified": 18
+    }
+  },
+  "outputs": {
+    "wisla-foreground-v2.png": {
+      "bytes": 2341685,
+      "sha256": "1d8f08ff3b725b91561b9f5a059ccea53f1fc4e8e276b6631b3827392e276fb6"
+    },
+    "wisla-alpha-v2.png": {
+      "bytes": 7470,
+      "sha256": "37e69a24aa5d106a6608a1a4d3db8083053424a08abeb48265a48e19140b6154"
+    },
+    "mazowsze-foreground-v2.png": {
+      "bytes": 3147425,
+      "sha256": "8060d11671e1698b999dc18eb78e516b37568637ce7997589ed799391b05625d"
+    },
+    "mazowsze-alpha-v2.png": {
+      "bytes": 140628,
+      "sha256": "3f182f78c995b779d70b165528e005914a1cbdbdc35d51d3322f8042dc6c8f5a"
+    }
+  },
+  "metrics": {
+    "source_archive_sha256_matches": 4,
+    "source_members_sha256_matches": 61,
+    "output_png_sha256_matches_prior_reports": 4,
+    "wisla_v4_v6_different_rgba_pixels": 0,
+    "mazowsze_reconstruction_different_rgba_pixels": 0,
+    "overlapping_nonzero_partitions": 0,
+    "archive_output_members_verified": 6
+  },
+  "archive": {
+    "name": "QA-20261211-Wisla-Mazowsze-foreground-recovery.zip",
+    "bytes": 5636257,
+    "sha256": "3d44ddaa25fddb2a309aa95789c783a62407a664e8d1293477780affb9dab69a",
+    "local_only": true,
+    "not_handoff": true,
+    "script": "recover.py",
+    "script_sha256": "7f049a7fbd44f0100c572af97c59f9200c6b100ed7a0b085fe553d8e7b922129"
+  },
+  "production_ready": false,
+  "native_rgb_recovered": false,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "method": "Read-only recovery preflight, no stage/lease mutation: verify all four archive hashes against earlier main reports; verify archive CRC and all manifest members; sum nonoverlapping exact RGBA partitions using uint16, reject overlaps or overflow, compare all channels. Wisla V4 parts: unassigned, water, dry_sand, wet_sand, vegetation; V6 replaces first two with unassigned-rgba-v6 and water-rgba-v6. Both reconstruct identical V2 foreground; encode PNG at compress_level=9, verify foreground and alpha byte SHA-256 against wisla-skyline.json. Mazowsze wood, leaf, foreground-plant, unresolved partitions reconstruct exact prior V2 pixels; copy previously verified original V2 foreground and alpha files from branch-matte ZIP. Compare to mazowsze-branch-matte.json hashes. Readback of all six package members.",
+  "limitations": [
+    "No new art or segmentation; this recovers exact existing candidate bytes, not original native RGB nor production layers.",
+    "Wisla prior skyline archive is unavailable in this container; recovered exact PNGs remove this specific local prerequisite. Current original native RGB and reference photos were not reopened. No new semantic acceptance.",
+    "DNS still fails for api.github.com and raw.githubusercontent.com. Zulawy original was not found by exact library search. No production binary upload; no change to main runtime, handoff state or agent.",
+    "Hiellego remains HOLD pending changed registered art input."
+  ],
+  "next_action": "Use recovered candidate V2 foreground/alpha for local QA without requiring the missing Wisla skyline ZIP; require original RGB and reference for new source-dependent art. Continue Zulawy portal repair when exact original becomes available to compositor; preserve existing masks and do not duplicate intake."
+}
