@@ -13471,5 +13471,108 @@
     "new_full_qa": 0,
     "report": "docs/wallpapers/audit/2026-12-11/mazowsze-source-contact-v3.json",
     "next_action": "Keep exact RGB master, V2 foreground and source-verified V3 material delta. Do not iterate further on these 105 pixels or repeat wetness/crop diagnostics; 44 mixed pixels intentionally unassigned until complete neutral ground/vegetation geometry and source-specific mixed-material method. Prioritize a new isolated Zulawy/Hiellego artistic donor or independent scene with real source. No camera freeze or BASE/SURFACE DONE."
+  },
+  "last_skierniewice_replacement_matte_v3": {
+    "id": "skierniewice-replacement-matte-v3-20261211",
+    "kind": "source_specific_candidate_matte_and_rgb_delta",
+    "source_task": "skierniewice-palac-prymasowski:BASE",
+    "source_candidate": "skierniewice-palac-prymasowski-20261204T2101Z-replacement-v1",
+    "run_id": "wallpapers-20261211T1302Z-skierniewice-replacement-matte",
+    "input_head": "611ff425191e05ff00c3ca8f088d4ba2a641ad1c",
+    "lease_commit": "26189190fde458f03ffc659f66a76248fd55131e",
+    "report": "docs/wallpapers/audit/2026-12-11/skierniewice-replacement-matte-v3.json",
+    "script_path": "scripts/wallpapers/replay_skierniewice_replacement_matte.py",
+    "source": {
+      "path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
+      "blob": "c171b97d8d6cf437f97f90f891a3bc4de0a09a02",
+      "sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+      "bytes": 2444747,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "receipt_commit": "6725bd1963a7750fae19658a5962a53a7542cea2",
+      "receipt_matches_full_readback": true
+    },
+    "decision": "PASS_PROVISIONAL_V3_MATTE_AND_REPLAY_DELTA_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "reference_views": [
+      "https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg"
+    ],
+    "reference_visual_rechecked": true,
+    "method": "Full pinned PNG decoded and SHA-256 verified in connector JS; true per-pixel grayscale alpha, bounded local RGB unmix and despill. V2 core tolerance 8, V3 20, edge radius 4, local donor radius 6, max residual key excess 12 on selected edge only. The V3 sparse delta encodes big-endian uint32 row-major pixel index plus three RGB bytes. Exact replay verified against in-memory corrected RGB and alpha. Actual shared palette sky PNGs decoded and sampled nearest on native master grid. First invocation failed on indexed PNG; palette decoder added and actual shared files subsequently decoded. No independent native Python source access.",
+    "v2": {
+      "transparent": 604347,
+      "partial": 6391,
+      "opaque": 962614,
+      "selected_edge_magenta_gt25_before": 6705,
+      "selected_edge_magenta_gt25_after": 814,
+      "mask_sha256": "0ac66b3b18f7c6c0b3cce6d5ce09b313712bccd9ff424d91f52315be73d00332",
+      "disposition": "NOT_SELECTED visible bright fringe"
+    },
+    "v3": {
+      "transparent": 607035,
+      "partial": 4565,
+      "opaque": 961752,
+      "protected_noncore_unchanged": 961559,
+      "ground_alpha_violations_below_y745": 0,
+      "rgb_delta_records": 4694,
+      "selected_edge_domain": 4758,
+      "selected_edge_magenta_gt25_before": 4349,
+      "selected_edge_magenta_gt25_after": 0,
+      "visible_magenta_gt25_outside_selected_domain": 59,
+      "despill_pixels": 185,
+      "edge_key_reconstruction_mae": 2.6958806221101304,
+      "edge_key_reconstruction_max_error": 220,
+      "raw_rgba_sha256": "66156b63bf524979ec304f4cd09536c8eb3d560f13c1c9c29bf48ddce310cd99",
+      "geometry_changed": false
+    },
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/skierniewice-replacement-matte-v3/alpha-v3.png",
+        "bytes": 19209,
+        "sha256": "7c9b45f22b0c0a53d18d5737a448a227e59fe62b2b9f47a43609c41f40099e68",
+        "blob": "295f090225c7fb7dcd37cfc7d44a89e1ffc34830",
+        "png_pixel_roundtrip_exact": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/skierniewice-replacement-matte-v3/edge-rgb-v3.bin",
+        "bytes": 32858,
+        "sha256": "9f8c42e4be7ad03b9cd6a165e13018a8fc4aa037b82c9c036b80c121c8750967",
+        "blob": "71de9628e30707ab9175f49662535dabe66ebcec",
+        "records": 4694,
+        "delta_replay_exact": true
+      }
+    ],
+    "shared_sky": [
+      {
+        "path": "assets/wallpapers/shared/sky_day.png",
+        "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+        "bytes": 2361489,
+        "width": 2048,
+        "height": 1152,
+        "composite_rgb_sha256": "422dc32cc2c9a70801cda005605755ea828ef16b326ba89647be5328a8fc7858"
+      },
+      {
+        "path": "assets/wallpapers/shared/sky_night.png",
+        "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c",
+        "bytes": 2361476,
+        "width": 2048,
+        "height": 1152,
+        "composite_rgb_sha256": "a5c5cbeaee1eda774ea3689e1300986f70f18b2ed34a2f5f69f30325f21d3957"
+      }
+    ],
+    "visual_decision": "Viewed actual original, licensed primary reference, both full-size sampled day/night compositions and enlarged finial/right pavilion edge crops. V3 visibly removes V2 roof and facade fringe while retaining cross and full architecture/ground. Pink remnants in enclosed cupola openings remain. Do not equate 0 selected-domain spill with 0 full-frame spill. Main reference confirms false central gable, oversimplified pilasters and balcony, right-wing intermediate windows, pavilion proportions and planting anchors. Preserve exact original, not a camera freeze. Night background is an edge test, not lighting design.",
+    "limitations": [
+      "59 residual magenta pixels outside selected edge domain; visible in cupola; further artistic and source-specific opening work needed. V3 despill changes key reconstruction locally (max 220); not claimed lossless source RGB.",
+      "No native Python source access: library ZIP materialization returned no authorized raw-byte path and local GitHub DNS unresolved. No final production audit_assets.py/optimize_png_idat.py or native hashlib run on complete master; hashes in report are independent JS SHA-256 with abc test. Replay script supplied but not executed on full source in Python.",
+      "No new master generation, handoff, final layer export, camera freeze, full QA, runtime or agent changes. No phone import needed."
+    ],
+    "next_action": "Keep exact replacement RGB and V3 alpha/delta only as source-specific repair fixture. Do not repeat broad chroma passes. Next distinct method is isolated registered architectural correction of false central gable, pilasters, balcony and right wing based on reference; resolve enclosed cupola apertures and verify planting anchors, then recompute affected alpha on changed geometry. No BASE DONE.",
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_full_qa": 0,
+    "lease_released": true
   }
 }
