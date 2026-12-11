@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261211T0603Z-zulawy-portal-registration",
+  "source_head": "834001ba0f77a248d9893acf0be3bf020dfc9a55",
+  "lease_commit": "3cadd047ceacb376765252e9f355475b777fa79a",
+  "task_id": "region-zulawy:BASE",
+  "candidate_id": "region-zulawy-20261210T0902Z-first-master-v1",
+  "decision": "PASS_REGISTERED_PORTAL_EDIT_DOMAIN_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "source": {
+    "path": "assets/wallpapers/candidates/region-zulawy-local-intake-cb1b50c32489728d/master.png",
+    "ref": "834001ba0f77a248d9893acf0be3bf020dfc9a55",
+    "sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+    "bytes": 2870658,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "full_native_decode": true,
+    "decoded_rgb_bytes": 4720056,
+    "verified_sha256_method": "Pure JS SHA-256 on exact connector bytes, abc vector PASS; agrees with Termux hashlib receipt.",
+    "source_crop_pixel_sha256": "5d7a42b503087bc94beec828369f5346330b15b2b36a84b13b5674bcf4135902"
+  },
+  "reference": {
+    "photo_url": "https://pomorskie.eu/wp-content/uploads/2022/07/palczewo-1024x767.jpg",
+    "observed": true,
+    "finding": "Simple separate open brick arch on mound; current independent master has ornamental parapet, lateral retaining walls and closed door. Keep recognizable tapered shingle body, left farm buildings and flat fields; no photo pixels copied."
+  },
+  "crop": {
+    "x": 1040,
+    "y": 630,
+    "width": 380,
+    "height": 240,
+    "coordinate_convention": "Top left origin; integer polygon vertices relative to crop; pixel centers x+0.5,y+0.5; even-odd polygon rule."
+  },
+  "polygons": {
+    "masonry": [
+      [
+        35,
+        157
+      ],
+      [
+        47,
+        150
+      ],
+      [
+        51,
+        136
+      ],
+      [
+        62,
+        119
+      ],
+      [
+        69,
+        103
+      ],
+      [
+        74,
+        79
+      ],
+      [
+        63,
+        62
+      ],
+      [
+        51,
+        48
+      ],
+      [
+        54,
+        40
+      ],
+      [
+        70,
+        48
+      ],
+      [
+        82,
+        48
+      ],
+      [
+        108,
+        39
+      ],
+      [
+        135,
+        33
+      ],
+      [
+        157,
+        32
+      ],
+      [
+        178,
+        32
+      ],
+      [
+        197,
+        36
+      ],
+      [
+        223,
+        44
+      ],
+      [
+        254,
+        52
+      ],
+      [
+        247,
+        59
+      ],
+      [
+        245,
+        79
+      ],
+      [
+        273,
+        94
+      ],
+      [
+        303,
+        114
+      ],
+      [
+        329,
+        132
+      ],
+      [
+        350,
+        140
+      ],
+      [
+        343,
+        161
+      ],
+      [
+        336,
+        176
+      ],
+      [
+        318,
+        181
+      ],
+      [
+        289,
+        181
+      ],
+      [
+        263,
+        184
+      ],
+      [
+        243,
+        183
+      ],
+      [
+        220,
+        190
+      ],
+      [
+        201,
+        188
+      ],
+      [
+        176,
+        189
+      ],
+      [
+        154,
+        190
+      ],
+      [
+        131,
+        189
+      ],
+      [
+        113,
+        190
+      ],
+      [
+        94,
+        194
+      ],
+      [
+        79,
+        192
+      ],
+      [
+        58,
+        188
+      ],
+      [
+        42,
+        181
+      ],
+      [
+        35,
+        169
+      ]
+    ],
+    "opening": [
+      [
+        131,
+        184
+      ],
+      [
+        131,
+        124
+      ],
+      [
+        133,
+        112
+      ],
+      [
+        139,
+        100
+      ],
+      [
+        148,
+        91
+      ],
+      [
+        158,
+        86
+      ],
+      [
+        169,
+        83
+      ],
+      [
+        179,
+        85
+      ],
+      [
+        190,
+        92
+      ],
+      [
+        197,
+        102
+      ],
+      [
+        201,
+        114
+      ],
+      [
+        204,
+        138
+      ],
+      [
+        204,
+        183
+      ],
+      [
+        183,
+        186
+      ],
+      [
+        154,
+        187
+      ]
+    ],
+    "door": [
+      [
+        137,
+        119
+      ],
+      [
+        167,
+        116
+      ],
+      [
+        168,
+        181
+      ],
+      [
+        137,
+        183
+      ]
+    ]
+  },
+  "algorithm": "Assign class 1 inside masonry polygon; class 2 inside opening intersected with class 1; class 3 inside door intersected with opening. Class 4 is Euclidean disk dilation radius 6 of entire masonry domain minus original domain; class 0 elsewhere. edit_mask=255 when class>0 else 0. Paste crop at (1040,630) into zero-valued 1672x941 mask. This is a conservative edit guide, not final semantic segmentation, depth, emissive mask or repaired artwork.",
+  "class_legend": {
+    "0": "protected",
+    "1": "masonry edit core",
+    "2": "arch interior including visible inner brick surfaces (non-emissive)",
+    "3": "closed door",
+    "4": "6px transition margin"
+  },
+  "metrics": {
+    "protected_crop_pixels": 50506,
+    "masonry": 28884,
+    "arch_interior": 4733,
+    "door": 1968,
+    "margin": 5109,
+    "total_edit_pixels": 40694,
+    "whole_canvas_pixels": 1573352,
+    "whole_canvas_edit_pct": 2.5864523641244936,
+    "overlay_outside_domain_changes": 0,
+    "python_replay_matching_raw_mask_sha256": 2,
+    "png_roundtrip": 2
+  },
+  "review": {
+    "actual_source_crop_and_overlay_inspected": true,
+    "review_colors": {
+      "masonry": "amber",
+      "opening": "cyan",
+      "door": "red",
+      "margin": "purple"
+    },
+    "minor_contour_error": "Bounded grass/masonry contact and inner brick included intentionally. No claims of actual art alteration or final alpha."
+  },
+  "artifacts": [
+    {
+      "path": "assets/wallpapers/fixtures/zulawy-portal-registration/portal-ownership.png",
+      "bytes": 1531,
+      "sha256": "05d1cd79e07007f4824c26b66bc4a8c7e0a187d75726ecfeecb22e187d735de1",
+      "blob": "35b3641d79839656a2138f5b7214668edf4a04d8",
+      "pixel_sha256": "dd23df84b672fbc968ac60c2d388ec85a1d3e2c1fe8d09eb49bdbcce51f73791",
+      "mode": "L",
+      "size": [
+        380,
+        240
+      ],
+      "hash_method": "Python hashlib"
+    },
+    {
+      "path": "assets/wallpapers/fixtures/zulawy-portal-registration/portal-edit-mask.png",
+      "bytes": 919,
+      "sha256": "92d2a1ce496f2d62bf790b011c7d246ffdbaa80f75da139f89bab6f925827b22",
+      "blob": "2ccd61276534b728523e97c286275fc55eeded74",
+      "pixel_sha256": "2d5daeaa21bd67adea968b48db2d6afa2af04dc2ca5162e77dccaaa230ce32b1",
+      "mode": "L",
+      "size": [
+        380,
+        240
+      ],
+      "hash_method": "Python hashlib"
+    },
+    {
+      "path": "assets/wallpapers/fixtures/zulawy-portal-registration/portal-review.png",
+      "bytes": 547548,
+      "sha256": "17c72b718e0b713d5e630f738e8c2fed8d4cc986ef7a64f588584a1e050b0f36",
+      "blob": "67d5448ae75230c81682c9ed2e0beee047357511",
+      "pixel_sha256": "d6ab42b256c67ac504d4f4ec0529c409e9a769d7ea7291df472f8966142ddbc0",
+      "mode": "RGB",
+      "size": [
+        760,
+        240
+      ],
+      "hash_method": "JS SHA-256, standard abc vector PASS"
+    }
+  ],
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "production_ready": false,
+  "limitations": [
+    "No local native RGB file; exact connector byte decode performed in JS and cropped mask replay in local Python. Native DNS still failed.",
+    "Masks optimized with Pillow and verified by hashlib/pixel equality; review is an uncompressed connector PNG diagnostic. No production audit_assets.py/optimize_png_idat.py run or final layered composite.",
+    "No art correction, no second scene, no runtime modifications. All 49 BASE already have REWORK candidates; do not unnecessarily regenerate."
+  ],
+  "next_action": "Perform bounded artistic edit using this exact source and registered domain: simplify ornamental parapet and wings into the real open brick arch, remove closed door, restore correct grassy contact. Keep mill body and surroundings outside domain pixel-identical (composite corrected crop with original). Recheck real photo, visual before/after, masks and native day/night composites. Do not repeat mask registration absent new geometry. Hiellego remains HOLD pending new registered art/donor. No camera freeze or BASE DONE."
+}

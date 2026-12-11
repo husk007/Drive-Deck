@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,25 +116,16 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261211T0603Z-zulawy-portal-registration",
-    "started_at": "2026-12-11T06:03:23Z",
-    "heartbeat_at": "2026-12-11T06:03:23Z",
-    "expires_at": "2026-12-11T07:03:23Z",
-    "previous_status": "REWORK",
-    "task_ids": [
-      "region-zulawy:BASE"
-    ],
-    "source_head": "834001ba0f77a248d9893acf0be3bf020dfc9a55",
-    "goal": "Source-specific portal ownership and bounded art-edit domain; exact native source, no art edit or new master."
-  },
+  "active_run": null,
   "updated_on": "2026-12-11",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "TODO": 489,
     "REVIEW": 1,
-    "IN_PROGRESS": null
+    "IN_PROGRESS": 0,
+    "BLOCKED": 0,
+    "N_A": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -38081,7 +38072,7 @@
       "id": "region-zulawy:BASE",
       "scene_id": "region-zulawy",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "region-zulawy:REF"
       ],
@@ -38100,17 +38091,18 @@
         "2026-12-10: Actual pinned 2022 Pomorskie.eu aerial photograph reobserved, distinct brick passage and shingled octagonal body, broken timber remnants only, old farm buildings to left, flat agricultural fields and tree groups, no water/lights. Independent master, no copied pixels. No artistic acceptance yet.",
         "2026-12-10: Recovered interrupted original generation, visually compared actual master and pinned primary photo. ACCEPT_FOR_REPAIR; exact original in registered ZIP, WAITING_UPLOAD. Not BASE DONE.",
         "2026-12-10: Native reversible V2 sky matte. Original handoff unchanged; no BASE DONE. docs/wallpapers/audit/2026-12-10/zulawy-sky-matte.json",
-        "2026-12-10: PR #39 verified original, receipt and source metadata, published as candidate only. Retained previous local repair evidence and quality gate ACCEPT_FOR_REPAIR. docs/wallpapers/audit/2026-12-10/zulawy-wisla-mazowsze-intake-reconciliation.json"
+        "2026-12-10: PR #39 verified original, receipt and source metadata, published as candidate only. Retained previous local repair evidence and quality gate ACCEPT_FOR_REPAIR. docs/wallpapers/audit/2026-12-10/zulawy-wisla-mazowsze-intake-reconciliation.json",
+        "2026-12-11: exact connector-native RGB decode, registered local portal edit/ownership masks, actual reference/crop and overlay inspected. No art edit or production promotion. docs/wallpapers/audit/2026-12-11/zulawy-portal-registration.json"
       ],
       "queue_order": 576,
-      "updated_at": "2026-12-10T21:58:01Z",
+      "updated_at": "2026-12-11T06:03:23Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "NEW_BASE",
         "previous_status": "REWORK",
         "progress_evidence_required": true,
-        "next_action": "Original full connector byte readback and photo reopened 2026-12-11. Keep exact RGB and V2 matte; local art correction of simple OPEN brick arch instead of decorative curved portal/closed door, re-register mound contact. Native compositor access to source still missing; no repeated generation or broad chroma. Retain exact native RGB and provisional V2 matte. Local art correction of simple open brick arch, door and mound contact before camera freeze, re-register affected domains; refine mixed timber/leaf tips and far-horizon haze only on localized evidence. Advance independent region-dolina-wisly:BASE: canonical photo reopened 2026-12-10, preserve connected branches around vegetated sand island, dry/wet sand and vegetation; no baked clouds/reflections. REF and camera blobs unchanged. Separate RESERVED lease before generation.",
+        "next_action": "Perform bounded artistic edit using this exact source and registered domain: simplify ornamental parapet and wings into the real open brick arch, remove closed door, restore correct grassy contact. Keep mill body and surroundings outside domain pixel-identical (composite corrected crop with original). Recheck real photo, visual before/after, masks and native day/night composites. Do not repeat mask registration absent new geometry. Hiellego remains HOLD pending new registered art/donor. No camera freeze or BASE DONE.",
         "best_master": "region-zulawy-20261210T0902Z-first-master-v1",
         "progress_evidence": {
           "report": "docs/wallpapers/audit/2026-12-10/zulawy-first-master.json",
@@ -38119,10 +38111,10 @@
         },
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-10/zulawy-sky-matte.json",
+          "report": "docs/wallpapers/audit/2026-12-11/zulawy-portal-registration.json",
+          "decision": "PASS_REGISTERED_PORTAL_EDIT_DOMAIN_ONLY",
           "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
-          "archive_sha256": "e81b7603dbc70a2aa6e1c0a2322223ebdf762647a08975f430a1d994ec753d36",
-          "decision": "REVERSIBLE_SOFT_SKY_MATTE_V2_PARTIAL"
+          "edit_pixels": 40694
         },
         "active_source": {
           "candidate_id": "region-zulawy-20261210T0902Z-first-master-v1",
@@ -38135,19 +38127,23 @@
           "path": "assets/wallpapers/candidates/region-zulawy-local-intake-cb1b50c32489728d/master.png",
           "ref": "e76e2fff99a9a483491e1dd17231bb847499fd99"
         },
-        "accepted_for_repair": true
+        "accepted_for_repair": true,
+        "last_portal_registration": {
+          "run_id": "wallpapers-20261211T0603Z-zulawy-portal-registration",
+          "report": "docs/wallpapers/audit/2026-12-11/zulawy-portal-registration.json",
+          "task_id": "region-zulawy:BASE",
+          "decision": "PASS_REGISTERED_PORTAL_EDIT_DOMAIN_ONLY",
+          "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+          "edit_pixels": 40694,
+          "python_mask_replay": 2,
+          "production_ready": false,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "new_base_done": 0,
+          "next_action": "Perform bounded artistic edit using this exact source and registered domain: simplify ornamental parapet and wings into the real open brick arch, remove closed door, restore correct grassy contact. Keep mill body and surroundings outside domain pixel-identical (composite corrected crop with original). Recheck real photo, visual before/after, masks and native day/night composites. Do not repeat mask registration absent new geometry. Hiellego remains HOLD pending new registered art/donor. No camera freeze or BASE DONE."
+        }
       },
-      "lease": {
-        "run_id": "wallpapers-20261211T0603Z-zulawy-portal-registration",
-        "started_at": "2026-12-11T06:03:23Z",
-        "heartbeat_at": "2026-12-11T06:03:23Z",
-        "expires_at": "2026-12-11T07:03:23Z",
-        "previous_status": "REWORK",
-        "task_ids": [
-          "region-zulawy:BASE"
-        ],
-        "source_head": "834001ba0f77a248d9893acf0be3bf020dfc9a55"
-      }
+      "lease": null
     },
     {
       "id": "region-zulawy:DEPTH",
@@ -50367,5 +50363,19 @@
     "new_handoffs": 0,
     "new_done": 0,
     "new_full_qa": 0
+  },
+  "last_zulawy_portal_registration": {
+    "run_id": "wallpapers-20261211T0603Z-zulawy-portal-registration",
+    "report": "docs/wallpapers/audit/2026-12-11/zulawy-portal-registration.json",
+    "task_id": "region-zulawy:BASE",
+    "decision": "PASS_REGISTERED_PORTAL_EDIT_DOMAIN_ONLY",
+    "source_sha256": "cb1b50c32489728dbdf8082e1d7289dccdbc675bb1d4db5ce2fb94010231fc6a",
+    "edit_pixels": 40694,
+    "python_mask_replay": 2,
+    "production_ready": false,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_base_done": 0,
+    "next_action": "Perform bounded artistic edit using this exact source and registered domain: simplify ornamental parapet and wings into the real open brick arch, remove closed door, restore correct grassy contact. Keep mill body and surroundings outside domain pixel-identical (composite corrected crop with original). Recheck real photo, visual before/after, masks and native day/night composites. Do not repeat mask registration absent new geometry. Hiellego remains HOLD pending new registered art/donor. No camera freeze or BASE DONE."
   }
 }
