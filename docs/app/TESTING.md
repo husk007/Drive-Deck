@@ -104,6 +104,7 @@ Jak to działa: Shizuku tworzy w procesie z prawami `adb shell` zaufany wirtualn
 | DD-AST-01 | Bezchmurna noc z Księżycem nad horyzontem, scena z dużym fragmentem nieba (np. Bałtyk, Mazury) | Tarcza z fazą zgodną z kalendarzem, oświetlona od strony Słońca, po lewej, gdy Księżyc jest na wschodzie |
 | DD-LANG-01 | Telefon po polsku albo Ustawienia → Język → Polski | Wszystkie ekrany i ustawienia po polsku |
 | DD-UPD-01 | Zainstaluj kolejny build tej samej gałęzi | Instaluje się na poprzedni (ten sam podpis), ustawienia zostają |
+| DD-UPD-02 | Raz użyty przycisk „Pokaż w Android Auto bez Nieznanych źródeł”, potem instalacja nowszego APK z pliku (Shizuku działa) | Po kilku sekundach DriveDeck sam instaluje się ponownie ze Sklepem Play jako źródłem (log `DriveDeck/Install`) i nadal jest w menu Android Auto. Bez Shizuku: w ustawieniach ostrzeżenie „Zainstalowany z pliku…”; po uruchomieniu Shizuku wystarczy otworzyć ustawienia |
 
 ## 5. Logi (ADB)
 

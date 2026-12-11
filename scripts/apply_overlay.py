@@ -156,6 +156,14 @@ def apply(upstream: Path) -> None:
         '                android:name="android.accessibilityservice"\n'
         '                android:resource="@xml/drivedeck_touch_service" />\n'
         "        </service>\n"
+        "        <!-- DriveDeck: after an update, keep the Play Store as installer (Android Auto menu). -->\n"
+        "        <receiver\n"
+        '            android:name="org.opencarproject.launcher.shizuku.PackageReplacedReceiver"\n'
+        '            android:exported="false">\n'
+        "            <intent-filter>\n"
+        '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n'
+        "            </intent-filter>\n"
+        "        </receiver>\n"
         "        <!-- DriveDeck: Shizuku hands its binder to DriveDeck through this provider. -->\n"
         "        <provider\n"
         '            android:name="rikka.shizuku.ShizukuProvider"\n'
