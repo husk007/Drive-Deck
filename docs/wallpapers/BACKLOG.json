@@ -116,13 +116,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261212T1757Z-rzeszow-lamp",
+    "source_commit": "d195b597c3482c359fca7899265daa9d59b951bc",
+    "started_at": "2026-12-12T17:57:57Z",
+    "heartbeat_at": "2026-12-12T17:57:57Z",
+    "expires_at": "2026-12-12T19:00:00Z",
+    "task_ids": [
+      "rzeszow-ratusz:BASE"
+    ]
+  },
   "updated_on": "2026-12-12",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -20021,7 +20031,7 @@
       "id": "rzeszow-ratusz:BASE",
       "scene_id": "rzeszow-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "rzeszow-ratusz:REF"
       ],
@@ -20054,14 +20064,23 @@
         "2026-11-29: two actual Rzeszow BASE masters reviewed against visually inspected Commons alternative Agawa288 (960x640). Opaque chroma-key RGB improved alpha representation, but wrong camera/scale/architecture. Second PNG has opaque checkerboard, not alpha. Both rejected, no handoff, no export. docs/wallpapers/audit/2026-11-29/rzeszow-master-pilot.json"
       ],
       "queue_order": 192,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261212T1757Z-rzeszow-lamp",
+        "source_commit": "d195b597c3482c359fca7899265daa9d59b951bc",
+        "started_at": "2026-12-12T17:57:57Z",
+        "heartbeat_at": "2026-12-12T17:57:57Z",
+        "expires_at": "2026-12-12T19:00:00Z",
+        "task_ids": [
+          "rzeszow-ratusz:BASE"
+        ]
+      },
       "updated_at": "2026-12-12",
       "attempts": 1,
       "failure_key": "RZESZOW_DURABLE_MATTE_ART_GEOMETRY_PENDING",
       "resume_condition": "Use durable RGBA matte as technical repair candidate, not identical historical local PNG. Preserve original RGB and prior metrics. Obtain bounded registered art edit for real square lantern/flat top and finial; retain hall and plaza, resolve documented tree/guard and residual lamp/roof chroma only where needed. Re-register changed domains, split paving/architecture/glazing, actual shared-sky compositions and production audit/optimization/readback. No camera freeze or BASE DONE; do not repeat matte on unchanged source.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "RZESZOW_CAMERA_SCALE_AND_FALSE_TRANSPARENCY",
@@ -20219,7 +20238,8 @@
           "handoff": "rzeszow-ratusz-20261129T1400Z-recovery",
           "state": "WAITING_UPLOAD"
         },
-        "best_durable_technical_candidate": "rzeszow-ratusz-20261212T1557Z-durable-matte"
+        "best_durable_technical_candidate": "rzeszow-ratusz-20261212T1557Z-durable-matte",
+        "active_method": "New diagnostic actual shared day/night sky composition, then bounded residual purple/cyan ironwork correction limited to lamp scrollwork, preserve alpha and protected glass/architecture; compare before/after, no art geometry change."
       }
     },
     {
