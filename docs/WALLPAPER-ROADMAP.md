@@ -1635,3 +1635,8 @@ Na rzeczywistym odzyskanym foreground V2 (SHA-256 zgodny z rejestrem), po ponown
 ## 2026-12-12 — Białystok, Pałac Branickich: obszary korekty artystycznej
 
 `bialystok-palac-branickich:BASE` — ACCEPT_FOR_REPAIR / REWORK / HOLD dla metody samych masek. Odczytano i zweryfikowano cały oryginalny RGB 1672×941 (SHA-256 zgodny z receipt). Obejrzano źródło, niezależne zdjęcie fasady ogrodowej Sebastianm i nakładkę na rzeczywisty master. Zarejestrowano cztery rozłączne obszary: lewa/prawa arkada, basen z otoczeniem i osobny portyk. 1 332 484 piksele poza maską; 34 162 piksele wyłączone przez osłony rzeźb/topiarów; 0 nakładania i zmian poza maską. Niezależny natywny Python odtworzył identyczne etykiety (SHA-256). Nie jest to segmentacja ani poprawiona grafika. Zachować oryginał, wznowić na rzeczywistym zarejestrowanym donorze, nie ponawiać kluczowania na niezmienionym wejściu. [Raport](wallpapers/audit/2026-12-12/branicki-edit-domain.json). 62/610 DONE, 0/49 BASE, 0/49 QA, 0 nowych handoffów/generacji. Runtime i agent bez zmian.
+
+
+## 2026-12-12 — Rzeszów: miejscowa korekta metalu latarni
+
+`rzeszow-ratusz:BASE`: 456 lokalnych zmian RGB; alfa i geometria bez zmian; liczba pikseli spełniających kryterium fioletowego zafarbu 456 → 50. Obejrzano rzeczywiste kompozyty shared day/night i detal przed/po. Master, odwracalny patch i raport: docs/wallpapers/audit/2026-12-12/rzeszow-lamp-local.json. ACCEPT_FOR_REPAIR / REWORK / QUEUED; geometria zwieńczenia i drzewa nadal wymagają pracy. Brak nowego DONE, generacji i przekazania. Bez runtime i zmian agenta.

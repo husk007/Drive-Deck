@@ -1,0 +1,93 @@
+{
+  "id": "rzeszow-ratusz-20261212T1757Z-lamp-local",
+  "run_id": "wallpapers-20261212T1757Z-rzeszow-lamp",
+  "source_commit": "d195b597c3482c359fca7899265daa9d59b951bc",
+  "lease_commit": "f5412701b90b7ea86d00d931fe4f5ca32563b7a2",
+  "staged_commit": "fef897697f8885bf9e7a771a52eb5d3c7b65b046",
+  "report": "docs/wallpapers/audit/2026-12-12/rzeszow-lamp-local.json",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PARTIAL_BOUNDED_IRONWORK_RGB_REPAIR",
+  "candidate_only": true,
+  "production_ready": false,
+  "master_path": "assets/wallpapers/candidates/rzeszow-ratusz-lamp-local-20261212/master.png",
+  "master_sha256": "55c0a30e3de726b9397c4c81cdd40d85edbd119fae791d6104e82cbf97320197",
+  "master_bytes": 2278611,
+  "changed_rgb_pixels": 456,
+  "alpha_changes": 0,
+  "outside_domain_changes": 0,
+  "roundtrip_rgba_byte_differences": 0,
+  "selected_rule_before": 456,
+  "selected_rule_after": 50,
+  "prepublication_full_readback": 4,
+  "next_action": "Keep lamp-local RGBA as best durable technical candidate; no repeat of same bounded chroma pass. Next registered art edit for square flat-topped lantern and eagle, tree/guard and plaza scale; split roles and complete QA. Retain all original and prior candidates.",
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_full_qa": 0,
+  "sources": [
+    {
+      "path": "assets/wallpapers/candidates/rzeszow-ratusz-durable-matte-20261212/recovered-master.png",
+      "bytes": 2418323,
+      "sha256": "d73570bc902bd7411b1d6d5d620c5860cf06c4ce5cde1f159295b686fc3d6618"
+    },
+    {
+      "path": "assets/wallpapers/shared/sky_day.png",
+      "bytes": 2361489,
+      "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020"
+    },
+    {
+      "path": "assets/wallpapers/shared/sky_night.png",
+      "bytes": 2361476,
+      "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/wallpapers/candidates/rzeszow-ratusz-lamp-local-20261212/master.png",
+      "bytes": 2278611,
+      "sha256": "55c0a30e3de726b9397c4c81cdd40d85edbd119fae791d6104e82cbf97320197",
+      "blob": "3c895dae629654660d429f087b74ffce311c1a67",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/candidates/rzeszow-ratusz-lamp-local-20261212/patch.json",
+      "bytes": 14990,
+      "sha256": "f44438a1a991ddaf24dfbbdd411c3f2389e01408fd71338aa9c64af9ff8a5d8f",
+      "blob": "80d51444564269b44311a34e4b7fb6feb4603521"
+    },
+    {
+      "path": "assets/wallpapers/fixtures/rzeszow-lamp-local-20261212/ironwork-day-night.png",
+      "bytes": 151100,
+      "sha256": "5e39d3035e6de99ae0fbbd31d199f46eb1316c0105e762822f60eff8467d598e",
+      "blob": "73dbce5aa6aa83a472691f32f4b93f9b535442a7"
+    },
+    {
+      "path": "scripts/wallpapers/replay_rzeszow_lamp_local.py",
+      "bytes": 1658,
+      "sha256": "e7cc060f82326e3184ed70f726fe7cf03da470bff7538aa317f71b4750a531be",
+      "blob": "e9ea6bfcd131e655cb82ce12241212c808a2f63a"
+    }
+  ],
+  "decoded_rgba_sha256": "01b62b1370b928de419711aebc36b3511d63014f1d4e6bd72c66bd8a3c1a81c9",
+  "method": "Three source-specific polygon domains around lower ironwork, only visible RGB where R-G>=7 B-G>=12 max RGB<=160. Mix 75% weighted luminance and 25% original per channel. Exact reversible patch. Adaptive PNG row filters and fixed DEFLATE, CRC/Adler and exact decode roundtrip. Actual shared skies sampled nearest, straight alpha in encoded sRGB; diagnostic only.",
+  "metrics": {
+    "domain_pixels": 6248,
+    "changed_partial": 317,
+    "changed_opaque": 139,
+    "max_channel_delta": 77,
+    "alpha_zero": 710914,
+    "alpha_partial": 11128,
+    "alpha_opaque": 851310
+  },
+  "visual": "Full prior master, actual shared day/night full-frame composites, magnified before/after crop and full staged master inspected. Reduced purple tint; some green/blue fringe and purple remnants still visible. Fine ironwork preserved; no geometry changed. Reference photo confirms square flat crown and planted tree; artistic differences remain.",
+  "reference": "https://commons.wikimedia.org/wiki/File:Ratusz_i_Rynek_w_Rzeszowie.jpg",
+  "reference_attribution": "Agawa288, 2023-09-26, CC BY-SA 4.0, viewed; no pixels copied.",
+  "limitations": [
+    "Local DNS unavailable; connector JS SHA-256 verified source hashes; no native hashlib, audit_assets.py, optimize_png_idat.py or actual Python replay.",
+    "Actual shared sky diagnostic only; not final lighting, depth or production QA.",
+    "Concrete single pilot; no new generation or handoff. No Hiellego change."
+  ],
+  "preview_layout": "800x880 rows day/night, columns before/after, crop [360,310,560,530] magnified 2x."
+}

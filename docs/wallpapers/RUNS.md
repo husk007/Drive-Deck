@@ -2061,3 +2061,8 @@ PR #24–36: 13/13 pełnych receipt payloads (Base64) z aktualnego main i histor
 - wallpapers-20261212T1657Z-branicki-edit-domain; input cb53a592f3d6ec075153244a1218dd2e0078e876; lease 909c369281872af637fa04a371519314ff775e36. Open PR 0, active handoffs 0. Exact source matched receipt SHA-256, native PNG 1672×941 RGB, viewed actual original and independent photo.
 - Initial polygon overlap 80; corrected to 0. Four source-registered coarse domains, 34 162 guard exclusions, 1 332 484 protected pixels, 0 changes outside overlay, decoded mask SHA-256 equal JS/native Python. Binary staged readback 2/2. [Report](audit/2026-12-12/branicki-edit-domain.json).
 - No new art or master change, no production alpha/QA. ACCEPT_FOR_REPAIR, REWORK/HOLD pending actual registered corrective donor. Keep original. No new generation/handoff/DONE. 62 DONE / 58 REWORK / 489 TODO / 1 REVIEW. Lease released; no agent/runtime/automation change.
+
+
+## 2026-12-12 — Rzeszów: miejscowa korekta metalu latarni
+
+`rzeszow-ratusz:BASE`: 456 lokalnych zmian RGB; alfa i geometria bez zmian; liczba pikseli spełniających kryterium fioletowego zafarbu 456 → 50. Obejrzano rzeczywiste kompozyty shared day/night i detal przed/po. Master, odwracalny patch i raport: docs/wallpapers/audit/2026-12-12/rzeszow-lamp-local.json. ACCEPT_FOR_REPAIR / REWORK / QUEUED; geometria zwieńczenia i drzewa nadal wymagają pracy. Brak nowego DONE, generacji i przekazania. Bez runtime i zmian agenta.
