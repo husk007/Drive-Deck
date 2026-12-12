@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,23 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261212T1657Z-branicki-edit-domain",
-    "source_commit": "cb53a592f3d6ec075153244a1218dd2e0078e876",
-    "started_at": "2026-12-12T16:57:20Z",
-    "heartbeat_at": "2026-12-12T16:57:20Z",
-    "expires_at": "2026-12-12T18:00:00Z",
-    "task_ids": [
-      "bialystok-palac-branickich:BASE"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-12-12",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "TODO": 489,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -20543,7 +20533,7 @@
       "id": "bialystok-palac-branickich:BASE",
       "scene_id": "bialystok-palac-branickich",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "bialystok-palac-branickich:REF"
       ],
@@ -20576,28 +20566,19 @@
         "2026-11-29: two actual Bialystok candidates rejected after source comparison and local PNG/hash verification. See docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json"
       ],
       "queue_order": 204,
-      "lease": {
-        "run_id": "wallpapers-20261212T1657Z-branicki-edit-domain",
-        "source_commit": "cb53a592f3d6ec075153244a1218dd2e0078e876",
-        "started_at": "2026-12-12T16:57:20Z",
-        "heartbeat_at": "2026-12-12T16:57:20Z",
-        "expires_at": "2026-12-12T18:00:00Z",
-        "task_ids": [
-          "bialystok-palac-branickich:BASE"
-        ]
-      },
+      "lease": null,
       "attempts": 2,
-      "updated_at": "2026-11-30",
-      "failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
-      "resume_condition": "Targeted shortening of lateral arcades and correction of basin/grass footprint; preserve central palace, then redo water/branch masks for changed geometry.",
+      "updated_at": "2026-12-12T16:57:20Z",
+      "failure_key": "BRANICKI_REGISTERED_ART_DONOR_REQUIRED",
+      "resume_condition": "HOLD current domain-only method; keep the exact RGB original and historical matte and water pilot evidence. Resume on a new actual source-specific registered art donor or a documented alternate view: shorten lateral arcades and correct basin footprint separately, check central portico against garden-side photo, preserve palace core, statues and topiary. The masks are coarse edit envelopes, not final pixel ownership; isolate tree/foreground occlusion and feather local donor boundaries before any replacement. Compare full native before/after, then re-register sky/branch and water masks. Do not repeat this guide or prior branch keyers on the unchanged source. No camera freeze or BASE DONE.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "HOLD",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "BIALYSTOK_GARDEN_CAMERA_BASIN_AND_ARCADES",
         "original_resume_condition": "Use a genuinely independent reference-aware generation from the inspected official trail wide garden photo (not an edit of either rejected image). Match facade x~40–73% of frame, short lateral porticoes x~35–40% and 73–80%, fully visible basin x~53–91% within its grass panel, original curved parterres and visible statue positions, no fountain jet. Adapt framing vertically for 16:9 without horizontal stretching. Neutral opaque RGB flat chroma key; remove key deterministically after visual acceptance; no painted checkerboard. Do not invent full-width arcades or repeat unchanged automatic edit chain. No layer export or manual transfer from rejected candidates.",
-        "next_action": "Targeted shortening of lateral arcades and correction of basin/grass footprint; preserve central palace, then redo water/branch masks for changed geometry.",
+        "next_action": "HOLD current domain-only method; keep the exact RGB original and historical matte and water pilot evidence. Resume on a new actual source-specific registered art donor or a documented alternate view: shorten lateral arcades and correct basin footprint separately, check central portico against garden-side photo, preserve palace core, statues and topiary. The masks are coarse edit envelopes, not final pixel ownership; isolate tree/foreground occlusion and feather local donor boundaries before any replacement. Compare full native before/after, then re-register sky/branch and water masks. Do not repeat this guide or prior branch keyers on the unchanged source. No camera freeze or BASE DONE.",
         "source_candidates": [
           "bialystok-palac-branickich-20261129T1300Z-v1",
           "bialystok-palac-branickich-20261129T1500Z-recovery-original"
@@ -20686,7 +20667,106 @@
             "method": "Commit-pinned main contents API base64 decoded completely; independently computed SHA-256 over all decoded bytes with JS implementation self-tested against empty and abc standard vectors, matched registry and Termux receipt metadata; PNG IHDR dimensions read. No native Pillow decode or final layer QA in this run."
           }
         ],
-        "active_method": "Source-pinned native edit-domain masks for lateral arcades, basin and separate portico; actual master overlays and protection test. No repeated keyer, no art edit or camera freeze."
+        "active_method": null,
+        "latest_registered_edit_envelopes": {
+          "schema_version": 1,
+          "id": "bialystok-palac-branickich-20261212T1657Z-edit-domain",
+          "kind": "source_specific_registered_art_edit_envelopes",
+          "source_task": "bialystok-palac-branickich:BASE",
+          "source_candidate": "bialystok-palac-branickich-20261129T1500Z-recovery-original",
+          "run_id": "wallpapers-20261212T1657Z-branicki-edit-domain",
+          "input_head": "cb53a592f3d6ec075153244a1218dd2e0078e876",
+          "lease_commit": "909c369281872af637fa04a371519314ff775e36",
+          "report": "docs/wallpapers/audit/2026-12-12/branicki-edit-domain.json",
+          "script_path": "scripts/wallpapers/replay_branicki_edit_domain.py",
+          "script_sha256": "c54ea62dc34a9e72cb2bb14d86ef6a4b29f6bef572215e4eaf91f45e99ebbac3",
+          "script_bytes": 1201,
+          "decision": "PASS_REGISTERED_EDIT_ENVELOPES_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "production_ready": false,
+          "candidate_only": true,
+          "source": {
+            "path": "assets/wallpapers/candidates/bialystok-palac-branickich-local-intake-bb5c599a3584ba3d/master.png",
+            "git_blob": "5084e15d0eb0b3be125a8634846a40359b88186e",
+            "sha256": "bb5c599a3584ba3d1de4e05bd4c8e1eb9f008c10a76c5d76de5c083c0ecaf3e8",
+            "bytes": 2903778,
+            "width": 1672,
+            "height": 941,
+            "mode": "RGB",
+            "receipt_sha_matches": true
+          },
+          "reference_views": [
+            {
+              "url": "https://commons.wikimedia.org/wiki/File:Bia%C5%82ystok,_Pa%C5%82ac_Branickich_(widok_z_ogrod%C3%B3w).jpg",
+              "author": "Sebastianm",
+              "date": "2006-05-06",
+              "license": "CC BY-SA 2.5",
+              "viewed": true,
+              "notes": "Independent garden-side view, not a matched camera. Central triangular pediment, green domes and projected portico; actual formal garden and clipped shrubs. Main corpus visually recognizable; generated side arcades overly extended, generated central triple arches differ from projecting real portico. Basin framing cannot be precisely inferred from this independent angle. No source pixels copied."
+            }
+          ],
+          "method": "Decoded exact full RGB source in connector JS; painted four source-specific polygon edit envelopes by pixel-center even-odd inclusion; excluded eight conservative statue/topiary guard polygons; generated actual source overlay and verified zero changes outside selected labels. Initial overlap of 80 pixels corrected by moving basin envelope top to y=605; final domains disjoint. Native Python independently generated and decoded mask with identical decoded SHA-256; source overlay executed only in JS. Final compressed PNG fixed DEFLATE run-length; no production alpha or segmentation.",
+          "labels": {
+            "0": "protected/outside",
+            "64": "left arcade envelope",
+            "128": "right arcade envelope",
+            "192": "basin and local ground envelope",
+            "255": "separate central portico envelope"
+          },
+          "metrics": {
+            "protected_pixels": 1332484,
+            "left_arcade_pixels": 55325,
+            "right_arcade_pixels": 55149,
+            "basin_pixels": 114158,
+            "portico_pixels": 16236,
+            "guard_excluded_pixels": 34162,
+            "overlap_pixels": 0,
+            "unexpected_central_facade_pixels": 0,
+            "overlay_changes_outside_mask": 0,
+            "initial_overlap_pixels": 80,
+            "source_art_changed_pixels": 0,
+            "native_decoded_labels_sha256": "8790819889218ff05b2c0df7626fd098c31ddd1611783897cd851ea97709d8f9",
+            "js_native_label_hash_match": true,
+            "native_python_mask_pass": true,
+            "native_python_source_overlay_executed": false
+          },
+          "files": [
+            {
+              "path": "assets/wallpapers/fixtures/bialystok-branicki-edit-domain-20261212/edit-domain-labels.png",
+              "bytes": 15190,
+              "sha256": "6dabae2823f5fbc6a2329784b1a9318c0046f2c767aaf9d9045cc04bd2383089",
+              "blob": "ac6d02ab393bad9744607f58135c9001aaf36899",
+              "width": 1672,
+              "height": 941,
+              "mode": "L"
+            },
+            {
+              "path": "assets/wallpapers/fixtures/bialystok-branicki-edit-domain-20261212/repair-domain-preview.png",
+              "bytes": 1179383,
+              "sha256": "84b10fd6b732eb6d21012f2e5bbc5b736a97a9c90cd6e356d5b6b900d887926f",
+              "blob": "e74a5e514fa22e800d75bcb3977e808e6a64e1f2",
+              "width": 836,
+              "height": 470,
+              "mode": "RGB"
+            }
+          ],
+          "staged_commit": "ee9110d80d650efad5839dd7343798b41b4eba34",
+          "prepublication_full_binary_readback_pass": 2,
+          "visual_decision": "Inspected actual full RGB master, independent Commons photo and actual half-resolution overlay. Red edit envelopes cover extended wings; blue covers basin and adjacent ground; amber separately marks portico. Original palace body, statues and topiary guards retained outside edit envelopes. Envelope includes some overlapping trees and is not a segmentation, alpha or automatically safe donor mask. No actual art change. Existing master remains ACCEPT_FOR_REPAIR.",
+          "limitations": [
+            "No registered corrective donor; no art edit; no sky/alpha or final layers.",
+            "Native DNS unavailable; original library file not visible, but GitHub full original accessed in connector.",
+            "Native replay mask only; diagnostic preview 836x470; no production audit_assets.py or optimize_png_idat.py. Mask compressed from 1574481 to 15190 bytes with matching label pixels; preview uses stored DEFLATE.",
+            "The primary municipal camera was not independently re-opened visually; alternative photo inspected, not registered."
+          ],
+          "next_action": "HOLD current domain-only method; keep the exact RGB original and historical matte and water pilot evidence. Resume on a new actual source-specific registered art donor or a documented alternate view: shorten lateral arcades and correct basin footprint separately, check central portico against garden-side photo, preserve palace core, statues and topiary. The masks are coarse edit envelopes, not final pixel ownership; isolate tree/foreground occlusion and feather local donor boundaries before any replacement. Compare full native before/after, then re-register sky/branch and water masks. Do not repeat this guide or prior branch keyers on the unchanged source. No camera freeze or BASE DONE.",
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "new_full_qa": 0,
+          "lease_released": true
+        },
+        "quality_gate": "ACCEPT_FOR_REPAIR"
       }
     },
     {
@@ -51961,5 +52041,103 @@
     "new_full_qa": 0,
     "transport": "direct candidate-only publication; no new local handoff",
     "active_handoffs": 0
+  },
+  "last_branicki_edit_domain": {
+    "schema_version": 1,
+    "id": "bialystok-palac-branickich-20261212T1657Z-edit-domain",
+    "kind": "source_specific_registered_art_edit_envelopes",
+    "source_task": "bialystok-palac-branickich:BASE",
+    "source_candidate": "bialystok-palac-branickich-20261129T1500Z-recovery-original",
+    "run_id": "wallpapers-20261212T1657Z-branicki-edit-domain",
+    "input_head": "cb53a592f3d6ec075153244a1218dd2e0078e876",
+    "lease_commit": "909c369281872af637fa04a371519314ff775e36",
+    "report": "docs/wallpapers/audit/2026-12-12/branicki-edit-domain.json",
+    "script_path": "scripts/wallpapers/replay_branicki_edit_domain.py",
+    "script_sha256": "c54ea62dc34a9e72cb2bb14d86ef6a4b29f6bef572215e4eaf91f45e99ebbac3",
+    "script_bytes": 1201,
+    "decision": "PASS_REGISTERED_EDIT_ENVELOPES_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "candidate_only": true,
+    "source": {
+      "path": "assets/wallpapers/candidates/bialystok-palac-branickich-local-intake-bb5c599a3584ba3d/master.png",
+      "git_blob": "5084e15d0eb0b3be125a8634846a40359b88186e",
+      "sha256": "bb5c599a3584ba3d1de4e05bd4c8e1eb9f008c10a76c5d76de5c083c0ecaf3e8",
+      "bytes": 2903778,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "receipt_sha_matches": true
+    },
+    "reference_views": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Bia%C5%82ystok,_Pa%C5%82ac_Branickich_(widok_z_ogrod%C3%B3w).jpg",
+        "author": "Sebastianm",
+        "date": "2006-05-06",
+        "license": "CC BY-SA 2.5",
+        "viewed": true,
+        "notes": "Independent garden-side view, not a matched camera. Central triangular pediment, green domes and projected portico; actual formal garden and clipped shrubs. Main corpus visually recognizable; generated side arcades overly extended, generated central triple arches differ from projecting real portico. Basin framing cannot be precisely inferred from this independent angle. No source pixels copied."
+      }
+    ],
+    "method": "Decoded exact full RGB source in connector JS; painted four source-specific polygon edit envelopes by pixel-center even-odd inclusion; excluded eight conservative statue/topiary guard polygons; generated actual source overlay and verified zero changes outside selected labels. Initial overlap of 80 pixels corrected by moving basin envelope top to y=605; final domains disjoint. Native Python independently generated and decoded mask with identical decoded SHA-256; source overlay executed only in JS. Final compressed PNG fixed DEFLATE run-length; no production alpha or segmentation.",
+    "labels": {
+      "0": "protected/outside",
+      "64": "left arcade envelope",
+      "128": "right arcade envelope",
+      "192": "basin and local ground envelope",
+      "255": "separate central portico envelope"
+    },
+    "metrics": {
+      "protected_pixels": 1332484,
+      "left_arcade_pixels": 55325,
+      "right_arcade_pixels": 55149,
+      "basin_pixels": 114158,
+      "portico_pixels": 16236,
+      "guard_excluded_pixels": 34162,
+      "overlap_pixels": 0,
+      "unexpected_central_facade_pixels": 0,
+      "overlay_changes_outside_mask": 0,
+      "initial_overlap_pixels": 80,
+      "source_art_changed_pixels": 0,
+      "native_decoded_labels_sha256": "8790819889218ff05b2c0df7626fd098c31ddd1611783897cd851ea97709d8f9",
+      "js_native_label_hash_match": true,
+      "native_python_mask_pass": true,
+      "native_python_source_overlay_executed": false
+    },
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/bialystok-branicki-edit-domain-20261212/edit-domain-labels.png",
+        "bytes": 15190,
+        "sha256": "6dabae2823f5fbc6a2329784b1a9318c0046f2c767aaf9d9045cc04bd2383089",
+        "blob": "ac6d02ab393bad9744607f58135c9001aaf36899",
+        "width": 1672,
+        "height": 941,
+        "mode": "L"
+      },
+      {
+        "path": "assets/wallpapers/fixtures/bialystok-branicki-edit-domain-20261212/repair-domain-preview.png",
+        "bytes": 1179383,
+        "sha256": "84b10fd6b732eb6d21012f2e5bbc5b736a97a9c90cd6e356d5b6b900d887926f",
+        "blob": "e74a5e514fa22e800d75bcb3977e808e6a64e1f2",
+        "width": 836,
+        "height": 470,
+        "mode": "RGB"
+      }
+    ],
+    "staged_commit": "ee9110d80d650efad5839dd7343798b41b4eba34",
+    "prepublication_full_binary_readback_pass": 2,
+    "visual_decision": "Inspected actual full RGB master, independent Commons photo and actual half-resolution overlay. Red edit envelopes cover extended wings; blue covers basin and adjacent ground; amber separately marks portico. Original palace body, statues and topiary guards retained outside edit envelopes. Envelope includes some overlapping trees and is not a segmentation, alpha or automatically safe donor mask. No actual art change. Existing master remains ACCEPT_FOR_REPAIR.",
+    "limitations": [
+      "No registered corrective donor; no art edit; no sky/alpha or final layers.",
+      "Native DNS unavailable; original library file not visible, but GitHub full original accessed in connector.",
+      "Native replay mask only; diagnostic preview 836x470; no production audit_assets.py or optimize_png_idat.py. Mask compressed from 1574481 to 15190 bytes with matching label pixels; preview uses stored DEFLATE.",
+      "The primary municipal camera was not independently re-opened visually; alternative photo inspected, not registered."
+    ],
+    "next_action": "HOLD current domain-only method; keep the exact RGB original and historical matte and water pilot evidence. Resume on a new actual source-specific registered art donor or a documented alternate view: shorten lateral arcades and correct basin footprint separately, check central portico against garden-side photo, preserve palace core, statues and topiary. The masks are coarse edit envelopes, not final pixel ownership; isolate tree/foreground occlusion and feather local donor boundaries before any replacement. Compare full native before/after, then re-register sky/branch and water masks. Do not repeat this guide or prior branch keyers on the unchanged source. No camera freeze or BASE DONE.",
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_full_qa": 0,
+    "lease_released": true
   }
 }
