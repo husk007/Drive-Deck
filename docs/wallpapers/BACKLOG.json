@@ -116,7 +116,17 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261212T1403Z-lublin-roof-edge",
+    "acquired_at": "2026-12-12T14:03:28Z",
+    "expires_at": "2026-12-12T14:33:28Z",
+    "heartbeat": "2026-12-12T14:03:28Z",
+    "previous_status": "REWORK",
+    "source_commit": "0d39a18eb353553ebb712825cc56d227f35a083b",
+    "task_ids": [
+      "lublin-brama-krakowska:BASE"
+    ]
+  },
   "updated_on": "2026-12-12",
   "status_counts": {
     "DONE": 62,
@@ -19368,7 +19378,7 @@
       "id": "lublin-brama-krakowska:BASE",
       "scene_id": "lublin-brama-krakowska",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "lublin-brama-krakowska:REF"
       ],
@@ -19397,14 +19407,21 @@
         "2026-11-29: independent Lublin pilot; two actual generated PNGs rejected against observed Commons alternative. Primary Onet page reachable but image fetch failed. Use an independent generation based on the inspected Szater alternative or re-observed pinned primary, full monument with safe top margin, broader square and correct oblique perspective, correct right facade/shop openings and fixed bollards; avoid using rejected output as edit input. Neutral matte architecture and pavement, separate sky; correct alpha; no invented seasonal canopy. No transfer or layer export from these rejected masters. docs/wallpapers/audit/2026-11-29/lublin-master-pilot.json"
       ],
       "queue_order": 180,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261212T1403Z-lublin-roof-edge",
+        "acquired_at": "2026-12-12T14:03:28Z",
+        "expires_at": "2026-12-12T14:33:28Z",
+        "heartbeat": "2026-12-12T14:03:28Z",
+        "previous_status": "REWORK",
+        "source_commit": "0d39a18eb353553ebb712825cc56d227f35a083b"
+      },
       "updated_at": "2026-11-30",
       "attempts": 1,
       "failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
       "resume_condition": "Targeted outpainting/reframing to restore complete finial and safe top margin; re-register camera and portal masks before export.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "LUBLIN_CROPPED_FINIAL_CAMERA_AND_ALPHA",
@@ -19495,7 +19512,8 @@
             "production_ready": false,
             "method": "Commit-pinned main contents API base64 decoded completely; independently computed SHA-256 over all decoded bytes with JS implementation self-tested against empty and abc standard vectors, matched registry and Termux receipt metadata; PNG IHDR dimensions read. No native Pillow decode or final layer QA in this run."
           }
-        ]
+        ],
+        "active_method": "Bounded RGB despill on visibly red roof-edge halo; preserve alpha/geometry; use pinned master and observed Szater reference, no finial reconstruction"
       }
     },
     {
