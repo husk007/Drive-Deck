@@ -27642,5 +27642,73 @@
     "new_handoffs": 0,
     "new_full_qa": 0,
     "lease_released": true
+  },
+  "last_gdynia_fullframe_day_review": {
+    "report": "docs/wallpapers/audit/2026-12-12/gdynia-rigging-fullframe-day-review.json",
+    "schema_version": 1,
+    "id": "gdynia-rigging-fullframe-day-review-20261212",
+    "kind": "read_only_candidate_full_frame_composite_review",
+    "source_task": "gdynia-dar-pomorza:BASE",
+    "source_commit": "b4ddcdb6d69b67e8cb67fb35d003d30d05031018",
+    "previous_report": "docs/wallpapers/audit/2026-12-12/gdynia-rigging-despill-v2.json",
+    "decision": "KEEP_V2_RECIPE_FULL_DAY_FRAME_REVIEWED_REWORK",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "inputs": [
+      {
+        "path": "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/architecture.png",
+        "bytes": 1165757,
+        "sha256": "60c3d3d97df2a3c471716a68fae54361b4053c114c8995059401a727d9606512"
+      },
+      {
+        "path": "assets/wallpapers/fixtures/gdynia-rigging-despill-20261212/rgb-delta-v2.bin",
+        "bytes": 47729,
+        "sha256": "fce24c8b00f74583b8159b3377fcc576711c9b6d439fb299ca217cb832dd10ad"
+      },
+      {
+        "path": "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/terrain_far.png",
+        "bytes": 33526,
+        "sha256": "76b60ce90cd4bf9eff367dac0841cf264cc6f091db172a2b2f3f548580cf390c"
+      },
+      {
+        "path": "assets/wallpapers/candidates/gdynia-dar-pomorza-field-v1-water-role-20261203/water.png",
+        "bytes": 320008,
+        "sha256": "fe08b7a3fa0234faaa53f2cdf731e4a81a1b57958f923157f2b27cbc07a9f9f2"
+      },
+      {
+        "path": "assets/wallpapers/shared/sky_day.png",
+        "bytes": 2361489,
+        "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020"
+      }
+    ],
+    "method": "Full exact connector Base64 readback; SHA-256 JS standard abc self-test; PNG CRC32 and zlib Adler32 verified, full row unfilter and indexed palette expansion if required. Applied existing 4339 sparse RGB records to exact decoded original after validating before RGBA records. No new repair. Composed all 1672x941 pixels in memory on actual canonical day sky, nearest-center resampled from 2048x1152. Source-over, opaque RGB, round((foreground*alpha+background*(255-alpha))/255) each channel per layer. Order sky, terrain_far, water, architecture. Visualized each complete frame at 836x470 via 2x2 average (last row omitted only in displayed half-size view), not native-size output image. Original and patched images actually viewed.",
+    "metrics": {
+      "canvas": [
+        1672,
+        941
+      ],
+      "pixels": 1573352,
+      "source_rgba_sha256": "5d85d11ea165f889728897d58ea6639756aab781f96388c359d27401851f634c",
+      "replay_rgba_sha256": "77664ed6ad3623ed18eb711a105f5c10866d03327be0973b64698fc8c1e0e36f",
+      "full_before_rgb_sha256": "d7a09f90ef62137d2ff316b44cf94dc1cbf4739ba8896b3509eadb9dae09dc33",
+      "full_after_rgb_sha256": "85f49d40d7b8a7ed20214c393228bc1b06c79e6b0403ce91a0a1d128b951c28f",
+      "changed_composite_pixels": 4338,
+      "max_channel_delta": 159,
+      "changed_source_pixels": 4339,
+      "alpha_changed_pixels": 0,
+      "source_bytes_match_count": 5
+    },
+    "visual_review": "Full-frame comparison confirms no obvious new hull/quay/water regression. Ship is recognizably three-masted, silhouette and bowsprit visible. V2 improvement subtle at half size. Discontinuous diagonal stays, purple bands near mast platforms and scattered cyan/green highlights remain visible; preserve geometry and existing V2 repair, no further global chroma-only pass. Bow-right camera and exact shore skyline not semantically established; previously documented reference views retained, not newly inspected. This is a new daylight full-frame diagnostic gate, not art acceptance, final BASE or PREVIEW DONE.",
+    "limitations": [
+      "Native DNS failure persists for api.github.com and raw.githubusercontent.com. No original byte transport to Python, no hashlib in native environment, no audit_assets.py/optimize_png_idat.py or final PNG export.",
+      "Full-size day composites calculated but only half-size images viewed. Full night composite and native-scale inspection of all affected regions still required; previously reviewed localized day/night crops do not satisfy that requirement.",
+      "No new source, no new pixels, no new generated asset, no binary composites persisted. This read-only diagnostic did not acquire a production lease; metadata publication uses expected-head CAS and does not change task statuses or prior repair history."
+    ],
+    "next_action": "Keep exact field layers, role-separated water and V2 RGB delta. Day full-frame gate is now recorded; do not repeat it or bounded chroma treatment without new evidence. Next new registered local line/alpha/art repair must resolve remaining discontinuous stays and mast-platform spill, with documented corresponding bow-right camera and shoreline/skyline. Full night and native-size affected-area review, production export/audit and readback after geometry changes; no freeze or BASE DONE.",
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_full_qa": 0,
+    "existing_active_lease": null
   }
 }
