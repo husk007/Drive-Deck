@@ -116,17 +116,7 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261212T1503Z-bydgoszcz-durable-alpha",
-    "acquired_at": "2026-12-12T15:03:00Z",
-    "expires_at": "2026-12-12T15:45:00Z",
-    "heartbeat": "2026-12-12T15:03:00Z",
-    "previous_status": "REWORK",
-    "source_commit": "c92f5e0266392a5c0747342d8ce914f6a4b029d5",
-    "task_ids": [
-      "bydgoszcz-spichrze:BASE"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-12-12",
   "status_counts": {
     "DONE": 62,
@@ -18492,7 +18482,7 @@
       "id": "bydgoszcz-spichrze:BASE",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "bydgoszcz-spichrze:REF"
       ],
@@ -18535,49 +18525,71 @@
           "report": "docs/wallpapers/audit/2026-11-30/intake-reconciliation.json",
           "quality_gate": "ACCEPT_FOR_REPAIR",
           "production_ready": false
+        },
+        "latest_candidate_review": {
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "production_ready": false,
+          "report": "docs/wallpapers/audit/2026-12-12/bydgoszcz-alpha-recovery-v2.json",
+          "visual_decision": "Actual day/night compositions and native roof crop show no apparent geometric regression, preservation of authentic terracotta, subtle removal of strongly red edge spill. Pinned photo confirms missing curved right gable; foliage and reflections remain baked. Best durable technical master, not production."
         }
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "29.11.2026: Four real ImageGen outputs from three requests (two correction rounds), all rejected against selected reference; no runtime export. Local original SHA-256 and Pillow PNG verification completed; Drive generated-file egress blocked. See docs/wallpapers/audit/2026-11-29/bydgoszcz-master-and-drive-egress.json"
+        "29.11.2026: Four real ImageGen outputs from three requests (two correction rounds), all rejected against selected reference; no runtime export. Local original SHA-256 and Pillow PNG verification completed; Drive generated-file egress blocked. See docs/wallpapers/audit/2026-11-29/bydgoszcz-master-and-drive-egress.json",
+        "12.12.2026: Published durable Bydgoszcz V2 candidate after actual visual review and full staged byte readback; 978995 alpha restorations, 217 conservative edge RGB changes, unchanged alpha support. docs/wallpapers/audit/2026-12-12/bydgoszcz-alpha-recovery-v2.json"
       ],
       "queue_order": 156,
       "attempts": 1,
-      "lease": {
-        "run_id": "wallpapers-20261212T1503Z-bydgoszcz-durable-alpha",
-        "acquired_at": "2026-12-12T15:03:00Z",
-        "expires_at": "2026-12-12T15:45:00Z",
-        "heartbeat": "2026-12-12T15:03:00Z",
-        "previous_status": "REWORK",
-        "source_commit": "c92f5e0266392a5c0747342d8ce914f6a4b029d5"
-      },
-      "updated_at": "2026-11-30",
+      "lease": null,
+      "updated_at": "2026-12-12",
       "failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
       "resume_condition": "Targeted correction of right granary curved gable; preserve good central and left architecture, then retrace vegetation/water masks and compare composites.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "BYDGOSZCZ_GENERATOR_RETAINED_WRONG_CAMERA_AND_INVALID_ALPHA",
         "original_resume_condition": "Do not repeat same automatic edit chain. Resume with genuinely independent generation from pinned selected viewpoint (not any rejected variant), correct actual asymmetrical skyline/three granaries and neutral opaque architecture/water with separate sky, or independently changed generator input handling. Do not attempt to bypass generated-file connector egress restriction. Need supported full original transfer or user-authorized physical handoff and native export/readback. Continue other independent eligible scenes; do not generate vegetation layers for rejected Bydgoszcz masters.",
-        "next_action": "Targeted correction of right granary curved gable; preserve good central and left architecture, then retrace vegetation/water masks and compare composites.",
+        "next_action": "Use durable V2 and original/patch; do not repeat interior opacity recovery. Obtain bounded registered art edit or new donor for the right granary curved gable, preserving other granaries, quay, water and framing. Separate baked trees and seasonal water reflections, re-register actual water footprint and vegetation/ground ownership, review full native affected areas and perform production audit/optimization/readback. No camera freeze or BASE DONE.",
         "source_candidates": [
           "bydgoszcz-spichrze-20261129T1000Z-v1",
-          "bydgoszcz-spichrze-20261129T1400Z-recovery-original"
+          "bydgoszcz-spichrze-20261129T1400Z-recovery-original",
+          "bydgoszcz-spichrze-20261212T1503Z-alpha-repair-v2"
         ],
         "prior_handoffs": [
           "bydgoszcz-spichrze-20261129T1000Z"
         ],
-        "best_version": "bydgoszcz-spichrze-20261129T1400Z-recovery-original",
+        "best_version": "bydgoszcz-spichrze-20261212T1503Z-alpha-repair-v2",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-11-29/iterative-master-recovery.json",
+          "id": "bydgoszcz-spichrze-20261212T1503Z-alpha-repair-v2",
+          "run_id": "wallpapers-20261212T1503Z-bydgoszcz-durable-alpha",
+          "source_commit": "c92f5e0266392a5c0747342d8ce914f6a4b029d5",
+          "lease_commit": "9eb5a42530d72534f6938c452f175af4a728640b",
+          "report": "docs/wallpapers/audit/2026-12-12/bydgoszcz-alpha-recovery-v2.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "IMPROVED_DURABLE_ALPHA_RECOVERY_V2",
+          "candidate_only": true,
+          "production_ready": false,
+          "source_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-local-intake-31f1e1c76755cf3e/master.png",
           "source_sha256": "31f1e1c76755cf3e88d0ed82c7ba5b07dca38cf289a14ca3c122c8f7d6d9e2e2",
-          "local_repair_sha256": "f5ea95d6e3073bbd5fe801fda166d113d196fec4534502181689ce65ee929be7",
+          "source_bytes": 2438024,
+          "master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+          "master_sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+          "master_bytes": 2945237,
+          "master_git_blob": "0ef0e6eda2dd09037d59afeaed083d0dd9453772",
+          "decoded_rgba_sha256": "ecb0425be126cc3491411f2b2be454ab1699e3a2e76c7153eb8b878969bfad8a",
+          "patch_path": "assets/wallpapers/fixtures/bydgoszcz-alpha-recovery-20261212/alpha-rgb-patch-v2.bin",
+          "patch_sha256": "d601ecd578ee9993925909814478320baf6ce9a2f96f2a4dac9eb4f91dbbca16",
+          "patch_bytes": 8551,
+          "preview_path": "assets/wallpapers/fixtures/bydgoszcz-alpha-recovery-20261212/day-night-before-after.png",
+          "preview_sha256": "89e23da36bb94badf7e2a5222596d2bf065f58cb222f8f419bb46fa45439a7ec",
+          "preview_bytes": 565373,
+          "prepublication_readback_commit": "1f4989e2eeb210ee0bedb0ef11129392838c363c",
           "alpha_before": {
             "transparent": 566287,
             "partial": 1006873,
@@ -18588,8 +18600,15 @@
             "partial": 27878,
             "opaque": 979187
           },
-          "handoff": "bydgoszcz-spichrze-20261129T1400Z-recovery",
-          "state": "WAITING_UPLOAD"
+          "alpha_restored": 978995,
+          "rgb_corrected": 217,
+          "alpha_support_changes": 0,
+          "replay_mismatches": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "new_done": 0,
+          "new_full_qa": 0,
+          "next_action": "Use durable V2 and original/patch; do not repeat interior opacity recovery. Obtain bounded registered art edit or new donor for the right granary curved gable, preserving other granaries, quay, water and framing. Separate baked trees and seasonal water reflections, re-register actual water footprint and vegetation/ground ownership, review full native affected areas and perform production audit/optimization/readback. No camera freeze or BASE DONE."
         },
         "latest_local_water_qa": {
           "report": "docs/wallpapers/audit/2026-11-29/brda-water-footprint.json",
@@ -18646,12 +18665,78 @@
           }
         ],
         "active_source": {
-          "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-local-intake-31f1e1c76755cf3e/master.png",
-          "sha256": "31f1e1c76755cf3e88d0ed82c7ba5b07dca38cf289a14ca3c122c8f7d6d9e2e2",
-          "bytes": 2438024,
-          "ref": "c92f5e0266392a5c0747342d8ce914f6a4b029d5"
+          "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+          "sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+          "bytes": 2945237,
+          "ref": "1f4989e2eeb210ee0bedb0ef11129392838c363c"
         },
-        "active_method": "Durable reconstruction of previously local opacity repair, preserving geometry; restrict red despill to low-alpha saturated red pixels at actual skyline; compare day/night composites. No curved gable art change."
+        "active_method": null,
+        "progress_history": [
+          {
+            "report": "docs/wallpapers/audit/2026-11-29/iterative-master-recovery.json",
+            "source_sha256": "31f1e1c76755cf3e88d0ed82c7ba5b07dca38cf289a14ca3c122c8f7d6d9e2e2",
+            "local_repair_sha256": "f5ea95d6e3073bbd5fe801fda166d113d196fec4534502181689ce65ee929be7",
+            "alpha_before": {
+              "transparent": 566287,
+              "partial": 1006873,
+              "opaque": 192
+            },
+            "alpha_after": {
+              "transparent": 566287,
+              "partial": 27878,
+              "opaque": 979187
+            },
+            "handoff": "bydgoszcz-spichrze-20261129T1400Z-recovery",
+            "state": "WAITING_UPLOAD"
+          }
+        ],
+        "best_master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "last_alpha_recovery_v2": {
+          "id": "bydgoszcz-spichrze-20261212T1503Z-alpha-repair-v2",
+          "run_id": "wallpapers-20261212T1503Z-bydgoszcz-durable-alpha",
+          "source_commit": "c92f5e0266392a5c0747342d8ce914f6a4b029d5",
+          "lease_commit": "9eb5a42530d72534f6938c452f175af4a728640b",
+          "report": "docs/wallpapers/audit/2026-12-12/bydgoszcz-alpha-recovery-v2.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "IMPROVED_DURABLE_ALPHA_RECOVERY_V2",
+          "candidate_only": true,
+          "production_ready": false,
+          "source_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-local-intake-31f1e1c76755cf3e/master.png",
+          "source_sha256": "31f1e1c76755cf3e88d0ed82c7ba5b07dca38cf289a14ca3c122c8f7d6d9e2e2",
+          "source_bytes": 2438024,
+          "master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+          "master_sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+          "master_bytes": 2945237,
+          "master_git_blob": "0ef0e6eda2dd09037d59afeaed083d0dd9453772",
+          "decoded_rgba_sha256": "ecb0425be126cc3491411f2b2be454ab1699e3a2e76c7153eb8b878969bfad8a",
+          "patch_path": "assets/wallpapers/fixtures/bydgoszcz-alpha-recovery-20261212/alpha-rgb-patch-v2.bin",
+          "patch_sha256": "d601ecd578ee9993925909814478320baf6ce9a2f96f2a4dac9eb4f91dbbca16",
+          "patch_bytes": 8551,
+          "preview_path": "assets/wallpapers/fixtures/bydgoszcz-alpha-recovery-20261212/day-night-before-after.png",
+          "preview_sha256": "89e23da36bb94badf7e2a5222596d2bf065f58cb222f8f419bb46fa45439a7ec",
+          "preview_bytes": 565373,
+          "prepublication_readback_commit": "1f4989e2eeb210ee0bedb0ef11129392838c363c",
+          "alpha_before": {
+            "transparent": 566287,
+            "partial": 1006873,
+            "opaque": 192
+          },
+          "alpha_after": {
+            "transparent": 566287,
+            "partial": 27878,
+            "opaque": 979187
+          },
+          "alpha_restored": 978995,
+          "rgb_corrected": 217,
+          "alpha_support_changes": 0,
+          "replay_mismatches": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "new_done": 0,
+          "new_full_qa": 0,
+          "next_action": "Use durable V2 and original/patch; do not repeat interior opacity recovery. Obtain bounded registered art edit or new donor for the right granary curved gable, preserving other granaries, quay, water and framing. Separate baked trees and seasonal water reflections, re-register actual water footprint and vegetation/ground ownership, review full native affected areas and perform production audit/optimization/readback. No camera freeze or BASE DONE."
+        }
       }
     },
     {
@@ -51709,5 +51794,50 @@
     "new_done": 0,
     "new_full_qa": 0,
     "next_action": "Use the published V2 alpha-repaired master as the working source; preserve exact original and patch. Do not repeat interior opacity or broad roof-edge RGB correction. The finial still meets the top edge (13 nonzero pixels); obtain a genuinely bounded registered art edit/outpaint with safe top margin or documented alternative camera, preserving the complete gateway, adjacent roofs, portal and sufficient plaza. Then re-register portal/terrain masks, verify buttress/ground inventory and actual layer composites; final production audit, optimized PNG and readback remain required. No camera freeze or BASE DONE."
+  },
+  "last_bydgoszcz_alpha_recovery_v2": {
+    "id": "bydgoszcz-spichrze-20261212T1503Z-alpha-repair-v2",
+    "run_id": "wallpapers-20261212T1503Z-bydgoszcz-durable-alpha",
+    "source_commit": "c92f5e0266392a5c0747342d8ce914f6a4b029d5",
+    "lease_commit": "9eb5a42530d72534f6938c452f175af4a728640b",
+    "report": "docs/wallpapers/audit/2026-12-12/bydgoszcz-alpha-recovery-v2.json",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "IMPROVED_DURABLE_ALPHA_RECOVERY_V2",
+    "candidate_only": true,
+    "production_ready": false,
+    "source_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-local-intake-31f1e1c76755cf3e/master.png",
+    "source_sha256": "31f1e1c76755cf3e88d0ed82c7ba5b07dca38cf289a14ca3c122c8f7d6d9e2e2",
+    "source_bytes": 2438024,
+    "master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+    "master_sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+    "master_bytes": 2945237,
+    "master_git_blob": "0ef0e6eda2dd09037d59afeaed083d0dd9453772",
+    "decoded_rgba_sha256": "ecb0425be126cc3491411f2b2be454ab1699e3a2e76c7153eb8b878969bfad8a",
+    "patch_path": "assets/wallpapers/fixtures/bydgoszcz-alpha-recovery-20261212/alpha-rgb-patch-v2.bin",
+    "patch_sha256": "d601ecd578ee9993925909814478320baf6ce9a2f96f2a4dac9eb4f91dbbca16",
+    "patch_bytes": 8551,
+    "preview_path": "assets/wallpapers/fixtures/bydgoszcz-alpha-recovery-20261212/day-night-before-after.png",
+    "preview_sha256": "89e23da36bb94badf7e2a5222596d2bf065f58cb222f8f419bb46fa45439a7ec",
+    "preview_bytes": 565373,
+    "prepublication_readback_commit": "1f4989e2eeb210ee0bedb0ef11129392838c363c",
+    "alpha_before": {
+      "transparent": 566287,
+      "partial": 1006873,
+      "opaque": 192
+    },
+    "alpha_after": {
+      "transparent": 566287,
+      "partial": 27878,
+      "opaque": 979187
+    },
+    "alpha_restored": 978995,
+    "rgb_corrected": 217,
+    "alpha_support_changes": 0,
+    "replay_mismatches": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "next_action": "Use durable V2 and original/patch; do not repeat interior opacity recovery. Obtain bounded registered art edit or new donor for the right granary curved gable, preserving other granaries, quay, water and framing. Separate baked trees and seasonal water reflections, re-register actual water footprint and vegetation/ground ownership, review full native affected areas and perform production audit/optimization/readback. No camera freeze or BASE DONE."
   }
 }
