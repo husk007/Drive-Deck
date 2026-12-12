@@ -116,13 +116,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261212T1557Z-rzeszow-durable-matte",
+    "source_commit": "8f197cebc37d44822852472cbee0ed07c7209fac",
+    "started_at": "2026-12-12T15:57:36Z",
+    "heartbeat_at": "2026-12-12T15:57:36Z",
+    "expires_at": "2026-12-12T17:00:00Z",
+    "task_ids": [
+      "rzeszow-ratusz:BASE"
+    ]
+  },
   "updated_on": "2026-12-12",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
+    "TODO": 489,
     "REVIEW": 1,
-    "TODO": 489
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -20021,7 +20031,7 @@
       "id": "rzeszow-ratusz:BASE",
       "scene_id": "rzeszow-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "rzeszow-ratusz:REF"
       ],
@@ -20054,14 +20064,23 @@
         "2026-11-29: two actual Rzeszow BASE masters reviewed against visually inspected Commons alternative Agawa288 (960x640). Opaque chroma-key RGB improved alpha representation, but wrong camera/scale/architecture. Second PNG has opaque checkerboard, not alpha. Both rejected, no handoff, no export. docs/wallpapers/audit/2026-11-29/rzeszow-master-pilot.json"
       ],
       "queue_order": 192,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261212T1557Z-rzeszow-durable-matte",
+        "source_commit": "8f197cebc37d44822852472cbee0ed07c7209fac",
+        "started_at": "2026-12-12T15:57:36Z",
+        "heartbeat_at": "2026-12-12T15:57:36Z",
+        "expires_at": "2026-12-12T17:00:00Z",
+        "task_ids": [
+          "rzeszow-ratusz:BASE"
+        ]
+      },
       "updated_at": "2026-11-30",
       "attempts": 1,
       "failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
       "resume_condition": "Targeted artistic correction of upper lantern and finial; retain existing hall and plaza; reapply source-pinned edge/glazing repair only to unchanged geometry.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "RZESZOW_CAMERA_SCALE_AND_FALSE_TRANSPARENCY",
@@ -20167,7 +20186,8 @@
             "production_ready": false,
             "method": "Commit-pinned main contents API base64 decoded completely; independently computed SHA-256 over all decoded bytes with JS implementation self-tested against empty and abc standard vectors, matched registry and Termux receipt metadata; PNG IHDR dimensions read. No native Pillow decode or final layer QA in this run."
           }
-        ]
+        ],
+        "active_method": "Reconstruct durable native RGB-to-RGBA candidate from verified original; previous local edge PNG absent; protect lamp glass; no art or camera change; validate and retain only if usable."
       }
     },
     {
