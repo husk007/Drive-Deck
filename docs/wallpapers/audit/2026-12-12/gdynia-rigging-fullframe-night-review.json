@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "gdynia-rigging-fullframe-night-review-20261212",
+  "kind": "read_only_candidate_full_frame_composite_review",
+  "source_task": "gdynia-dar-pomorza:BASE",
+  "source_commit": "76ed0012da63a7b5f86d6859ae9ce424a73fc41b",
+  "previous_report": "docs/wallpapers/audit/2026-12-12/gdynia-rigging-fullframe-day-review.json",
+  "decision": "KEEP_V2_RECIPE_FULL_NIGHT_FRAME_REVIEWED_REWORK",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "inputs": [
+    {
+      "path": "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/architecture.png",
+      "bytes": 1165757,
+      "sha256": "60c3d3d97df2a3c471716a68fae54361b4053c114c8995059401a727d9606512"
+    },
+    {
+      "path": "assets/wallpapers/fixtures/gdynia-rigging-despill-20261212/rgb-delta-v2.bin",
+      "bytes": 47729,
+      "sha256": "fce24c8b00f74583b8159b3377fcc576711c9b6d439fb299ca217cb832dd10ad"
+    },
+    {
+      "path": "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/terrain_far.png",
+      "bytes": 33526,
+      "sha256": "76b60ce90cd4bf9eff367dac0841cf264cc6f091db172a2b2f3f548580cf390c"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gdynia-dar-pomorza-field-v1-water-role-20261203/water.png",
+      "bytes": 320008,
+      "sha256": "fe08b7a3fa0234faaa53f2cdf731e4a81a1b57958f923157f2b27cbc07a9f9f2"
+    },
+    {
+      "path": "assets/wallpapers/shared/sky_night.png",
+      "bytes": 2361476,
+      "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c"
+    }
+  ],
+  "method": "Full exact connector Base64 readback; SHA-256 JS standard abc self-test; all source PNG chunks CRC32 checked; inflate and Adler32 verified; complete row unfilter and indexed palette expansion. Applied existing 4339 sparse RGB records to exact decoded original after validating before RGBA records, strict index order, unchanged alpha, and matching full source and replay RGBA digests. Source-over all 1672x941 pixels in order sky, terrain_far, water, architecture. Actual canonical night sky nearest-center resampled from 2048x1152. Source-over round((foreground*alpha+background*(255-alpha))/255) each channel per layer. Original and patched complete frames actually viewed at 836x470 via 2x2 average; final row excluded only in half-size view. No new pixel repair; no foreground night tint, lights or weather.",
+  "metrics": {
+    "canvas": [
+      1672,
+      941
+    ],
+    "pixels": 1573352,
+    "source_rgba_sha256": "5d85d11ea165f889728897d58ea6639756aab781f96388c359d27401851f634c",
+    "replay_rgba_sha256": "77664ed6ad3623ed18eb711a105f5c10866d03327be0973b64698fc8c1e0e36f",
+    "full_before_rgb_sha256": "7bcdeb9ed05a42e8771114e1026dfcabae61a1e2a48f5d8f083f0dceae82de12",
+    "full_after_rgb_sha256": "6258ea335cfaac7ba1551aed1451529496e197ba4243d8264d2bd2735474eb06",
+    "changed_composite_pixels": 4338,
+    "max_channel_delta": 159,
+    "changed_source_pixels": 4339,
+    "alpha_changed_pixels": 0,
+    "source_bytes_match_count": 5
+  },
+  "visual_review": "Both full frames show recognizable three-masted ship, intact white hull, water and quay; no visible regression there. V2 reduces distracting colored stays slightly but the thin diagonal lines are still faint or interrupted on dark sky; magenta mast-platform details, cyan/green highlights and fine red edges remain. Bright hull/buildings are deliberately untinted in this sky-only diagnostic and not a finished nighttime render. Preserve V2 recipe rather than repeat broad chroma cleanup. Actual matching bow-right reference/shoreline not newly verified; prior camera discrepancy remains open.",
+  "limitations": [
+    "Native container GitHub DNS unresolved (curl code 6). No original bytes in native Python, hashlib audit or optimizer, no final PNG export.",
+    "Full-size night RGB buffers calculated and hashed; half-size views actually inspected. Native-size affected-area review remains required. No runtime-like lighting/tint, emission, depth, or production night QA.",
+    "Read-only diagnostic; no new generation, artistic correction, binary output or handoff. No production lease acquired; only metadata publication via expected-head CAS. Hiellego remains HOLD pending genuine source-specific donor; all 49 main BASE already REWORK, no independent TODO BASE."
+  ],
+  "next_action": "Preserve exact field layers, role-separated water and V2 RGB delta. Day and night full-frame diagnostic gates are recorded; do not repeat them or bounded chroma passes without changed inputs. Next distinct registered local line/alpha/art repair must resolve discontinuous stays and mast-platform spill against documented bow-right camera and shoreline/skyline. Native-size affected-area review, runtime-like lighting/tint, complete production export/audit and readback after geometry changes remain required; no freeze or BASE DONE. If no new art donor or source-specific repair is feasible, select independent work.",
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_full_qa": 0,
+  "existing_active_lease": null
+}
