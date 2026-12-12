@@ -116,17 +116,7 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261212T1403Z-lublin-roof-edge",
-    "acquired_at": "2026-12-12T14:03:28Z",
-    "expires_at": "2026-12-12T14:33:28Z",
-    "heartbeat": "2026-12-12T14:03:28Z",
-    "previous_status": "REWORK",
-    "source_commit": "0d39a18eb353553ebb712825cc56d227f35a083b",
-    "task_ids": [
-      "lublin-brama-krakowska:BASE"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-12-12",
   "status_counts": {
     "DONE": 62,
@@ -19378,7 +19368,7 @@
       "id": "lublin-brama-krakowska:BASE",
       "scene_id": "lublin-brama-krakowska",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "lublin-brama-krakowska:REF"
       ],
@@ -19407,40 +19397,52 @@
         "2026-11-29: independent Lublin pilot; two actual generated PNGs rejected against observed Commons alternative. Primary Onet page reachable but image fetch failed. Use an independent generation based on the inspected Szater alternative or re-observed pinned primary, full monument with safe top margin, broader square and correct oblique perspective, correct right facade/shop openings and fixed bollards; avoid using rejected output as edit input. Neutral matte architecture and pavement, separate sky; correct alpha; no invented seasonal canopy. No transfer or layer export from these rejected masters. docs/wallpapers/audit/2026-11-29/lublin-master-pilot.json"
       ],
       "queue_order": 180,
-      "lease": {
-        "run_id": "wallpapers-20261212T1403Z-lublin-roof-edge",
-        "acquired_at": "2026-12-12T14:03:28Z",
-        "expires_at": "2026-12-12T14:33:28Z",
-        "heartbeat": "2026-12-12T14:03:28Z",
-        "previous_status": "REWORK",
-        "source_commit": "0d39a18eb353553ebb712825cc56d227f35a083b"
-      },
-      "updated_at": "2026-11-30",
-      "attempts": 1,
+      "lease": null,
+      "updated_at": "2026-12-12T14:03:28Z",
+      "attempts": 2,
       "failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
       "resume_condition": "Targeted outpainting/reframing to restore complete finial and safe top margin; re-register camera and portal masks before export.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "LUBLIN_CROPPED_FINIAL_CAMERA_AND_ALPHA",
         "original_resume_condition": "Use an independent generation based on the inspected Szater alternative or re-observed pinned primary, full monument with safe top margin, broader square and correct oblique perspective, correct right facade/shop openings and fixed bollards; avoid using rejected output as edit input. Neutral matte architecture and pavement, separate sky; correct alpha; no invented seasonal canopy. No transfer or layer export from these rejected masters.",
-        "next_action": "Targeted outpainting/reframing to restore complete finial and safe top margin; re-register camera and portal masks before export.",
+        "next_action": "Use the published V2 alpha-repaired master as the working source; preserve exact original and patch. Do not repeat interior opacity or broad roof-edge RGB correction. The finial still meets the top edge (13 nonzero pixels); obtain a genuinely bounded registered art edit/outpaint with safe top margin or documented alternative camera, preserving the complete gateway, adjacent roofs, portal and sufficient plaza. Then re-register portal/terrain masks, verify buttress/ground inventory and actual layer composites; final production audit, optimized PNG and readback remain required. No camera freeze or BASE DONE.",
         "source_candidates": [
           "lublin-brama-krakowska-20261129T1100Z-v1",
-          "lublin-brama-krakowska-20261129T1500Z-recovery-original"
+          "lublin-brama-krakowska-20261129T1500Z-recovery-original",
+          "lublin-brama-krakowska-20261212T1403Z-alpha-repair-v2"
         ],
         "prior_handoffs": [
           "lublin-brama-krakowska-20261129T1100Z"
         ],
-        "best_version": "lublin-brama-krakowska-20261129T1500Z-recovery-original",
+        "best_version": "lublin-brama-krakowska-20261212T1403Z-alpha-repair-v2",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-11-29/iterative-master-recovery-1500.json",
+          "id": "lublin-brama-krakowska-20261212T1403Z-alpha-repair-v2",
+          "run_id": "wallpapers-20261212T1403Z-lublin-roof-edge",
+          "source_commit": "0d39a18eb353553ebb712825cc56d227f35a083b",
+          "lease_commit": "72bc9801f34b40790704e6b6b4bb6c1c62e15baa",
+          "report": "docs/wallpapers/audit/2026-12-12/lublin-alpha-recovery-v2.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "IMPROVED_RECOVERED_TECHNICAL_MASTER_V2",
+          "candidate_only": true,
+          "production_ready": false,
+          "source_path": "assets/wallpapers/candidates/lublin-brama-krakowska-local-intake-7fc2289c2241bb1b/master.png",
           "source_sha256": "7fc2289c2241bb1bf1ecbb6723a1d03ed12dde1dcb0208a2dc83ca5eb4f1d7bb",
-          "local_repair_sha256": "61956e4c0cf4837878737d36b6f46da2f01ab136b4c99665e8a11ce3294dfbec",
+          "master_path": "assets/wallpapers/candidates/lublin-brama-krakowska-alpha-repair-20261212/repaired-master-v2.png",
+          "master_sha256": "ea827abff238e27e5f14095a7e2922bc9eaac4727ba6d0c6f7301615c63715af",
+          "master_bytes": 2412802,
+          "master_git_blob": "f75f4344d39f096629433b019bbab86a289ad415",
+          "decoded_rgba_sha256": "e8fea71c9f7dbe8119bb727e96e1317ea1f71a30a4554e9614e13b5d98c46733",
+          "patch_path": "assets/wallpapers/fixtures/lublin-alpha-recovery-20261212/alpha-rgb-patch-v2.bin",
+          "patch_sha256": "bf8d0fe2ededf69ddfebaadc5b0e1eed0d53ea463071422a7a1b0b6904f9000b",
+          "patch_bytes": 21703,
+          "patch_git_blob": "d4d86e66079e4744ad10157aa7d851167827c06c",
+          "prepublication_readback_commit": "9352faf8d1a0d139452acfe3707f36ae656ebf06",
           "alpha_before": {
             "transparent": 750586,
             "partial": 822099,
@@ -19448,11 +19450,22 @@
           },
           "alpha_after": {
             "transparent": 750586,
-            "partial": 26891,
-            "opaque": 795875
+            "partial": 19102,
+            "opaque": 803664
           },
-          "handoff": "lublin-brama-krakowska-20261129T1500Z-recovery",
-          "state": "WAITING_UPLOAD"
+          "alpha_restored": 802997,
+          "rgb_corrected": 913,
+          "alpha_support_changes": 0,
+          "replay_mismatches": 0,
+          "top_nonzero_before": 13,
+          "top_nonzero_after": 13,
+          "day_changed": 776476,
+          "night_changed": 748250,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "new_done": 0,
+          "new_full_qa": 0,
+          "next_action": "Use the published V2 alpha-repaired master as the working source; preserve exact original and patch. Do not repeat interior opacity or broad roof-edge RGB correction. The finial still meets the top edge (13 nonzero pixels); obtain a genuinely bounded registered art edit/outpaint with safe top margin or documented alternative camera, preserving the complete gateway, adjacent roofs, portal and sufficient plaza. Then re-register portal/terrain masks, verify buttress/ground inventory and actual layer composites; final production audit, optimized PNG and readback remain required. No camera freeze or BASE DONE."
         },
         "latest_local_portal_qa": {
           "report": "docs/wallpapers/audit/2026-11-29/lublin-portal-ownership.json",
@@ -19513,7 +19526,71 @@
             "method": "Commit-pinned main contents API base64 decoded completely; independently computed SHA-256 over all decoded bytes with JS implementation self-tested against empty and abc standard vectors, matched registry and Termux receipt metadata; PNG IHDR dimensions read. No native Pillow decode or final layer QA in this run."
           }
         ],
-        "active_method": "Bounded RGB despill on visibly red roof-edge halo; preserve alpha/geometry; use pinned master and observed Szater reference, no finial reconstruction"
+        "progress_history": [
+          {
+            "report": "docs/wallpapers/audit/2026-11-29/iterative-master-recovery-1500.json",
+            "source_sha256": "7fc2289c2241bb1bf1ecbb6723a1d03ed12dde1dcb0208a2dc83ca5eb4f1d7bb",
+            "local_repair_sha256": "61956e4c0cf4837878737d36b6f46da2f01ab136b4c99665e8a11ce3294dfbec",
+            "alpha_before": {
+              "transparent": 750586,
+              "partial": 822099,
+              "opaque": 667
+            },
+            "alpha_after": {
+              "transparent": 750586,
+              "partial": 26891,
+              "opaque": 795875
+            },
+            "handoff": "lublin-brama-krakowska-20261129T1500Z-recovery",
+            "state": "WAITING_UPLOAD"
+          }
+        ],
+        "last_alpha_recovery_v2": {
+          "id": "lublin-brama-krakowska-20261212T1403Z-alpha-repair-v2",
+          "run_id": "wallpapers-20261212T1403Z-lublin-roof-edge",
+          "source_commit": "0d39a18eb353553ebb712825cc56d227f35a083b",
+          "lease_commit": "72bc9801f34b40790704e6b6b4bb6c1c62e15baa",
+          "report": "docs/wallpapers/audit/2026-12-12/lublin-alpha-recovery-v2.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "IMPROVED_RECOVERED_TECHNICAL_MASTER_V2",
+          "candidate_only": true,
+          "production_ready": false,
+          "source_path": "assets/wallpapers/candidates/lublin-brama-krakowska-local-intake-7fc2289c2241bb1b/master.png",
+          "source_sha256": "7fc2289c2241bb1bf1ecbb6723a1d03ed12dde1dcb0208a2dc83ca5eb4f1d7bb",
+          "master_path": "assets/wallpapers/candidates/lublin-brama-krakowska-alpha-repair-20261212/repaired-master-v2.png",
+          "master_sha256": "ea827abff238e27e5f14095a7e2922bc9eaac4727ba6d0c6f7301615c63715af",
+          "master_bytes": 2412802,
+          "master_git_blob": "f75f4344d39f096629433b019bbab86a289ad415",
+          "decoded_rgba_sha256": "e8fea71c9f7dbe8119bb727e96e1317ea1f71a30a4554e9614e13b5d98c46733",
+          "patch_path": "assets/wallpapers/fixtures/lublin-alpha-recovery-20261212/alpha-rgb-patch-v2.bin",
+          "patch_sha256": "bf8d0fe2ededf69ddfebaadc5b0e1eed0d53ea463071422a7a1b0b6904f9000b",
+          "patch_bytes": 21703,
+          "patch_git_blob": "d4d86e66079e4744ad10157aa7d851167827c06c",
+          "prepublication_readback_commit": "9352faf8d1a0d139452acfe3707f36ae656ebf06",
+          "alpha_before": {
+            "transparent": 750586,
+            "partial": 822099,
+            "opaque": 667
+          },
+          "alpha_after": {
+            "transparent": 750586,
+            "partial": 19102,
+            "opaque": 803664
+          },
+          "alpha_restored": 802997,
+          "rgb_corrected": 913,
+          "alpha_support_changes": 0,
+          "replay_mismatches": 0,
+          "top_nonzero_before": 13,
+          "top_nonzero_after": 13,
+          "day_changed": 776476,
+          "night_changed": 748250,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "new_done": 0,
+          "new_full_qa": 0,
+          "next_action": "Use the published V2 alpha-repaired master as the working source; preserve exact original and patch. Do not repeat interior opacity or broad roof-edge RGB correction. The finial still meets the top edge (13 nonzero pixels); obtain a genuinely bounded registered art edit/outpaint with safe top margin or documented alternative camera, preserving the complete gateway, adjacent roofs, portal and sufficient plaza. Then re-register portal/terrain masks, verify buttress/ground inventory and actual layer composites; final production audit, optimized PNG and readback remain required. No camera freeze or BASE DONE."
+        }
       }
     },
     {
@@ -51562,5 +51639,51 @@
     "new_handoffs": 0,
     "new_full_qa": 0,
     "existing_active_lease": null
+  },
+  "last_lublin_alpha_recovery_v2": {
+    "id": "lublin-brama-krakowska-20261212T1403Z-alpha-repair-v2",
+    "run_id": "wallpapers-20261212T1403Z-lublin-roof-edge",
+    "source_commit": "0d39a18eb353553ebb712825cc56d227f35a083b",
+    "lease_commit": "72bc9801f34b40790704e6b6b4bb6c1c62e15baa",
+    "report": "docs/wallpapers/audit/2026-12-12/lublin-alpha-recovery-v2.json",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "IMPROVED_RECOVERED_TECHNICAL_MASTER_V2",
+    "candidate_only": true,
+    "production_ready": false,
+    "source_path": "assets/wallpapers/candidates/lublin-brama-krakowska-local-intake-7fc2289c2241bb1b/master.png",
+    "source_sha256": "7fc2289c2241bb1bf1ecbb6723a1d03ed12dde1dcb0208a2dc83ca5eb4f1d7bb",
+    "master_path": "assets/wallpapers/candidates/lublin-brama-krakowska-alpha-repair-20261212/repaired-master-v2.png",
+    "master_sha256": "ea827abff238e27e5f14095a7e2922bc9eaac4727ba6d0c6f7301615c63715af",
+    "master_bytes": 2412802,
+    "master_git_blob": "f75f4344d39f096629433b019bbab86a289ad415",
+    "decoded_rgba_sha256": "e8fea71c9f7dbe8119bb727e96e1317ea1f71a30a4554e9614e13b5d98c46733",
+    "patch_path": "assets/wallpapers/fixtures/lublin-alpha-recovery-20261212/alpha-rgb-patch-v2.bin",
+    "patch_sha256": "bf8d0fe2ededf69ddfebaadc5b0e1eed0d53ea463071422a7a1b0b6904f9000b",
+    "patch_bytes": 21703,
+    "patch_git_blob": "d4d86e66079e4744ad10157aa7d851167827c06c",
+    "prepublication_readback_commit": "9352faf8d1a0d139452acfe3707f36ae656ebf06",
+    "alpha_before": {
+      "transparent": 750586,
+      "partial": 822099,
+      "opaque": 667
+    },
+    "alpha_after": {
+      "transparent": 750586,
+      "partial": 19102,
+      "opaque": 803664
+    },
+    "alpha_restored": 802997,
+    "rgb_corrected": 913,
+    "alpha_support_changes": 0,
+    "replay_mismatches": 0,
+    "top_nonzero_before": 13,
+    "top_nonzero_after": 13,
+    "day_changed": 776476,
+    "night_changed": 748250,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "new_full_qa": 0,
+    "next_action": "Use the published V2 alpha-repaired master as the working source; preserve exact original and patch. Do not repeat interior opacity or broad roof-edge RGB correction. The finial still meets the top edge (13 nonzero pixels); obtain a genuinely bounded registered art edit/outpaint with safe top margin or documented alternative camera, preserving the complete gateway, adjacent roofs, portal and sufficient plaza. Then re-register portal/terrain masks, verify buttress/ground inventory and actual layer composites; final production audit, optimized PNG and readback remain required. No camera freeze or BASE DONE."
   }
 }

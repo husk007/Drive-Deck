@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "id": "lublin-brama-krakowska-20261212T1403Z-alpha-repair-v2",
+  "run_id": "wallpapers-20261212T1403Z-lublin-roof-edge",
+  "source_commit": "0d39a18eb353553ebb712825cc56d227f35a083b",
+  "lease_commit": "72bc9801f34b40790704e6b6b4bb6c1c62e15baa",
+  "report": "docs/wallpapers/audit/2026-12-12/lublin-alpha-recovery-v2.json",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "IMPROVED_RECOVERED_TECHNICAL_MASTER_V2",
+  "candidate_only": true,
+  "production_ready": false,
+  "source_path": "assets/wallpapers/candidates/lublin-brama-krakowska-local-intake-7fc2289c2241bb1b/master.png",
+  "source_sha256": "7fc2289c2241bb1bf1ecbb6723a1d03ed12dde1dcb0208a2dc83ca5eb4f1d7bb",
+  "master_path": "assets/wallpapers/candidates/lublin-brama-krakowska-alpha-repair-20261212/repaired-master-v2.png",
+  "master_sha256": "ea827abff238e27e5f14095a7e2922bc9eaac4727ba6d0c6f7301615c63715af",
+  "master_bytes": 2412802,
+  "master_git_blob": "f75f4344d39f096629433b019bbab86a289ad415",
+  "decoded_rgba_sha256": "e8fea71c9f7dbe8119bb727e96e1317ea1f71a30a4554e9614e13b5d98c46733",
+  "patch_path": "assets/wallpapers/fixtures/lublin-alpha-recovery-20261212/alpha-rgb-patch-v2.bin",
+  "patch_sha256": "bf8d0fe2ededf69ddfebaadc5b0e1eed0d53ea463071422a7a1b0b6904f9000b",
+  "patch_bytes": 21703,
+  "patch_git_blob": "d4d86e66079e4744ad10157aa7d851167827c06c",
+  "prepublication_readback_commit": "9352faf8d1a0d139452acfe3707f36ae656ebf06",
+  "alpha_before": {
+    "transparent": 750586,
+    "partial": 822099,
+    "opaque": 667
+  },
+  "alpha_after": {
+    "transparent": 750586,
+    "partial": 19102,
+    "opaque": 803664
+  },
+  "alpha_restored": 802997,
+  "rgb_corrected": 913,
+  "alpha_support_changes": 0,
+  "replay_mismatches": 0,
+  "top_nonzero_before": 13,
+  "top_nonzero_after": 13,
+  "day_changed": 776476,
+  "night_changed": 748250,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "next_action": "Use the published V2 alpha-repaired master as the working source; preserve exact original and patch. Do not repeat interior opacity or broad roof-edge RGB correction. The finial still meets the top edge (13 nonzero pixels); obtain a genuinely bounded registered art edit/outpaint with safe top margin or documented alternative camera, preserving the complete gateway, adjacent roofs, portal and sufficient plaza. Then re-register portal/terrain masks, verify buttress/ground inventory and actual layer composites; final production audit, optimized PNG and readback remain required. No camera freeze or BASE DONE.",
+  "kind": "source_specific_candidate_alpha_and_rgb_recovery",
+  "date": "2026-12-12",
+  "source": {
+    "path": "assets/wallpapers/candidates/lublin-brama-krakowska-local-intake-7fc2289c2241bb1b/master.png",
+    "ref": "0d39a18eb353553ebb712825cc56d227f35a083b",
+    "sha256": "7fc2289c2241bb1bf1ecbb6723a1d03ed12dde1dcb0208a2dc83ca5eb4f1d7bb",
+    "git_blob": "5f44f1d1b2a7946e2feb85247b209a4fb9733a6b",
+    "bytes": 1970611,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "decoded_rgba_sha256": "189e67d164bc4b0e986ab6aa90a5e343f0884dba92a29165525800ea7585399b",
+    "original_preserved": true,
+    "original_provenance_chunk_preserved_on_source": true
+  },
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:Lublin,_Stare_Miasto_-_Brama_Krakowska_i_Plac_%C5%81okietka_(2009-06-12).jpg",
+    "author": "Szater",
+    "date": "2009-06-12",
+    "license": "CC BY-SA 3.0",
+    "viewed": true,
+    "photo_pixels_copied": false,
+    "observation": "Recognizable brick gateway, light clock stage, copper lantern, open through-arch and real adjoining buildings. Source has tight framing, substantial stone buttresses and simplified frontage; reference has more plaza/sky and a complete fine finial. These are not corrected by this technical operation. No planted tree or water added."
+  },
+  "method": {
+    "description": "New durable recovery of the earlier locally documented opacity repair, not byte-identical to the 29 Nov local derivative. For original alpha 225..254 with no transparent pixel within Euclidean radius 3 inside the canvas, restore alpha to 255. Preserve the exact nonzero support and original geometry. A first RGB donor trial used nearby solid original RGB within radius 6 for red fringe; highest-delta review identified risk of darkening authentic terracotta edges. V2 retained only strong red outliers R>=180, R-G>=100, R-B>=100, max(G,B)<=100, alpha<=128; all 913 retained records actually have alpha<8. Restore the other 1134 RGB records to original. Hidden RGB and other RGB unchanged. No source pixels from photo used.",
+    "alpha_runs": 1455,
+    "rgb_records": 913,
+    "max_rgb_only_composite_channel_change_before_rounding": 3.3215686274509806,
+    "patch_format": "20-byte header: magic LBA1 then little-endian uint32 width,height,alpha_run_count,rgb_record_count. Each alpha run <II row-major start,length; set original alpha 225..254 to 255. Each RGB record <I7B index,R,G,B before,R,G,B after,unchanged alpha. Exact original PNG SHA and decoded RGBA SHA are required. Replay result decoded SHA is pinned. Original is preserved.",
+    "v1_trial": {
+      "disposition": "NOT_SELECTED",
+      "rgb_records": 2047,
+      "alpha_restored": 802997,
+      "max_composite_channel_change": 141,
+      "reason": "Fullframe day/night and native right-roof crops looked broadly similar, but highest-delta records included real reddish terracotta and dark donor colors. Risk of an artificial dark outline. Restored 1134 RGB records in V2. V1 not added to main/runtime.",
+      "staged_commit": "965ca874a35f109861c2de9f85b8fb6080dd28f6",
+      "sha256": "f85281520156fe3f132f7c95f0c54f64d2407f4bc798dc3d4aa8e95aaa523b08"
+    },
+    "v2_checks": {
+      "alpha_changed_pixels": 802997,
+      "rgb_changed_pixels": 913,
+      "alpha_support_changed_pixels": 0,
+      "transparent_pixels": 750586,
+      "opaque_pixels": 803664,
+      "partial_pixels": 19102,
+      "top_nonzero_pixels": 13,
+      "hidden_rgb_nonzero_unchanged": 263,
+      "exact_patch_replay_byte_mismatch": 0,
+      "encoded_png_roundtrip_mismatch": 0,
+      "source_candidate_patch_and_skies_full_sha256_matches": 5,
+      "crc_and_zlib_adler_checked": true
+    }
+  },
+  "files": [
+    {
+      "path": "assets/wallpapers/candidates/lublin-brama-krakowska-alpha-repair-20261212/repaired-master-v2.png",
+      "sha256": "ea827abff238e27e5f14095a7e2922bc9eaac4727ba6d0c6f7301615c63715af",
+      "bytes": 2412802,
+      "git_blob": "f75f4344d39f096629433b019bbab86a289ad415",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA8",
+      "candidate_only": true,
+      "production_ready": false,
+      "prepublication_full_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/lublin-alpha-recovery-20261212/alpha-rgb-patch-v2.bin",
+      "sha256": "bf8d0fe2ededf69ddfebaadc5b0e1eed0d53ea463071422a7a1b0b6904f9000b",
+      "bytes": 21703,
+      "git_blob": "d4d86e66079e4744ad10157aa7d851167827c06c",
+      "media_type": "application/octet-stream",
+      "candidate_only": true,
+      "prepublication_full_readback": true
+    }
+  ],
+  "composition": {
+    "method": "Actual complete original and published-candidate pixel arrays over canonical sky PNGs. Nearest-center sky resize 2048x1152 to 1672x941, straight alpha sRGB channel arithmetic, rounding. Both complete frames calculated at native size, visually inspected in 418x235 each before/after panel. These are diagnostic sky-background composites of the complete original foreground, not independent BASE layers, production lighting or PREVIEW.",
+    "day": {
+      "sky": "assets/wallpapers/shared/sky_day.png",
+      "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+      "bytes": 2361489,
+      "changed_pixels": 776476,
+      "delta_ge3": 9543,
+      "delta_ge8": 704,
+      "max_channel_delta": 20,
+      "before_rgb_sha256": "a5acda5aaf67ca9f23b6823d472a3e57168e7e42be271a92f3b6f3101db69ee4",
+      "after_rgb_sha256": "e0ebfb2889294afc25f1db5e0de233acd893292aaadbbef1233a3cbd5949710d"
+    },
+    "night": {
+      "sky": "assets/wallpapers/shared/sky_night.png",
+      "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c",
+      "bytes": 2361476,
+      "changed_pixels": 748250,
+      "delta_ge3": 12959,
+      "delta_ge8": 853,
+      "max_channel_delta": 28,
+      "before_rgb_sha256": "3082c80beaaa46079e707311cf78e734f4699ba3e66700be5740dd129a131d92",
+      "after_rgb_sha256": "e913285f151f8cc0cc897d914428aa8df02cb6dd377f100662f882638edc6f34"
+    },
+    "visual_decision": "V2 visibly retains the complete existing recognizable foreground, with very subtle tonal change, no evident geometric or color regression in reviewed full-frame panels. Interior alpha is measurably corrected. RGB changes intentionally negligible; no claim that all fringe is removed. Finial remains cropped, and forecourt/side frontage and material separation need further work. Accept V2 for continued repair, not production."
+  },
+  "limitations": [
+    "Local DNS still fails. Native Python hashlib, audit_assets.py, optimize_png_idat.py and complete native-size visual/production layer QA not executed on these files. Full PNG CRC/Adler and self-tested JavaScript SHA-256, staged readback and pixel-exact replay verified. The derivative is 2,412,802 B and not production-optimized (custom lossless fixed-Huffman encoder).",
+    "The source caBX chunk was retained on the exact original but not copied into a modified derivative; no claim that original content credentials authenticate the modified image. Provenance is documented here.",
+    "The original source had earlier local alpha repair; V2 is a newly encoded durable reconstruction with a slightly different interior radius selection and conservative RGB subset, not a byte-identical recovery of the historical local repair.",
+    "One combined processing attempt failed with a service error; split decoding, exact patch, encoder and readback succeeded. No new art, no new transfer, no change to camera, no complete BASE/DEPTH/QA, no runtime, agent, workflows or schedule changes. The first RGB trial was not selected; only V2 enters main."
+  ],
+  "replay_script": "scripts/wallpapers/replay_lublin_alpha_recovery.py",
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 58,
+    "REVIEW": 1,
+    "TODO": 489
+  },
+  "base_done": 0,
+  "scene_qa_done": 0,
+  "shared_done": 13,
+  "lease_released": true
+}
