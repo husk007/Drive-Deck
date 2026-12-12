@@ -2034,3 +2034,8 @@ Na rzeczywistym odzyskanym foreground V2 (SHA-256 zgodny z rejestrem), po ponown
 ## 2026-12-12 — Gdynia: pełnokadrowa kontrola na niebie nocnym V2
 
 `gdynia-dar-pomorza:BASE`: rzeczywiste 5/5 wejść z przypiętego commitu, pełne SHA-256 zgodne. Po odtworzeniu istniejącej korekty RGB złożono oba pełne kadry 1672×941 na kanonicznym niebie nocnym, z gruntem i osobną wodą. 4 338 różniących się pikseli kompozytu, maks. 159 poziomów kanału, 0 zmian alfy. Obejrzano widoki 836×470: brak widocznej regresji kadłuba/nabrzeża/wody; pozostają słabo widoczne i przerwane liny oraz przebarwienia platform masztów. To diagnostyka kontrastu na nocnym tle, nie finalny render nocny: bez tint, emisji i pogody. Zachować V2 i nie powtarzać tych kontroli bez zmiany wejść. Następny cel: odrębna naprawa linii/alfa/rysunku na udokumentowanym kadrze. REWORK / QUEUED; natywne QA pozostaje otwarte. 0 nowych DONE, generacji i handoffów. Raport: `docs/wallpapers/audit/2026-12-12/gdynia-rigging-fullframe-night-review.json`.
+
+
+## 2026-12-12 — Uzupełnienie fingerprintów scalonych potwierdzeń intake
+
+PR #24–36: 13/13 pełnych receipt payloads (Base64) z aktualnego main i historycznych head PR identyczne; zgodne Git blob SHA. Obliczono 13 brakujących SHA-256 potwierdzeń i wpisano do HANDOFF (entries[].upload_evidence); 5/5 istniejących fingerprintów PR #37–41 potwierdzono ponownie. Metoda: pamięciowe SHA-256, testy wektorów i istniejące hashe PASS; nie lokalny hashlib. Raport: `docs/wallpapers/audit/2026-12-12/merged-intake-receipt-hash-reconciliation-pr24-36.json`. To wyłącznie weryfikacja metadanych przekazań, bez nowego art/BASE/QA, bez zmiany BACKLOG, CANDIDATES, roadmap, agenta, runtime lub harmonogramu. DNS i dostęp do natywnych plików nadal zablokowane.
