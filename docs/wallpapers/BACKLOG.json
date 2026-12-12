@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,13 +116,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261212T1657Z-branicki-edit-domain",
+    "source_commit": "cb53a592f3d6ec075153244a1218dd2e0078e876",
+    "started_at": "2026-12-12T16:57:20Z",
+    "heartbeat_at": "2026-12-12T16:57:20Z",
+    "expires_at": "2026-12-12T18:00:00Z",
+    "task_ids": [
+      "bialystok-palac-branickich:BASE"
+    ]
+  },
   "updated_on": "2026-12-12",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -20533,7 +20543,7 @@
       "id": "bialystok-palac-branickich:BASE",
       "scene_id": "bialystok-palac-branickich",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "bialystok-palac-branickich:REF"
       ],
@@ -20566,14 +20576,23 @@
         "2026-11-29: two actual Bialystok candidates rejected after source comparison and local PNG/hash verification. See docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json"
       ],
       "queue_order": 204,
-      "lease": null,
-      "attempts": 1,
+      "lease": {
+        "run_id": "wallpapers-20261212T1657Z-branicki-edit-domain",
+        "source_commit": "cb53a592f3d6ec075153244a1218dd2e0078e876",
+        "started_at": "2026-12-12T16:57:20Z",
+        "heartbeat_at": "2026-12-12T16:57:20Z",
+        "expires_at": "2026-12-12T18:00:00Z",
+        "task_ids": [
+          "bialystok-palac-branickich:BASE"
+        ]
+      },
+      "attempts": 2,
       "updated_at": "2026-11-30",
       "failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
       "resume_condition": "Targeted shortening of lateral arcades and correction of basin/grass footprint; preserve central palace, then redo water/branch masks for changed geometry.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "BIALYSTOK_GARDEN_CAMERA_BASIN_AND_ARCADES",
@@ -20666,7 +20685,8 @@
             "production_ready": false,
             "method": "Commit-pinned main contents API base64 decoded completely; independently computed SHA-256 over all decoded bytes with JS implementation self-tested against empty and abc standard vectors, matched registry and Termux receipt metadata; PNG IHDR dimensions read. No native Pillow decode or final layer QA in this run."
           }
-        ]
+        ],
+        "active_method": "Source-pinned native edit-domain masks for lateral arcades, basin and separate portico; actual master overlays and protection test. No repeated keyer, no art edit or camera freeze."
       }
     },
     {
