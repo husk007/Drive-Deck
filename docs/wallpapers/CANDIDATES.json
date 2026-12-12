@@ -19,7 +19,7 @@
     "note": "Read-only review of independently prepared app PR. Four WebP payloads SHA-256/size/RIFF/canvas match index, actual ALPH payloads visually decoded as lossless green-channel planes. No fresh native day/night composite, no source modification or status change. Keep existing repair plans."
   },
   "schema_version": 1,
-  "updated_on": "2026-12-11",
+  "updated_on": "2026-12-12",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -17045,6 +17045,217 @@
       "new_handoffs": 0,
       "new_full_qa": 0,
       "lease_released": true
+    },
+    {
+      "schema_version": 1,
+      "id": "gdynia-rigging-despill-v2-20261212",
+      "kind": "source_specific_candidate_rgb_delta",
+      "source_task": "gdynia-dar-pomorza:BASE",
+      "run_id": "wallpapers-20261212T0400Z-gdynia-rigging",
+      "input_head": "bf971c0e3ed2488db02345c2cae42f60cb7a4c22",
+      "lease_commit": "5bdd526b590ea3ab1b34e8816518d7da56d6975d",
+      "report": "docs/wallpapers/audit/2026-12-12/gdynia-rigging-despill-v2.json",
+      "script_path": "scripts/wallpapers/replay_gdynia_rigging_despill.py",
+      "decision": "IMPROVED_LOCAL_RIGGING_RGB_FIXTURE",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "source": {
+        "path": "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/architecture.png",
+        "ref": "bf971c0e3ed2488db02345c2cae42f60cb7a4c22",
+        "git_blob": "eb21ccfba9434d2281a318b77cd22987cf1a3115",
+        "sha256": "60c3d3d97df2a3c471716a68fae54361b4053c114c8995059401a727d9606512",
+        "bytes": 1165757,
+        "width": 1672,
+        "height": 941,
+        "mode": "RGBA",
+        "decoded_rgba_sha256": "5d85d11ea165f889728897d58ea6639756aab781f96388c359d27401851f634c",
+        "source_png_crc_and_zlib_adler_verified": true
+      },
+      "reference_views": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:POL.Gdynia.DarPomorza.jpg",
+          "author": "Wames",
+          "license": "CC BY-SA 4.0",
+          "viewed": true,
+          "notes": "Photo shows real white hull, three masts, dark thin stays, bow-left at different camera. No reference pixels copied. Does not verify candidate's opposite view or skyline."
+        }
+      ],
+      "method": {
+        "description": "Nine manually selected bounded upper-air boxes on observed chroma-contaminated rigging. Keep original alpha, geometry and nonselected RGB. Green excess G-max(R,B)>=26 and G-min(R,B)>=45: cap G to max(R,B)+10. Magenta excess min(R,B)-G>=24 and max(R,B)-G>=43: cap R to G+17 and B to G+15. Select only alpha>0. Source-specific repair, not general image neutralization or alpha restoration.",
+        "boxes_xyxy_exclusive": [
+          [
+            340,
+            188,
+            403,
+            412
+          ],
+          [
+            420,
+            166,
+            455,
+            212
+          ],
+          [
+            423,
+            319,
+            489,
+            389
+          ],
+          [
+            630,
+            184,
+            735,
+            548
+          ],
+          [
+            755,
+            76,
+            848,
+            143
+          ],
+          [
+            767,
+            285,
+            922,
+            367
+          ],
+          [
+            1005,
+            221,
+            1110,
+            540
+          ],
+          [
+            1120,
+            126,
+            1191,
+            175
+          ],
+          [
+            1252,
+            302,
+            1320,
+            395
+          ]
+        ],
+        "pixels_per_box": [
+          739,
+          23,
+          15,
+          1786,
+          176,
+          140,
+          1388,
+          35,
+          37
+        ],
+        "changed_pixels": 4339,
+        "green": 2913,
+        "magenta": 1426,
+        "mean_absolute_rgb_channel_sum_change": 109.84166858723208,
+        "alpha_changed_pixels": 0,
+        "changes_outside_selected_records": 0,
+        "remaining_strong_chroma_in_changed_domain": 0,
+        "after_rgba_sha256": "77664ed6ad3623ed18eb711a105f5c10866d03327be0973b64698fc8c1e0e36f",
+        "delta_format": "Repeated 11-byte records <I7B, uint32 row-major pixel index little-endian, R G B before, R G B after, unchanged alpha; strictly increasing indexes. Reversible and pinned to full source SHA-256. No claims of zero spill outside selection."
+      },
+      "files": [
+        {
+          "path": "assets/wallpapers/fixtures/gdynia-rigging-despill-20261212/rgb-delta-v2.bin",
+          "bytes": 47729,
+          "sha256": "fce24c8b00f74583b8159b3377fcc576711c9b6d439fb299ca217cb832dd10ad",
+          "git_blob_sha": "c41b25107486620b45dcb70bc3832512295ae4f2",
+          "media_type": "application/octet-stream",
+          "candidate_only": true,
+          "production_ready": false,
+          "prepublication_readback_commit": "b4d44dab387ed8ae53572ff3bf0c621540e90d75",
+          "full_bytes_sha256_verified": true,
+          "exact_pixel_replay_verified": true
+        }
+      ],
+      "shared_sky": [
+        {
+          "kind": "day",
+          "path": "assets/wallpapers/shared/sky_day.png",
+          "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+          "bytes": 2361489,
+          "dimensions": [
+            2048,
+            1152
+          ],
+          "crops": [
+            {
+              "rect": [
+                625,
+                280,
+                735,
+                500
+              ],
+              "changed": 1151,
+              "before_sha256": "fb997035165b9b93640d18c95d93f3f4ae768d6f30cdc47eedda91cf75244480",
+              "after_sha256": "d5139c9b8361797913543bd9e442126c38addf20c46a948aeec992dddbb6ddf0"
+            },
+            {
+              "rect": [
+                340,
+                220,
+                430,
+                410
+              ],
+              "changed": 706,
+              "before_sha256": "5a52fb9d309090c89deb5cf115c1c1e530c60c6205434e5aa32bd06094cad3dc",
+              "after_sha256": "0e140505ccfd114d706a49c04f3a1c198f7fd65545e46746e3eab62107ad318b"
+            }
+          ]
+        },
+        {
+          "kind": "night",
+          "path": "assets/wallpapers/shared/sky_night.png",
+          "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c",
+          "bytes": 2361476,
+          "dimensions": [
+            2048,
+            1152
+          ],
+          "crops": [
+            {
+              "rect": [
+                625,
+                280,
+                735,
+                500
+              ],
+              "changed": 1151,
+              "before_sha256": "23607f712651783980dfd9d99bbd3acfe3e65469dbbc5861849c1a16371db0be",
+              "after_sha256": "7faf8557a7738ef95d4a63133bf5d4aa99b7c9671a168e67f4ad3fc87883e375"
+            },
+            {
+              "rect": [
+                340,
+                220,
+                430,
+                410
+              ],
+              "changed": 706,
+              "before_sha256": "7edecbaa10cfad615b483e4e41cdc277a03d2c4d81e6c030b409947d051000ef",
+              "after_sha256": "fd22c9414427416874969b3d591f176525a2b3308c25883cb640a9b3aab49c47"
+            }
+          ]
+        }
+      ],
+      "composition_method": "Actual decoded architecture and exact canonical sky files (SHA-256, CRC, Adler verified), nearest-center scale sky 2048x1152 to 1672x941 for diagnosis, straight alpha RGB with rounding. Two upper-air crops per sky, no ground layers in crop (prior source bounds y805+). Full field preview and architecture reviewed before edit; representative crops viewed on solid and canonical sky before/after. Full composite not claimed.",
+      "visual_decision": "The corrected representative central and left stays are less visibly green/magenta on both skies without changing their alpha or original spars, wood colors and silhouette. Existing lines remain discontinuous and uncorrected pink/green areas remain outside selection. Accept only the reversible bounded technical repair, not the artwork as production or complete rigging. No new camera or geometry acceptance.",
+      "limitations": [
+        "Native container GitHub DNS still unresolved; no original bytes in native Python. JS SHA-256 with standard abc self-test and complete PNG CRC/Adler decode, exact delta readback and replay succeeded. Native hashlib on original, audit_assets.py, optimize_png_idat.py, final full PNG export and final scene QA not run.",
+        "Larger combined source/composite attempt failed at indexed-PNG support and then service error; split architecture processing and palette-aware localized shared-sky checks succeeded. Full before/after frame and every affected right/upper area still require final visual review.",
+        "No generated original, no new handoff, no BASE DONE, no runtime, agent, workflows or schedule changes. Prior water role and source remain unchanged."
+      ],
+      "next_action": "Retain exact field-batch architecture and separate water/terrain, plus this reversible RGB delta on the original geometry. Do not repeat this bounded chroma treatment. Residual spill and interrupted fine lines outside the nine domains, mast/rigging continuity, and actual bow-right camera and quay/skyline correspondence require a genuinely distinct source-pinned local line/alpha or registered art repair. Review all affected areas and full actual composites, then re-register layers, audit and native PNG readback before BASE DONE. No freeze, new generation, water waiver or DEPTH promotion.",
+      "new_done": 0,
+      "new_generations": 0,
+      "new_handoffs": 0,
+      "new_full_qa": 0,
+      "lease_released": true
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -27215,6 +27426,217 @@
       "No new master generation, handoff, final layer export, camera freeze, full QA, runtime or agent changes. No phone import needed."
     ],
     "next_action": "Keep exact replacement RGB and V3 alpha/delta only as source-specific repair fixture. Do not repeat broad chroma passes. Next distinct method is isolated registered architectural correction of false central gable, pilasters, balcony and right wing based on reference; resolve enclosed cupola apertures and verify planting anchors, then recompute affected alpha on changed geometry. No BASE DONE.",
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_full_qa": 0,
+    "lease_released": true
+  },
+  "last_gdynia_rigging_despill": {
+    "schema_version": 1,
+    "id": "gdynia-rigging-despill-v2-20261212",
+    "kind": "source_specific_candidate_rgb_delta",
+    "source_task": "gdynia-dar-pomorza:BASE",
+    "run_id": "wallpapers-20261212T0400Z-gdynia-rigging",
+    "input_head": "bf971c0e3ed2488db02345c2cae42f60cb7a4c22",
+    "lease_commit": "5bdd526b590ea3ab1b34e8816518d7da56d6975d",
+    "report": "docs/wallpapers/audit/2026-12-12/gdynia-rigging-despill-v2.json",
+    "script_path": "scripts/wallpapers/replay_gdynia_rigging_despill.py",
+    "decision": "IMPROVED_LOCAL_RIGGING_RGB_FIXTURE",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "source": {
+      "path": "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/architecture.png",
+      "ref": "bf971c0e3ed2488db02345c2cae42f60cb7a4c22",
+      "git_blob": "eb21ccfba9434d2281a318b77cd22987cf1a3115",
+      "sha256": "60c3d3d97df2a3c471716a68fae54361b4053c114c8995059401a727d9606512",
+      "bytes": 1165757,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "decoded_rgba_sha256": "5d85d11ea165f889728897d58ea6639756aab781f96388c359d27401851f634c",
+      "source_png_crc_and_zlib_adler_verified": true
+    },
+    "reference_views": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:POL.Gdynia.DarPomorza.jpg",
+        "author": "Wames",
+        "license": "CC BY-SA 4.0",
+        "viewed": true,
+        "notes": "Photo shows real white hull, three masts, dark thin stays, bow-left at different camera. No reference pixels copied. Does not verify candidate's opposite view or skyline."
+      }
+    ],
+    "method": {
+      "description": "Nine manually selected bounded upper-air boxes on observed chroma-contaminated rigging. Keep original alpha, geometry and nonselected RGB. Green excess G-max(R,B)>=26 and G-min(R,B)>=45: cap G to max(R,B)+10. Magenta excess min(R,B)-G>=24 and max(R,B)-G>=43: cap R to G+17 and B to G+15. Select only alpha>0. Source-specific repair, not general image neutralization or alpha restoration.",
+      "boxes_xyxy_exclusive": [
+        [
+          340,
+          188,
+          403,
+          412
+        ],
+        [
+          420,
+          166,
+          455,
+          212
+        ],
+        [
+          423,
+          319,
+          489,
+          389
+        ],
+        [
+          630,
+          184,
+          735,
+          548
+        ],
+        [
+          755,
+          76,
+          848,
+          143
+        ],
+        [
+          767,
+          285,
+          922,
+          367
+        ],
+        [
+          1005,
+          221,
+          1110,
+          540
+        ],
+        [
+          1120,
+          126,
+          1191,
+          175
+        ],
+        [
+          1252,
+          302,
+          1320,
+          395
+        ]
+      ],
+      "pixels_per_box": [
+        739,
+        23,
+        15,
+        1786,
+        176,
+        140,
+        1388,
+        35,
+        37
+      ],
+      "changed_pixels": 4339,
+      "green": 2913,
+      "magenta": 1426,
+      "mean_absolute_rgb_channel_sum_change": 109.84166858723208,
+      "alpha_changed_pixels": 0,
+      "changes_outside_selected_records": 0,
+      "remaining_strong_chroma_in_changed_domain": 0,
+      "after_rgba_sha256": "77664ed6ad3623ed18eb711a105f5c10866d03327be0973b64698fc8c1e0e36f",
+      "delta_format": "Repeated 11-byte records <I7B, uint32 row-major pixel index little-endian, R G B before, R G B after, unchanged alpha; strictly increasing indexes. Reversible and pinned to full source SHA-256. No claims of zero spill outside selection."
+    },
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/gdynia-rigging-despill-20261212/rgb-delta-v2.bin",
+        "bytes": 47729,
+        "sha256": "fce24c8b00f74583b8159b3377fcc576711c9b6d439fb299ca217cb832dd10ad",
+        "git_blob_sha": "c41b25107486620b45dcb70bc3832512295ae4f2",
+        "media_type": "application/octet-stream",
+        "candidate_only": true,
+        "production_ready": false,
+        "prepublication_readback_commit": "b4d44dab387ed8ae53572ff3bf0c621540e90d75",
+        "full_bytes_sha256_verified": true,
+        "exact_pixel_replay_verified": true
+      }
+    ],
+    "shared_sky": [
+      {
+        "kind": "day",
+        "path": "assets/wallpapers/shared/sky_day.png",
+        "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+        "bytes": 2361489,
+        "dimensions": [
+          2048,
+          1152
+        ],
+        "crops": [
+          {
+            "rect": [
+              625,
+              280,
+              735,
+              500
+            ],
+            "changed": 1151,
+            "before_sha256": "fb997035165b9b93640d18c95d93f3f4ae768d6f30cdc47eedda91cf75244480",
+            "after_sha256": "d5139c9b8361797913543bd9e442126c38addf20c46a948aeec992dddbb6ddf0"
+          },
+          {
+            "rect": [
+              340,
+              220,
+              430,
+              410
+            ],
+            "changed": 706,
+            "before_sha256": "5a52fb9d309090c89deb5cf115c1c1e530c60c6205434e5aa32bd06094cad3dc",
+            "after_sha256": "0e140505ccfd114d706a49c04f3a1c198f7fd65545e46746e3eab62107ad318b"
+          }
+        ]
+      },
+      {
+        "kind": "night",
+        "path": "assets/wallpapers/shared/sky_night.png",
+        "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c",
+        "bytes": 2361476,
+        "dimensions": [
+          2048,
+          1152
+        ],
+        "crops": [
+          {
+            "rect": [
+              625,
+              280,
+              735,
+              500
+            ],
+            "changed": 1151,
+            "before_sha256": "23607f712651783980dfd9d99bbd3acfe3e65469dbbc5861849c1a16371db0be",
+            "after_sha256": "7faf8557a7738ef95d4a63133bf5d4aa99b7c9671a168e67f4ad3fc87883e375"
+          },
+          {
+            "rect": [
+              340,
+              220,
+              430,
+              410
+            ],
+            "changed": 706,
+            "before_sha256": "7edecbaa10cfad615b483e4e41cdc277a03d2c4d81e6c030b409947d051000ef",
+            "after_sha256": "fd22c9414427416874969b3d591f176525a2b3308c25883cb640a9b3aab49c47"
+          }
+        ]
+      }
+    ],
+    "composition_method": "Actual decoded architecture and exact canonical sky files (SHA-256, CRC, Adler verified), nearest-center scale sky 2048x1152 to 1672x941 for diagnosis, straight alpha RGB with rounding. Two upper-air crops per sky, no ground layers in crop (prior source bounds y805+). Full field preview and architecture reviewed before edit; representative crops viewed on solid and canonical sky before/after. Full composite not claimed.",
+    "visual_decision": "The corrected representative central and left stays are less visibly green/magenta on both skies without changing their alpha or original spars, wood colors and silhouette. Existing lines remain discontinuous and uncorrected pink/green areas remain outside selection. Accept only the reversible bounded technical repair, not the artwork as production or complete rigging. No new camera or geometry acceptance.",
+    "limitations": [
+      "Native container GitHub DNS still unresolved; no original bytes in native Python. JS SHA-256 with standard abc self-test and complete PNG CRC/Adler decode, exact delta readback and replay succeeded. Native hashlib on original, audit_assets.py, optimize_png_idat.py, final full PNG export and final scene QA not run.",
+      "Larger combined source/composite attempt failed at indexed-PNG support and then service error; split architecture processing and palette-aware localized shared-sky checks succeeded. Full before/after frame and every affected right/upper area still require final visual review.",
+      "No generated original, no new handoff, no BASE DONE, no runtime, agent, workflows or schedule changes. Prior water role and source remain unchanged."
+    ],
+    "next_action": "Retain exact field-batch architecture and separate water/terrain, plus this reversible RGB delta on the original geometry. Do not repeat this bounded chroma treatment. Residual spill and interrupted fine lines outside the nine domains, mast/rigging continuity, and actual bow-right camera and quay/skyline correspondence require a genuinely distinct source-pinned local line/alpha or registered art repair. Review all affected areas and full actual composites, then re-register layers, audit and native PNG readback before BASE DONE. No freeze, new generation, water waiver or DEPTH promotion.",
     "new_done": 0,
     "new_generations": 0,
     "new_handoffs": 0,
