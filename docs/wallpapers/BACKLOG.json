@@ -116,13 +116,23 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261213T1157Z-spodek-edge",
+    "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
+    "started_at": "2026-12-13T12:00:11.521Z",
+    "heartbeat_at": "2026-12-13T12:00:11.521Z",
+    "expires_at": "2026-12-13T12:55:11.521Z",
+    "task_ids": [
+      "katowice-spodek:BASE"
+    ]
+  },
   "updated_on": "2026-12-13T09:02:20Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -17363,7 +17373,7 @@
       "id": "katowice-spodek:BASE",
       "scene_id": "katowice-spodek",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "katowice-spodek:REF"
       ],
@@ -17479,12 +17489,21 @@
       ],
       "queue_order": 120,
       "updated_at": "2026-12-13T11:04:37Z",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261213T1157Z-spodek-edge",
+        "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
+        "started_at": "2026-12-13T12:00:11.521Z",
+        "heartbeat_at": "2026-12-13T12:00:11.521Z",
+        "expires_at": "2026-12-13T12:55:11.521Z",
+        "task_ids": [
+          "katowice-spodek:BASE"
+        ]
+      },
       "failure_key": "SPODEK_ROOF_SUPPORTS_CAMERA",
       "resume_condition": "Retain exact field source and locally selected V2 rounded skylight. Do not retry dome scaling without new actual sightline evidence. Correct lower support/ramp geometry with a registered donor, restore skylight glazing and neutral edge only if new evidence supports them. Re-register camera and all roles before final QA; no camera freeze, BASE DONE or runtime.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "SPODEK_ROOF_SUPPORTS_CAMERA",
