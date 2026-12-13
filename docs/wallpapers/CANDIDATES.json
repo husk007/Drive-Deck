@@ -19,7 +19,7 @@
     "note": "Read-only review of independently prepared app PR. Four WebP payloads SHA-256/size/RIFF/canvas match index, actual ALPH payloads visually decoded as lossless green-channel planes. No fresh native day/night composite, no source modification or status change. Keep existing repair plans."
   },
   "schema_version": 1,
-  "updated_on": "2026-12-12",
+  "updated_on": "2026-12-13T06:55:17Z",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -9117,6 +9117,62 @@
       "created_on": "2026-12-12",
       "visual_decision": "Full prior master, actual shared day/night full-frame composites, magnified before/after crop and full staged master inspected. Reduced purple tint; some green/blue fringe and purple remnants still visible. Fine ironwork preserved; no geometry changed. Reference photo confirms square flat crown and planted tree; artistic differences remain.",
       "next_action": "Keep lamp-local RGBA as best durable technical candidate; no repeat of same bounded chroma pass. Next registered art edit for square flat-topped lantern and eagle, tree/guard and plaza scale; split roles and complete QA. Retain all original and prior candidates."
+    },
+    {
+      "id": "shared-fog-far-20261213-source-preserving",
+      "task_id": "shared:FOG_FAR",
+      "scene_id": "shared",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "candidate_only": true,
+      "production_ready": false,
+      "source_commit": "2534018845faeff209b34a8678d3fcf9dbf7528d",
+      "source_path": "assets/wallpapers/shared/fog_far.png",
+      "source_sha256": "c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030",
+      "repo_path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_far_periodic.png",
+      "sha256": "47f0d08634a49382f21a2477b314d4dc06daea5a07691bb75e3edc7513283b54",
+      "bytes": 52727,
+      "width": 1280,
+      "height": 720,
+      "mode": "indexed8+tRNS",
+      "alpha_min": 0,
+      "alpha_max": 39,
+      "git_blob_sha": "da4f9350f7177b2c96e6f2c000f4d0b3786aa03e",
+      "remote_binary_verified": true,
+      "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
+      "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+      "created_on": "2026-12-13",
+      "visual_decision": "Actual Hiellego fixture with real day and night skies and dark-background alpha comparison viewed. The central break is greatly narrowed compared with canonical source, irregular original wisps remain and no hard seam is visible; far fog is still very weak on daylight facade. Prior V2 is stronger and has exactly matching edges but conspicuous broad regular wave/ribbon profile. V3 is a useful low-density alternate, not an artistic winner for all weather conditions.",
+      "next_action": "Preserve V3 as the conservative low-density source-preserving option, and prior V2 as a stronger-density alternate. Do not repeat periodic seam repair or generic opacity gain on the same inputs. Recover the actual artistic fog master / complete V2 artistic layers (DriveDeck-P0-artistic-fog-QA.zip; not found this run), or acquire a distinct natural-fog source and approved BASE+DEPTH. Compare fog density/height and actual background occlusion at dashboard scale; far is still weak in daylight, detached wisps still not physically grounded. Native audit_assets.py, optimize_png_idat.py, hashlib and actual renderer/lighting verification remain required before production.",
+      "best_version_scope": "low-density source-preserving alternate; preserve previous V2 and artistic archive evidence"
+    },
+    {
+      "id": "shared-fog-near-20261213-source-preserving",
+      "task_id": "shared:FOG_NEAR",
+      "scene_id": "shared",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "candidate_only": true,
+      "production_ready": false,
+      "source_commit": "2534018845faeff209b34a8678d3fcf9dbf7528d",
+      "source_path": "assets/wallpapers/shared/fog_near.png",
+      "source_sha256": "45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98",
+      "repo_path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_near_periodic.png",
+      "sha256": "bb69d79d24476f1717b894574f5be8dbb5c6284d182fc097b7d128ed5381038b",
+      "bytes": 79324,
+      "width": 1280,
+      "height": 720,
+      "mode": "indexed8+tRNS",
+      "alpha_min": 0,
+      "alpha_max": 37,
+      "git_blob_sha": "bb55eda63ff41d37a21ddc70b5a699911eac3011",
+      "remote_binary_verified": true,
+      "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
+      "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+      "created_on": "2026-12-13",
+      "visual_decision": "Actual Hiellego fixture and dark comparison viewed. The central zero-opacity band is removed on rows with peak alpha >=8, wisps remain recognizable, no abrupt line visible. V3 is substantially lighter than prior V2 which looks like broad bright wave/ribbon bands; it retains original peak alpha but increases total density relative to original. Near fog placement, portals and semantic depth remain unresolved.",
+      "next_action": "Preserve V3 as the conservative low-density source-preserving option, and prior V2 as a stronger-density alternate. Do not repeat periodic seam repair or generic opacity gain on unchanged inputs. Recover the actual artistic fog master / complete V2 artistic layers or obtain approved BASE+DEPTH with actual foreground/portal occlusion. Evaluate scene-relative density and ground placement; integrated alpha increased 44.7% relative to original, although peak alpha is unchanged. Need native audit_assets.py, optimize_png_idat.py, hashlib and renderer/lighting verification before production.",
+      "best_version_scope": "low-density source-preserving alternate; preserve previous V2 and artistic archive evidence"
     }
   ],
   "last_reference_batch": {
@@ -17466,6 +17522,65 @@
       "new_handoffs": 0,
       "new_full_qa": 0,
       "lease_released": true
+    },
+    {
+      "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
+      "date": "2026-12-13",
+      "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+      "source_commit": "2534018845faeff209b34a8678d3fcf9dbf7528d",
+      "staged_commit": "0f64befffa0d395134ca8378814cb5c110b54009",
+      "candidate_ids": [
+        "shared-fog-far-20261213-source-preserving",
+        "shared-fog-near-20261213-source-preserving"
+      ],
+      "new_candidate_layers": 2,
+      "new_diagnostics": 2,
+      "new_done": 0,
+      "new_handoffs": 0,
+      "new_generations": 0,
+      "prepublication_full_binary_readback_pass": 4,
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "production_ready": false,
+      "id": "wallpapers-20261213T0655Z-fog-periodic-native-comparison",
+      "kind": "actual_native_source_composition_and_repeat_diagnostics",
+      "candidate_only": true,
+      "files": [
+        {
+          "path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/before-after-scene-day-night.png",
+          "git_blob_sha": "0658f217cfa305eeafd1ac6d77b0db2dfee5b233",
+          "sha256": "b982cc7e85684d07bc9924967d23f3c5b353fac4e0dbbe645cb48442815a148c",
+          "bytes": 1480750,
+          "width": 1336,
+          "height": 752,
+          "mode": "RGB",
+          "diagnostic_only": true,
+          "candidate": true,
+          "production_ready": false,
+          "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
+          "prepublication_full_sha256_readback": true,
+          "media_type": "image/png"
+        },
+        {
+          "path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/before-after-fog-repeat.png",
+          "git_blob_sha": "ab63232b64efb45ebfdb4267546f487f68bc771c",
+          "sha256": "6db23eabcb1dabaf1e4bb168b8d934262b6927e0bd4875f7c0aab8eaf8057d5d",
+          "bytes": 141166,
+          "width": 1280,
+          "height": 720,
+          "mode": "RGB",
+          "diagnostic_only": true,
+          "candidate": true,
+          "production_ready": false,
+          "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
+          "prepublication_full_sha256_readback": true,
+          "media_type": "image/png"
+        }
+      ],
+      "limitations": [
+        "Hiellego existing BASE layers are a REWORK technical fixture, not accepted BASE/DEPTH; no new scene geometry, reference or layer approval.",
+        "Native container DNS fails for api.github.com and raw.githubusercontent.com; repository is private; no direct native Python transfer or attempt to bypass blocked Drive. Full native-resolution pixels processed in connector JavaScript, not Python. SHA-256 implemented in JS, checked against standard abc vector and all seven known source registry hashes; 4 staged outputs re-read at pinned commit and full-byte SHA-256 match. No hashlib/audit_assets.py/optimize_png_idat.py run on these full files. Lossless custom fixed-Huffman IDAT encoding and PNG decode/CRC/Adler/palette/index roundtrip checked instead. Final production audit remains blocked.",
+        "Day and night-sky comparisons use same untinted scene layers; night is a sky-only diagnostic, not final night rendering. Nearest-neighbor sampling, no actual renderer or animation, no approved semantic occlusion. Full native RGB composite arrays hashed in memory; published comparison is a reduced 2x2 image, not all four full-size PNGs."
+      ]
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -28318,5 +28433,24 @@
     "new_generations": 0,
     "new_handoffs": 0,
     "new_full_qa": 0
+  },
+  "last_source_preserving_fog_repair": {
+    "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
+    "date": "2026-12-13",
+    "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+    "source_commit": "2534018845faeff209b34a8678d3fcf9dbf7528d",
+    "staged_commit": "0f64befffa0d395134ca8378814cb5c110b54009",
+    "candidate_ids": [
+      "shared-fog-far-20261213-source-preserving",
+      "shared-fog-near-20261213-source-preserving"
+    ],
+    "new_candidate_layers": 2,
+    "new_diagnostics": 2,
+    "new_done": 0,
+    "new_handoffs": 0,
+    "new_generations": 0,
+    "prepublication_full_binary_readback_pass": 4,
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false
   }
 }

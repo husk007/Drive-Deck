@@ -116,23 +116,12 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
-    "source_commit": "2534018845faeff209b34a8678d3fcf9dbf7528d",
-    "started_at": "2026-12-13T06:55:17Z",
-    "heartbeat_at": "2026-12-13T06:55:17Z",
-    "expires_at": "2026-12-13T08:00:00Z",
-    "task_ids": [
-      "shared:FOG_FAR",
-      "shared:FOG_NEAR"
-    ]
-  },
+  "active_run": null,
   "updated_on": "2026-12-13T06:55:17Z",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 56,
+    "REWORK": 58,
     "TODO": 489,
-    "IN_PROGRESS": 2,
     "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -11259,7 +11248,7 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
@@ -11421,21 +11410,63 @@
           "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
           "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
           "remote_verified": false
+        },
+        "last_source_preserving_candidate": {
+          "artifact": {
+            "path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_far_periodic.png",
+            "git_blob_sha": "da4f9350f7177b2c96e6f2c000f4d0b3786aa03e",
+            "sha256": "47f0d08634a49382f21a2477b314d4dc06daea5a07691bb75e3edc7513283b54",
+            "bytes": 52727,
+            "width": 1280,
+            "height": 720,
+            "mode": "indexed8+tRNS",
+            "alpha_min": 0,
+            "alpha_max": 39,
+            "nontransparent_pixels": 260146,
+            "transparent_pixels": 661454,
+            "candidate": true,
+            "production_ready": false,
+            "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
+            "prepublication_full_sha256_readback": true,
+            "media_type": "image/png"
+          },
+          "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "visual_decision": "Actual Hiellego fixture with real day and night skies and dark-background alpha comparison viewed. The central break is greatly narrowed compared with canonical source, irregular original wisps remain and no hard seam is visible; far fog is still very weak on daylight facade. Prior V2 is stronger and has exactly matching edges but conspicuous broad regular wave/ribbon profile. V3 is a useful low-density alternate, not an artistic winner for all weather conditions.",
+          "metrics": {
+            "task_id": "shared:FOG_FAR",
+            "edge_band_px": 256,
+            "changed_indices": 84249,
+            "guaranteed_unchanged_core_pixels": 552960,
+            "alpha_sum_before": 2131164,
+            "alpha_sum_after": 2626362,
+            "max_alpha_before": 39,
+            "max_alpha_after": 39,
+            "significant_rows": 203,
+            "mean_wrap_gap_before_px": 261.30541871921184,
+            "mean_wrap_gap_after_px": 20.02463054187192,
+            "max_opposite_edge_alpha_delta_before": 0,
+            "max_opposite_edge_alpha_delta_after": 1,
+            "edge_alpha_sum_before": 0,
+            "edge_alpha_sum_after": 4135,
+            "max_premultiplied_palette_rounding_error": 0.5674651501225512
+          },
+          "prior_v2": {
+            "path": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
+            "sha256": "ecb476b5de0c01ca441a6a78cb8411bbbf4d6d00aa032dfc2461b10e66627181",
+            "bytes": 147028,
+            "mean_alpha": 7.118475477430556,
+            "max_alpha": 45,
+            "seam_delta": 0,
+            "new_mean_alpha": 2.84978515625,
+            "original_mean_alpha": 2.3124609375
+          },
+          "native_python_full_audit_executed": false
         }
       },
-      "notes": "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T19:04:00Z: P0 alpha representation QA: 8/8 archived native PNG SHA-256 matches, 8 cases, 28 local native composites (24 effect + 4 baseline), 36/36 local check_file PASS, 28,745 B lossless IDAT savings. Correct premultiplication differs by <=1 channel level; incorrect second alpha multiplication differs >=3 in 1,176,771 pixel occurrences, >=8 in 882,951, max 60/255; 311,812 previously visible occurrences fall below threshold 3, zero differences in 1,402,420 opaque foreground fog test occurrences. Visual: dark day streaks, weak night fog/rain under double multiplication. No semantic DEPTH, approved scene, APK, animation or native remote transfer. New art/DONE 0; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. No repeat without changed input or renderer. docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
+      "notes": "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T19:04:00Z: P0 alpha representation QA: 8/8 archived native PNG SHA-256 matches, 8 cases, 28 local native composites (24 effect + 4 baseline), 36/36 local check_file PASS, 28,745 B lossless IDAT savings. Correct premultiplication differs by <=1 channel level; incorrect second alpha multiplication differs >=3 in 1,176,771 pixel occurrences, >=8 in 882,951, max 60/255; 311,812 previously visible occurrences fall below threshold 3, zero differences in 1,402,420 opaque foreground fog test occurrences. Visual: dark day streaks, weak night fog/rain under double multiplication. No semantic DEPTH, approved scene, APK, animation or native remote transfer. New art/DONE 0; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. No repeat without changed input or renderer. docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json\n2026-12-13: Two exact canonical fog sources repaired with bounded periodic crossfade, new low-density candidate vs prior V2, actual Hiellego fixture and dark comparison inspected. Keep REWORK; details docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
       "queue_order": 37,
-      "lease": {
-        "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
-        "source_commit": "2534018845faeff209b34a8678d3fcf9dbf7528d",
-        "started_at": "2026-12-13T06:55:17Z",
-        "heartbeat_at": "2026-12-13T06:55:17Z",
-        "expires_at": "2026-12-13T08:00:00Z",
-        "task_ids": [
-          "shared:FOG_FAR",
-          "shared:FOG_NEAR"
-        ]
-      },
+      "lease": null,
       "updated_at": "2026-12-13T06:55:17Z",
       "attempts": 9,
       "qa_history": [
@@ -11480,8 +11511,8 @@
           "production_approved": false
         }
       ],
-      "failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
-      "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
+      "failure_key": "FOG_SOURCE_PRESERVING_CANDIDATE_NEEDS_ARTISTIC_DEPTH_AND_NATIVE_AUDIT",
+      "resume_condition": "Preserve V3 as the conservative low-density source-preserving option, and prior V2 as a stronger-density alternate. Do not repeat periodic seam repair or generic opacity gain on the same inputs. Recover the actual artistic fog master / complete V2 artistic layers (DriveDeck-P0-artistic-fog-QA.zip; not found this run), or acquire a distinct natural-fog source and approved BASE+DEPTH. Compare fog density/height and actual background occlusion at dashboard scale; far is still weak in daylight, detached wisps still not physically grounded. Native audit_assets.py, optimize_png_idat.py, hashlib and actual renderer/lighting verification remain required before production.",
       "last_failed_condition_checked_at": "2026-11-25T03:01:00Z",
       "last_alpha_representation_fixture": "docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json",
       "recovered_native_reacceptance": {
@@ -11507,29 +11538,60 @@
       ],
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
         "original_resume_condition": "REWORK: source transport resolved for imported original fixture; weak daylight visibility and suspended appearance still require scene-relative placement and accepted BASE/DEPTH.",
-        "next_action": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE.",
+        "next_action": "Preserve V3 as the conservative low-density source-preserving option, and prior V2 as a stronger-density alternate. Do not repeat periodic seam repair or generic opacity gain on the same inputs. Recover the actual artistic fog master / complete V2 artistic layers (DriveDeck-P0-artistic-fog-QA.zip; not found this run), or acquire a distinct natural-fog source and approved BASE+DEPTH. Compare fog density/height and actual background occlusion at dashboard scale; far is still weak in daylight, detached wisps still not physically grounded. Native audit_assets.py, optimize_png_idat.py, hashlib and actual renderer/lighting verification remain required before production.",
         "source_candidates": [
           "assets/wallpapers/shared/fog_far.png",
           "assets/wallpapers/shared/fog_far.json",
           "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
-          "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png"
+          "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
+          "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_far_periodic.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "best_version": "shared-fog-far-20261213-source-preserving",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "best_version_scope": "low-density source-preserving periodic candidate, not overall artistic winner or production",
+        "alternate_version": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
+        "last_progress_report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+        "last_run_id": "wallpapers-20261213T0655Z-fog-periodic-native"
+      },
+      "last_source_preserving_fog_repair": {
+        "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
+        "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+        "candidate_id": "shared-fog-far-20261213-source-preserving",
+        "candidate": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_far_periodic.png",
+        "metrics": {
+          "task_id": "shared:FOG_FAR",
+          "edge_band_px": 256,
+          "changed_indices": 84249,
+          "guaranteed_unchanged_core_pixels": 552960,
+          "alpha_sum_before": 2131164,
+          "alpha_sum_after": 2626362,
+          "max_alpha_before": 39,
+          "max_alpha_after": 39,
+          "significant_rows": 203,
+          "mean_wrap_gap_before_px": 261.30541871921184,
+          "mean_wrap_gap_after_px": 20.02463054187192,
+          "max_opposite_edge_alpha_delta_before": 0,
+          "max_opposite_edge_alpha_delta_after": 1,
+          "edge_alpha_sum_before": 0,
+          "edge_alpha_sum_after": 4135,
+          "max_premultiplied_palette_rounding_error": 0.5674651501225512
+        },
+        "previous_candidate": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png"
       }
     },
     {
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
@@ -11691,23 +11753,65 @@
           "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
           "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
           "remote_verified": false
+        },
+        "last_source_preserving_candidate": {
+          "artifact": {
+            "path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_near_periodic.png",
+            "git_blob_sha": "bb55eda63ff41d37a21ddc70b5a699911eac3011",
+            "sha256": "bb69d79d24476f1717b894574f5be8dbb5c6284d182fc097b7d128ed5381038b",
+            "bytes": 79324,
+            "width": 1280,
+            "height": 720,
+            "mode": "indexed8+tRNS",
+            "alpha_min": 0,
+            "alpha_max": 37,
+            "nontransparent_pixels": 457537,
+            "transparent_pixels": 464063,
+            "candidate": true,
+            "production_ready": false,
+            "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
+            "prepublication_full_sha256_readback": true,
+            "media_type": "image/png"
+          },
+          "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "visual_decision": "Actual Hiellego fixture and dark comparison viewed. The central zero-opacity band is removed on rows with peak alpha >=8, wisps remain recognizable, no abrupt line visible. V3 is substantially lighter than prior V2 which looks like broad bright wave/ribbon bands; it retains original peak alpha but increases total density relative to original. Near fog placement, portals and semantic depth remain unresolved.",
+          "metrics": {
+            "task_id": "shared:FOG_NEAR",
+            "edge_band_px": 320,
+            "changed_indices": 191281,
+            "guaranteed_unchanged_core_pixels": 460800,
+            "alpha_sum_before": 3364873,
+            "alpha_sum_after": 4869513,
+            "max_alpha_before": 37,
+            "max_alpha_after": 37,
+            "significant_rows": 339,
+            "mean_wrap_gap_before_px": 495.7492625368732,
+            "mean_wrap_gap_after_px": 0,
+            "max_opposite_edge_alpha_delta_before": 0,
+            "max_opposite_edge_alpha_delta_after": 1,
+            "edge_alpha_sum_before": 0,
+            "edge_alpha_sum_after": 9252,
+            "max_premultiplied_palette_rounding_error": 0.4647058823529413
+          },
+          "prior_v2": {
+            "path": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
+            "sha256": "94710f44a97c3828424c85a2e4015bd0974d10006be1a4769599c69f592920e1",
+            "bytes": 259819,
+            "mean_alpha": 16.744373914930556,
+            "max_alpha": 91,
+            "seam_delta": 0,
+            "new_mean_alpha": 5.283759765625,
+            "original_mean_alpha": 3.651120876736111
+          },
+          "native_python_full_audit_executed": false
         }
       },
-      "notes": "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.,2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank.,2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
+      "notes": "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.,2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank.,2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json\n2026-12-13: Two exact canonical fog sources repaired with bounded periodic crossfade, new low-density candidate vs prior V2, actual Hiellego fixture and dark comparison inspected. Keep REWORK; details docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
       "attempts": 11,
       "updated_at": "2026-12-13T06:55:17Z",
       "queue_order": 38,
-      "lease": {
-        "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
-        "source_commit": "2534018845faeff209b34a8678d3fcf9dbf7528d",
-        "started_at": "2026-12-13T06:55:17Z",
-        "heartbeat_at": "2026-12-13T06:55:17Z",
-        "expires_at": "2026-12-13T08:00:00Z",
-        "task_ids": [
-          "shared:FOG_FAR",
-          "shared:FOG_NEAR"
-        ]
-      },
+      "lease": null,
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
@@ -11750,8 +11854,8 @@
           "production_approved": false
         }
       ],
-      "failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
-      "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
+      "failure_key": "FOG_SOURCE_PRESERVING_CANDIDATE_NEEDS_ARTISTIC_DEPTH_AND_NATIVE_AUDIT",
+      "resume_condition": "Preserve V3 as the conservative low-density source-preserving option, and prior V2 as a stronger-density alternate. Do not repeat periodic seam repair or generic opacity gain on unchanged inputs. Recover the actual artistic fog master / complete V2 artistic layers or obtain approved BASE+DEPTH with actual foreground/portal occlusion. Evaluate scene-relative density and ground placement; integrated alpha increased 44.7% relative to original, although peak alpha is unchanged. Need native audit_assets.py, optimize_png_idat.py, hashlib and renderer/lighting verification before production.",
       "last_failed_condition_checked_at": "2026-11-25T03:01:00Z",
       "recovered_native_reacceptance": {
         "run_id": "wallpapers-20261126T2356Z-recovered-native-reacceptance",
@@ -11776,22 +11880,53 @@
       ],
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
         "original_resume_condition": "REWORK: source transport resolved for imported original fixture; near fog overlaps portal; actual depth/placement and accepted BASE required.",
-        "next_action": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE.",
+        "next_action": "Preserve V3 as the conservative low-density source-preserving option, and prior V2 as a stronger-density alternate. Do not repeat periodic seam repair or generic opacity gain on unchanged inputs. Recover the actual artistic fog master / complete V2 artistic layers or obtain approved BASE+DEPTH with actual foreground/portal occlusion. Evaluate scene-relative density and ground placement; integrated alpha increased 44.7% relative to original, although peak alpha is unchanged. Need native audit_assets.py, optimize_png_idat.py, hashlib and renderer/lighting verification before production.",
         "source_candidates": [
           "assets/wallpapers/shared/fog_near.png",
           "assets/wallpapers/shared/fog_near.json",
           "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
-          "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png"
+          "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
+          "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_near_periodic.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "best_version": "shared-fog-near-20261213-source-preserving",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "best_version_scope": "low-density source-preserving periodic candidate, not overall artistic winner or production",
+        "alternate_version": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
+        "last_progress_report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+        "last_run_id": "wallpapers-20261213T0655Z-fog-periodic-native"
+      },
+      "last_source_preserving_fog_repair": {
+        "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
+        "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+        "candidate_id": "shared-fog-near-20261213-source-preserving",
+        "candidate": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_near_periodic.png",
+        "metrics": {
+          "task_id": "shared:FOG_NEAR",
+          "edge_band_px": 320,
+          "changed_indices": 191281,
+          "guaranteed_unchanged_core_pixels": 460800,
+          "alpha_sum_before": 3364873,
+          "alpha_sum_after": 4869513,
+          "max_alpha_before": 37,
+          "max_alpha_after": 37,
+          "significant_rows": 339,
+          "mean_wrap_gap_before_px": 495.7492625368732,
+          "mean_wrap_gap_after_px": 0,
+          "max_opposite_edge_alpha_delta_before": 0,
+          "max_opposite_edge_alpha_delta_after": 1,
+          "edge_alpha_sum_before": 0,
+          "edge_alpha_sum_after": 9252,
+          "max_premultiplied_palette_rounding_error": 0.4647058823529413
+        },
+        "previous_candidate": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png"
       }
     },
     {
@@ -52237,5 +52372,24 @@
     "new_generations": 0,
     "new_handoffs": 0,
     "new_full_qa": 0
+  },
+  "last_source_preserving_fog_repair": {
+    "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
+    "date": "2026-12-13",
+    "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+    "source_commit": "2534018845faeff209b34a8678d3fcf9dbf7528d",
+    "staged_commit": "0f64befffa0d395134ca8378814cb5c110b54009",
+    "candidate_ids": [
+      "shared-fog-far-20261213-source-preserving",
+      "shared-fog-near-20261213-source-preserving"
+    ],
+    "new_candidate_layers": 2,
+    "new_diagnostics": 2,
+    "new_done": 0,
+    "new_handoffs": 0,
+    "new_generations": 0,
+    "prepublication_full_binary_readback_pass": 4,
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false
   }
 }
