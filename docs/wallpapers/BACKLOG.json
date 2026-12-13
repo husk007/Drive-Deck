@@ -116,23 +116,13 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261213T1157Z-spodek-edge",
-    "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
-    "started_at": "2026-12-13T12:00:11.521Z",
-    "heartbeat_at": "2026-12-13T12:00:11.521Z",
-    "expires_at": "2026-12-13T12:55:11.521Z",
-    "task_ids": [
-      "katowice-spodek:BASE"
-    ]
-  },
-  "updated_on": "2026-12-13T09:02:20Z",
+  "active_run": null,
+  "updated_on": "2026-12-13",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "TODO": 489,
-    "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "REVIEW": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -17373,7 +17363,7 @@
       "id": "katowice-spodek:BASE",
       "scene_id": "katowice-spodek",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "katowice-spodek:REF"
       ],
@@ -17478,6 +17468,12 @@
           "quality_gate": "ACCEPT_FOR_REPAIR",
           "production_ready": false,
           "finding": "Previous description of central rooftop structure as invented is overly strong. The real arena has a raised central dome/skylight, visible from some viewpoints. The generated low-front view has a broad flat cylindrical silhouette instead of a curved small dome, so shape and visibility still need a camera-consistent repair. Do not remove the entire skylight as a generic identity correction. Lower supports, terraces and stairs remain unresolved."
+        },
+        "roof_edge_repair": {
+          "status": "ACCEPT_FOR_REPAIR",
+          "report": "docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json",
+          "candidate_id": "katowice-spodek-20261213-roof-edge-v2",
+          "production_acceptance": false
         }
       },
       "notes": [
@@ -17485,39 +17481,34 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
-        "2026-11-24T07:10:00Z: Kadr ma dodany cylinder na dachu, inny uklad podpor i ramp, oraz lampy na placu w innych pozycjach. Referencja pokazuje ciagly profil dachu i bardziej niski, szeroki taras. Wymagana korekta artystyczna kadru i wejscia. Native diagnostic compositions and exact reference viewed. Report docs/wallpapers/audit/2026-11-24/p0-remaining-urban-review.md."
+        "2026-11-24T07:10:00Z: Kadr ma dodany cylinder na dachu, inny uklad podpor i ramp, oraz lampy na placu w innych pozycjach. Referencja pokazuje ciagly profil dachu i bardziej niski, szeroki taras. Wymagana korekta artystyczna kadru i wejscia. Native diagnostic compositions and exact reference viewed. Report docs/wallpapers/audit/2026-11-24/p0-remaining-urban-review.md.",
+        "2026-12-13: V2 roof-edge RGB repair on exact local skylight V2, 3558 pixels, zero alpha/outside-domain changes; source-local chroma residual 26.57 -> 4.00. docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json"
       ],
       "queue_order": 120,
-      "updated_at": "2026-12-13T11:04:37Z",
-      "lease": {
-        "run_id": "wallpapers-20261213T1157Z-spodek-edge",
-        "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
-        "started_at": "2026-12-13T12:00:11.521Z",
-        "heartbeat_at": "2026-12-13T12:00:11.521Z",
-        "expires_at": "2026-12-13T12:55:11.521Z",
-        "task_ids": [
-          "katowice-spodek:BASE"
-        ]
-      },
+      "updated_at": "2026-12-13T12:04:10.342Z",
+      "lease": null,
       "failure_key": "SPODEK_ROOF_SUPPORTS_CAMERA",
       "resume_condition": "Retain exact field source and locally selected V2 rounded skylight. Do not retry dome scaling without new actual sightline evidence. Correct lower support/ramp geometry with a registered donor, restore skylight glazing and neutral edge only if new evidence supports them. Re-register camera and all roles before final QA; no camera freeze, BASE DONE or runtime.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "SPODEK_ROOF_SUPPORTS_CAMERA",
         "original_resume_condition": "Kadr ma dodany cylinder na dachu, inny uklad podpor i ramp, oraz lampy na placu w innych pozycjach. Referencja pokazuje ciagly profil dachu i bardziej niski, szeroki taras. Wymagana korekta artystyczna kadru i wejscia.",
-        "next_action": "Retain exact field source and locally selected V2 rounded skylight. Do not retry dome scaling without new actual sightline evidence. Correct lower support/ramp geometry with a registered donor, restore skylight glazing and neutral edge only if new evidence supports them. Re-register camera and all roles before final QA; no camera freeze, BASE DONE or runtime.",
+        "next_action": "Preserve the exact prior skylight V2 and selected roof-edge V2 as a source-specific reversible RGB repair. No further dome scaling or broad edge/chroma retries without new evidence. Next distinct method is a registered artistic donor for actual discrete skylight glazing, lower support/ramp geometry and terrace, preserving neutral rim and native alpha. Re-register roles and verify actual shared sky/DEPTH and full production audit/readback before freezing camera or marking DONE.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/base_manifest.json",
           "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/preview_day.jpg",
           "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/architecture.png",
-          "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/terrain_far.png"
+          "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/terrain_far.png",
+          "katowice-spodek-20261213-roof-edge-v2",
+          "scripts/wallpapers/replay_spodek_roof_edge_v2.py",
+          "docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json"
         ],
         "prior_handoffs": [],
-        "best_version": "katowice-spodek-20261213-skylight-v2",
+        "best_version": "katowice-spodek-20261213-roof-edge-v2",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_review": {
@@ -17538,128 +17529,35 @@
           "finding": "Previous description of central rooftop structure as invented is overly strong. The real arena has a raised central dome/skylight, visible from some viewpoints. The generated low-front view has a broad flat cylindrical silhouette instead of a curved small dome, so shape and visibility still need a camera-consistent repair. Do not remove the entire skylight as a generic identity correction. Lower supports, terraces and stairs remain unresolved."
         },
         "active_method": null,
-        "active_source": {
-          "archive": "DriveDeck_tapety_warstwowe_P0.zip",
-          "path": "scenes/katowice-spodek/architecture.png",
-          "sha256": "3418d591efc82afd3f1247bc3c2cae88f7f0e8dae63499d286de54c9c0724829",
-          "bytes": 1600158
-        },
+        "active_source": null,
         "previous_best_versions": [
           {
             "best_version": "katowice-spodek-20261203T0804Z-field-v1-review",
             "best_master_path": null,
             "reason": "Preserve original field source and earlier review before source-bound local skylight repair"
-          }
+          },
+          "katowice-spodek-20261213-skylight-v2"
         ],
-        "best_version_scope": "Provisional local architecture only; full original field layers remain durable; no camera freeze.",
+        "best_version_scope": "Provisional source-specific local architecture only; original field layers and prior V2 geometry retained.",
         "best_master_path": null,
-        "best_local_archive": {
-          "name": "QA-20261213-spodek-skylight.zip",
-          "bytes": 9817438,
-          "sha256": "3b79454edacfcd11eebd9717107771135651cc0b0aca13a30c1d416f565ace42",
-          "members": 12,
-          "verified_payloads": 11,
-          "importable": false,
-          "remote": false
-        },
-        "best_master_sha256": "cf6b9c06e712a2d741e7fc2e521eeca00ccb9f0534c69669e7a4e94898abe891",
+        "best_local_archive": "QA-20261213-spodek-roof-edge.zip",
+        "best_master_sha256": "6e06991d562edf72b75c5ff89125cb66602c48bf7e43ccb11846b559c3839554",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-13/spodek-skylight-repair.json",
-          "decision": "ACCEPT_FOR_REPAIR_BOUNDED_SKYLIGHT_GEOMETRY",
-          "candidate_id": "katowice-spodek-20261213-skylight-v2",
-          "changed_pixels": 13366,
-          "outside_domain_changes": 0,
-          "decoded_rgba_sha256": "bb6d22b86245a7d62deef50d8488477a19b0416aaf1aca0e6dcdfe7ce9c56c85",
-          "production_ready": false
-        },
-        "last_result": {
-          "schema_version": 1,
-          "run_id": "wallpapers-20261213T1104Z-spodek-skylight",
-          "date": "2026-12-13",
-          "report": "docs/wallpapers/audit/2026-12-13/spodek-skylight-repair.json",
-          "source_commit": "0bce2cbfdf71e9ee45fe84b82e323af17e9eb8ed",
-          "lease_commit": "2c59b055017bc6af9f4c715ca1e65490c372bedd",
-          "task_ids": [
-            "katowice-spodek:BASE"
-          ],
-          "scene_ids": [
-            "katowice-spodek"
-          ],
-          "decision": "ACCEPT_FOR_REPAIR_BOUNDED_SKYLIGHT_GEOMETRY",
+          "run_id": "wallpapers-20261213T1157Z-spodek-edge",
+          "report": "docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json",
+          "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
+          "lease_commit": "be5d80c333f8c61ece6cd3133ac611720c7bfe45",
+          "decision": "ACCEPT_FOR_REPAIR_BOUNDED_ROOF_EDGE_RGB",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "candidate_only": true,
-          "production_ready": false,
-          "source_archive": {
-            "name": "DriveDeck_tapety_warstwowe_P0.zip",
-            "bytes": 24472365,
-            "sha256": "f274c7b34f70de1e63d0c5a00587f609bbf537022243234c782f6e43efbc8cfa",
-            "zip_integrity": "PASS"
-          },
-          "source_layers": [
-            {
-              "path": "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/architecture.png",
-              "bytes": 1600158,
-              "sha256": "3418d591efc82afd3f1247bc3c2cae88f7f0e8dae63499d286de54c9c0724829"
-            },
-            {
-              "path": "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/terrain_near.png",
-              "bytes": 504531,
-              "sha256": "8716653d8cc437500cd67304cdeb49c81ac0918c91eca6445c6141c63df1486f"
-            },
-            {
-              "path": "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/terrain_far.png",
-              "bytes": 181709,
-              "sha256": "b3045a9b33cf5fe1784881559793d5f8c8b19eda9164d798d13ee02593b2e2f5"
-            },
-            {
-              "path": "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/base_manifest.json",
-              "bytes": 4279,
-              "sha256": "698cdfba8aeda37520d4345a963a9833b5df5ae7348a45caf5f1cf09864d68ce"
-            }
-          ],
-          "source_matches_recorded_sha256": 4,
-          "reference": {
-            "url": "https://dominikawilk.pl/images/architektura/mck_spodek.jpg",
-            "viewed": true,
-            "note": "Independent MCK approach photo shows smaller rounded central skylight; not exact camera; no photo pixels copied."
-          },
-          "method": "Bounded source-preserving warp of premultiplied RGBA above manually inspected original roof rim: V1 width-only compression, V2 narrower curved height profile. Preserve all pixels below/outside domain and original registered terrain layers. Six actual full-native compositions (three versions × two flat test skies). No invented texture or new generation.",
-          "variants": {
-            "v1": {
-              "bytes": 1575475,
-              "sha256": "bc528d8b65549397ee20b63f1bf124bba94fabc2d93fa6881f2d6237790b1837",
-              "changed_pixels": 13201,
-              "outside_domain_changes": 0,
-              "old_visible_dome_pixels": 12995,
-              "new_visible_dome_pixels": 5504,
-              "target_width": 174,
-              "decision": "Not selected: uneven top outline"
-            },
-            "v2": {
-              "bytes": 1574988,
-              "sha256": "0c0dfdbefcfd61691ff9464b150886aea10b531c35b29a39ac96bb4535466eb9",
-              "changed_pixels": 13366,
-              "outside_domain_changes": 0,
-              "old_visible_dome_pixels": 12995,
-              "new_visible_dome_pixels": 5319,
-              "target_width": 170,
-              "alpha_changed_pixels": 8402,
-              "changed_bounds_xyxy": [
-                665,
-                221,
-                1080,
-                273
-              ],
-              "decision": "Selected"
-            }
-          },
+          "candidate_id": "katowice-spodek-20261213-roof-edge-v2",
+          "previous_best_version": "katowice-spodek-20261213-skylight-v2",
           "selected_candidate": {
-            "id": "katowice-spodek-20261213-skylight-v2",
+            "id": "katowice-spodek-20261213-roof-edge-v2",
             "archive_member": "architecture-selected.png",
-            "bytes": 1491779,
-            "sha256": "cf6b9c06e712a2d741e7fc2e521eeca00ccb9f0534c69669e7a4e94898abe891",
-            "decoded_rgba_sha256": "bb6d22b86245a7d62deef50d8488477a19b0416aaf1aca0e6dcdfe7ce9c56c85",
+            "bytes": 1519609,
+            "sha256": "6e06991d562edf72b75c5ff89125cb66602c48bf7e43ccb11846b559c3839554",
+            "decoded_rgba_sha256": "f83c92727d5da4fbbf5a7a8f7f80e86483c3fd3f59589aa571af34ab0da7ee1b",
             "width": 1672,
             "height": 941,
             "mode": "RGBA",
@@ -17670,57 +17568,86 @@
             "partial_alpha_pixels": 2869,
             "remote_binary_verified": false
           },
-          "repeatability": "2/2 exact PNG bytes; separate source-bound replay decoded RGBA and unoptimized PNG match",
-          "optimization": {
-            "saved_bytes": 83209,
-            "scanlines_identical": true,
-            "non_idat_chunks_identical": true,
-            "decoded_rgba_identical": true
-          },
-          "archived_check_file_pass": true,
-          "full_current_production_audit": false,
-          "compositions": 6,
-          "visual_review": "V1 narrows the oversized flat cylinder, but the left/top outline is slightly flat and uneven. V2 forms a more rounded, narrower dome; the original rim, bowl, supports and plaza are preserved; edge has minor colored fringe inherited from source and actual skylight glazing segmentation is still inaccurate. V2 selected as partial local geometry correction, not an accepted camera or BASE.",
-          "source_bound_replay": {
-            "path": "scripts/wallpapers/replay_spodek_skylight_v2.py",
-            "bytes": 2869,
-            "sha256": "89ab4b9cf57e8bbeb332da4ca9b9028602a45dc3b343ffa8f70100d53e1a0d7c",
-            "git_blob": "3e97f389622e4bd1ad142e8bc98c8e2c00a32fae",
-            "python_packages": {
-              "opencv": "4.13.0",
-              "numpy": "2.3.5",
-              "scipy": "1.17.0",
-              "pillow": "12.3.0"
-            },
-            "decoded_rgba_verified": true,
-            "raw_png_matches_unoptimized_v2": true
-          },
           "local_archive": {
-            "name": "QA-20261213-spodek-skylight.zip",
-            "bytes": 9817438,
-            "sha256": "3b79454edacfcd11eebd9717107771135651cc0b0aca13a30c1d416f565ace42",
-            "members": 12,
-            "verified_payloads": 11,
+            "name": "QA-20261213-spodek-roof-edge.zip",
+            "bytes": 6453259,
+            "sha256": "700ba232eb50671f8b1b1023d6459c213959d391d7da0427028fb4da7de7d77f",
+            "verified_payloads": 9,
+            "crc": "PASS",
             "importable": false,
             "remote": false
           },
-          "local_report": {
-            "bytes": 5027,
-            "sha256": "89f51a17cc29f208fbf66dca94367e6ebf1eda36b635de04c31b4f2b58fc4692"
+          "source_bound_replay": {
+            "path": "scripts/wallpapers/replay_spodek_roof_edge_v2.py",
+            "bytes": 2175,
+            "sha256": "561f876c197257bba916786e0154307c08d75e17cf4a9ce3d3f17303e8279837",
+            "git_blob": "c71043e32d57156068847457420eaad8abc46e83",
+            "python_packages": {
+              "numpy": "2.3.5",
+              "pillow": "12.3.0"
+            },
+            "independent_replay_verified": true,
+            "decoded_rgba_verified": true,
+            "unoptimized_png_sha256": "20572b4add816e65fe04976ed8e7ea11d69ac2b519058a3f535bd2ba2a35cc0e"
           },
-          "limitations": [
-            "Historical field candidate geometry; reference is an alternate view, not exact camera. Lower terrace/ramp/supports still differ.",
-            "Diagnostic flat day/dark skies, no approved DEPTH; no production lighting claim.",
-            "Archived check_file and optimize core executed, not full current repo audit. Native DNS failed; selected PNG retained locally, remote replay source only."
-          ],
-          "next_action": "Retain exact field source and locally selected V2 rounded skylight. Do not retry dome scaling without new actual sightline evidence. Correct lower support/ramp geometry with a registered donor, restore skylight glazing and neutral edge only if new evidence supports them. Re-register camera and all roles before final QA; no camera freeze, BASE DONE or runtime.",
-          "new_candidate_layers": 1,
+          "new_done": 0,
           "new_generations": 0,
           "new_handoffs": 0,
-          "new_done": 0,
           "new_full_qa": 0,
-          "remote_binary_readback": false,
-          "active_handoffs": 0
+          "production_ready": false
+        },
+        "last_result": {
+          "run_id": "wallpapers-20261213T1157Z-spodek-edge",
+          "report": "docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json",
+          "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
+          "lease_commit": "be5d80c333f8c61ece6cd3133ac611720c7bfe45",
+          "decision": "ACCEPT_FOR_REPAIR_BOUNDED_ROOF_EDGE_RGB",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "candidate_id": "katowice-spodek-20261213-roof-edge-v2",
+          "previous_best_version": "katowice-spodek-20261213-skylight-v2",
+          "selected_candidate": {
+            "id": "katowice-spodek-20261213-roof-edge-v2",
+            "archive_member": "architecture-selected.png",
+            "bytes": 1519609,
+            "sha256": "6e06991d562edf72b75c5ff89125cb66602c48bf7e43ccb11846b559c3839554",
+            "decoded_rgba_sha256": "f83c92727d5da4fbbf5a7a8f7f80e86483c3fd3f59589aa571af34ab0da7ee1b",
+            "width": 1672,
+            "height": 941,
+            "mode": "RGBA",
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 876016,
+            "opaque_pixels": 694467,
+            "partial_alpha_pixels": 2869,
+            "remote_binary_verified": false
+          },
+          "local_archive": {
+            "name": "QA-20261213-spodek-roof-edge.zip",
+            "bytes": 6453259,
+            "sha256": "700ba232eb50671f8b1b1023d6459c213959d391d7da0427028fb4da7de7d77f",
+            "verified_payloads": 9,
+            "crc": "PASS",
+            "importable": false,
+            "remote": false
+          },
+          "source_bound_replay": {
+            "path": "scripts/wallpapers/replay_spodek_roof_edge_v2.py",
+            "bytes": 2175,
+            "sha256": "561f876c197257bba916786e0154307c08d75e17cf4a9ce3d3f17303e8279837",
+            "git_blob": "c71043e32d57156068847457420eaad8abc46e83",
+            "python_packages": {
+              "numpy": "2.3.5",
+              "pillow": "12.3.0"
+            },
+            "independent_replay_verified": true,
+            "decoded_rgba_verified": true,
+            "unoptimized_png_sha256": "20572b4add816e65fe04976ed8e7ea11d69ac2b519058a3f535bd2ba2a35cc0e"
+          },
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "new_full_qa": 0,
+          "production_ready": false
         }
       },
       "qa_history": [
@@ -53072,7 +52999,7 @@
     "next_action": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime.",
     "remote_binary_readback": false
   },
-  "updated_at": "2026-12-13T11:04:37Z",
+  "updated_at": "2026-12-13T12:04:10.342Z",
   "last_spodek_skylight_repair": {
     "schema_version": 1,
     "run_id": "wallpapers-20261213T1104Z-spodek-skylight",
@@ -53221,5 +53148,58 @@
     "new_full_qa": 0,
     "remote_binary_readback": false,
     "active_handoffs": 0
+  },
+  "last_spodek_roof_edge_repair": {
+    "run_id": "wallpapers-20261213T1157Z-spodek-edge",
+    "report": "docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json",
+    "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
+    "lease_commit": "be5d80c333f8c61ece6cd3133ac611720c7bfe45",
+    "decision": "ACCEPT_FOR_REPAIR_BOUNDED_ROOF_EDGE_RGB",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "candidate_id": "katowice-spodek-20261213-roof-edge-v2",
+    "previous_best_version": "katowice-spodek-20261213-skylight-v2",
+    "selected_candidate": {
+      "id": "katowice-spodek-20261213-roof-edge-v2",
+      "archive_member": "architecture-selected.png",
+      "bytes": 1519609,
+      "sha256": "6e06991d562edf72b75c5ff89125cb66602c48bf7e43ccb11846b559c3839554",
+      "decoded_rgba_sha256": "f83c92727d5da4fbbf5a7a8f7f80e86483c3fd3f59589aa571af34ab0da7ee1b",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 876016,
+      "opaque_pixels": 694467,
+      "partial_alpha_pixels": 2869,
+      "remote_binary_verified": false
+    },
+    "local_archive": {
+      "name": "QA-20261213-spodek-roof-edge.zip",
+      "bytes": 6453259,
+      "sha256": "700ba232eb50671f8b1b1023d6459c213959d391d7da0427028fb4da7de7d77f",
+      "verified_payloads": 9,
+      "crc": "PASS",
+      "importable": false,
+      "remote": false
+    },
+    "source_bound_replay": {
+      "path": "scripts/wallpapers/replay_spodek_roof_edge_v2.py",
+      "bytes": 2175,
+      "sha256": "561f876c197257bba916786e0154307c08d75e17cf4a9ce3d3f17303e8279837",
+      "git_blob": "c71043e32d57156068847457420eaad8abc46e83",
+      "python_packages": {
+        "numpy": "2.3.5",
+        "pillow": "12.3.0"
+      },
+      "independent_replay_verified": true,
+      "decoded_rgba_verified": true,
+      "unoptimized_png_sha256": "20572b4add816e65fe04976ed8e7ea11d69ac2b519058a3f535bd2ba2a35cc0e"
+    },
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_full_qa": 0,
+    "production_ready": false
   }
 }

@@ -19,7 +19,7 @@
     "note": "Read-only review of independently prepared app PR. Four WebP payloads SHA-256/size/RIFF/canvas match index, actual ALPH payloads visually decoded as lossless green-channel planes. No fresh native day/night composite, no source modification or status change. Keep existing repair plans."
   },
   "schema_version": 1,
-  "updated_on": "2026-12-13T06:55:17Z",
+  "updated_on": "2026-12-13",
   "note": "Kandydaci do kontroli; żaden zapis tutaj nie jest sam w sobie statusem DONE. Pełny backlog jest źródłem statusu zadań.",
   "approved_reference_assets": [
     {
@@ -9244,6 +9244,48 @@
       "visual_decision": "V1 narrows the oversized flat cylinder, but the left/top outline is slightly flat and uneven. V2 forms a more rounded, narrower dome; the original rim, bowl, supports and plaza are preserved; edge has minor colored fringe inherited from source and actual skylight glazing segmentation is still inaccurate. V2 selected as partial local geometry correction, not an accepted camera or BASE.",
       "next_action": "Retain exact field source and locally selected V2 rounded skylight. Do not retry dome scaling without new actual sightline evidence. Correct lower support/ramp geometry with a registered donor, restore skylight glazing and neutral edge only if new evidence supports them. Re-register camera and all roles before final QA; no camera freeze, BASE DONE or runtime.",
       "best_version_scope": "Provisional local architecture only; full original field layers remain durable; no camera freeze."
+    },
+    {
+      "id": "katowice-spodek-20261213-roof-edge-v2",
+      "task_id": "katowice-spodek:BASE",
+      "scene_id": "katowice-spodek",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "candidate_only": true,
+      "production_ready": false,
+      "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
+      "source_candidate": "katowice-spodek-20261213-skylight-v2",
+      "source_sha256": "cf6b9c06e712a2d741e7fc2e521eeca00ccb9f0534c69669e7a4e94898abe891",
+      "repo_path": null,
+      "source_bound_replay": {
+        "path": "scripts/wallpapers/replay_spodek_roof_edge_v2.py",
+        "bytes": 2175,
+        "sha256": "561f876c197257bba916786e0154307c08d75e17cf4a9ce3d3f17303e8279837",
+        "git_blob": "c71043e32d57156068847457420eaad8abc46e83",
+        "python_packages": {
+          "numpy": "2.3.5",
+          "pillow": "12.3.0"
+        },
+        "independent_replay_verified": true,
+        "decoded_rgba_verified": true,
+        "unoptimized_png_sha256": "20572b4add816e65fe04976ed8e7ea11d69ac2b519058a3f535bd2ba2a35cc0e"
+      },
+      "local_archive": "QA-20261213-spodek-roof-edge.zip",
+      "archive_member": "architecture-selected.png",
+      "sha256": "6e06991d562edf72b75c5ff89125cb66602c48bf7e43ccb11846b559c3839554",
+      "bytes": 1519609,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "decoded_rgba_sha256": "f83c92727d5da4fbbf5a7a8f7f80e86483c3fd3f59589aa571af34ab0da7ee1b",
+      "remote_binary_verified": false,
+      "created_on": "2026-12-13",
+      "report": "docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json",
+      "visual_decision": "On the inspected archived full-frame day/dark compositions and three magnified roof crops, V2 removes the more conspicuous cyan and green outline along the roof and skylight while retaining neutral metallic highlight. V1 leaves more cyan. Native alpha, shape, glazing geometry, ramps and plaza are unchanged. The actual photo from MCK shows grey metal and discrete darker skylight windows, not the current continuous panels; those and lower supports remain for a registered art repair. No photographic pixels copied.",
+      "next_action": "Preserve the exact prior skylight V2 and selected roof-edge V2 as a source-specific reversible RGB repair. No further dome scaling or broad edge/chroma retries without new evidence. Next distinct method is a registered artistic donor for actual discrete skylight glazing, lower support/ramp geometry and terrace, preserving neutral rim and native alpha. Re-register roles and verify actual shared sky/DEPTH and full production audit/readback before freezing camera or marking DONE.",
+      "best_version_scope": "Provisional source-specific local architecture only; original field layers and prior V2 geometry retained."
     }
   ],
   "last_reference_batch": {
@@ -29266,5 +29308,58 @@
     "new_full_qa": 0,
     "remote_binary_readback": false,
     "active_handoffs": 0
+  },
+  "last_spodek_roof_edge_repair": {
+    "run_id": "wallpapers-20261213T1157Z-spodek-edge",
+    "report": "docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json",
+    "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
+    "lease_commit": "be5d80c333f8c61ece6cd3133ac611720c7bfe45",
+    "decision": "ACCEPT_FOR_REPAIR_BOUNDED_ROOF_EDGE_RGB",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "candidate_id": "katowice-spodek-20261213-roof-edge-v2",
+    "previous_best_version": "katowice-spodek-20261213-skylight-v2",
+    "selected_candidate": {
+      "id": "katowice-spodek-20261213-roof-edge-v2",
+      "archive_member": "architecture-selected.png",
+      "bytes": 1519609,
+      "sha256": "6e06991d562edf72b75c5ff89125cb66602c48bf7e43ccb11846b559c3839554",
+      "decoded_rgba_sha256": "f83c92727d5da4fbbf5a7a8f7f80e86483c3fd3f59589aa571af34ab0da7ee1b",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 876016,
+      "opaque_pixels": 694467,
+      "partial_alpha_pixels": 2869,
+      "remote_binary_verified": false
+    },
+    "local_archive": {
+      "name": "QA-20261213-spodek-roof-edge.zip",
+      "bytes": 6453259,
+      "sha256": "700ba232eb50671f8b1b1023d6459c213959d391d7da0427028fb4da7de7d77f",
+      "verified_payloads": 9,
+      "crc": "PASS",
+      "importable": false,
+      "remote": false
+    },
+    "source_bound_replay": {
+      "path": "scripts/wallpapers/replay_spodek_roof_edge_v2.py",
+      "bytes": 2175,
+      "sha256": "561f876c197257bba916786e0154307c08d75e17cf4a9ce3d3f17303e8279837",
+      "git_blob": "c71043e32d57156068847457420eaad8abc46e83",
+      "python_packages": {
+        "numpy": "2.3.5",
+        "pillow": "12.3.0"
+      },
+      "independent_replay_verified": true,
+      "decoded_rgba_verified": true,
+      "unoptimized_png_sha256": "20572b4add816e65fe04976ed8e7ea11d69ac2b519058a3f535bd2ba2a35cc0e"
+    },
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_full_qa": 0,
+    "production_ready": false
   }
 }

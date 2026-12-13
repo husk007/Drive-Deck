@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "run_id": "wallpapers-20261213T1157Z-spodek-edge",
+  "source_commit": "fb3296db9fd2eb0b7183b2180136cecc5e46dda2",
+  "lease_commit": "be5d80c333f8c61ece6cd3133ac611720c7bfe45",
+  "task_ids": [
+    "katowice-spodek:BASE"
+  ],
+  "scene_ids": [
+    "katowice-spodek"
+  ],
+  "decision": "ACCEPT_FOR_REPAIR_BOUNDED_ROOF_EDGE_RGB",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "candidate_only": true,
+  "production_ready": false,
+  "source": {
+    "candidate_id": "katowice-spodek-20261213-skylight-v2",
+    "archive": "QA-20261213-spodek-skylight.zip",
+    "archive_sha256": "3b79454edacfcd11eebd9717107771135651cc0b0aca13a30c1d416f565ace42",
+    "all_manifest_payloads_verified": 11,
+    "archive_member": "architecture-selected.png",
+    "sha256": "cf6b9c06e712a2d741e7fc2e521eeca00ccb9f0534c69669e7a4e94898abe891",
+    "bytes": 1491779
+  },
+  "reference": {
+    "url": "https://dominikawilk.pl/images/architektura/mck_spodek.jpg",
+    "viewed": true,
+    "alternate_view": true
+  },
+  "method": "Sky-facing top contour only, first 2 or 4 visible pixels per column, x 12..1576, y<470. Source-local opaque neutral metal donors from rows 6..10 below top edge in neighboring columns; robust chromaticity median, 85% blend of residual, retain source luminance. No alpha or geometry modification. Previous full-scene composites verified exact in every patch pixel against original RGBA and known flat sky; only matched patch composited again.",
+  "variants": {
+    "v1": {
+      "changed_pixels": 1508,
+      "mean_chroma_residual_before": 39.875312931,
+      "mean_chroma_residual_after": 5.994405902,
+      "max_luma_delta": 0.537,
+      "alpha_changes": 0,
+      "outside_domain_changes": 0,
+      "sha256": "0bc1f2e6c036c2c3266d2605d77f3a92a8be72eb00f7d61ef12e0afe8f5f5412",
+      "day_visible_delta_ge_5": 1502,
+      "dark_visible_delta_ge_5": 1503,
+      "selected": false
+    },
+    "v2": {
+      "changed_pixels": 3558,
+      "mean_chroma_residual_before": 26.569549438,
+      "mean_chroma_residual_after": 3.996197723,
+      "max_luma_delta": 0.5536,
+      "alpha_changes": 0,
+      "outside_domain_changes": 0,
+      "bbox_xyxy": [
+        12,
+        221,
+        1577,
+        431
+      ],
+      "sha256": "20572b4add816e65fe04976ed8e7ea11d69ac2b519058a3f535bd2ba2a35cc0e",
+      "day_visible_delta_ge_5": 3517,
+      "dark_visible_delta_ge_5": 3520,
+      "selected": true
+    }
+  },
+  "selected_candidate": {
+    "id": "katowice-spodek-20261213-roof-edge-v2",
+    "archive_member": "architecture-selected.png",
+    "bytes": 1519609,
+    "sha256": "6e06991d562edf72b75c5ff89125cb66602c48bf7e43ccb11846b559c3839554",
+    "decoded_rgba_sha256": "f83c92727d5da4fbbf5a7a8f7f80e86483c3fd3f59589aa571af34ab0da7ee1b",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 876016,
+    "opaque_pixels": 694467,
+    "partial_alpha_pixels": 2869,
+    "remote_binary_verified": false
+  },
+  "visual_review": "On the inspected archived full-frame day/dark compositions and three magnified roof crops, V2 removes the more conspicuous cyan and green outline along the roof and skylight while retaining neutral metallic highlight. V1 leaves more cyan. Native alpha, shape, glazing geometry, ramps and plaza are unchanged. The actual photo from MCK shows grey metal and discrete darker skylight windows, not the current continuous panels; those and lower supports remain for a registered art repair. No photographic pixels copied.",
+  "qa": {
+    "repeatability": "10/10 exact files before report annotation, independent replay exact PNG",
+    "archived_check_file": "7/7 PASS",
+    "optimization": {
+      "saved_bytes": 68296,
+      "scanlines_identical": true,
+      "non_idat_chunks_identical": true,
+      "decoded_rgba_identical": true
+    },
+    "composite_source_exact_in_patch": true,
+    "composites": 4,
+    "full_current_production_audit": false
+  },
+  "source_bound_replay": {
+    "path": "scripts/wallpapers/replay_spodek_roof_edge_v2.py",
+    "bytes": 2175,
+    "sha256": "561f876c197257bba916786e0154307c08d75e17cf4a9ce3d3f17303e8279837",
+    "git_blob": "c71043e32d57156068847457420eaad8abc46e83",
+    "python_packages": {
+      "numpy": "2.3.5",
+      "pillow": "12.3.0"
+    },
+    "independent_replay_verified": true,
+    "decoded_rgba_verified": true,
+    "unoptimized_png_sha256": "20572b4add816e65fe04976ed8e7ea11d69ac2b519058a3f535bd2ba2a35cc0e"
+  },
+  "local_archive": {
+    "name": "QA-20261213-spodek-roof-edge.zip",
+    "bytes": 6453259,
+    "sha256": "700ba232eb50671f8b1b1023d6459c213959d391d7da0427028fb4da7de7d77f",
+    "verified_payloads": 9,
+    "crc": "PASS",
+    "importable": false,
+    "remote": false
+  },
+  "local_report_sha256": "22e266eeb6703727e7d6bbf7cfb07ee08fa00b47561c4a40c3456939d976a861",
+  "independent_input_review": {
+    "hiellego": {
+      "decision": "KEEP_HOLD_FOR_CURRENT_TARGET",
+      "source": "Przemysłowy korytarz z cegły i szkła.png",
+      "library_file_id": "file_0000000033d882108fe601a922521cef",
+      "bytes": 2650192,
+      "sha256": "b4cccb66e9bb0dd5cebf164bada468f4e6bc20d419e551f5fac38010db529e49",
+      "native_size": [
+        1672,
+        941
+      ],
+      "visual": "Newly materialized source has curved brick arch and different camera; missing pavement and rail/endpoint. Inspected alongside older library image and actual MWFC reverse view. Cannot serve as registered ground/rail donor, do not replace endpoint-v2; no repeat of prior HOLD method.",
+      "reference": "https://mwfc.pl/wp-content/uploads/812.jpg"
+    },
+    "pkin": {
+      "decision": "ALREADY_KNOWN_SOURCE_NO_REPAIR",
+      "sha256": "acaa8766e18a51e95fa868d00407a18e9f39e14e6e8aa447460c9d1746cfbe50",
+      "note": "Known frontal donor, not new park/fountain input. No repeat."
+    },
+    "skierniewice": {
+      "decision": "BLOCKED_INPUT",
+      "note": "Authorized raw-byte materialization not available for replacement ZIP; no retry."
+    }
+  },
+  "limitations": [
+    "Source-specific RGB correction only, no final camera or BASE/DEPTH. Historical flat diagnostic sky, not current shared sky or production lighting.",
+    "Native DNS unresolved; local binary archived, only report and exact replay source published. Archived check_file and optimizer core used, not full production audit.",
+    "No new open PR or active handoff at entry; no historical receipt re-audit or new generation. All 49 BASE already REWORK."
+  ],
+  "next_action": "Preserve the exact prior skylight V2 and selected roof-edge V2 as a source-specific reversible RGB repair. No further dome scaling or broad edge/chroma retries without new evidence. Next distinct method is a registered artistic donor for actual discrete skylight glazing, lower support/ramp geometry and terrace, preserving neutral rim and native alpha. Re-register roles and verify actual shared sky/DEPTH and full production audit/readback before freezing camera or marking DONE.",
+  "new_candidate_layers": 1,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "remote_binary_readback": false,
+  "active_handoffs": 0
+}
