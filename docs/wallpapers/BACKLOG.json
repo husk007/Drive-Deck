@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,7 +116,16 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261213T1104Z-spodek-skylight",
+    "source_commit": "0bce2cbfdf71e9ee45fe84b82e323af17e9eb8ed",
+    "started_at": "2026-12-13T11:04:37Z",
+    "heartbeat_at": "2026-12-13T11:04:37Z",
+    "expires_at": "2026-12-13T12:00:00Z",
+    "task_ids": [
+      "katowice-spodek:BASE"
+    ]
+  },
   "updated_on": "2026-12-13T09:02:20Z",
   "status_counts": {
     "DONE": 62,
@@ -17363,7 +17372,7 @@
       "id": "katowice-spodek:BASE",
       "scene_id": "katowice-spodek",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "katowice-spodek:REF"
       ],
@@ -17479,12 +17488,21 @@
       ],
       "queue_order": 120,
       "updated_at": "2026-11-24T07:10:00Z",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261213T1104Z-spodek-skylight",
+        "source_commit": "0bce2cbfdf71e9ee45fe84b82e323af17e9eb8ed",
+        "started_at": "2026-12-13T11:04:37Z",
+        "heartbeat_at": "2026-12-13T11:04:37Z",
+        "expires_at": "2026-12-13T12:00:00Z",
+        "task_ids": [
+          "katowice-spodek:BASE"
+        ]
+      },
       "failure_key": "SPODEK_ROOF_SUPPORTS_CAMERA",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "SPODEK_ROOF_SUPPORTS_CAMERA",
@@ -17517,6 +17535,13 @@
           "report": "docs/wallpapers/audit/2026-12-03/lodz-katowice-alternate-reference-gate.json",
           "supersedes": "katowice-spodek-20261203T0804Z-field-v1-review",
           "finding": "Previous description of central rooftop structure as invented is overly strong. The real arena has a raised central dome/skylight, visible from some viewpoints. The generated low-front view has a broad flat cylindrical silhouette instead of a curved small dome, so shape and visibility still need a camera-consistent repair. Do not remove the entire skylight as a generic identity correction. Lower supports, terraces and stairs remain unresolved."
+        },
+        "active_method": "Recovered exact field P0 native layers; independently viewed real small central dome in MCK photograph. Source-preserving bounded silhouette warp of existing skylight, preserve rim and all other scene pixels; two variants maximum, compare actual day/night compositions. No camera freeze.",
+        "active_source": {
+          "archive": "DriveDeck_tapety_warstwowe_P0.zip",
+          "path": "scenes/katowice-spodek/architecture.png",
+          "sha256": "3418d591efc82afd3f1247bc3c2cae88f7f0e8dae63499d286de54c9c0724829",
+          "bytes": 1600158
         }
       }
     },
@@ -52858,5 +52883,6 @@
     ],
     "next_action": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime.",
     "remote_binary_readback": false
-  }
+  },
+  "updated_at": "2026-12-13T11:04:37Z"
 }
