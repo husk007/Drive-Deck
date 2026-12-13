@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261213T0902Z-fog-ground-contact",
+  "date": "2026-12-13",
+  "source_commit": "42d8fecc4cab041b3f15d3a58e15d32b1fa822ae",
+  "lease_commit": "987beed761e0b13003dc0ab30510f2d277498d40",
+  "task_ids": [
+    "shared:FOG_FAR",
+    "shared:FOG_NEAR"
+  ],
+  "scene_ids": [
+    "zyrardow-kosciol",
+    "warszawa-pkin"
+  ],
+  "kind": "archived_artistic_fog_registered_ground_contact_fixture",
+  "decision": "ACCEPT_FOR_REPAIR_PLACEMENT_PILOT_ONLY",
+  "candidate_only": true,
+  "production_ready": false,
+  "source_archive": {
+    "name": "DriveDeck-P0-artistic-fog-QA.zip",
+    "bytes": 55778126,
+    "sha256": "f7d751b1160c1c0d140b016bdd619bb0f4d05030ad4004a0773957548e3274b9",
+    "master_sha256": "7a6d8b6daf07613e7c6c500e7daa5de4f093e24418932ca3a027cb7aa6b9d8cb",
+    "crc_pass": true
+  },
+  "source_fog": {
+    "far": {
+      "sha256": "f0ab83bcd799675d1220792eb0758dbaf86cc1f5a8b8b4421b70aa316805fbbe",
+      "bytes": 94144
+    },
+    "near": {
+      "sha256": "cb0f000ea4e7d3716a2bf3669f40145db52ffb64edd51bdca66d2ddf5b5e138d",
+      "bytes": 236205
+    }
+  },
+  "source_roles": {
+    "zyrardow-kosciol/terrain_far.png": "66054a24842b1209a836454be38647919b1038f0528d0d13dfa465aee31628a0",
+    "zyrardow-kosciol/architecture.png": "83f48c2d04b0cf4b14f91b0cc39bcce2da9d2c96edf2b6ea87c1eaef00ccab99",
+    "zyrardow-kosciol/terrain_near.png": "36ec6e0de67feb46e6f80049d95c7098212a70267fb5fbb614de8739b9685f82",
+    "warszawa-pkin/terrain_far.png": "ac11b107329b5aec4244c516cb27776f30da215783f444c76c054c6ad27f6f2a",
+    "warszawa-pkin/architecture.png": "5bf0cabf396fad498313f673b64dcb1e15e07ea1a92286dfcff902b1132d6081",
+    "warszawa-pkin/terrain_near.png": "56b6b55377d5af3e1dc7a6422fa87005dbbae6406d9216b16851c0b1f35a6026"
+  },
+  "canvas": [
+    1672,
+    941
+  ],
+  "method": "Verify archived master, V2 artistic fog and six historic registered source roles against archived hashes. Derive first row with >50% terrain_far alpha support as ground anchor. Resample ONLY vertical alpha range of actual artistic source using bilinear filtering to scene-relative bands, preserve horizontal periodic structure; smoothstep fade on near fog at lower facade. Far composited before architecture and terrain_near; near after. Two versions, V2 chosen for wider near band after V1 looked too thin. Actual 8 before/after composites per version; no newly generated image and no source texture replacement.",
+  "variants": {
+    "v1": {
+      "near_bands": [
+        [
+          845,
+          941
+        ],
+        [
+          680,
+          941
+        ]
+      ],
+      "visual": "Grounded but very narrow/faint, especially church; do not promote."
+    },
+    "v2": {
+      "near_bands": [
+        [
+          785,
+          941
+        ],
+        [
+          641,
+          941
+        ]
+      ],
+      "visual": "Lighter near-ground wisps rather than floating sky fog; church portal no longer veiled above lower facade. Warsaw near fog still readable near road/grass. Far fog is nearly invisible behind architecture, so not an artistic success for far layer; do not replace previous shared candidates."
+    }
+  },
+  "scenes": {
+    "zyrardow-kosciol": {
+      "ground_contact_y": 875,
+      "near_ground_y": 915,
+      "far_band": [
+        830,
+        910
+      ],
+      "near_band": [
+        785,
+        941
+      ],
+      "far_detached_alpha_sum_before": 4122590,
+      "far_detached_alpha_sum_after": 0,
+      "near_upper_facade_alpha_sum_before": 8720281,
+      "near_upper_facade_alpha_sum_after": 0,
+      "near_ground_alpha_sum_before": 171506,
+      "near_ground_alpha_sum_after": 774791,
+      "far_edge_max_delta": 0,
+      "near_edge_max_delta": 0,
+      "opaque_foreground_leaks_after": 0
+    },
+    "warszawa-pkin": {
+      "ground_contact_y": 734,
+      "near_ground_y": 768,
+      "far_band": [
+        626,
+        806
+      ],
+      "near_band": [
+        641,
+        941
+      ],
+      "far_detached_alpha_sum_before": 2023228,
+      "far_detached_alpha_sum_after": 0,
+      "near_upper_facade_alpha_sum_before": 257931,
+      "near_upper_facade_alpha_sum_after": 0,
+      "near_ground_alpha_sum_before": 12762445,
+      "near_ground_alpha_sum_after": 13469480,
+      "far_edge_max_delta": 0,
+      "near_edge_max_delta": 0,
+      "opaque_foreground_leaks_after": 0
+    }
+  },
+  "files": [
+    {
+      "archive_member": "v2/zyrardow-kosciol-far-placement.png",
+      "sha256": "61f2295027db8825b83bfbbcc2f95437bb3f14b84174b17ecc980645c036ef99",
+      "bytes": 28036,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/zyrardow-kosciol-near-placement.png",
+      "sha256": "448fd54771dd1b3a72fa560c5d235e8935995e7e43f7444a86863549c9eb8509",
+      "bytes": 84072,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/zyrardow-kosciol-day-before.png",
+      "sha256": "c268104c9bc46fe7b7a31fd2cf46921696c4fce4635c4283757bebec974cba06",
+      "bytes": 1586492,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/zyrardow-kosciol-day-after.png",
+      "sha256": "581da6c3e3221521ff8b198f17cb92ab6215a98c96465447b713e5aafa54b807",
+      "bytes": 1567332,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/zyrardow-kosciol-night-before.png",
+      "sha256": "b33e48e7109797a4ead426e58f0fa1d739cabd7377744daea039e3a8ec17f7d2",
+      "bytes": 1625875,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/zyrardow-kosciol-night-after.png",
+      "sha256": "f94b8387a46a691f9965e0f635286da74be3f81652d838e1f68915b55f39f1c3",
+      "bytes": 1564424,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/warszawa-pkin-far-placement.png",
+      "sha256": "c9121c2ae33b959a2c1451a0e2fe240a23225259ad904d8024e747faa0f90c89",
+      "bytes": 48954,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/warszawa-pkin-near-placement.png",
+      "sha256": "50f572842b60c771b88ed2be60a84d7013a0cc94854a10c03feaf04ca58db82e",
+      "bytes": 171383,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/warszawa-pkin-day-before.png",
+      "sha256": "9b6693c45925b400d823cbc2c5fdb0e4c2f676b7d426806f3302685c0d67e0df",
+      "bytes": 1505164,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/warszawa-pkin-day-after.png",
+      "sha256": "f99c59ca1748cee7885e546aba2b96b12918fc2c093f6368b6e5d97e11acdda7",
+      "bytes": 1487042,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/warszawa-pkin-night-before.png",
+      "sha256": "fef1a6a93068d600144ab5cee7941d4fb0c8324be39904a5ceffde07f96dd29a",
+      "bytes": 1533613,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/warszawa-pkin-night-after.png",
+      "sha256": "7685bde9120bf45f19ced9cda1469d4e7ba1cc372438cd758f701624acc94cfb",
+      "bytes": 1489602,
+      "remote_binary_verified": false
+    },
+    {
+      "archive_member": "v2/comparison.jpg",
+      "sha256": "eb980ffa7ce36f2cb5d1e488d5a0746a33741d879e1849188d21bfaca9c35cc1",
+      "bytes": 287017,
+      "remote_binary_verified": false
+    }
+  ],
+  "qa": {
+    "source_archive_crc": "PASS",
+    "source_hash_matches": 9,
+    "selected_png_candidate_checks": "12/12 PASS archived helper excerpt",
+    "optimizer": "archived exact scanlines/decoded RGBA/non-IDAT verification; 54649 B saved in selected outputs",
+    "independent_replay": "14/14 byte-identical including pre-annotation report",
+    "archive_readback": "20/20 byte-identical, CRC PASS",
+    "visual_review": "Both full comparison sheets inspected; geometry unmodified. Near light haze improved placement, far too faint/hidden for general acceptance.",
+    "full_production_audit": false,
+    "remote_binary_readback": false,
+    "approved_base_depth": false,
+    "actual_runtime": false,
+    "sky": "historical diagnostic flat day/night sky colors, no actual lighting or final shared sky; not production day/night"
+  },
+  "local_archive": {
+    "name": "QA-20261213-fog-ground-contact.zip",
+    "bytes": 13191585,
+    "sha256": "0d1d7af9e911e5014038cc1c2ee68274e5abd1f6fc7e556ddab889f229515b4f",
+    "members": 20,
+    "importable": false,
+    "replay_script_v1_sha256": "6b02467cbab2704081bb1e7095f86750d6d67b1cb9e28b90955db85881049228",
+    "replay_script_v2_sha256": "c568b99f1965979eb667480e36912f01234877aeef8e8028fc351703b757d7ae"
+  },
+  "limitations": [
+    "Native DNS still unavailable; no direct native binary publication. Report only on GitHub, full diagnostic archive in current conversation; not a Termux master handoff.",
+    "Historical architecture and terrain roles not approved BASE/DEPTH; alpha coverage is not semantic depth. No fresh photographic reference review because this pilot changes only placement of weather texture.",
+    "V2 near visually faint in both scenes, far nearly occluded; retain existing shared V3 and stronger V2 alternatives. No full production audit or actual renderer test. No repeated generic alpha gain or seam repair."
+  ],
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "shared_source_unchanged": true
+}
