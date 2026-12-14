@@ -1673,3 +1673,7 @@ Na rzeczywistym odzyskanym foreground V2 (SHA-256 zgodny z rejestrem), po ponown
 
 ## 2026-12-14 — Gliwice i Zabrze: usunięto nieaktualną blokadę oczekiwania na intake (wyłącznie metadane)
 Pełny odczyt na przypiętym main a94497afabcc968b38a2c21bf96e5a779bcee0b1 potwierdził 6/6 plików z dwóch receiptów Termuxa, zgodne SHA-256 i rozmiary. Oryginały RGB 1672×941: Gliwice 1 777 164 B, Zabrze 2 055 802 B. Handoff REVIEWED; nie wymaga ponownego pobrania. Zachowano historię poprzednich failure_key i REWORK/QUEUED. Faktyczny warunek to nowa zarejestrowana korekta artystyczna i dostęp do natywnego kompozytora/eksportu; brak nowych grafik, DONE i QA. [Raport](wallpapers/audit/2026-12-14/industrial-intake-main-reconciliation.json).
+
+
+## 2026-12-14 — Bielsko-Biała i Wałbrzych: aktualizacja dowodu intake i planu naprawy
+Na przypiętym main f4e36fba6e4d3f3ff915506c0c592be981df98f8 niezależnie zweryfikowano pełne bajty 6/6 plików z receiptów (SHA-256 i rozmiar); oba mastery RGB 1672×941, odpowiednio 2 253 066 B i 2 774 799 B. Obejrzano zgodne z receiptami podglądy JPEG. Bielsko: uzupełniono niezależny dowód pełnego odczytu kandydata z main; Wałbrzych: usunięto przestarzałe oczekiwanie na handoff, wcześniejszy dowód zachowano. Oba REVIEWED, REWORK/QUEUED, bez ponownego transferu; nadal potrzebna odrębna korekta artystyczna i natywny kompozytor. Brak nowych DONE, generacji i QA. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-14/bielsko-walbrzych-intake-main-reconciliation.json).

@@ -1504,3 +1504,7 @@ Na rzeczywistym odzyskanym foreground V2 (SHA-256 zgodny z rejestrem), po ponown
 ## 2026-12-12 — Rzeszów: miejscowa korekta metalu latarni
 
 `rzeszow-ratusz:BASE`: 456 lokalnych zmian RGB; alfa i geometria bez zmian; liczba pikseli spełniających kryterium fioletowego zafarbu 456 → 50. Obejrzano rzeczywiste kompozyty shared day/night i detal przed/po. Master, odwracalny patch i raport: docs/wallpapers/audit/2026-12-12/rzeszow-lamp-local.json. ACCEPT_FOR_REPAIR / REWORK / QUEUED; geometria zwieńczenia i drzewa nadal wymagają pracy. Brak nowego DONE, generacji i przekazania. Bez runtime i zmian agenta.
+
+
+## 2026-12-14 — Bielsko-Biała i Wałbrzych: aktualizacja dowodu intake i planu naprawy
+Na przypiętym main f4e36fba6e4d3f3ff915506c0c592be981df98f8 niezależnie zweryfikowano pełne bajty 6/6 plików z receiptów (SHA-256 i rozmiar); oba mastery RGB 1672×941, odpowiednio 2 253 066 B i 2 774 799 B. Obejrzano zgodne z receiptami podglądy JPEG. Bielsko: uzupełniono niezależny dowód pełnego odczytu kandydata z main; Wałbrzych: usunięto przestarzałe oczekiwanie na handoff, wcześniejszy dowód zachowano. Oba REVIEWED, REWORK/QUEUED, bez ponownego transferu; nadal potrzebna odrębna korekta artystyczna i natywny kompozytor. Brak nowych DONE, generacji i QA. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-14/bielsko-walbrzych-intake-main-reconciliation.json).
