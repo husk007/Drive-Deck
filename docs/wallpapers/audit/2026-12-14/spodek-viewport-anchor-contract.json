@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "source_commit": "38f401e1a6f7b188b79487c8ec1e7bc30375ec5f",
+  "task_id": "katowice-spodek:BASE",
+  "decision": "DOCUMENT_SOURCE_SPECIFIC_VIEWPORT_CONSTRAINT_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "production_ready": false,
+  "candidate_only": true,
+  "art_changed": false,
+  "existing_best_version": "katowice-spodek-20261213-roof-edge-v2",
+  "source_report": "docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json",
+  "evidence": {
+    "previous_run_comparison": {
+      "filename": "QA-20261214-spodek-anchor.jpg",
+      "bytes": 317019,
+      "sha256": "9e5f57e1318161e20f8506efdce4ec78cf9414a97de0ba092c2bf19dfa877eea",
+      "dimensions": [
+        1400,
+        680
+      ],
+      "availability": "Existing conversation diagnostic JPG, re-opened visually in this run; not a new original master or committed binary."
+    },
+    "previous_viewport_sheet": {
+      "filename": "QA-20261214-spodek-viewport.jpg",
+      "bytes": 337851,
+      "sha256": "8e62b7875c7546d656c79376c1623707868c24b79978272e4111df6a177cea7a",
+      "dimensions": [
+        1320,
+        1255
+      ]
+    },
+    "visual_review": "Re-opened actual comparison sheet. Shifted day and dark compositions retain full upper roof and dome, most plaza, stairs and lamps; bottom cover truncates dome/roof. No original full-resolution re-render or device test in this run."
+  },
+  "geometry": {
+    "native_canvas": [
+      1672,
+      941
+    ],
+    "viewport": [
+      1920,
+      720
+    ],
+    "cover_scale": 1.1483253588516746,
+    "visible_source_height": 627,
+    "bottom_source_y": 314,
+    "diagnostic_shifted_source_y": 177,
+    "source_y_shift": 137,
+    "viewport_y_shift": 157.32057416267943,
+    "normalized_vertical_anchor": 0.5636942675159236,
+    "shifted_source_bottom": 804,
+    "method": "Same aspect-preserving cover scale, change crop origin only. All registered foreground layers must share this placement; sky background may retain separate coverCenter."
+  },
+  "code_review": {
+    "scene_art": "overlay/app/src/main/kotlin/org/opencarproject/launcher/core/pure/SceneArt.kt#L59-L73",
+    "painter_skyline": "overlay/app/src/main/kotlin/org/opencarproject/launcher/presentation/background/WallpaperPainter.kt#L69-L79",
+    "painter_foreground": "overlay/app/src/main/kotlin/org/opencarproject/launcher/presentation/background/WallpaperPainter.kt#L164-L171",
+    "car_shared_painter": "overlay/app/src/main/kotlin/org/opencarproject/launcher/car/CarSurfaceRenderer.kt#L489-L504",
+    "finding": "Both skyline clearance and foreground currently use coverBottom independently. Changing just the foreground placement creates a 157.32 viewport-pixel vertical mismatch in skyline clearance at the tested ratio; use one computed placement for both. The car uses the same drawWallpaper entry point. This is a source-specific candidate constraint, not a decision to change all scenes."
+  },
+  "next_action": "Preserve source art and best V2 repair. Do not outpaint solely to solve this viewport. For later registered export/renderer work, apply a scene-specific aspect-sensitive placement consistently to all registered foreground roles and skyline clearance; verify day/night and protected features at actual viewport sizes including UI occlusion. Separate geometry/art donor correction of glazing/supports/ramps remains required. Do not treat this report as BASE or full QA.",
+  "limitations": [
+    "No current original master byte replay; source-art decision unchanged.",
+    "Diagnostic JPGs remain conversation artifacts, not new binary handoff.",
+    "No renderer change, no final alpha/asset audit, no device test.",
+    "Native DNS unavailable; connector read succeeds."
+  ],
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_full_qa": 0
+}
