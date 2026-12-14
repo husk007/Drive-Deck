@@ -1669,3 +1669,7 @@ Na rzeczywistym odzyskanym foreground V2 (SHA-256 zgodny z rejestrem), po ponown
 ## 2026-12-12 — Rzeszów: miejscowa korekta metalu latarni
 
 `rzeszow-ratusz:BASE`: 456 lokalnych zmian RGB; alfa i geometria bez zmian; liczba pikseli spełniających kryterium fioletowego zafarbu 456 → 50. Obejrzano rzeczywiste kompozyty shared day/night i detal przed/po. Master, odwracalny patch i raport: docs/wallpapers/audit/2026-12-12/rzeszow-lamp-local.json. ACCEPT_FOR_REPAIR / REWORK / QUEUED; geometria zwieńczenia i drzewa nadal wymagają pracy. Brak nowego DONE, generacji i przekazania. Bez runtime i zmian agenta.
+
+
+## 2026-12-14 — Gliwice i Zabrze: usunięto nieaktualną blokadę oczekiwania na intake (wyłącznie metadane)
+Pełny odczyt na przypiętym main a94497afabcc968b38a2c21bf96e5a779bcee0b1 potwierdził 6/6 plików z dwóch receiptów Termuxa, zgodne SHA-256 i rozmiary. Oryginały RGB 1672×941: Gliwice 1 777 164 B, Zabrze 2 055 802 B. Handoff REVIEWED; nie wymaga ponownego pobrania. Zachowano historię poprzednich failure_key i REWORK/QUEUED. Faktyczny warunek to nowa zarejestrowana korekta artystyczna i dostęp do natywnego kompozytora/eksportu; brak nowych grafik, DONE i QA. [Raport](wallpapers/audit/2026-12-14/industrial-intake-main-reconciliation.json).
