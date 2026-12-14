@@ -1685,3 +1685,8 @@ Na main `095896a` niezależnie zweryfikowano SHA-256 i rozmiar 6/6 plików z rec
 
 ## 2026-12-14 — Mszczonów i Grodzisk Mazowiecki: weryfikacja oryginałów lokalnej kolejki
 Na main `283121d` zweryfikowano pełne bajty 6/6 plików z receiptów (SHA-256 i rozmiar), oba mastery RGB 1672×941: 1 641 827 B i 1 900 511 B. REF/camera zgodne z przypiętym źródłem. Obejrzano podglądy JPEG; wcześniejsze ACCEPT_FOR_REPAIR zachowane. Usunięto przestarzały warunek oczekiwania na intake dla Grodziska; oba handoffy REVIEWED, BASE REWORK/QUEUED, bez ponownego transferu. Potrzebne nowe wejście artystyczne i natywny kompozytor; bez nowych grafik, korekt pikseli, DONE lub pełnego QA. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-14/local-churches-intake-main-reconciliation.json).
+
+
+## 2026-12-14 — route reconciliation: Zulawy / Wisla / Mazowsze
+
+Changed three stale iteration routes NEW_BASE -> REPAIR_EXISTING. The previously accepted-for-repair original, REVIEWED handoff, current repair plans and status REWORK remain unchanged. Current tree identities and lengths for all 18 source/receipt/REF/camera objects match the commit with prior full SHA-256 readback. No fresh native SHA-256 or art change, no duplicate generation/handoff, no new DONE. [Audit](wallpapers/audit/2026-12-14/remaining-regional-repair-routing.json).
