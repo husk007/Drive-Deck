@@ -1,5 +1,10 @@
 
 
+## 2026-12-15 — Wiskitki: połączenie naprawy szczytów i żaluzji
+
+`wiskitki-kosciol:BASE`: V3 zawiera wcześniejszą korektę geometrii V2 i zarejestrowaną poprawkę barwy żaluzji. Wszystkie 1253 piksele poprawki pasują dokładnie do V2; 0 kolizji z wcześniejszą zmianą i 0 zmian poza maską. Obejrzano porównanie wież oraz całą scenę; pełny RGB 1672×941 i dwie diagnostyki z pełnym odczytem SHA-256 w przypiętej rewizji. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pozostają spoiny szczytów, okapy, nasadzenia i właściwa alfa/warstwy oraz natywny audyt. Bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-gable-louver-integration.json).
+
+
 ## 2026-12-15 — Wiskitki: nowa metoda naprawy szczytów wież
 
 `wiskitki-kosciol:BASE`: odczytano pełne bajty istniejącego mastera przez konektor i wykonano lokalną rejestrację tekstury jego własnego szczytu na wieżach. Wybrany V2: 5131 zmienionych pikseli, 0 poza domeną, zachowany poprzedni oryginał. Pełny nowy RGB 1672×941 i 4 dowody wizualne zapisano jako kandydat/diagnostyka; 5/5 pełnych hashy zgodnych w przypiętej rewizji przed publikacją. ACCEPT_FOR_REPAIR / REWORK; poprawić spoiny szczytów i resztki okapu, wcześniej zarejestrowane żaluzje i nasadzenia. Brak finalnej alfy, natywnego audytu, nowych generacji, handoff i DONE. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-source-gable-pilot.json).
