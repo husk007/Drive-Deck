@@ -355,7 +355,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -371,12 +371,12 @@
       "queue_order": -996,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Retain RGB V4 and improved registered foreground-despill as separate best working materials. Do not repeat blanket green clamp or broad chroma. Residual green on thin crosses/lamp and small magenta at crenellations/belfry require source-specific local ownership if material. Prioritize a verified camera/planting reference, then registered role separation, native audit and full-resolution true day/night composites. Do not invent anchors or freeze camera; move to an independent feasible scene if new planting or local source evidence is unavailable.",
+        "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives.",
         "progress_evidence_required": true,
-        "active_method": "Source-pinned conservative visible paved-ground and exposed planter-soil role cores, excluding furniture/fence/curbs and unverified planting; exact pixel extraction and reversible partition, visual composite and full readback.",
+        "active_method": null,
         "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "accepted_for_repair": true,
@@ -703,90 +703,89 @@
           "source_available": true
         },
         "latest_technical_fixture": {
-          "id": "wiskitki-v4-edge-despill-20261215",
-          "kind": "candidate_edge_despill_fixture",
-          "run_id": "wallpapers-20261215T1000Z-wiskitki-edge-pilot",
+          "id": "wiskitki-v4-ground-core-20261215",
+          "kind": "candidate_visible_ground_core_fixture",
+          "run_id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
           "task_id": "wiskitki-kosciol:BASE",
           "scene_id": "wiskitki-kosciol",
-          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-edge-despill-pilot.json",
-          "source_commit": "0f514b26752c086f830799c77bc4e7361f05c64e",
-          "source_path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/foreground-pilot.png",
-          "source_sha256": "1e80fe108c55ab85fcad8b5d5301f08642be083bad0b1bb7dba3c7e0cc82bc18",
+          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json",
+          "source_commit": "ba5e07cbdca763e2c11da915e21d5113923c1ca4",
+          "source_path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
+          "source_sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
           "source_candidate_id": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "decision": "IMPROVED_LOCAL_EDGE_DESPILL_NOT_PRODUCTION",
+          "decision": "PARTIAL_VISIBLE_GROUND_ROLE_CORE_NOT_PRODUCTION",
           "production_ready": false,
-          "changed_pixels": 2945,
-          "alpha_changes": 0,
-          "protected_outside_domain_changes": 0,
-          "staged_commit": "3067a22a9d264297b49250501a2863dad275adcb",
-          "staged_full_sha256_readback": 4,
+          "assigned_pixels": 90331,
+          "paving_core_pixels": 69957,
+          "soil_core_pixels": 20374,
+          "recomposition_channel_differences": 0,
+          "overlap_pixels": 0,
+          "staged_commit": "3fd99ae63bfaf5e97d7ccbc8b8faa9e8ce116e77",
+          "staged_full_sha256_readback": 3,
           "new_done": 0,
           "new_base_done": 0,
           "new_full_qa": 0,
           "new_generations": 0,
           "new_handoffs": 0,
           "lease_released": true,
-          "next_action": "Retain RGB V4 and improved registered foreground-despill as separate best working materials. Do not repeat blanket green clamp or broad chroma. Residual green on thin crosses/lamp and small magenta at crenellations/belfry require source-specific local ownership if material. Prioritize a verified camera/planting reference, then registered role separation, native audit and full-resolution true day/night composites. Do not invent anchors or freeze camera; move to an independent feasible scene if new planting or local source evidence is unavailable.",
+          "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives.",
           "files": {
-            "foreground-despill.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
-              "git_blob_sha": "82fa6ea0779946485479472e84905f5eccd18166",
-              "bytes": 2015458,
-              "sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
+            "ground-role-core.png": {
+              "path": "assets/wallpapers/fixtures/wiskitki-v4-ground-core-20261215/ground-role-core.png",
+              "git_blob_sha": "a6e5673e379f011fdea3e078ae61ee9823120491",
+              "bytes": 14015,
+              "sha256": "ccee8d54f746ecc387c3bc8307a12698f4701d663019b713c139ea0369c12e66",
               "width": 1672,
-              "height": 941
+              "height": 941,
+              "decoded_sha256": "44b7dfb8881834040187cf8c45e45e22e41c4354e4517111addf2bda9dac18e4"
             },
-            "edge-before-after.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/edge-before-after.png",
-              "git_blob_sha": "a07519f5d392d2718cd74c868e63952d4abcd7b9",
-              "bytes": 68292,
-              "sha256": "de68c140799b64e4709e8a06153ca55fbe93917c76d5f3d36a40043cad595734",
-              "width": 624,
-              "height": 230
+            "terrain-near-core.png": {
+              "path": "assets/wallpapers/fixtures/wiskitki-v4-ground-core-20261215/terrain-near-core.png",
+              "git_blob_sha": "348067efcbb778baf56ef535cb80145dfa686fec",
+              "bytes": 413981,
+              "sha256": "6b5a1f97a64312cc1b3ff0d83f882838ee00095b8203a1e30a8497b42f4189b2",
+              "width": 1672,
+              "height": 941,
+              "decoded_sha256": "f3d71519d7824714aed38ae135c6f7b377629f44dda19e5f39287eaf18610033"
             },
-            "night-diagnostic-half.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/night-diagnostic-half.png",
-              "git_blob_sha": "8e7b762e77a995d2e193f3b5a3acaf73d1d15c80",
-              "bytes": 470249,
-              "sha256": "25916bf7a1e944e98aa988fcf07bcc6e500c517475bf3305028e1235a78290d7",
+            "role-overlay-half.png": {
+              "path": "assets/wallpapers/fixtures/wiskitki-v4-ground-core-20261215/role-overlay-half.png",
+              "git_blob_sha": "ba720bfd8219a2c2837852a2ee97dad4c163e173",
+              "bytes": 552577,
+              "sha256": "15212e52313292ff329e439021278169521bce0b29d518943d01195257ecd383",
               "width": 836,
-              "height": 471
-            },
-            "day-diagnostic-half.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/day-diagnostic-half.png",
-              "git_blob_sha": "2304f8ba354e7cd838bdcda169d03b525f8f5262",
-              "bytes": 470267,
-              "sha256": "f8debd097857697d6fd57c4f34dbab4b9e2eec5c3c8aadd1dc4fea46ffc38f0b",
-              "width": 836,
-              "height": 471
+              "height": 471,
+              "decoded_sha256": "9926c695895d382fb9e9e66a376a092e23068eca0a20261224ca34884d21535b"
             }
           }
         },
         "last_progress": {
-          "run_id": "wallpapers-20261215T1000Z-wiskitki-edge-pilot",
+          "run_id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
           "task_id": "wiskitki-kosciol:BASE",
           "scene_id": "wiskitki-kosciol",
-          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-edge-despill-pilot.json",
-          "source_commit": "0f514b26752c086f830799c77bc4e7361f05c64e",
-          "source_path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/foreground-pilot.png",
-          "source_sha256": "1e80fe108c55ab85fcad8b5d5301f08642be083bad0b1bb7dba3c7e0cc82bc18",
+          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json",
+          "source_commit": "ba5e07cbdca763e2c11da915e21d5113923c1ca4",
+          "source_path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
+          "source_sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
           "source_candidate_id": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "decision": "IMPROVED_LOCAL_EDGE_DESPILL_NOT_PRODUCTION",
+          "decision": "PARTIAL_VISIBLE_GROUND_ROLE_CORE_NOT_PRODUCTION",
           "production_ready": false,
-          "changed_pixels": 2945,
-          "alpha_changes": 0,
-          "protected_outside_domain_changes": 0,
-          "staged_commit": "3067a22a9d264297b49250501a2863dad275adcb",
-          "staged_full_sha256_readback": 4,
+          "assigned_pixels": 90331,
+          "paving_core_pixels": 69957,
+          "soil_core_pixels": 20374,
+          "recomposition_channel_differences": 0,
+          "overlap_pixels": 0,
+          "staged_commit": "3fd99ae63bfaf5e97d7ccbc8b8faa9e8ce116e77",
+          "staged_full_sha256_readback": 3,
           "new_done": 0,
           "new_base_done": 0,
           "new_full_qa": 0,
           "new_generations": 0,
           "new_handoffs": 0,
           "lease_released": true,
-          "next_action": "Retain RGB V4 and improved registered foreground-despill as separate best working materials. Do not repeat blanket green clamp or broad chroma. Residual green on thin crosses/lamp and small magenta at crenellations/belfry require source-specific local ownership if material. Prioritize a verified camera/planting reference, then registered role separation, native audit and full-resolution true day/night composites. Do not invent anchors or freeze camera; move to an independent feasible scene if new planting or local source evidence is unavailable."
+          "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives."
         },
         "remote_candidate_readbacks": [
           {
@@ -958,26 +957,23 @@
           "next_action": "Keep the combined gable/louver V3 as best working RGB. The registered reddish louver patch is now integrated; do not repeat it or the central-gable donor warp. Next refine rough eave/roof seams using a genuinely different bounded correction, verify planting inventory and camera, then true alpha/roles and native day/night composites. No freeze, roots, runtime promotion or BASE DONE until full QA."
         },
         "previous_matte_fixture": {
-          "id": "wiskitki-v4-matte-20261215",
-          "kind": "candidate_sky_matte_fixture",
-          "run_id": "wallpapers-20261215T0904Z-wiskitki-v4-matte",
+          "id": "wiskitki-v4-edge-despill-20261215",
+          "kind": "candidate_edge_despill_fixture",
+          "run_id": "wallpapers-20261215T1000Z-wiskitki-edge-pilot",
           "task_id": "wiskitki-kosciol:BASE",
           "scene_id": "wiskitki-kosciol",
-          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-matte-pilot.json",
-          "source_commit": "85d82f74c40ab2d2e2f12f0f95146d7956c660b9",
+          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-edge-despill-pilot.json",
+          "source_commit": "0f514b26752c086f830799c77bc4e7361f05c64e",
+          "source_path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/foreground-pilot.png",
+          "source_sha256": "1e80fe108c55ab85fcad8b5d5301f08642be083bad0b1bb7dba3c7e0cc82bc18",
           "source_candidate_id": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
-          "source_sha256": "5ad65f03769c41d0d2bf200ea3faa0dfef43c2d83a38559e58ba7300f394dce7",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "decision": "IMPROVED_V4_SOURCE_SPECIFIC_MATTE_FIXTURE_NOT_PRODUCTION",
+          "decision": "IMPROVED_LOCAL_EDGE_DESPILL_NOT_PRODUCTION",
           "production_ready": false,
-          "metrics_path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/metrics.json",
-          "transparent_pixels": 885372,
-          "partial_alpha_pixels": 8574,
-          "protected_pixels": 679326,
-          "protected_changes": 0,
-          "moderate_magenta_hard": 2011,
-          "moderate_magenta_soft": 76,
-          "staged_commit": "f291f06ec3781bf85ff75e9ed4c6996a37996787",
+          "changed_pixels": 2945,
+          "alpha_changes": 0,
+          "protected_outside_domain_changes": 0,
+          "staged_commit": "3067a22a9d264297b49250501a2863dad275adcb",
           "staged_full_sha256_readback": 4,
           "new_done": 0,
           "new_base_done": 0,
@@ -985,43 +981,39 @@
           "new_generations": 0,
           "new_handoffs": 0,
           "lease_released": true,
-          "next_action": "Retain V4 as best RGB master and V4-specific matte as a useful nonproduction fixture. Do not replay the same broad chroma or earlier roof/louver cleanup. On the dark background visible green fringe persists on belfry cross, roof rims, lamp and fence, and small magenta remnants in belfry opening/crenellations; refine only those registered edge domains with actual material colors. Confirm lawn planting anchors using an appropriate same-side photograph and protect fence occlusion before role separation, native audit and real day/night layer composites. No BASE DONE or camera freeze.",
+          "next_action": "Retain RGB V4 and improved registered foreground-despill as separate best working materials. Do not repeat blanket green clamp or broad chroma. Residual green on thin crosses/lamp and small magenta at crenellations/belfry require source-specific local ownership if material. Prioritize a verified camera/planting reference, then registered role separation, native audit and full-resolution true day/night composites. Do not invent anchors or freeze camera; move to an independent feasible scene if new planting or local source evidence is unavailable.",
           "files": {
-            "alpha-pilot.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/alpha-pilot.png",
-              "sha256": "d8e6fffde0dd62232bc5ac578d136a59c3366f9070a4339e62bd2736fc70dc81",
-              "bytes": 34221,
-              "git_blob_sha": "0f4fd3874e04d8bb8bbd7bf628b4a3749eeeadc7",
-              "decoded_sha256": "9fd9c98f0f87cbd2b49fcea0dd10aeafda476f8ebdb34c63ac1772d3690f43cb",
+            "foreground-despill.png": {
+              "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
+              "git_blob_sha": "82fa6ea0779946485479472e84905f5eccd18166",
+              "bytes": 2015458,
+              "sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
               "width": 1672,
               "height": 941
             },
-            "foreground-pilot.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/foreground-pilot.png",
-              "sha256": "1e80fe108c55ab85fcad8b5d5301f08642be083bad0b1bb7dba3c7e0cc82bc18",
-              "bytes": 1993243,
-              "git_blob_sha": "a807a6fd24f551a1db7c367e04ea3f3e2de38328",
-              "decoded_sha256": "c60d6d431b4da3a79719c0ec2bdb98a2cede06f749b67c8cef6321ca08f63b88",
-              "width": 1672,
-              "height": 941
+            "edge-before-after.png": {
+              "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/edge-before-after.png",
+              "git_blob_sha": "a07519f5d392d2718cd74c868e63952d4abcd7b9",
+              "bytes": 68292,
+              "sha256": "de68c140799b64e4709e8a06153ca55fbe93917c76d5f3d36a40043cad595734",
+              "width": 624,
+              "height": 230
             },
-            "day-composite.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/day-composite.png",
-              "sha256": "a5834b6b337d0b9e9055dc56bd65e6d4ad0d035afa14205003a34ffc73e1349c",
-              "bytes": 1697794,
-              "git_blob_sha": "0e1b26ddf7f90773170e41dd4c149bca5686a52a",
-              "decoded_sha256": "fff8083cf15b08096ef41f2af4c3cb7da6e041cd71bd05aab0f1e8a8b3fa235e",
-              "width": 1672,
-              "height": 941
+            "night-diagnostic-half.png": {
+              "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/night-diagnostic-half.png",
+              "git_blob_sha": "8e7b762e77a995d2e193f3b5a3acaf73d1d15c80",
+              "bytes": 470249,
+              "sha256": "25916bf7a1e944e98aa988fcf07bcc6e500c517475bf3305028e1235a78290d7",
+              "width": 836,
+              "height": 471
             },
-            "night-composite.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/night-composite.png",
-              "sha256": "348709199e16ef6fae68b600bc079dc45b6eb4e8a3ecc3422ded6b28dbdbf1b5",
-              "bytes": 1697778,
-              "git_blob_sha": "122afd7d6e6e2a91cc45e0d9de245284cd1adfa3",
-              "decoded_sha256": "f04011a2e3d865067026301ec736c11a6a58cc8dfdf32e598ff603ae4068092e",
-              "width": 1672,
-              "height": 941
+            "day-diagnostic-half.png": {
+              "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/day-diagnostic-half.png",
+              "git_blob_sha": "2304f8ba354e7cd838bdcda169d03b525f8f5262",
+              "bytes": 470267,
+              "sha256": "f8debd097857697d6fd57c4f34dbab4b9e2eec5c3c8aadd1dc4fea46ffc38f0b",
+              "width": 836,
+              "height": 471
             }
           }
         }
@@ -1148,20 +1140,22 @@
           "source_commit": "0f514b26752c086f830799c77bc4e7361f05c64e",
           "released_on": "2026-12-15",
           "result": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-edge-despill-pilot.json"
+        },
+        {
+          "id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
+          "run_id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
+          "task_ids": [
+            "wiskitki-kosciol:BASE"
+          ],
+          "started_at": "2026-12-15T11:00:00Z",
+          "expires_at": "2026-12-15T11:55:00Z",
+          "source_commit": "ba5e07cbdca763e2c11da915e21d5113923c1ca4",
+          "released_on": "2026-12-15",
+          "result": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json"
         }
       ],
       "updated_at": "2026-12-15",
-      "attempts": 10,
-      "lease": {
-        "id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
-        "run_id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
-        "task_ids": [
-          "wiskitki-kosciol:BASE"
-        ],
-        "started_at": "2026-12-15T11:00:00Z",
-        "expires_at": "2026-12-15T11:55:00Z",
-        "source_commit": "ba5e07cbdca763e2c11da915e21d5113923c1ca4"
-      }
+      "attempts": 11
     },
     {
       "id": "mszczonow-kosciol:BASE",
@@ -4683,5 +4677,32 @@
     "new_handoffs": 0,
     "lease_released": true,
     "next_action": "Retain RGB V4 and improved registered foreground-despill as separate best working materials. Do not repeat blanket green clamp or broad chroma. Residual green on thin crosses/lamp and small magenta at crenellations/belfry require source-specific local ownership if material. Prioritize a verified camera/planting reference, then registered role separation, native audit and full-resolution true day/night composites. Do not invent anchors or freeze camera; move to an independent feasible scene if new planting or local source evidence is unavailable."
+  },
+  "last_wiskitki_v4_ground_core_pilot": {
+    "run_id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
+    "task_id": "wiskitki-kosciol:BASE",
+    "scene_id": "wiskitki-kosciol",
+    "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json",
+    "source_commit": "ba5e07cbdca763e2c11da915e21d5113923c1ca4",
+    "source_path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
+    "source_sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
+    "source_candidate_id": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_VISIBLE_GROUND_ROLE_CORE_NOT_PRODUCTION",
+    "production_ready": false,
+    "assigned_pixels": 90331,
+    "paving_core_pixels": 69957,
+    "soil_core_pixels": 20374,
+    "recomposition_channel_differences": 0,
+    "overlap_pixels": 0,
+    "staged_commit": "3fd99ae63bfaf5e97d7ccbc8b8faa9e8ce116e77",
+    "staged_full_sha256_readback": 3,
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "lease_released": true,
+    "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives."
   }
 }

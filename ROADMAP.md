@@ -1533,3 +1533,8 @@ Na przypiętym main f4e36fba6e4d3f3ff915506c0c592be981df98f8 niezależnie zweryf
 ## 2026-12-15 — Wiskitki: ograniczona korekta zielonych obwódek V4
 
 `wiskitki-kosciol:BASE`: rzeczywisty RGBA 1672×941, 2945 zmienionych pikseli, 0 zmian alfa; lokalne domeny dachów, krzyży, lampy i ogrodzenia. Obejrzano porównanie i jasny/ciemny kompozyt diagnostyczny (połowa rozdzielczości), 4/4 pełne readback SHA-256 z `3067a22`. Zachowano RGB V4, wcześniejszą maskę i historię. ACCEPT_FOR_REPAIR / REWORK / QUEUED, nie BASE DONE. Pozostały obwódki cienkich elementów i magenta, brak zweryfikowanych punktów nasadzeń; natywny audit niedostępny. Brak nowej generacji, handoff i zmian runtime. Raport: [wiskitki-v4-edge-despill-pilot.json](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-edge-despill-pilot.json).
+
+
+## 2026-12-15 — Wiskitki: widoczne rdzenie gruntu V4
+
+`wiskitki-kosciol:BASE`: rzeczywiste wydzielenie 90 331 pikseli z poprawionego RGBA (69 957 bruk, 20 374 odsłonięta ziemia). Zachowano oryginalne piksele i geometrię; odwracalny podział, 0 różnic kanałów przy rekonstrukcji, 0 nakładających się alf. Obejrzano warstwę i nakładkę; niewielki jasny fragment na końcu lewej rabaty oraz granice krawężników pozostają do weryfikacji. Nie ustalono korzeni, pełnej warstwy terenu ani DEPTH. Trzy pliki SHA-256 po pełnym odczycie ze staged 3fd99ae zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json).
