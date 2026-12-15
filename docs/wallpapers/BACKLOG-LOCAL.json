@@ -33,8 +33,7 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 3,
-    "IN_PROGRESS": 1,
+    "REWORK": 4,
     "TODO": 40
   },
   "scenes": [
@@ -2851,7 +2850,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -2884,28 +2883,19 @@
         "2026-12-01: Skierniewice candidate matte pilot; reference and both composites visually inspected, 6/6 deterministic replay, no BASE approval. docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json",
         "2026-12-04: owner-requested new replacement after two inaccessible transfers; ACCEPT_FOR_REPAIR; verified current ZIP; awaiting local intake. docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json",
         "2026-12-05: PR #23 exact original received, full byte SHA-256 and receipt verified; ACCEPT_FOR_REPAIR; REWORK unchanged. docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json",
-        "2026-12-11: exact replacement RGB V3 matte and sparse RGB delta verified using actual day/night shared skies. Preliminary repair only; see docs/wallpapers/audit/2026-12-11/skierniewice-replacement-matte-v3.json"
+        "2026-12-11: exact replacement RGB V3 matte and sparse RGB delta verified using actual day/night shared skies. Preliminary repair only; see docs/wallpapers/audit/2026-12-11/skierniewice-replacement-matte-v3.json",
+        "2026-12-15: bounded enclosed cupola RGBA repair; 69 selected pixels, selected excess >25 reduced 69 to 0; two full readbacks. Original RGB and V3 retained. docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json"
       ],
       "queue_order": -993,
-      "lease": {
-        "id": "wallpapers-20261215T2103Z-skierniewice-cupola-aperture",
-        "run_id": "wallpapers-20261215T2103Z-skierniewice-cupola-aperture",
-        "task_ids": [
-          "skierniewice-palac-prymasowski:BASE"
-        ],
-        "started_at": "2026-12-15T21:03:00Z",
-        "expires_at": "2026-12-15T21:55:00Z",
-        "source_commit": "cbb8a904833ac9cada892ab3fd8c05aefe65cda0",
-        "previous_status": "REWORK"
-      },
-      "updated_at": "2026-12-11",
-      "attempts": 4,
+      "lease": null,
+      "updated_at": "2026-12-15",
+      "attempts": 5,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Keep exact replacement RGB and V3 alpha/delta only as source-specific repair fixture. Do not repeat broad chroma passes. Next distinct method is isolated registered architectural correction of false central gable, pilasters, balcony and right wing based on reference; resolve enclosed cupola apertures and verify planting anchors, then recompute affected alpha on changed geometry. No BASE DONE.",
+        "next_action": "Preserve the exact replacement RGB, V3 matte and bounded cupola patch. Do not repeat this chroma pass without a visible new defect. Apply and verify the crop on a full native candidate when available; the architectural priorities remain a registered correction of the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola position and planting before camera freeze, and recompute affected alpha after geometry changes. Advance another executable scene if no registered art donor. No production BASE/QA.",
         "source_candidates": [
           "skierniewice-palac-prymasowski-20261201T0702Z-master-v1",
           "skierniewice-palac-prymasowski-20261201T2205Z-redelivery-v1",
@@ -2915,12 +2905,12 @@
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-11/skierniewice-replacement-matte-v3.json",
-          "decision": "PASS_PROVISIONAL_V3_MATTE_AND_REPLAY_DELTA_ONLY",
+          "report": "docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json",
+          "decision": "PASS_BOUNDED_CUPOLA_APERTURE_PATCH_ONLY",
+          "fixture_id": "skierniewice-cupola-aperture-20261215",
+          "changed_pixels": 69,
           "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
-          "fixture_id": "skierniewice-replacement-matte-v3-20261211",
-          "alpha_sha256": "7c9b45f22b0c0a53d18d5737a448a227e59fe62b2b9f47a43609c41f40099e68",
-          "delta_sha256": "9f8c42e4be7ad03b9cd6a165e13018a8fc4aa037b82c9c036b80c121c8750967"
+          "patch_sha256": "93b2566119fc729c7e656ce9384456d4892a7837a109c256491c960867cbb5f4"
         },
         "active_method": "Bounded enclosed cupola aperture alpha correction on exact RGB and V3 matte; preserve metal supports and all pixels outside crop",
         "latest_technical_fixture": {
@@ -3213,6 +3203,95 @@
           "new_handoffs": 0,
           "new_full_qa": 0,
           "lease_released": true
+        },
+        "latest_cupola_aperture_patch": {
+          "id": "skierniewice-cupola-aperture-20261215",
+          "schema_version": 1,
+          "date": "2026-12-15",
+          "run_id": "wallpapers-20261215T2103Z-skierniewice-cupola-aperture",
+          "task_id": "skierniewice-palac-prymasowski:BASE",
+          "scene_id": "skierniewice-palac-prymasowski",
+          "report": "docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json",
+          "source_commit": "cbb8a904833ac9cada892ab3fd8c05aefe65cda0",
+          "lease_commit": "50cf659adf7ea011c5dc2883f72fd56e7f529d5c",
+          "staged_commit": "e8bbaefa6474152493cff9d7b198bf5bdb8f16a6",
+          "source_path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
+          "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+          "source_bytes": 2444747,
+          "source_alpha_sha256": "7c9b45f22b0c0a53d18d5737a448a227e59fe62b2b9f47a43609c41f40099e68",
+          "source_delta_sha256": "9f8c42e4be7ad03b9cd6a165e13018a8fc4aa037b82c9c036b80c121c8750967",
+          "script_path": "scripts/wallpapers/replay_skierniewice_cupola_aperture.py",
+          "script_blob": "f1f9ba0ad910141f5dfabfbe9d2e0b7b6b8bca82",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PASS_BOUNDED_CUPOLA_APERTURE_PATCH_ONLY",
+          "candidate_only": true,
+          "production_ready": false,
+          "staged_full_sha256_readback": 2,
+          "files": [
+            {
+              "path": "assets/wallpapers/fixtures/skierniewice-cupola-aperture-20261215/cupola-rgba-crop.png",
+              "blob": "dc0498444450dc5a7e79d4e683717dab3823bff0",
+              "sha256": "93b2566119fc729c7e656ce9384456d4892a7837a109c256491c960867cbb5f4",
+              "bytes": 6321,
+              "width": 42,
+              "height": 37,
+              "full_sha256_readback": true
+            },
+            {
+              "path": "assets/wallpapers/fixtures/skierniewice-cupola-aperture-20261215/before-after-flat-sky.png",
+              "blob": "c4f46398ad99d5521c477c6d6545e42813c073e3",
+              "sha256": "18dd95b13178c1c23331d1c409638497fda018ceaa8d1773a8095876e2a60747",
+              "bytes": 671890,
+              "width": 504,
+              "height": 444,
+              "full_sha256_readback": true
+            }
+          ],
+          "metrics": {
+            "source_canvas": [
+              1672,
+              941
+            ],
+            "crop_bounds_xyxy": [
+              637,
+              269,
+              679,
+              306
+            ],
+            "changed_pixels": 69,
+            "selected_domain_magenta_excess_gt25_before": 69,
+            "selected_domain_magenta_excess_gt25_after": 0,
+            "new_alpha_range": [
+              49,
+              223
+            ],
+            "changes_outside_crop": 0,
+            "patch_png_roundtrip_exact": true
+          },
+          "method": "Decoded complete RGB and V3 alpha/delta in connector JS; all 3 input SHA-256 match pinned records (abc SHA-256 self-test). Applied exact V3 RGB delta to in-memory master; in x651..671 y289..298 select only visible pixels where min(R,B)-G>25 in original RGB. Estimate alpha=max(.06,1-(excess+5)/245), unmix against approximate (255,0,255) chroma and bound residual red/blue excess to 10/12. Preserve all other RGBA values. Store registered 42x37 crop and flat day/night color comparison, lossless pixel roundtrip of patch, full staged readback of both PNGs. This is a technical repair, not new geometry; no photo pixels copied.",
+          "reference": {
+            "record": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/reference.json",
+            "primary": "https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg",
+            "photos": [
+              "https://www.polskiezabytki.pl/m/obiekt/2200/Skierniewice/",
+              "https://proszewycieczki.wordpress.com/2017/09/03/skierniewice-palac-prymasowski/",
+              "https://dipp.info.pl/baza-dipp/lodzkie/powiat-skierniewicki/gmina-skierniewice/palac-skierniewice"
+            ]
+          },
+          "visual_decision": "Inspected the actual full source and original/V3 aperture enlarged crop, then the actual local before/after on light blue and dark blue diagnostic backgrounds. Two conspicuous pink aperture cores become subdued and partially transparent; small purple/dark residual fringes remain, actual metal occlusion/placement uncertain. Metal supports and geometry retained; no architectural correction of false pediment or cupola location. Independent reference shows real open lantern architecture and front facade without triangular central roof gable; no production approval.",
+          "next_action": "Preserve the exact replacement RGB, V3 matte and bounded cupola patch. Do not repeat this chroma pass without a visible new defect. Apply and verify the crop on a full native candidate when available; the architectural priorities remain a registered correction of the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola position and planting before camera freeze, and recompute affected alpha after geometry changes. Advance another executable scene if no registered art donor. No production BASE/QA.",
+          "limitations": [
+            "Native DNS unavailable for api.github.com; Pillow available locally but source bytes not materialized. No native full replay/hashlib/audit_assets.py/optimize_png_idat.py. JS SHA-256 full staged readback only.",
+            "The comparison uses flat test backgrounds, not actual shared day/night sky or complete scene composite. The crop has approximate partial alpha, no verified fully transparent apertures, and residual edge artifacts. The replay script is supplied but has not been run on native source. Original RGB master unchanged.",
+            "No BASE TODO remains in assets-v1: 49 BASE REWORK. No duplicate generation, new handoff, final layer export, camera freeze, runtime or agent changes. No open PR and no active handoff; old receipts not exhaustively reaudited."
+          ],
+          "new_done": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 0,
+          "lease_released": true
         }
       },
       "last_agent_upload_evidence": {
@@ -3232,7 +3311,7 @@
         "production_ready": false,
         "local_cleanup_confirmed": false
       },
-      "resume_condition": "Keep exact replacement RGB and V3 alpha/delta only as source-specific repair fixture. Do not repeat broad chroma passes. Next distinct method is isolated registered architectural correction of false central gable, pilasters, balcony and right wing based on reference; resolve enclosed cupola apertures and verify planting anchors, then recompute affected alpha on changed geometry. No BASE DONE.",
+      "resume_condition": "Preserve the exact replacement RGB, V3 matte and bounded cupola patch. Do not repeat this chroma pass without a visible new defect. Apply and verify the crop on a full native candidate when available; the architectural priorities remain a registered correction of the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola position and planting before camera freeze, and recompute affected alpha after geometry changes. Advance another executable scene if no registered art donor. No production BASE/QA.",
       "failure_key": "SKIERNIEWICE_REPLACEMENT_ART_GEOMETRY_AND_CUPOLA_OPENINGS"
     },
     {
@@ -6254,6 +6333,95 @@
       "Reencoded candidate contains IHDR/IDAT/IEND only; original ancillary metadata retained in untouched source, not copied into derivative. Fixed-Huffman encoding larger than source; final optimization pending.",
       "RGB magenta is not production alpha. Side louver top texture and proportions, helm, porch, gable cross, hedge backing, margin and full composites still require repair/QA.",
       "No new generation: no TODO BASE in 49-task catalog. No duplicate generation, new handoff, runtime changes or DONE. No open PR, existing receipts not exhaustively reaudited."
+    ],
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0,
+    "lease_released": true
+  },
+  "last_skierniewice_cupola_aperture": {
+    "id": "skierniewice-cupola-aperture-20261215",
+    "schema_version": 1,
+    "date": "2026-12-15",
+    "run_id": "wallpapers-20261215T2103Z-skierniewice-cupola-aperture",
+    "task_id": "skierniewice-palac-prymasowski:BASE",
+    "scene_id": "skierniewice-palac-prymasowski",
+    "report": "docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json",
+    "source_commit": "cbb8a904833ac9cada892ab3fd8c05aefe65cda0",
+    "lease_commit": "50cf659adf7ea011c5dc2883f72fd56e7f529d5c",
+    "staged_commit": "e8bbaefa6474152493cff9d7b198bf5bdb8f16a6",
+    "source_path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
+    "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+    "source_bytes": 2444747,
+    "source_alpha_sha256": "7c9b45f22b0c0a53d18d5737a448a227e59fe62b2b9f47a43609c41f40099e68",
+    "source_delta_sha256": "9f8c42e4be7ad03b9cd6a165e13018a8fc4aa037b82c9c036b80c121c8750967",
+    "script_path": "scripts/wallpapers/replay_skierniewice_cupola_aperture.py",
+    "script_blob": "f1f9ba0ad910141f5dfabfbe9d2e0b7b6b8bca82",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PASS_BOUNDED_CUPOLA_APERTURE_PATCH_ONLY",
+    "candidate_only": true,
+    "production_ready": false,
+    "staged_full_sha256_readback": 2,
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/skierniewice-cupola-aperture-20261215/cupola-rgba-crop.png",
+        "blob": "dc0498444450dc5a7e79d4e683717dab3823bff0",
+        "sha256": "93b2566119fc729c7e656ce9384456d4892a7837a109c256491c960867cbb5f4",
+        "bytes": 6321,
+        "width": 42,
+        "height": 37,
+        "full_sha256_readback": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/skierniewice-cupola-aperture-20261215/before-after-flat-sky.png",
+        "blob": "c4f46398ad99d5521c477c6d6545e42813c073e3",
+        "sha256": "18dd95b13178c1c23331d1c409638497fda018ceaa8d1773a8095876e2a60747",
+        "bytes": 671890,
+        "width": 504,
+        "height": 444,
+        "full_sha256_readback": true
+      }
+    ],
+    "metrics": {
+      "source_canvas": [
+        1672,
+        941
+      ],
+      "crop_bounds_xyxy": [
+        637,
+        269,
+        679,
+        306
+      ],
+      "changed_pixels": 69,
+      "selected_domain_magenta_excess_gt25_before": 69,
+      "selected_domain_magenta_excess_gt25_after": 0,
+      "new_alpha_range": [
+        49,
+        223
+      ],
+      "changes_outside_crop": 0,
+      "patch_png_roundtrip_exact": true
+    },
+    "method": "Decoded complete RGB and V3 alpha/delta in connector JS; all 3 input SHA-256 match pinned records (abc SHA-256 self-test). Applied exact V3 RGB delta to in-memory master; in x651..671 y289..298 select only visible pixels where min(R,B)-G>25 in original RGB. Estimate alpha=max(.06,1-(excess+5)/245), unmix against approximate (255,0,255) chroma and bound residual red/blue excess to 10/12. Preserve all other RGBA values. Store registered 42x37 crop and flat day/night color comparison, lossless pixel roundtrip of patch, full staged readback of both PNGs. This is a technical repair, not new geometry; no photo pixels copied.",
+    "reference": {
+      "record": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/reference.json",
+      "primary": "https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg",
+      "photos": [
+        "https://www.polskiezabytki.pl/m/obiekt/2200/Skierniewice/",
+        "https://proszewycieczki.wordpress.com/2017/09/03/skierniewice-palac-prymasowski/",
+        "https://dipp.info.pl/baza-dipp/lodzkie/powiat-skierniewicki/gmina-skierniewice/palac-skierniewice"
+      ]
+    },
+    "visual_decision": "Inspected the actual full source and original/V3 aperture enlarged crop, then the actual local before/after on light blue and dark blue diagnostic backgrounds. Two conspicuous pink aperture cores become subdued and partially transparent; small purple/dark residual fringes remain, actual metal occlusion/placement uncertain. Metal supports and geometry retained; no architectural correction of false pediment or cupola location. Independent reference shows real open lantern architecture and front facade without triangular central roof gable; no production approval.",
+    "next_action": "Preserve the exact replacement RGB, V3 matte and bounded cupola patch. Do not repeat this chroma pass without a visible new defect. Apply and verify the crop on a full native candidate when available; the architectural priorities remain a registered correction of the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola position and planting before camera freeze, and recompute affected alpha after geometry changes. Advance another executable scene if no registered art donor. No production BASE/QA.",
+    "limitations": [
+      "Native DNS unavailable for api.github.com; Pillow available locally but source bytes not materialized. No native full replay/hashlib/audit_assets.py/optimize_png_idat.py. JS SHA-256 full staged readback only.",
+      "The comparison uses flat test backgrounds, not actual shared day/night sky or complete scene composite. The crop has approximate partial alpha, no verified fully transparent apertures, and residual edge artifacts. The replay script is supplied but has not been run on native source. Original RGB master unchanged.",
+      "No BASE TODO remains in assets-v1: 49 BASE REWORK. No duplicate generation, new handoff, final layer export, camera freeze, runtime or agent changes. No open PR and no active handoff; old receipts not exhaustively reaudited."
     ],
     "new_done": 0,
     "new_base_done": 0,

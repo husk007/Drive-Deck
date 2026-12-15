@@ -2184,3 +2184,8 @@ Three stale NEW_BASE routes corrected to REPAIR_EXISTING: region-zulawy, region-
 ## 2026-12-15 — Grodzisk Mazowiecki: pełny master nadproży V2
 
 `grodzisk-mazowiecki-kosciol:BASE`: zintegrowano poprzednią poprawkę z pełnym RGB 1672×941 i skorygowano boczne nadproże w perspektywie. 3662 zmienione piksele względem oryginału, 608 względem poprzedniej poprawki bocznej, zero poza zakresem i na dolnym łuku. Obejrzano pełny master oraz porównanie; nowy najlepszy master roboczy, ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pełny SHA-256 staged 2/2; brak natywnego audytu, alfy i kompozytów. Brak nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/grodzisk-rectangular-lintels-full-v2.json).
+
+
+## 2026-12-15 — Skierniewice: miejscowa naprawa alfy prześwitów kopułki
+
+`skierniewice-palac-prymasowski:BASE`: rzeczywisty master i V3 alpha/delta odczytane w całości i zgodne SHA-256. Poprawiono 69 pikseli w dwóch lokalnych prześwitach (42×37 RGBA crop, pozycja 637,269); wybrany nadmiar magenty >25: 69→0. Obejrzano porównanie na jasnym/ciemnym jednolitym tle, zachowano oryginał. Dwa pełne readbacki SHA-256 na main. Pozostałe obwódki, geometria fasady/pawilonu, położenie kopułki i rzeczywiste kompozyty nadal do naprawy. ACCEPT_FOR_REPAIR / REWORK / QUEUED, nie BASE DONE. DNS niedostępny, replay Python jeszcze niewykonany. Bez nowej generacji, handoffu i zmiany runtime. Assets-v1 62/610 DONE, z rozszerzeniem 66/658; BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json).
