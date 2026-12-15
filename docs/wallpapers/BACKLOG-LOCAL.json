@@ -33,9 +33,8 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 3,
-    "TODO": 40,
-    "IN_PROGRESS": 1
+    "REWORK": 4,
+    "TODO": 40
   },
   "scenes": [
     {
@@ -1271,7 +1270,7 @@
       "id": "mszczonow-kosciol:BASE",
       "scene_id": "mszczonow-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "mszczonow-kosciol:REF"
       ],
@@ -1290,42 +1289,25 @@
         "2026-12-01: PR #16 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained.",
         "2026-12-01: 2 local matte iterations on actual original fence bays; improved continuity, 7/7 replay identical, no change outside ROI or new artistic master. Remaining terrain and horizon not approved; REWORK. docs/wallpapers/audit/2026-12-01/mszczonow-fence-matte.json",
         "2026-12-15: New registered central facade edit domain (28,620 nonzero mask pixels, 3/3 staged SHA-256 readback). The exact source remains unchanged; six central niches with two glazed and four blind confirmed by photo detail. Use actual bounded art edit; not BASE or LIGHT DONE. docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json",
-        "2026-12-15: Native upper-frame fixture 1672x973 adds 32 chroma-only rows; all source pixels retained, cross y8->40. 16:9 top crop loses lower steps; not selected, current coverBottom removes padding. Original best source unchanged. See docs/wallpapers/audit/2026-12-15/mszczonow-upper-frame-pilot.json"
+        "2026-12-15: Native upper-frame fixture 1672x973 adds 32 chroma-only rows; all source pixels retained, cross y8->40. 16:9 top crop loses lower steps; not selected, current coverBottom removes padding. Original best source unchanged. See docs/wallpapers/audit/2026-12-15/mszczonow-upper-frame-pilot.json",
+        "2026-12-15: Full RGB V2 replay verified; 21,015 changed pixels, zero outside domain; staged complete SHA-256 agrees. Selected full V2, original retained. No production DONE. docs/wallpapers/audit/2026-12-15/mszczonow-full-replay-v2.json"
       ],
       "queue_order": -995,
-      "lease": {
-        "id": "wallpapers-20261215T1656Z-mszczonow-full-replay",
-        "run_id": "wallpapers-20261215T1656Z-mszczonow-full-replay",
-        "task_ids": [
-          "mszczonow-kosciol:BASE"
-        ],
-        "started_at": "2026-12-15T16:56:00Z",
-        "expires_at": "2026-12-15T17:50:00Z",
-        "source_commit": "868fc934d440924b5fc938e9d6caae30629c8259"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Keep the exact original RGB as best master until full replay and visual review; retain this registered six-niche patch. Replay on the exact source at [540,550,1130,660] with the supplied script; inspect full native composition and correct recessed blind-niche top seams, vertical proportions and side blind bays where material. Next obtain continuous churchyard ground donor behind both fence bays and verify spire/steps framing. No repeat of padding or domain-only mask. Re-register roles after accepted geometry. No BASE DONE until full native audit, optimized PNG and main readback.",
+        "next_action": "Use full V2 RGB as best source. Do not repeat padding, domain masks or six-niche replay. Next obtain registered continuous churchyard ground donor behind both fence bays, protect fence and wall; refine blind-niche seams only if material. If no new donor, advance independent Grodzisk repair. No final alpha, roots/crowns, camera freeze or runtime until required reconstruction and audit.",
         "progress_evidence_required": true,
-        "best_version": "mszczonow-kosciol-20261201T0055Z-master-v1",
+        "best_version": "mszczonow-kosciol-20261215T1656Z-six-niches-full-v2",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "accepted_for_repair": true,
         "source_candidates": [
           "mszczonow-kosciol-20261201T0055Z-master-v1"
         ],
-        "last_result": {
-          "run_id": "wallpapers-20261201T0055Z-mszczonow-master",
-          "report": "docs/wallpapers/audit/2026-12-01/mszczonow-first-master.json",
-          "decision": "ACCEPT_FOR_REPAIR",
-          "sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
-          "production_ready": false,
-          "lease_released": true,
-          "new_done": 0,
-          "new_generations": 1
-        },
+        "last_result": "FULL_REGISTERED_RGB_REPLAY_VERIFIED_NOT_PRODUCTION",
         "latest_ground_exclusion": {
           "run_id": "wallpapers-20261201T0257Z-mszczonow-ground-occlusion",
           "report": "docs/wallpapers/audit/2026-12-01/mszczonow-ground-occlusion.json",
@@ -1341,15 +1323,15 @@
           "artistic_ground_restored": false,
           "remote_binary_readback": false
         },
-        "best_master_path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
+        "best_master_path": "assets/wallpapers/candidates/mszczonow-six-niches-full-v2-20261215/master.png",
         "active_source": {
-          "path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
-          "sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
-          "bytes": 1641827,
+          "path": "assets/wallpapers/candidates/mszczonow-six-niches-full-v2-20261215/master.png",
+          "sha256": "c2f73ca547385115c8c05805e60aff395a382b8075a70027d0f0d20d72ed9aee",
+          "bytes": 1953240,
           "width": 1672,
           "height": 941,
-          "ref": "283121de9cc471d8c32c0810367328ca2d108767",
-          "availability": "Full bytes verified through connector on main; native compositor input remains blocked."
+          "ref": "ba5298ae60ce5a256184ce0305d2279f1d8147fc",
+          "availability": "Full RGB replay, staged full byte SHA-256 verified; native audit pending."
         },
         "intake_review": {
           "report": "docs/wallpapers/audit/2026-12-01/intake-bielsko-wiskitki-mszczonow-grodzisk.json",
@@ -1379,7 +1361,7 @@
           "production_ready": false,
           "main_full_native_readback": "PENDING before production DONE"
         },
-        "active_method": "Full exact source-registered six-niche replay, independent PNG decode and full pixel/byte readback via connector; preserve source, no new art.",
+        "active_method": null,
         "latest_fence_matte": {
           "id": "mszczonow-fence-matte-20261201T1104Z",
           "kind": "candidate_local_fence_isolation_fixture",
@@ -1504,10 +1486,10 @@
           }
         },
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-15/mszczonow-six-niches-pilot.json",
-          "decision": "IMPROVED_REGISTERED_FACADE_PATCH_NOT_PRODUCTION",
+          "report": "docs/wallpapers/audit/2026-12-15/mszczonow-full-replay-v2.json",
+          "candidate_id": "mszczonow-kosciol-20261215T1656Z-six-niches-full-v2",
           "changed_pixels": 21015,
-          "patch_sha256": "b3b3ba45abdc66cf1e1c066321e15d9141f1031eed01c2e228431163d43641fb"
+          "staged_full_sha256_readback": true
         },
         "remote_candidate_readbacks": [
           {
@@ -1665,7 +1647,7 @@
           "new_handoffs": 0,
           "next_action": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
         },
-        "resume_condition": "Preserve exact original as best art source and the 1672x973 reversible upper-extension fixture as optional registered donor; no repeated upper-pad/crop trial. The native extension preserves every original pixel, but the diagnostic 16:9 top crop loses the bottom steps and paving, and current coverBottom discards the added top margin. Do not select or freeze this alternate as a runtime frame. Resume actual bounded art edit of the six central niches using existing facade domain; obtain a coherent continuous churchyard ground donor behind both fence bays and then use a jointly registered framing solution preserving spire and steps at car viewport. Re-register previous masks only if geometry is actually selected; no inferred roots, no repeated matte-only pass. Continue independent repair if no source-specific art/ground donor available.",
+        "resume_condition": "Use full V2 RGB as best source. Do not repeat padding, domain masks or six-niche replay. Next obtain registered continuous churchyard ground donor behind both fence bays, protect fence and wall; refine blind-niche seams only if material. If no new donor, advance independent Grodzisk repair. No final alpha, roots/crowns, camera freeze or runtime until required reconstruction and audit.",
         "latest_upper_frame_fixture": {
           "schema_version": 1,
           "date": "2026-12-15",
@@ -1822,6 +1804,94 @@
           "new_handoffs": 0,
           "active_handoffs": 0,
           "lease_released": true
+        },
+        "previous_best_versions": [
+          {
+            "best_version": "mszczonow-kosciol-20261201T0055Z-master-v1",
+            "best_master_path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
+            "active_source": {
+              "path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
+              "sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+              "bytes": 1641827,
+              "width": 1672,
+              "height": 941,
+              "ref": "283121de9cc471d8c32c0810367328ca2d108767",
+              "availability": "Full bytes verified through connector on main; native compositor input remains blocked."
+            }
+          }
+        ],
+        "latest_full_replay": {
+          "schema_version": 1,
+          "date": "2026-12-15",
+          "run_id": "wallpapers-20261215T1656Z-mszczonow-full-replay",
+          "task_id": "mszczonow-kosciol:BASE",
+          "scene_id": "mszczonow-kosciol",
+          "candidate_id": "mszczonow-kosciol-20261215T1656Z-six-niches-full-v2",
+          "report": "docs/wallpapers/audit/2026-12-15/mszczonow-full-replay-v2.json",
+          "source_commit": "868fc934d440924b5fc938e9d6caae30629c8259",
+          "lease_commit": "12f3877965d008e8bb715b498072e1ac6174c79c",
+          "staged_commit": "ba5298ae60ce5a256184ce0305d2279f1d8147fc",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "FULL_REGISTERED_RGB_REPLAY_VERIFIED_NOT_PRODUCTION",
+          "production_ready": false,
+          "candidate_only": true,
+          "source": {
+            "path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
+            "sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+            "bytes": 1641827,
+            "mode": "RGB",
+            "width": 1672,
+            "height": 941
+          },
+          "patch": {
+            "path": "assets/wallpapers/fixtures/mszczonow-six-niches-20261215/six-niches-patch.png",
+            "sha256": "b3b3ba45abdc66cf1e1c066321e15d9141f1031eed01c2e228431163d43641fb",
+            "bytes": 194888,
+            "bounds": [
+              540,
+              550,
+              1130,
+              660
+            ]
+          },
+          "result": {
+            "path": "assets/wallpapers/candidates/mszczonow-six-niches-full-v2-20261215/master.png",
+            "sha256": "c2f73ca547385115c8c05805e60aff395a382b8075a70027d0f0d20d72ed9aee",
+            "bytes": 1953240,
+            "git_blob_sha": "deccbba8b25fe14d189c2cc26863c155f59b9275",
+            "mode": "RGB",
+            "width": 1672,
+            "height": 941
+          },
+          "metrics": {
+            "source_sha256_verified": true,
+            "patch_sha256_verified": true,
+            "crop_pixels_sha256": "9a0ab934918102964cdf0225a9a8c028c29a44516b23391965cb4e8ad9d1569f",
+            "changed_pixels": 21015,
+            "changed_outside_domain": 0,
+            "unchanged_pixels": 1552337,
+            "full_png_decode_reencode_pixel_exact": true,
+            "staged_full_sha256_readback": true,
+            "sha256_method": "JS SHA-256, abc known-answer self-test, not Python hashlib"
+          },
+          "method": "Full source and patch PNG decode, exact registered patch replay, lossless adaptive-filter fixed-Huffman LZ77 re-encode, full pixel equality after decode. Source caBX provenance chunk omitted in derivative; original retained and lineage explicit. No art generation.",
+          "reference": {
+            "municipal_record": "https://www.bip.mszczonow.pl/plik%2C14848%2Ckarta-adresowa.pdf",
+            "findings": "Indexed municipal description confirms central six niches, center pair glazed. Full PDF inaccessible this run; full original and V2 and previous crop viewed."
+          },
+          "visual_decision": "Full original and full V2 observed alongside earlier actual before/after crop. Six arches, central two glazed and four light blind; clock, spire, portal, cornices, fence and steps intact. Slight horizontal seams above blind fills, compressed proportions and side bays remain. Magenta behind fence is missing ground, not sky; no final alpha.",
+          "next_action": "Use full V2 RGB as best source. Do not repeat padding, domain masks or six-niche replay. Next obtain registered continuous churchyard ground donor behind both fence bays, protect fence and wall; refine blind-niche seams only if material. If no new donor, advance independent Grodzisk repair. No final alpha, roots/crowns, camera freeze or runtime until required reconstruction and audit.",
+          "limitations": [
+            "Native DNS failure persists; native Python replay, hashlib, optimizer and production audit not run. JS replay and staged full byte readback succeeded.",
+            "No new Hiellego donor or missing-master regeneration. No new final BASE, QA, handoff or runtime."
+          ],
+          "active_handoffs": 0,
+          "new_done": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "lease_released": true
         }
       },
       "lease_history": [
@@ -1869,11 +1939,23 @@
           "released_at": "2026-12-15T16:00:00Z",
           "result": "REWORK",
           "report": "docs/wallpapers/audit/2026-12-15/mszczonow-six-niches-pilot.json"
+        },
+        {
+          "id": "wallpapers-20261215T1656Z-mszczonow-full-replay",
+          "run_id": "wallpapers-20261215T1656Z-mszczonow-full-replay",
+          "task_ids": [
+            "mszczonow-kosciol:BASE"
+          ],
+          "started_at": "2026-12-15T16:56:00Z",
+          "expires_at": "2026-12-15T17:50:00Z",
+          "source_commit": "868fc934d440924b5fc938e9d6caae30629c8259",
+          "released_at": "2026-12-15T17:00:00Z",
+          "result": "FULL_REGISTERED_RGB_REPLAY_VERIFIED_NOT_PRODUCTION"
         }
       ],
       "attempts": 3,
-      "updated_at": "2026-12-15",
-      "resume_condition": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
+      "updated_at": "2026-12-15T17:00:00Z",
+      "resume_condition": "Use full V2 RGB as best source. Do not repeat padding, domain masks or six-niche replay. Next obtain registered continuous churchyard ground donor behind both fence bays, protect fence and wall; refine blind-niche seams only if material. If no new donor, advance independent Grodzisk repair. No final alpha, roots/crowns, camera freeze or runtime until required reconstruction and audit."
     },
     {
       "id": "grodzisk-mazowiecki-kosciol:BASE",
@@ -5237,5 +5319,14 @@
     "new_handoffs": 0,
     "active_handoffs": 0,
     "lease_released": true
+  },
+  "last_mszczonow_full_replay_v2": {
+    "report": "docs/wallpapers/audit/2026-12-15/mszczonow-full-replay-v2.json",
+    "candidate_id": "mszczonow-kosciol-20261215T1656Z-six-niches-full-v2",
+    "decision": "FULL_REGISTERED_RGB_REPLAY_VERIFIED_NOT_PRODUCTION",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "sha256": "c2f73ca547385115c8c05805e60aff395a382b8075a70027d0f0d20d72ed9aee",
+    "bytes": 1953240,
+    "new_done": 0
   }
 }

@@ -1740,3 +1740,8 @@ Changed three stale iteration routes NEW_BASE -> REPAIR_EXISTING. The previously
 ## 2026-12-15 — Mszczonów: rzeczywisty zarejestrowany patch sześciu blend
 
 `mszczonow-kosciol:BASE` — sześć łuków zamiast siedmiu, środkowa para oszklona, cztery jasne blendy z materiału źródłowego. Zmieniono 21 015 pikseli wycinka 590×110, 0 poza lokalną domeną; pełny staged readback 2/2 SHA-256. Obejrzano źródło, fotografię i przed/po. Pozostają górne szwy blend, proporcje pionowe i boczne blendy, grunt za ogrodzeniem. Oryginał nadal najlepszym pełnym masterem; skrypt replay przygotowany, pełny replay i natywny audit niewykonane (DNS). ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-six-niches-pilot.json).
+
+
+## 2026-12-15 — Mszczonów: pełny master RGB V2 po zarejestrowanej korekcie sześciu blend
+
+`mszczonow-kosciol:BASE` — pełny replay wcześniejszego patcha na dokładnym oryginale 1672×941, 21 015 zmienionych pikseli, 0 poza domeną, pełne dekodowanie i zgodność pikseli po kodowaniu, pełny staged readback SHA-256. V2 wybrany jako najlepszy roboczy master; oryginał zachowany. Dwa środkowe okna i cztery blendy widoczne w pełnym kadrze. Nadal brak ciągłego gruntu za ogrodzeniem, finalnej alfy, natywnego audytu i kompozytów produkcyjnych. ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji i handoff. Następna czynność: zarejestrowany donor gruntu lub niezależna scena, bez powtarzania replay. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-full-replay-v2.json).
