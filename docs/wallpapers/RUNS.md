@@ -2169,3 +2169,8 @@ Three stale NEW_BASE routes corrected to REPAIR_EXISTING: region-zulawy, region-
 ## 2026-12-15 — Mszczonów: pełny master RGB V2 po zarejestrowanej korekcie sześciu blend
 
 `mszczonow-kosciol:BASE` — pełny replay wcześniejszego patcha na dokładnym oryginale 1672×941, 21 015 zmienionych pikseli, 0 poza domeną, pełne dekodowanie i zgodność pikseli po kodowaniu, pełny staged readback SHA-256. V2 wybrany jako najlepszy roboczy master; oryginał zachowany. Dwa środkowe okna i cztery blendy widoczne w pełnym kadrze. Nadal brak ciągłego gruntu za ogrodzeniem, finalnej alfy, natywnego audytu i kompozytów produkcyjnych. ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji i handoff. Następna czynność: zarejestrowany donor gruntu lub niezależna scena, bez powtarzania replay. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-full-replay-v2.json).
+
+
+## 2026-12-15 — Grodzisk Mazowiecki: zarejestrowany rdzeń żaluzji wieży
+
+`grodzisk-mazowiecki-kosciol:BASE` — oryginał 1672×941, SHA-256 zgodny; trzy górne rdzenie żaluzji (6169 pikseli) oddzielone od dolnego łuku (2501 pikseli), 0 nakładających się obszarów, zachowane RGB rdzeni, 3/3 pełny staged readback. Obejrzano źródło, fotografie oraz porównanie maski i wycięcia. To materiał do lokalnej korekty prostokątnych górnych otworów, nie naprawa geometrii ani gotowe LIGHT/DEPTH. Brzegi i część bocznej wnęki nieprzypisane; oryginał nadal najlepszy. ACCEPT_FOR_REPAIR / REWORK / QUEUED; 0 nowych DONE, generacji i handoff. DNS/natywny audit nadal niedostępne. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/grodzisk-louver-ownership-pilot.json).
