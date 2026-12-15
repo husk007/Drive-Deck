@@ -1523,3 +1523,8 @@ Na rzeczywistym odzyskanym foreground V2 (SHA-256 zgodny z rejestrem), po ponown
 
 ## 2026-12-14 — Bielsko-Biała i Wałbrzych: aktualizacja dowodu intake i planu naprawy
 Na przypiętym main f4e36fba6e4d3f3ff915506c0c592be981df98f8 niezależnie zweryfikowano pełne bajty 6/6 plików z receiptów (SHA-256 i rozmiar); oba mastery RGB 1672×941, odpowiednio 2 253 066 B i 2 774 799 B. Obejrzano zgodne z receiptami podglądy JPEG. Bielsko: uzupełniono niezależny dowód pełnego odczytu kandydata z main; Wałbrzych: usunięto przestarzałe oczekiwanie na handoff, wcześniejszy dowód zachowano. Oba REVIEWED, REWORK/QUEUED, bez ponownego transferu; nadal potrzebna odrębna korekta artystyczna i natywny kompozytor. Brak nowych DONE, generacji i QA. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-14/bielsko-walbrzych-intake-main-reconciliation.json).
+
+
+## 2026-12-15 — Wiskitki: maska nieba mastera V4 i kompozyty diagnostyczne
+
+`wiskitki-kosciol:BASE`: rzeczywisty master V4 1672×941, 885372 piksele przezroczyste, 8574 częściowa alfa, 679326 chronionych pikseli bez zmian. Umiarkowana magenta 2011 (twardy klucz) → 76 (maska robocza); obejrzano pełny kompozyt jasny i ciemny. Zachowano RGB V4, dodano maskę/foreground i dwa kompozyty diagnostyczne; 4/4 pełne SHA-256 i rozmiary zgodne. Nadal zielone obwódki i drobny spill; nasadzenia wymagają wiarygodnej rejestracji za ogrodzeniem, role i natywny audit pozostają. ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-matte-pilot.json).

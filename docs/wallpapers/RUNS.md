@@ -2129,3 +2129,8 @@ Three stale NEW_BASE routes corrected to REPAIR_EXISTING: region-zulawy, region-
 ## 2026-12-15 — Wiskitki: lokalna korekta obrysu wież V4
 
 `wiskitki-kosciol:BASE`: usunięto 75 pikseli oderwanych pozostałości okapu poza chronionymi krawędziami dwóch wież, zachowując 1 573 277 pikseli V3. Obejrzano porównanie i pełny master, SHA-256 obu plików po pełnym odczycie z rewizji pośredniej zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Nie usunięto połączonego fragmentu okapu po prawej ani wewnętrznych spoin. Pozostaje właściwa alfa, role, nasadzenia i kompozyty. Bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-gable-seam-pilot.json).
+
+
+## 2026-12-15 — Wiskitki: maska nieba mastera V4 i kompozyty diagnostyczne
+
+`wiskitki-kosciol:BASE`: rzeczywisty master V4 1672×941, 885372 piksele przezroczyste, 8574 częściowa alfa, 679326 chronionych pikseli bez zmian. Umiarkowana magenta 2011 (twardy klucz) → 76 (maska robocza); obejrzano pełny kompozyt jasny i ciemny. Zachowano RGB V4, dodano maskę/foreground i dwa kompozyty diagnostyczne; 4/4 pełne SHA-256 i rozmiary zgodne. Nadal zielone obwódki i drobny spill; nasadzenia wymagają wiarygodnej rejestracji za ogrodzeniem, role i natywny audit pozostają. ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-matte-pilot.json).

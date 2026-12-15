@@ -1705,3 +1705,8 @@ Na main `283121d` zweryfikowano pełne bajty 6/6 plików z receiptów (SHA-256 i
 ## 2026-12-14 — route reconciliation: Zulawy / Wisla / Mazowsze
 
 Changed three stale iteration routes NEW_BASE -> REPAIR_EXISTING. The previously accepted-for-repair original, REVIEWED handoff, current repair plans and status REWORK remain unchanged. Current tree identities and lengths for all 18 source/receipt/REF/camera objects match the commit with prior full SHA-256 readback. No fresh native SHA-256 or art change, no duplicate generation/handoff, no new DONE. [Audit](wallpapers/audit/2026-12-14/remaining-regional-repair-routing.json).
+
+
+## 2026-12-15 — Wiskitki: maska nieba mastera V4 i kompozyty diagnostyczne
+
+`wiskitki-kosciol:BASE`: rzeczywisty master V4 1672×941, 885372 piksele przezroczyste, 8574 częściowa alfa, 679326 chronionych pikseli bez zmian. Umiarkowana magenta 2011 (twardy klucz) → 76 (maska robocza); obejrzano pełny kompozyt jasny i ciemny. Zachowano RGB V4, dodano maskę/foreground i dwa kompozyty diagnostyczne; 4/4 pełne SHA-256 i rozmiary zgodne. Nadal zielone obwódki i drobny spill; nasadzenia wymagają wiarygodnej rejestracji za ogrodzeniem, role i natywny audit pozostają. ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-matte-pilot.json).
