@@ -2134,3 +2134,8 @@ Three stale NEW_BASE routes corrected to REPAIR_EXISTING: region-zulawy, region-
 ## 2026-12-15 — Wiskitki: maska nieba mastera V4 i kompozyty diagnostyczne
 
 `wiskitki-kosciol:BASE`: rzeczywisty master V4 1672×941, 885372 piksele przezroczyste, 8574 częściowa alfa, 679326 chronionych pikseli bez zmian. Umiarkowana magenta 2011 (twardy klucz) → 76 (maska robocza); obejrzano pełny kompozyt jasny i ciemny. Zachowano RGB V4, dodano maskę/foreground i dwa kompozyty diagnostyczne; 4/4 pełne SHA-256 i rozmiary zgodne. Nadal zielone obwódki i drobny spill; nasadzenia wymagają wiarygodnej rejestracji za ogrodzeniem, role i natywny audit pozostają. ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-matte-pilot.json).
+
+
+## 2026-12-15 — Wiskitki: ograniczona korekta zielonych obwódek V4
+
+`wiskitki-kosciol:BASE`: rzeczywisty RGBA 1672×941, 2945 zmienionych pikseli, 0 zmian alfa; lokalne domeny dachów, krzyży, lampy i ogrodzenia. Obejrzano porównanie i jasny/ciemny kompozyt diagnostyczny (połowa rozdzielczości), 4/4 pełne readback SHA-256 z `3067a22`. Zachowano RGB V4, wcześniejszą maskę i historię. ACCEPT_FOR_REPAIR / REWORK / QUEUED, nie BASE DONE. Pozostały obwódki cienkich elementów i magenta, brak zweryfikowanych punktów nasadzeń; natywny audit niedostępny. Brak nowej generacji, handoff i zmian runtime. Raport: [wiskitki-v4-edge-despill-pilot.json](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-edge-despill-pilot.json).
