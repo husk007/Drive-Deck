@@ -33,8 +33,7 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 3,
-    "IN_PROGRESS": 1,
+    "REWORK": 4,
     "TODO": 40
   },
   "scenes": [
@@ -1271,7 +1270,7 @@
       "id": "mszczonow-kosciol:BASE",
       "scene_id": "mszczonow-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "mszczonow-kosciol:REF"
       ],
@@ -1288,16 +1287,17 @@
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-01: PR #16 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained.",
-        "2026-12-01: 2 local matte iterations on actual original fence bays; improved continuity, 7/7 replay identical, no change outside ROI or new artistic master. Remaining terrain and horizon not approved; REWORK. docs/wallpapers/audit/2026-12-01/mszczonow-fence-matte.json"
+        "2026-12-01: 2 local matte iterations on actual original fence bays; improved continuity, 7/7 replay identical, no change outside ROI or new artistic master. Remaining terrain and horizon not approved; REWORK. docs/wallpapers/audit/2026-12-01/mszczonow-fence-matte.json",
+        "2026-12-15: New registered central facade edit domain (28,620 nonzero mask pixels, 3/3 staged SHA-256 readback). The exact source remains unchanged; six central niches with two glazed and four blind confirmed by photo detail. Use actual bounded art edit; not BASE or LIGHT DONE. docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json"
       ],
       "queue_order": -995,
       "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Original and all 3 receipt-listed files independently verified on main at 283121de9cc471d8c32c0810367328ca2d108767. HANDOFF REVIEWED; no duplicate transfer or regeneration. Perform localized artistic reconstruction of the continuous churchyard behind the two fence bays using the pinned original and observed real reference/planting sites, with the ground-exclusion fixture and v2 fence alpha as separate inputs. Keep the ironwork and all source geometry outside the affected area; re-evaluate the residual green fringe and rear fence against the actual reconstructed terrain, not another flat test plate. No repeat of this matte-only experiment without changed art or evidence. The horizon is not frozen, no root anchors accepted, and BASE remains REWORK. Then repair grouped facade windows, corner finials and margin.",
+        "next_action": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable.",
         "progress_evidence_required": true,
         "best_version": "mszczonow-kosciol-20261201T0055Z-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
@@ -1368,7 +1368,7 @@
           "production_ready": false,
           "main_full_native_readback": "PENDING before production DONE"
         },
-        "active_method": "Registered bounded facade edit domain for seven existing lancets and target six central bays (two glazed, four blind), preserving clock, cornices, doorway and source pixels. No artistic edit or production promotion.",
+        "active_method": null,
         "latest_fence_matte": {
           "id": "mszczonow-fence-matte-20261201T1104Z",
           "kind": "candidate_local_fence_isolation_fixture",
@@ -1493,11 +1493,31 @@
           }
         },
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-01/mszczonow-fence-matte.json",
+          "schema_version": 1,
+          "date": "2026-12-15",
+          "run_id": "wallpapers-20261215T1356Z-mszczonow-facade-domain",
+          "task_id": "mszczonow-kosciol:BASE",
+          "scene_id": "mszczonow-kosciol",
+          "report": "docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json",
+          "source_commit": "54736c10c3da779f692b75bd3472a209a5ea3ef4",
+          "source_path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
           "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
-          "alpha_sha256": "ccda3174e371fec0e817c65432287e279bf36935218c8dea028f2d874bcbdf59",
-          "rgba_sha256": "9efce0903ef5340c26321e42ed1587101b15488ff25cfdafa97f7430b5c1bf0c",
-          "progress": "Fence isolation: strong magenta 1288 -> 0 inside ROIs; 15665 fractional-alpha pixels, 7762 recovered vs hard key; separate local extraction for future ground reconstruction."
+          "source_candidate_id": "mszczonow-kosciol-20261201T0055Z-master-v1",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PASS_REGISTERED_FACADE_EDIT_DOMAIN_ONLY",
+          "production_ready": false,
+          "mask_nonzero_pixels": 28620,
+          "mask_core_pixels": 24012,
+          "mask_feather_pixels": 4608,
+          "master_changed_pixels": 0,
+          "staged_commit": "558ec2441b3d41a833b1ed090519078100b2b43c",
+          "staged_full_sha256_readback": 3,
+          "new_done": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "next_action": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
         },
         "remote_candidate_readbacks": [
           {
@@ -1627,7 +1647,35 @@
           },
           "visual_review": "Receipt-matching JPEG viewed; previous ACCEPT_FOR_REPAIR retained, no fresh photographic comparison.",
           "production_ready": false
-        }
+        },
+        "latest_facade_edit_domain": {
+          "schema_version": 1,
+          "date": "2026-12-15",
+          "run_id": "wallpapers-20261215T1356Z-mszczonow-facade-domain",
+          "task_id": "mszczonow-kosciol:BASE",
+          "scene_id": "mszczonow-kosciol",
+          "report": "docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json",
+          "source_commit": "54736c10c3da779f692b75bd3472a209a5ea3ef4",
+          "source_path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
+          "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+          "source_candidate_id": "mszczonow-kosciol-20261201T0055Z-master-v1",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PASS_REGISTERED_FACADE_EDIT_DOMAIN_ONLY",
+          "production_ready": false,
+          "mask_nonzero_pixels": 28620,
+          "mask_core_pixels": 24012,
+          "mask_feather_pixels": 4608,
+          "master_changed_pixels": 0,
+          "staged_commit": "558ec2441b3d41a833b1ed090519078100b2b43c",
+          "staged_full_sha256_readback": 3,
+          "new_done": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "next_action": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
+        },
+        "resume_condition": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
       },
       "lease_history": [
         {
@@ -1663,7 +1711,8 @@
         }
       ],
       "attempts": 3,
-      "updated_at": "2026-12-14T09:03:30Z"
+      "updated_at": "2026-12-14T09:03:30Z",
+      "resume_condition": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
     },
     {
       "id": "grodzisk-mazowiecki-kosciol:BASE",
@@ -4843,5 +4892,32 @@
     "new_generations": 0,
     "new_handoffs": 0,
     "next_action": "Preserve RGB V4, despill RGBA, ground role core and lamp ownership crop. Do not repeat this extraction: remaining lamp rim, lower pole-to-fence transition, red/brown edge and ground/ironwork backing need explicit source-specific contours or actual backing reconstruction. No inferred roots. Prioritize a distinct executable Mszczonow/Grodzisk or Hiellego donor repair if no new registered Wiskitki backing evidence. No camera freeze or BASE/DEPTH/LIGHT DONE."
+  },
+  "last_mszczonow_facade_domain_pilot": {
+    "schema_version": 1,
+    "date": "2026-12-15",
+    "run_id": "wallpapers-20261215T1356Z-mszczonow-facade-domain",
+    "task_id": "mszczonow-kosciol:BASE",
+    "scene_id": "mszczonow-kosciol",
+    "report": "docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json",
+    "source_commit": "54736c10c3da779f692b75bd3472a209a5ea3ef4",
+    "source_path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
+    "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+    "source_candidate_id": "mszczonow-kosciol-20261201T0055Z-master-v1",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PASS_REGISTERED_FACADE_EDIT_DOMAIN_ONLY",
+    "production_ready": false,
+    "mask_nonzero_pixels": 28620,
+    "mask_core_pixels": 24012,
+    "mask_feather_pixels": 4608,
+    "master_changed_pixels": 0,
+    "staged_commit": "558ec2441b3d41a833b1ed090519078100b2b43c",
+    "staged_full_sha256_readback": 3,
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "next_action": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
   }
 }

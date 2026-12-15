@@ -1543,3 +1543,8 @@ Na przypiętym main f4e36fba6e4d3f3ff915506c0c592be981df98f8 niezależnie zweryf
 ## 2026-12-15 — Wiskitki: widoczny rdzeń latarni V4
 
 `wiskitki-kosciol:BASE`: z zarejestrowanego RGBA wyodrębniono 3403 piksele (2122 górna część, 1281 dolny nieprzezroczysty rdzeń), w tym 546 z częściową alfą zachowaną ze źródła. Odwracalny podział wycinka 48×310 na położeniu [670,570,718,880], 0 różnic kanałów przy rekonstrukcji, 0 nakładających się alf. Obejrzano źródło i porównanie; dolny obrys i fragmenty kontaktu z ogrodzeniem pozostają niepełne, czerwono-brązowy brzeg do kontroli, brak rekonstrukcji tła. Trzy pełne staged readback SHA-256 zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED; nie finalna warstwa ani LIGHT. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-lamp-ownership-pilot.json).
+
+
+## 2026-12-15 — Mszczonów: zarejestrowana maska korekty fasady
+
+`mszczonow-kosciol:BASE`: rzeczywisty wycinek RGB 590×110, maska lokalnej edycji i podgląd nakładki. Obejrzano źródło oraz fotograficzny detal: w centralnym pasie sześć blend/otworów, środkowa para oszklona; master zawiera siedem jednakowych oszklonych łuków. Maska 28 620 pikseli (24 012 rdzeń i 4 608 strefa miękka), wycinek [540,550,1130,660], 3/3 pełne staged readback SHA-256. Master bez zmian; maska nie jest poprawioną architekturą ani finalną alfą. Zachowano prior fence/ground fixtures. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Następna czynność: rzeczywisty lokalny art edit, potem odbudowa podłoża za ogrodzeniem; brak nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json).
