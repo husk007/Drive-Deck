@@ -355,7 +355,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -371,10 +371,10 @@
       "queue_order": -996,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives.",
+        "next_action": "Preserve RGB V4, despill RGBA, ground role core and lamp ownership crop. Do not repeat this extraction: remaining lamp rim, lower pole-to-fence transition, red/brown edge and ground/ironwork backing need explicit source-specific contours or actual backing reconstruction. No inferred roots. Prioritize a distinct executable Mszczonow/Grodzisk or Hiellego donor repair if no new registered Wiskitki backing evidence. No camera freeze or BASE/DEPTH/LIGHT DONE.",
         "progress_evidence_required": true,
         "active_method": "Registered source-specific ownership of isolated upper street lamp and conservative visible lower metal core, preserving original RGBA and prior ground roles. Inspect native crop, mask and diagnostic composite; no hidden background reconstruction.",
         "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
@@ -703,89 +703,198 @@
           "source_available": true
         },
         "latest_technical_fixture": {
-          "id": "wiskitki-v4-ground-core-20261215",
-          "kind": "candidate_visible_ground_core_fixture",
-          "run_id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
+          "id": "wiskitki-v4-lamp-ownership-20261215",
+          "schema_version": 1,
+          "date": "2026-12-15",
+          "run_id": "wallpapers-20261215T1202Z-wiskitki-lamp-ownership",
           "task_id": "wiskitki-kosciol:BASE",
           "scene_id": "wiskitki-kosciol",
-          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json",
-          "source_commit": "ba5e07cbdca763e2c11da915e21d5113923c1ca4",
+          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-lamp-ownership-pilot.json",
+          "source_commit": "143a6cbe7305cf99bdca09041562ba667438bf72",
           "source_path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
           "source_sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
           "source_candidate_id": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "decision": "PARTIAL_VISIBLE_GROUND_ROLE_CORE_NOT_PRODUCTION",
+          "decision": "PARTIAL_VISIBLE_LAMP_OWNERSHIP_NOT_PRODUCTION",
           "production_ready": false,
-          "assigned_pixels": 90331,
-          "paving_core_pixels": 69957,
-          "soil_core_pixels": 20374,
+          "assigned_pixels": 3403,
+          "upper_pixels": 2122,
+          "lower_core_pixels": 1281,
+          "partial_alpha_pixels": 546,
           "recomposition_channel_differences": 0,
           "overlap_pixels": 0,
-          "staged_commit": "3fd99ae63bfaf5e97d7ccbc8b8faa9e8ce116e77",
+          "staged_commit": "4eaea127ee68f670304314b0bbbf3dbd967ef604",
           "staged_full_sha256_readback": 3,
           "new_done": 0,
           "new_base_done": 0,
           "new_full_qa": 0,
           "new_generations": 0,
           "new_handoffs": 0,
-          "lease_released": true,
-          "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives.",
-          "files": {
-            "ground-role-core.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-ground-core-20261215/ground-role-core.png",
-              "git_blob_sha": "a6e5673e379f011fdea3e078ae61ee9823120491",
-              "bytes": 14015,
-              "sha256": "ccee8d54f746ecc387c3bc8307a12698f4701d663019b713c139ea0369c12e66",
-              "width": 1672,
-              "height": 941,
-              "decoded_sha256": "44b7dfb8881834040187cf8c45e45e22e41c4354e4517111addf2bda9dac18e4"
-            },
-            "terrain-near-core.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-ground-core-20261215/terrain-near-core.png",
-              "git_blob_sha": "348067efcbb778baf56ef535cb80145dfa686fec",
-              "bytes": 413981,
-              "sha256": "6b5a1f97a64312cc1b3ff0d83f882838ee00095b8203a1e30a8497b42f4189b2",
-              "width": 1672,
-              "height": 941,
-              "decoded_sha256": "f3d71519d7824714aed38ae135c6f7b377629f44dda19e5f39287eaf18610033"
-            },
-            "role-overlay-half.png": {
-              "path": "assets/wallpapers/fixtures/wiskitki-v4-ground-core-20261215/role-overlay-half.png",
-              "git_blob_sha": "ba720bfd8219a2c2837852a2ee97dad4c163e173",
-              "bytes": 552577,
-              "sha256": "15212e52313292ff329e439021278169521bce0b29d518943d01195257ecd383",
-              "width": 836,
-              "height": 471,
-              "decoded_sha256": "9926c695895d382fb9e9e66a376a092e23068eca0a20261224ca34884d21535b"
+          "next_action": "Preserve RGB V4, despill RGBA, ground role core and lamp ownership crop. Do not repeat this extraction: remaining lamp rim, lower pole-to-fence transition, red/brown edge and ground/ironwork backing need explicit source-specific contours or actual backing reconstruction. No inferred roots. Prioritize a distinct executable Mszczonow/Grodzisk or Hiellego donor repair if no new registered Wiskitki backing evidence. No camera freeze or BASE/DEPTH/LIGHT DONE.",
+          "lease_commit": "92b506a183ece7e9d55039c9c8a1c6cfe7b926ba",
+          "method": "Source PNG and decoded RGBA SHA-256 verified. Extract original nonzero alpha above y=760 and opaque lower lamp core only. Ownership 0 unassigned, 85 upper, 170 lower. Exact crop channel reconstruction with complement, no alpha overlap. Stored-deflate PNG encode/decode and staged full byte SHA-256 using JS verified against known test vector and historical hashes.",
+          "metrics": {
+            "source_bytes": 2015458,
+            "source_decoded_sha256": "daf5a020d450d2beaf6e7dd9a4eb77f1ec8543e385685343df91605d57dc43c5",
+            "source_canvas": [
+              1672,
+              941
+            ],
+            "crop_bounds_xyxy": [
+              670,
+              570,
+              718,
+              880
+            ],
+            "upper_cutoff_y": 760,
+            "lower_core_polygon": [
+              [
+                691,
+                760
+              ],
+              [
+                696,
+                760
+              ],
+              [
+                696,
+                789
+              ],
+              [
+                698,
+                798
+              ],
+              [
+                698,
+                804
+              ],
+              [
+                701,
+                811
+              ],
+              [
+                700,
+                845
+              ],
+              [
+                700,
+                854
+              ],
+              [
+                703,
+                862
+              ],
+              [
+                704,
+                869
+              ],
+              [
+                682,
+                869
+              ],
+              [
+                683,
+                861
+              ],
+              [
+                686,
+                854
+              ],
+              [
+                686,
+                843
+              ],
+              [
+                687,
+                812
+              ],
+              [
+                685,
+                807
+              ],
+              [
+                688,
+                799
+              ],
+              [
+                690,
+                789
+              ]
+            ],
+            "files": {
+              "lamp-ownership-crop.png": {
+                "path": "assets/wallpapers/fixtures/wiskitki-v4-lamp-ownership-20261215/lamp-ownership-crop.png",
+                "git_blob_sha": "3c1c286015cc0a2e048be025126951021fbaa251",
+                "bytes": 15258,
+                "sha256": "a45f02f7f1166f699be23397e533ab545b600835631a2823631b4ff107641aaf",
+                "width": 48,
+                "height": 310,
+                "decoded_sha256": "f435bc05b66d9ec1c554536ae54f935dafce48de1dd4911ed8fa48e3ee136234"
+              },
+              "lamp-visible-core-crop.png": {
+                "path": "assets/wallpapers/fixtures/wiskitki-v4-lamp-ownership-20261215/lamp-visible-core-crop.png",
+                "git_blob_sha": "f37bdbdc96a445db2c7fe8e4b2e3e0633f85e789",
+                "bytes": 59898,
+                "sha256": "98c1851545c077cbe0815b93bd3747b0a68d14b59ef349bdf53c9174d7628ce9",
+                "width": 48,
+                "height": 310,
+                "decoded_sha256": "f81e75fcdc26f0daa635c86db8a0dd92ab7bb7f50d1c8bd3c08c3c34c3898fb7"
+              },
+              "before-owned-remainder.png": {
+                "path": "assets/wallpapers/fixtures/wiskitki-v4-lamp-ownership-20261215/before-owned-remainder.png",
+                "git_blob_sha": "ea610e5daa06c8cdbf22746ccb103a3a7d86d9e2",
+                "bytes": 558728,
+                "sha256": "7e2d86489830c1b507fb78f19bbe2a132c259eb2ad17529e99b4e3e426fcff15",
+                "width": 300,
+                "height": 620,
+                "decoded_sha256": "b70de734f2bd5dbd29a39f89d58659bec30f5c7f0b5e6ac906397a370bec30f7"
+              }
             }
-          }
+          },
+          "reference": {
+            "record": "assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
+            "reviewed_photographs": [
+              "https://bi.im-g.pl/im/20/2a/1d/z30582304IH%2CKosciol-parafialny-w-Wiskitkach.jpg",
+              "https://www.dioblina.eu/files/dioblina/styles/fullscreen/public/ugl/0/0/1/kosciol-wszystkich-swietych-i-sw.stanislawa-w-wiskitkach-40498.jpg"
+            ],
+            "findings": "Fence and conifers behind fence confirmed; exact lamp position/type not independently verified. No photographic pixels copied."
+          },
+          "visual_decision": "Inspected full RGBA, enlarged native crop, and source/owned/remainder diagnostic. Upper lamp reads clearly; 546 fractional alpha pixels preserved. Lower core intentionally narrower than true rim; red/brown edge at shoulder and abrupt narrow transition around fence remain. No hidden fence or pavement reconstructed.",
+          "limitations": [
+            "Registered crop, not full canvas or final light mask. Existing upper chroma fringe and lower rim remain.",
+            "Native DNS unavailable; no native audit_assets.py, optimize_png_idat.py or Python hashlib; JS full byte and decoded checks only.",
+            "No final day/night composite, runtime change or new master."
+          ],
+          "candidate_only": true
         },
         "last_progress": {
-          "run_id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
+          "schema_version": 1,
+          "date": "2026-12-15",
+          "run_id": "wallpapers-20261215T1202Z-wiskitki-lamp-ownership",
           "task_id": "wiskitki-kosciol:BASE",
           "scene_id": "wiskitki-kosciol",
-          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json",
-          "source_commit": "ba5e07cbdca763e2c11da915e21d5113923c1ca4",
+          "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-lamp-ownership-pilot.json",
+          "source_commit": "143a6cbe7305cf99bdca09041562ba667438bf72",
           "source_path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
           "source_sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
           "source_candidate_id": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "decision": "PARTIAL_VISIBLE_GROUND_ROLE_CORE_NOT_PRODUCTION",
+          "decision": "PARTIAL_VISIBLE_LAMP_OWNERSHIP_NOT_PRODUCTION",
           "production_ready": false,
-          "assigned_pixels": 90331,
-          "paving_core_pixels": 69957,
-          "soil_core_pixels": 20374,
+          "assigned_pixels": 3403,
+          "upper_pixels": 2122,
+          "lower_core_pixels": 1281,
+          "partial_alpha_pixels": 546,
           "recomposition_channel_differences": 0,
           "overlap_pixels": 0,
-          "staged_commit": "3fd99ae63bfaf5e97d7ccbc8b8faa9e8ce116e77",
+          "staged_commit": "4eaea127ee68f670304314b0bbbf3dbd967ef604",
           "staged_full_sha256_readback": 3,
           "new_done": 0,
           "new_base_done": 0,
           "new_full_qa": 0,
           "new_generations": 0,
           "new_handoffs": 0,
-          "lease_released": true,
-          "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives."
+          "next_action": "Preserve RGB V4, despill RGBA, ground role core and lamp ownership crop. Do not repeat this extraction: remaining lamp rim, lower pole-to-fence transition, red/brown edge and ground/ironwork backing need explicit source-specific contours or actual backing reconstruction. No inferred roots. Prioritize a distinct executable Mszczonow/Grodzisk or Hiellego donor repair if no new registered Wiskitki backing evidence. No camera freeze or BASE/DEPTH/LIGHT DONE."
         },
         "remote_candidate_readbacks": [
           {
@@ -1155,7 +1264,7 @@
         }
       ],
       "updated_at": "2026-12-15",
-      "attempts": 11
+      "attempts": 12
     },
     {
       "id": "mszczonow-kosciol:BASE",
@@ -4704,5 +4813,34 @@
     "new_handoffs": 0,
     "lease_released": true,
     "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives."
+  },
+  "last_wiskitki_v4_lamp_ownership_pilot": {
+    "schema_version": 1,
+    "date": "2026-12-15",
+    "run_id": "wallpapers-20261215T1202Z-wiskitki-lamp-ownership",
+    "task_id": "wiskitki-kosciol:BASE",
+    "scene_id": "wiskitki-kosciol",
+    "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-lamp-ownership-pilot.json",
+    "source_commit": "143a6cbe7305cf99bdca09041562ba667438bf72",
+    "source_path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
+    "source_sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
+    "source_candidate_id": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PARTIAL_VISIBLE_LAMP_OWNERSHIP_NOT_PRODUCTION",
+    "production_ready": false,
+    "assigned_pixels": 3403,
+    "upper_pixels": 2122,
+    "lower_core_pixels": 1281,
+    "partial_alpha_pixels": 546,
+    "recomposition_channel_differences": 0,
+    "overlap_pixels": 0,
+    "staged_commit": "4eaea127ee68f670304314b0bbbf3dbd967ef604",
+    "staged_full_sha256_readback": 3,
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "next_action": "Preserve RGB V4, despill RGBA, ground role core and lamp ownership crop. Do not repeat this extraction: remaining lamp rim, lower pole-to-fence transition, red/brown edge and ground/ironwork backing need explicit source-specific contours or actual backing reconstruction. No inferred roots. Prioritize a distinct executable Mszczonow/Grodzisk or Hiellego donor repair if no new registered Wiskitki backing evidence. No camera freeze or BASE/DEPTH/LIGHT DONE."
   }
 }

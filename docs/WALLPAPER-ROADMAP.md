@@ -1720,3 +1720,8 @@ Changed three stale iteration routes NEW_BASE -> REPAIR_EXISTING. The previously
 ## 2026-12-15 — Wiskitki: widoczne rdzenie gruntu V4
 
 `wiskitki-kosciol:BASE`: rzeczywiste wydzielenie 90 331 pikseli z poprawionego RGBA (69 957 bruk, 20 374 odsłonięta ziemia). Zachowano oryginalne piksele i geometrię; odwracalny podział, 0 różnic kanałów przy rekonstrukcji, 0 nakładających się alf. Obejrzano warstwę i nakładkę; niewielki jasny fragment na końcu lewej rabaty oraz granice krawężników pozostają do weryfikacji. Nie ustalono korzeni, pełnej warstwy terenu ani DEPTH. Trzy pliki SHA-256 po pełnym odczycie ze staged 3fd99ae zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json).
+
+
+## 2026-12-15 — Wiskitki: widoczny rdzeń latarni V4
+
+`wiskitki-kosciol:BASE`: z zarejestrowanego RGBA wyodrębniono 3403 piksele (2122 górna część, 1281 dolny nieprzezroczysty rdzeń), w tym 546 z częściową alfą zachowaną ze źródła. Odwracalny podział wycinka 48×310 na położeniu [670,570,718,880], 0 różnic kanałów przy rekonstrukcji, 0 nakładających się alf. Obejrzano źródło i porównanie; dolny obrys i fragmenty kontaktu z ogrodzeniem pozostają niepełne, czerwono-brązowy brzeg do kontroli, brak rekonstrukcji tła. Trzy pełne staged readback SHA-256 zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED; nie finalna warstwa ani LIGHT. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-lamp-ownership-pilot.json).
