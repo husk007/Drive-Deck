@@ -1,5 +1,10 @@
 
 
+## 2026-12-15 — Wiskitki: lokalna korekta obrysu wież V4
+
+`wiskitki-kosciol:BASE`: usunięto 75 pikseli oderwanych pozostałości okapu poza chronionymi krawędziami dwóch wież, zachowując 1 573 277 pikseli V3. Obejrzano porównanie i pełny master, SHA-256 obu plików po pełnym odczycie z rewizji pośredniej zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Nie usunięto połączonego fragmentu okapu po prawej ani wewnętrznych spoin. Pozostaje właściwa alfa, role, nasadzenia i kompozyty. Bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-gable-seam-pilot.json).
+
+
 ## 2026-12-15 — Wiskitki: połączenie naprawy szczytów i żaluzji
 
 `wiskitki-kosciol:BASE`: V3 zawiera wcześniejszą korektę geometrii V2 i zarejestrowaną poprawkę barwy żaluzji. Wszystkie 1253 piksele poprawki pasują dokładnie do V2; 0 kolizji z wcześniejszą zmianą i 0 zmian poza maską. Obejrzano porównanie wież oraz całą scenę; pełny RGB 1672×941 i dwie diagnostyki z pełnym odczytem SHA-256 w przypiętej rewizji. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pozostają spoiny szczytów, okapy, nasadzenia i właściwa alfa/warstwy oraz natywny audyt. Bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-gable-louver-integration.json).
