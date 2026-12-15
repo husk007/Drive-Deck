@@ -33,8 +33,9 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 4,
-    "TODO": 40
+    "REWORK": 3,
+    "TODO": 40,
+    "IN_PROGRESS": 1
   },
   "scenes": [
     {
@@ -1270,7 +1271,7 @@
       "id": "mszczonow-kosciol:BASE",
       "scene_id": "mszczonow-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "mszczonow-kosciol:REF"
       ],
@@ -1292,10 +1293,19 @@
         "2026-12-15: Native upper-frame fixture 1672x973 adds 32 chroma-only rows; all source pixels retained, cross y8->40. 16:9 top crop loses lower steps; not selected, current coverBottom removes padding. Original best source unchanged. See docs/wallpapers/audit/2026-12-15/mszczonow-upper-frame-pilot.json"
       ],
       "queue_order": -995,
-      "lease": null,
+      "lease": {
+        "id": "wallpapers-20261215T1656Z-mszczonow-full-replay",
+        "run_id": "wallpapers-20261215T1656Z-mszczonow-full-replay",
+        "task_ids": [
+          "mszczonow-kosciol:BASE"
+        ],
+        "started_at": "2026-12-15T16:56:00Z",
+        "expires_at": "2026-12-15T17:50:00Z",
+        "source_commit": "868fc934d440924b5fc938e9d6caae30629c8259"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Keep the exact original RGB as best master until full replay and visual review; retain this registered six-niche patch. Replay on the exact source at [540,550,1130,660] with the supplied script; inspect full native composition and correct recessed blind-niche top seams, vertical proportions and side blind bays where material. Next obtain continuous churchyard ground donor behind both fence bays and verify spire/steps framing. No repeat of padding or domain-only mask. Re-register roles after accepted geometry. No BASE DONE until full native audit, optimized PNG and main readback.",
@@ -1369,7 +1379,7 @@
           "production_ready": false,
           "main_full_native_readback": "PENDING before production DONE"
         },
-        "active_method": "Registered six-niche patch; full native replay and review pending",
+        "active_method": "Full exact source-registered six-niche replay, independent PNG decode and full pixel/byte readback via connector; preserve source, no new art.",
         "latest_fence_matte": {
           "id": "mszczonow-fence-matte-20261201T1104Z",
           "kind": "candidate_local_fence_isolation_fixture",
