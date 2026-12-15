@@ -1553,3 +1553,8 @@ Na przypiętym main f4e36fba6e4d3f3ff915506c0c592be981df98f8 niezależnie zweryf
 ## 2026-12-15 — Mszczonów: odwracalne poszerzenie górnej krawędzi kadru
 
 `mszczonow-kosciol:BASE`: rzeczywisty wariant RGB 1672×973 z dodanymi 32 rzędami istniejącego chroma; 1 573 352 oryginalne piksele zachowane bez zmiany kanałów, krzyż y=8→40. Pełny staged readback SHA-256 2/2. Obejrzano źródło, natywny wariant i porównanie 16:9: górne kadrowanie 16:9 traci dolne schody i bruk, a runtime coverBottom usuwa dodany margines; nie wybrano wariantu jako finalnego kadru. Zachowano oryginał jako najlepszy master, nowy wariant jako opcjonalny zarejestrowany materiał techniczny. Bez korekty fasady i gruntu, finalnej alfy, natywnego audytu, nowych DONE, generacji lub handoff. ACCEPT_FOR_REPAIR / REWORK / QUEUED; następna praca: lokalny art donor fasady i ciągłego gruntu, bez powtarzania samego paddingu. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-upper-frame-pilot.json).
+
+
+## 2026-12-15 — Mszczonów: rzeczywisty zarejestrowany patch sześciu blend
+
+`mszczonow-kosciol:BASE` — sześć łuków zamiast siedmiu, środkowa para oszklona, cztery jasne blendy z materiału źródłowego. Zmieniono 21 015 pikseli wycinka 590×110, 0 poza lokalną domeną; pełny staged readback 2/2 SHA-256. Obejrzano źródło, fotografię i przed/po. Pozostają górne szwy blend, proporcje pionowe i boczne blendy, grunt za ogrodzeniem. Oryginał nadal najlepszym pełnym masterem; skrypt replay przygotowany, pełny replay i natywny audit niewykonane (DNS). ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-six-niches-pilot.json).
