@@ -1,5 +1,10 @@
 
 
+## 2026-12-15 — Wiskitki: nowa metoda naprawy szczytów wież
+
+`wiskitki-kosciol:BASE`: odczytano pełne bajty istniejącego mastera przez konektor i wykonano lokalną rejestrację tekstury jego własnego szczytu na wieżach. Wybrany V2: 5131 zmienionych pikseli, 0 poza domeną, zachowany poprzedni oryginał. Pełny nowy RGB 1672×941 i 4 dowody wizualne zapisano jako kandydat/diagnostyka; 5/5 pełnych hashy zgodnych w przypiętej rewizji przed publikacją. ACCEPT_FOR_REPAIR / REWORK; poprawić spoiny szczytów i resztki okapu, wcześniej zarejestrowane żaluzje i nasadzenia. Brak finalnej alfy, natywnego audytu, nowych generacji, handoff i DONE. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-source-gable-pilot.json).
+
+
 ## 2026-12-14 — Spodek, ograniczenie kadrowania: utrwalono wcześniejsze porównanie diagnostyczne (bez zmiany mastera) i sprawdzono kod w 38f401e. Przy 1920×720 zmiana początku kadru źródłowego 314→177 zachowuje świetlik; odpowiada przesunięciu ok. 157,3 px na ekranie. `placeInSky` i rysowanie foreground obecnie osobno wywołują `coverBottom`, więc przyszła korekta musi współdzielić transform, także dla obliczeń widoczności Słońca/Księżyca. Android Auto korzysta z tego samego `drawWallpaper`. Nie rozszerzać grafiki wyłącznie dla tej usterki. Brak nowego DONE, generacji, handoffu; pozostaje REWORK. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-14/spodek-viewport-anchor-contract.json).
 
 

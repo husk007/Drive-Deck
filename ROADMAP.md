@@ -1,5 +1,10 @@
 
 
+## 2026-12-15 — Wiskitki: nowa metoda naprawy szczytów wież
+
+`wiskitki-kosciol:BASE`: odczytano pełne bajty istniejącego mastera przez konektor i wykonano lokalną rejestrację tekstury jego własnego szczytu na wieżach. Wybrany V2: 5131 zmienionych pikseli, 0 poza domeną, zachowany poprzedni oryginał. Pełny nowy RGB 1672×941 i 4 dowody wizualne zapisano jako kandydat/diagnostyka; 5/5 pełnych hashy zgodnych w przypiętej rewizji przed publikacją. ACCEPT_FOR_REPAIR / REWORK; poprawić spoiny szczytów i resztki okapu, wcześniej zarejestrowane żaluzje i nasadzenia. Brak finalnej alfy, natywnego audytu, nowych generacji, handoff i DONE. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-source-gable-pilot.json).
+
+
 ## 2026-12-13 — Spodek: lokalna korekta obwódki dachu i świetlika
 
 `katowice-spodek:BASE`: odczytano dokładny wcześniejszy V2 (11/11 plików manifestu archiwum zweryfikowanych) i ponownie obejrzano zdjęcie od MCK. V2 korekty RGB przyjęto do dalszej naprawy: 3 558 pikseli na zewnętrznym konturze, bez zmiany alfy i geometrii; średnia odchyłka chromatyczności względem lokalnego metalu 26,57 → 4,00, maksymalna różnica luminancji 0,554 poziomu kanału. Cztery kompozyty przed/po na zachowanych tłach kontrolnych, 7/7 kontroli archiwalnym check_file, 10/10 plików powtarzalnych i niezależny replay identyczny. Optymalizacja bezstratna 68 296 B. Zachowano oryginał. Kandydat lokalny, nie handoff; skrypt odtwarzający opublikowany, binarny readback i pełny audyt nadal nieprzeprowadzone. Do następnej pracy: rzeczywisty donor oszklenia i podpór/ramp, nie ponawiać tej korekty koloru. Hiellego: dodatkowy odzyskany donor z łukiem ceglanym i bez nawierzchni/poręczy nie pasuje do celu, HOLD bez zmian. 62/610 DONE, 0/49 BASE, 0/49 QA, 0 generacji/handoffów; lease zwolniony. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json).

@@ -2114,3 +2114,8 @@ Na main `283121d` zweryfikowano pełne bajty 6/6 plików z receiptów (SHA-256 i
 ## 2026-12-14 — remaining regional repair routing
 
 Three stale NEW_BASE routes corrected to REPAIR_EXISTING: region-zulawy, region-dolina-wisly, region-mazowsze. 18/18 immutable object IDs and lengths match prior verified main; prior SHA-256 evidence retained, fresh full hash attempt failed RPC. No pixel repair, no new handoff, no new DONE. 62/610 DONE, 0/49 BASE, 0/49 QA. [Audit](audit/2026-12-14/remaining-regional-repair-routing.json).
+
+
+## 2026-12-15 — Wiskitki: nowa metoda naprawy szczytów wież
+
+`wiskitki-kosciol:BASE`: odczytano pełne bajty istniejącego mastera przez konektor i wykonano lokalną rejestrację tekstury jego własnego szczytu na wieżach. Wybrany V2: 5131 zmienionych pikseli, 0 poza domeną, zachowany poprzedni oryginał. Pełny nowy RGB 1672×941 i 4 dowody wizualne zapisano jako kandydat/diagnostyka; 5/5 pełnych hashy zgodnych w przypiętej rewizji przed publikacją. ACCEPT_FOR_REPAIR / REWORK; poprawić spoiny szczytów i resztki okapu, wcześniej zarejestrowane żaluzje i nasadzenia. Brak finalnej alfy, natywnego audytu, nowych generacji, handoff i DONE. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-source-gable-pilot.json).
