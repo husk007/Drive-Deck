@@ -1,5 +1,10 @@
 
 
+## 2026-12-15 — Grodzisk Mazowiecki: pełny master nadproży V2
+
+`grodzisk-mazowiecki-kosciol:BASE`: zintegrowano poprzednią poprawkę z pełnym RGB 1672×941 i skorygowano boczne nadproże w perspektywie. 3662 zmienione piksele względem oryginału, 608 względem poprzedniej poprawki bocznej, zero poza zakresem i na dolnym łuku. Obejrzano pełny master oraz porównanie; nowy najlepszy master roboczy, ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pełny SHA-256 staged 2/2; brak natywnego audytu, alfy i kompozytów. Brak nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/grodzisk-rectangular-lintels-full-v2.json).
+
+
 ## 2026-12-15 — Grodzisk Mazowiecki: miejscowa korekta nadproży
 
 `grodzisk-mazowiecki-kosciol:BASE`: rzeczywista poprawka RGB w zarejestrowanym fragmencie 182×397; 3499 zmienionych pikseli (1464/1471/564), dolny łuk bez zmian. Dwa otwory frontowe prostokątne; boczny ma nadal pozostałość łuku. Oryginał pełny zachowany, poprawka do dalszej naprawy. Dwa pliki pełny SHA-256 readback z rewizji pośredniej. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Bez nowych DONE, generacji lub handoff; DNS nadal blokuje natywny audyt. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/grodzisk-rectangular-lintels-pilot.json).
