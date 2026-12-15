@@ -33,8 +33,7 @@
   },
   "status_counts": {
     "DONE": 4,
-    "REWORK": 3,
-    "IN_PROGRESS": 1,
+    "REWORK": 4,
     "TODO": 40
   },
   "scenes": [
@@ -1271,7 +1270,7 @@
       "id": "mszczonow-kosciol:BASE",
       "scene_id": "mszczonow-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "mszczonow-kosciol:REF"
       ],
@@ -1289,25 +1288,17 @@
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-01: PR #16 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained.",
         "2026-12-01: 2 local matte iterations on actual original fence bays; improved continuity, 7/7 replay identical, no change outside ROI or new artistic master. Remaining terrain and horizon not approved; REWORK. docs/wallpapers/audit/2026-12-01/mszczonow-fence-matte.json",
-        "2026-12-15: New registered central facade edit domain (28,620 nonzero mask pixels, 3/3 staged SHA-256 readback). The exact source remains unchanged; six central niches with two glazed and four blind confirmed by photo detail. Use actual bounded art edit; not BASE or LIGHT DONE. docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json"
+        "2026-12-15: New registered central facade edit domain (28,620 nonzero mask pixels, 3/3 staged SHA-256 readback). The exact source remains unchanged; six central niches with two glazed and four blind confirmed by photo detail. Use actual bounded art edit; not BASE or LIGHT DONE. docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json",
+        "2026-12-15: Native upper-frame fixture 1672x973 adds 32 chroma-only rows; all source pixels retained, cross y8->40. 16:9 top crop loses lower steps; not selected, current coverBottom removes padding. Original best source unchanged. See docs/wallpapers/audit/2026-12-15/mszczonow-upper-frame-pilot.json"
       ],
       "queue_order": -995,
-      "lease": {
-        "id": "wallpapers-20261215T1502Z-mszczonow-upper-frame",
-        "run_id": "wallpapers-20261215T1502Z-mszczonow-upper-frame",
-        "task_ids": [
-          "mszczonow-kosciol:BASE"
-        ],
-        "started_at": "2026-12-15T15:02:32Z",
-        "expires_at": "2026-12-15T15:55:00Z",
-        "source_commit": "e0b2e3d7eb5f6c6dec5a00b0de08019771270be3"
-      },
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable.",
+        "next_action": "Preserve exact original as best art source and the 1672x973 reversible upper-extension fixture as optional registered donor; no repeated upper-pad/crop trial. The native extension preserves every original pixel, but the diagnostic 16:9 top crop loses the bottom steps and paving, and current coverBottom discards the added top margin. Do not select or freeze this alternate as a runtime frame. Resume actual bounded art edit of the six central niches using existing facade domain; obtain a coherent continuous churchyard ground donor behind both fence bays and then use a jointly registered framing solution preserving spire and steps at car viewport. Re-register previous masks only if geometry is actually selected; no inferred roots, no repeated matte-only pass. Continue independent repair if no source-specific art/ground donor available.",
         "progress_evidence_required": true,
         "best_version": "mszczonow-kosciol-20261201T0055Z-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
@@ -1378,7 +1369,7 @@
           "production_ready": false,
           "main_full_native_readback": "PENDING before production DONE"
         },
-        "active_method": "Source-preserving chroma-only upper frame extension with no source pixel resampling; evaluate registered 16:9 crop against full source before deciding. Distinct from facade masks; no art change or production promotion.",
+        "active_method": null,
         "latest_fence_matte": {
           "id": "mszczonow-fence-matte-20261201T1104Z",
           "kind": "candidate_local_fence_isolation_fixture",
@@ -1505,29 +1496,62 @@
         "last_progress": {
           "schema_version": 1,
           "date": "2026-12-15",
-          "run_id": "wallpapers-20261215T1356Z-mszczonow-facade-domain",
+          "run_id": "wallpapers-20261215T1502Z-mszczonow-upper-frame",
           "task_id": "mszczonow-kosciol:BASE",
           "scene_id": "mszczonow-kosciol",
-          "report": "docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json",
-          "source_commit": "54736c10c3da779f692b75bd3472a209a5ea3ef4",
+          "report": "docs/wallpapers/audit/2026-12-15/mszczonow-upper-frame-pilot.json",
+          "source_commit": "e0b2e3d7eb5f6c6dec5a00b0de08019771270be3",
           "source_path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
           "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
           "source_candidate_id": "mszczonow-kosciol-20261201T0055Z-master-v1",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "decision": "PASS_REGISTERED_FACADE_EDIT_DOMAIN_ONLY",
+          "decision": "PASS_SOURCE_PRESERVING_NATIVE_UPPER_EXTENSION_ONLY",
           "production_ready": false,
-          "mask_nonzero_pixels": 28620,
-          "mask_core_pixels": 24012,
-          "mask_feather_pixels": 4608,
-          "master_changed_pixels": 0,
-          "staged_commit": "558ec2441b3d41a833b1ed090519078100b2b43c",
-          "staged_full_sha256_readback": 3,
+          "staged_commit": "b6c08cb79618b0bff4d3c51d30995f62feca0f0a",
+          "staged_full_sha256_readback": 2,
+          "files": [
+            {
+              "path": "assets/wallpapers/fixtures/mszczonow-upper-frame-20261215/upper-frame-native.png",
+              "sha256": "db5edec87db6f06b190cee6350a51e7ab7fda0cf183516d792f121b879925f3e",
+              "bytes": 1999045,
+              "width": 1672,
+              "height": 973,
+              "git_blob": "a724d87453ee202e2a9df2f437f2a94b9294edbc"
+            },
+            {
+              "path": "assets/wallpapers/fixtures/mszczonow-upper-frame-20261215/before-after-16x9.png",
+              "sha256": "b1c086ad5dd7b9292fc68a56e07efe2c1d2f6fbc98886b5410d62b0afece636f",
+              "bytes": 556848,
+              "width": 1116,
+              "height": 314,
+              "git_blob": "f09e4c9cb318d4c7bfe2fd295ad009fca073a6a4"
+            }
+          ],
+          "metrics": {
+            "source_canvas": [
+              1672,
+              941
+            ],
+            "alternate_native_canvas": [
+              1672,
+              973
+            ],
+            "added_top_rows": 32,
+            "added_chroma_pixels": 53504,
+            "preserved_original_pixels": 1573352,
+            "changed_original_channel_bytes": 0,
+            "detected_cross_top_y_before": 8,
+            "detected_cross_top_y_after": 40,
+            "source_decoded_sha256": "4e42e91e5a6fd8ed76c117a0a375fe8132673c86c6ed561791d90668b43ba6f9",
+            "alternate_decoded_sha256": "c46c27d3a2158d4f0178199bf87f3eda15dfa66849b3cf32a36d4150a03e6891",
+            "diagnostic_16x9_bottom_crop_rows": 32
+          },
           "new_done": 0,
           "new_base_done": 0,
           "new_full_qa": 0,
           "new_generations": 0,
           "new_handoffs": 0,
-          "next_action": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
+          "next_action": "Preserve exact original as best art source and the 1672x973 reversible upper-extension fixture as optional registered donor; no repeated upper-pad/crop trial. The native extension preserves every original pixel, but the diagnostic 16:9 top crop loses the bottom steps and paving, and current coverBottom discards the added top margin. Do not select or freeze this alternate as a runtime frame. Resume actual bounded art edit of the six central niches using existing facade domain; obtain a coherent continuous churchyard ground donor behind both fence bays and then use a jointly registered framing solution preserving spire and steps at car viewport. Re-register previous masks only if geometry is actually selected; no inferred roots, no repeated matte-only pass. Continue independent repair if no source-specific art/ground donor available."
         },
         "remote_candidate_readbacks": [
           {
@@ -1685,7 +1709,67 @@
           "new_handoffs": 0,
           "next_action": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
         },
-        "resume_condition": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
+        "resume_condition": "Preserve exact original as best art source and the 1672x973 reversible upper-extension fixture as optional registered donor; no repeated upper-pad/crop trial. The native extension preserves every original pixel, but the diagnostic 16:9 top crop loses the bottom steps and paving, and current coverBottom discards the added top margin. Do not select or freeze this alternate as a runtime frame. Resume actual bounded art edit of the six central niches using existing facade domain; obtain a coherent continuous churchyard ground donor behind both fence bays and then use a jointly registered framing solution preserving spire and steps at car viewport. Re-register previous masks only if geometry is actually selected; no inferred roots, no repeated matte-only pass. Continue independent repair if no source-specific art/ground donor available.",
+        "latest_upper_frame_fixture": {
+          "schema_version": 1,
+          "date": "2026-12-15",
+          "run_id": "wallpapers-20261215T1502Z-mszczonow-upper-frame",
+          "task_id": "mszczonow-kosciol:BASE",
+          "scene_id": "mszczonow-kosciol",
+          "report": "docs/wallpapers/audit/2026-12-15/mszczonow-upper-frame-pilot.json",
+          "source_commit": "e0b2e3d7eb5f6c6dec5a00b0de08019771270be3",
+          "source_path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
+          "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+          "source_candidate_id": "mszczonow-kosciol-20261201T0055Z-master-v1",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "decision": "PASS_SOURCE_PRESERVING_NATIVE_UPPER_EXTENSION_ONLY",
+          "production_ready": false,
+          "staged_commit": "b6c08cb79618b0bff4d3c51d30995f62feca0f0a",
+          "staged_full_sha256_readback": 2,
+          "files": [
+            {
+              "path": "assets/wallpapers/fixtures/mszczonow-upper-frame-20261215/upper-frame-native.png",
+              "sha256": "db5edec87db6f06b190cee6350a51e7ab7fda0cf183516d792f121b879925f3e",
+              "bytes": 1999045,
+              "width": 1672,
+              "height": 973,
+              "git_blob": "a724d87453ee202e2a9df2f437f2a94b9294edbc"
+            },
+            {
+              "path": "assets/wallpapers/fixtures/mszczonow-upper-frame-20261215/before-after-16x9.png",
+              "sha256": "b1c086ad5dd7b9292fc68a56e07efe2c1d2f6fbc98886b5410d62b0afece636f",
+              "bytes": 556848,
+              "width": 1116,
+              "height": 314,
+              "git_blob": "f09e4c9cb318d4c7bfe2fd295ad009fca073a6a4"
+            }
+          ],
+          "metrics": {
+            "source_canvas": [
+              1672,
+              941
+            ],
+            "alternate_native_canvas": [
+              1672,
+              973
+            ],
+            "added_top_rows": 32,
+            "added_chroma_pixels": 53504,
+            "preserved_original_pixels": 1573352,
+            "changed_original_channel_bytes": 0,
+            "detected_cross_top_y_before": 8,
+            "detected_cross_top_y_after": 40,
+            "source_decoded_sha256": "4e42e91e5a6fd8ed76c117a0a375fe8132673c86c6ed561791d90668b43ba6f9",
+            "alternate_decoded_sha256": "c46c27d3a2158d4f0178199bf87f3eda15dfa66849b3cf32a36d4150a03e6891",
+            "diagnostic_16x9_bottom_crop_rows": 32
+          },
+          "new_done": 0,
+          "new_base_done": 0,
+          "new_full_qa": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "next_action": "Preserve exact original as best art source and the 1672x973 reversible upper-extension fixture as optional registered donor; no repeated upper-pad/crop trial. The native extension preserves every original pixel, but the diagnostic 16:9 top crop loses the bottom steps and paving, and current coverBottom discards the added top margin. Do not select or freeze this alternate as a runtime frame. Resume actual bounded art edit of the six central niches using existing facade domain; obtain a coherent continuous churchyard ground donor behind both fence bays and then use a jointly registered framing solution preserving spire and steps at car viewport. Re-register previous masks only if geometry is actually selected; no inferred roots, no repeated matte-only pass. Continue independent repair if no source-specific art/ground donor available."
+        }
       },
       "lease_history": [
         {
@@ -1721,7 +1805,7 @@
         }
       ],
       "attempts": 3,
-      "updated_at": "2026-12-14T09:03:30Z",
+      "updated_at": "2026-12-15T15:02:32Z",
       "resume_condition": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
     },
     {
@@ -4929,5 +5013,65 @@
     "new_generations": 0,
     "new_handoffs": 0,
     "next_action": "Use the new registered 590x110 crop and soft mask as a bounded first art-edit domain on the exact RGB master (SHA-256 cafc3129...). Change seven equal glazed arches in the central belt into the documented six central niches, central pair glazed and four blind; maintain outer pilasters, clock, cornices and portal. The current mask is deliberately narrow; if height or separate side bays require extension, review a new source-specific domain, not a global redraw. Require real edited pixels, exact registration and before/after visual review; no generated result available in this run. Independently reconstruct continuous churchyard behind two fence bays using previous fence alpha and ground-exclusion fixture, then inspect finials, side bays, planting, viewport margin and final layers. No repeated matte-only pass, no inferred roots or production promotion. Continue independent repair if bounded art input is unavailable."
+  },
+  "last_mszczonow_upper_frame_pilot": {
+    "schema_version": 1,
+    "date": "2026-12-15",
+    "run_id": "wallpapers-20261215T1502Z-mszczonow-upper-frame",
+    "task_id": "mszczonow-kosciol:BASE",
+    "scene_id": "mszczonow-kosciol",
+    "report": "docs/wallpapers/audit/2026-12-15/mszczonow-upper-frame-pilot.json",
+    "source_commit": "e0b2e3d7eb5f6c6dec5a00b0de08019771270be3",
+    "source_path": "assets/wallpapers/candidates/mszczonow-kosciol-local-intake-cafc3129344524eb/master.png",
+    "source_sha256": "cafc3129344524ebbf7400c26e89fc557a991d9e6c8105eefcab17ed5fd49d2f",
+    "source_candidate_id": "mszczonow-kosciol-20261201T0055Z-master-v1",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "decision": "PASS_SOURCE_PRESERVING_NATIVE_UPPER_EXTENSION_ONLY",
+    "production_ready": false,
+    "staged_commit": "b6c08cb79618b0bff4d3c51d30995f62feca0f0a",
+    "staged_full_sha256_readback": 2,
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/mszczonow-upper-frame-20261215/upper-frame-native.png",
+        "sha256": "db5edec87db6f06b190cee6350a51e7ab7fda0cf183516d792f121b879925f3e",
+        "bytes": 1999045,
+        "width": 1672,
+        "height": 973,
+        "git_blob": "a724d87453ee202e2a9df2f437f2a94b9294edbc"
+      },
+      {
+        "path": "assets/wallpapers/fixtures/mszczonow-upper-frame-20261215/before-after-16x9.png",
+        "sha256": "b1c086ad5dd7b9292fc68a56e07efe2c1d2f6fbc98886b5410d62b0afece636f",
+        "bytes": 556848,
+        "width": 1116,
+        "height": 314,
+        "git_blob": "f09e4c9cb318d4c7bfe2fd295ad009fca073a6a4"
+      }
+    ],
+    "metrics": {
+      "source_canvas": [
+        1672,
+        941
+      ],
+      "alternate_native_canvas": [
+        1672,
+        973
+      ],
+      "added_top_rows": 32,
+      "added_chroma_pixels": 53504,
+      "preserved_original_pixels": 1573352,
+      "changed_original_channel_bytes": 0,
+      "detected_cross_top_y_before": 8,
+      "detected_cross_top_y_after": 40,
+      "source_decoded_sha256": "4e42e91e5a6fd8ed76c117a0a375fe8132673c86c6ed561791d90668b43ba6f9",
+      "alternate_decoded_sha256": "c46c27d3a2158d4f0178199bf87f3eda15dfa66849b3cf32a36d4150a03e6891",
+      "diagnostic_16x9_bottom_crop_rows": 32
+    },
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "next_action": "Preserve exact original as best art source and the 1672x973 reversible upper-extension fixture as optional registered donor; no repeated upper-pad/crop trial. The native extension preserves every original pixel, but the diagnostic 16:9 top crop loses the bottom steps and paving, and current coverBottom discards the added top margin. Do not select or freeze this alternate as a runtime frame. Resume actual bounded art edit of the six central niches using existing facade domain; obtain a coherent continuous churchyard ground donor behind both fence bays and then use a jointly registered framing solution preserving spire and steps at car viewport. Re-register previous masks only if geometry is actually selected; no inferred roots, no repeated matte-only pass. Continue independent repair if no source-specific art/ground donor available."
   }
 }
