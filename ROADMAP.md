@@ -1,5 +1,10 @@
 
 
+## 2026-12-15 — Grodzisk Mazowiecki: miejscowa korekta nadproży
+
+`grodzisk-mazowiecki-kosciol:BASE`: rzeczywista poprawka RGB w zarejestrowanym fragmencie 182×397; 3499 zmienionych pikseli (1464/1471/564), dolny łuk bez zmian. Dwa otwory frontowe prostokątne; boczny ma nadal pozostałość łuku. Oryginał pełny zachowany, poprawka do dalszej naprawy. Dwa pliki pełny SHA-256 readback z rewizji pośredniej. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Bez nowych DONE, generacji lub handoff; DNS nadal blokuje natywny audyt. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/grodzisk-rectangular-lintels-pilot.json).
+
+
 ## 2026-12-15 — Wiskitki: lokalna korekta obrysu wież V4
 
 `wiskitki-kosciol:BASE`: usunięto 75 pikseli oderwanych pozostałości okapu poza chronionymi krawędziami dwóch wież, zachowując 1 573 277 pikseli V3. Obejrzano porównanie i pełny master, SHA-256 obu plików po pełnym odczycie z rewizji pośredniej zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Nie usunięto połączonego fragmentu okapu po prawej ani wewnętrznych spoin. Pozostaje właściwa alfa, role, nasadzenia i kompozyty. Bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-gable-seam-pilot.json).
