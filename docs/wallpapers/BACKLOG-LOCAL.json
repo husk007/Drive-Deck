@@ -3413,7 +3413,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -3451,25 +3451,15 @@
         "2026-12-16: full registered replay and actual shared day/night comparison verified, 69 patch pixels only; full candidate PNG upload failed, retained reproducible recipe. docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json"
       ],
       "queue_order": -993,
-      "lease": {
-        "id": "wallpapers-20261216T1857Z-skierniewice-registered-roof-pilot",
-        "run_id": "wallpapers-20261216T1857Z-skierniewice-registered-roof-pilot",
-        "task_ids": [
-          "skierniewice-palac-prymasowski:BASE"
-        ],
-        "started_at": "2026-12-16T18:57:28Z",
-        "expires_at": "2026-12-16T19:55:00Z",
-        "source_commit": "94e117e83cf1008e4060752192421f5ec03e6524",
-        "previous_status": "REWORK"
-      },
+      "lease": null,
       "updated_at": "2026-12-16",
       "attempts": 6,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "HOLD",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE.",
+        "next_action": "HOLD this same-source roof/cornice warp method. Retain the exact RGB replacement plus previous V3 matte/delta and cupola patch recipe. Resume only on a new registered artistic donor or a bounded art edit establishing the real continuous roof/cornice and raised horizontal parapet across the central window axes; preserve chimneys and balcony and assess pilaster/window rhythm. Do not retry the same triangular clone, or prior chroma/replay. Continue another independent scene. No camera freeze or BASE DONE.",
         "source_candidates": [
           "skierniewice-palac-prymasowski-20261201T0702Z-master-v1",
           "skierniewice-palac-prymasowski-20261201T2205Z-redelivery-v1",
@@ -3511,7 +3501,7 @@
           "production_ready": false,
           "next_action": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE."
         },
-        "active_method": "Bounded same-source roof/cornice donor pilot to remove false central triangular pediment; inspect before/after, no promotion if poor registration",
+        "active_method": null,
         "latest_technical_fixture": {
           "report": "docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json",
           "decision": "PASS_REGISTERED_REPLAY_AND_ACTUAL_SHARED_SKY_DIAGNOSTIC_ONLY",
@@ -3853,6 +3843,12 @@
             "changed_pixels": 69,
             "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
             "patch_sha256": "93b2566119fc729c7e656ce9384456d4892a7837a109c256491c960867cbb5f4"
+          },
+          {
+            "report": "docs/wallpapers/audit/2026-12-16/skierniewice-roof-donor-rejected.json",
+            "decision": "REJECT_LOCAL_DONOR_PILOT_KEEP_PREVIOUS_MASTER",
+            "changed_pixels": 16349,
+            "progress": false
           }
         ],
         "last_skierniewice_cupola_fullframe_review": {
@@ -3903,6 +3899,14 @@
           ],
           "decoded_rgba_sha256": "ff8f19fbb052d0ef04df9b3078415f79d1870b0ed846a60fbb32b6182572808e",
           "full_png_persisted": false
+        },
+        "failure_key": "SKIERNIEWICE_ROOF_DONOR_TRIANGULAR_SEAM_AND_EAVE_REGISTRATION",
+        "resume_condition": "HOLD this same-source roof/cornice warp method. Retain the exact RGB replacement plus previous V3 matte/delta and cupola patch recipe. Resume only on a new registered artistic donor or a bounded art edit establishing the real continuous roof/cornice and raised horizontal parapet across the central window axes; preserve chimneys and balcony and assess pilaster/window rhythm. Do not retry the same triangular clone, or prior chroma/replay. Continue another independent scene. No camera freeze or BASE DONE.",
+        "last_roof_donor_rejected": {
+          "report": "docs/wallpapers/audit/2026-12-16/skierniewice-roof-donor-rejected.json",
+          "decision": "REJECT_LOCAL_DONOR_PILOT_KEEP_PREVIOUS_MASTER",
+          "changed_rgb_pixels": 16349,
+          "staged_commit": "8abe30d1984b442c1cc9bf44f8f17de0cf668019"
         }
       },
       "last_agent_upload_evidence": {
@@ -7448,5 +7452,19 @@
     "new_handoffs": 0,
     "active_handoffs": 0,
     "lease_released": true
+  },
+  "last_skierniewice_roof_donor_rejected": {
+    "report": "docs/wallpapers/audit/2026-12-16/skierniewice-roof-donor-rejected.json",
+    "id": "wallpapers-20261216T1857Z-skierniewice-registered-roof-pilot",
+    "task_id": "skierniewice-palac-prymasowski:BASE",
+    "decision": "REJECT_LOCAL_DONOR_PILOT_KEEP_PREVIOUS_MASTER",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "iteration_state": "HOLD",
+    "source_commit": "94e117e83cf1008e4060752192421f5ec03e6524",
+    "staged_commit": "8abe30d1984b442c1cc9bf44f8f17de0cf668019",
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "next_action": "HOLD this same-source roof/cornice warp method. Retain the exact RGB replacement plus previous V3 matte/delta and cupola patch recipe. Resume only on a new registered artistic donor or a bounded art edit establishing the real continuous roof/cornice and raised horizontal parapet across the central window axes; preserve chimneys and balcony and assess pilaster/window rhythm. Do not retry the same triangular clone, or prior chroma/replay. Continue another independent scene. No camera freeze or BASE DONE."
   }
 }
