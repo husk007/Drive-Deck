@@ -1,3 +1,9 @@
+
+
+## 2026-12-16 — Grodzisk Mazowiecki: lokalna alfa krzyża V3 i styk z dachem
+
+`grodzisk-mazowiecki-kosciol:BASE`: pięć wejść z pełnym SHA-256, CRC i dekodowaniem PNG. Dokładne odtworzenie 254/254 zmienionych pikseli dawcy na rzeczywistym RGB V2 (maks. błąd 0); brak zmian poza domeną. Wydzielono roboczy RGBA 64×74 i porównano na faktycznym niebie day/night. Obejrzano powiększenie: brak silnego magentowego rdzenia według lokalnej metryki, ale pozostał delikatny brzeg i możliwa mikroszczelina przy styku z dachem. Alfa dachu szacunkowa, przy rekonstrukcji na idealnej magencie 133 piksele mają błąd >1, maks. 5. Dwa pliki z pełnym staged readback SHA-256. Pełny V3 RGB pozostaje najlepszym masterem; ACCEPT_FOR_REPAIR / REWORK / QUEUED. DNS nadal niedostępny, brak natywnego audytu, finalnej alfy i pełnego kompozytu. Nie ponawiać identycznego testu; nowa metoda artystyczna dla kruchty/hełmu/ukrytego gruntu lub inna scena. Bez generacji, handoffów, runtime i DONE; 62/610, ze scenami lokalnymi 66/658; BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-16/grodzisk-cross-alpha-contact.json).
+
 # Dziennik produkcji tapet
 
 ## 2026-11-22 — rozpoczęcie assets-v1

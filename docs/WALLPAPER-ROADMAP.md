@@ -1,5 +1,11 @@
 
 
+## 2026-12-16 — Grodzisk Mazowiecki: lokalna alfa krzyża V3 i styk z dachem
+
+`grodzisk-mazowiecki-kosciol:BASE`: pięć wejść z pełnym SHA-256, CRC i dekodowaniem PNG. Dokładne odtworzenie 254/254 zmienionych pikseli dawcy na rzeczywistym RGB V2 (maks. błąd 0); brak zmian poza domeną. Wydzielono roboczy RGBA 64×74 i porównano na faktycznym niebie day/night. Obejrzano powiększenie: brak silnego magentowego rdzenia według lokalnej metryki, ale pozostał delikatny brzeg i możliwa mikroszczelina przy styku z dachem. Alfa dachu szacunkowa, przy rekonstrukcji na idealnej magencie 133 piksele mają błąd >1, maks. 5. Dwa pliki z pełnym staged readback SHA-256. Pełny V3 RGB pozostaje najlepszym masterem; ACCEPT_FOR_REPAIR / REWORK / QUEUED. DNS nadal niedostępny, brak natywnego audytu, finalnej alfy i pełnego kompozytu. Nie ponawiać identycznego testu; nowa metoda artystyczna dla kruchty/hełmu/ukrytego gruntu lub inna scena. Bez generacji, handoffów, runtime i DONE; 62/610, ze scenami lokalnymi 66/658; BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-16/grodzisk-cross-alpha-contact.json).
+
+
+
 ## 2026-12-16 — Grodzisk Mazowiecki: krzyż na szczycie fasady, pełny V3
 
 `grodzisk-mazowiecki-kosciol:BASE`: rzeczywisty master V2 i dwie fotografie porównawcze obejrzane; brakujący krzyż szczytu przywrócono z zarejestrowanego dawcy z tej samej ilustracji, bez kopiowania fotografii. V2 lokalnej poprawki przesunięta o 2 px, ochrona 8 pikseli poza niebem. Pełny V3 RGB 1672×941: 254 zmienione piksele, 1 573 098 bez zmian, zero zmian poza domeną. Bezstratne kodowanie 2 112 819 B; odczyt etapowy 3/3 SHA-256, pełny roundtrip bez różnic. Obejrzano powiększenie i cały V3; drobny styk krzyża z dachem pozostaje do sprawdzenia przy alfach, dawca przybliża ornament. ACCEPT_FOR_REPAIR / REWORK / QUEUED; natywny DNS niedostępny, brak końcowej alfy, natywnego audytu i kompozytu. Pozostały kruchta, hełm, zaplecze żywopłotu i warstwy. Bez nowych generacji, handoffów, runtime i DONE; 62/610, ze scenami lokalnymi 66/658; BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-16/grodzisk-gable-cross-full-v3.json).
