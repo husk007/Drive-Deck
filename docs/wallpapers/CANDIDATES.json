@@ -9890,6 +9890,30 @@
       "staged_full_sha256_readback": true,
       "production_ready": false,
       "production_approved": false
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol-20261216T1201Z-v4-full-matte",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "task_id": "grodzisk-mazowiecki-kosciol:BASE",
+      "status": "REWORK",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "visual_accepted": true,
+      "repo_path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/foreground-v4.png",
+      "origin": "deterministic full-frame technical foreground from RGB V4; not new art",
+      "source_candidate_id": "grodzisk-mazowiecki-kosciol-20261216T0804Z-porch-fanlight-full-v4",
+      "source_commit": "f0672cb98677b4160cdbce5c893e73719127cf42",
+      "sha256": "5b7d7f51f00873f3716e5a0bfc5bc38cbbbbd6d3121492a8a766e924f8118083",
+      "bytes": 1760160,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "git_blob_sha": "f2d27cd0bd0a776906559fe0c649909c763e96eb",
+      "visual_decision": "Viewed full RGB V4, full alpha, full native RGBA and half-scale day/night composite using real shared sky bytes. The two crosses, tower silhouette, thin lamp and tower balcony are retained; magenta sky is removed and porch fanlight is preserved. Native foreground over black reveals visible green/cyan rim, especially tower railing, roof and lamp. The reference dated 2021 and published 2025 gallery show different helm/porch geometry. Door arch and porch cross remain unresolved; hedge is baked. Night composite is a sky-only diagnostic without night lighting. No production acceptance or camera freeze.",
+      "repair_plan": "Preserve the accepted RGB V4 and its separate full-frame candidate matte, foreground and exact edge RGB replacement map. Do not repeat this matte on unchanged V4; visible green/cyan edge on tower balcony, roof and lamp remains, only bounded material-aware neutralization on changed evidence. Next distinct registered artistic correction: shallow entrance without misplaced glazed transom and porch roof cross, compact tower helm, or coherent hedge backing; advance independent scene if no actual donor. Recompute affected matte after geometry changes. Split architecture/terrain/vegetation and audit actual final layers before DONE.",
+      "report": "docs/wallpapers/audit/2026-12-16/grodzisk-v4-full-matte.json",
+      "production_ready": false,
+      "production_approved": false,
+      "staged_full_sha256_readback": 4
     }
   ],
   "last_reference_batch": {
@@ -20626,6 +20650,167 @@
         "Fanlight donor approximates the real details. V4 is RGB candidate with chroma sky, not a finished production layer."
       ],
       "previous_resume_condition": "Retain original RGB as best full master and this crop as a source-specific repair donor. Two front upper apertures now have rectangular lintels; side aperture still shows a rounded ghost/ragged upper edge. Next isolate and reconstruct side lintel in perspective (not repeat row cloning over unchanged arch), refine front top seam if visible in full view, then apply verified crop to full original with protected-domain check. Helm/porch, gable cross and hedge backing remain unresolved. No camera freeze or BASE DONE. Native audit, export and full readback required."
+    },
+    {
+      "id": "grodzisk-mazowiecki-kosciol-20261216T1201Z-v4-full-matte",
+      "task_id": "grodzisk-mazowiecki-kosciol:BASE",
+      "scene_id": "grodzisk-mazowiecki-kosciol",
+      "date": "2026-12-16",
+      "report": "docs/wallpapers/audit/2026-12-16/grodzisk-v4-full-matte.json",
+      "run_id": "wallpapers-20261216T1201Z-grodzisk-v4-matte",
+      "source_commit": "f0672cb98677b4160cdbce5c893e73719127cf42",
+      "lease_commit": "d0889f73a752556224b4f1d1d30ce3ecbf90aad2",
+      "staged_commit": "18b2635a076e0fca6e4761522910c5a060d92ebe",
+      "decision": "ACCEPT_FOR_REPAIR_FULL_V4_MATTE_TECHNICAL_CANDIDATE",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "status": "REWORK",
+      "best_master_path": "assets/wallpapers/candidates/grodzisk-porch-fanlight-full-v4-20261216/master.png",
+      "technical_foreground_path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/foreground-v4.png",
+      "source": {
+        "path": "assets/wallpapers/candidates/grodzisk-porch-fanlight-full-v4-20261216/master.png",
+        "sha256": "29b637ec0dc2afc219d08af3d6014b32107ecc99f6b3c008913eae780e3f037f",
+        "bytes": 2157837
+      },
+      "shared_sky_sources": [
+        {
+          "path": "assets/wallpapers/shared/sky_day.png",
+          "bytes": 2361489,
+          "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020"
+        },
+        {
+          "path": "assets/wallpapers/shared/sky_night.png",
+          "bytes": 2361476,
+          "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c"
+        }
+      ],
+      "references": [
+        "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/reference.json",
+        "https://www.przegladregionalny.pl/galeria/132%2Ckosciol-p-w-sw-anny-w-grodzisku-mazowieckim-galeria-zdjec",
+        "https://zabytek.pl/pl/obiekty/grodzisk-mazowiecki-kosciol-par-pw-sw-anny"
+      ],
+      "method": {
+        "core": "y<780, min(R,B)-G>190, G<40, min(R,B)>210; median key from core",
+        "eligible": "y<780, excess>12, four Manhattan dilation steps or fine ROI or excess>65",
+        "fine_rois_xyxy": [
+          [
+            505,
+            0,
+            583,
+            112
+          ],
+          [
+            481,
+            117,
+            621,
+            234
+          ],
+          [
+            43,
+            515,
+            105,
+            675
+          ],
+          [
+            780,
+            250,
+            820,
+            300
+          ]
+        ],
+        "projection": "nearest protected pixel on expanding Chebyshev ring, max 12, choose least squared distance within first ring; project onto key-to-donor vector; delicate pixels cap by chroma ratio; one fallback ratio",
+        "despill": "unmix using quantized alpha, bound violet excess to 12 in eligible domain; cap green excess to 12 in fine partial-alpha ROI only; zero RGB where alpha zero",
+        "delta": "RGBA replacement values for changed visible RGB with alpha 255 as binary selector; other pixels zero; reconstruct from original RGB, alpha L and delta, zero RGB where alpha zero",
+        "composite": "straight alpha blend in sRGB with real 2048x1152 shared PNG skies decoded including palette; pixel-center bilinear resize to 1672x941; preview 2x2 average to 836x470 each, last source row omitted from preview only; not final lighting",
+        "encoding": "PNG adaptive row filters and fixed-Huffman LZ77, decoded exact pixel equality; no ancillary color metadata preserved; candidate only"
+      },
+      "metrics": {
+        "width": 1672,
+        "height": 941,
+        "key_rgb": [
+          252,
+          2,
+          251
+        ],
+        "sky_core_pixels": 879522,
+        "transparent_pixels": 879524,
+        "partial_alpha_pixels": 7710,
+        "opaque_pixels": 686118,
+        "partial_fine_roi": 3501,
+        "changed_visible_rgb_pixels": 7777,
+        "changed_opaque_rgb_pixels": 67,
+        "protected_pixels_changed": 0,
+        "ground_below_y780_changed": 0,
+        "edge_without_donor": 1,
+        "strong_magenta_visible_before": 4443,
+        "strong_magenta_visible_after": 0
+      },
+      "outputs": [
+        {
+          "path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/alpha-v4.png",
+          "blob": "7cdefd3b98ec3eb20b84fbd9a7627acd4687580e",
+          "bytes": 29469,
+          "sha256": "c6fd4819f13d3a2b61e04a3ba60cd3867fdb7a087219a3259406c10816a10a14",
+          "width": 1672,
+          "height": 941,
+          "mode": "L",
+          "png_roundtrip_exact": true,
+          "staged_full_readback": true
+        },
+        {
+          "path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/edge-rgb-delta-v4.png",
+          "blob": "e139e70917a5e0211bbf52dfd6530e867544ed26",
+          "bytes": 81924,
+          "sha256": "81563f937abf4b05f7a35904480e4af1f11b59bb96f427eae9534b3bf46c1d1e",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "png_roundtrip_exact": true,
+          "staged_full_readback": true
+        },
+        {
+          "path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/day-night-full-preview-v4.png",
+          "blob": "ea0cf8d4dd9a104f6466cd4fcbb2583a158ef6b2",
+          "bytes": 790503,
+          "sha256": "2eeffe30734c19cb4cf2dcbafab78536e16b3330806835f1e441c61085c58098",
+          "width": 836,
+          "height": 940,
+          "mode": "RGB",
+          "png_roundtrip_exact": true,
+          "staged_full_readback": true
+        },
+        {
+          "path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/foreground-v4.png",
+          "blob": "f2d27cd0bd0a776906559fe0c649909c763e96eb",
+          "bytes": 1760160,
+          "sha256": "5b7d7f51f00873f3716e5a0bfc5bc38cbbbbd6d3121492a8a766e924f8118083",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "png_roundtrip_exact": true,
+          "staged_full_readback": true
+        }
+      ],
+      "visual_decision": "Viewed full RGB V4, full alpha, full native RGBA and half-scale day/night composite using real shared sky bytes. The two crosses, tower silhouette, thin lamp and tower balcony are retained; magenta sky is removed and porch fanlight is preserved. Native foreground over black reveals visible green/cyan rim, especially tower railing, roof and lamp. The reference dated 2021 and published 2025 gallery show different helm/porch geometry. Door arch and porch cross remain unresolved; hedge is baked. Night composite is a sky-only diagnostic without night lighting. No production acceptance or camera freeze.",
+      "next_action": "Preserve the accepted RGB V4 and its separate full-frame candidate matte, foreground and exact edge RGB replacement map. Do not repeat this matte on unchanged V4; visible green/cyan edge on tower balcony, roof and lamp remains, only bounded material-aware neutralization on changed evidence. Next distinct registered artistic correction: shallow entrance without misplaced glazed transom and porch roof cross, compact tower helm, or coherent hedge backing; advance independent scene if no actual donor. Recompute affected matte after geometry changes. Split architecture/terrain/vegetation and audit actual final layers before DONE.",
+      "verification": {
+        "source_full_sha256": true,
+        "staged_full_sha256_readback": 4,
+        "sha256_method": "JavaScript verified against known SHA-256 vector; PNG CRC, zlib Adler and full pixel roundtrip",
+        "native_dns": "failed name resolution",
+        "audit_assets": false,
+        "optimize_png_idat": false,
+        "final_qa": false,
+        "final_main_readback_required": true
+      },
+      "new_generations": 0,
+      "new_handoffs": 0,
+      "active_handoffs": 0,
+      "new_done": 0,
+      "new_base_done": 0,
+      "new_full_qa": 0,
+      "production_ready": false,
+      "candidate_only": true,
+      "lease_released": true
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -33054,5 +33239,44 @@
     "active_handoffs": 0,
     "production_ready": false,
     "next_action": "Keep the full V4 and historical V3. Do not repeat this fanlight/plaster repair unless the small remaining seam is material. Next distinct registered art/donor correction: actual shallow entrance arch without misplaced glazed transom and ornate porch roof cross; then compact tower helm, hedge backing, full sky matte and separated layers. If no suitable registered donor, advance an independent scene. Native audit, optimization, actual composites and final readback required; no freeze or DONE."
+  },
+  "last_grodzisk_v4_full_matte": {
+    "id": "grodzisk-mazowiecki-kosciol-20261216T1201Z-v4-full-matte",
+    "report": "docs/wallpapers/audit/2026-12-16/grodzisk-v4-full-matte.json",
+    "decision": "ACCEPT_FOR_REPAIR_FULL_V4_MATTE_TECHNICAL_CANDIDATE",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "source_commit": "f0672cb98677b4160cdbce5c893e73719127cf42",
+    "best_master_path": "assets/wallpapers/candidates/grodzisk-porch-fanlight-full-v4-20261216/master.png",
+    "technical_foreground_path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/foreground-v4.png",
+    "sha256": "5b7d7f51f00873f3716e5a0bfc5bc38cbbbbd6d3121492a8a766e924f8118083",
+    "bytes": 1760160,
+    "metrics": {
+      "width": 1672,
+      "height": 941,
+      "key_rgb": [
+        252,
+        2,
+        251
+      ],
+      "sky_core_pixels": 879522,
+      "transparent_pixels": 879524,
+      "partial_alpha_pixels": 7710,
+      "opaque_pixels": 686118,
+      "partial_fine_roi": 3501,
+      "changed_visible_rgb_pixels": 7777,
+      "changed_opaque_rgb_pixels": 67,
+      "protected_pixels_changed": 0,
+      "ground_below_y780_changed": 0,
+      "edge_without_donor": 1,
+      "strong_magenta_visible_before": 4443,
+      "strong_magenta_visible_after": 0
+    },
+    "staged_full_sha256_readback": 4,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "production_ready": false,
+    "next_action": "Preserve the accepted RGB V4 and its separate full-frame candidate matte, foreground and exact edge RGB replacement map. Do not repeat this matte on unchanged V4; visible green/cyan edge on tower balcony, roof and lamp remains, only bounded material-aware neutralization on changed evidence. Next distinct registered artistic correction: shallow entrance without misplaced glazed transom and porch roof cross, compact tower helm, or coherent hedge backing; advance independent scene if no actual donor. Recompute affected matte after geometry changes. Split architecture/terrain/vegetation and audit actual final layers before DONE."
   }
 }
