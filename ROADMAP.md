@@ -1,4 +1,9 @@
 
+## 2026-12-16 — Grodzisk Mazowiecki: pełny master V4, półkoliste okno kruchty
+
+Fotografia z 13.05.2021 i galeria opublikowana 14.02.2025 potwierdzają półkoliste okno z promienistymi szprosami w szczycie kruchty. Usunięto błędny relief V3 i odtworzono okno z dawcy z tej samej ilustracji. 3613 zmienionych pikseli, 1 569 739 zachowanych, zero zmian poza domeną. Pełny RGB 1672×941, 2 157 837 B; pełny SHA-256 po odczycie etapowym 5/5, bezstratny roundtrip. ACCEPT_FOR_REPAIR / REWORK / QUEUED; V3 zachowany. Pozostaje dolne przeszklenie nad drzwiami, krzyż kruchty, hełm, zaplecze żywopłotu i końcowy eksport/QA. DNS natywny niedostępny; brak pełnego audytu i kompozytu. 0 nowych DONE/generacji/handoffów; 62/610, ze scenami lokalnymi 66/658, BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-16/grodzisk-porch-fanlight-full-v4.json).
+
+
 
 ## 2026-12-16 — Grodzisk Mazowiecki: lokalna alfa krzyża V3 i styk z dachem
 
