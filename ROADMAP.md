@@ -1,4 +1,9 @@
 
+## 2026-12-17 — Wiskitki: uzupełnienie widocznego rdzenia podstawy latarni
+
+Pełny przypięty RGBA 1672×941 i poprzednia maska 48×310 zweryfikowane SHA-256. Na podstawie rzeczywistej sylwetki dolnego cokołu y846–871 dodano 143 nieprzypisane, nieprzezroczyste piksele (3403 → 3546); zero zmian dotychczasowej maski i oryginału. Obejrzano faktyczne porównanie 4×: pełniejsza dolna krawędź, lecz schodkowy prawy bark oraz miękki kontakt pozostają nieprzypisane. 4/4 pełny staged readback; ACCEPT_FOR_REPAIR / REWORK / QUEUED, wyłącznie widoczny rdzeń. Nowe zdjęcie powiatu potwierdza żywopłoty, alejki i dojrzałe drzewa, bez rejestracji do obecnego kadru. Następny krok: rzeczywisty zarejestrowany materiał dziedzińca/roślin, nie powtórzenie tej ekstrakcji. Natywny DNS niedostępny, brak finalnego audytu/kompozytu. 0 nowych DONE, generacji i handoffów; 62/610, lokalne 4/48. Raport: docs/wallpapers/audit/2026-12-17/wiskitki-v4-pedestal-contour.json.
+
+
 ## 2026-12-16 — Skierniewice: odrzucony lokalny pilot rekonstrukcji dachu
 
 Odczytano i obejrzano pełny oryginał RGB oraz trzy zdjęcia referencyjne. W ograniczonym obszarze x365 y307, 292×112 przetestowano dawcę dachu/gzymsu z tej samej ilustracji: 16 349 zmienionych pikseli, bez zmiany poza kadrem. Odrzucono próbę: widoczne ukośne szwy, rozciągnięte rąbki dachu i schodkowy gzyms, brak rzeczywistej poziomej attyki. Zachowano poprzedni najlepszy master i receptę V3 + poprawkę latarni. Trzy pliki wyłącznie dowodu negatywnego w fixtures, pełny staged SHA-256 3/3 oraz zgodność oryginału z rejestrem. REWORK/HOLD dla tej metody, nie odrzucenie mastera. Wznowienie po nowym zarejestrowanym donorze lub celowanej edycji artystycznej; bez kolejnej identycznej próby. Natywny DNS niedostępny, brak finalnego QA. Bez generacji/handoffów/DONE; 62/610, ze scenami lokalnymi 66/658; BASE/QA 0/49. Raport: docs/wallpapers/audit/2026-12-16/skierniewice-roof-donor-rejected.json.
