@@ -1961,7 +1961,7 @@
       "id": "grodzisk-mazowiecki-kosciol:BASE",
       "scene_id": "grodzisk-mazowiecki-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "grodzisk-mazowiecki-kosciol:REF"
       ],
@@ -1998,11 +1998,21 @@
         "2026-12-16: ACCEPT_FOR_REPAIR_FULL_V4_MATTE_TECHNICAL_CANDIDATE; docs/wallpapers/audit/2026-12-16/grodzisk-v4-full-matte.json. Full actual V4 candidate matte and shared-sky preview staged readback 4/4; no final production acceptance."
       ],
       "queue_order": -994,
-      "lease": null,
+      "lease": {
+        "id": "wallpapers-20261216T1257Z-grodzisk-metal-edge",
+        "run_id": "wallpapers-20261216T1257Z-grodzisk-metal-edge",
+        "task_ids": [
+          "grodzisk-mazowiecki-kosciol:BASE"
+        ],
+        "started_at": "2026-12-16T12:57:13Z",
+        "expires_at": "2026-12-16T13:50:00Z",
+        "source_commit": "c4dc7c04b8f3b952c7bb15f44bc00b423bb04d29",
+        "previous_status": "REWORK"
+      },
       "updated_at": "2026-12-16",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "next_action": "Preserve the accepted RGB V4 and its separate full-frame candidate matte, foreground and exact edge RGB replacement map. Do not repeat this matte on unchanged V4; visible green/cyan edge on tower balcony, roof and lamp remains, only bounded material-aware neutralization on changed evidence. Next distinct registered artistic correction: shallow entrance without misplaced glazed transom and porch roof cross, compact tower helm, or coherent hedge backing; advance independent scene if no actual donor. Recompute affected matte after geometry changes. Split architecture/terrain/vegetation and audit actual final layers before DONE.",
@@ -3201,7 +3211,8 @@
             }
           ],
           "staged_commit": "18b2635a076e0fca6e4761522910c5a060d92ebe"
-        }
+        },
+        "active_method": "Bounded tower balcony metal chroma correction using V4 actual matte and nearby neutral metal donors; alpha and other materials protected."
       },
       "attempts": 8,
       "failure_key": "GRODZISK_REGISTERED_ART_EDIT_AND_NATIVE_EXPORT_REQUIRED",
