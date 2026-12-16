@@ -2850,7 +2850,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -2887,12 +2887,22 @@
         "2026-12-15: bounded enclosed cupola RGBA repair; 69 selected pixels, selected excess >25 reduced 69 to 0; two full readbacks. Original RGB and V3 retained. docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json"
       ],
       "queue_order": -993,
-      "lease": null,
+      "lease": {
+        "id": "wallpapers-20261216T0200Z-skierniewice-fullframe-cupola",
+        "run_id": "wallpapers-20261216T0200Z-skierniewice-fullframe-cupola",
+        "task_ids": [
+          "skierniewice-palac-prymasowski:BASE"
+        ],
+        "started_at": "2026-12-16T02:00:31Z",
+        "expires_at": "2026-12-16T02:55:00Z",
+        "source_commit": "cff551e44e5536b8c3685615349fba0f18f7ebc3",
+        "previous_status": "REWORK"
+      },
       "updated_at": "2026-12-15",
-      "attempts": 5,
+      "attempts": 6,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Preserve the exact replacement RGB, V3 matte and bounded cupola patch. Do not repeat this chroma pass without a visible new defect. Apply and verify the crop on a full native candidate when available; the architectural priorities remain a registered correction of the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola position and planting before camera freeze, and recompute affected alpha after geometry changes. Advance another executable scene if no registered art donor. No production BASE/QA.",
@@ -2912,7 +2922,7 @@
           "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
           "patch_sha256": "93b2566119fc729c7e656ce9384456d4892a7837a109c256491c960867cbb5f4"
         },
-        "active_method": "Bounded enclosed cupola aperture alpha correction on exact RGB and V3 matte; preserve metal supports and all pixels outside crop",
+        "active_method": "Full registered RGBA replay of pinned V3 RGB delta, alpha and approved cupola crop; compare with actual shared sky day/night, verify protected-domain changes. No duplicate art generation.",
         "latest_technical_fixture": {
           "id": "skierniewice-roof-matte-20261201T0800Z",
           "kind": "candidate_soft_matte_fixture",
