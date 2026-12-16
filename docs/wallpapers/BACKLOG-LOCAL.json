@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-15",
+  "updated_on": "2026-12-16",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -2850,7 +2850,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -2884,28 +2884,19 @@
         "2026-12-04: owner-requested new replacement after two inaccessible transfers; ACCEPT_FOR_REPAIR; verified current ZIP; awaiting local intake. docs/wallpapers/audit/2026-12-04/skierniewice-requested-replacement.json",
         "2026-12-05: PR #23 exact original received, full byte SHA-256 and receipt verified; ACCEPT_FOR_REPAIR; REWORK unchanged. docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json",
         "2026-12-11: exact replacement RGB V3 matte and sparse RGB delta verified using actual day/night shared skies. Preliminary repair only; see docs/wallpapers/audit/2026-12-11/skierniewice-replacement-matte-v3.json",
-        "2026-12-15: bounded enclosed cupola RGBA repair; 69 selected pixels, selected excess >25 reduced 69 to 0; two full readbacks. Original RGB and V3 retained. docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json"
+        "2026-12-15: bounded enclosed cupola RGBA repair; 69 selected pixels, selected excess >25 reduced 69 to 0; two full readbacks. Original RGB and V3 retained. docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json",
+        "2026-12-16: full registered replay and actual shared day/night comparison verified, 69 patch pixels only; full candidate PNG upload failed, retained reproducible recipe. docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json"
       ],
       "queue_order": -993,
-      "lease": {
-        "id": "wallpapers-20261216T0200Z-skierniewice-fullframe-cupola",
-        "run_id": "wallpapers-20261216T0200Z-skierniewice-fullframe-cupola",
-        "task_ids": [
-          "skierniewice-palac-prymasowski:BASE"
-        ],
-        "started_at": "2026-12-16T02:00:31Z",
-        "expires_at": "2026-12-16T02:55:00Z",
-        "source_commit": "cff551e44e5536b8c3685615349fba0f18f7ebc3",
-        "previous_status": "REWORK"
-      },
-      "updated_at": "2026-12-15",
+      "lease": null,
+      "updated_at": "2026-12-16",
       "attempts": 6,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Preserve the exact replacement RGB, V3 matte and bounded cupola patch. Do not repeat this chroma pass without a visible new defect. Apply and verify the crop on a full native candidate when available; the architectural priorities remain a registered correction of the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola position and planting before camera freeze, and recompute affected alpha after geometry changes. Advance another executable scene if no registered art donor. No production BASE/QA.",
+        "next_action": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE.",
         "source_candidates": [
           "skierniewice-palac-prymasowski-20261201T0702Z-master-v1",
           "skierniewice-palac-prymasowski-20261201T2205Z-redelivery-v1",
@@ -2915,93 +2906,71 @@
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json",
-          "decision": "PASS_BOUNDED_CUPOLA_APERTURE_PATCH_ONLY",
-          "fixture_id": "skierniewice-cupola-aperture-20261215",
-          "changed_pixels": 69,
-          "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
-          "patch_sha256": "93b2566119fc729c7e656ce9384456d4892a7837a109c256491c960867cbb5f4"
-        },
-        "active_method": "Full registered RGBA replay of pinned V3 RGB delta, alpha and approved cupola crop; compare with actual shared sky day/night, verify protected-domain changes. No duplicate art generation.",
-        "latest_technical_fixture": {
-          "id": "skierniewice-roof-matte-20261201T0800Z",
-          "kind": "candidate_soft_matte_fixture",
-          "source_task": "skierniewice-palac-prymasowski:BASE",
-          "source_candidate": "skierniewice-palac-prymasowski-20261201T0702Z-master-v1",
-          "run_id": "wallpapers-20261201T0800Z-skierniewice-matte",
-          "source_commit": "3a21fdad0008b2a0903deb89b0f7ab5b0ab7611b",
-          "lease_commit": "9381111724e23093da8104bc0fdddd6914bbafe9",
-          "report": "docs/wallpapers/audit/2026-12-01/skierniewice-roof-matte.json",
-          "script_path": "scripts/wallpapers/pilot_skierniewice_matte.py",
-          "script_sha256": "1d7f230a4a8d288dcc98fd69e7cdb57409a08979368ab9a224987111ff5240b7",
-          "source_sha256": "07c29ef1ccf4a730649094c9c14450d23858d5ba40ae0a7617ee40d2f7baa704",
-          "decision": "PASS_CANDIDATE_MATTE_ONLY",
+          "report": "docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json",
+          "decision": "PASS_REGISTERED_REPLAY_AND_ACTUAL_SHARED_SKY_DIAGNOSTIC_ONLY",
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "local_replay_byte_identical": 6,
-          "production_ready": false,
-          "remote_binary_readback": false,
-          "metrics": {
-            "source_sha256": "07c29ef1ccf4a730649094c9c14450d23858d5ba40ae0a7617ee40d2f7baa704",
-            "source_bytes": 2406915,
-            "dimensions": [
-              1672,
-              941
-            ],
-            "source_matches_zip": true,
-            "key_rgb": [
-              252,
-              2,
-              252
-            ],
-            "sky_core_pixels": 636751,
-            "transparent_pixels": 636751,
-            "partial_alpha_pixels": 4020,
-            "protected_pixels_unchanged": 932549,
-            "ground_below_y745_opaque": true,
-            "strong_magenta_visible_v1": 1,
-            "strong_magenta_visible_v2": 0,
-            "changed_rgb_pixels_v1_to_v2": 2201,
-            "alpha_unchanged_v1_to_v2": true,
-            "production_ready": false,
-            "files": {
-              "alpha-pilot.png": {
-                "bytes": 12504,
-                "sha256": "c66dba46c248bac7ad0dd289432013f3b3e14e40c50b0bc1a4ccde9ec374bd8e"
-              },
-              "day-composite.png": {
-                "bytes": 1742899,
-                "sha256": "fdf9e7fd5c187fbdafd80c68419a0caa6a56e0919bd2eedf64836450d2600819"
-              },
-              "detail-comparison.jpg": {
-                "bytes": 371259,
-                "sha256": "88aa19bf4011ae0d618ebeeb858583e51915ad83235b2c554c1a8272c32be13c"
-              },
-              "foreground-pilot.png": {
-                "bytes": 1982480,
-                "sha256": "3ba211e1f8676d52c54b2be9671002871b31b14ec63fbb32cf53384a1f23e3ed"
-              },
-              "night-composite.png": {
-                "bytes": 1742626,
-                "sha256": "9631b9d3d741a8b1bdece8700d46d4c7dccec5bb3d61eb3eb85598ca65561374"
-              }
+          "fixture_id": "skierniewice-cupola-fullframe-v4-20261216",
+          "source_commit": "cff551e44e5536b8c3685615349fba0f18f7ebc3",
+          "staged_commit": "17e530576cb97383f634e329dc332b2e1f71269b",
+          "changed_pixels": 69,
+          "after_rgba_sha256": "ff8f19fbb052d0ef04df9b3078415f79d1870b0ed846a60fbb32b6182572808e",
+          "full_png_persisted": false,
+          "files": [
+            {
+              "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-full-before-after.png",
+              "blob": "0673f5477d794bec27c92fbb2165f6e714cd76bd",
+              "sha256": "90de712084b55ef963137df69b0904aa2317c6881034458f2534cf9f984601e5",
+              "bytes": 754003,
+              "width": 668,
+              "height": 376,
+              "staged_full_readback": true
+            },
+            {
+              "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-cupola-before-after.png",
+              "blob": "8265b7e03cb730ae200d80798ccef115a539fc8e",
+              "sha256": "97b7f2a733b0e50613259719c8a78653569f58f0caf2c2b10776684b0b7abbd8",
+              "bytes": 469727,
+              "width": 416,
+              "height": 376,
+              "staged_full_readback": true
             }
-          },
-          "first_iteration_residual_strong_magenta": 11,
-          "second_iteration_residual_strong_magenta": 0,
-          "reference_views": [
-            "https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg",
-            "https://proszewycieczki.wordpress.com/2017/09/03/skierniewice-palac-prymasowski/",
-            "https://polaneis.pl/miejsca/palac-prymasowski-w-krajowej-stolicy-nauk-ogrodniczych-lodzkie",
-            "https://eglos.pl/aktualnosci/item/39612-w-skierniewicach-powstana-ogrody-nauki"
           ],
-          "visual_decision": "Inspected the original, actual reference photographs and comparison crops with day/night composites. Hard key clips the thin cupola finial, soft matte recovers it. V2 limits color artifacts on copper edges and local downspout; small pink traces at left building edge and green fringe remain despite zero pixels above strong-magenta threshold. Continuous ground and roof texture retained. Reference shows projecting polygonal wing and taller pavilion, iron balcony railing (not stone balusters), two wall lamps at entrance and shrubs/conifers; current master remains recognizable but those art and planting items need correction before geometry freeze. No geometry change. No final BASE or QA.",
-          "next_action": "Repair connecting wing/pavilion articulation and replace heavy stone balcony with observed dark iron railing, restore entrance lamps as unlit permanent objects, verify actual alternative camera or adjust view; then remove baked shrubs while preserving grounds and documented planting beds, re-run matte on corrected source and separate architecture and terrain. Existing original remains best art master; matte v2 is only a reproducible technical candidate. No production export until full QA/readback.",
-          "lease_released": true,
-          "new_done": 0,
-          "new_generations": 0,
-          "active_handoffs": 1,
-          "base_done": 0,
-          "qa_done": 0
+          "production_ready": false,
+          "next_action": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE."
+        },
+        "active_method": null,
+        "latest_technical_fixture": {
+          "report": "docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json",
+          "decision": "PASS_REGISTERED_REPLAY_AND_ACTUAL_SHARED_SKY_DIAGNOSTIC_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "fixture_id": "skierniewice-cupola-fullframe-v4-20261216",
+          "source_commit": "cff551e44e5536b8c3685615349fba0f18f7ebc3",
+          "staged_commit": "17e530576cb97383f634e329dc332b2e1f71269b",
+          "changed_pixels": 69,
+          "after_rgba_sha256": "ff8f19fbb052d0ef04df9b3078415f79d1870b0ed846a60fbb32b6182572808e",
+          "full_png_persisted": false,
+          "files": [
+            {
+              "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-full-before-after.png",
+              "blob": "0673f5477d794bec27c92fbb2165f6e714cd76bd",
+              "sha256": "90de712084b55ef963137df69b0904aa2317c6881034458f2534cf9f984601e5",
+              "bytes": 754003,
+              "width": 668,
+              "height": 376,
+              "staged_full_readback": true
+            },
+            {
+              "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-cupola-before-after.png",
+              "blob": "8265b7e03cb730ae200d80798ccef115a539fc8e",
+              "sha256": "97b7f2a733b0e50613259719c8a78653569f58f0caf2c2b10776684b0b7abbd8",
+              "bytes": 469727,
+              "width": 416,
+              "height": 376,
+              "staged_full_readback": true
+            }
+          ],
+          "production_ready": false,
+          "next_action": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE."
         },
         "transfer_recovery_history": [
           {
@@ -3302,6 +3271,65 @@
           "new_handoffs": 0,
           "active_handoffs": 0,
           "lease_released": true
+        },
+        "progress_history": [
+          {
+            "report": "docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json",
+            "decision": "PASS_BOUNDED_CUPOLA_APERTURE_PATCH_ONLY",
+            "fixture_id": "skierniewice-cupola-aperture-20261215",
+            "changed_pixels": 69,
+            "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+            "patch_sha256": "93b2566119fc729c7e656ce9384456d4892a7837a109c256491c960867cbb5f4"
+          }
+        ],
+        "last_skierniewice_cupola_fullframe_review": {
+          "report": "docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json",
+          "decision": "PASS_REGISTERED_REPLAY_AND_ACTUAL_SHARED_SKY_DIAGNOSTIC_ONLY",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "fixture_id": "skierniewice-cupola-fullframe-v4-20261216",
+          "source_commit": "cff551e44e5536b8c3685615349fba0f18f7ebc3",
+          "staged_commit": "17e530576cb97383f634e329dc332b2e1f71269b",
+          "changed_pixels": 69,
+          "after_rgba_sha256": "ff8f19fbb052d0ef04df9b3078415f79d1870b0ed846a60fbb32b6182572808e",
+          "full_png_persisted": false,
+          "files": [
+            {
+              "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-full-before-after.png",
+              "blob": "0673f5477d794bec27c92fbb2165f6e714cd76bd",
+              "sha256": "90de712084b55ef963137df69b0904aa2317c6881034458f2534cf9f984601e5",
+              "bytes": 754003,
+              "width": 668,
+              "height": 376,
+              "staged_full_readback": true
+            },
+            {
+              "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-cupola-before-after.png",
+              "blob": "8265b7e03cb730ae200d80798ccef115a539fc8e",
+              "sha256": "97b7f2a733b0e50613259719c8a78653569f58f0caf2c2b10776684b0b7abbd8",
+              "bytes": 469727,
+              "width": 416,
+              "height": 376,
+              "staged_full_readback": true
+            }
+          ],
+          "production_ready": false,
+          "next_action": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE."
+        },
+        "best_repair_recipe": {
+          "source_path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
+          "source_sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+          "alpha_path": "assets/wallpapers/fixtures/skierniewice-replacement-matte-v3/alpha-v3.png",
+          "alpha_sha256": "7c9b45f22b0c0a53d18d5737a448a227e59fe62b2b9f47a43609c41f40099e68",
+          "delta_path": "assets/wallpapers/fixtures/skierniewice-replacement-matte-v3/edge-rgb-v3.bin",
+          "delta_sha256": "9f8c42e4be7ad03b9cd6a165e13018a8fc4aa037b82c9c036b80c121c8750967",
+          "crop_path": "assets/wallpapers/fixtures/skierniewice-cupola-aperture-20261215/cupola-rgba-crop.png",
+          "crop_sha256": "93b2566119fc729c7e656ce9384456d4892a7837a109c256491c960867cbb5f4",
+          "crop_xy": [
+            637,
+            269
+          ],
+          "decoded_rgba_sha256": "ff8f19fbb052d0ef04df9b3078415f79d1870b0ed846a60fbb32b6182572808e",
+          "full_png_persisted": false
         }
       },
       "last_agent_upload_evidence": {
@@ -3321,8 +3349,8 @@
         "production_ready": false,
         "local_cleanup_confirmed": false
       },
-      "resume_condition": "Preserve the exact replacement RGB, V3 matte and bounded cupola patch. Do not repeat this chroma pass without a visible new defect. Apply and verify the crop on a full native candidate when available; the architectural priorities remain a registered correction of the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola position and planting before camera freeze, and recompute affected alpha after geometry changes. Advance another executable scene if no registered art donor. No production BASE/QA.",
-      "failure_key": "SKIERNIEWICE_REPLACEMENT_ART_GEOMETRY_AND_CUPOLA_OPENINGS"
+      "resume_condition": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE.",
+      "failure_key": "SKIERNIEWICE_ART_GEOMETRY_AND_NATIVE_EXPORT_PENDING"
     },
     {
       "id": "wiskitki-kosciol:DEPTH",
@@ -6440,5 +6468,38 @@
     "new_handoffs": 0,
     "active_handoffs": 0,
     "lease_released": true
+  },
+  "last_skierniewice_cupola_fullframe_review": {
+    "report": "docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json",
+    "decision": "PASS_REGISTERED_REPLAY_AND_ACTUAL_SHARED_SKY_DIAGNOSTIC_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "fixture_id": "skierniewice-cupola-fullframe-v4-20261216",
+    "source_commit": "cff551e44e5536b8c3685615349fba0f18f7ebc3",
+    "staged_commit": "17e530576cb97383f634e329dc332b2e1f71269b",
+    "changed_pixels": 69,
+    "after_rgba_sha256": "ff8f19fbb052d0ef04df9b3078415f79d1870b0ed846a60fbb32b6182572808e",
+    "full_png_persisted": false,
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-full-before-after.png",
+        "blob": "0673f5477d794bec27c92fbb2165f6e714cd76bd",
+        "sha256": "90de712084b55ef963137df69b0904aa2317c6881034458f2534cf9f984601e5",
+        "bytes": 754003,
+        "width": 668,
+        "height": 376,
+        "staged_full_readback": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-cupola-before-after.png",
+        "blob": "8265b7e03cb730ae200d80798ccef115a539fc8e",
+        "sha256": "97b7f2a733b0e50613259719c8a78653569f58f0caf2c2b10776684b0b7abbd8",
+        "bytes": 469727,
+        "width": 416,
+        "height": 376,
+        "staged_full_readback": true
+      }
+    ],
+    "production_ready": false,
+    "next_action": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE."
   }
 }
