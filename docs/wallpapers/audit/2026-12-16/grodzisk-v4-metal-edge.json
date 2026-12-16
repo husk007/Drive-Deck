@@ -1,0 +1,124 @@
+{
+  "id": "grodzisk-mazowiecki-kosciol-20261216T1257Z-v4-metal-edge",
+  "report": "docs/wallpapers/audit/2026-12-16/grodzisk-v4-metal-edge.json",
+  "decision": "ACCEPT_FOR_REPAIR_BOUNDED_METAL_EDGE",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "status": "REWORK",
+  "source_commit": "c4dc7c04b8f3b952c7bb15f44bc00b423bb04d29",
+  "best_master_path": "assets/wallpapers/candidates/grodzisk-porch-fanlight-full-v4-20261216/master.png",
+  "technical_foreground_path": "assets/wallpapers/candidates/grodzisk-v4-metal-edge-20261216/foreground-v4-metal.png",
+  "sha256": "0c69817e170afc105c61edb973ebcde76de36674bd347ed8610002d2695f510c",
+  "bytes": 1760105,
+  "metrics": {
+    "roi_xyxy": [
+      488,
+      152,
+      615,
+      232
+    ],
+    "changed_rgb_pixels": 1217,
+    "changed_opaque": 155,
+    "changed_partial": 1062,
+    "excess_green_or_cyan_edge_before": 1570,
+    "excess_green_or_cyan_edge_after": 357,
+    "eligible_without_safe_donor": 353,
+    "max_channel_delta": 101,
+    "alpha_changed": 0,
+    "outside_roi_changed": 0
+  },
+  "staged_full_sha256_readback": 3,
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "production_ready": false,
+  "next_action": "Keep the exact RGB V4 as art master and V4 metal-edge RGBA as optional improved technical candidate; preserve prior matte and exact delta. Stop repeated chroma-only work on balcony: 353 pixels lack safe donor and night still shows dark/cyan fine ownership artifacts. Next distinct registered artistic correction of porch doorway/cross or compact tower helm, or material-specific reconstruction of actual hedge backing. If no new registered art donor, advance another independent BASE; Hiellego remains HOLD pending genuine lower-facade donor. Recompute affected matte after geometry changes; final native audit and role-separated composites required.",
+  "run_id": "wallpapers-20261216T1257Z-grodzisk-metal-edge",
+  "task_id": "grodzisk-mazowiecki-kosciol:BASE",
+  "scene_id": "grodzisk-mazowiecki-kosciol",
+  "date": "2026-12-16",
+  "lease_commit": "3073df7056e52ab9782d4ccb615d16f2e13ef450",
+  "staged_commit": "2024e03a278ce8ce743de377490d4678fd41ee59",
+  "source": {
+    "path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/foreground-v4.png",
+    "sha256": "5b7d7f51f00873f3716e5a0bfc5bc38cbbbbd6d3121492a8a766e924f8118083",
+    "bytes": 1760160
+  },
+  "shared_sky_sources": [
+    {
+      "path": "assets/wallpapers/shared/sky_day.png",
+      "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020"
+    },
+    {
+      "path": "assets/wallpapers/shared/sky_night.png",
+      "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c"
+    }
+  ],
+  "references": [
+    "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/reference.json",
+    "https://www.przegladregionalny.pl/galeria/132%2Ckosciol-p-w-sw-anny-w-grodzisku-mazowieckim-galeria-zdjec",
+    "https://grodziszczanin.blogspot.com/2013/10/koscio-pw-sw-anny-w-grodzisku.html"
+  ],
+  "method": {
+    "selection": "Visible RGB only, inside ROI, G-R>8 or min(G,B)-R>10, nearby alpha<240 in a radius of two pixels.",
+    "donor": "Within Chebyshev radius six, A>=245, abs(G-R)<=8, abs(B-R)<=18, luma<155 and luma difference<45. Median donor channel differences, preserve source luma approximately, blend strength min(1,excess/18+0.35). No photographic pixels. No changes without donor.",
+    "delta": "Full-frame RGBA replacement map; A255 is binary replacement selector for RGB only; keep original foreground alpha exactly.",
+    "composite": "Real pinned day/night sky PNGs, pixel-center bilinear sampling to foreground canvas, sRGB straight-alpha. Crop x465..634 y125..244 enlarged 2x nearest, before left / after right, day top / night bottom. Full foreground viewed separately."
+  },
+  "outputs": [
+    {
+      "path": "assets/wallpapers/candidates/grodzisk-v4-metal-edge-20261216/foreground-v4-metal.png",
+      "blob": "89cce962b05d87add7bda55274cf2f20e3176b6c",
+      "bytes": 1760105,
+      "sha256": "0c69817e170afc105c61edb973ebcde76de36674bd347ed8610002d2695f510c",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "png_roundtrip_exact": true,
+      "staged_full_readback": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/grodzisk-v4-metal-edge-20261216/metal-rgb-delta.png",
+      "blob": "f1c277800d2180a96fd4d501fcd600a37a293009",
+      "bytes": 46655,
+      "sha256": "67a0fd1521de03bbfb17895c651333cd5c77685c70c94a86182e19ad8c5f7bdb",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "png_roundtrip_exact": true,
+      "staged_full_readback": true
+    },
+    {
+      "path": "assets/wallpapers/candidates/grodzisk-v4-metal-edge-20261216/balcony-day-night-before-after.png",
+      "blob": "3a9ad64b4820ff0813f6172cc72f3a4bbf517154",
+      "bytes": 113089,
+      "sha256": "1df5dc1968b59c70ea8f6a8f897b736e49f7167784c69f7ac887bce664468b90",
+      "width": 680,
+      "height": 480,
+      "mode": "RGB",
+      "png_roundtrip_exact": true,
+      "staged_full_readback": true
+    }
+  ],
+  "visual_decision": "Inspected source and new full foreground, 2x real day/night balcony crops, and independent published actual church photographs. Green/cyan fringe visibly reduced on rail and apertures, though improvement modest; railing shape, plaster and patinated right roof preserved. No alpha change. Residual fringe, erroneous helm proportions and porch entrance remain. Technical candidate, not full scene QA.",
+  "verification": {
+    "source_full_sha256": true,
+    "staged_full_sha256_readback": 3,
+    "sha256_method": "JavaScript self-tested against standard abc vector; CRC, Adler and exact PNG pixel roundtrip",
+    "native_dns": "failed name resolution",
+    "audit_assets": false,
+    "optimize_png_idat": false,
+    "final_qa": false,
+    "final_main_readback_required": true
+  },
+  "limitations": [
+    "First binary blob readback route rejected UTF-8 decode; retried via pinned staged file base64 and verified 3/3 full bytes.",
+    "353 selected pixels have no safe local donor. No claim of complete chroma removal, correct original geometry or material role separation.",
+    "Full RGBA visually inspected, real day/night crops inspected; no new full-canvas day/night composite or final lighting.",
+    "Native tools could not fetch repository bytes; no native hashlib, audit_assets or optimize_png_idat. No camera freeze or runtime changes."
+  ],
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "active_handoffs": 0,
+  "candidate_only": true,
+  "lease_released": true
+}

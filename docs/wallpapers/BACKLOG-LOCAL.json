@@ -1961,7 +1961,7 @@
       "id": "grodzisk-mazowiecki-kosciol:BASE",
       "scene_id": "grodzisk-mazowiecki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "grodzisk-mazowiecki-kosciol:REF"
       ],
@@ -1995,27 +1995,18 @@
         "2026-12-15: Full V2 registered lintel repair, 3662 changed pixels, zero outside crop and lower arch changes. SHA-256 staged 2/2. docs/wallpapers/audit/2026-12-15/grodzisk-rectangular-lintels-full-v2.json",
         "2026-12-16: full V3 RGB with gable cross; ACCEPT_FOR_REPAIR, original and V2 preserved; no BASE DONE. docs/wallpapers/audit/2026-12-16/grodzisk-gable-cross-full-v3.json",
         "2026-12-16: V4 full RGB, actual semicircular porch fanlight restored via registered same-master donor; 3613 pixels changed, no changes outside bounded domain. docs/wallpapers/audit/2026-12-16/grodzisk-porch-fanlight-full-v4.json",
-        "2026-12-16: ACCEPT_FOR_REPAIR_FULL_V4_MATTE_TECHNICAL_CANDIDATE; docs/wallpapers/audit/2026-12-16/grodzisk-v4-full-matte.json. Full actual V4 candidate matte and shared-sky preview staged readback 4/4; no final production acceptance."
+        "2026-12-16: ACCEPT_FOR_REPAIR_FULL_V4_MATTE_TECHNICAL_CANDIDATE; docs/wallpapers/audit/2026-12-16/grodzisk-v4-full-matte.json. Full actual V4 candidate matte and shared-sky preview staged readback 4/4; no final production acceptance.",
+        "2026-12-16: Bounded V4 balcony RGB repair, 1217 changed pixels, alpha and outside ROI unchanged. ACCEPT_FOR_REPAIR; docs/wallpapers/audit/2026-12-16/grodzisk-v4-metal-edge.json"
       ],
       "queue_order": -994,
-      "lease": {
-        "id": "wallpapers-20261216T1257Z-grodzisk-metal-edge",
-        "run_id": "wallpapers-20261216T1257Z-grodzisk-metal-edge",
-        "task_ids": [
-          "grodzisk-mazowiecki-kosciol:BASE"
-        ],
-        "started_at": "2026-12-16T12:57:13Z",
-        "expires_at": "2026-12-16T13:50:00Z",
-        "source_commit": "c4dc7c04b8f3b952c7bb15f44bc00b423bb04d29",
-        "previous_status": "REWORK"
-      },
+      "lease": null,
       "updated_at": "2026-12-16",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
-        "next_action": "Preserve the accepted RGB V4 and its separate full-frame candidate matte, foreground and exact edge RGB replacement map. Do not repeat this matte on unchanged V4; visible green/cyan edge on tower balcony, roof and lamp remains, only bounded material-aware neutralization on changed evidence. Next distinct registered artistic correction: shallow entrance without misplaced glazed transom and porch roof cross, compact tower helm, or coherent hedge backing; advance independent scene if no actual donor. Recompute affected matte after geometry changes. Split architecture/terrain/vegetation and audit actual final layers before DONE.",
+        "next_action": "Keep the exact RGB V4 as art master and V4 metal-edge RGBA as optional improved technical candidate; preserve prior matte and exact delta. Stop repeated chroma-only work on balcony: 353 pixels lack safe donor and night still shows dark/cyan fine ownership artifacts. Next distinct registered artistic correction of porch doorway/cross or compact tower helm, or material-specific reconstruction of actual hedge backing. If no new registered art donor, advance another independent BASE; Hiellego remains HOLD pending genuine lower-facade donor. Recompute affected matte after geometry changes; final native audit and role-separated composites required.",
         "source_candidates": [
           "grodzisk-mazowiecki-kosciol-20261201T0357Z-master-v1",
           "grodzisk-mazowiecki-kosciol-20261215T2003Z-rectangular-lintels-full-v2",
@@ -3123,98 +3114,45 @@
           "production_ready": false,
           "next_action": "Keep the full V4 and historical V3. Do not repeat this fanlight/plaster repair unless the small remaining seam is material. Next distinct registered art/donor correction: actual shallow entrance arch without misplaced glazed transom and ornate porch roof cross; then compact tower helm, hedge backing, full sky matte and separated layers. If no suitable registered donor, advance an independent scene. Native audit, optimization, actual composites and final readback required; no freeze or DONE."
         },
-        "technical_foreground": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/foreground-v4.png",
+        "technical_foreground": "assets/wallpapers/candidates/grodzisk-v4-metal-edge-20261216/foreground-v4-metal.png",
         "last_repair": {
-          "id": "grodzisk-mazowiecki-kosciol-20261216T1201Z-v4-full-matte",
-          "report": "docs/wallpapers/audit/2026-12-16/grodzisk-v4-full-matte.json",
-          "decision": "ACCEPT_FOR_REPAIR_FULL_V4_MATTE_TECHNICAL_CANDIDATE",
+          "id": "grodzisk-mazowiecki-kosciol-20261216T1257Z-v4-metal-edge",
+          "report": "docs/wallpapers/audit/2026-12-16/grodzisk-v4-metal-edge.json",
+          "decision": "ACCEPT_FOR_REPAIR_BOUNDED_METAL_EDGE",
           "quality_gate": "ACCEPT_FOR_REPAIR",
           "status": "REWORK",
-          "source_commit": "f0672cb98677b4160cdbce5c893e73719127cf42",
+          "source_commit": "c4dc7c04b8f3b952c7bb15f44bc00b423bb04d29",
           "best_master_path": "assets/wallpapers/candidates/grodzisk-porch-fanlight-full-v4-20261216/master.png",
-          "technical_foreground_path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/foreground-v4.png",
-          "sha256": "5b7d7f51f00873f3716e5a0bfc5bc38cbbbbd6d3121492a8a766e924f8118083",
-          "bytes": 1760160,
+          "technical_foreground_path": "assets/wallpapers/candidates/grodzisk-v4-metal-edge-20261216/foreground-v4-metal.png",
+          "sha256": "0c69817e170afc105c61edb973ebcde76de36674bd347ed8610002d2695f510c",
+          "bytes": 1760105,
           "metrics": {
-            "width": 1672,
-            "height": 941,
-            "key_rgb": [
-              252,
-              2,
-              251
+            "roi_xyxy": [
+              488,
+              152,
+              615,
+              232
             ],
-            "sky_core_pixels": 879522,
-            "transparent_pixels": 879524,
-            "partial_alpha_pixels": 7710,
-            "opaque_pixels": 686118,
-            "partial_fine_roi": 3501,
-            "changed_visible_rgb_pixels": 7777,
-            "changed_opaque_rgb_pixels": 67,
-            "protected_pixels_changed": 0,
-            "ground_below_y780_changed": 0,
-            "edge_without_donor": 1,
-            "strong_magenta_visible_before": 4443,
-            "strong_magenta_visible_after": 0
+            "changed_rgb_pixels": 1217,
+            "changed_opaque": 155,
+            "changed_partial": 1062,
+            "excess_green_or_cyan_edge_before": 1570,
+            "excess_green_or_cyan_edge_after": 357,
+            "eligible_without_safe_donor": 353,
+            "max_channel_delta": 101,
+            "alpha_changed": 0,
+            "outside_roi_changed": 0
           },
-          "staged_full_sha256_readback": 4,
+          "staged_full_sha256_readback": 3,
           "new_done": 0,
           "new_generations": 0,
           "new_handoffs": 0,
           "production_ready": false,
-          "next_action": "Preserve the accepted RGB V4 and its separate full-frame candidate matte, foreground and exact edge RGB replacement map. Do not repeat this matte on unchanged V4; visible green/cyan edge on tower balcony, roof and lamp remains, only bounded material-aware neutralization on changed evidence. Next distinct registered artistic correction: shallow entrance without misplaced glazed transom and porch roof cross, compact tower helm, or coherent hedge backing; advance independent scene if no actual donor. Recompute affected matte after geometry changes. Split architecture/terrain/vegetation and audit actual final layers before DONE.",
-          "run_id": "wallpapers-20261216T1201Z-grodzisk-v4-matte",
-          "previous_best_version": "grodzisk-mazowiecki-kosciol-20261216T0804Z-porch-fanlight-full-v4",
-          "outputs": [
-            {
-              "path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/alpha-v4.png",
-              "blob": "7cdefd3b98ec3eb20b84fbd9a7627acd4687580e",
-              "bytes": 29469,
-              "sha256": "c6fd4819f13d3a2b61e04a3ba60cd3867fdb7a087219a3259406c10816a10a14",
-              "width": 1672,
-              "height": 941,
-              "mode": "L",
-              "png_roundtrip_exact": true,
-              "staged_full_readback": true
-            },
-            {
-              "path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/edge-rgb-delta-v4.png",
-              "blob": "e139e70917a5e0211bbf52dfd6530e867544ed26",
-              "bytes": 81924,
-              "sha256": "81563f937abf4b05f7a35904480e4af1f11b59bb96f427eae9534b3bf46c1d1e",
-              "width": 1672,
-              "height": 941,
-              "mode": "RGBA",
-              "png_roundtrip_exact": true,
-              "staged_full_readback": true
-            },
-            {
-              "path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/day-night-full-preview-v4.png",
-              "blob": "ea0cf8d4dd9a104f6466cd4fcbb2583a158ef6b2",
-              "bytes": 790503,
-              "sha256": "2eeffe30734c19cb4cf2dcbafab78536e16b3330806835f1e441c61085c58098",
-              "width": 836,
-              "height": 940,
-              "mode": "RGB",
-              "png_roundtrip_exact": true,
-              "staged_full_readback": true
-            },
-            {
-              "path": "assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/foreground-v4.png",
-              "blob": "f2d27cd0bd0a776906559fe0c649909c763e96eb",
-              "bytes": 1760160,
-              "sha256": "5b7d7f51f00873f3716e5a0bfc5bc38cbbbbd6d3121492a8a766e924f8118083",
-              "width": 1672,
-              "height": 941,
-              "mode": "RGBA",
-              "png_roundtrip_exact": true,
-              "staged_full_readback": true
-            }
-          ],
-          "staged_commit": "18b2635a076e0fca6e4761522910c5a060d92ebe"
+          "next_action": "Keep the exact RGB V4 as art master and V4 metal-edge RGBA as optional improved technical candidate; preserve prior matte and exact delta. Stop repeated chroma-only work on balcony: 353 pixels lack safe donor and night still shows dark/cyan fine ownership artifacts. Next distinct registered artistic correction of porch doorway/cross or compact tower helm, or material-specific reconstruction of actual hedge backing. If no new registered art donor, advance another independent BASE; Hiellego remains HOLD pending genuine lower-facade donor. Recompute affected matte after geometry changes; final native audit and role-separated composites required."
         },
-        "active_method": "Bounded tower balcony metal chroma correction using V4 actual matte and nearby neutral metal donors; alpha and other materials protected."
+        "active_method": null
       },
-      "attempts": 8,
+      "attempts": 9,
       "failure_key": "GRODZISK_REGISTERED_ART_EDIT_AND_NATIVE_EXPORT_REQUIRED",
       "resume_condition": "Preserve the accepted RGB V4 and its separate full-frame candidate matte, foreground and exact edge RGB replacement map. Do not repeat this matte on unchanged V4; visible green/cyan edge on tower balcony, roof and lamp remains, only bounded material-aware neutralization on changed evidence. Next distinct registered artistic correction: shallow entrance without misplaced glazed transom and porch roof cross, compact tower helm, or coherent hedge backing; advance independent scene if no actual donor. Recompute affected matte after geometry changes. Split architecture/terrain/vegetation and audit actual final layers before DONE.",
       "lease_history": [
@@ -3297,6 +3235,20 @@
           "released_on": "2026-12-16",
           "result": "ACCEPT_FOR_REPAIR_FULL_V4_MATTE_TECHNICAL_CANDIDATE",
           "report": "docs/wallpapers/audit/2026-12-16/grodzisk-v4-full-matte.json"
+        },
+        {
+          "id": "wallpapers-20261216T1257Z-grodzisk-metal-edge",
+          "run_id": "wallpapers-20261216T1257Z-grodzisk-metal-edge",
+          "task_ids": [
+            "grodzisk-mazowiecki-kosciol:BASE"
+          ],
+          "started_at": "2026-12-16T12:57:13Z",
+          "expires_at": "2026-12-16T13:50:00Z",
+          "source_commit": "c4dc7c04b8f3b952c7bb15f44bc00b423bb04d29",
+          "previous_status": "REWORK",
+          "released_on": "2026-12-16",
+          "result": "ACCEPT_FOR_REPAIR_BOUNDED_METAL_EDGE",
+          "report": "docs/wallpapers/audit/2026-12-16/grodzisk-v4-metal-edge.json"
         }
       ]
     },
@@ -7152,5 +7104,40 @@
     "new_handoffs": 0,
     "production_ready": false,
     "next_action": "Preserve the accepted RGB V4 and its separate full-frame candidate matte, foreground and exact edge RGB replacement map. Do not repeat this matte on unchanged V4; visible green/cyan edge on tower balcony, roof and lamp remains, only bounded material-aware neutralization on changed evidence. Next distinct registered artistic correction: shallow entrance without misplaced glazed transom and porch roof cross, compact tower helm, or coherent hedge backing; advance independent scene if no actual donor. Recompute affected matte after geometry changes. Split architecture/terrain/vegetation and audit actual final layers before DONE."
+  },
+  "last_grodzisk_v4_metal_edge": {
+    "id": "grodzisk-mazowiecki-kosciol-20261216T1257Z-v4-metal-edge",
+    "report": "docs/wallpapers/audit/2026-12-16/grodzisk-v4-metal-edge.json",
+    "decision": "ACCEPT_FOR_REPAIR_BOUNDED_METAL_EDGE",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "source_commit": "c4dc7c04b8f3b952c7bb15f44bc00b423bb04d29",
+    "best_master_path": "assets/wallpapers/candidates/grodzisk-porch-fanlight-full-v4-20261216/master.png",
+    "technical_foreground_path": "assets/wallpapers/candidates/grodzisk-v4-metal-edge-20261216/foreground-v4-metal.png",
+    "sha256": "0c69817e170afc105c61edb973ebcde76de36674bd347ed8610002d2695f510c",
+    "bytes": 1760105,
+    "metrics": {
+      "roi_xyxy": [
+        488,
+        152,
+        615,
+        232
+      ],
+      "changed_rgb_pixels": 1217,
+      "changed_opaque": 155,
+      "changed_partial": 1062,
+      "excess_green_or_cyan_edge_before": 1570,
+      "excess_green_or_cyan_edge_after": 357,
+      "eligible_without_safe_donor": 353,
+      "max_channel_delta": 101,
+      "alpha_changed": 0,
+      "outside_roi_changed": 0
+    },
+    "staged_full_sha256_readback": 3,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "production_ready": false,
+    "next_action": "Keep the exact RGB V4 as art master and V4 metal-edge RGBA as optional improved technical candidate; preserve prior matte and exact delta. Stop repeated chroma-only work on balcony: 353 pixels lack safe donor and night still shows dark/cyan fine ownership artifacts. Next distinct registered artistic correction of porch doorway/cross or compact tower helm, or material-specific reconstruction of actual hedge backing. If no new registered art donor, advance another independent BASE; Hiellego remains HOLD pending genuine lower-facade donor. Recompute affected matte after geometry changes; final native audit and role-separated composites required."
   }
 }
