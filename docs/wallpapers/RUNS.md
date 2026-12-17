@@ -1,4 +1,9 @@
 
+## 2026-12-17 — Mszczonów: pełny replay gruntu i rzeczywiste niebo
+
+Pełne bajty RGB V2, patch 1352×50 oraz wspólne nieba dzień/noc: SHA-256 4/4. Odtworzenie dokładnie 22 857 wcześniejszych zmian w x180 y812, raw RGB SHA-256 zgodny z raportem poprzedniej próby, 0 nowych edycji artystycznych. Dwa nowe porównania w fixtures, pełny staged readback 2/2. Na rzeczywistych tłach widać lepsze podparcie dolnej części ogrodzenia, ale prosty brzeg pasa trawy nadal tworzy sztuczną półkę, niebo prześwituje w górnych polach, brak podłoża, roślin i poprawnych miękkich krawędzi. Wersja V2 i lokalny patch zachowane, ACCEPT_FOR_REPAIR / REWORK / HOLD dla tej metody; wznowienie z nowym zarejestrowanym materiałem dziedzińca, bez kolejnego identycznego replay. Diagnostyczne mieszanie chroma, nie gotowa alfa ani nocne oświetlenie. DNS natywny niedostępny, brak finalnego audytu. Bez generacji/handoffów/DONE; 62/610, ze scenami lokalnymi 66/658, BASE/QA 0/49. Raport: docs/wallpapers/audit/2026-12-17/mszczonow-ground-full-replay.json.
+
+
 ## 2026-12-17 — Wiskitki: uzupełnienie widocznego rdzenia podstawy latarni
 
 Pełny przypięty RGBA 1672×941 i poprzednia maska 48×310 zweryfikowane SHA-256. Na podstawie rzeczywistej sylwetki dolnego cokołu y846–871 dodano 143 nieprzypisane, nieprzezroczyste piksele (3403 → 3546); zero zmian dotychczasowej maski i oryginału. Obejrzano faktyczne porównanie 4×: pełniejsza dolna krawędź, lecz schodkowy prawy bark oraz miękki kontakt pozostają nieprzypisane. 4/4 pełny staged readback; ACCEPT_FOR_REPAIR / REWORK / QUEUED, wyłącznie widoczny rdzeń. Nowe zdjęcie powiatu potwierdza żywopłoty, alejki i dojrzałe drzewa, bez rejestracji do obecnego kadru. Następny krok: rzeczywisty zarejestrowany materiał dziedzińca/roślin, nie powtórzenie tej ekstrakcji. Natywny DNS niedostępny, brak finalnego audytu/kompozytu. 0 nowych DONE, generacji i handoffów; 62/610, lokalne 4/48. Raport: docs/wallpapers/audit/2026-12-17/wiskitki-v4-pedestal-contour.json.

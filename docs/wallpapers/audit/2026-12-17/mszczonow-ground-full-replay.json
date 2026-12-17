@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "id": "mszczonow-ground-full-replay-20261217",
+  "date": "2026-12-17",
+  "run_id": "wallpapers-20261217T0455Z-mszczonow-full-replay",
+  "task_id": "mszczonow-kosciol:BASE",
+  "scene_id": "mszczonow-kosciol",
+  "report": "docs/wallpapers/audit/2026-12-17/mszczonow-ground-full-replay.json",
+  "source_commit": "d9789d992b9e41af3d35d9f97dae8de6ecccb0ea",
+  "lease_commit": "466d43f9b95ff48fd6619032a24aff8bab45b73b",
+  "staged_commit": "b1466a317da373ae0e11f5ca1dfe8c0882cbfe00",
+  "kind": "registered_ground_replay_full_scene_diagnostic",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PASS_EXACT_REGISTERED_REPLAY_DIAGNOSTIC_HOLD_GROUND_METHOD",
+  "status": "REWORK",
+  "iteration_state": "HOLD",
+  "production_ready": false,
+  "candidate_only": true,
+  "best_master_path": "assets/wallpapers/candidates/mszczonow-six-niches-full-v2-20261215/master.png",
+  "inputs": [
+    {
+      "path": "assets/wallpapers/candidates/mszczonow-six-niches-full-v2-20261215/master.png",
+      "sha256": "c2f73ca547385115c8c05805e60aff395a382b8075a70027d0f0d20d72ed9aee",
+      "bytes": 1953240,
+      "canvas": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mszczonow-ground-donor-20261216/lower-bays-rgb.png",
+      "sha256": "0952b10b150882504458c8484526087f9ef9ad65a1e6622ce5d99d6a8a1634fc",
+      "bytes": 202933,
+      "canvas": [
+        1352,
+        50
+      ]
+    },
+    {
+      "path": "assets/wallpapers/shared/sky_day.png",
+      "sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+      "bytes": 2361489,
+      "canvas": [
+        2048,
+        1152
+      ]
+    },
+    {
+      "path": "assets/wallpapers/shared/sky_night.png",
+      "sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c",
+      "bytes": 2361476,
+      "canvas": [
+        2048,
+        1152
+      ]
+    }
+  ],
+  "metrics": {
+    "full_source_sha256_readback": 4,
+    "patch_bounds_xyxy": [
+      180,
+      812,
+      1532,
+      862
+    ],
+    "replayed_changed_pixels": 22857,
+    "changed_outside_patch": 0,
+    "newly_art_edited_pixels": 0,
+    "full_replay_rgb_raw_sha256": "946e6dc7b9f996e0ebcd2dd99cff9b367febdf40588f09bfdadfd2b7311141c3",
+    "prior_raw_hash_matches": true,
+    "staged_full_sha256_readback": 2,
+    "lossless_diagnostic_roundtrip": 2
+  },
+  "files": [
+    {
+      "path": "assets/wallpapers/fixtures/mszczonow-ground-full-replay-20261217/day-night-full-before-after.png",
+      "blob": "bece3076d5d9581aa984646b6b7df3a609130cba",
+      "sha256": "4680f68467683af7850aad6bb271935d6989241ab8187657f1bf244c4576b34a",
+      "bytes": 1190070,
+      "width": 840,
+      "height": 472,
+      "staged_full_sha256_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mszczonow-ground-full-replay-20261217/day-night-fence-before-after.png",
+      "blob": "f8e0aae76629b3de7fac013f062a7e3b8ca73f6f",
+      "sha256": "e7c0a5d3d5d17dd61af858249f1ecaedb86802d110f69dcb4d07d42cc9799d8b",
+      "bytes": 468343,
+      "width": 650,
+      "height": 240,
+      "staged_full_sha256_readback": true
+    }
+  ],
+  "method": "Decode full PNGs and validate all four byte SHA-256 using independent JS (abc known-answer test). Paste exact previous 1352x50 RGB crop into source at x180 y812; compare native RGB hash and changed pixel count against prior report. For diagnostics only, approximate chroma contribution k=clamp((min(R,B)-G-12)/230,0,1); RGB_out=clamp(RGB-k*[252,4,251]+k*sky_RGB). Sample actual shared day and night skies by common normalized nearest coordinate. Full-scene comparison: before left/after right, day top/night bottom; fence comparison: both bays side by side, day before/after then night before/after. Night is sky-only, not lighting. No new master or alpha output. Both PNGs losslessly roundtrip, staged full byte SHA-256 verified.",
+  "reference": {
+    "record": "assets/wallpapers/scenes/mszczonow-kosciol/reference.json",
+    "viewed": [
+      "https://polaneis.pl/miejsca/kosciol-sw-jana-chrzciciela-w-stylu-toskanskim-mszczonow-woj-mazowieckie-krotka-historia-miasta",
+      "https://polaneis.pl/images/stories/polaneis/2024/02/05/k9.jpg"
+    ],
+    "additional_catalog": "https://fotopolska.eu/Kosciol_sw._Jana_Chrzciciela_Mszczonow",
+    "findings": "Front and side photos show vegetation behind fence, raised churchyard, steps and ground support, not a flat floating lawn shelf. Fotopolska catalog lists 2026-06-30 north/front and gate views; these catalog entries were located, not independently visually registered."
+  },
+  "visual_decision": "Viewed actual full V2 RGB and prior crop, the two full-frame real-sky diagnostic composites and enlarged fence comparison. Previously missing lower terrain has visibly improved contact, especially against night sky; lower band does not solve upper backing. Straight artificial upper edge and blue/black sky still appear directly behind fence bars; vegetation and rear wall remain missing. Dark mixed bar edges retain color halos; finial has inadequate top clearance. This proves prior exact replay and identifies contextual defects, not new artistic improvement, not final alpha. Keep V2 as best complete master and bounded patch as optional material.",
+  "limitations": [
+    "Native DNS api.github.com and raw.githubusercontent.com failed on this run. No native hashlib/audit_assets.py/optimize_png_idat.py; JS full byte checks only.",
+    "Approximate diagnostic chroma mix, no separate registered ground/tree/depth, no real night lighting; full replay RGB in memory only, not a new persisted master. Do not copy reference pixels.",
+    "No open PR, no active handoff; old receipts not exhaustively reaudited. All 49 main BASE and 4 local BASE already REWORK; no undelivered BASE TODO requiring generation. No new generation/transfer, no final QA."
+  ],
+  "next_action": "HOLD current lower-band donor/composite method: retain exact V2 RGB and existing bounded donor patch as a reversible option; do not repeat replay, generic key diagnostics or extend the straight lawn band without source evidence. Resume with new registered art or reference-backed ground/tree/backing geometry for both fence bays, including real stair-to-ground transitions and hidden substrate. The observed grass band improves contact but the upper boundary is an artificial horizontal shelf and the sky still appears behind fence. Recompute soft fence matte after ground reconstruction; keep actual shared sky and use final native audit/optimize and full composites before any BASE DONE. Advance another independent scene if no registered input.",
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "lease_released": true
+}
