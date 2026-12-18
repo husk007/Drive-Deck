@@ -21661,6 +21661,117 @@
       "new_handoffs": 0,
       "active_handoffs": 0,
       "lease_released": true
+    },
+    {
+      "schema_version": 1,
+      "id": "bydgoszcz-water-tone-20261218",
+      "date": "2026-12-18",
+      "run_id": "wallpapers-20261218T1703Z-bydgoszcz-water-tone",
+      "task_id": "bydgoszcz-spichrze:BASE",
+      "scene_id": "bydgoszcz-spichrze",
+      "report": "docs/wallpapers/audit/2026-12-18/bydgoszcz-water-tone.json",
+      "source_commit": "17932154737b75231d370f3f9215a63547e25212",
+      "lease_commit": "846daf2598642c8b021003998cd7ee18ec48aab9",
+      "staged_commit": "50c8df6b38bc695ed18615a042b0fa41ca17dc8a",
+      "kind": "source_registered_water_only_low_frequency_tone_pilot",
+      "decision": "ACCEPT_BOUNDED_WATER_TONE_PATCH_ONLY",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "status": "REWORK",
+      "iteration_state": "QUEUED",
+      "candidate_only": true,
+      "production_ready": false,
+      "best_master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+      "source": {
+        "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+        "sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+        "bytes": 2945237,
+        "width": 1672,
+        "height": 941,
+        "mode": "RGBA",
+        "full_sha256_verified": true
+      },
+      "mask": {
+        "path": "assets/wallpapers/fixtures/bydgoszcz-spichrze-recovery/water-mask-candidate.png",
+        "sha256": "6ce1c9726a0c47e8d2ff2b93b134e877ae8e42c29e0a17884cfeb907a763fe52",
+        "bytes": 1883,
+        "full_sha256_verified": true
+      },
+      "reference_views": [
+        {
+          "url": "https://motowhizzer.com/gallery/place/image_5b069b34234de.jpg",
+          "viewed": true,
+          "notes": "Front across Brda: two triangular granaries and distinct curved pointed Dutch gable on right; real water reflections, no source pixels reused."
+        },
+        {
+          "url": "https://www.turystyka.bydgoszcz.pl/art/24/spichrze.html",
+          "viewed_as_text": true,
+          "notes": "Officially described Dutch granary has pointed gables and curved roof surfaces, confirming separate outstanding art correction."
+        }
+      ],
+      "previous_report": "docs/wallpapers/audit/2026-11-29/brda-water-footprint.json",
+      "method": {
+        "description": "On full decoded durable V2 RGBA, reuse exact binary conservative water mask. Each row, compute RGB channel mean within mask and radius-64 local masked mean; subtract 0.60*(local mean-row mean) times min(1,(y-first_masked_y[x])/14), round and clamp each channel. Retain all original alpha. Zero changes outside mask and at first waterline row. Output cropped registered RGBA water patch with transparent complement, x0 y774; use only as replacement within mask over exact V2, not canonical water texture. PNG lossless stored-deflate encode/decode pixel equality. Preview upper/lower panels from full-width source/repaired crop y737..940 averaged 2x2. Coarse luminance RMS is within-row variation of means of 32-pixel blocks, rows 840..940; adjacent luminance RMS measured same rows. Luma coefficients 0.2126/0.7152/0.0722.",
+        "radius_px": 64,
+        "strength": 0.6,
+        "shoreline_taper_px": 14,
+        "patch_box_xyxy": [
+          0,
+          774,
+          1672,
+          941
+        ]
+      },
+      "visual_decision": "Inspected source and actual before/after comparison. Broad bright/dark and green/brown reflection bands are less pronounced in lower panel, fine ripples preserved, bank and posts unchanged. Reflections, dark vertical bands and seasonal color remain clearly visible; this does not create neutral water or reconstruct missing scenery. Accept as optional bounded tonal improvement only, not complete BASE or final water layer.",
+      "metrics": {
+        "mask_pixels": 242340,
+        "source_water_alpha_min": 255,
+        "source_water_alpha_max": 255,
+        "rgb_changed_pixels": 239555,
+        "outside_mask_changed_pixels": 0,
+        "alpha_changed_pixels": 0,
+        "clipped_channels": 0,
+        "coarse_luma_rms_before": 23.10063866248132,
+        "coarse_luma_rms_after": 14.848503544398731,
+        "adjacent_luma_rms_before": 6.901275910778475,
+        "adjacent_luma_rms_after": 6.903399117356535,
+        "lossless_png_roundtrip": 2,
+        "staged_complete_sha256_readback": 2
+      },
+      "files": [
+        {
+          "path": "assets/wallpapers/fixtures/bydgoszcz-water-tone-20261218/water-rgb-patch.png",
+          "blob": "6119611b8a1cbf602d7a5f5e2108694c7a074d47",
+          "sha256": "84bff9b4d9e18b279f544b11ee5982d860f1e35a803db0631f37dc6c90da41d2",
+          "bytes": 1117216,
+          "width": 1672,
+          "height": 167,
+          "mode": "RGBA",
+          "staged_full_sha256_readback": true
+        },
+        {
+          "path": "assets/wallpapers/fixtures/bydgoszcz-water-tone-20261218/water-before-after.png",
+          "blob": "59ddc43590e458eafc06ce33ce8d1a686bf7dcbc",
+          "sha256": "89d8768ddb915d74150d9e6e990276ad1688e85d85c8d7e28590c50a6c368531",
+          "bytes": 521975,
+          "width": 836,
+          "height": 208,
+          "mode": "RGB",
+          "staged_full_sha256_readback": true
+        }
+      ],
+      "next_action": "Retain exact V2 as best full master and this separate source-registered tonal patch as an optional bounded repair. Do not repeat the same row-local filter or interior alpha recovery. Obtain a genuine registered local art edit for the right Dutch granary pointed-curved gable and roof plane; preserve two other granaries and quay. Independent neutral water art/material donor or physically separated reflection reconstruction required: the current vertical building/tree reflections remain visible, especially near quay. Reassess visible foliage, water/ground ownership, replay exact patch at x0 y774 only if selected camera and mask remain valid, and inspect full shared-sky day/night compositions before final audit. No camera freeze or BASE DONE.",
+      "limitations": [
+        "Native DNS EAI_AGAIN persists for api.github.com and raw.githubusercontent.com; no native hashlib, audit_assets.py or optimize_png_idat.py. JS SHA-256 self-tested against abc, both full input hashes and both staged output hashes verified. Diagnostic PNGs are not optimized production layers.",
+        "No complete actual shared day/night render, no independent neutral water donor; curved right granary and vegetation remain unresolved. The patch is not promoted to runtime or full master.",
+        "No open PR, no active handoff; old receipts not exhaustively replayed; all assets-v1 BASE are REWORK, no undelivered TODO BASE. No new generation/duplicate handoff."
+      ],
+      "new_done": 0,
+      "new_base_done": 0,
+      "new_full_qa": 0,
+      "new_generations": 0,
+      "new_handoffs": 0,
+      "active_handoffs": 0,
+      "lease_released": true
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -34666,6 +34777,117 @@
     "next_action": "HOLD further contour-only work on these two exact crops until the prior QA-20261210-Bialowieza-living-trunks.zip (SHA-256 d4a471a583bf6cb3587d42e74394dfe038bc4792e75da26a9adeab6924335931) or its exact recorded masks can be recovered and compared. Preserve the 13 independent local contours as source-specific seeds; merge only confirmed nonoverlapping ownership after inspecting old/new boundaries, never infer hidden bark from class 0. For further material separation obtain a registered neutral bark/understory backing donor and actual occlusion/ground contacts. Continue other independent eligible scenes; no repeated threshold/contour pass or BASE promotion.",
     "production_ready": false,
     "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0,
+    "lease_released": true
+  },
+  "last_bydgoszcz_water_tone": {
+    "schema_version": 1,
+    "id": "bydgoszcz-water-tone-20261218",
+    "date": "2026-12-18",
+    "run_id": "wallpapers-20261218T1703Z-bydgoszcz-water-tone",
+    "task_id": "bydgoszcz-spichrze:BASE",
+    "scene_id": "bydgoszcz-spichrze",
+    "report": "docs/wallpapers/audit/2026-12-18/bydgoszcz-water-tone.json",
+    "source_commit": "17932154737b75231d370f3f9215a63547e25212",
+    "lease_commit": "846daf2598642c8b021003998cd7ee18ec48aab9",
+    "staged_commit": "50c8df6b38bc695ed18615a042b0fa41ca17dc8a",
+    "kind": "source_registered_water_only_low_frequency_tone_pilot",
+    "decision": "ACCEPT_BOUNDED_WATER_TONE_PATCH_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "iteration_state": "QUEUED",
+    "candidate_only": true,
+    "production_ready": false,
+    "best_master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+    "source": {
+      "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+      "sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+      "bytes": 2945237,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "full_sha256_verified": true
+    },
+    "mask": {
+      "path": "assets/wallpapers/fixtures/bydgoszcz-spichrze-recovery/water-mask-candidate.png",
+      "sha256": "6ce1c9726a0c47e8d2ff2b93b134e877ae8e42c29e0a17884cfeb907a763fe52",
+      "bytes": 1883,
+      "full_sha256_verified": true
+    },
+    "reference_views": [
+      {
+        "url": "https://motowhizzer.com/gallery/place/image_5b069b34234de.jpg",
+        "viewed": true,
+        "notes": "Front across Brda: two triangular granaries and distinct curved pointed Dutch gable on right; real water reflections, no source pixels reused."
+      },
+      {
+        "url": "https://www.turystyka.bydgoszcz.pl/art/24/spichrze.html",
+        "viewed_as_text": true,
+        "notes": "Officially described Dutch granary has pointed gables and curved roof surfaces, confirming separate outstanding art correction."
+      }
+    ],
+    "previous_report": "docs/wallpapers/audit/2026-11-29/brda-water-footprint.json",
+    "method": {
+      "description": "On full decoded durable V2 RGBA, reuse exact binary conservative water mask. Each row, compute RGB channel mean within mask and radius-64 local masked mean; subtract 0.60*(local mean-row mean) times min(1,(y-first_masked_y[x])/14), round and clamp each channel. Retain all original alpha. Zero changes outside mask and at first waterline row. Output cropped registered RGBA water patch with transparent complement, x0 y774; use only as replacement within mask over exact V2, not canonical water texture. PNG lossless stored-deflate encode/decode pixel equality. Preview upper/lower panels from full-width source/repaired crop y737..940 averaged 2x2. Coarse luminance RMS is within-row variation of means of 32-pixel blocks, rows 840..940; adjacent luminance RMS measured same rows. Luma coefficients 0.2126/0.7152/0.0722.",
+      "radius_px": 64,
+      "strength": 0.6,
+      "shoreline_taper_px": 14,
+      "patch_box_xyxy": [
+        0,
+        774,
+        1672,
+        941
+      ]
+    },
+    "visual_decision": "Inspected source and actual before/after comparison. Broad bright/dark and green/brown reflection bands are less pronounced in lower panel, fine ripples preserved, bank and posts unchanged. Reflections, dark vertical bands and seasonal color remain clearly visible; this does not create neutral water or reconstruct missing scenery. Accept as optional bounded tonal improvement only, not complete BASE or final water layer.",
+    "metrics": {
+      "mask_pixels": 242340,
+      "source_water_alpha_min": 255,
+      "source_water_alpha_max": 255,
+      "rgb_changed_pixels": 239555,
+      "outside_mask_changed_pixels": 0,
+      "alpha_changed_pixels": 0,
+      "clipped_channels": 0,
+      "coarse_luma_rms_before": 23.10063866248132,
+      "coarse_luma_rms_after": 14.848503544398731,
+      "adjacent_luma_rms_before": 6.901275910778475,
+      "adjacent_luma_rms_after": 6.903399117356535,
+      "lossless_png_roundtrip": 2,
+      "staged_complete_sha256_readback": 2
+    },
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/bydgoszcz-water-tone-20261218/water-rgb-patch.png",
+        "blob": "6119611b8a1cbf602d7a5f5e2108694c7a074d47",
+        "sha256": "84bff9b4d9e18b279f544b11ee5982d860f1e35a803db0631f37dc6c90da41d2",
+        "bytes": 1117216,
+        "width": 1672,
+        "height": 167,
+        "mode": "RGBA",
+        "staged_full_sha256_readback": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/bydgoszcz-water-tone-20261218/water-before-after.png",
+        "blob": "59ddc43590e458eafc06ce33ce8d1a686bf7dcbc",
+        "sha256": "89d8768ddb915d74150d9e6e990276ad1688e85d85c8d7e28590c50a6c368531",
+        "bytes": 521975,
+        "width": 836,
+        "height": 208,
+        "mode": "RGB",
+        "staged_full_sha256_readback": true
+      }
+    ],
+    "next_action": "Retain exact V2 as best full master and this separate source-registered tonal patch as an optional bounded repair. Do not repeat the same row-local filter or interior alpha recovery. Obtain a genuine registered local art edit for the right Dutch granary pointed-curved gable and roof plane; preserve two other granaries and quay. Independent neutral water art/material donor or physically separated reflection reconstruction required: the current vertical building/tree reflections remain visible, especially near quay. Reassess visible foliage, water/ground ownership, replay exact patch at x0 y774 only if selected camera and mask remain valid, and inspect full shared-sky day/night compositions before final audit. No camera freeze or BASE DONE.",
+    "limitations": [
+      "Native DNS EAI_AGAIN persists for api.github.com and raw.githubusercontent.com; no native hashlib, audit_assets.py or optimize_png_idat.py. JS SHA-256 self-tested against abc, both full input hashes and both staged output hashes verified. Diagnostic PNGs are not optimized production layers.",
+      "No complete actual shared day/night render, no independent neutral water donor; curved right granary and vegetation remain unresolved. The patch is not promoted to runtime or full master.",
+      "No open PR, no active handoff; old receipts not exhaustively replayed; all assets-v1 BASE are REWORK, no undelivered TODO BASE. No new generation/duplicate handoff."
+    ],
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
     "new_generations": 0,
     "new_handoffs": 0,
     "active_handoffs": 0,
