@@ -21772,6 +21772,136 @@
       "new_handoffs": 0,
       "active_handoffs": 0,
       "lease_released": true
+    },
+    {
+      "schema_version": 1,
+      "id": "bydgoszcz-gable-guide-20261218",
+      "date": "2026-12-18",
+      "run_id": "wallpapers-20261218T2202Z-bydgoszcz-gable-guide",
+      "task_id": "bydgoszcz-spichrze:BASE",
+      "scene_id": "bydgoszcz-spichrze",
+      "report": "docs/wallpapers/audit/2026-12-18/bydgoszcz-gable-guide.json",
+      "source_commit": "fae64f2de01ad39f159c701af3d04092bd34a4b5",
+      "lease_commit": "d1c1bb8e8b80518140f948036d33ce5d58ecf498",
+      "staged_commit": "9cd5e8e29cf1e6c56b9c7a5a329f27404790c1cd",
+      "kind": "source_registered_dutch_gable_outline_guide",
+      "decision": "ACCEPT_BOUNDED_GEOMETRY_GUIDE_ONLY",
+      "quality_gate": "ACCEPT_FOR_REPAIR",
+      "status": "REWORK",
+      "iteration_state": "QUEUED",
+      "candidate_only": true,
+      "production_ready": false,
+      "best_master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+      "source": {
+        "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+        "sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+        "bytes": 2945237,
+        "width": 1672,
+        "height": 941,
+        "mode": "RGBA",
+        "full_sha256_verified": true,
+        "decoded_rgba_sha256": "ecb0425be126cc3491411f2b2be454ab1699e3a2e76c7153eb8b878969bfad8a"
+      },
+      "reference_views": [
+        {
+          "url": "https://motowhizzer.com/gallery/place/image_5b069b34234de.jpg",
+          "viewed": true,
+          "notes": "Direct front view shows two triangular granaries and bowed, pointed smaller right gable."
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/7-11_Grodzka_Street_in_Bydgoszcz_01.jpg",
+          "viewed": true,
+          "notes": "Oblique opposite-bank view confirms the curved pointed gable and separate roof plane; no photo pixels copied."
+        },
+        {
+          "url": "https://www.turystyka.bydgoszcz.pl/art/24/spichrze.html",
+          "viewed_as_text": true,
+          "notes": "Official tourism description confirms pointed gables and curved roof surfaces."
+        }
+      ],
+      "previous_report": "docs/wallpapers/audit/2026-12-18/bydgoszcz-water-tone.json",
+      "method": {
+        "description": "Horizontal source-only row remap in the existing right front gable, not new art. For y=329..530, t=(y-329)/201; L=1368+(1212-1368)t, R=1368+(1558-1368)t, outward bow delta=22 sin(pi*t). Inner fixed bounds are 1368+(L-1368)*p and 1368+(R-1368)*p. In expanded outer bands use linear inverse map from new edge to old edge with fixed inner bound, interpolate horizontally between native source pixels; one pixel boundary blend with original. Modify only fully opaque destination and source neighbors, retain alpha. V1 p=.43 and V2 p=.80. Crop box x1175 y300 to x1590 y570 exclusive, patch alpha=255 only for changed RGB, zero elsewhere; apply as replacement to exact original. Three-panel RGB crop original/V1/V2; diagnostic RGB contains hidden source colors in transparent sky and is not a composited scene. Source and decoded hash pinned; lossless PNG roundtrip and staged complete SHA-256 verified.",
+        "apex": [
+          1368,
+          329
+        ],
+        "left_eave": [
+          1212,
+          530
+        ],
+        "right_eave": [
+          1558,
+          530
+        ],
+        "max_outward_bow_px": 22,
+        "protected_halfwidth_fraction_v1": 0.43,
+        "protected_halfwidth_fraction_v2": 0.8,
+        "patch_box_xyxy": [
+          1175,
+          300,
+          1590,
+          570
+        ]
+      },
+      "visual_decision": "Inspected the full source, actual reference photographs and native three-panel comparison. V1 brings curved silhouette but bends vertical timbers and distorts two windows; reject V1 as artwork. V2 visibly restores a bowed pointed profile while protecting central windows and much of the timber grid. However stretched dark fascia is too thick, outer timber edges still distorted, and side roof plane remains straight/incorrect. Accept V2 only as a reversible registered geometry guide to the required localized art reconstruction, not as the best full master or production architecture. Reference and existing full master retained. No user handoff.",
+      "metrics": {
+        "v1_changed_pixels": 24916,
+        "v2_changed_pixels": 12343,
+        "v2_reduction_vs_v1_percent": 50.47,
+        "v2_nonopaque_skips": 0,
+        "v2_outside_crop_changed_pixels": 0,
+        "v2_alpha_changed_pixels": 0,
+        "lossless_png_roundtrip": 2,
+        "staged_complete_sha256_readback": 2,
+        "red_roof_outlier_readonly_check": {
+          "region": [
+            1000,
+            70,
+            1672,
+            460
+          ],
+          "criteria": "R>=200,R-G>=120,R-B>=120,max(G,B)<=100,A>0",
+          "count_alpha_1_to_128": 1213,
+          "count_alpha_129_to_255": 0,
+          "decision": "No newly evidenced high-alpha red spill; do not repeat chroma repair."
+        }
+      },
+      "files": [
+        {
+          "path": "assets/wallpapers/fixtures/bydgoszcz-gable-guide-20261218/gable-guide-v2.png",
+          "blob": "9b9a252439f12bd270b0152f1607bb9411149cf8",
+          "sha256": "8790840b4b6c1527ad69a777159662a22413916bee81b142848f28db3782f3fa",
+          "bytes": 448568,
+          "width": 415,
+          "height": 270,
+          "mode": "RGBA",
+          "staged_full_sha256_readback": true
+        },
+        {
+          "path": "assets/wallpapers/fixtures/bydgoszcz-gable-guide-20261218/gable-before-v1-v2.png",
+          "blob": "a9bfd2c1729e58f6a9a0f48059e0a108dd2b48e3",
+          "sha256": "87ba6f3ac8440d6058053fa9d184782437f3a47e3e7c97ea5c462201666bcae2",
+          "bytes": 1008863,
+          "width": 1245,
+          "height": 270,
+          "mode": "RGB",
+          "staged_full_sha256_readback": true
+        }
+      ],
+      "next_action": "Keep the exact alpha-repaired V2 as best full master and previous Brda water-tone patch. Retain the new V2 crop only as an optional outline guide for a genuine registered art edit: reconstruct the curved pointed front and roof plane together, retain straight facade framing/windows, correct the overly thick dark fascia and roof-to-wall contact. Do not repeat this horizontal warp or the low-alpha/opacity or water-tone filter on unchanged source. New bounded source-specific art edit or independently licensed, registered donor required for architectural finish. Separate foliage and reflections, review actual shared day/night render, audit/optimize and full readback before BASE DONE.",
+      "limitations": [
+        "No native DNS (EAI_AGAIN for api.github.com, raw.githubusercontent.com and commons.wikimedia.org); native hashlib/audit_assets.py/optimize_png_idat.py not executed. JS SHA-256 self-tested on abc and source plus decoded pixel hashes matched. PNGs are diagnostic unoptimized files.",
+        "No new source-specific artistic donor, no full shared sky composite, no completed BASE. No new generation because current BASE routes are repairs and new art workflow cannot be safely completed with required immediate readback/QA in this run. Hiellego remains HOLD pending changed donor evidence, no new artwork evaluated there.",
+        "Latest index checked: schema 1, canvas 1672x941, 33 scene keys, 4 skies, 2 moon-related bodies, not production acceptance."
+      ],
+      "new_done": 0,
+      "new_base_done": 0,
+      "new_full_qa": 0,
+      "new_generations": 0,
+      "new_handoffs": 0,
+      "active_handoffs": 0,
+      "lease_released": true
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -34884,6 +35014,136 @@
       "Native DNS EAI_AGAIN persists for api.github.com and raw.githubusercontent.com; no native hashlib, audit_assets.py or optimize_png_idat.py. JS SHA-256 self-tested against abc, both full input hashes and both staged output hashes verified. Diagnostic PNGs are not optimized production layers.",
       "No complete actual shared day/night render, no independent neutral water donor; curved right granary and vegetation remain unresolved. The patch is not promoted to runtime or full master.",
       "No open PR, no active handoff; old receipts not exhaustively replayed; all assets-v1 BASE are REWORK, no undelivered TODO BASE. No new generation/duplicate handoff."
+    ],
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0,
+    "lease_released": true
+  },
+  "last_bydgoszcz_gable_guide": {
+    "schema_version": 1,
+    "id": "bydgoszcz-gable-guide-20261218",
+    "date": "2026-12-18",
+    "run_id": "wallpapers-20261218T2202Z-bydgoszcz-gable-guide",
+    "task_id": "bydgoszcz-spichrze:BASE",
+    "scene_id": "bydgoszcz-spichrze",
+    "report": "docs/wallpapers/audit/2026-12-18/bydgoszcz-gable-guide.json",
+    "source_commit": "fae64f2de01ad39f159c701af3d04092bd34a4b5",
+    "lease_commit": "d1c1bb8e8b80518140f948036d33ce5d58ecf498",
+    "staged_commit": "9cd5e8e29cf1e6c56b9c7a5a329f27404790c1cd",
+    "kind": "source_registered_dutch_gable_outline_guide",
+    "decision": "ACCEPT_BOUNDED_GEOMETRY_GUIDE_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "iteration_state": "QUEUED",
+    "candidate_only": true,
+    "production_ready": false,
+    "best_master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+    "source": {
+      "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+      "sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+      "bytes": 2945237,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "full_sha256_verified": true,
+      "decoded_rgba_sha256": "ecb0425be126cc3491411f2b2be454ab1699e3a2e76c7153eb8b878969bfad8a"
+    },
+    "reference_views": [
+      {
+        "url": "https://motowhizzer.com/gallery/place/image_5b069b34234de.jpg",
+        "viewed": true,
+        "notes": "Direct front view shows two triangular granaries and bowed, pointed smaller right gable."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/7-11_Grodzka_Street_in_Bydgoszcz_01.jpg",
+        "viewed": true,
+        "notes": "Oblique opposite-bank view confirms the curved pointed gable and separate roof plane; no photo pixels copied."
+      },
+      {
+        "url": "https://www.turystyka.bydgoszcz.pl/art/24/spichrze.html",
+        "viewed_as_text": true,
+        "notes": "Official tourism description confirms pointed gables and curved roof surfaces."
+      }
+    ],
+    "previous_report": "docs/wallpapers/audit/2026-12-18/bydgoszcz-water-tone.json",
+    "method": {
+      "description": "Horizontal source-only row remap in the existing right front gable, not new art. For y=329..530, t=(y-329)/201; L=1368+(1212-1368)t, R=1368+(1558-1368)t, outward bow delta=22 sin(pi*t). Inner fixed bounds are 1368+(L-1368)*p and 1368+(R-1368)*p. In expanded outer bands use linear inverse map from new edge to old edge with fixed inner bound, interpolate horizontally between native source pixels; one pixel boundary blend with original. Modify only fully opaque destination and source neighbors, retain alpha. V1 p=.43 and V2 p=.80. Crop box x1175 y300 to x1590 y570 exclusive, patch alpha=255 only for changed RGB, zero elsewhere; apply as replacement to exact original. Three-panel RGB crop original/V1/V2; diagnostic RGB contains hidden source colors in transparent sky and is not a composited scene. Source and decoded hash pinned; lossless PNG roundtrip and staged complete SHA-256 verified.",
+      "apex": [
+        1368,
+        329
+      ],
+      "left_eave": [
+        1212,
+        530
+      ],
+      "right_eave": [
+        1558,
+        530
+      ],
+      "max_outward_bow_px": 22,
+      "protected_halfwidth_fraction_v1": 0.43,
+      "protected_halfwidth_fraction_v2": 0.8,
+      "patch_box_xyxy": [
+        1175,
+        300,
+        1590,
+        570
+      ]
+    },
+    "visual_decision": "Inspected the full source, actual reference photographs and native three-panel comparison. V1 brings curved silhouette but bends vertical timbers and distorts two windows; reject V1 as artwork. V2 visibly restores a bowed pointed profile while protecting central windows and much of the timber grid. However stretched dark fascia is too thick, outer timber edges still distorted, and side roof plane remains straight/incorrect. Accept V2 only as a reversible registered geometry guide to the required localized art reconstruction, not as the best full master or production architecture. Reference and existing full master retained. No user handoff.",
+    "metrics": {
+      "v1_changed_pixels": 24916,
+      "v2_changed_pixels": 12343,
+      "v2_reduction_vs_v1_percent": 50.47,
+      "v2_nonopaque_skips": 0,
+      "v2_outside_crop_changed_pixels": 0,
+      "v2_alpha_changed_pixels": 0,
+      "lossless_png_roundtrip": 2,
+      "staged_complete_sha256_readback": 2,
+      "red_roof_outlier_readonly_check": {
+        "region": [
+          1000,
+          70,
+          1672,
+          460
+        ],
+        "criteria": "R>=200,R-G>=120,R-B>=120,max(G,B)<=100,A>0",
+        "count_alpha_1_to_128": 1213,
+        "count_alpha_129_to_255": 0,
+        "decision": "No newly evidenced high-alpha red spill; do not repeat chroma repair."
+      }
+    },
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/bydgoszcz-gable-guide-20261218/gable-guide-v2.png",
+        "blob": "9b9a252439f12bd270b0152f1607bb9411149cf8",
+        "sha256": "8790840b4b6c1527ad69a777159662a22413916bee81b142848f28db3782f3fa",
+        "bytes": 448568,
+        "width": 415,
+        "height": 270,
+        "mode": "RGBA",
+        "staged_full_sha256_readback": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/bydgoszcz-gable-guide-20261218/gable-before-v1-v2.png",
+        "blob": "a9bfd2c1729e58f6a9a0f48059e0a108dd2b48e3",
+        "sha256": "87ba6f3ac8440d6058053fa9d184782437f3a47e3e7c97ea5c462201666bcae2",
+        "bytes": 1008863,
+        "width": 1245,
+        "height": 270,
+        "mode": "RGB",
+        "staged_full_sha256_readback": true
+      }
+    ],
+    "next_action": "Keep the exact alpha-repaired V2 as best full master and previous Brda water-tone patch. Retain the new V2 crop only as an optional outline guide for a genuine registered art edit: reconstruct the curved pointed front and roof plane together, retain straight facade framing/windows, correct the overly thick dark fascia and roof-to-wall contact. Do not repeat this horizontal warp or the low-alpha/opacity or water-tone filter on unchanged source. New bounded source-specific art edit or independently licensed, registered donor required for architectural finish. Separate foliage and reflections, review actual shared day/night render, audit/optimize and full readback before BASE DONE.",
+    "limitations": [
+      "No native DNS (EAI_AGAIN for api.github.com, raw.githubusercontent.com and commons.wikimedia.org); native hashlib/audit_assets.py/optimize_png_idat.py not executed. JS SHA-256 self-tested on abc and source plus decoded pixel hashes matched. PNGs are diagnostic unoptimized files.",
+      "No new source-specific artistic donor, no full shared sky composite, no completed BASE. No new generation because current BASE routes are repairs and new art workflow cannot be safely completed with required immediate readback/QA in this run. Hiellego remains HOLD pending changed donor evidence, no new artwork evaluated there.",
+      "Latest index checked: schema 1, canvas 1672x941, 33 scene keys, 4 skies, 2 moon-related bodies, not production acceptance."
     ],
     "new_done": 0,
     "new_base_done": 0,
