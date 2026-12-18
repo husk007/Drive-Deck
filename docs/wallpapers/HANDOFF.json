@@ -4973,6 +4973,88 @@
         "verification": "Independently decoded and SHA-256 checked all four PR payloads, three matched receipt, master matched registered hash and local ZIP. Full main payloads byte-equal to PR Base64; REF/camera blobs at source and main and actual hashes match intake. Actual review JPEG viewed. Prior art decision retained; reference photographs not newly viewed.",
         "report": "docs/wallpapers/audit/2026-12-10/bialowieza-drawsko-intake-reconciliation.json",
         "production_ready": false
+      },
+      "latest_local_leaf_contour": {
+        "id": "bialowieza-leaf-contours-20261218",
+        "run_id": "wallpapers-20261218T0603Z-bialowieza-leaf-contour",
+        "task_id": "region-bialowieza:BASE",
+        "report": "docs/wallpapers/audit/2026-12-18/bialowieza-leaf-contours.json",
+        "decision": "ACCEPT_INDEPENDENT_BOUNDED_VISIBLE_LEAF_CONTOUR_SEEDS_ONLY",
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "iteration_state": "HOLD",
+        "source_commit": "c2069aa8cbbcc6f8a9b1e6e45cbc1f0d21aa4329",
+        "staged_commit": "6ada45e0dc614c8df11c760585f3fb075b6a5377",
+        "source_sha256": "7358cc36dff8e5a287225e4f73294fd205b6b541899b91d7ff0138710bfbe659",
+        "metrics": {
+          "individual_contours": 13,
+          "crop_bounds_xyxy": [
+            [
+              575,
+              175,
+              690,
+              240
+            ],
+            [
+              585,
+              285,
+              725,
+              365
+            ]
+          ],
+          "visible_leaf_core_pixels": 358,
+          "explicit_uncertain_pixels": 1259,
+          "unassigned_pixels": 17058,
+          "original_rgb_changed_pixels": 0,
+          "lossless_png_roundtrip": 3,
+          "staged_complete_sha256_readback": 4,
+          "net_new_nonoverlap_vs_prior": null
+        },
+        "files": [
+          {
+            "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/upper-visible-leaf-trimap.png",
+            "blob": "87ae1a84dd82c981e2dec8c931ba43db9900901a",
+            "sha256": "91a7be8a2139802f16e24d9335ec313be4b9404cce36d1efa9f39e147548b1c7",
+            "bytes": 7608,
+            "width": 115,
+            "height": 65,
+            "mode": "L",
+            "staged_full_sha256_readback": true
+          },
+          {
+            "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/lower-visible-leaf-trimap.png",
+            "blob": "8113ad9b00c972cf7152a687888b32518b7a618e",
+            "sha256": "1321eedfe9639763bdd64a5b09c17681b1bb96eb06fc4ffcc969435d6875460e",
+            "bytes": 11348,
+            "width": 140,
+            "height": 80,
+            "mode": "L",
+            "staged_full_sha256_readback": true
+          },
+          {
+            "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/source-contour-isolated-review.png",
+            "blob": "9585c72684f18ba3890acefa6b5f38648ca635d4",
+            "sha256": "d36fdcb43739f640edbde414549fc0ee26820ea1368aa984bbe6b884a5ad7926",
+            "bytes": 731213,
+            "width": 840,
+            "height": 290,
+            "mode": "RGB",
+            "staged_full_sha256_readback": true
+          },
+          {
+            "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/contours.json",
+            "blob": "7268403247eefdbecc9cd5254e4c02caa352c191",
+            "sha256": "046432570727dc0a7583e483f1930ab61444b0f2f2aa42a27dadfdc26875a39e",
+            "bytes": 9887,
+            "staged_full_sha256_readback": true
+          }
+        ],
+        "next_action": "HOLD further contour-only work on these two exact crops until the prior QA-20261210-Bialowieza-living-trunks.zip (SHA-256 d4a471a583bf6cb3587d42e74394dfe038bc4792e75da26a9adeab6924335931) or its exact recorded masks can be recovered and compared. Preserve the 13 independent local contours as source-specific seeds; merge only confirmed nonoverlapping ownership after inspecting old/new boundaries, never infer hidden bark from class 0. For further material separation obtain a registered neutral bark/understory backing donor and actual occlusion/ground contacts. Continue other independent eligible scenes; no repeated threshold/contour pass or BASE promotion.",
+        "production_ready": false,
+        "new_done": 0,
+        "new_generations": 0,
+        "new_handoffs": 0,
+        "active_handoffs": 0,
+        "lease_released": true
       }
     },
     {
@@ -11766,7 +11848,7 @@
     ],
     "next_action": "Keep existing field-batch v1 repaired architecture as best master; retain exact frontal donor and V2 as optional art reconstruction input. No repeat alpha/chroma passes on either source absent a newly visible defect. Use documented park viewpoint, reconstruct correctly registered fountain/basin, skyline and paths; restore complete spire and safe margin by bounded art or common transform with valid geometry. Run actual shared-sky and full role compositing only after re-registration, then full audit/readback."
   },
-  "updated_on": "2026-12-17",
+  "updated_on": "2026-12-18",
   "last_agent_upload_evidence_reconciliation": {
     "report": "docs/wallpapers/audit/2026-12-08/agent-upload-evidence-reconciliation-pr28-30.json",
     "source_commit": "016241fbe7361eea0f8889ed2bd7a70e3d6fb52f",
@@ -15782,5 +15864,87 @@
     "new_done": 0,
     "new_generations": 0,
     "new_handoffs": 0
+  },
+  "last_bialowieza_leaf_contours": {
+    "id": "bialowieza-leaf-contours-20261218",
+    "run_id": "wallpapers-20261218T0603Z-bialowieza-leaf-contour",
+    "task_id": "region-bialowieza:BASE",
+    "report": "docs/wallpapers/audit/2026-12-18/bialowieza-leaf-contours.json",
+    "decision": "ACCEPT_INDEPENDENT_BOUNDED_VISIBLE_LEAF_CONTOUR_SEEDS_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "iteration_state": "HOLD",
+    "source_commit": "c2069aa8cbbcc6f8a9b1e6e45cbc1f0d21aa4329",
+    "staged_commit": "6ada45e0dc614c8df11c760585f3fb075b6a5377",
+    "source_sha256": "7358cc36dff8e5a287225e4f73294fd205b6b541899b91d7ff0138710bfbe659",
+    "metrics": {
+      "individual_contours": 13,
+      "crop_bounds_xyxy": [
+        [
+          575,
+          175,
+          690,
+          240
+        ],
+        [
+          585,
+          285,
+          725,
+          365
+        ]
+      ],
+      "visible_leaf_core_pixels": 358,
+      "explicit_uncertain_pixels": 1259,
+      "unassigned_pixels": 17058,
+      "original_rgb_changed_pixels": 0,
+      "lossless_png_roundtrip": 3,
+      "staged_complete_sha256_readback": 4,
+      "net_new_nonoverlap_vs_prior": null
+    },
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/upper-visible-leaf-trimap.png",
+        "blob": "87ae1a84dd82c981e2dec8c931ba43db9900901a",
+        "sha256": "91a7be8a2139802f16e24d9335ec313be4b9404cce36d1efa9f39e147548b1c7",
+        "bytes": 7608,
+        "width": 115,
+        "height": 65,
+        "mode": "L",
+        "staged_full_sha256_readback": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/lower-visible-leaf-trimap.png",
+        "blob": "8113ad9b00c972cf7152a687888b32518b7a618e",
+        "sha256": "1321eedfe9639763bdd64a5b09c17681b1bb96eb06fc4ffcc969435d6875460e",
+        "bytes": 11348,
+        "width": 140,
+        "height": 80,
+        "mode": "L",
+        "staged_full_sha256_readback": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/source-contour-isolated-review.png",
+        "blob": "9585c72684f18ba3890acefa6b5f38648ca635d4",
+        "sha256": "d36fdcb43739f640edbde414549fc0ee26820ea1368aa984bbe6b884a5ad7926",
+        "bytes": 731213,
+        "width": 840,
+        "height": 290,
+        "mode": "RGB",
+        "staged_full_sha256_readback": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/contours.json",
+        "blob": "7268403247eefdbecc9cd5254e4c02caa352c191",
+        "sha256": "046432570727dc0a7583e483f1930ab61444b0f2f2aa42a27dadfdc26875a39e",
+        "bytes": 9887,
+        "staged_full_sha256_readback": true
+      }
+    ],
+    "next_action": "HOLD further contour-only work on these two exact crops until the prior QA-20261210-Bialowieza-living-trunks.zip (SHA-256 d4a471a583bf6cb3587d42e74394dfe038bc4792e75da26a9adeab6924335931) or its exact recorded masks can be recovered and compared. Preserve the 13 independent local contours as source-specific seeds; merge only confirmed nonoverlapping ownership after inspecting old/new boundaries, never infer hidden bark from class 0. For further material separation obtain a registered neutral bark/understory backing donor and actual occlusion/ground contacts. Continue other independent eligible scenes; no repeated threshold/contour pass or BASE promotion.",
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0,
+    "lease_released": true
   }
 }
