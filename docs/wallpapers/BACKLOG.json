@@ -116,13 +116,26 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
-  "updated_on": "2026-12-17",
+  "active_run": {
+    "run_id": "wallpapers-20261218T0603Z-bialowieza-leaf-contour",
+    "started_at": "2026-12-18T06:03:40Z",
+    "lease_expires_at": "2026-12-18T06:55:00Z",
+    "source_head": "c2069aa8cbbcc6f8a9b1e6e45cbc1f0d21aa4329",
+    "task_ids": [
+      "region-bialowieza:BASE"
+    ],
+    "mode": "Source-pinned localized visible leaf/bark contour trimap on central living trunk, explicit ambiguous edge band; preserve all RGB; independent annotation, not prior mask replacement.",
+    "previous_statuses": {
+      "region-bialowieza:BASE": "REWORK"
+    }
+  },
+  "updated_on": "2026-12-18",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -37725,7 +37738,7 @@
       "id": "region-bialowieza:BASE",
       "scene_id": "region-bialowieza",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-bialowieza:REF"
       ],
@@ -37749,14 +37762,14 @@
         "2026-12-10: PR #37 verified original, receipt and source metadata, published as candidate only; retained previous local repair evidence and quality gate ACCEPT_FOR_REPAIR. docs/wallpapers/audit/2026-12-10/bialowieza-drawsko-intake-reconciliation.json"
       ],
       "queue_order": 540,
-      "updated_at": "2026-12-10",
-      "attempts": 1,
+      "updated_at": "2026-12-18T06:03:40Z",
+      "attempts": 2,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "active_method": null,
+        "active_method": "Source-pinned localized visible leaf/bark contour trimap on central living trunk, explicit ambiguous edge band; preserve all RGB; independent annotation, not prior mask replacement.",
         "progress_evidence_required": true,
         "next_action": "Preserve exact original and both ownership pilots. Resolve leaf/bark mixed edges on the central and small distant trunks with localized contours; do not repeat broad color thresholds. Hidden substrate and occluded bark require registered donor/art edit, or select an independent executable scene. No standalone root/crown layers or camera freeze until geometry and contacts pass.",
         "best_master": "region-bialowieza-20261209T2100Z-first-master-v1",
@@ -37815,7 +37828,12 @@
         }
       },
       "resume_condition": "Preserve exact original and both ownership pilots. Resolve leaf/bark mixed edges on the central and small distant trunks with localized contours; do not repeat broad color thresholds. Hidden substrate and occluded bark require registered donor/art edit, or select an independent executable scene. No standalone root/crown layers or camera freeze until geometry and contacts pass.",
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261218T0603Z-bialowieza-leaf-contour",
+        "started_at": "2026-12-18T06:03:40Z",
+        "expires_at": "2026-12-18T06:55:00Z",
+        "source_head": "c2069aa8cbbcc6f8a9b1e6e45cbc1f0d21aa4329"
+      }
     },
     {
       "id": "region-bialowieza:DEPTH",
