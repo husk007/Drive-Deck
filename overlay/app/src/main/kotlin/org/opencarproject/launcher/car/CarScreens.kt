@@ -26,11 +26,10 @@ import org.opencarproject.launcher.R
 private fun CarContext.icon(res: Int): CarIcon = CarIcon.Builder(IconCompat.createWithResource(this, res)).build()
 
 /**
- * Home on the car screen: wallpaper dashboard with the notification bar, clock, weather,
- * navigation and notifications on the surface; Apps (only when some are chosen) and Notifications
- * in the host's action strip
- * (they work even on hosts that do not forward taps on the surface; the host hides the strip
- * after a few seconds and shows it again on a tap). Media controls are Android Auto's own.
+ * Home on the car screen: wallpaper dashboard with the clock, weather, notifications, now playing,
+ * navigation and news on the surface; Apps and Maps on DriveDeck's rail, the notification list in
+ * the host's action strip (the host hides the strip after a few seconds and shows it again on a
+ * tap). Media controls are Android Auto's own.
  */
 class DashboardScreen(carContext: CarContext, private val renderer: CarSurfaceRenderer) : Screen(carContext) {
     init {
@@ -42,9 +41,9 @@ class DashboardScreen(carContext: CarContext, private val renderer: CarSurfaceRe
 
     override fun onGetTemplate(): Template {
         val strip = ActionStrip.Builder()
-        // Main buttons are DriveDeck's own rail on the left (next to the driver). The host's strip
-        // (always on the right, required) keeps just the bell; "Apps" only on hosts that do not
-        // forward surface taps, and only when at least one chosen app is still installed.
+        // Main buttons are DriveDeck's own rail on the left (next to the driver): Apps and Maps.
+        // The host's strip (always top right, required) holds only the bell, so no button is
+        // shown twice; "Apps" joins it only on hosts that do not forward surface taps.
         if (!renderer.surfaceTaps && CarApps.resolve(carContext, renderer.currentSettings.carApps).isNotEmpty()) {
             strip.addAction(
                 Action.Builder()
@@ -171,11 +170,24 @@ class MirrorScreen(carContext: CarContext, private val renderer: CarSurfaceRende
             .setIcon(carContext.icon(R.drawable.drivedeck_ic_close))
             .setOnClickListener { screenManager.pop() }
             .build()
-        // Back/Close are on DriveDeck's rail on the left; the host's strip keeps only Close
-        // (plus Back on hosts that do not forward surface taps).
+        // Back/Close are on DriveDeck's rail on the left. The host's strip is required: it gets
+        // "switch app" (the apps grid) instead of a second Close. Hosts that do not forward surface
+        // taps have no rail, so there the strip carries Back and Close.
         val strip = ActionStrip.Builder()
-        if (!renderer.surfaceTaps) strip.addAction(back)
-        strip.addAction(close)
+        if (renderer.surfaceTaps) {
+            strip.addAction(
+                Action.Builder()
+                    .setIcon(carContext.icon(R.drawable.drivedeck_ic_apps))
+                    .setOnClickListener {
+                        screenManager.popToRoot()
+                        screenManager.push(AppsScreen(carContext, renderer))
+                    }
+                    .build(),
+            )
+        } else {
+            strip.addAction(back)
+            strip.addAction(close)
+        }
         val builder = NavigationTemplate.Builder()
             .setActionStrip(strip.build())
         if (carContext.carAppApiLevel >= 2) {

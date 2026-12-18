@@ -40,24 +40,34 @@ internal class CarNewsPainter(private val context: Context) {
     private var cacheKey: String? = null
     private var cached: StaticLayout? = null
 
+    private val progressPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFC857.toInt() }
+    private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x33FFFFFF }
+
+    /** Corner Android Auto may cover with its button: no header text there, the article starts below. */
+    var notch: RectF? = null
+
     private fun sizes(unit: Float) {
-        label.textSize = unit * 0.042f
-        meta.textSize = unit * 0.038f
-        body.textSize = unit * 0.046f
+        label.textSize = unit * 0.05f
+        meta.textSize = unit * 0.046f
+        body.textSize = unit * 0.06f
     }
 
     fun drawCard(canvas: Canvas, box: RectF, unit: Float) {
-        val radius = unit * 0.03f
+        val radius = unit * 0.035f
         canvas.drawRoundRect(box, radius, radius, card)
     }
 
     private fun pad(unit: Float) = unit * 0.035f
-    private fun headerHeight(unit: Float) = unit * 0.075f
+    private fun headerHeight(unit: Float) = unit * 0.09f
+
+    private fun underNotch(box: RectF): RectF? = notch?.takeIf { it.left < box.right && box.top < it.bottom }
 
     /** Where the article scrolls inside [box]. */
     fun textArea(box: RectF, unit: Float): RectF {
         val p = pad(unit)
-        return RectF(box.left + p, box.top + headerHeight(unit) + p * 0.6f, box.right - p, box.bottom - p * 0.6f)
+        var top = box.top + headerHeight(unit) + p * 0.5f
+        underNotch(box)?.let { top = maxOf(top, it.bottom + p * 0.3f) }
+        return RectF(box.left + p, top, box.right - p, box.bottom - p * 0.9f)
     }
 
     /** Title (bold, larger) and every paragraph, wrapped to [width]. Cached per article and width. */
@@ -92,14 +102,16 @@ internal class CarNewsPainter(private val context: Context) {
         position: String,
         offset: Float,
         placeholder: String?,
+        progress: Float = -1f,
     ) {
         sizes(unit)
         val p = pad(unit)
-        val baseline = box.top + p * 0.5f + headerHeight(unit) * 0.7f
+        val baseline = box.top + p * 0.4f + headerHeight(unit) * 0.7f
+        val headerRight = underNotch(box)?.let { minOf(box.right, it.left) - p } ?: (box.right - p)
         val labelText = context.getString(R.string.drivedeck_news_header).uppercase()
         canvas.drawText(labelText, box.left + p, baseline, label)
         var x = box.left + p + label.measureText(labelText) + p * 0.6f
-        val right = box.right - p - (if (position.isNotEmpty()) meta.measureText(position) + p * 0.6f else 0f)
+        val right = headerRight - (if (position.isNotEmpty()) meta.measureText(position) + p * 0.6f else 0f)
         if (article != null) {
             val source = listOfNotNull(article.source, article.publishedMs?.let { time.format(Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())) })
                 .joinToString(" · ")
@@ -107,7 +119,16 @@ internal class CarNewsPainter(private val context: Context) {
                 val fitted = TextUtils.ellipsize(source, meta, right - x, TextUtils.TruncateAt.END)
                 canvas.drawText(fitted, 0, fitted.length, x, baseline, meta)
             }
-            if (position.isNotEmpty()) canvas.drawText(position, box.right - p - meta.measureText(position), baseline, meta)
+            if (position.isNotEmpty()) canvas.drawText(position, headerRight - meta.measureText(position), baseline, meta)
+            // How far this article is (time until the next one), along the bottom edge.
+            if (progress >= 0f) {
+                val inset = unit * 0.035f
+                val h = maxOf(2f, unit * 0.007f)
+                val y = box.bottom - p * 0.45f
+                val track = RectF(box.left + inset, y - h, box.right - inset, y)
+                canvas.drawRoundRect(track, h, h, trackPaint)
+                canvas.drawRoundRect(RectF(track.left, track.top, track.left + track.width() * progress.coerceIn(0f, 1f), track.bottom), h, h, progressPaint)
+            }
         }
         val area = textArea(box, unit)
         if (article == null) {

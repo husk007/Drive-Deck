@@ -10,7 +10,7 @@ import org.opencarproject.launcher.R
 /** Buttons of DriveDeck's own rail on the left, next to the driver (left-hand-drive cars). */
 enum class RailAction(val icon: Int) {
     APPS(R.drawable.drivedeck_ic_apps),
-    NOTIFICATIONS(R.drawable.drivedeck_ic_bell),
+    MAPS(R.drawable.drivedeck_ic_map),
     BACK(R.drawable.drivedeck_ic_back),
     CLOSE(R.drawable.drivedeck_ic_close),
 }

@@ -61,10 +61,10 @@ import kotlin.math.roundToInt
 
 /**
  * Draws DriveDeck on the Android Auto surface: the same wallpaper as the phone (same engine and
- * painter), the notification bar, the clock, date, weather with its freshness and the scene
- * name, the navigation card (Maps/Waze guidance) and the next notifications. Media controls are
- * left to Android Auto's own rail. Static, redrawn when
- * the minute or the state changes. While a phone app is shown ([startMirror]) the surface belongs
+ * painter), the clock, date, weather with its freshness and the scene name, the notifications,
+ * what is playing (title and artist; the controls are Android Auto's own), the navigation card
+ * (Maps/Waze guidance) and the news. Redrawn when the minute or the state changes; only the news
+ * text is redrawn while it scrolls. While a phone app is shown ([startMirror]) the surface belongs
  * to a Shizuku virtual display and taps are forwarded to it.
  */
 class CarSurfaceRenderer(private val carContext: CarContext, private val scope: CoroutineScope) : SurfaceCallback {
@@ -151,11 +151,10 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     /** Set by the dashboard screen: open a phone app on the car screen (like the Apps grid). */
     var onOpenApp: ((CarApp) -> Unit)? = null
 
-    /** Navigation card tapped: launch the app that is guiding (Google Maps, Waze, ...). */
+    /** Navigation card or "Maps" tapped: the app that is guiding, else the installed maps app. */
     private fun openNavigationApp() {
-        val pkg = LauncherNotificationListener.navigation.value?.packageName
-        val app = pkg?.let { CarApps.forPackage(carContext, it) }
-        if (app != null && onOpenApp != null) onOpenApp?.invoke(app) else onOpenNotifications?.invoke()
+        val app = CarApps.navigationApp(carContext, LauncherNotificationListener.navigation.value?.packageName)
+        if (app != null) onOpenApp?.invoke(app)
     }
     var onPlaybackChanged: (() -> Unit)? = null
 
@@ -278,18 +277,15 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         if (!isMirroring) {
             when (railHit(targets.rail, x, y)) {
                 RailAction.APPS -> return run { onOpenApps?.invoke() }
-                RailAction.NOTIFICATIONS -> return run { onOpenNotifications?.invoke() }
+                RailAction.MAPS -> return openNavigationApp()
                 else -> Unit
             }
-            // Dashboard: the notification bar/card is tappable.
+            // Dashboard cards: now playing (play/pause), navigation, notifications, news.
             val controls = MediaSessionSource.controller?.transportControls
             when {
-                targets.previous?.contains(x, y) == true -> controls?.skipToPrevious()
                 targets.playPause?.contains(x, y) == true -> togglePlayback()
-                targets.next?.contains(x, y) == true -> controls?.skipToNext()
                 targets.navigation?.contains(x, y) == true -> openNavigationApp()
                 targets.notices?.contains(x, y) == true -> onOpenNotifications?.invoke()
-                targets.noticesLeft?.contains(x, y) == true -> onOpenNotifications?.invoke()
                 targets.news?.contains(x, y) == true -> nextArticle()
             }
             return
@@ -544,7 +540,7 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
         } else {
             listOfNotNull(
                 RailAction.APPS.takeIf { CarApps.resolve(carContext, settings.carApps).isNotEmpty() },
-                RailAction.NOTIFICATIONS,
+                RailAction.MAPS.takeIf { CarApps.navigationApp(carContext, null) != null },
             )
         }
         targets = painter.draw(canvas, c.width, c.height, c.dpi, stableArea, current, art, weather, panels, rail, hostActions, settings.showNews, visibleArea)
@@ -591,8 +587,10 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
             newsPlanKey = key
         }
         val plan = newsPlan ?: return
-        val offset = NewsTiming.offset(plan, newsDistance, System.currentTimeMillis() - newsStartMs)
-        painter.drawNews(canvas, box, c.height, c.width, article, (newsIndex + 1).toString() + "/" + news.size, offset, null)
+        val elapsed = System.currentTimeMillis() - newsStartMs
+        val offset = NewsTiming.offset(plan, newsDistance, elapsed)
+        val progress = if (plan.totalMs > 0) elapsed.toFloat() / plan.totalMs else 0f
+        painter.drawNews(canvas, box, c.height, c.width, article, (newsIndex + 1).toString() + "/" + news.size, offset, null, progress)
     }
 
     /** Frames only while the text moves (~25 fps); during holds it sleeps until the next change. */
@@ -666,55 +664,70 @@ class CarDashboardPainter(private val context: android.content.Context) {
         val railButtons = railPainter.layout(height, dpi, rail)
         railPainter.draw(canvas, height, dpi, railButtons)
         val full = stableArea ?: Rect(0, 0, width, height)
-        val area = if (railButtons.isEmpty()) full else Rect(maxOf(full.left, railPainter.width(dpi).toInt()), full.top, full.right, full.bottom)
-        val unit = minOf(area.width(), area.height()).toFloat()
+        val contentLeft = if (railButtons.isEmpty()) full.left else maxOf(full.left, railPainter.width(dpi).toInt())
+        // Text sizes follow the stable area as before (clock, date, weather were found right).
+        val unit = minOf(full.right - contentLeft, full.height()).toFloat()
         lastUnit = unit
         val margin = unit * 0.035f
-        // Split-screen card (narrower than ~7:4): one column instead of two.
-        val compact = area.width().toFloat() / area.height() < 1.75f
-        // Top-right corner stays free for Android Auto's floating icon buttons. The stable area
-        // starts below them across the whole width; left of them the screen is free, so the
-        // newest notification goes to the very top.
+        // The host reports a stable (and visible) area that starts below its action button across
+        // the whole width, but only the top-right corner is ever covered: the band left of it is
+        // used. [notch] is that corner; nothing that must stay readable goes under it.
         val reserveRight = carReservedRight(width, dpi, hostActions).toFloat()
-        val screenTop = (visibleArea?.top ?: 0).coerceAtMost(area.top).toFloat()
-        val reserveBottom = screenTop + 80f * density
-        val bar = panelPainter.drawBar(canvas, area.left + margin, screenTop + margin * 0.6f, area.right - reserveRight, unit, panels)
-        val infoMax = if (compact) area.width() - 2 * margin else area.width() * 0.5f - unit * 0.1f
-        val infoBottom = drawInfo(canvas, frame, area.left + unit * 0.06f, bar.bottom, unit, infoMax, density, celsius)
-        val column = if (compact) {
-            RectF(area.left + margin, infoBottom + margin, area.right - margin, area.bottom - margin)
+        val notch = RectF(width - reserveRight, 0f, width.toFloat(), 80f * density)
+        val area = RectF(contentLeft.toFloat(), 0f, full.right.toFloat(), full.bottom.toFloat())
+        newsPainter.notch = notch
+        // Split-screen card (narrower than ~7:4 of the stable area): one column instead of two.
+        val compact = area.width() / full.height() < 1.75f
+        val split = if (compact) area.right else area.left + area.width() * 0.47f
+        val infoMax = (if (compact) area.right else split) - area.left - unit * 0.06f - margin
+        val infoBottom = drawInfo(canvas, frame, area.left + unit * 0.06f, area.top + margin * 0.3f, unit, infoMax, density, celsius)
+
+        val now = System.currentTimeMillis()
+        var playCard: RectF? = null
+        var navCard: RectF? = null
+        var newsBox: RectF? = null
+        val noticeCard: RectF?
+        if (!compact) {
+            // Left: clock block, then all notifications (one card, newest first).
+            noticeCard = panelPainter.drawNotices(
+                canvas, RectF(area.left + margin, infoBottom + margin * 0.2f, split - margin * 0.5f, area.bottom - margin), unit, panels, now,
+            )
+            // Right: now playing next to Android Auto's button, navigation, then the news.
+            val colLeft = split + margin * 0.5f
+            val colRight = area.right - margin
+            var top = area.top + margin
+            panels.media?.let { media ->
+                playCard = panelPainter.drawNowPlaying(canvas, colLeft, top, notch.left - margin * 0.5f, unit, media)
+                top = playCard!!.bottom + margin * 0.6f
+            }
+            panels.navigation?.let { nav ->
+                val right = if (top < notch.bottom) notch.left - margin * 0.5f else colRight
+                navCard = panelPainter.drawNavigation(canvas, colLeft, top, right, unit, nav)
+                top = navCard!!.bottom + margin * 0.6f
+            }
+            if (showNews && area.bottom - margin - top >= unit * 0.3f) {
+                newsBox = RectF(colLeft, top, colRight, area.bottom - margin)
+            }
         } else {
-            RectF(area.left + area.width() * 0.52f, maxOf(bar.bottom, reserveBottom) + margin, area.right - margin, area.bottom - margin)
+            var top = infoBottom + margin * 0.2f
+            val right = area.right - margin
+            panels.media?.let { media ->
+                playCard = panelPainter.drawNowPlaying(canvas, area.left + margin, top, right, unit, media)
+                top = playCard!!.bottom + margin * 0.6f
+            }
+            panels.navigation?.let { nav ->
+                navCard = panelPainter.drawNavigation(canvas, area.left + margin, top, right, unit, nav)
+                top = navCard!!.bottom + margin * 0.6f
+            }
+            noticeCard = panelPainter.drawNotices(canvas, RectF(area.left + margin, top, right, area.bottom - margin), unit, panels, now)
         }
-        val minNews = unit * 0.3f
-        // News on, wide screen: the next notifications go under the clock, the right column
-        // keeps the navigation card and gives the rest of its height to the news.
-        val under = RectF(area.left + margin, infoBottom + margin * 0.5f, column.left - margin, area.bottom - margin)
-        val noticesLeft = showNews && !compact && under.height() >= unit * 0.12f
-        val left = if (noticesLeft) panelPainter.drawColumn(canvas, under, unit, panels.copy(navigation = null), maxRows = 3) else null
-        val used = panelPainter.drawColumn(
-            canvas, column, unit,
-            if (noticesLeft) panels.copy(notices = panels.notices.take(1)) else panels,
-            maxRows = if (showNews) 2 else 4,
-        )
-        val news = when {
-            !showNews -> null
-            column.bottom - used.bottom - margin >= minNews ->
-                RectF(column.left, if (used.bottom > column.top) used.bottom + margin * 0.7f else column.top, column.right, column.bottom)
-            // Column full (long guidance): the free space under the clock, if the notices left it.
-            !compact && left?.list == null && under.height() >= minNews -> under
-            else -> null
-        }
-        news?.let { newsPainter.drawCard(canvas, it, unit) }
-        val notices = RectF(bar).apply {
-            used.list?.let { union(it) }
-        }
-        return CarHitTargets(notices = notices, rail = railButtons, news = news, noticesLeft = left?.list, navigation = used.nav)
+        newsBox?.let { newsPainter.drawCard(canvas, it, unit) }
+        return CarHitTargets(playPause = playCard, notices = noticeCard, rail = railButtons, news = newsBox, navigation = navCard)
     }
 
     /** Header and the article inside the card drawn by [draw] (called every scroll frame). */
-    fun drawNews(canvas: android.graphics.Canvas, box: RectF, height: Int, width: Int, article: NewsArticle?, position: String, offset: Float, placeholder: String?) =
-        newsPainter.drawContent(canvas, box, unit(width, height, box), article, position, offset, placeholder)
+    fun drawNews(canvas: android.graphics.Canvas, box: RectF, height: Int, width: Int, article: NewsArticle?, position: String, offset: Float, placeholder: String?, progress: Float = -1f) =
+        newsPainter.drawContent(canvas, box, unit(width, height, box), article, position, offset, placeholder, progress)
 
     /** Scroll geometry of [article] in [box]: content height and visible height in pixels. */
     fun newsGeometry(box: RectF, height: Int, width: Int, article: NewsArticle): Pair<Float, Float> {
