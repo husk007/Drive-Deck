@@ -1,4 +1,119 @@
 
+## 2026-12-18 — Białowieża: indywidualne kontury widocznych liści
+
+Zweryfikowano pełny oryginał RGB (4 043 687 B, SHA-256 zgodny z receipt), obejrzano rzeczywisty master i fotografię J. Karczmarza z 2010 r. Na dwóch zarejestrowanych fragmentach centralnego pnia obrysowano 13 pojedynczych konturów liści z konserwatywnym marginesem: **358 pikseli pewnego rdzenia, 1259 niepewnych pikseli krawędzi, 0 zmian RGB oryginału**. Dwa lokalne trimapy, porównanie źródło/nakładka/wyizolowany rdzeń oraz odtwarzalna specyfikacja w `assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/`; staged pełny SHA-256 4/4. Brak poprzedniego archiwum masek, więc nie liczono tego jako nowe niepokrywające się piksele ani poprawę produkcyjnej alfy. ACCEPT_FOR_REPAIR / REWORK / HOLD dla tej metody do porównania z wcześniejszymi maskami lub nowego materiału dla zasłoniętej kory. Zachowano oryginał, 62/610 DONE, 4/48 lokalne, 0/49 produkcyjne BASE i QA, 0 nowych handoffów/generacji. Raport: [bialowieza-leaf-contours.json](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-18/bialowieza-leaf-contours.json).
+
+
+## 2026-12-17 — Mszczonów: pełny replay gruntu i rzeczywiste niebo
+
+Pełne bajty RGB V2, patch 1352×50 oraz wspólne nieba dzień/noc: SHA-256 4/4. Odtworzenie dokładnie 22 857 wcześniejszych zmian w x180 y812, raw RGB SHA-256 zgodny z raportem poprzedniej próby, 0 nowych edycji artystycznych. Dwa nowe porównania w fixtures, pełny staged readback 2/2. Na rzeczywistych tłach widać lepsze podparcie dolnej części ogrodzenia, ale prosty brzeg pasa trawy nadal tworzy sztuczną półkę, niebo prześwituje w górnych polach, brak podłoża, roślin i poprawnych miękkich krawędzi. Wersja V2 i lokalny patch zachowane, ACCEPT_FOR_REPAIR / REWORK / HOLD dla tej metody; wznowienie z nowym zarejestrowanym materiałem dziedzińca, bez kolejnego identycznego replay. Diagnostyczne mieszanie chroma, nie gotowa alfa ani nocne oświetlenie. DNS natywny niedostępny, brak finalnego audytu. Bez generacji/handoffów/DONE; 62/610, ze scenami lokalnymi 66/658, BASE/QA 0/49. Raport: docs/wallpapers/audit/2026-12-17/mszczonow-ground-full-replay.json.
+
+
+## 2026-12-17 — Wiskitki: uzupełnienie widocznego rdzenia podstawy latarni
+
+Pełny przypięty RGBA 1672×941 i poprzednia maska 48×310 zweryfikowane SHA-256. Na podstawie rzeczywistej sylwetki dolnego cokołu y846–871 dodano 143 nieprzypisane, nieprzezroczyste piksele (3403 → 3546); zero zmian dotychczasowej maski i oryginału. Obejrzano faktyczne porównanie 4×: pełniejsza dolna krawędź, lecz schodkowy prawy bark oraz miękki kontakt pozostają nieprzypisane. 4/4 pełny staged readback; ACCEPT_FOR_REPAIR / REWORK / QUEUED, wyłącznie widoczny rdzeń. Nowe zdjęcie powiatu potwierdza żywopłoty, alejki i dojrzałe drzewa, bez rejestracji do obecnego kadru. Następny krok: rzeczywisty zarejestrowany materiał dziedzińca/roślin, nie powtórzenie tej ekstrakcji. Natywny DNS niedostępny, brak finalnego audytu/kompozytu. 0 nowych DONE, generacji i handoffów; 62/610, lokalne 4/48. Raport: docs/wallpapers/audit/2026-12-17/wiskitki-v4-pedestal-contour.json.
+
+
+## 2026-12-16 — Skierniewice: odrzucony lokalny pilot rekonstrukcji dachu
+
+Odczytano i obejrzano pełny oryginał RGB oraz trzy zdjęcia referencyjne. W ograniczonym obszarze x365 y307, 292×112 przetestowano dawcę dachu/gzymsu z tej samej ilustracji: 16 349 zmienionych pikseli, bez zmiany poza kadrem. Odrzucono próbę: widoczne ukośne szwy, rozciągnięte rąbki dachu i schodkowy gzyms, brak rzeczywistej poziomej attyki. Zachowano poprzedni najlepszy master i receptę V3 + poprawkę latarni. Trzy pliki wyłącznie dowodu negatywnego w fixtures, pełny staged SHA-256 3/3 oraz zgodność oryginału z rejestrem. REWORK/HOLD dla tej metody, nie odrzucenie mastera. Wznowienie po nowym zarejestrowanym donorze lub celowanej edycji artystycznej; bez kolejnej identycznej próby. Natywny DNS niedostępny, brak finalnego QA. Bez generacji/handoffów/DONE; 62/610, ze scenami lokalnymi 66/658; BASE/QA 0/49. Raport: docs/wallpapers/audit/2026-12-16/skierniewice-roof-donor-rejected.json.
+
+
+## 2026-12-16 — Mszczonów: rzeczywisty donor materiału gruntu za ogrodzeniem
+
+Na przypiętym RGB V2 (pełny SHA-256) wykonano ograniczoną rekonstrukcję dolnych fragmentów dwóch przęseł x180–488 i x1195–1531, y812–861, używając rzeczywistej tekstury trawnika z oryginalnego mastera Skierniewic (pełny SHA-256). Bez kopiowania fotografii, bez zmiany architektury. Zmiany RGB: 22 857 (10 665 rdzenia chroma, 12 192 piksele mieszane), 0 zmian poza domeną i pikseli niekluczowych; silna magenta w domenie 19 579 → 0. Obejrzano źródła i porównanie natywnych przęseł. Dolny pas gruntu ma rzeczywistą teksturę, ale prosta górna granica jest robocza, nie zmierzonym horyzontem; 1754 ciemnych pikseli mieszanych wymaga oceny krawędzi żelaza. Zachowano pełny V2 jako najlepszy kompletny master, oddzielną łatę RGB, donor RGBA, maskę zmian i porównanie. 4/4 staged SHA-256; natywny DNS, audit i optimize niedostępne. ACCEPT_FOR_REPAIR / REWORK / QUEUED; nie BASE DONE, brak nowych generacji/handoffów. Kolejna praca: rzeczywisty donor wyższej części dziedzińca, horyzontu i przesłon, później pełna kompozycja. 62/610 DONE, 4/48 lokalne, BASE/QA 0/49. Raport: docs/wallpapers/audit/2026-12-16/mszczonow-ground-donor.json.
+
+
+## 2026-12-16 — Grodzisk Mazowiecki: miejscowa korekta barwy balustrady wieży
+
+Na rzeczywistym RGBA V4 wykonano ograniczoną korektę zielono-cyjanowych obwódek w obszarze x488–614, y152–231 na podstawie lokalnych neutralnych dawców koloru. Zmiany RGB: 1217 pikseli (155 pełna alfa, 1062 częściowa), 0 zmian alfy i poza obszarem. Piksele spełniające próg: 1570 → 357, 353 bez bezpiecznego dawcy. Obejrzano pełny RGBA i zbliżenie przed/po z rzeczywistymi niebami dziennym/nocnym. Zachowano RGB V4, poprzedni RGBA oraz odwracalną mapę korekt. 3/3 pełny SHA-256 z rewizji staged; natywny DNS niedostępny, audit i optimize niewykonane. ACCEPT_FOR_REPAIR / REWORK / QUEUED, nie BASE DONE. Następna praca: nowy zarejestrowany donor geometrii kruchty/hełmu lub niezależna scena; bez ponawiania tej samej korekty. Brak nowych PR intake i aktywnych handoffów, 62/610 DONE, 4/48 lokalne, BASE/QA 0/49. Raport: docs/wallpapers/audit/2026-12-16/grodzisk-v4-metal-edge.json.
+
+
+## 2026-12-16 — Grodzisk Mazowiecki: pełna alfa V4 i kompozycje z rzeczywistym niebem
+
+Z najlepszego RGB V4 przygotowano pełny kandydacki foreground RGBA 1672×941, maskę L i odwracalną mapę korekt RGB. 879 524 piksele przezroczyste, 7 710 częściowo przezroczystych, 686 118 nieprzezroczystych; 7 777 zmian widocznego RGB, 0 zmian chronionego wnętrza i gruntu od y=780, 4 443 → 0 silnych magentowych pikseli według progu. Obejrzano natywny foreground, alfę i pełne kompozycje dzień/noc z rzeczywistymi sky_day/sky_night (podgląd półskali). Pozostał zielony/cyjanowy rant metalowych elementów i dachu, kruchta/ hełm/żywopłot wymagają pracy. Noc bez docelowego światła. RGB V4 pozostaje najlepszym masterem artystycznym. Pełny staged readback SHA-256 4/4, bez natywnego audit_assets/optimize_png_idat (DNS). [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-16/grodzisk-v4-full-matte.json); [foreground](https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/grodzisk-v4-full-matte-20261216/foreground-v4.png). ACCEPT_FOR_REPAIR, REWORK/QUEUED, dzierżawa zwolniona. 62/610 DONE, 66/658 z lokalnymi, BASE i QA 0/49; bez nowej generacji lub handoffu. Brak zmian runtime, agenta i harmonogramu.
+
+## 2026-12-16 — Grodzisk Mazowiecki: pełny master V4, półkoliste okno kruchty
+
+Fotografia z 13.05.2021 i galeria opublikowana 14.02.2025 potwierdzają półkoliste okno z promienistymi szprosami w szczycie kruchty. Usunięto błędny relief V3 i odtworzono okno z dawcy z tej samej ilustracji. 3613 zmienionych pikseli, 1 569 739 zachowanych, zero zmian poza domeną. Pełny RGB 1672×941, 2 157 837 B; pełny SHA-256 po odczycie etapowym 5/5, bezstratny roundtrip. ACCEPT_FOR_REPAIR / REWORK / QUEUED; V3 zachowany. Pozostaje dolne przeszklenie nad drzwiami, krzyż kruchty, hełm, zaplecze żywopłotu i końcowy eksport/QA. DNS natywny niedostępny; brak pełnego audytu i kompozytu. 0 nowych DONE/generacji/handoffów; 62/610, ze scenami lokalnymi 66/658, BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-16/grodzisk-porch-fanlight-full-v4.json).
+
+
+
+## 2026-12-16 — Grodzisk Mazowiecki: lokalna alfa krzyża V3 i styk z dachem
+
+`grodzisk-mazowiecki-kosciol:BASE`: pięć wejść z pełnym SHA-256, CRC i dekodowaniem PNG. Dokładne odtworzenie 254/254 zmienionych pikseli dawcy na rzeczywistym RGB V2 (maks. błąd 0); brak zmian poza domeną. Wydzielono roboczy RGBA 64×74 i porównano na faktycznym niebie day/night. Obejrzano powiększenie: brak silnego magentowego rdzenia według lokalnej metryki, ale pozostał delikatny brzeg i możliwa mikroszczelina przy styku z dachem. Alfa dachu szacunkowa, przy rekonstrukcji na idealnej magencie 133 piksele mają błąd >1, maks. 5. Dwa pliki z pełnym staged readback SHA-256. Pełny V3 RGB pozostaje najlepszym masterem; ACCEPT_FOR_REPAIR / REWORK / QUEUED. DNS nadal niedostępny, brak natywnego audytu, finalnej alfy i pełnego kompozytu. Nie ponawiać identycznego testu; nowa metoda artystyczna dla kruchty/hełmu/ukrytego gruntu lub inna scena. Bez generacji, handoffów, runtime i DONE; 62/610, ze scenami lokalnymi 66/658; BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-16/grodzisk-cross-alpha-contact.json).
+
+
+
+## 2026-12-16 — Grodzisk Mazowiecki: krzyż na szczycie fasady, pełny V3
+
+`grodzisk-mazowiecki-kosciol:BASE`: rzeczywisty master V2 i dwie fotografie porównawcze obejrzane; brakujący krzyż szczytu przywrócono z zarejestrowanego dawcy z tej samej ilustracji, bez kopiowania fotografii. V2 lokalnej poprawki przesunięta o 2 px, ochrona 8 pikseli poza niebem. Pełny V3 RGB 1672×941: 254 zmienione piksele, 1 573 098 bez zmian, zero zmian poza domeną. Bezstratne kodowanie 2 112 819 B; odczyt etapowy 3/3 SHA-256, pełny roundtrip bez różnic. Obejrzano powiększenie i cały V3; drobny styk krzyża z dachem pozostaje do sprawdzenia przy alfach, dawca przybliża ornament. ACCEPT_FOR_REPAIR / REWORK / QUEUED; natywny DNS niedostępny, brak końcowej alfy, natywnego audytu i kompozytu. Pozostały kruchta, hełm, zaplecze żywopłotu i warstwy. Bez nowych generacji, handoffów, runtime i DONE; 62/610, ze scenami lokalnymi 66/658; BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-16/grodzisk-gable-cross-full-v3.json).
+
+
+
+## 2026-12-16 — Skierniewice: pełny replay kopułki i rzeczywiste niebo
+
+`skierniewice-palac-prymasowski:BASE`: sześć pełnych wejść SHA-256 zgodnych. Dokładny replay V3 + crop na 1672×941, 69 zmienionych pikseli, 1 573 283 bez zmian; rzeczywiste shared sky day/night, 69 zmienionych pikseli w każdym kompozycie. Obejrzano całe kadry i prześwity: silna magenta usunięta, drobne resztkowe obwódki; geometria fasady nadal do poprawy. Dwa zapisane panele z pełnym readback SHA-256. Pełny RGBA PNG 4 025 579 B poprawnie odtworzony w pamięci, ale upload h2 nieudany; nie zapisano pełnego mastera. Zachowano oryginalny RGB i odtwarzalny przepis; ACCEPT_FOR_REPAIR / REWORK / QUEUED. DNS nadal niedostępny, brak natywnego audytu i finalnej alfy. Bez generacji, handoffu, zmian runtime i DONE. Assets-v1 62/610, ze scenami lokalnymi 66/658; BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json).
+
+
+## 2026-12-15 — Skierniewice: miejscowa naprawa alfy prześwitów kopułki
+
+`skierniewice-palac-prymasowski:BASE`: rzeczywisty master i V3 alpha/delta odczytane w całości i zgodne SHA-256. Poprawiono 69 pikseli w dwóch lokalnych prześwitach (42×37 RGBA crop, pozycja 637,269); wybrany nadmiar magenty >25: 69→0. Obejrzano porównanie na jasnym/ciemnym jednolitym tle, zachowano oryginał. Dwa pełne readbacki SHA-256 na main. Pozostałe obwódki, geometria fasady/pawilonu, położenie kopułki i rzeczywiste kompozyty nadal do naprawy. ACCEPT_FOR_REPAIR / REWORK / QUEUED, nie BASE DONE. DNS niedostępny, replay Python jeszcze niewykonany. Bez nowej generacji, handoffu i zmiany runtime. Assets-v1 62/610 DONE, z rozszerzeniem 66/658; BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json).
+
+
+## 2026-12-15 — Grodzisk Mazowiecki: pełny master nadproży V2
+
+`grodzisk-mazowiecki-kosciol:BASE`: zintegrowano poprzednią poprawkę z pełnym RGB 1672×941 i skorygowano boczne nadproże w perspektywie. 3662 zmienione piksele względem oryginału, 608 względem poprzedniej poprawki bocznej, zero poza zakresem i na dolnym łuku. Obejrzano pełny master oraz porównanie; nowy najlepszy master roboczy, ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pełny SHA-256 staged 2/2; brak natywnego audytu, alfy i kompozytów. Brak nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/grodzisk-rectangular-lintels-full-v2.json).
+
+
+## 2026-12-15 — Grodzisk Mazowiecki: miejscowa korekta nadproży
+
+`grodzisk-mazowiecki-kosciol:BASE`: rzeczywista poprawka RGB w zarejestrowanym fragmencie 182×397; 3499 zmienionych pikseli (1464/1471/564), dolny łuk bez zmian. Dwa otwory frontowe prostokątne; boczny ma nadal pozostałość łuku. Oryginał pełny zachowany, poprawka do dalszej naprawy. Dwa pliki pełny SHA-256 readback z rewizji pośredniej. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Bez nowych DONE, generacji lub handoff; DNS nadal blokuje natywny audyt. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/grodzisk-rectangular-lintels-pilot.json).
+
+
+## 2026-12-15 — Wiskitki: lokalna korekta obrysu wież V4
+
+`wiskitki-kosciol:BASE`: usunięto 75 pikseli oderwanych pozostałości okapu poza chronionymi krawędziami dwóch wież, zachowując 1 573 277 pikseli V3. Obejrzano porównanie i pełny master, SHA-256 obu plików po pełnym odczycie z rewizji pośredniej zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Nie usunięto połączonego fragmentu okapu po prawej ani wewnętrznych spoin. Pozostaje właściwa alfa, role, nasadzenia i kompozyty. Bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-gable-seam-pilot.json).
+
+
+## 2026-12-15 — Wiskitki: połączenie naprawy szczytów i żaluzji
+
+`wiskitki-kosciol:BASE`: V3 zawiera wcześniejszą korektę geometrii V2 i zarejestrowaną poprawkę barwy żaluzji. Wszystkie 1253 piksele poprawki pasują dokładnie do V2; 0 kolizji z wcześniejszą zmianą i 0 zmian poza maską. Obejrzano porównanie wież oraz całą scenę; pełny RGB 1672×941 i dwie diagnostyki z pełnym odczytem SHA-256 w przypiętej rewizji. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pozostają spoiny szczytów, okapy, nasadzenia i właściwa alfa/warstwy oraz natywny audyt. Bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-gable-louver-integration.json).
+
+
+## 2026-12-15 — Wiskitki: nowa metoda naprawy szczytów wież
+
+`wiskitki-kosciol:BASE`: odczytano pełne bajty istniejącego mastera przez konektor i wykonano lokalną rejestrację tekstury jego własnego szczytu na wieżach. Wybrany V2: 5131 zmienionych pikseli, 0 poza domeną, zachowany poprzedni oryginał. Pełny nowy RGB 1672×941 i 4 dowody wizualne zapisano jako kandydat/diagnostyka; 5/5 pełnych hashy zgodnych w przypiętej rewizji przed publikacją. ACCEPT_FOR_REPAIR / REWORK; poprawić spoiny szczytów i resztki okapu, wcześniej zarejestrowane żaluzje i nasadzenia. Brak finalnej alfy, natywnego audytu, nowych generacji, handoff i DONE. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-source-gable-pilot.json).
+
+
+## 2026-12-14 — Spodek, ograniczenie kadrowania: utrwalono wcześniejsze porównanie diagnostyczne (bez zmiany mastera) i sprawdzono kod w 38f401e. Przy 1920×720 zmiana początku kadru źródłowego 314→177 zachowuje świetlik; odpowiada przesunięciu ok. 157,3 px na ekranie. `placeInSky` i rysowanie foreground obecnie osobno wywołują `coverBottom`, więc przyszła korekta musi współdzielić transform, także dla obliczeń widoczności Słońca/Księżyca. Android Auto korzysta z tego samego `drawWallpaper`. Nie rozszerzać grafiki wyłącznie dla tej usterki. Brak nowego DONE, generacji, handoffu; pozostaje REWORK. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-14/spodek-viewport-anchor-contract.json).
+
+
+
+## 2026-12-13 — Spodek: lokalna korekta obwódki dachu i świetlika
+
+`katowice-spodek:BASE`: odczytano dokładny wcześniejszy V2 (11/11 plików manifestu archiwum zweryfikowanych) i ponownie obejrzano zdjęcie od MCK. V2 korekty RGB przyjęto do dalszej naprawy: 3 558 pikseli na zewnętrznym konturze, bez zmiany alfy i geometrii; średnia odchyłka chromatyczności względem lokalnego metalu 26,57 → 4,00, maksymalna różnica luminancji 0,554 poziomu kanału. Cztery kompozyty przed/po na zachowanych tłach kontrolnych, 7/7 kontroli archiwalnym check_file, 10/10 plików powtarzalnych i niezależny replay identyczny. Optymalizacja bezstratna 68 296 B. Zachowano oryginał. Kandydat lokalny, nie handoff; skrypt odtwarzający opublikowany, binarny readback i pełny audyt nadal nieprzeprowadzone. Do następnej pracy: rzeczywisty donor oszklenia i podpór/ramp, nie ponawiać tej korekty koloru. Hiellego: dodatkowy odzyskany donor z łukiem ceglanym i bez nawierzchni/poręczy nie pasuje do celu, HOLD bez zmian. 62/610 DONE, 0/49 BASE, 0/49 QA, 0 generacji/handoffów; lease zwolniony. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json).
+
+
+## 2026-12-13 — Spodek: lokalna korekta kopuły świetlika
+
+`katowice-spodek:BASE`: odzyskano dokładne historyczne warstwy field-batch-v1 z archiwum P0 (4/4 zgodnych SHA-256). Na podstawie obejrzanego zdjęcia od strony MCK wykonano dwie ograniczone transformacje istniejącej kopuły. V2 zachowuje obręcz i całą resztę sceny: 13 366 zmienionych pikseli, 0 poza domeną, widoczne piksele kopuły 12 995 → 5 319. Sześć kompozytów 1672×941, dwa warianty powtarzalne, rzeczywista alfa, optymalizacja bezstratna 83 209 B; obejrzano dzień i ciemne tło. V2 ACCEPT_FOR_REPAIR / REWORK / QUEUED; zachowano oryginał. Nadal potrzebne rzeczywiste dopasowanie podpór/ramp, oszklenie kopuły, zatwierdzone BASE+DEPTH i pełny audyt. Wybrany PNG jest lokalny w archiwum diagnostycznym QA-20261213-spodek-skylight.zip; zapisano źródłowo związany skrypt odtwarzający dokładne RGBA, nie publikację pełnego pliku binarnego ani handoff. 62/610 DONE, 0/49 BASE, 0/49 QA, 0 nowych generacji/handoffów; lease zwolniony. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-13/spodek-skylight-repair.json).
+
+
+## 2026-12-13 — artystyczny deszcz, rozdzielenie skali smug
+
+`shared:RAIN_FINE`, `shared:RAIN_HEAVY`: dwie iteracje na odzyskanym oryginale. V2 zachowuje wszystkie 560 drobnych smug bez zmiany pikseli i 405/780 położeń dużych smug; 375 krótszych zastąpiono rzeczywistymi fragmentami źródłowymi. Długość dużych smug 25–79 → 51–79 px, bez nakładania zakresów z drobnymi 19–50 px. Przy 418×235 na trzech historycznych scenach (kościół, PKiN, Hiellego v4), dzienne piksele zmienione o ≥3 poziomy kanału 16 952→18 295 dla silnego deszczu; noc 27 629→31 609; drobny deszcz bez zmian i nadal słaby w dzień. 60 kompozytów 1672×941, 68/68 PNG PASS w archiwalnym fragmencie audytora, 36/36 identycznych plików replay V2, 24/24 członów ZIP zweryfikowanych, zero przecieków za nieprzezroczystą przesłoną. V1 odłożono z powodu gorszej widoczności fine. Wybrany ciężki V2 ACCEPT_FOR_REPAIR, fine HOLD, heavy QUEUED do zatwierdzonej BASE+DEPTH i faktycznego viewportu. Brak pełnego audytu produkcyjnego i publikacji binarnej; archiwum QA lokalne, nie handoff BASE. 62/610 DONE, 0 nowych BASE/QA/handoffów, lease zwolniony. Raport: [shared-rain-streak-scale.json](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-13/shared-rain-streak-scale.json).
+
+
+## 2026-12-13 — odzyskana artystyczna mgła, pilot kontaktu z podłożem
+
+`shared:FOG_FAR`, `shared:FOG_NEAR` — oryginalny master i V2 z archiwum `DriveDeck-P0-artistic-fog-QA.zip`, sześć rzeczywistych historycznych warstw kościoła w Żyrardowie i PKiN. Dwie wersje rozmieszczenia w pionie, bez regeneracji. V2: 4 mapy rozmieszczenia i 8 kompozytów 1672×941 przed/po; 12/12 PNG PASS w archiwalnym fragmencie audytora, 14/14 identycznych plików w ponownym przebiegu, 20/20 członów ZIP zweryfikowanych. Suma alfa odłączonych od gruntu obszarów mgły dalekiej 4 122 590→0 i 2 023 228→0; mgła bliska na górnej fasadzie 8 720 281→0 i 257 931→0 (obszary wyznaczone przez pas V2). Brak przecieków za nieprzezroczystą przesłoną; krawędzie poziome równe. Wizualnie V2 lepiej trzyma się podłoża, ale jest lekka; mgła daleka praktycznie znika za zabudową. FAR HOLD do nowego rzeczywistego wejścia, NEAR QUEUED do zatwierdzonego BASE+DEPTH i prawdziwego renderingu. Zachowano wszystkie poprzednie wersje shared. Diagnostyka lokalna, nie produkcyjne warstwy; brak natywnego transferu do GitHub i pełnego QA. Raport: [shared-fog-ground-contact.json](wallpapers/audit/2026-12-13/shared-fog-ground-contact.json). 62/610 DONE bez zmian, zero nowych BASE/QA/handoffów, lease zwolniony.
+
+
+## 2026-12-13 — mgła daleka/bliska, korekta periodyczna zachowująca oryginalne piksele
+
+`shared:FOG_FAR`, `shared:FOG_NEAR`: pełny odczyt 7 rzeczywistych PNG (w tym 3 warstwy Hiellego i nieba day/night), wszystkie SHA-256 zgodne z rejestrem. Wąska korekta brzegowa z przesuniętym oryginałem, zachowane rdzenie 552 960 / 460 800 pikseli, średnia przerwa przy łączeniu na aktywnych wierszach 261,31 → 20,02 px / 495,75 → 0 px. Maks. alfa bez zmian 39/37, różnica na przeciwnych krawędziach 1/255. Nowe PNG 52 727 i 79 324 B. Obejrzano faktyczne kompozyty przed/po na Hiellego oraz porównanie z wcześniejszym V2. V3 jako robocza alternatywa o małej gęstości, V2 nadal mocniejsza (i dokładna zgodność krawędzi). Mgła daleka słaba w dzień, bliska wymaga położenia w głębi, suma alfy rośnie. Nie odzyskano artystycznego archiwum. Cztery pliki w przypiętym commicie staging odczytane w całości, SHA-256 zgodne; JS dekoder/CRC/Adler i bezstratna kompresja nowego rastra, brak pełnego audytu Python/optimize_png_idat.py, brak zatwierdzonego BASE/DEPTH. Kandydaci, nie runtime. 62 DONE / 58 REWORK / 1 REVIEW / 489 TODO; 0/49 BASE, 0/49 QA, 0 aktywnych handoffów; brak generacji, lease zwolniony. Raport: docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json.
+
 
 ## 2026-12-11 — Mazowsze, rdzenie drewna i liści V2
 
@@ -1600,3 +1715,109 @@ Na rzeczywistym odzyskanym foreground V2 (SHA-256 zgodny z rejestrem), po ponown
 ## 2026-12-11 — Skierniewice: replacement master, matte V3
 
 `skierniewice-palac-prymasowski:BASE` — full 2,444,747 B source SHA-256 agrees with Termux receipt. V3 on exact replacement source (not lost earlier original): 607,035 transparent / 4,565 partial / 961,752 opaque; 4,694 sparse RGB corrections, 0 alpha violations on lower ground. Selected-domain key excess reduced to 0; 59 pixels remain elsewhere, visibly in cupola. V3 preferred to V2 after actual shared day/night composite and enlarged edge review. Persisted lossless mask and exact replay RGB delta as candidate fixture only. No final BASE, QA, new generation, handoff, runtime change or geometry freeze. Next action: registered artistic corrections and enclosed aperture work. [Report](docs/wallpapers/audit/2026-12-11/skierniewice-replacement-matte-v3.json).
+
+
+## 2026-12-12 — Gdynia: miejscowa korekta przebarwień olinowania
+
+`gdynia-dar-pomorza:BASE`: rzeczywista warstwa architecture RGBA 1672×941, pełny SHA-256 zgodny z rejestrem. Obejrzano źródło, fotografię Wamesa i rzeczywiste wycinki przed/po na kanonicznym niebie dziennym/nocnym. Odwracalny V2: 4 339 zmienionych pikseli RGB (2 913 zielonych, 1 426 magenta), 0 zmian alfy i poza wybranymi rekordami; pełny replay delta 47 729 B zgodny z SHA-256. Zachowano oryginalną geometrię, osobną wodę i grunt. ACCEPT_FOR_REPAIR / REWORK / QUEUED; nie jest to finalny BASE. Pozostają przerwane liny, spill poza domeną oraz kadr i pełne kompozyty. Nie ponawiać tej samej metody. 62 DONE / 58 REWORK / 1 REVIEW / 489 TODO; 0/49 BASE, 0/49 QA, 0 aktywnych handoffów. Brak nowej generacji, zmian runtime i agenta. Raport: `docs/wallpapers/audit/2026-12-12/gdynia-rigging-despill-v2.json`.
+
+
+## 2026-12-12 — Gdynia: pełnokadrowa kontrola dzienna V2
+
+`gdynia-dar-pomorza:BASE`: rzeczywiste 5/5 wejść z przypiętego commitu, SHA-256 zgodne. Po odtworzeniu istniejącej korekty RGB złożono w pamięci oba pełne kadry 1672×941 na kanonicznym niebie dziennym z gruntem i osobną wodą. 4 338 różniących się pikseli kompozytu (maks. 159 poziomów kanału), 0 zmian alfy. Obejrzano widoki 836×470: brak widocznej regresji kadłuba/nabrzeża/wody; nadal przerwane liny i przebarwienia platform masztów. Zachować V2, nie powtarzać tej kontroli bez zmiany wejść; następny cel to lokalna naprawa linii/alfa z rzeczywistym odniesieniem kadru. Pełny nocny i natywny QA jeszcze nieprzeprowadzone. REWORK / QUEUED; 0 nowych DONE, generacji i handoffów. Raport: `docs/wallpapers/audit/2026-12-12/gdynia-rigging-fullframe-day-review.json`.
+
+
+## 2026-12-12 — Gdynia: pełnokadrowa kontrola na niebie nocnym V2
+
+`gdynia-dar-pomorza:BASE`: rzeczywiste 5/5 wejść z przypiętego commitu, pełne SHA-256 zgodne. Po odtworzeniu istniejącej korekty RGB złożono oba pełne kadry 1672×941 na kanonicznym niebie nocnym, z gruntem i osobną wodą. 4 338 różniących się pikseli kompozytu, maks. 159 poziomów kanału, 0 zmian alfy. Obejrzano widoki 836×470: brak widocznej regresji kadłuba/nabrzeża/wody; pozostają słabo widoczne i przerwane liny oraz przebarwienia platform masztów. To diagnostyka kontrastu na nocnym tle, nie finalny render nocny: bez tint, emisji i pogody. Zachować V2 i nie powtarzać tych kontroli bez zmiany wejść. Następny cel: odrębna naprawa linii/alfa/rysunku na udokumentowanym kadrze. REWORK / QUEUED; natywne QA pozostaje otwarte. 0 nowych DONE, generacji i handoffów. Raport: `docs/wallpapers/audit/2026-12-12/gdynia-rigging-fullframe-night-review.json`.
+
+
+## 2026-12-12 — Lublin, trwałe odtworzenie naprawy alfy V2
+
+`lublin-brama-krakowska:BASE`: rzeczywisty master 1672×941, pełny PNG z repo (1 970 611 B, zgodny SHA-256) porównano z obejrzanym zdjęciem Szatera. Odtworzono techniczną naprawę krycia: 802 997 pikseli wnętrza do alpha=255 (667 → 803 664 nieprzezroczystych; 822 099 → 19 102 częściowych), bez zmiany obrysu. Pierwszą próbę RGB (2 047 zmian, maks. różnica kompozytu 141) odłożono z uwagi na ryzyko przyciemnienia autentycznej dachówki. V2 pozostawia 913 wyłącznie bardzo nisko kryjących czerwonych pikseli, przywraca oryginalne RGB 1 134 pozostałych. Pełny PNG V2 2 412 802 B, patch 21 703 B; kompletne SHA-256, PNG CRC/Adler, odtworzenie RGBA 0 różnic i odczyt przed publikacją. Rzeczywiste kompozyty dzienne/nocne w 1672×941, obejrzane panele 418×235; maks. różnica 20/28, brak widocznej regresji geometrii. Zmiana wizualna subtelna, krycie poprawione mierzalnie. Zwieńczenie nadal dotyka górnej krawędzi (13 pikseli), zachować V2 do celowanej naprawy kadru i ponownej rejestracji warstw. ACCEPT_FOR_REPAIR / REWORK / QUEUED, nie BASE DONE. Brak nowej generacji, handoffu, pełnego QA i produkcyjnego audytu/optimize; DNS nadal niedostępny, obróbka i kontrola w alternatywnym środowisku. Oryginał zachowany, runtime i harmonogram bez zmian. Raport: `docs/wallpapers/audit/2026-12-12/lublin-alpha-recovery-v2.json`, master: `assets/wallpapers/candidates/lublin-brama-krakowska-alpha-repair-20261212/repaired-master-v2.png`.
+
+
+## 2026-12-12 — Bydgoszcz: trwała naprawa alfa V2
+
+`bydgoszcz-spichrze:BASE` — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Pełny master 2 945 237 B z oryginału 2 438 024 B, 978 995 odzyskanych pikseli krycia i 217 bardzo konserwatywnych korekt RGB, bez zmiany obrysu. Rzeczywiste kompozyty dzienne/nocne, oglądany detal dachu, zgodność 3/3 pełnych plików ze stagingu. Zachowano oryginał. Nadal potrzebna miejscowa korekta łukowego szczytu prawego spichlerza i rozdzielenie roślinności/wody. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-12/bydgoszcz-alpha-recovery-v2.json). Nie jest to BASE DONE; 62/610 DONE, 0/49 BASE, 0/49 QA; brak generacji/przekazań. Natywny audyt i optymalizacja pozostają niewykonane.
+
+
+## 2026-12-12 — Rzeszów: trwałe odzyskanie maty chroma
+
+`rzeszow-ratusz:BASE` — ACCEPT_FOR_REPAIR / REWORK / QUEUED. Zweryfikowany oryginalny RGB 2 199 922 B; odzyskany RGBA 2 418 323 B, 1672×941. Nowa implementacja wcześniejszej metody w alternatywnym środowisku: 710 914 pikseli przezroczystych, 11 128 częściowych (5 430 odzyskanych z twardego klucza), 851 310 nieprzezroczystych, 1 354 korekty RGB szkła. Błąd rekonstrukcji klucza 6,905 → 2,816 względem twardego klucza; 0 zmian nieobjętego wnętrza i 0 różnic odczytu zakodowanego RGBA. Obejrzano oryginał, odzyskany master, fotografię i panele na płaskim jasnym/ciemnym tle (836×470 każdy); pozostały przebarwienia metalowych elementów i dachu, błędna forma latarni wieży oraz wyposażenie/nasadzenia. Nie jest to identyczna kopia ani dowód przewagi nad wcześniejszą lokalną matą. Zachowano oryginał, wcześniejsze wyniki i statusy. Przed publikacją 2/2 pełne SHA-256 zgodne; brak natywnego audit_assets/optimize i właściwych kompozytów produkcyjnych. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-12/rzeszow-durable-matte-metrics.json). 62/610 DONE, 0/49 BASE, 0/49 QA, bez generacji i nowych handoffów.
+
+
+## 2026-12-12 — Białystok, Pałac Branickich: obszary korekty artystycznej
+
+`bialystok-palac-branickich:BASE` — ACCEPT_FOR_REPAIR / REWORK / HOLD dla metody samych masek. Odczytano i zweryfikowano cały oryginalny RGB 1672×941 (SHA-256 zgodny z receipt). Obejrzano źródło, niezależne zdjęcie fasady ogrodowej Sebastianm i nakładkę na rzeczywisty master. Zarejestrowano cztery rozłączne obszary: lewa/prawa arkada, basen z otoczeniem i osobny portyk. 1 332 484 piksele poza maską; 34 162 piksele wyłączone przez osłony rzeźb/topiarów; 0 nakładania i zmian poza maską. Niezależny natywny Python odtworzył identyczne etykiety (SHA-256). Nie jest to segmentacja ani poprawiona grafika. Zachować oryginał, wznowić na rzeczywistym zarejestrowanym donorze, nie ponawiać kluczowania na niezmienionym wejściu. [Raport](wallpapers/audit/2026-12-12/branicki-edit-domain.json). 62/610 DONE, 0/49 BASE, 0/49 QA, 0 nowych handoffów/generacji. Runtime i agent bez zmian.
+
+
+## 2026-12-12 — Rzeszów: miejscowa korekta metalu latarni
+
+`rzeszow-ratusz:BASE`: 456 lokalnych zmian RGB; alfa i geometria bez zmian; liczba pikseli spełniających kryterium fioletowego zafarbu 456 → 50. Obejrzano rzeczywiste kompozyty shared day/night i detal przed/po. Master, odwracalny patch i raport: docs/wallpapers/audit/2026-12-12/rzeszow-lamp-local.json. ACCEPT_FOR_REPAIR / REWORK / QUEUED; geometria zwieńczenia i drzewa nadal wymagają pracy. Brak nowego DONE, generacji i przekazania. Bez runtime i zmian agenta.
+
+
+## 2026-12-14 — Gliwice i Zabrze: usunięto nieaktualną blokadę oczekiwania na intake (wyłącznie metadane)
+Pełny odczyt na przypiętym main a94497afabcc968b38a2c21bf96e5a779bcee0b1 potwierdził 6/6 plików z dwóch receiptów Termuxa, zgodne SHA-256 i rozmiary. Oryginały RGB 1672×941: Gliwice 1 777 164 B, Zabrze 2 055 802 B. Handoff REVIEWED; nie wymaga ponownego pobrania. Zachowano historię poprzednich failure_key i REWORK/QUEUED. Faktyczny warunek to nowa zarejestrowana korekta artystyczna i dostęp do natywnego kompozytora/eksportu; brak nowych grafik, DONE i QA. [Raport](wallpapers/audit/2026-12-14/industrial-intake-main-reconciliation.json).
+
+
+## 2026-12-14 — Bielsko-Biała i Wałbrzych: aktualizacja dowodu intake i planu naprawy
+Na przypiętym main f4e36fba6e4d3f3ff915506c0c592be981df98f8 niezależnie zweryfikowano pełne bajty 6/6 plików z receiptów (SHA-256 i rozmiar); oba mastery RGB 1672×941, odpowiednio 2 253 066 B i 2 774 799 B. Obejrzano zgodne z receiptami podglądy JPEG. Bielsko: uzupełniono niezależny dowód pełnego odczytu kandydata z main; Wałbrzych: usunięto przestarzałe oczekiwanie na handoff, wcześniejszy dowód zachowano. Oba REVIEWED, REWORK/QUEUED, bez ponownego transferu; nadal potrzebna odrębna korekta artystyczna i natywny kompozytor. Brak nowych DONE, generacji i QA. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-14/bielsko-walbrzych-intake-main-reconciliation.json).
+
+
+## 2026-12-14 — Częstochowa i Beskidy: odczyt oryginałów i korekta nieaktualnego warunku intake
+Na main `095896a` niezależnie zweryfikowano SHA-256 i rozmiar 6/6 plików z receiptów; mastery RGB 1672×941, odpowiednio 2 240 910 i 2 302 545 B. Obejrzano oba zgodne podglądy JPEG. Częstochowa: uzupełniono brakujący niezależny dowód pełnego odczytu oryginału; Beskidy: usunięto przestarzałe `Existing intake pending` (handoff REVIEWED od 10.12). Zachowano poprzednie decyzje ACCEPT_FOR_REPAIR oraz REWORK/QUEUED. Nie powtarzać transferu, nadal potrzebna nowa korekta artystyczna i rzeczywisty natywny dostęp. Bez nowego DONE, generacji, QA lub handoffu. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-14/czestochowa-beskidy-intake-main-reconciliation.json).
+
+
+## 2026-12-14 — Mszczonów i Grodzisk Mazowiecki: weryfikacja oryginałów lokalnej kolejki
+Na main `283121d` zweryfikowano pełne bajty 6/6 plików z receiptów (SHA-256 i rozmiar), oba mastery RGB 1672×941: 1 641 827 B i 1 900 511 B. REF/camera zgodne z przypiętym źródłem. Obejrzano podglądy JPEG; wcześniejsze ACCEPT_FOR_REPAIR zachowane. Usunięto przestarzały warunek oczekiwania na intake dla Grodziska; oba handoffy REVIEWED, BASE REWORK/QUEUED, bez ponownego transferu. Potrzebne nowe wejście artystyczne i natywny kompozytor; bez nowych grafik, korekt pikseli, DONE lub pełnego QA. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-14/local-churches-intake-main-reconciliation.json).
+
+
+## 2026-12-14 — route reconciliation: Zulawy / Wisla / Mazowsze
+
+Changed three stale iteration routes NEW_BASE -> REPAIR_EXISTING. The previously accepted-for-repair original, REVIEWED handoff, current repair plans and status REWORK remain unchanged. Current tree identities and lengths for all 18 source/receipt/REF/camera objects match the commit with prior full SHA-256 readback. No fresh native SHA-256 or art change, no duplicate generation/handoff, no new DONE. [Audit](wallpapers/audit/2026-12-14/remaining-regional-repair-routing.json).
+
+
+## 2026-12-15 — Wiskitki: maska nieba mastera V4 i kompozyty diagnostyczne
+
+`wiskitki-kosciol:BASE`: rzeczywisty master V4 1672×941, 885372 piksele przezroczyste, 8574 częściowa alfa, 679326 chronionych pikseli bez zmian. Umiarkowana magenta 2011 (twardy klucz) → 76 (maska robocza); obejrzano pełny kompozyt jasny i ciemny. Zachowano RGB V4, dodano maskę/foreground i dwa kompozyty diagnostyczne; 4/4 pełne SHA-256 i rozmiary zgodne. Nadal zielone obwódki i drobny spill; nasadzenia wymagają wiarygodnej rejestracji za ogrodzeniem, role i natywny audit pozostają. ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji lub handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-matte-pilot.json).
+
+
+## 2026-12-15 — Wiskitki: ograniczona korekta zielonych obwódek V4
+
+`wiskitki-kosciol:BASE`: rzeczywisty RGBA 1672×941, 2945 zmienionych pikseli, 0 zmian alfa; lokalne domeny dachów, krzyży, lampy i ogrodzenia. Obejrzano porównanie i jasny/ciemny kompozyt diagnostyczny (połowa rozdzielczości), 4/4 pełne readback SHA-256 z `3067a22`. Zachowano RGB V4, wcześniejszą maskę i historię. ACCEPT_FOR_REPAIR / REWORK / QUEUED, nie BASE DONE. Pozostały obwódki cienkich elementów i magenta, brak zweryfikowanych punktów nasadzeń; natywny audit niedostępny. Brak nowej generacji, handoff i zmian runtime. Raport: [wiskitki-v4-edge-despill-pilot.json](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-edge-despill-pilot.json).
+
+
+## 2026-12-15 — Wiskitki: widoczne rdzenie gruntu V4
+
+`wiskitki-kosciol:BASE`: rzeczywiste wydzielenie 90 331 pikseli z poprawionego RGBA (69 957 bruk, 20 374 odsłonięta ziemia). Zachowano oryginalne piksele i geometrię; odwracalny podział, 0 różnic kanałów przy rekonstrukcji, 0 nakładających się alf. Obejrzano warstwę i nakładkę; niewielki jasny fragment na końcu lewej rabaty oraz granice krawężników pozostają do weryfikacji. Nie ustalono korzeni, pełnej warstwy terenu ani DEPTH. Trzy pliki SHA-256 po pełnym odczycie ze staged 3fd99ae zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json).
+
+
+## 2026-12-15 — Wiskitki: widoczny rdzeń latarni V4
+
+`wiskitki-kosciol:BASE`: z zarejestrowanego RGBA wyodrębniono 3403 piksele (2122 górna część, 1281 dolny nieprzezroczysty rdzeń), w tym 546 z częściową alfą zachowaną ze źródła. Odwracalny podział wycinka 48×310 na położeniu [670,570,718,880], 0 różnic kanałów przy rekonstrukcji, 0 nakładających się alf. Obejrzano źródło i porównanie; dolny obrys i fragmenty kontaktu z ogrodzeniem pozostają niepełne, czerwono-brązowy brzeg do kontroli, brak rekonstrukcji tła. Trzy pełne staged readback SHA-256 zgodne. ACCEPT_FOR_REPAIR / REWORK / QUEUED; nie finalna warstwa ani LIGHT. Bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/wiskitki-v4-lamp-ownership-pilot.json).
+
+
+## 2026-12-15 — Mszczonów: zarejestrowana maska korekty fasady
+
+`mszczonow-kosciol:BASE`: rzeczywisty wycinek RGB 590×110, maska lokalnej edycji i podgląd nakładki. Obejrzano źródło oraz fotograficzny detal: w centralnym pasie sześć blend/otworów, środkowa para oszklona; master zawiera siedem jednakowych oszklonych łuków. Maska 28 620 pikseli (24 012 rdzeń i 4 608 strefa miękka), wycinek [540,550,1130,660], 3/3 pełne staged readback SHA-256. Master bez zmian; maska nie jest poprawioną architekturą ani finalną alfą. Zachowano prior fence/ground fixtures. ACCEPT_FOR_REPAIR / REWORK / QUEUED. Następna czynność: rzeczywisty lokalny art edit, potem odbudowa podłoża za ogrodzeniem; brak nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-facade-domain-pilot.json).
+
+
+## 2026-12-15 — Mszczonów: odwracalne poszerzenie górnej krawędzi kadru
+
+`mszczonow-kosciol:BASE`: rzeczywisty wariant RGB 1672×973 z dodanymi 32 rzędami istniejącego chroma; 1 573 352 oryginalne piksele zachowane bez zmiany kanałów, krzyż y=8→40. Pełny staged readback SHA-256 2/2. Obejrzano źródło, natywny wariant i porównanie 16:9: górne kadrowanie 16:9 traci dolne schody i bruk, a runtime coverBottom usuwa dodany margines; nie wybrano wariantu jako finalnego kadru. Zachowano oryginał jako najlepszy master, nowy wariant jako opcjonalny zarejestrowany materiał techniczny. Bez korekty fasady i gruntu, finalnej alfy, natywnego audytu, nowych DONE, generacji lub handoff. ACCEPT_FOR_REPAIR / REWORK / QUEUED; następna praca: lokalny art donor fasady i ciągłego gruntu, bez powtarzania samego paddingu. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-upper-frame-pilot.json).
+
+
+## 2026-12-15 — Mszczonów: rzeczywisty zarejestrowany patch sześciu blend
+
+`mszczonow-kosciol:BASE` — sześć łuków zamiast siedmiu, środkowa para oszklona, cztery jasne blendy z materiału źródłowego. Zmieniono 21 015 pikseli wycinka 590×110, 0 poza lokalną domeną; pełny staged readback 2/2 SHA-256. Obejrzano źródło, fotografię i przed/po. Pozostają górne szwy blend, proporcje pionowe i boczne blendy, grunt za ogrodzeniem. Oryginał nadal najlepszym pełnym masterem; skrypt replay przygotowany, pełny replay i natywny audit niewykonane (DNS). ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji i handoff. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-six-niches-pilot.json).
+
+
+## 2026-12-15 — Mszczonów: pełny master RGB V2 po zarejestrowanej korekcie sześciu blend
+
+`mszczonow-kosciol:BASE` — pełny replay wcześniejszego patcha na dokładnym oryginale 1672×941, 21 015 zmienionych pikseli, 0 poza domeną, pełne dekodowanie i zgodność pikseli po kodowaniu, pełny staged readback SHA-256. V2 wybrany jako najlepszy roboczy master; oryginał zachowany. Dwa środkowe okna i cztery blendy widoczne w pełnym kadrze. Nadal brak ciągłego gruntu za ogrodzeniem, finalnej alfy, natywnego audytu i kompozytów produkcyjnych. ACCEPT_FOR_REPAIR / REWORK / QUEUED; bez nowych DONE, generacji i handoff. Następna czynność: zarejestrowany donor gruntu lub niezależna scena, bez powtarzania replay. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/mszczonow-full-replay-v2.json).
+
+
+## 2026-12-15 — Grodzisk Mazowiecki: zarejestrowany rdzeń żaluzji wieży
+
+`grodzisk-mazowiecki-kosciol:BASE` — oryginał 1672×941, SHA-256 zgodny; trzy górne rdzenie żaluzji (6169 pikseli) oddzielone od dolnego łuku (2501 pikseli), 0 nakładających się obszarów, zachowane RGB rdzeni, 3/3 pełny staged readback. Obejrzano źródło, fotografie oraz porównanie maski i wycięcia. To materiał do lokalnej korekty prostokątnych górnych otworów, nie naprawa geometrii ani gotowe LIGHT/DEPTH. Brzegi i część bocznej wnęki nieprzypisane; oryginał nadal najlepszy. ACCEPT_FOR_REPAIR / REWORK / QUEUED; 0 nowych DONE, generacji i handoff. DNS/natywny audit nadal niedostępne. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-15/grodzisk-louver-ownership-pilot.json).

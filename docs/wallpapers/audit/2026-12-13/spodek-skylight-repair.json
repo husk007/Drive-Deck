@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261213T1104Z-spodek-skylight",
+  "date": "2026-12-13",
+  "report": "docs/wallpapers/audit/2026-12-13/spodek-skylight-repair.json",
+  "source_commit": "0bce2cbfdf71e9ee45fe84b82e323af17e9eb8ed",
+  "lease_commit": "2c59b055017bc6af9f4c715ca1e65490c372bedd",
+  "task_ids": [
+    "katowice-spodek:BASE"
+  ],
+  "scene_ids": [
+    "katowice-spodek"
+  ],
+  "decision": "ACCEPT_FOR_REPAIR_BOUNDED_SKYLIGHT_GEOMETRY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "candidate_only": true,
+  "production_ready": false,
+  "source_archive": {
+    "name": "DriveDeck_tapety_warstwowe_P0.zip",
+    "bytes": 24472365,
+    "sha256": "f274c7b34f70de1e63d0c5a00587f609bbf537022243234c782f6e43efbc8cfa",
+    "zip_integrity": "PASS"
+  },
+  "source_layers": [
+    {
+      "path": "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/architecture.png",
+      "bytes": 1600158,
+      "sha256": "3418d591efc82afd3f1247bc3c2cae88f7f0e8dae63499d286de54c9c0724829"
+    },
+    {
+      "path": "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/terrain_near.png",
+      "bytes": 504531,
+      "sha256": "8716653d8cc437500cd67304cdeb49c81ac0918c91eca6445c6141c63df1486f"
+    },
+    {
+      "path": "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/terrain_far.png",
+      "bytes": 181709,
+      "sha256": "b3045a9b33cf5fe1784881559793d5f8c8b19eda9164d798d13ee02593b2e2f5"
+    },
+    {
+      "path": "assets/wallpapers/candidates/field-batch-v1/katowice-spodek/base_manifest.json",
+      "bytes": 4279,
+      "sha256": "698cdfba8aeda37520d4345a963a9833b5df5ae7348a45caf5f1cf09864d68ce"
+    }
+  ],
+  "source_matches_recorded_sha256": 4,
+  "reference": {
+    "url": "https://dominikawilk.pl/images/architektura/mck_spodek.jpg",
+    "viewed": true,
+    "note": "Independent MCK approach photo shows smaller rounded central skylight; not exact camera; no photo pixels copied."
+  },
+  "method": "Bounded source-preserving warp of premultiplied RGBA above manually inspected original roof rim: V1 width-only compression, V2 narrower curved height profile. Preserve all pixels below/outside domain and original registered terrain layers. Six actual full-native compositions (three versions × two flat test skies). No invented texture or new generation.",
+  "variants": {
+    "v1": {
+      "bytes": 1575475,
+      "sha256": "bc528d8b65549397ee20b63f1bf124bba94fabc2d93fa6881f2d6237790b1837",
+      "changed_pixels": 13201,
+      "outside_domain_changes": 0,
+      "old_visible_dome_pixels": 12995,
+      "new_visible_dome_pixels": 5504,
+      "target_width": 174,
+      "decision": "Not selected: uneven top outline"
+    },
+    "v2": {
+      "bytes": 1574988,
+      "sha256": "0c0dfdbefcfd61691ff9464b150886aea10b531c35b29a39ac96bb4535466eb9",
+      "changed_pixels": 13366,
+      "outside_domain_changes": 0,
+      "old_visible_dome_pixels": 12995,
+      "new_visible_dome_pixels": 5319,
+      "target_width": 170,
+      "alpha_changed_pixels": 8402,
+      "changed_bounds_xyxy": [
+        665,
+        221,
+        1080,
+        273
+      ],
+      "decision": "Selected"
+    }
+  },
+  "selected_candidate": {
+    "id": "katowice-spodek-20261213-skylight-v2",
+    "archive_member": "architecture-selected.png",
+    "bytes": 1491779,
+    "sha256": "cf6b9c06e712a2d741e7fc2e521eeca00ccb9f0534c69669e7a4e94898abe891",
+    "decoded_rgba_sha256": "bb6d22b86245a7d62deef50d8488477a19b0416aaf1aca0e6dcdfe7ce9c56c85",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 876016,
+    "opaque_pixels": 694467,
+    "partial_alpha_pixels": 2869,
+    "remote_binary_verified": false
+  },
+  "repeatability": "2/2 exact PNG bytes; separate source-bound replay decoded RGBA and unoptimized PNG match",
+  "optimization": {
+    "saved_bytes": 83209,
+    "scanlines_identical": true,
+    "non_idat_chunks_identical": true,
+    "decoded_rgba_identical": true
+  },
+  "archived_check_file_pass": true,
+  "full_current_production_audit": false,
+  "compositions": 6,
+  "visual_review": "V1 narrows the oversized flat cylinder, but the left/top outline is slightly flat and uneven. V2 forms a more rounded, narrower dome; the original rim, bowl, supports and plaza are preserved; edge has minor colored fringe inherited from source and actual skylight glazing segmentation is still inaccurate. V2 selected as partial local geometry correction, not an accepted camera or BASE.",
+  "source_bound_replay": {
+    "path": "scripts/wallpapers/replay_spodek_skylight_v2.py",
+    "bytes": 2869,
+    "sha256": "89ab4b9cf57e8bbeb332da4ca9b9028602a45dc3b343ffa8f70100d53e1a0d7c",
+    "git_blob": "3e97f389622e4bd1ad142e8bc98c8e2c00a32fae",
+    "python_packages": {
+      "opencv": "4.13.0",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "pillow": "12.3.0"
+    },
+    "decoded_rgba_verified": true,
+    "raw_png_matches_unoptimized_v2": true
+  },
+  "local_archive": {
+    "name": "QA-20261213-spodek-skylight.zip",
+    "bytes": 9817438,
+    "sha256": "3b79454edacfcd11eebd9717107771135651cc0b0aca13a30c1d416f565ace42",
+    "members": 12,
+    "verified_payloads": 11,
+    "importable": false,
+    "remote": false
+  },
+  "local_report": {
+    "bytes": 5027,
+    "sha256": "89f51a17cc29f208fbf66dca94367e6ebf1eda36b635de04c31b4f2b58fc4692"
+  },
+  "limitations": [
+    "Historical field candidate geometry; reference is an alternate view, not exact camera. Lower terrace/ramp/supports still differ.",
+    "Diagnostic flat day/dark skies, no approved DEPTH; no production lighting claim.",
+    "Archived check_file and optimize core executed, not full current repo audit. Native DNS failed; selected PNG retained locally, remote replay source only."
+  ],
+  "next_action": "Retain exact field source and locally selected V2 rounded skylight. Do not retry dome scaling without new actual sightline evidence. Correct lower support/ramp geometry with a registered donor, restore skylight glazing and neutral edge only if new evidence supports them. Re-register camera and all roles before final QA; no camera freeze, BASE DONE or runtime.",
+  "new_candidate_layers": 1,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "new_full_qa": 0,
+  "remote_binary_readback": false,
+  "active_handoffs": 0
+}

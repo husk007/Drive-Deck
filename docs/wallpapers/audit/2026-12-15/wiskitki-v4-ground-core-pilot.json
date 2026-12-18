@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "run_id": "wallpapers-20261215T1100Z-wiskitki-ground-core",
+  "task_id": "wiskitki-kosciol:BASE",
+  "scene_id": "wiskitki-kosciol",
+  "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-ground-core-pilot.json",
+  "source_commit": "ba5e07cbdca763e2c11da915e21d5113923c1ca4",
+  "source_path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
+  "source_sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
+  "source_candidate_id": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "PARTIAL_VISIBLE_GROUND_ROLE_CORE_NOT_PRODUCTION",
+  "production_ready": false,
+  "assigned_pixels": 90331,
+  "paving_core_pixels": 69957,
+  "soil_core_pixels": 20374,
+  "recomposition_channel_differences": 0,
+  "overlap_pixels": 0,
+  "staged_commit": "3fd99ae63bfaf5e97d7ccbc8b8faa9e8ce116e77",
+  "staged_full_sha256_readback": 3,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "lease_released": true,
+  "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives.",
+  "lease_commit": "0b553ea5e8dd2439c9b03d4e07c5ad29f3aef9a0",
+  "method": "Source PNG and decoded RGBA SHA-256 verified against prior report; manual conservative polygons from inspected full 1672x941 foreground. Opaque-only extraction with source pixel preservation. Paving core y>=874 excluding expanded bed polygons; soil core inside two exposed beds. Role values 0 unassigned, 85 paving core, 170 soil core. Remaining pixels unchanged in memory, selected pixels zeroed in remainder. Recombination by ownership reproduces all 6293408 source RGBA channels exactly, with no alpha overlap. Lossless PNG encode/decode and staged full byte SHA-256 checks; no native Python audit executed.",
+  "metrics": {
+    "source_bytes": 2015458,
+    "source_decoded_sha256": "daf5a020d450d2beaf6e7dd9a4eb77f1ec8543e385685343df91605d57dc43c5",
+    "width": 1672,
+    "height": 941,
+    "pixels_total": 1573352,
+    "paving_core": 69957,
+    "soil_core": 20374,
+    "unassigned_pixels": 1483021,
+    "excluded_nonopaque": 0,
+    "polygons": {
+      "leftOuter": [
+        [
+          0,
+          878
+        ],
+        [
+          185,
+          855
+        ],
+        [
+          485,
+          855
+        ],
+        [
+          512,
+          870
+        ],
+        [
+          278,
+          906
+        ],
+        [
+          0,
+          900
+        ]
+      ],
+      "rightOuter": [
+        [
+          795,
+          906
+        ],
+        [
+          918,
+          863
+        ],
+        [
+          1428,
+          868
+        ],
+        [
+          1476,
+          928
+        ],
+        [
+          795,
+          918
+        ]
+      ],
+      "leftSoil": [
+        [
+          20,
+          884
+        ],
+        [
+          190,
+          866
+        ],
+        [
+          454,
+          866
+        ],
+        [
+          275,
+          889
+        ],
+        [
+          20,
+          889
+        ]
+      ],
+      "rightSoil": [
+        [
+          856,
+          899
+        ],
+        [
+          942,
+          876
+        ],
+        [
+          1417,
+          880
+        ],
+        [
+          1436,
+          906
+        ],
+        [
+          856,
+          902
+        ]
+      ]
+    },
+    "paving_min_y": 874,
+    "roles": {
+      "0": "unassigned",
+      "85": "visible paving core",
+      "170": "exposed soil core"
+    },
+    "files": {
+      "ground-role-core.png": {
+        "path": "assets/wallpapers/fixtures/wiskitki-v4-ground-core-20261215/ground-role-core.png",
+        "git_blob_sha": "a6e5673e379f011fdea3e078ae61ee9823120491",
+        "bytes": 14015,
+        "sha256": "ccee8d54f746ecc387c3bc8307a12698f4701d663019b713c139ea0369c12e66",
+        "width": 1672,
+        "height": 941,
+        "decoded_sha256": "44b7dfb8881834040187cf8c45e45e22e41c4354e4517111addf2bda9dac18e4"
+      },
+      "terrain-near-core.png": {
+        "path": "assets/wallpapers/fixtures/wiskitki-v4-ground-core-20261215/terrain-near-core.png",
+        "git_blob_sha": "348067efcbb778baf56ef535cb80145dfa686fec",
+        "bytes": 413981,
+        "sha256": "6b5a1f97a64312cc1b3ff0d83f882838ee00095b8203a1e30a8497b42f4189b2",
+        "width": 1672,
+        "height": 941,
+        "decoded_sha256": "f3d71519d7824714aed38ae135c6f7b377629f44dda19e5f39287eaf18610033"
+      },
+      "role-overlay-half.png": {
+        "path": "assets/wallpapers/fixtures/wiskitki-v4-ground-core-20261215/role-overlay-half.png",
+        "git_blob_sha": "ba720bfd8219a2c2837852a2ee97dad4c163e173",
+        "bytes": 552577,
+        "sha256": "15212e52313292ff329e439021278169521bce0b29d518943d01195257ecd383",
+        "width": 836,
+        "height": 471,
+        "decoded_sha256": "9926c695895d382fb9e9e66a376a092e23068eca0a20261224ca34884d21535b"
+      }
+    }
+  },
+  "reference": {
+    "record": "assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
+    "camera": "assets/wallpapers/scenes/wiskitki-kosciol/camera.json",
+    "reviewed_photographs": [
+      "https://bi.im-g.pl/im/20/2a/1d/z30582304IH%2CKosciol-parafialny-w-Wiskitkach.jpg",
+      "https://www.dioblina.eu/files/dioblina/styles/fullscreen/public/ugl/0/0/1/kosciol-wszystkich-swietych-i-sw.stanislawa-w-wiskitkach-40498.jpg"
+    ],
+    "findings": "Front view confirms actual conifers behind fence; no verified correspondence for two foreground beds or registered planting coordinates. These are source-image material cores, not real tree sites. No photo pixels copied."
+  },
+  "visual_decision": "Inspected full prior RGBA, half-frame overlay (cyan paving, ochre soil), and actual native extracted layer from staged revision. Main fence, benches, street lamp and church stay outside core. A thin pale strip remains at the left soil tip; boundary ownership is incomplete and requires correction before final material use. The larger curb margins are deliberately unassigned. Useful reversible fixture, no approved BASE or DEPTH.",
+  "readback": {
+    "ref": "3fd99ae63bfaf5e97d7ccbc8b8faa9e8ce116e77",
+    "files_verified": 3,
+    "full_sha256_and_sizes_match": true
+  },
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+    "next_action": "Keep RGB V4 and improved despill foreground as best working sources. Preserve ground-role and terrain-near core as reversible visible material subset only. Do not repeat this extraction. Resolve curb boundaries (thin light strip at left soil tip), fence/bench/lamp occlusions and remaining pavement/lawn with registered source-specific contours and a confirmed alternate or same-side planting reference. No inferred roots from foreground beds, no depth/camera freeze. If appropriate evidence is missing, move to independent Mszczonow/Grodzisk or Hiellego when new donor arrives."
+  },
+  "limitations": [
+    "Source-specific visible material subset, not complete terrain_near, architecture or depth. No independent roots, vegetation or reconstruction of hidden ground.",
+    "Diagnostic overlay only; no production lighting or complete native day/night composite. Recombination check was exact in-memory partition, not a final render.",
+    "Native DNS unavailable; audit_assets.py, optimize_png_idat.py and native hashlib not executed. SHA-256 computed in JS and checked on abc standard vector; staged file bytes independently reread. No runtime promotion."
+  ],
+  "candidate_only": true
+}

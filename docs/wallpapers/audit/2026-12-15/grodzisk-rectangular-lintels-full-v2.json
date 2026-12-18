@@ -1,0 +1,88 @@
+{
+  "id": "grodzisk-rectangular-lintels-full-v2-20261215",
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "run_id": "wallpapers-20261215T2003Z-grodzisk-full-repair",
+  "task_id": "grodzisk-mazowiecki-kosciol:BASE",
+  "scene_id": "grodzisk-mazowiecki-kosciol",
+  "report": "docs/wallpapers/audit/2026-12-15/grodzisk-rectangular-lintels-full-v2.json",
+  "source_commit": "270d1a3b23c1f082df7753a0a24ff2c42d7a1f0b",
+  "lease_commit": "b319ca9cba27b5a91f35cfeb6607c88dfc5ca160",
+  "staged_commit": "1ad1acbf5a3734fdacbc3abacfc42a557390d129",
+  "source_path": "assets/wallpapers/candidates/grodzisk-mazowiecki-kosciol-local-intake-7c87d1e895ec135b/master.png",
+  "source_sha256": "7c87d1e895ec135b512b1aaef909c9323c1aef542babe90ce20064866ebd4263",
+  "source_bytes": 1900511,
+  "patch_path": "assets/wallpapers/fixtures/grodzisk-rectangular-lintels-20261215/rectangular-lintels-patch.png",
+  "patch_sha256": "7ce53b0e4dfb9a50d380d2adf7b386271b21044060ee00dab2482e17637556d7",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "FULL_REGISTERED_LINTEL_REPAIR_V2",
+  "candidate_only": true,
+  "production_ready": false,
+  "staged_full_sha256_readback": 2,
+  "files": [
+    {
+      "name": "master.png",
+      "path": "assets/wallpapers/candidates/grodzisk-rectangular-lintels-full-v2-20261215/master.png",
+      "blob": "e290380475c78a38f2ec9b7d717210d83deeb3d7",
+      "sha256": "036e432e3abb85047b52dbef33bd193e162353ac94570bd02220361f09b6c79f",
+      "bytes": 2307352,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "staged_full_sha256_verified": true
+    },
+    {
+      "name": "before-after.png",
+      "path": "assets/wallpapers/fixtures/grodzisk-rectangular-lintels-full-v2-20261215/before-after.png",
+      "blob": "03b02361ee5a70dd70656aba50e0c2acba349ed7",
+      "sha256": "75bf0a61390c4ca06346eb72ca0182a6e7ab5417089475f566d3af309ff9829f",
+      "bytes": 147140,
+      "width": 364,
+      "height": 397,
+      "mode": "RGB",
+      "staged_full_sha256_verified": true
+    }
+  ],
+  "metrics": {
+    "source_canvas": [
+      1672,
+      941
+    ],
+    "crop_bounds_xyxy": [
+      470,
+      350,
+      652,
+      747
+    ],
+    "changed_pixels": 3662,
+    "unchanged_pixels": 1569690,
+    "side_pixels_changed_vs_previous_crop": 608,
+    "outside_domain_changes": 0,
+    "protected_lower_changes": 0,
+    "png_roundtrip_exact": 2
+  },
+  "method": "Full pinned PNG decoded in JS and verified SHA-256 (abc standard test). Applied prior verified crop at x470 y350. Reconstructed side top within x625..645,y370..408 with sloped top y=380+0.42*(x-627), donor lower louver y+25 and adjacent same-surface plaster x619/651; soft feathered bounds. Encoded lossless RGB PNG and checked decoded pixels against result. Reproduced exact bytes on retry and read back both staged paths with SHA-256. Original untouched; no photo pixels copied.",
+  "reference": {
+    "record": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/reference.json",
+    "documentation": "https://zabytek.pl/pl/obiekty/grodzisk-mazowiecki-kosciol-par-pw-sw-anny",
+    "photos": [
+      "https://static2.przegladregionalny.pl/data/media/2025/02/14/sm-4x3-kosciol-p-w-sw-anny-w-grodzisku-mazowieckim-galeria-zdjec-1739534513-15.jpg",
+      "https://images.polskaniezwykla.pl/user/original/337858.jpg"
+    ]
+  },
+  "visual_decision": "Actual full original, full V2 and comparison inspected with independent photographs. Two front upper apertures now rectangular; side aperture has a straighter sloped top, old rounded ghost reduced. Slight soft plaster edge and mismatched louver texture at side top remain, and openings broader than photographs. Lower arch, pilasters, gable, roof, wall, lamp, paving and hedge unchanged. Building recognizable; retain full V2 for repair, not production approval.",
+  "next_action": "Use full V2 RGB as best source; no repeat of the lintel correction without a materially visible new defect. Obtain a registered local donor for the compact tower helm/porch ornament and missing gable cross, or reconstruct hidden wall/ground behind hedge using documented viewpoint; if unavailable advance independent Skierniewice or other executable scene. Final matte, margins, root contacts and composites after geometry. No camera freeze or BASE DONE.",
+  "limitations": [
+    "Native DNS unavailable for api.github.com and raw.githubusercontent.com. No native hashlib/audit_assets.py/optimize_png_idat.py; SHA-256 over full bytes computed independently in JS.",
+    "Reencoded candidate contains IHDR/IDAT/IEND only; original ancillary metadata retained in untouched source, not copied into derivative. Fixed-Huffman encoding larger than source; final optimization pending.",
+    "RGB magenta is not production alpha. Side louver top texture and proportions, helm, porch, gable cross, hedge backing, margin and full composites still require repair/QA.",
+    "No new generation: no TODO BASE in 49-task catalog. No duplicate generation, new handoff, runtime changes or DONE. No open PR, existing receipts not exhaustively reaudited."
+  ],
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "lease_released": true
+}

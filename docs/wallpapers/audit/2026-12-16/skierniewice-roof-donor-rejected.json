@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "skierniewice-roof-donor-rejected-20261216",
+  "date": "2026-12-16",
+  "run_id": "wallpapers-20261216T1857Z-skierniewice-registered-roof-pilot",
+  "task_id": "skierniewice-palac-prymasowski:BASE",
+  "scene_id": "skierniewice-palac-prymasowski",
+  "report": "docs/wallpapers/audit/2026-12-16/skierniewice-roof-donor-rejected.json",
+  "source_commit": "94e117e83cf1008e4060752192421f5ec03e6524",
+  "lease_commit": "547a897dd7fbce4f8d677da5ea246615add0661f",
+  "staged_commit": "8abe30d1984b442c1cc9bf44f8f17de0cf668019",
+  "kind": "rejected_registered_architectural_donor_pilot",
+  "decision": "REJECT_LOCAL_DONOR_PILOT_KEEP_PREVIOUS_MASTER",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "pilot_visual_accepted": false,
+  "production_ready": false,
+  "candidate_only": true,
+  "status": "REWORK",
+  "iteration_state": "HOLD",
+  "source": {
+    "path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
+    "blob": "c171b97d8d6cf437f97f90f891a3bc4de0a09a02",
+    "sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+    "bytes": 2444747,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "full_readback": true
+  },
+  "reference_views": [
+    {
+      "url": "https://www.polskiezabytki.pl/m/obiekt/2200/Skierniewice/",
+      "viewed": true,
+      "notes": "Front view confirms broad horizontal raised parapet and no triangular roof gable; cornice and pilaster rhythm."
+    },
+    {
+      "url": "https://proszewycieczki.wordpress.com/2017/09/03/skierniewice-palac-prymasowski/",
+      "viewed": true,
+      "notes": "Oblique view confirms roof and right pavilion proportions."
+    },
+    {
+      "url": "https://polaneis.pl/miejsca/palac-prymasowski-w-krajowej-stolicy-nauk-ogrodniczych-lodzkie",
+      "viewed": true,
+      "notes": "Close entrance view confirms pilasters and simple balcony supports."
+    }
+  ],
+  "method": "Decoded full pinned RGB PNG in JS; tested registered crop x365 y307 w292 h112, source-only roof/cornice donor x686..773, row shift relative to interpolated eaves and six-pixel edge feather; changed RGB only in crop. No photographic pixels copied. Inspected actual before/after; replacement still exhibits oblique seams, compressed diagonal roof lines and stepped dark trim, and fails to restore true raised horizontal parapet. Not promoted. Full source and three staged files read back with JS SHA-256 self-tested against abc.",
+  "metrics": {
+    "changed_rgb_pixels": 16349,
+    "changes_outside_crop": 0,
+    "donor_samples_rejected_for_magenta": 0,
+    "crop_xywh": [
+      365,
+      307,
+      292,
+      112
+    ]
+  },
+  "files": [
+    {
+      "path": "assets/wallpapers/fixtures/skierniewice-roof-donor-rejected-20261216/roof-pilot-rgb.png",
+      "blob": "b218b8e8fcf5ba7c5b0a1457f73e861f441efe08",
+      "bytes": 98297,
+      "sha256": "23bbfc5ae5309a0c0d2d6e5629082e4662016a97ffda6980c0cfdc9ff05aad14",
+      "width": 292,
+      "height": 112,
+      "staged_full_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/skierniewice-roof-donor-rejected-20261216/changed-mask.png",
+      "blob": "41b8f3539b91ba9bdca2755caf37b003e62d81e0",
+      "bytes": 32884,
+      "sha256": "3d30164c1525945541ecd57ed008c8d245a64f632de31d0c84e713ff816ac64d",
+      "width": 292,
+      "height": 112,
+      "staged_full_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/skierniewice-roof-donor-rejected-20261216/before-after-rejected.png",
+      "blob": "1aa4486d23e092c7064ac1890c7139523fbb160d",
+      "bytes": 196414,
+      "sha256": "2e941a61a6df09ae6f5320f6cb98a75fd99d9de5dc99f7118ab0cff6390c9b62",
+      "width": 584,
+      "height": 112,
+      "staged_full_readback": true
+    }
+  ],
+  "visual_decision": "REJECT attempted local patch, not previous master. Triangle outline remains visible as seam; roof texture misregistered and eave has stepped dark band. Preserve source, prior accepted matte and cupola recipe unchanged.",
+  "failure_key": "SKIERNIEWICE_ROOF_DONOR_TRIANGULAR_SEAM_AND_EAVE_REGISTRATION",
+  "next_action": "HOLD this same-source roof/cornice warp method. Retain the exact RGB replacement plus previous V3 matte/delta and cupola patch recipe. Resume only on a new registered artistic donor or a bounded art edit establishing the real continuous roof/cornice and raised horizontal parapet across the central window axes; preserve chimneys and balcony and assess pilaster/window rhythm. Do not retry the same triangular clone, or prior chroma/replay. Continue another independent scene. No camera freeze or BASE DONE.",
+  "limitations": [
+    "No native DNS to GitHub; no native audit/optimize or full-frame composition on rejected pilot.",
+    "Only one crop attempt; no new generation, no handoff, no BASE or QA promotion. No valid replacement donor identified.",
+    "No new open PR, no active handoff. Current actual assets-v1 all 49 BASE already REWORK; original four are no longer TODO."
+  ],
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "lease_released": true
+}

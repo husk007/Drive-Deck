@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "id": "bialowieza-leaf-contours-20261218",
+  "date": "2026-12-18",
+  "run_id": "wallpapers-20261218T0603Z-bialowieza-leaf-contour",
+  "task_id": "region-bialowieza:BASE",
+  "scene_id": "region-bialowieza",
+  "report": "docs/wallpapers/audit/2026-12-18/bialowieza-leaf-contours.json",
+  "source_commit": "c2069aa8cbbcc6f8a9b1e6e45cbc1f0d21aa4329",
+  "lease_commit": "3cca52a8be4519d1da370c28e6a0c5f969d7956e",
+  "staged_commit": "6ada45e0dc614c8df11c760585f3fb075b6a5377",
+  "kind": "source_locked_visible_leaf_occlusion_contour_trimap",
+  "decision": "ACCEPT_INDEPENDENT_BOUNDED_VISIBLE_LEAF_CONTOUR_SEEDS_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "status": "REWORK",
+  "iteration_state": "HOLD",
+  "candidate_only": true,
+  "production_ready": false,
+  "best_master_path": "assets/wallpapers/candidates/region-bialowieza-local-intake-7358cc36dff8e5a2/master.png",
+  "source": {
+    "path": "assets/wallpapers/candidates/region-bialowieza-local-intake-7358cc36dff8e5a2/master.png",
+    "blob": "c5e3fd0cd83083b64fe7089714fb16a3ea36fcec",
+    "sha256": "7358cc36dff8e5a287225e4f73294fd205b6b541899b91d7ff0138710bfbe659",
+    "bytes": 4043687,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "complete_sha256_readback": true
+  },
+  "reference": {
+    "record": "assets/wallpapers/scenes/region-bialowieza/reference.json",
+    "primary": "https://commons.wikimedia.org/wiki/File:Bialowieza_National_Park_in_Poland0012.JPG",
+    "author": "Jacek Karczmarz",
+    "date": "2010",
+    "preview_viewed": "960x638",
+    "photo_pixels_copied": false
+  },
+  "previous_report": "docs/wallpapers/audit/2026-12-10/bialowieza-living-trunks.json",
+  "previous_archive_available": false,
+  "method": "Manual individual leaf polygons traced on observed native crops at 3x nearest. For each native pixel center (x+.5,y+.5), signed Euclidean distance to each polygon boundary in 3x space (inside positive; even-odd inclusion); use maximum across polygons, divide by 3. Class 255 at >=1.15; 128 at >=-1.6; otherwise 0. No HSV/color threshold, no interpolation or hidden background invention. Overlay uses cyan core (45% tint) and amber uncertain band (40% tint), original on left and source RGB core on grey at right. All source RGB unchanged.",
+  "visual_decision": "Actual full native RGB PNG was completely decoded and viewed, and the original 2010 Jacek Karczmarz reference photograph (960x638 preview) viewed. Both show a recognizable old-growth forest and splintered fallen tree; generated source has more intact mossy log and wider framing, already tolerated before freeze. Two enlarged native central-trunk crops were inspected, and individual overlapping visible leaf contours traced, with a conservative inside margin and explicit outside/mixed band. Viewed actual source/overlay/isolated RGB comparison: accepted the central green leaf interiors as a provisional visible-core selection; thin tips, crossing branches, ambiguous leaf/bark and moss edges remain unassigned or uncertain. Some amber bands intentionally include adjacent bark. No hidden substrate, root or depth inferred. This is a separate technical annotation, not an artistic correction, standalone leaf alpha, net improvement over unavailable old masks or production BASE.",
+  "metrics": {
+    "individual_contours": 13,
+    "crop_bounds_xyxy": [
+      [
+        575,
+        175,
+        690,
+        240
+      ],
+      [
+        585,
+        285,
+        725,
+        365
+      ]
+    ],
+    "visible_leaf_core_pixels": 358,
+    "explicit_uncertain_pixels": 1259,
+    "unassigned_pixels": 17058,
+    "original_rgb_changed_pixels": 0,
+    "lossless_png_roundtrip": 3,
+    "staged_complete_sha256_readback": 4,
+    "net_new_nonoverlap_vs_prior": null
+  },
+  "files": [
+    {
+      "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/upper-visible-leaf-trimap.png",
+      "blob": "87ae1a84dd82c981e2dec8c931ba43db9900901a",
+      "sha256": "91a7be8a2139802f16e24d9335ec313be4b9404cce36d1efa9f39e147548b1c7",
+      "bytes": 7608,
+      "width": 115,
+      "height": 65,
+      "mode": "L",
+      "staged_full_sha256_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/lower-visible-leaf-trimap.png",
+      "blob": "8113ad9b00c972cf7152a687888b32518b7a618e",
+      "sha256": "1321eedfe9639763bdd64a5b09c17681b1bb96eb06fc4ffcc969435d6875460e",
+      "bytes": 11348,
+      "width": 140,
+      "height": 80,
+      "mode": "L",
+      "staged_full_sha256_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/source-contour-isolated-review.png",
+      "blob": "9585c72684f18ba3890acefa6b5f38648ca635d4",
+      "sha256": "d36fdcb43739f640edbde414549fc0ee26820ea1368aa984bbe6b884a5ad7926",
+      "bytes": 731213,
+      "width": 840,
+      "height": 290,
+      "mode": "RGB",
+      "staged_full_sha256_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/bialowieza-leaf-contours-20261218/contours.json",
+      "blob": "7268403247eefdbecc9cd5254e4c02caa352c191",
+      "sha256": "046432570727dc0a7583e483f1930ab61444b0f2f2aa42a27dadfdc26875a39e",
+      "bytes": 9887,
+      "staged_full_sha256_readback": true
+    }
+  ],
+  "next_action": "HOLD further contour-only work on these two exact crops until the prior QA-20261210-Bialowieza-living-trunks.zip (SHA-256 d4a471a583bf6cb3587d42e74394dfe038bc4792e75da26a9adeab6924335931) or its exact recorded masks can be recovered and compared. Preserve the 13 independent local contours as source-specific seeds; merge only confirmed nonoverlapping ownership after inspecting old/new boundaries, never infer hidden bark from class 0. For further material separation obtain a registered neutral bark/understory backing donor and actual occlusion/ground contacts. Continue other independent eligible scenes; no repeated threshold/contour pass or BASE promotion.",
+  "limitations": [
+    "The prior native diagnostic archive and masks could not be located in the available file library. No claim that these 358 pixels are additional to the previous 140334 classified pixels.",
+    "Class 0 is unassigned, class 128 is a semantic uncertainty flag, not partial opacity. Actual visible leaf edges and fine tips remain incomplete. No separation of entire trunks/crowns, hidden bark or ground backing, no final composite or camera freeze.",
+    "Native DNS EAI_AGAIN for api.github.com and raw.githubusercontent.com. Source and outputs were verified from complete bytes through authorized GitHub connector, JS SHA-256 self-tested against abc, PNG lossless roundtrip. Native hashlib/audit_assets.py/optimize_png_idat.py not executed. The PNGs are small diagnostic fixtures, not runtime assets.",
+    "No new open intake PR, no new generation, no handoff, no BASE DONE or final QA. Agent, workflow, runtime and schedule unchanged."
+  ],
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "lease_released": true
+}

@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "run_id": "wallpapers-20261215T1000Z-wiskitki-edge-pilot",
+  "task_id": "wiskitki-kosciol:BASE",
+  "scene_id": "wiskitki-kosciol",
+  "report": "docs/wallpapers/audit/2026-12-15/wiskitki-v4-edge-despill-pilot.json",
+  "source_commit": "0f514b26752c086f830799c77bc4e7361f05c64e",
+  "source_path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/foreground-pilot.png",
+  "source_sha256": "1e80fe108c55ab85fcad8b5d5301f08642be083bad0b1bb7dba3c7e0cc82bc18",
+  "source_candidate_id": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "IMPROVED_LOCAL_EDGE_DESPILL_NOT_PRODUCTION",
+  "production_ready": false,
+  "changed_pixels": 2945,
+  "alpha_changes": 0,
+  "protected_outside_domain_changes": 0,
+  "staged_commit": "3067a22a9d264297b49250501a2863dad275adcb",
+  "staged_full_sha256_readback": 4,
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "lease_released": true,
+  "next_action": "Retain RGB V4 and improved registered foreground-despill as separate best working materials. Do not repeat blanket green clamp or broad chroma. Residual green on thin crosses/lamp and small magenta at crenellations/belfry require source-specific local ownership if material. Prioritize a verified camera/planting reference, then registered role separation, native audit and full-resolution true day/night composites. Do not invent anchors or freeze camera; move to an independent feasible scene if new planting or local source evidence is unavailable.",
+  "lease_commit": "fb947a0ce10e8d8731a16fd0b06d9e2c74109462",
+  "method": "Decode exact source RGBA (verified both PNG and decoded SHA-256); only registered rectangular nonvegetation domains with alpha>0, G-max(R,B)>=15 and a pixel alpha<8 at Manhattan distance<=2; clamp G to max(R,B)+4, preserve R/B/alpha. Source and output same native 1672x941. Fixed-Huffman lossless PNG encoding, decoded SHA-256 roundtrip. Full source and final file SHA-256 computed by JS implementation checked against standard abc vector. No role separation.",
+  "metrics": {
+    "source_bytes": 1993243,
+    "source_decoded_sha256": "c60d6d431b4da3a79719c0ec2bdb98a2cede06f749b67c8cef6321ca08f63b88",
+    "output_decoded_sha256": "daf5a020d450d2beaf6e7dd9a4eb77f1ec8543e385685343df91605d57dc43c5",
+    "pixels_total": 1573352,
+    "pixels_changed": 2945,
+    "unchanged_pixels": 1570407,
+    "alpha_changes": 0,
+    "max_green_channel_delta": 232,
+    "domains_changed": {
+      "left-spire": 123,
+      "right-spire": 219,
+      "church-rims": 627,
+      "central-gable": 605,
+      "belfry": 649,
+      "lamp": 47,
+      "neighbor-roofs": 330,
+      "right-neighbor-roof": 71,
+      "fence-top": 274
+    },
+    "registered_domains": [
+      [
+        "left-spire",
+        870,
+        20,
+        969,
+        215
+      ],
+      [
+        "right-spire",
+        1280,
+        48,
+        1380,
+        225
+      ],
+      [
+        "belfry",
+        350,
+        310,
+        525,
+        680
+      ],
+      [
+        "central-gable",
+        970,
+        285,
+        1266,
+        470
+      ],
+      [
+        "church-rims",
+        790,
+        290,
+        1528,
+        750
+      ],
+      [
+        "lamp",
+        670,
+        570,
+        717,
+        752
+      ],
+      [
+        "neighbor-roofs",
+        0,
+        625,
+        360,
+        742
+      ],
+      [
+        "right-neighbor-roof",
+        1510,
+        630,
+        1672,
+        750
+      ],
+      [
+        "fence-top",
+        512,
+        748,
+        781,
+        780
+      ]
+    ],
+    "files": {
+      "foreground-despill.png": {
+        "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
+        "git_blob_sha": "82fa6ea0779946485479472e84905f5eccd18166",
+        "bytes": 2015458,
+        "sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
+        "width": 1672,
+        "height": 941
+      },
+      "edge-before-after.png": {
+        "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/edge-before-after.png",
+        "git_blob_sha": "a07519f5d392d2718cd74c868e63952d4abcd7b9",
+        "bytes": 68292,
+        "sha256": "de68c140799b64e4709e8a06153ca55fbe93917c76d5f3d36a40043cad595734",
+        "width": 624,
+        "height": 230
+      },
+      "night-diagnostic-half.png": {
+        "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/night-diagnostic-half.png",
+        "git_blob_sha": "8e7b762e77a995d2e193f3b5a3acaf73d1d15c80",
+        "bytes": 470249,
+        "sha256": "25916bf7a1e944e98aa988fcf07bcc6e500c517475bf3305028e1235a78290d7",
+        "width": 836,
+        "height": 471
+      },
+      "day-diagnostic-half.png": {
+        "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/day-diagnostic-half.png",
+        "git_blob_sha": "2304f8ba354e7cd838bdcda169d03b525f8f5262",
+        "bytes": 470267,
+        "sha256": "f8debd097857697d6fd57c4f34dbab4b9e2eec5c3c8aadd1dc4fea46ffc38f0b",
+        "width": 836,
+        "height": 471
+      }
+    }
+  },
+  "reference": {
+    "record": "assets/wallpapers/scenes/wiskitki-kosciol/reference.json",
+    "camera": "assets/wallpapers/scenes/wiskitki-kosciol/camera.json",
+    "reviewed_photographs": [
+      "https://warszawa.wyborcza.pl/warszawa/7%2C54420%2C30602766%2Cmaciej-lasek-zaczyna-porzadki-personalne-w-spolce-cpk-polecialy.html",
+      "https://finanse.wp.pl/400-tys-zl-na-remont-kosciola-parafia-pochwalila-sie-wsparciem-od-cpk-6983318377114112a",
+      "https://inmasovianstyle.com/wiskitki-sacred-tree-palace-with-french-style-and-forest/"
+    ],
+    "findings": "Front view confirms narrow conifers behind fence; aerial and tower view confirm vegetation around the building and pointed gables. Photos do not establish registered master-space root coordinates. No new roots or camera freeze."
+  },
+  "visual_decision": "Inspected source RGB, prior full RGBA, actual paired native-resolution roof/spire crop and half-resolution dark/light composites. Strong green rims reduced at belfry and left spire; silhouette and alpha unchanged, corrected gables and masonry remain recognizable. Residual green on thin crosses/lamp and magenta apertures remain. The clamp can suppress natural green patina near sky, so keep original RGB and prior matte and classify as bounded nonproduction pilot; no blanket color change.",
+  "readback": {
+    "ref": "3067a22a9d264297b49250501a2863dad275adcb",
+    "files_verified": 4,
+    "full_sha256_and_sizes_match": true
+  },
+  "before": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+    "matte_path": "assets/wallpapers/fixtures/wiskitki-v4-matte-20261215/foreground-pilot.png"
+  },
+  "after": {
+    "status": "REWORK",
+    "iteration": "QUEUED",
+    "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+    "matte_path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
+    "next_action": "Retain RGB V4 and improved registered foreground-despill as separate best working materials. Do not repeat blanket green clamp or broad chroma. Residual green on thin crosses/lamp and small magenta at crenellations/belfry require source-specific local ownership if material. Prioritize a verified camera/planting reference, then registered role separation, native audit and full-resolution true day/night composites. Do not invent anchors or freeze camera; move to an independent feasible scene if new planting or local source evidence is unavailable."
+  },
+  "limitations": [
+    "Native DNS unavailable; no native hashlib, audit_assets.py or optimize_png_idat.py. JS decoded lossless roundtrip and full published SHA-256 verified. PNG encoder not production optimization; no final technical PASS.",
+    "Half-resolution flat backgrounds are diagnostic only, not PREVIEW or final day/night lighting. Alpha unchanged and residual artifacts remain. No role separation or vegetation roots.",
+    "No new input sufficient for Hiellego local artistic correction; existing BASE sources retain repair route. No redundant generation or handoff."
+  ]
+}

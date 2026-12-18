@@ -1,0 +1,142 @@
+{
+  "id": "mszczonow-ground-donor-20261216",
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "run_id": "wallpapers-20261216T1801Z-mszczonow-ground-donor",
+  "task_id": "mszczonow-kosciol:BASE",
+  "scene_id": "mszczonow-kosciol",
+  "report": "docs/wallpapers/audit/2026-12-16/mszczonow-ground-donor.json",
+  "kind": "registered_lower_ground_material_donor_pilot",
+  "source_commit": "9e9549277a95891717c65f4fdb11cfe637578e8d",
+  "lease_commit": "068e1652d49934ab590dc26ea64803a43e26ee0b",
+  "staged_commit": "5b21d01acde71757b9ab25dfa5b2c49c3cd2e74a",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "decision": "ACCEPT_BOUNDED_LOWER_GROUND_DONOR_PILOT_ONLY",
+  "status": "REWORK",
+  "production_ready": false,
+  "candidate_only": true,
+  "best_master_path": "assets/wallpapers/candidates/mszczonow-six-niches-full-v2-20261215/master.png",
+  "source": {
+    "path": "assets/wallpapers/candidates/mszczonow-six-niches-full-v2-20261215/master.png",
+    "blob": "deccbba8b25fe14d189c2cc26863c155f59b9275",
+    "sha256": "c2f73ca547385115c8c05805e60aff395a382b8075a70027d0f0d20d72ed9aee",
+    "bytes": 1953240,
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB"
+  },
+  "donor": {
+    "path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
+    "blob": "c171b97d8d6cf437f97f90f891a3bc4de0a09a02",
+    "sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
+    "bytes": 2444747,
+    "material": "Existing original illustrated lawn only; no architectural geometry, photo pixels or actual Skierniewice site layout transferred."
+  },
+  "files": [
+    {
+      "path": "assets/wallpapers/fixtures/mszczonow-ground-donor-20261216/lower-bays-rgb.png",
+      "blob": "0e18d597c01d6dd565d6ff7ee0c7ef32d8bf57fa",
+      "sha256": "0952b10b150882504458c8484526087f9ef9ad65a1e6622ce5d99d6a8a1634fc",
+      "bytes": 202933,
+      "width": 1352,
+      "height": 50,
+      "mode": "RGB",
+      "staged_full_sha256_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mszczonow-ground-donor-20261216/ground-donor-rgba.png",
+      "blob": "169398e7a352ab94291e38a3f283205468773cd7",
+      "sha256": "14d4162f95a883d565e5ea58c5388cc17ea9aa5913d5c6fbfc644c8aea89f496",
+      "bytes": 270538,
+      "width": 1352,
+      "height": 50,
+      "mode": "RGBA",
+      "staged_full_sha256_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mszczonow-ground-donor-20261216/changed-mask.png",
+      "blob": "fc90171c8bfca00f4ad5835c765bd4b43bd64cdb",
+      "sha256": "b0ed4085efc635c671716cb886df01045029ed6ca9fd431b0a30e51e4ab5da82",
+      "bytes": 67723,
+      "width": 1352,
+      "height": 50,
+      "mode": "L",
+      "staged_full_sha256_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/mszczonow-ground-donor-20261216/before-after.png",
+      "blob": "5a9541db803fa24ce7bcee93b0de0a5e66ebd511",
+      "sha256": "43f4734576d84fdd0c35b18e815f0a7c3504c2337f510d70da3c5199e6a7c7b1",
+      "bytes": 411166,
+      "width": 646,
+      "height": 212,
+      "mode": "RGB",
+      "staged_full_sha256_readback": true
+    }
+  ],
+  "metrics": {
+    "canvas": [
+      1672,
+      941
+    ],
+    "bounds_xyxy": [
+      180,
+      812,
+      1532,
+      862
+    ],
+    "bay_bounds_xyxy": [
+      [
+        180,
+        812,
+        489,
+        862
+      ],
+      [
+        1195,
+        812,
+        1532,
+        862
+      ]
+    ],
+    "changed_pixels": 22857,
+    "core_replaced": 10665,
+    "mixed_chroma_pixels": 12192,
+    "protected_nonkey": 9443,
+    "changed_dark_mixed_pixels": 1754,
+    "strong_magenta_before": 19579,
+    "strong_magenta_after": 0,
+    "nonkey_changes": 0,
+    "outside_domain_changes": 0,
+    "donor_sample_bounds_xyxy": [
+      100,
+      776,
+      692,
+      816
+    ],
+    "full_replay_rgb_raw_sha256": "946e6dc7b9f996e0ebcd2dd99cff9b367febdf40588f09bfdadfd2b7311141c3",
+    "roundtrip_pixel_verified": 4
+  },
+  "staged_full_sha256_readback": 4,
+  "method": "Both full source PNGs fetched and decoded at pinned revision; SHA-256 verified against prior records (JS abc known-answer test). Existing conservative missing ground ROI y>=812 reused, not a measured horizon. Sample distinct contiguous lawn texture from actual Skierniewice master with 0.85 horizontal and 0.8 vertical source sampling, reduce saturation to 72% and luminance to 86%. Replace strong chroma core, estimate fractional chroma contribution for mixed pixels and subtract original key/add donor color proportionally; nonkey and outside target bays identical. Lossless local PNG patch, donor RGBA crop, changed mask and two-bay before/after; decoded PNG pixel equality and independent complete staged SHA-256 readback. The full in-memory RGB replay hash is recorded; no full new PNG persisted. Backing crop alpha is a rectangular support for the provisional material, not final scene ownership. Coordinates in native master; paste RGB patch at x180 y812 on exact V2 only.",
+  "reference": {
+    "record": "assets/wallpapers/scenes/mszczonow-kosciol/reference.json",
+    "frontal": "https://polaneis.pl/miejsca/kosciol-sw-jana-chrzciciela-w-stylu-toskanskim-mszczonow-woj-mazowieckie-krotka-historia-miasta",
+    "aerial": "https://www.mszczonow.pl/grafika%2C32109%2Czdjecie-kosciola.jpg",
+    "findings": "Observed frontal image and official aerial view: raised churchyard has vegetation and ground behind iron fence; actual contour and exact surface ownership not established by this angle."
+  },
+  "visual_decision": "Inspected full actual Mszczonow V2, Wiskitki and Bialystok alternative donor candidates, selected actual clean Skierniewice lawn, then viewed both native two-bay before/after crops. Lower formerly empty magenta region now has continuous subdued textured grass and bars remain legible. Straight upper strip termination is artificial/provisional; magenta remains in uncertain upper bays and narrow near-bottom gaps; some dark mixed metal edge pixels changed and need re-evaluation. This is a material-backed localized option, not complete churchyard reconstruction or accepted BASE. Preserve exact V2 as best complete source.",
+  "limitations": [
+    "Native DNS fails for api.github.com and raw.githubusercontent.com; no native Python hashlib, audit_assets.py or optimize_png_idat.py. JS full byte and roundtrip verification only.",
+    "No actual shared day/night composition in this bounded RGB patch pilot. The donor is actual project material but not proof that the whole churchyard is lawn. Upper horizon and vegetation, final fence matte/edge ownership, full source replay and runtime framing remain unresolved.",
+    "No new BASE TODO in assets-v1; all 49 are REWORK and four local BASE REWORK. No duplicate art generation, handoff, final layer or DONE. No open PR and no active handoff; old receipts not exhaustively reaudited."
+  ],
+  "next_action": "Keep the exact full RGB V2 as best complete art master and the lower-bays registered donor patch as a separate accepted-for-repair material option. Do not repeat this lower-band fill or treat the straight y812 boundary as the real horizon. Next obtain source-specific evidence/registered art for continuous ground extending into the uncertain upper bay areas, correctly separating trees, rear wall and horizon; reconcile dark mixed iron edge colors and narrow lower residual gaps, then replay patch at x180 y812 onto exact V2, assess full native scene/actual shared day/night sky and role separation. No roots/crowns, camera freeze, runtime or BASE DONE until ground ownership and production audit are complete. Advance another independent scene if no actual source-specific input.",
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "lease_released": true
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "bydgoszcz-spichrze-20261212T1503Z-alpha-repair-v2",
+  "run_id": "wallpapers-20261212T1503Z-bydgoszcz-durable-alpha",
+  "date": "2026-12-12",
+  "source_commit": "c92f5e0266392a5c0747342d8ce914f6a4b029d5",
+  "lease_commit": "9eb5a42530d72534f6938c452f175af4a728640b",
+  "prepublication_readback_commit": "1f4989e2eeb210ee0bedb0ef11129392838c363c",
+  "decision": "IMPROVED_DURABLE_ALPHA_RECOVERY_V2",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "candidate_only": true,
+  "production_ready": false,
+  "source": {
+    "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-local-intake-31f1e1c76755cf3e/master.png",
+    "ref": "c92f5e0266392a5c0747342d8ce914f6a4b029d5",
+    "sha256": "31f1e1c76755cf3e88d0ed82c7ba5b07dca38cf289a14ca3c122c8f7d6d9e2e2",
+    "bytes": 2438024,
+    "decoded_rgba_sha256": "2775882c83a10a4e7461ff8e7e83594cfd08b11b104c187081e2dd5becaa3319",
+    "git_blob": "51c645b6838b0d8c6599546ca271077a9b664044",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "original_preserved": true
+  },
+  "reference": {
+    "url": "https://commons.wikimedia.org/wiki/File:Spichrze-Brda_edit.png",
+    "author": "Mariusz Guć (Nakiel)",
+    "license": "CC BY-SA 4.0",
+    "viewed": true,
+    "photo_pixels_copied": false
+  },
+  "method": {
+    "description": "Restore original alpha in [225,254] to 255 only when every in-frame pixel within radius 3 has original alpha >=225. Preserve support and geometry. Correct only nonzero alpha <=128, R>=200, R-G and R-B>=120, max(G,B)<=100 red outliers using nearest restored opaque original RGB within radius 6, excluding strongly red donor. Preserve other RGB, including hidden RGB. Compared with prior local repair on 29 Nov: exact same alpha counts, deliberately more conservative RGB subset (217 vs 1377 old), different encoding. Not byte-identical to earlier local derivative.",
+    "alpha_runs": 768,
+    "rgb_records": 217,
+    "patch_format": "20-byte header BGA1 + four LE uint32 (width,height,alpha runs,RGB records). Each run <II row-major start,length; each RGB record <I7B index,R,G,B before,R,G,B after,unchanged alpha. Source SHA and decoded RGBA pinned. Replayed decoded result hash pinned."
+  },
+  "alpha_before": {
+    "transparent": 566287,
+    "partial": 1006873,
+    "opaque": 192
+  },
+  "alpha_after": {
+    "transparent": 566287,
+    "partial": 27878,
+    "opaque": 979187
+  },
+  "alpha_restored": 978995,
+  "rgb_corrected": 217,
+  "alpha_support_changes": 0,
+  "decoded_rgba_sha256": "ecb0425be126cc3491411f2b2be454ab1699e3a2e76c7153eb8b878969bfad8a",
+  "checks": {
+    "source_and_sky_sha_matches": 3,
+    "patch_replay_mismatches": 0,
+    "encoded_png_roundtrip_mismatches": 0,
+    "crc_and_zlib_adler_checked": true,
+    "sha256_js_test": "abc standard vector plus three known original hashes"
+  },
+  "files": [
+    {
+      "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+      "sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+      "bytes": 2945237,
+      "git_blob": "0ef0e6eda2dd09037d59afeaed083d0dd9453772",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA8",
+      "prepublication_full_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/bydgoszcz-alpha-recovery-20261212/alpha-rgb-patch-v2.bin",
+      "sha256": "d601ecd578ee9993925909814478320baf6ce9a2f96f2a4dac9eb4f91dbbca16",
+      "bytes": 8551,
+      "git_blob": "4d7d67f40c314517e444b2c9ab00bb05e48c3b09",
+      "prepublication_full_readback": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/bydgoszcz-alpha-recovery-20261212/day-night-before-after.png",
+      "sha256": "89e23da36bb94badf7e2a5222596d2bf065f58cb222f8f419bb46fa45439a7ec",
+      "bytes": 565373,
+      "git_blob": "3c59fdfe37c88a6c9396004cd6d44fc2a919d6db",
+      "width": 836,
+      "height": 470,
+      "prepublication_full_readback": true,
+      "diagnostic_only": true
+    }
+  ],
+  "composition": {
+    "method": "Full 1672x941 candidate/original straight-alpha sRGB over exact shared sky PNG palette expanded to RGB; nearest-center resize; visual review of 418x235 each panel in day/night montage and 530x220 each native roof crop over neutral gray. Not production lighting, independent BASE or PREVIEW.",
+    "day": {
+      "sky_sha256": "a18f1948e4c86e4b3d1f5a43b364070632c9e81b33bc7452597ee0f60a172020",
+      "changed": 976546,
+      "ge8": 34,
+      "max_channel_delta": 18,
+      "before_sha": "7a29912fda9e54568ec742f336605eeade5cc8586a0e6f3e7b51ad5377b0539b",
+      "after_sha": "dd50f033d20edb6fe6aba962aa39c00edbad8ea4c4a2a00ac406d9379252cc16"
+    },
+    "night": {
+      "sky_sha256": "f6d255a7a4ae6fce076c6efee168c10a106e9e307618c6c6bbf29a9335995b6c",
+      "changed": 797981,
+      "ge8": 16,
+      "max_channel_delta": 13,
+      "before_sha": "399b1039a179217f756a663ae47c139921bea77b641fd227c72db340d353687b",
+      "after_sha": "bf12455bc28d26cff39b2f692156dec4cfabf9db343ef5751811d40937d57976"
+    },
+    "visual_decision": "Three timbered granaries, central tallest roof, river and fixed quay; pinned photo confirms the distinctive curved right gable, missing in this frontal working alternate. Actual before/after day/night composites and 530x220 native roof crop show no apparent geometric regression, preservation of authentic terracotta and subtle removal of strongly red edge spill. Foliage and reflections remain baked. V2 has same alpha support, is best durable technical source, not a finished production master."
+  },
+  "next_action": "Use durable V2 and original/patch; do not repeat interior opacity recovery. Obtain bounded registered art edit or new donor for the right granary curved gable, preserving other granaries, quay, water and framing. Separate baked trees and seasonal water reflections, re-register actual water footprint and vegetation/ground ownership, review full native affected areas and perform production audit/optimization/readback. No camera freeze or BASE DONE.",
+  "replay_script": "scripts/wallpapers/replay_bydgoszcz_alpha_recovery.py",
+  "limitations": [
+    "Native local DNS unavailable; full source decode and candidate encoding/readback via GitHub connector and self-tested JavaScript. First attempt stopped on indexed-color sky; palette support added, full composites computed. Native hashlib, audit_assets.py, optimize_png_idat.py, Pillow replay and full production QA not run. Candidate encoded losslessly with fixed-Huffman LZ, not production-optimized.",
+    "No art generation, no new transfer, no geometry change, no runtime, agent, workflows or schedule changes. The reference differs in viewpoint and right gable; no photo pixels used. Original preserved, original metadata not claimed to authenticate derivative."
+  ],
+  "status_counts": {
+    "DONE": 62,
+    "REWORK": 58,
+    "REVIEW": 1,
+    "TODO": 489
+  },
+  "base_done": 0,
+  "scene_qa_done": 0,
+  "shared_done": 13,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "lease_released": true
+}
