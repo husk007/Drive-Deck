@@ -1,4 +1,8 @@
 
+## 2026-12-19 — Grodzisk: bramka własności materiału hełmu
+
+Porównanie pełnego RGB V4 i technicznego foreground V4 z rzeczywistymi zbliżeniami wieży (galeria 2025, fotografia 2013 i niezależny starszy kadr) wskazuje ciemne, zamknięte płyciny z dekoracją łukową, a nie duże otwarte prześwity. Oba źródła SHA-256 zgodne z rejestrem, pełny PNG zdekodowany. W dwóch ostrożnie wybranych rdzeniach 343 px jest 90 zerowej i 146 częściowej alfy. Nie zmieniono pikseli; nie zamieniać całego balkonu na nieprzezroczysty. Zachować V4, naprawić artystycznie proporcje hełmu i tło płycin przed nową segmentacją, zachowując rzeczywiste szczeliny balustrady. REWORK / ACCEPT_FOR_REPAIR, 0 nowych BASE/DONE/handoffów. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-19/grodzisk-helm-panel-ownership-gate.json).
+
 ## 2026-12-19 — Gdynia: potwierdzenie orientacji postoju Daru Pomorza (bramka referencyjna)
 
 Wypowiedź Stefana Krelli opublikowana 23.05.2023, oficjalna lokalizacja NMM i nowe obejrzane fotografie potwierdzają kierunek dziobu ku wyjściu w morze przy północnej stronie Mola Południowego. Widok od strony wody z nabrzeżem w tle powinien przedstawiać dziób po lewej; kadr dziobem w prawo od strony nabrzeża wymaga innego układu nawierzchni/wody/tła. Zachowano użyteczny kadłub, maszty, podział wody i V2 olinowania, bez lustrzanego odbicia. Dwa pełne źródła SHA-256 zgodne. Hiellego pozostaje HOLD. REWORK/QUEUED, bez nowej grafiki, bez DONE, 62/610. DNS nadal niedostępny w środowisku natywnym. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-19/gdynia-berth-orientation-gate.json).

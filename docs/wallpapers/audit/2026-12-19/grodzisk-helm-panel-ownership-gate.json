@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "grodzisk-helm-panel-ownership-gate-20261219",
+  "date": "2026-12-19",
+  "task_id": "grodzisk-mazowiecki-kosciol:BASE",
+  "source_commit": "5e82f3091ae9e8544f9a42eee920516864b0f389",
+  "decision": "CONFIRM_FALSE_LANTERN_APERTURE_ART_GEOMETRY_GATE_KEEP_V4",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "status": "REWORK",
+  "iteration_state": "QUEUED",
+  "production_ready": false,
+  "candidate_only": true,
+  "source_files": [
+    {
+      "path": "assets/wallpapers/candidates/grodzisk-porch-fanlight-full-v4-20261216/master.png",
+      "sha256": "29b637ec0dc2afc219d08af3d6014b32107ecc99f6b3c008913eae780e3f037f",
+      "bytes": 2157837,
+      "blob": "cfff78e117844fc3d487a298d920d1b98cc75789",
+      "mode": "RGB",
+      "decoded_sha256": "c1f9785b056e7f6b3f6a28aa484ea35c130f953e2de68e27fde4c7aadff7e2d8"
+    },
+    {
+      "path": "assets/wallpapers/candidates/grodzisk-v4-metal-edge-20261216/foreground-v4-metal.png",
+      "sha256": "0c69817e170afc105c61edb973ebcde76de36674bd347ed8610002d2695f510c",
+      "bytes": 1760105,
+      "blob": "89cce962b05d87add7bda55274cf2f20e3176b6c",
+      "mode": "RGBA",
+      "decoded_sha256": "54febc071ffbcde91db8e5fabed04f4dbee7b24e3722c14a0e86ca24d0b5fa36"
+    }
+  ],
+  "verification": "Both full commit-pinned files SHA-256/size match registry (JS SHA-256 standard abc self-test). Both PNGs 1672x941 decoded with chunk CRC and zlib Adler32 checks; visually inspected. No new or edited art.",
+  "references": [
+    {
+      "url": "https://static2.przegladregionalny.pl/data/media/2025/02/14/sm-4x3-kosciol-p-w-sw-anny-w-grodzisku-mazowieckim-galeria-zdjec-1739534513-15.jpg",
+      "date": "2025-02-14 gallery image path, article 2025-02-15",
+      "viewed": true,
+      "evidence": "Close oblique front/side view shows dark solid panelled lantern with blind arch details and compact lower curved roof."
+    },
+    {
+      "url": "https://4.bp.blogspot.com/-NMrek4PBeWQ/UnJzevm6aGI/AAAAAAAACrY/T7ihSgGtE2g/s1600/GM2.jpg",
+      "date": "2013-10 blog",
+      "viewed": true,
+      "evidence": "Close view confirms solid dark front/side panel faces with blind arches, exterior balcony rail."
+    },
+    {
+      "url": "https://images.polskaniezwykla.pl/user/original/337858.jpg",
+      "viewed": true,
+      "evidence": "Independent older front view corroborates panelled tower and compact roof; capture date unknown."
+    },
+    {
+      "url": "https://zabytek.pl/pl/obiekty/grodzisk-mazowiecki-kosciol-par-pw-sw-anny",
+      "evidence": "NID description confirms French Renaissance-inspired helm, not detailed aperture construction."
+    }
+  ],
+  "visual_decision": "Retain recognizable V4. Current upper tower has visible magenta inside arches, removed by matte, whereas actual close views support dark backing/panels rather than broad open sky passage. Distinguish exterior railing gaps from false arch interiors. Not merely despill; do not make current alpha opaque without reconstructing art. No photo pixels reused.",
+  "metrics": {
+    "roi_convention": "xyxy exclusive, conservative rectangles not full masks; strong key source R>200 B>200 G<80",
+    "front_arch_core": {
+      "box": [
+        525,
+        157,
+        535,
+        178
+      ],
+      "zero": 53,
+      "partial": 96,
+      "opaque": 61,
+      "strong_key_src_and_nonopaque": 69
+    },
+    "right_arch_core": {
+      "box": [
+        568,
+        157,
+        575,
+        176
+      ],
+      "zero": 37,
+      "partial": 50,
+      "opaque": 46,
+      "strong_key_src_and_nonopaque": 41
+    },
+    "two_core_total": {
+      "pixels": 343,
+      "zero": 90,
+      "partial": 146,
+      "opaque": 107,
+      "strong_key_src_and_nonopaque": 110
+    },
+    "lantern_and_balcony_context": {
+      "box": [
+        488,
+        137,
+        611,
+        230
+      ],
+      "zero": 2665,
+      "partial": 2244,
+      "opaque": 6530,
+      "strong_key_src_and_nonopaque": 3048
+    },
+    "note": "Context includes genuine exterior sky; do not fill all 3048 pixels. Zero pixels edited."
+  },
+  "limitations": [
+    "Native DNS EAI_AGAIN for api.github.com, raw.githubusercontent.com and commons.wikimedia.org; no native Python audit/optimization or registered art donor, no new composite.",
+    "No open PR, active handoff or active run observed. All 49 main + 4 local BASE REWORK. Hiellego HOLD until genuine new donor."
+  ],
+  "next_action": "Keep RGB V4 and V4 metal-edge foreground. Repair compact helm silhouette and dark panel backing together using genuine registered art; preserve exterior balcony rail gaps. Recompute affected matte, do not repeat chroma/despill on false apertures. Porch doorway/cross and hedge backing remain. Actual shared-sky day/night compositions, native audit/optimization and full SHA-256 readback required; no freeze or BASE DONE.",
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0
+}
