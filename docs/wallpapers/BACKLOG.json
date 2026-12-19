@@ -18136,7 +18136,8 @@
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
         "2026-11-24T07:10:00Z: Dziob po prawej zamiast po lewej na wybranej fotografii; inne nabrzeze i proporcje kadru, trzy maszty obecne. Olinowanie miejscami zanika na ciemnym tle. Woda jest w terrain_near, bez osobnego water.png. Wymagana korekta kierunku kadru i niezaleznej wody; nie wystarczy odbicie lustrzane. Native diagnostic compositions and exact reference viewed. Report docs/wallpapers/audit/2026-11-24/p0-remaining-urban-review.md.",
         "2026-12-03: Full 3/3 source SHA-256, CRC/Adler and RGBA8 decode. Existing near layer is visible harbour water only (190026 pixels), re-registered exactly as separate candidate water.png, zero overlaps, no lower holes, identical native source-over before/after. Fine rigging chroma and camera remain REWORK; no final mask/waiver. docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json",
-        "2026-12-12: exact bounded 4,339 RGB pixel delta on native architecture; source and delta full SHA-256, 0 alpha/outside changes, full pixel replay and actual shared day/night crop review. Candidate-only. docs/wallpapers/audit/2026-12-12/gdynia-rigging-despill-v2.json"
+        "2026-12-12: exact bounded 4,339 RGB pixel delta on native architecture; source and delta full SHA-256, 0 alpha/outside changes, full pixel replay and actual shared day/night crop review. Candidate-only. docs/wallpapers/audit/2026-12-12/gdynia-rigging-despill-v2.json",
+        "2026-12-19: New corroborated modern-berth camera constraint; bow points seaward at north side of Nabrzeże Pomorskie. Across-water view with quay behind should put bow left, whereas bow-right quay-side camera needs correct paving/water/skyline. Existing hull remains useful, current composite orientation unqualified. Two full source files SHA-256 matched; no pixel or status change. docs/wallpapers/audit/2026-12-19/gdynia-berth-orientation-gate.json"
       ],
       "queue_order": 132,
       "updated_at": "2026-12-12T04:00:00Z",
@@ -18150,7 +18151,7 @@
         "previous_status": "REWORK",
         "original_failure_key": "GDYNIA_BOW_ORIENTATION_RIGGING_WATER",
         "original_resume_condition": "Dziob po prawej zamiast po lewej na wybranej fotografii; inne nabrzeze i proporcje kadru, trzy maszty obecne. Olinowanie miejscami zanika na ciemnym tle. Woda jest w terrain_near, bez osobnego water.png. Wymagana korekta kierunku kadru i niezaleznej wody; nie wystarczy odbicie lustrzane.",
-        "next_action": "Preserve exact field layers, role-separated water and V2 RGB delta. Day and night full-frame diagnostic gates are recorded; do not repeat them or bounded chroma passes without changed inputs. Next distinct registered local line/alpha/art repair must resolve discontinuous stays and mast-platform spill against documented bow-right camera and shoreline/skyline. Native-size affected-area review, runtime-like lighting/tint, complete production export/audit and readback after geometry changes remain required; no freeze or BASE DONE. If no new art donor or source-specific repair is feasible, select independent work.",
+        "next_action": "Choose one documented coherent camera before further rigging work: preferred contemporary across-water view with bow left and quay behind, or a documented quay-side bow-right alternate with paving in foreground and appropriate water/skyline. Reuse existing hull/mast art where geometrically valid, with genuinely bounded registered art correction/donor; if direction changes, re-register all roles and rebuild affected rigging and backing without full-image mirroring. Preserve original, prior water split and V2 rigging delta (valid only on source geometry). Then actual shared-sky day/night compositions, audit/optimization and full readback before BASE DONE. No camera freeze or N_A.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/gdynia-dar-pomorza/base_manifest.json",
@@ -18244,6 +18245,11 @@
             "source_bytes_match_count": 5
           },
           "production_ready": false
+        },
+        "berth_orientation_evidence": {
+          "report": "docs/wallpapers/audit/2026-12-19/gdynia-berth-orientation-gate.json",
+          "decision": "CURRENT_BERTH_ORIENTATION_CONSTRAINT_CONFIRMED_KEEP_EXISTING_ART",
+          "source_commit": "fc71b135ab3fd89541fdf0496d87b4fa794b426a"
         }
       }
     },
@@ -55645,5 +55651,16 @@
     "new_handoffs": 0,
     "active_handoffs": 0,
     "lease_released": true
+  },
+  "last_gdynia_berth_orientation_gate": {
+    "report": "docs/wallpapers/audit/2026-12-19/gdynia-berth-orientation-gate.json",
+    "source_commit": "fc71b135ab3fd89541fdf0496d87b4fa794b426a",
+    "decision": "CURRENT_BERTH_ORIENTATION_CONSTRAINT_CONFIRMED_KEEP_EXISTING_ART",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "next_action": "Choose one documented coherent camera before further rigging work: preferred contemporary across-water view with bow left and quay behind, or a documented quay-side bow-right alternate with paving in foreground and appropriate water/skyline. Reuse existing hull/mast art where geometrically valid, with genuinely bounded registered art correction/donor; if direction changes, re-register all roles and rebuild affected rigging and backing without full-image mirroring. Preserve original, prior water split and V2 rigging delta (valid only on source geometry). Then actual shared-sky day/night compositions, audit/optimization and full readback before BASE DONE. No camera freeze or N_A."
   }
 }
