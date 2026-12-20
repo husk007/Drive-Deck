@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 56,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,14 +116,25 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261220T2100Z-far-particle-separation",
+    "started_at": "2026-12-20T21:00:34Z",
+    "heartbeat_at": "2026-12-20T21:00:34Z",
+    "expires_at": "2026-12-20T21:50:34Z",
+    "phase": "P0",
+    "task_ids": [
+      "shared:SNOW_FALL",
+      "shared:HAIL"
+    ],
+    "kind": "Bounded actual distant atlas contrast and sprite selection preflight; no canonical changes"
+  },
   "updated_on": "2026-12-20",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 56,
     "TODO": 489,
     "REVIEW": 1,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -12760,7 +12771,7 @@
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
@@ -12862,7 +12873,12 @@
       "queue_order": 41,
       "attempts": 4,
       "updated_at": "2026-11-25T14:00:14Z",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261220T2100Z-far-particle-separation",
+        "started_at": "2026-12-20T21:00:34Z",
+        "heartbeat_at": "2026-12-20T21:00:34Z",
+        "expires_at": "2026-12-20T21:50:34Z"
+      },
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -12885,7 +12901,7 @@
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
@@ -12898,14 +12914,15 @@
         "prior_handoffs": [],
         "best_version": null,
         "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "progress_evidence_required": true,
+        "current_method": "Read native 50x40 distant art atlases in Python, measure alpha-shape contrast, select source sprites by compactness only if visibly improved; no source pixel edit."
       }
     },
     {
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
@@ -13012,7 +13029,12 @@
       "queue_order": 42,
       "attempts": 4,
       "updated_at": "2026-11-25T14:00:14Z",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261220T2100Z-far-particle-separation",
+        "started_at": "2026-12-20T21:00:34Z",
+        "heartbeat_at": "2026-12-20T21:00:34Z",
+        "expires_at": "2026-12-20T21:50:34Z"
+      },
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -13035,7 +13057,7 @@
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
@@ -13048,7 +13070,8 @@
         "prior_handoffs": [],
         "best_version": null,
         "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "progress_evidence_required": true,
+        "current_method": "Read native 50x40 distant art atlases in Python, measure alpha-shape contrast, select source sprites by compactness only if visibly improved; no source pixel edit."
       }
     },
     {
