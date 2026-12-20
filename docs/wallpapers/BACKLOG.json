@@ -116,24 +116,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
-    "run_id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
-    "task_ids": [
-      "szczecin-waly-chrobrego:BASE"
-    ],
-    "started_at": "2026-12-20T05:04:46Z",
-    "expires_at": "2026-12-20T05:44:46Z",
-    "heartbeat_at": "2026-12-20T05:04:46Z",
-    "source_commit": "5499d35a9e6241f0c101cd1b789dc5e351054d00"
-  },
+  "active_run": null,
   "updated_on": "2026-12-18",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "TODO": 489,
     "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18589,7 +18579,7 @@
       "id": "szczecin-waly-chrobrego:BASE",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "szczecin-waly-chrobrego:REF"
       ],
@@ -18697,31 +18687,22 @@
         "Partia field-batch-v1: trzy rozdzielne warstwy jednego kadru i podgląd. Do odbioru pozostają fotograficzna zgodność sceny i semantyka podziału.",
         "2026-11-24T07:10:00Z: Grafika z poziomu placu u podnoza schodow zamiast szerokiego widoku znad Odry. Brakuje rzeki; fasada i tarasy maja inne proporcje. Wymagana korekta kadru wraz z oddzielna powierzchnia wody, bez statku jako stalego elementu. Native diagnostic compositions and exact reference viewed. Report docs/wallpapers/audit/2026-11-24/p0-remaining-urban-review.md.",
         "2026-12-03: Actual archived day preview and fresh street/fountain and terrace photographs reviewed. River omission is not inherently fatal for a coherent street-level alternative, but real basin, two side figures and foreground column geometry must be restored. No final water waiver. docs/wallpapers/audit/2026-12-03/gdynia-water-role-szczecin-reference.json",
-        "2026-12-03: source-registered pavilion RGB matte pilot reduced strong magenta pixels 310 -> 0 in two bounded domains, 733 changed RGB pixels, no alpha or outside-domain changes. New candidate and reversible patch; day/night aperture crops reviewed. Remaining cyan and geometry/water defects; ACCEPT_FOR_REPAIR, no BASE DONE. docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json"
+        "2026-12-03: source-registered pavilion RGB matte pilot reduced strong magenta pixels 310 -> 0 in two bounded domains, 733 changed RGB pixels, no alpha or outside-domain changes. New candidate and reversible patch; day/night aperture crops reviewed. Remaining cyan and geometry/water defects; ACCEPT_FOR_REPAIR, no BASE DONE. docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json",
+        "2026-12-20: docs/wallpapers/audit/2026-12-20/szczecin-aperture-edge.json — 14 RGB edge pixels corrected, no alpha/outside changes; delta only."
       ],
       "queue_order": 144,
       "updated_at": "2026-12-20T05:04:46Z",
-      "lease": {
-        "id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
-        "run_id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
-        "task_ids": [
-          "szczecin-waly-chrobrego:BASE"
-        ],
-        "started_at": "2026-12-20T05:04:46Z",
-        "expires_at": "2026-12-20T05:44:46Z",
-        "heartbeat_at": "2026-12-20T05:04:46Z",
-        "source_commit": "5499d35a9e6241f0c101cd1b789dc5e351054d00"
-      },
+      "lease": null,
       "failure_key": "SZCZECIN_RIVER_VIEW_AND_WATER_MISSING",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "SZCZECIN_RIVER_VIEW_AND_WATER_MISSING",
         "original_resume_condition": "Grafika z poziomu placu u podnoza schodow zamiast szerokiego widoku znad Odry. Brakuje rzeki; fasada i tarasy maja inne proporcje. Wymagana korekta kadru wraz z oddzielna powierzchnia wody, bez statku jako stalego elementu.",
-        "next_action": "Keep the repaired architecture plus the original registered terrain and reversible patch; do not repeat broad chroma-only passes. The day/night aperture crops have much less magenta, but residual cyan/blue strips and opaque edge ownership require an aperture-specific matte/art correction after geometry verification. Correct real fountain niche, figures, basin and foreground lighthouse-column relationships using a documented coherent view; do not freeze camera, waive water or promote BASE. Full native compositing, audit_assets.py, optimized PNG and full production readback remain required.",
+        "next_action": "Retain existing best full architecture and apply this reversible delta only to its exact source. Do not repeat chroma-only passes. Next distinct work: registered art/geometry correction of actual fountain niche, figures, basin and foreground columns; verify built backing versus genuine open spans against coherent reference; full compositing, audit, optimized PNG and full readback before BASE DONE.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego/base_manifest.json",
@@ -18744,13 +18725,35 @@
           "source_sha256": "f75f98aeee73ea019b7da105c4667cd3fbaecc229ca8191a1604735314a7a6f0",
           "output_sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8"
         },
-        "active_method": {
+        "active_method": null,
+        "latest_aperture_edge_delta": {
           "run_id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
-          "method": "Source-specific aperture-edge RGB reconstruction only on existing mixed-alpha cyan edge pixels adjacent to transparent aperture, no opacity or geometry change; explicitly preserve opaque ambiguous backing material. Verify before/after on dark/day and exact reversible delta.",
-          "previous_status": "REWORK",
-          "source": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/architecture.png",
-          "source_sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8",
-          "planned_at": "2026-12-20T05:04:46Z"
+          "task_id": "szczecin-waly-chrobrego:BASE",
+          "report": "docs/wallpapers/audit/2026-12-20/szczecin-aperture-edge.json",
+          "decision": "ACCEPT_FOR_REPAIR",
+          "status": "REWORK",
+          "iteration_state": "QUEUED",
+          "best_version": "szczecin-20261203T1100Z-field-v1-apertures",
+          "candidate_only": true,
+          "production_ready": false,
+          "source": {
+            "path": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/architecture.png",
+            "sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8",
+            "blob": "a8f1f47f563e8e0ded84cc9a8a4a2af326c0111d",
+            "bytes": 2701605
+          },
+          "metrics": {
+            "targets": 21,
+            "changed": 14,
+            "opaqueBluePreserved": 30,
+            "partialBlueAfter": 7,
+            "skippedNoDonor": 7,
+            "alphaChanged": 0,
+            "outsideChanged": 0
+          },
+          "patch_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/patch.json",
+          "review_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/aperture-edge-review.png",
+          "next_action": "Retain existing best full architecture and apply this reversible delta only to its exact source. Do not repeat chroma-only passes. Next distinct work: registered art/geometry correction of actual fountain niche, figures, basin and foreground columns; verify built backing versus genuine open spans against coherent reference; full compositing, audit, optimized PNG and full readback before BASE DONE."
         }
       }
     },
@@ -55691,5 +55694,34 @@
     "new_handoffs": 0,
     "new_done": 0,
     "next_action": "Choose one documented coherent camera before further rigging work: preferred contemporary across-water view with bow left and quay behind, or a documented quay-side bow-right alternate with paving in foreground and appropriate water/skyline. Reuse existing hull/mast art where geometrically valid, with genuinely bounded registered art correction/donor; if direction changes, re-register all roles and rebuild affected rigging and backing without full-image mirroring. Preserve original, prior water split and V2 rigging delta (valid only on source geometry). Then actual shared-sky day/night compositions, audit/optimization and full readback before BASE DONE. No camera freeze or N_A."
+  },
+  "last_szczecin_aperture_edge_delta": {
+    "run_id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
+    "task_id": "szczecin-waly-chrobrego:BASE",
+    "report": "docs/wallpapers/audit/2026-12-20/szczecin-aperture-edge.json",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "iteration_state": "QUEUED",
+    "best_version": "szczecin-20261203T1100Z-field-v1-apertures",
+    "candidate_only": true,
+    "production_ready": false,
+    "source": {
+      "path": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/architecture.png",
+      "sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8",
+      "blob": "a8f1f47f563e8e0ded84cc9a8a4a2af326c0111d",
+      "bytes": 2701605
+    },
+    "metrics": {
+      "targets": 21,
+      "changed": 14,
+      "opaqueBluePreserved": 30,
+      "partialBlueAfter": 7,
+      "skippedNoDonor": 7,
+      "alphaChanged": 0,
+      "outsideChanged": 0
+    },
+    "patch_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/patch.json",
+    "review_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/aperture-edge-review.png",
+    "next_action": "Retain existing best full architecture and apply this reversible delta only to its exact source. Do not repeat chroma-only passes. Next distinct work: registered art/geometry correction of actual fountain niche, figures, basin and foreground columns; verify built backing versus genuine open spans against coherent reference; full compositing, audit, optimized PNG and full readback before BASE DONE."
   }
 }
