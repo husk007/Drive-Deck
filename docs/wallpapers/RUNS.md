@@ -1,4 +1,9 @@
 
+## 2026-12-20 — Wiskitki: nowa kwalifikacja referencji nasadzeń
+
+Dwa nowo obejrzane zdjęcia lotnicze SylwiaP84 (17.08.2022, CC BY-SA 4.0) oraz przypięty kadr Jolanty Dyr z 2013 r. potwierdzają odrębne grupy: drzewa liściaste między dzwonnicą a lewą wieżą, kolumnowe iglaki za ogrodzeniem po obu stronach wolnego wejścia, iglaki wzdłuż bocznej nawy oraz osobne rabaty poza ogrodzeniem. To ograniczenia semantyczne, nie dokładne kotwice w V4. Pełny RGB V4 i foreground 2/2 SHA-256 zgodne, oba obejrzane. Zachowano najlepszy master; potrzebny zarejestrowany donor gruntu i drzew, bez kopiowania fotografii. Nie zmieniono pikseli, runtime, DONE ani handoff. DNS natywny nadal niedostępny. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-20/wiskitki-aerial-planting-reference-gate.json).
+
+
 ## 2026-12-19 — Grodzisk: bramka własności materiału hełmu
 
 Porównanie pełnego RGB V4 i technicznego foreground V4 z rzeczywistymi zbliżeniami wieży (galeria 2025, fotografia 2013 i niezależny starszy kadr) wskazuje ciemne, zamknięte płyciny z dekoracją łukową, a nie duże otwarte prześwity. Oba źródła SHA-256 zgodne z rejestrem, pełny PNG zdekodowany. W dwóch ostrożnie wybranych rdzeniach 343 px jest 90 zerowej i 146 częściowej alfy. Nie zmieniono pikseli; nie zamieniać całego balkonu na nieprzezroczysty. Zachować V4, naprawić artystycznie proporcje hełmu i tło płycin przed nową segmentacją, zachowując rzeczywiste szczeliny balustrady. REWORK / ACCEPT_FOR_REPAIR, 0 nowych BASE/DONE/handoffów. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-19/grodzisk-helm-panel-ownership-gate.json).

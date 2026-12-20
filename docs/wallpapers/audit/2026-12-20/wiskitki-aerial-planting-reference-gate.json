@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "wiskitki-aerial-planting-reference-gate-20261220",
+  "date": "2026-12-20",
+  "task_id": "wiskitki-kosciol:BASE",
+  "scene_id": "wiskitki-kosciol",
+  "source_commit": "fc0746b67c535d4d0cb76dcfdc35c19b6eda18d0",
+  "kind": "read_only_reference_qualification",
+  "decision": "ACCEPT_NEW_SEMANTIC_REFERENCE_CONSTRAINTS_ONLY",
+  "quality_gate": "ACCEPT_FOR_REPAIR",
+  "status": "REWORK",
+  "production_ready": false,
+  "candidate_only": true,
+  "previous_report": "docs/wallpapers/audit/2026-12-17/wiskitki-v4-pedestal-contour.json",
+  "source_readback": [
+    {
+      "path": "assets/wallpapers/candidates/wiskitki-source-gable-louvers-seam-v4-20261215/master.png",
+      "bytes": 2733639,
+      "sha256": "5ad65f03769c41d0d2bf200ea3faa0dfef43c2d83a38559e58ba7300f394dce7",
+      "blob": "28970e11c0c3d689470f597803bee878e0da4e9a",
+      "width": 1672,
+      "height": 941,
+      "full_sha256_verified": true,
+      "viewed": true
+    },
+    {
+      "path": "assets/wallpapers/fixtures/wiskitki-v4-edge-despill-20261215/foreground-despill.png",
+      "bytes": 2015458,
+      "sha256": "0e5ec2226abd68899af912db08315df77f255190bec3a5b1b30ed661afee74fa",
+      "blob": "82fa6ea0779946485479472e84905f5eccd18166",
+      "width": 1672,
+      "height": 941,
+      "full_sha256_verified": true,
+      "viewed": true
+    }
+  ],
+  "reference_views": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_i_Plac_Wiskitki.jpg",
+      "author": "SylwiaP84",
+      "date": "2022-08-17",
+      "license": "CC BY-SA 4.0",
+      "viewed": true,
+      "new_to_registry": true,
+      "notes": "Frontal aerial view: large deciduous crowns in belfry-to-left-tower interval; multiple columnar conifers inside the fence on both sides of clear entrance approach. Outer plaza has its own planting and paved circulation; road separates parts of square. No precise root locations visible through crowns."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_w_Wiskitkach.jpg",
+      "author": "SylwiaP84",
+      "date": "2022-08-17",
+      "license": "CC BY-SA 4.0",
+      "viewed": true,
+      "new_to_registry": true,
+      "notes": "Oblique aerial from rear/side: confirms row of conifers on side of nave, trees inside churchyard and green metal roofing. This is the reverse orientation and must not be directly warped to V4."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2013_All_Saints_church_in_Wiskitki_-_01.jpg",
+      "author": "Jolanta Dyr",
+      "date": "2013-06-02",
+      "license": "CC BY-SA 3.0",
+      "viewed": true,
+      "new_to_registry": false,
+      "notes": "Ground-level canonical view: trunk bases behind fence in central tree group, several conifers beside church, detached belfry, foreground low planted bed and benches. Oblique perspective differs from V4."
+    }
+  ],
+  "semantic_constraints": [
+    {
+      "role": "deciduous",
+      "location": "between belfry and church, behind fence",
+      "certainty": "high at group level; individual anchors unregistered"
+    },
+    {
+      "role": "columnar conifers",
+      "location": "two frontal bands behind fence flanking central access",
+      "certainty": "high at group level; individual anchors unregistered"
+    },
+    {
+      "role": "side conifers",
+      "location": "along side aisle inside churchyard",
+      "certainty": "high at group level; visible side in V4 requires camera check"
+    },
+    {
+      "role": "foreground planting",
+      "location": "outside fence within low beds separate from churchyard roots",
+      "certainty": "existing ground photo supports planted beds; V4 exact bed layout not established"
+    },
+    {
+      "role": "protected_access",
+      "location": "clear path from gate to central entrance",
+      "certainty": "high"
+    }
+  ],
+  "visual_decision": "Master V4 remains recognizable with twin towers, clock, oculus, detached belfry and fence. Tree-free V4 is useful neutral backing seed but its large exposed gap cannot establish true backing geometry or actual planting sites. The 2022 images newly establish separate semantic planting bands, not an exact source-matched camera or donor. No new pixels copied, no new mask, no inferred individual roots. Do not reject existing master for absence of final vegetation; do not promote it to BASE DONE.",
+  "before": {
+    "iteration_state": "QUEUED",
+    "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+    "next_action": "Preserve exact RGB V4 and full despill foreground; V2 pedestal ownership is a registered visible opaque core only. Do not repeat this row-threshold extraction. Right shoulder remains jagged and the soft contact/shadow at y872+ is intentionally unassigned; fence overlap and hidden backing are unresolved. Actual county square image confirms formal hedges, paved promenade and mature trees, not a registered match for the current beds. Next obtain a source-specific bounded art donor for neutral churchyard/ground behind the fence, or independently registered tree sites, before separating full ownership; if unavailable move to another eligible scene. No inferred roots, no camera freeze, final BASE/DEPTH/LIGHT or runtime promotion."
+  },
+  "after": {
+    "iteration_state": "QUEUED",
+    "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+    "next_action": "Preserve exact V4 and V4 foreground. Two newly inspected 2022 aerial photos establish semantic planting bands: mature deciduous group between belfry and left tower inside churchyard; columnar conifers in two bands flanking the unobstructed central entrance behind fence; additional conifers along side aisle, not in outside pavement beds. 2013 pinned view confirms front benches/low planted beds and major intervening trunks. Do not equate aerial pixel coordinates with V4, which is more frontal and has no tree art. Next obtain source-specific registered neutral churchyard backing and independent trunk/crown donors with bases constrained behind fence, separate exterior foreground beds from inner churchyard, preserve center access and avoid transplanting photographic pixels. Verify camera/projection against actual fence returns and facade axes before assigning individual anchor coordinates. No repeat pedestal threshold or blind alpha fill; no freeze, BASE/DEPTH/TRUNKS/LIGHT DONE. If art/registration input unavailable, choose independent scene."
+  },
+  "limitations": [
+    "No registered source-specific art donor or individual root coordinates recovered; not an artistic correction.",
+    "Native DNS EAI_AGAIN for api.github.com and raw.githubusercontent.com. No native audit/optimization or true composite produced.",
+    "No open PR, no active handoff; old receipts not exhaustively replayed; no new generation, export, package or runtime change."
+  ],
+  "new_done": 0,
+  "new_base_done": 0,
+  "new_full_qa": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "active_handoffs": 0,
+  "next_action": "Preserve exact V4 and V4 foreground. Two newly inspected 2022 aerial photos establish semantic planting bands: mature deciduous group between belfry and left tower inside churchyard; columnar conifers in two bands flanking the unobstructed central entrance behind fence; additional conifers along side aisle, not in outside pavement beds. 2013 pinned view confirms front benches/low planted beds and major intervening trunks. Do not equate aerial pixel coordinates with V4, which is more frontal and has no tree art. Next obtain source-specific registered neutral churchyard backing and independent trunk/crown donors with bases constrained behind fence, separate exterior foreground beds from inner churchyard, preserve center access and avoid transplanting photographic pixels. Verify camera/projection against actual fence returns and facade axes before assigning individual anchor coordinates. No repeat pedestal threshold or blind alpha fill; no freeze, BASE/DEPTH/TRUNKS/LIGHT DONE. If art/registration input unavailable, choose independent scene."
+}

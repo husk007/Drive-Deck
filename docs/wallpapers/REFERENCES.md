@@ -145,3 +145,7 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 | mszczonow-kosciol | https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw_Jana_Chrzciciela_w_Mszczonowie.jpg | Przemysław Jahr, 2013-02-15, domena publiczna | Sylwia Botev 2022 (CC BY 3.0 PL) |
 | grodzisk-mazowiecki-kosciol | https://commons.wikimedia.org/wiki/File:Grodzisk_Maz.,_Ko%C5%9Bci%C3%B3%C5%82_p.w._%C5%9Awi%C4%99tej_Anny_03.jpg | Andrzej Błaszczak, 2021-05-13, CC BY-SA 4.0 | to samo 01 (CC BY-SA 4.0), Jan Stradowski 2007 (CC BY 3.0) |
 | skierniewice-palac-prymasowski | https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg | Piotr Kożurno, 2012-05-03, CC BY-SA 3.0 | Pko 2012 (CC BY-SA 4.0), Piotr Cyniak 2015 nocą (CC BY-SA 4.0) |
+
+### Wiskitki — supplementary planting reference (2026-12-20)
+
+- [Frontal aerial, 17.08.2022](https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_i_Plac_Wiskitki.jpg) and [side/rear aerial, same date](https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_w_Wiskitkach.jpg), SylwiaP84, CC BY-SA 4.0: visually inspected, group-level constraints only. No photograph pixels copied. Keep pinned camera and REF status unchanged; [report](audit/2026-12-20/wiskitki-aerial-planting-reference-gate.json).
