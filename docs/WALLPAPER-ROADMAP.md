@@ -1,4 +1,8 @@
 
+## 2026-12-20 — Śnieg i grad: selekcja dalekich cząstek
+
+Dwa podzbiory 8/20 istniejących artystycznych sprite’ów, 40×20 RGBA, bez zmiany pikseli źródłowych. Rozdzielenie według ilorazu wartości własnych kowariancji alfa: 299/400 par (74,75%) przed selekcją, 64/64 (100%) po selekcji; wynik opisowy na tych samych danych, nie skuteczność rozpoznawania. Obejrzano próbki przed/po na jasnym i ciemnym tle; przy skali natywnej efekt subtelny, grad ma większą masę alfa. 2/2 pełne readbacki zgodne z lokalnym SHA-256. ACCEPT_FOR_REPAIR / REWORK / QUEUED; następnie rzeczywisty kompozyt BASE+DEPTH, wyrównanie masy alfa/gęstości i test ruchu po odzyskaniu pełnych atlasów. Bez zmian kanonu, runtime, generacji, handoffów i DONE; 62/610, BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-20/far-particle-separation.json).
+
 ## 2026-12-20 — Bieszczady: odzyskanie pełnego oryginału i materiałów V1
 
 Odzyskano komplet 5/5 plików manifestu (4 895 868 B, wszystkie pełne SHA-256 i rozmiary zgodne, RGB master 1672×941). Obejrzano oryginał oraz przypiętą fotografię Pudelka i szerszy kadr z tej samej minuty, 1.09.2016 (CC BY-SA 4.0). Zachować oryginał jako użyteczny donor; odtworzyć spójny wypukły grzbiet i rzeczywiste podłoże pod roślinnością przed separacją. ACCEPT_FOR_REPAIR / REWORK / HOLD do uzyskania zarejestrowanego donora lub ograniczonej korekty artystycznej z możliwością QA. Brak nowych pikseli, eksportu, handoffów i DONE; 62/610 DONE, 0/49 BASE, 0/49 QA. DNS natywny nadal niedostępny. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-20/bieszczady-full-source-recovery.json).

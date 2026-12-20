@@ -56,9 +56,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "DONE": 62,
-    "REWORK": 56,
+    "REWORK": 58,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -116,25 +116,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261220T2100Z-far-particle-separation",
-    "started_at": "2026-12-20T21:00:34Z",
-    "heartbeat_at": "2026-12-20T21:00:34Z",
-    "expires_at": "2026-12-20T21:50:34Z",
-    "phase": "P0",
-    "task_ids": [
-      "shared:SNOW_FALL",
-      "shared:HAIL"
-    ],
-    "kind": "Bounded actual distant atlas contrast and sprite selection preflight; no canonical changes"
-  },
+  "active_run": null,
   "updated_on": "2026-12-20",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 56,
+    "REWORK": 58,
     "TODO": 489,
     "REVIEW": 1,
-    "IN_PROGRESS": 2
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -12771,7 +12760,7 @@
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
@@ -12860,7 +12849,105 @@
         },
         "production_ready": false,
         "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
-        "latest_transform_fixture_at": "2026-11-25T14:00:14Z"
+        "latest_transform_fixture_at": "2026-11-25T14:00:14Z",
+        "last_far_particle_separation": {
+          "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+          "artifact": {
+            "id": "snow-far-selected-20261220",
+            "task_id": "shared:SNOW_FALL",
+            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
+            "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
+            "bytes": 839,
+            "git_blob_sha": "ef6c1c6012fc3542253e80b5b968c35e1bf892d1",
+            "source_path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
+            "source_sha256": "50326a9a3abc6a7c787abb6e43cfa6cb723eb6f27c25df74838ee38d8628db63",
+            "source_bytes": 1843,
+            "selected_ids": [
+              9,
+              15,
+              8,
+              18,
+              0,
+              1,
+              19,
+              4
+            ],
+            "all_mean_roundness": 0.48366,
+            "selected_mean_roundness": 0.31474,
+            "all_mean_alpha_mass": 9.42804,
+            "selected_mean_alpha_mass": 8.73676,
+            "all_mean_peak": 174.9,
+            "selected_mean_peak": 168.25,
+            "selected_roundness_range": [
+              0.187122,
+              0.404343
+            ],
+            "width": 40,
+            "height": 20,
+            "mode": "RGBA",
+            "cell_size": [
+              10,
+              10
+            ],
+            "source_rects": [
+              [
+                40,
+                10,
+                10,
+                10
+              ],
+              [
+                0,
+                30,
+                10,
+                10
+              ],
+              [
+                30,
+                10,
+                10,
+                10
+              ],
+              [
+                30,
+                30,
+                10,
+                10
+              ],
+              [
+                0,
+                0,
+                10,
+                10
+              ],
+              [
+                10,
+                0,
+                10,
+                10
+              ],
+              [
+                40,
+                30,
+                10,
+                10
+              ],
+              [
+                40,
+                0,
+                10,
+                10
+              ]
+            ],
+            "cells": 8,
+            "source_pixel_equality": true,
+            "deterministic_replay": true,
+            "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+            "remote_full_bytes_match": true,
+            "production_ready": false
+          },
+          "production_ready": false
+        }
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
@@ -12871,14 +12958,9 @@
         "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
       ],
       "queue_order": 41,
-      "attempts": 4,
+      "attempts": 5,
       "updated_at": "2026-11-25T14:00:14Z",
-      "lease": {
-        "run_id": "wallpapers-20261220T2100Z-far-particle-separation",
-        "started_at": "2026-12-20T21:00:34Z",
-        "heartbeat_at": "2026-12-20T21:00:34Z",
-        "expires_at": "2026-12-20T21:50:34Z"
-      },
+      "lease": null,
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -12901,28 +12983,37 @@
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
         "original_resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
-        "next_action": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE.",
+        "next_action": "Use selected distant source-identical subsets as optional diagnostic inputs. Do not repeat compactness selection on unchanged inputs. Obtain full 800x640 artistic atlases and an approved BASE+DEPTH; compare snowfall/hail at equal alpha mass and particle density, in actual day/night scene composites and motion, then optimize and audit final output. Existing canonical assets and prior failure conditions remain unchanged.",
         "source_candidates": [
           "assets/wallpapers/shared/snow_particles.png",
           "assets/wallpapers/shared/snow_particles.json"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "snow-far-selected-20261220",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "current_method": "Read native 50x40 distant art atlases in Python, measure alpha-shape contrast, select source sprites by compactness only if visibly improved; no source pixel edit."
+        "last_result": {
+          "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "before": "20 original distant tiles",
+          "after": "8 exact source tiles; pairwise ordering 299/400 to 64/64 across both effects",
+          "artifact": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
+          "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
+          "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+          "production_ready": false
+        }
       }
     },
     {
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
@@ -13016,7 +13107,105 @@
         },
         "production_ready": false,
         "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
-        "latest_transform_fixture_at": "2026-11-25T14:00:14Z"
+        "latest_transform_fixture_at": "2026-11-25T14:00:14Z",
+        "last_far_particle_separation": {
+          "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+          "artifact": {
+            "id": "hail-far-selected-20261220",
+            "task_id": "shared:HAIL",
+            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
+            "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
+            "bytes": 894,
+            "git_blob_sha": "9faa79edee54a8d829acfc76a919c5b1d341bacc",
+            "source_path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
+            "source_sha256": "d5a62f6f6700ff93dd49522c6a1fca7150c949541af0a2f2011abe21f6ef71f3",
+            "source_bytes": 1876,
+            "selected_ids": [
+              16,
+              19,
+              17,
+              13,
+              14,
+              12,
+              0,
+              7
+            ],
+            "all_mean_roundness": 0.62514,
+            "selected_mean_roundness": 0.73688,
+            "all_mean_alpha_mass": 12.15451,
+            "selected_mean_alpha_mass": 14.07843,
+            "all_mean_peak": 183.25,
+            "selected_mean_peak": 186.875,
+            "selected_roundness_range": [
+              0.656079,
+              0.903438
+            ],
+            "width": 40,
+            "height": 20,
+            "mode": "RGBA",
+            "cell_size": [
+              10,
+              10
+            ],
+            "source_rects": [
+              [
+                10,
+                30,
+                10,
+                10
+              ],
+              [
+                40,
+                30,
+                10,
+                10
+              ],
+              [
+                20,
+                30,
+                10,
+                10
+              ],
+              [
+                30,
+                20,
+                10,
+                10
+              ],
+              [
+                40,
+                20,
+                10,
+                10
+              ],
+              [
+                20,
+                20,
+                10,
+                10
+              ],
+              [
+                0,
+                0,
+                10,
+                10
+              ],
+              [
+                20,
+                10,
+                10,
+                10
+              ]
+            ],
+            "cells": 8,
+            "source_pixel_equality": true,
+            "deterministic_replay": true,
+            "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+            "remote_full_bytes_match": true,
+            "production_ready": false
+          },
+          "production_ready": false
+        }
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
@@ -13027,14 +13216,9 @@
         "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
       ],
       "queue_order": 42,
-      "attempts": 4,
+      "attempts": 5,
       "updated_at": "2026-11-25T14:00:14Z",
-      "lease": {
-        "run_id": "wallpapers-20261220T2100Z-far-particle-separation",
-        "started_at": "2026-12-20T21:00:34Z",
-        "heartbeat_at": "2026-12-20T21:00:34Z",
-        "expires_at": "2026-12-20T21:50:34Z"
-      },
+      "lease": null,
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -13057,21 +13241,30 @@
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
         "original_resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
-        "next_action": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE.",
+        "next_action": "Use selected distant source-identical subsets as optional diagnostic inputs. Do not repeat compactness selection on unchanged inputs. Obtain full 800x640 artistic atlases and an approved BASE+DEPTH; compare snowfall/hail at equal alpha mass and particle density, in actual day/night scene composites and motion, then optimize and audit final output. Existing canonical assets and prior failure conditions remain unchanged.",
         "source_candidates": [
           "assets/wallpapers/shared/hail_particles.png",
           "assets/wallpapers/shared/hail_particles.json"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "hail-far-selected-20261220",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "current_method": "Read native 50x40 distant art atlases in Python, measure alpha-shape contrast, select source sprites by compactness only if visibly improved; no source pixel edit."
+        "last_result": {
+          "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+          "quality_gate": "ACCEPT_FOR_REPAIR",
+          "before": "20 original distant tiles",
+          "after": "8 exact source tiles; pairwise ordering 299/400 to 64/64 across both effects",
+          "artifact": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
+          "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
+          "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+          "production_ready": false
+        }
       }
     },
     {
@@ -55978,5 +56171,27 @@
     "files_verified": 5,
     "decision": "RECOVERED_EXACT_ORIGINAL_AND_ALL_REGISTERED_V1_FILES",
     "new_done": 0
+  },
+  "last_far_particle_separation": {
+    "id": "wallpapers-20261220T2100Z-far-particle-separation",
+    "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+    "artifact_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+    "artifacts": [
+      {
+        "id": "snow-far-selected-20261220",
+        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
+        "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
+        "bytes": 839
+      },
+      {
+        "id": "hail-far-selected-20261220",
+        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
+        "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
+        "bytes": 894
+      }
+    ],
+    "new_done": 0,
+    "transfer_required": false,
+    "registry_entries_changed": 0
   }
 }
