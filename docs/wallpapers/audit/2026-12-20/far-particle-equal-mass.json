@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "id": "wallpapers-20261220T2158Z-equal-mass-contrast",
+  "date": "2026-12-20",
+  "source_head": "ca5fcfcd901e2b98f252c13512bcbd614b86697c",
+  "lease_commit": "03b62f4d332328f0839bbb9c5aefd35943c93329",
+  "artifact_commit": "53f732126cc5239827b034a7e90ee11a4c7aeab4",
+  "task_ids": [
+    "shared:SNOW_FALL",
+    "shared:HAIL"
+  ],
+  "decision": "MATCHED_ALPHA_MASS_DIAGNOSTIC_KEEP_PRIOR_BEST",
+  "scope": "technical diagnostic, not new art or production QA",
+  "sources": [
+    {
+      "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
+      "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
+      "bytes": 839
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
+      "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
+      "bytes": 894
+    }
+  ],
+  "method": "Both full 40x20 RGBA selected atlases retrieved at source revision, Python hashlib verified; 8 cells of 10x10 per atlas. All visible RGB white. Hail alpha scaled by integer numerator 17823/28720, floor each pixel then allocate remaining units in descending remainder order with stable raster tie-break. No RGB/support changes, no change to snow; repeat optimized Pillow PNG encoding identical, decoded pixels exact. For each of 3 scales (1, 0.75, 0.5) and 4 subpixel offsets (x,y in {0,0.5}), bicubic center-preserving inverse affine on padded 20x20 alpha, 8 snow and 8 hail; compare weighted covariance eigenvalue ratios in 64 pairs per offset. 256 comparisons per scale and hail variant. No nonzero outer border. Composite real sprite pixels onto controlled gray 25/128/220, not a scene render. Visible count on bg220 is rounded alpha*35/255 >=10 luminance steps, descriptive threshold not a perceptual standard.",
+  "alpha_sum_before": {
+    "snow": 17823,
+    "hail": 28720
+  },
+  "alpha_sum_after": {
+    "snow": 17823,
+    "hail_equal": 17823
+  },
+  "hail_opacity_scalar": 0.6205779944289693,
+  "rgb_changed_pixels": 0,
+  "introduced_support_pixels": 0,
+  "lost_support_pixels": 0,
+  "output": {
+    "id": "hail-far-equal-mass-20261220",
+    "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-equal-mass-20261220.png",
+    "sha256": "e990b602ba495da9b8bc0e4dc23ff6b81903637fcbcdf64bb998e3e667962fcd",
+    "bytes": 831,
+    "width": 40,
+    "height": 20,
+    "mode": "RGBA",
+    "git_blob_sha": "7ea7d49cdbd58b064eaa4a60dde006327ad971e8",
+    "full_readback_exact": true
+  },
+  "preview": {
+    "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/contrast-half-equal-mass-20261220.png",
+    "sha256": "5090513d1ced4a6ba24a925142a4f7014e634660499606cb5c59bcb0561a065b",
+    "bytes": 1504,
+    "width": 360,
+    "height": 60,
+    "mode": "L",
+    "git_blob_sha": "ecaa7842515c9e6e4498db62c358a0e29019930a",
+    "full_readback_exact": true,
+    "layout": "Columns snow original / hail original / hail matched alpha; rows background luminance 25 / 128 / 220; half scale, native pixel size, offset 0.5 px in both axes."
+  },
+  "local_full_sheet": {
+    "sha256": "28adca6fd128e1d2d5824a2d5758841f7f6672c261edb0803045bef0cfb98e95",
+    "bytes": 31496
+  },
+  "rows": [
+    {
+      "scale": 1,
+      "comparisons_per_hail_variant": 256,
+      "shape_order_raw": 1,
+      "shape_order_equal": 1,
+      "mean_alpha_mass": [
+        8.92917,
+        14.30944,
+        8.85429
+      ],
+      "mean_peak_alpha": [
+        176.719,
+        188.344,
+        116.562
+      ],
+      "mean_roundness": [
+        0.31118,
+        0.73688,
+        0.73778
+      ],
+      "mean_visible_pixels_bg220": [
+        13.969,
+        23.594,
+        17.062
+      ]
+    },
+    {
+      "scale": 0.75,
+      "comparisons_per_hail_variant": 256,
+      "shape_order_raw": 1,
+      "shape_order_equal": 1,
+      "mean_alpha_mass": [
+        5.03958,
+        8.07843,
+        4.99179
+      ],
+      "mean_peak_alpha": [
+        171.312,
+        184.531,
+        114.281
+      ],
+      "mean_roundness": [
+        0.30911,
+        0.73398,
+        0.73471
+      ],
+      "mean_visible_pixels_bg220": [
+        7.594,
+        13.281,
+        9.281
+      ]
+    },
+    {
+      "scale": 0.5,
+      "comparisons_per_hail_variant": 256,
+      "shape_order_raw": 1,
+      "shape_order_equal": 1,
+      "mean_alpha_mass": [
+        2.28493,
+        3.63958,
+        2.24841
+      ],
+      "mean_peak_alpha": [
+        162.094,
+        178.594,
+        110.531
+      ],
+      "mean_roundness": [
+        0.30839,
+        0.72531,
+        0.72496
+      ],
+      "mean_visible_pixels_bg220": [
+        3.469,
+        5.906,
+        4.281
+      ]
+    }
+  ],
+  "row_array_order": [
+    "snow",
+    "hail",
+    "hail_equal"
+  ],
+  "visual_review": "Full labeled 2x contrast sheet viewed. Hail remains rounder than elongated/irregular snow even at matched mass. At half scale and light background both very subtle; equal-mass hail visibly dimmer than source. Retain the previous selected source-identical atlases; control only, no artistic quality upgrade.",
+  "limitations": [
+    "No approved BASE+DEPTH; no real scene composition, motion or runtime validation; no full native 800x640 art bytes in current environment. DNS lookup failed for api.github.com, raw.githubusercontent.com and commons.wikimedia.org.",
+    "768/768 pairwise orders per hail variant is descriptive same-sample result, not recognition performance. Both artifacts are diagnostic only. PNG verified full local SHA-256, decode and exact remote bytes; production audit_assets.py/optimize_png_idat.py not executed for canonical output.",
+    "No new scenes, no new generations, no handoffs, no new DONE; no agent, workflow, runtime or canonical changes."
+  ],
+  "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0,
+  "production_ready": false
+}

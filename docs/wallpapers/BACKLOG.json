@@ -116,25 +116,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "run_id": "wallpapers-20261220T2158Z-equal-mass-contrast",
-    "started_at": "2026-12-20T21:58:47Z",
-    "heartbeat_at": "2026-12-20T21:58:47Z",
-    "expires_at": "2026-12-20T22:48:47Z",
-    "phase": "P0",
-    "task_ids": [
-      "shared:SNOW_FALL",
-      "shared:HAIL"
-    ],
-    "kind": "Actual distant atlas matched-alpha-mass and display contrast diagnostic; no production promotion"
-  },
+  "active_run": null,
   "updated_on": "2026-12-20",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 56,
+    "REWORK": 58,
     "TODO": 489,
     "REVIEW": 1,
-    "IN_PROGRESS": 2
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -12771,7 +12760,7 @@
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
@@ -12966,17 +12955,13 @@
         "2026-11-24T13:05:00Z: 928 connected alpha components, 18 touch edge, 8 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md",
         "2026-11-25T07:04:00Z: P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released. docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
         "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md",
-        "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
+        "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+        "2026-12-20: matched-alpha-mass control using 8+8 selected real sprites; equal 17823 alpha units at source; 768/768 descriptive shape pair order across three scales/four subpixel offsets. Lower visible hail peak at 0.5 scale; keep previous best, HOLD further small-atlas tests. 2/2 full diagnostic PNG readbacks exact. docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json"
       ],
       "queue_order": 41,
       "attempts": 5,
       "updated_at": "2026-11-25T14:00:14Z",
-      "lease": {
-        "run_id": "wallpapers-20261220T2158Z-equal-mass-contrast",
-        "started_at": "2026-12-20T21:58:47Z",
-        "heartbeat_at": "2026-12-20T21:58:47Z",
-        "expires_at": "2026-12-20T22:48:47Z"
-      },
+      "lease": null,
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -12999,12 +12984,12 @@
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "HOLD",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
         "original_resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
-        "next_action": "Use selected distant source-identical subsets as optional diagnostic inputs. Do not repeat compactness selection on unchanged inputs. Obtain full 800x640 artistic atlases and an approved BASE+DEPTH; compare snowfall/hail at equal alpha mass and particle density, in actual day/night scene composites and motion, then optimize and audit final output. Existing canonical assets and prior failure conditions remain unchanged.",
+        "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
         "source_candidates": [
           "assets/wallpapers/shared/snow_particles.png",
           "assets/wallpapers/shared/snow_particles.json"
@@ -13014,22 +12999,61 @@
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_result": {
-          "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+          "id": "wallpapers-20261220T2158Z-equal-mass-contrast",
+          "report": "docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
+          "artifact_commit": "53f732126cc5239827b034a7e90ee11a4c7aeab4",
+          "decision": "MATCHED_ALPHA_MASS_DIAGNOSTIC_KEEP_PRIOR_BEST",
+          "output": {
+            "id": "hail-far-equal-mass-20261220",
+            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-equal-mass-20261220.png",
+            "sha256": "e990b602ba495da9b8bc0e4dc23ff6b81903637fcbcdf64bb998e3e667962fcd",
+            "bytes": 831,
+            "width": 40,
+            "height": 20,
+            "mode": "RGBA",
+            "git_blob_sha": "7ea7d49cdbd58b064eaa4a60dde006327ad971e8",
+            "full_readback_exact": true
+          },
+          "preview": {
+            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/contrast-half-equal-mass-20261220.png",
+            "sha256": "5090513d1ced4a6ba24a925142a4f7014e634660499606cb5c59bcb0561a065b",
+            "bytes": 1504,
+            "width": 360,
+            "height": 60,
+            "mode": "L",
+            "git_blob_sha": "ecaa7842515c9e6e4498db62c358a0e29019930a",
+            "full_readback_exact": true,
+            "layout": "Columns snow original / hail original / hail matched alpha; rows background luminance 25 / 128 / 220; half scale, native pixel size, offset 0.5 px in both axes."
+          },
+          "shape_order_equal": "768/768",
+          "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
+          "production_ready": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 0,
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "before": "20 original distant tiles",
-          "after": "8 exact source tiles; pairwise ordering 299/400 to 64/64 across both effects",
-          "artifact": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
-          "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
-          "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
-          "production_ready": false
-        }
+          "best_version_retained": "snow-far-selected-20261220"
+        },
+        "result_history": [
+          {
+            "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+            "quality_gate": "ACCEPT_FOR_REPAIR",
+            "before": "20 original distant tiles",
+            "after": "8 exact source tiles; pairwise ordering 299/400 to 64/64 across both effects",
+            "artifact": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
+            "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
+            "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+            "production_ready": false
+          }
+        ]
       }
     },
     {
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
@@ -13229,17 +13253,13 @@
         "2026-11-24T13:05:00Z: 666 connected alpha components, 0 touch edge, 6 isolated components exported as 1:1 atlas fixture; original overlay retained. docs/wallpapers/audit/2026-11-24/p0-precipitation-atlas-extraction.md",
         "2026-11-25T07:04:00Z: P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released. docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
         "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md",
-        "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
+        "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+        "2026-12-20: matched-alpha-mass control using 8+8 selected real sprites; equal 17823 alpha units at source; 768/768 descriptive shape pair order across three scales/four subpixel offsets. Lower visible hail peak at 0.5 scale; keep previous best, HOLD further small-atlas tests. 2/2 full diagnostic PNG readbacks exact. docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json"
       ],
       "queue_order": 42,
       "attempts": 5,
       "updated_at": "2026-11-25T14:00:14Z",
-      "lease": {
-        "run_id": "wallpapers-20261220T2158Z-equal-mass-contrast",
-        "started_at": "2026-12-20T21:58:47Z",
-        "heartbeat_at": "2026-12-20T21:58:47Z",
-        "expires_at": "2026-12-20T22:48:47Z"
-      },
+      "lease": null,
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -13262,12 +13282,12 @@
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "HOLD",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
         "original_resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
-        "next_action": "Use selected distant source-identical subsets as optional diagnostic inputs. Do not repeat compactness selection on unchanged inputs. Obtain full 800x640 artistic atlases and an approved BASE+DEPTH; compare snowfall/hail at equal alpha mass and particle density, in actual day/night scene composites and motion, then optimize and audit final output. Existing canonical assets and prior failure conditions remain unchanged.",
+        "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
         "source_candidates": [
           "assets/wallpapers/shared/hail_particles.png",
           "assets/wallpapers/shared/hail_particles.json"
@@ -13277,15 +13297,54 @@
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_result": {
-          "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+          "id": "wallpapers-20261220T2158Z-equal-mass-contrast",
+          "report": "docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
+          "artifact_commit": "53f732126cc5239827b034a7e90ee11a4c7aeab4",
+          "decision": "MATCHED_ALPHA_MASS_DIAGNOSTIC_KEEP_PRIOR_BEST",
+          "output": {
+            "id": "hail-far-equal-mass-20261220",
+            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-equal-mass-20261220.png",
+            "sha256": "e990b602ba495da9b8bc0e4dc23ff6b81903637fcbcdf64bb998e3e667962fcd",
+            "bytes": 831,
+            "width": 40,
+            "height": 20,
+            "mode": "RGBA",
+            "git_blob_sha": "7ea7d49cdbd58b064eaa4a60dde006327ad971e8",
+            "full_readback_exact": true
+          },
+          "preview": {
+            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/contrast-half-equal-mass-20261220.png",
+            "sha256": "5090513d1ced4a6ba24a925142a4f7014e634660499606cb5c59bcb0561a065b",
+            "bytes": 1504,
+            "width": 360,
+            "height": 60,
+            "mode": "L",
+            "git_blob_sha": "ecaa7842515c9e6e4498db62c358a0e29019930a",
+            "full_readback_exact": true,
+            "layout": "Columns snow original / hail original / hail matched alpha; rows background luminance 25 / 128 / 220; half scale, native pixel size, offset 0.5 px in both axes."
+          },
+          "shape_order_equal": "768/768",
+          "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
+          "production_ready": false,
+          "new_done": 0,
+          "new_generations": 0,
+          "new_handoffs": 0,
+          "active_handoffs": 0,
           "quality_gate": "ACCEPT_FOR_REPAIR",
-          "before": "20 original distant tiles",
-          "after": "8 exact source tiles; pairwise ordering 299/400 to 64/64 across both effects",
-          "artifact": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
-          "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
-          "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
-          "production_ready": false
-        }
+          "best_version_retained": "hail-far-selected-20261220"
+        },
+        "result_history": [
+          {
+            "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+            "quality_gate": "ACCEPT_FOR_REPAIR",
+            "before": "20 original distant tiles",
+            "after": "8 exact source tiles; pairwise ordering 299/400 to 64/64 across both effects",
+            "artifact": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
+            "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
+            "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+            "production_ready": false
+          }
+        ]
       }
     },
     {
@@ -56214,5 +56273,40 @@
     "new_done": 0,
     "transfer_required": false,
     "registry_entries_changed": 0
+  },
+  "last_far_particle_equal_mass": {
+    "id": "wallpapers-20261220T2158Z-equal-mass-contrast",
+    "report": "docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
+    "artifact_commit": "53f732126cc5239827b034a7e90ee11a4c7aeab4",
+    "decision": "MATCHED_ALPHA_MASS_DIAGNOSTIC_KEEP_PRIOR_BEST",
+    "output": {
+      "id": "hail-far-equal-mass-20261220",
+      "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-equal-mass-20261220.png",
+      "sha256": "e990b602ba495da9b8bc0e4dc23ff6b81903637fcbcdf64bb998e3e667962fcd",
+      "bytes": 831,
+      "width": 40,
+      "height": 20,
+      "mode": "RGBA",
+      "git_blob_sha": "7ea7d49cdbd58b064eaa4a60dde006327ad971e8",
+      "full_readback_exact": true
+    },
+    "preview": {
+      "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/contrast-half-equal-mass-20261220.png",
+      "sha256": "5090513d1ced4a6ba24a925142a4f7014e634660499606cb5c59bcb0561a065b",
+      "bytes": 1504,
+      "width": 360,
+      "height": 60,
+      "mode": "L",
+      "git_blob_sha": "ecaa7842515c9e6e4498db62c358a0e29019930a",
+      "full_readback_exact": true,
+      "layout": "Columns snow original / hail original / hail matched alpha; rows background luminance 25 / 128 / 220; half scale, native pixel size, offset 0.5 px in both axes."
+    },
+    "shape_order_equal": "768/768",
+    "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0
   }
 }

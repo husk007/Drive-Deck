@@ -1,4 +1,8 @@
 
+## 2026-12-20 — Śnieg i grad: kontrola jednakowej masy alfa
+
+Na 8+8 istniejących sprite'ach wyrównano masę alfa do 17 823 jednostek (grad ×0,620578, bez zmiany RGB i zasięgu maski). 768/768 uporządkowanych par według kształtu dla każdego wariantu gradu (3 skale × 4 przesunięcia subpikselowe); wynik opisowy, nie skuteczność rozpoznawania. Przy skali 0,5 średni szczyt alfa gradu spadł z 178,594 do 110,531, na jasnym tle różnica jest subtelna. Zachować poprzednie atlasy jako najlepsze, nowy wariant wyłącznie jako kontrolę; HOLD powtórzeń aż do dostępności pełnych atlasów i zaakceptowanej BASE+DEPTH z rzeczywistym kompozytem/ruchem. 2/2 pełne readbacki PNG zgodne z lokalnym SHA-256. Bez zmian kanonu, runtime, generacji, handoffów i DONE; 62/610 DONE, BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json).
+
 ## 2026-12-20 — Śnieg i grad: selekcja dalekich cząstek
 
 Dwa podzbiory 8/20 istniejących artystycznych sprite’ów, 40×20 RGBA, bez zmiany pikseli źródłowych. Rozdzielenie według ilorazu wartości własnych kowariancji alfa: 299/400 par (74,75%) przed selekcją, 64/64 (100%) po selekcji; wynik opisowy na tych samych danych, nie skuteczność rozpoznawania. Obejrzano próbki przed/po na jasnym i ciemnym tle; przy skali natywnej efekt subtelny, grad ma większą masę alfa. 2/2 pełne readbacki zgodne z lokalnym SHA-256. ACCEPT_FOR_REPAIR / REWORK / QUEUED; następnie rzeczywisty kompozyt BASE+DEPTH, wyrównanie masy alfa/gęstości i test ruchu po odzyskaniu pełnych atlasów. Bez zmian kanonu, runtime, generacji, handoffów i DONE; 62/610, BASE 0/49, QA 0/49. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-20/far-particle-separation.json).

@@ -22245,6 +22245,53 @@
         "new_done": 0
       },
       "lease_released_on_final_publication": true
+    },
+    {
+      "schema_version": 1,
+      "id": "wallpapers-20261220T2158Z-equal-mass-contrast",
+      "run_id": "wallpapers-20261220T2158Z-equal-mass-contrast",
+      "task_ids": [
+        "shared:SNOW_FALL",
+        "shared:HAIL"
+      ],
+      "report": "docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
+      "status": "REWORK",
+      "iteration_state": "HOLD",
+      "decision": "MATCHED_ALPHA_MASS_DIAGNOSTIC_KEEP_PRIOR_BEST",
+      "source_commit": "ca5fcfcd901e2b98f252c13512bcbd614b86697c",
+      "lease_commit": "03b62f4d332328f0839bbb9c5aefd35943c93329",
+      "artifact_commit": "53f732126cc5239827b034a7e90ee11a4c7aeab4",
+      "candidate_only": true,
+      "production_ready": false,
+      "output": {
+        "id": "hail-far-equal-mass-20261220",
+        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-equal-mass-20261220.png",
+        "sha256": "e990b602ba495da9b8bc0e4dc23ff6b81903637fcbcdf64bb998e3e667962fcd",
+        "bytes": 831,
+        "width": 40,
+        "height": 20,
+        "mode": "RGBA",
+        "git_blob_sha": "7ea7d49cdbd58b064eaa4a60dde006327ad971e8",
+        "full_readback_exact": true
+      },
+      "preview": {
+        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/contrast-half-equal-mass-20261220.png",
+        "sha256": "5090513d1ced4a6ba24a925142a4f7014e634660499606cb5c59bcb0561a065b",
+        "bytes": 1504,
+        "width": 360,
+        "height": 60,
+        "mode": "L",
+        "git_blob_sha": "ecaa7842515c9e6e4498db62c358a0e29019930a",
+        "full_readback_exact": true,
+        "layout": "Columns snow original / hail original / hail matched alpha; rows background luminance 25 / 128 / 220; half scale, native pixel size, offset 0.5 px in both axes."
+      },
+      "metrics": {
+        "alpha_sum": 17823,
+        "shape_order_per_variant": "768/768",
+        "half_scale_mean_peak_equal": 110.531,
+        "half_scale_mean_peak_raw": 178.594
+      },
+      "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion."
     }
   ],
   "last_regional_disposition_reconciliation": {
@@ -35680,5 +35727,40 @@
     "new_done": 0,
     "transfer_required": false,
     "registry_entries_changed": 0
+  },
+  "last_far_particle_equal_mass": {
+    "id": "wallpapers-20261220T2158Z-equal-mass-contrast",
+    "report": "docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
+    "artifact_commit": "53f732126cc5239827b034a7e90ee11a4c7aeab4",
+    "decision": "MATCHED_ALPHA_MASS_DIAGNOSTIC_KEEP_PRIOR_BEST",
+    "output": {
+      "id": "hail-far-equal-mass-20261220",
+      "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-equal-mass-20261220.png",
+      "sha256": "e990b602ba495da9b8bc0e4dc23ff6b81903637fcbcdf64bb998e3e667962fcd",
+      "bytes": 831,
+      "width": 40,
+      "height": 20,
+      "mode": "RGBA",
+      "git_blob_sha": "7ea7d49cdbd58b064eaa4a60dde006327ad971e8",
+      "full_readback_exact": true
+    },
+    "preview": {
+      "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/contrast-half-equal-mass-20261220.png",
+      "sha256": "5090513d1ced4a6ba24a925142a4f7014e634660499606cb5c59bcb0561a065b",
+      "bytes": 1504,
+      "width": 360,
+      "height": 60,
+      "mode": "L",
+      "git_blob_sha": "ecaa7842515c9e6e4498db62c358a0e29019930a",
+      "full_readback_exact": true,
+      "layout": "Columns snow original / hail original / hail matched alpha; rows background luminance 25 / 128 / 220; half scale, native pixel size, offset 0.5 px in both axes."
+    },
+    "shape_order_equal": "768/768",
+    "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0
   }
 }
