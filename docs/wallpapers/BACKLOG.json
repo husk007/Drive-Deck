@@ -116,24 +116,14 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": {
-    "id": "wallpapers-20261220T0902Z-szczecin-composite",
-    "run_id": "wallpapers-20261220T0902Z-szczecin-composite",
-    "task_ids": [
-      "szczecin-waly-chrobrego:BASE"
-    ],
-    "started_at": "2026-12-20T09:02:16Z",
-    "expires_at": "2026-12-20T09:42:16Z",
-    "heartbeat_at": "2026-12-20T09:02:16Z",
-    "source_commit": "3e7aefe5a266f05e6eaa6174ef582f8c108be36a"
-  },
-  "updated_on": "2026-12-18",
+  "active_run": null,
+  "updated_on": "2026-12-20",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 57,
+    "REWORK": 58,
     "TODO": 489,
     "REVIEW": 1,
-    "IN_PROGRESS": 1
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18589,7 +18579,7 @@
       "id": "szczecin-waly-chrobrego:BASE",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [
         "szczecin-waly-chrobrego:REF"
       ],
@@ -18702,27 +18692,17 @@
       ],
       "queue_order": 144,
       "updated_at": "2026-12-20T09:02:16Z",
-      "lease": {
-        "id": "wallpapers-20261220T0902Z-szczecin-composite",
-        "run_id": "wallpapers-20261220T0902Z-szczecin-composite",
-        "task_ids": [
-          "szczecin-waly-chrobrego:BASE"
-        ],
-        "started_at": "2026-12-20T09:02:16Z",
-        "expires_at": "2026-12-20T09:42:16Z",
-        "heartbeat_at": "2026-12-20T09:02:16Z",
-        "source_commit": "3e7aefe5a266f05e6eaa6174ef582f8c108be36a"
-      },
+      "lease": null,
       "failure_key": "SZCZECIN_RIVER_VIEW_AND_WATER_MISSING",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "SZCZECIN_RIVER_VIEW_AND_WATER_MISSING",
         "original_resume_condition": "Grafika z poziomu placu u podnoza schodow zamiast szerokiego widoku znad Odry. Brakuje rzeki; fasada i tarasy maja inne proporcje. Wymagana korekta kadru wraz z oddzielna powierzchnia wody, bez statku jako stalego elementu.",
-        "next_action": "Retain existing best full architecture and apply this reversible delta only to its exact source. Do not repeat chroma-only passes. Next distinct work: registered art/geometry correction of actual fountain niche, figures, basin and foreground columns; verify built backing versus genuine open spans against coherent reference; full compositing, audit, optimized PNG and full readback before BASE DONE.",
+        "next_action": "Preserve the exact best full master and reversible aperture delta. Full native daylight diagnostic confirms patch integration; do not repeat chroma-only passes or this same composite on unchanged inputs. Next use a genuine registered local artistic donor/edit for the real empty arched niche, two side figures, cartouche, separate projecting basin and foreground lighthouse columns. Municipal aerial views confirm the upper terrace and sculpture relationship; avoid merging viewpoints or copying photo pixels. Re-register corrected geometry, resolve residual aperture backing and water, validate day/night and production layers. No camera freeze or BASE DONE.",
         "source_candidates": [
           "assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego/terrain_near.png",
           "assets/wallpapers/candidates/field-batch-v1/szczecin-waly-chrobrego/base_manifest.json",
@@ -18736,23 +18716,36 @@
         "progress_evidence_required": true,
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json",
-          "candidate_id": "szczecin-20261203T1100Z-field-v1-apertures",
-          "changed_pixels": 733,
-          "strong_chroma_before": 310,
-          "strong_chroma_after": 0,
-          "alpha_changes": 0,
-          "source_sha256": "f75f98aeee73ea019b7da105c4667cd3fbaecc229ca8191a1604735314a7a6f0",
-          "output_sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8"
-        },
-        "active_method": {
+          "id": "szczecin-shared-day-composite-20261220",
           "run_id": "wallpapers-20261220T0902Z-szczecin-composite",
-          "method": "Distinct completion of previously RPC-blocked full-scene diagnostic: sequential commit-pinned base64 reads, decode exact existing architecture + registered far/near terrain + actual shared daylight sky, validate reversible 14-pixel patch and native composite before/after. No new art or geometry modification, no production approval.",
-          "previous_status": "REWORK",
-          "source": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/architecture.png",
-          "source_sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8",
-          "planned_at": "2026-12-20T09:02:16Z"
+          "task_id": "szczecin-waly-chrobrego:BASE",
+          "report": "docs/wallpapers/audit/2026-12-20/szczecin-shared-day-composite.json",
+          "decision": "ACCEPT_FOR_REPAIR",
+          "status": "REWORK",
+          "iteration_state": "QUEUED",
+          "best_version": "szczecin-20261203T1100Z-field-v1-apertures",
+          "candidate_only": true,
+          "production_ready": false,
+          "preview": {
+            "path": "assets/wallpapers/fixtures/szczecin-shared-day-composite-20261220/preview-day.png",
+            "bytes": 1179383,
+            "sha256": "b1684fa6495b88753ebfa81d5049db8f61a068a7faab11bad02c4dbd0940d0fc",
+            "git_blob_sha": "fa33534f3578fd945e2a58c8cc19c7c159bc86d2",
+            "width": 836,
+            "height": 470,
+            "mode": "RGB"
+          },
+          "metrics": {
+            "native_width": 1672,
+            "native_height": 941,
+            "native_changed_pixels": 14,
+            "max_channel_delta": 37,
+            "outside_patch_changed": 0,
+            "patch_alpha_changed": 0
+          },
+          "next_action": "Preserve the exact best full master and reversible aperture delta. Full native daylight diagnostic confirms patch integration; do not repeat chroma-only passes or this same composite on unchanged inputs. Next use a genuine registered local artistic donor/edit for the real empty arched niche, two side figures, cartouche, separate projecting basin and foreground lighthouse columns. Municipal aerial views confirm the upper terrace and sculpture relationship; avoid merging viewpoints or copying photo pixels. Re-register corrected geometry, resolve residual aperture backing and water, validate day/night and production layers. No camera freeze or BASE DONE."
         },
+        "active_method": null,
         "latest_aperture_edge_delta": {
           "run_id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
           "task_id": "szczecin-waly-chrobrego:BASE",
@@ -18781,6 +18774,36 @@
           "patch_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/patch.json",
           "review_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/aperture-edge-review.png",
           "next_action": "Retain existing best full architecture and apply this reversible delta only to its exact source. Do not repeat chroma-only passes. Next distinct work: registered art/geometry correction of actual fountain niche, figures, basin and foreground columns; verify built backing versus genuine open spans against coherent reference; full compositing, audit, optimized PNG and full readback before BASE DONE."
+        },
+        "latest_shared_day_composite": {
+          "id": "szczecin-shared-day-composite-20261220",
+          "run_id": "wallpapers-20261220T0902Z-szczecin-composite",
+          "task_id": "szczecin-waly-chrobrego:BASE",
+          "report": "docs/wallpapers/audit/2026-12-20/szczecin-shared-day-composite.json",
+          "decision": "ACCEPT_FOR_REPAIR",
+          "status": "REWORK",
+          "iteration_state": "QUEUED",
+          "best_version": "szczecin-20261203T1100Z-field-v1-apertures",
+          "candidate_only": true,
+          "production_ready": false,
+          "preview": {
+            "path": "assets/wallpapers/fixtures/szczecin-shared-day-composite-20261220/preview-day.png",
+            "bytes": 1179383,
+            "sha256": "b1684fa6495b88753ebfa81d5049db8f61a068a7faab11bad02c4dbd0940d0fc",
+            "git_blob_sha": "fa33534f3578fd945e2a58c8cc19c7c159bc86d2",
+            "width": 836,
+            "height": 470,
+            "mode": "RGB"
+          },
+          "metrics": {
+            "native_width": 1672,
+            "native_height": 941,
+            "native_changed_pixels": 14,
+            "max_channel_delta": 37,
+            "outside_patch_changed": 0,
+            "patch_alpha_changed": 0
+          },
+          "next_action": "Preserve the exact best full master and reversible aperture delta. Full native daylight diagnostic confirms patch integration; do not repeat chroma-only passes or this same composite on unchanged inputs. Next use a genuine registered local artistic donor/edit for the real empty arched niche, two side figures, cartouche, separate projecting basin and foreground lighthouse columns. Municipal aerial views confirm the upper terrace and sculpture relationship; avoid merging viewpoints or copying photo pixels. Re-register corrected geometry, resolve residual aperture backing and water, validate day/night and production layers. No camera freeze or BASE DONE."
         }
       }
     },
@@ -55750,5 +55773,35 @@
     "patch_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/patch.json",
     "review_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/aperture-edge-review.png",
     "next_action": "Retain existing best full architecture and apply this reversible delta only to its exact source. Do not repeat chroma-only passes. Next distinct work: registered art/geometry correction of actual fountain niche, figures, basin and foreground columns; verify built backing versus genuine open spans against coherent reference; full compositing, audit, optimized PNG and full readback before BASE DONE."
+  },
+  "last_szczecin_shared_day_composite": {
+    "id": "szczecin-shared-day-composite-20261220",
+    "run_id": "wallpapers-20261220T0902Z-szczecin-composite",
+    "task_id": "szczecin-waly-chrobrego:BASE",
+    "report": "docs/wallpapers/audit/2026-12-20/szczecin-shared-day-composite.json",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "iteration_state": "QUEUED",
+    "best_version": "szczecin-20261203T1100Z-field-v1-apertures",
+    "candidate_only": true,
+    "production_ready": false,
+    "preview": {
+      "path": "assets/wallpapers/fixtures/szczecin-shared-day-composite-20261220/preview-day.png",
+      "bytes": 1179383,
+      "sha256": "b1684fa6495b88753ebfa81d5049db8f61a068a7faab11bad02c4dbd0940d0fc",
+      "git_blob_sha": "fa33534f3578fd945e2a58c8cc19c7c159bc86d2",
+      "width": 836,
+      "height": 470,
+      "mode": "RGB"
+    },
+    "metrics": {
+      "native_width": 1672,
+      "native_height": 941,
+      "native_changed_pixels": 14,
+      "max_channel_delta": 37,
+      "outside_patch_changed": 0,
+      "patch_alpha_changed": 0
+    },
+    "next_action": "Preserve the exact best full master and reversible aperture delta. Full native daylight diagnostic confirms patch integration; do not repeat chroma-only passes or this same composite on unchanged inputs. Next use a genuine registered local artistic donor/edit for the real empty arched niche, two side figures, cartouche, separate projecting basin and foreground lighthouse columns. Municipal aerial views confirm the upper terrace and sculpture relationship; avoid merging viewpoints or copying photo pixels. Re-register corrected geometry, resolve residual aperture backing and water, validate day/night and production layers. No camera freeze or BASE DONE."
   }
 }
