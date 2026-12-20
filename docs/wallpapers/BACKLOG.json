@@ -116,13 +116,24 @@
     "final_report": null
   },
   "overall_status": "IN_PROGRESS",
-  "active_run": null,
+  "active_run": {
+    "id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
+    "run_id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
+    "task_ids": [
+      "szczecin-waly-chrobrego:BASE"
+    ],
+    "started_at": "2026-12-20T05:04:46Z",
+    "expires_at": "2026-12-20T05:44:46Z",
+    "heartbeat_at": "2026-12-20T05:04:46Z",
+    "source_commit": "5499d35a9e6241f0c101cd1b789dc5e351054d00"
+  },
   "updated_on": "2026-12-18",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 57,
     "TODO": 489,
-    "REVIEW": 1
+    "REVIEW": 1,
+    "IN_PROGRESS": 1
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18578,7 +18589,7 @@
       "id": "szczecin-waly-chrobrego:BASE",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "szczecin-waly-chrobrego:REF"
       ],
@@ -18689,13 +18700,23 @@
         "2026-12-03: source-registered pavilion RGB matte pilot reduced strong magenta pixels 310 -> 0 in two bounded domains, 733 changed RGB pixels, no alpha or outside-domain changes. New candidate and reversible patch; day/night aperture crops reviewed. Remaining cyan and geometry/water defects; ACCEPT_FOR_REPAIR, no BASE DONE. docs/wallpapers/audit/2026-12-03/szczecin-aperture-matte-pilot.json"
       ],
       "queue_order": 144,
-      "updated_at": "2026-12-03T11:04:00Z",
-      "lease": null,
+      "updated_at": "2026-12-20T05:04:46Z",
+      "lease": {
+        "id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
+        "run_id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
+        "task_ids": [
+          "szczecin-waly-chrobrego:BASE"
+        ],
+        "started_at": "2026-12-20T05:04:46Z",
+        "expires_at": "2026-12-20T05:44:46Z",
+        "heartbeat_at": "2026-12-20T05:04:46Z",
+        "source_commit": "5499d35a9e6241f0c101cd1b789dc5e351054d00"
+      },
       "failure_key": "SZCZECIN_RIVER_VIEW_AND_WATER_MISSING",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "SZCZECIN_RIVER_VIEW_AND_WATER_MISSING",
@@ -18722,6 +18743,14 @@
           "alpha_changes": 0,
           "source_sha256": "f75f98aeee73ea019b7da105c4667cd3fbaecc229ca8191a1604735314a7a6f0",
           "output_sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8"
+        },
+        "active_method": {
+          "run_id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
+          "method": "Source-specific aperture-edge RGB reconstruction only on existing mixed-alpha cyan edge pixels adjacent to transparent aperture, no opacity or geometry change; explicitly preserve opaque ambiguous backing material. Verify before/after on dark/day and exact reversible delta.",
+          "previous_status": "REWORK",
+          "source": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/architecture.png",
+          "source_sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8",
+          "planned_at": "2026-12-20T05:04:46Z"
         }
       }
     },
