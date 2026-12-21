@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "extends": "assets-v1",
   "created_on": "2026-11-30",
-  "updated_on": "2026-12-20",
+  "updated_on": "2026-12-22",
   "description": "Kolejka rozszerzenia zatwierdzona przez właściciela 2026-11-30: cztery lokalne miasta przy Żyrardowie (Wiskitki, Mszczonów, Grodzisk Mazowiecki, Skierniewice). Ten sam schemat zadań, etapy i kontrakty wyjść co BACKLOG.json; ujemne queue_order = przed całą kolejką assets-v1. BACKLOG.json zostaje bez zmian (limit 1 MiB konektora), select_work.py dołącza ten plik.",
   "owner_decision": {
     "date": "2026-11-30",
@@ -28,12 +28,12 @@
     "scenes": 4,
     "scene_tasks": 48,
     "tasks": 48,
-    "DONE": 4,
-    "TODO": 44
+    "DONE": 5,
+    "TODO": 43
   },
   "status_counts": {
-    "DONE": 4,
-    "IN_PROGRESS": 2,
+    "DONE": 5,
+    "IN_PROGRESS": 1,
     "REWORK": 2,
     "TODO": 40
   },
@@ -307,13 +307,15 @@
         },
         {
           "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/camera.json",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/skierniewice-palac-prymasowski/camera.json",
-          "bytes": 3006,
-          "sha256": "be27a33433a7c50b10a922ddf0c3527de85e9424950736d0f8c3fbc47a794e28",
-          "git_blob_sha": "9f3cc0fe52113b1ec357bc7159d14f125e4abe95",
-          "media_type": "application/json",
-          "verified_at": "2026-11-30T20:00:00Z",
-          "candidate": false
+          "bytes": 3680,
+          "sha256": "a4d049d067eaa188c585e84fbc61f3b193c258b7fe44be87e6676e7e0ff8ce95",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3bb586db8aac582724c7c55b088ca385042cff38/assets/wallpapers/scenes/skierniewice-palac-prymasowski/camera.json",
+          "git_blob_sha": "124d68037a26f234162bc3d38ff28e31304adb39",
+          "verified_at": "2026-12-21T23:19:51Z",
+          "verified_commit": "3bb586db8aac582724c7c55b088ca385042cff38",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
         }
       ],
       "qa": {
@@ -339,13 +341,14 @@
           }
         ],
         "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
-        "base_geometry_frozen": false,
-        "base_geometry_approved": false
+        "base_geometry_frozen": true,
+        "base_geometry_approved": true
       },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
-        "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
+        "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen.",
+        "2026-12-22: camera.json zamrożona na natywnym kadrze BASE V5 1672x941; hash zaktualizowany."
       ],
       "queue_order": -997,
       "attempts": 1,
@@ -3760,7 +3763,7 @@
       "id": "skierniewice-palac-prymasowski:BASE",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "skierniewice-palac-prymasowski:REF"
       ],
@@ -3770,20 +3773,151 @@
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/architecture.png",
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/base_manifest.json"
       ],
-      "artifacts": [],
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/terrain_far.png",
+          "bytes": 12928,
+          "sha256": "ac3fd1325f4bb3afdb53746f1d47f0034325cab267ded301811f95992569a9d4",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1570713,
+          "partial_alpha_pixels": 320,
+          "opaque_pixels": 2319,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3bb586db8aac582724c7c55b088ca385042cff38/assets/wallpapers/scenes/skierniewice-palac-prymasowski/terrain_far.png",
+          "git_blob_sha": "1d3140b3f8a4d758ea9e4acd1a70883742d36fc4",
+          "verified_at": "2026-12-21T23:19:51Z",
+          "verified_commit": "3bb586db8aac582724c7c55b088ca385042cff38",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/terrain_near.png",
+          "bytes": 838089,
+          "sha256": "66e76ef96929ea1fc03de95fa569cf48f497dca951035e3187e8d2fb5f443d40",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1200749,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 372603,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3bb586db8aac582724c7c55b088ca385042cff38/assets/wallpapers/scenes/skierniewice-palac-prymasowski/terrain_near.png",
+          "git_blob_sha": "872456bf3d2404fad39630a60d20811f5afd076e",
+          "verified_at": "2026-12-21T23:19:51Z",
+          "verified_commit": "3bb586db8aac582724c7c55b088ca385042cff38",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/architecture.png",
+          "bytes": 1209056,
+          "sha256": "7911ad50b03581d46518f4e4307b08ebe43d8fd9d38a984d7c60eaef798b14f3",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 977530,
+          "partial_alpha_pixels": 5884,
+          "opaque_pixels": 589938,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3bb586db8aac582724c7c55b088ca385042cff38/assets/wallpapers/scenes/skierniewice-palac-prymasowski/architecture.png",
+          "git_blob_sha": "988b412b33c45f67094ccf2d8fbecad7b4765e30",
+          "verified_at": "2026-12-21T23:19:51Z",
+          "verified_commit": "3bb586db8aac582724c7c55b088ca385042cff38",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/base_manifest.json",
+          "bytes": 5696,
+          "sha256": "5cb84158a349e3f4df4f9c8ecfc688e56c0c2feb6f0d9867482ecb8e1b8b1aa4",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3bb586db8aac582724c7c55b088ca385042cff38/assets/wallpapers/scenes/skierniewice-palac-prymasowski/base_manifest.json",
+          "git_blob_sha": "ced05b327948e4cc61f3ba2e1bcf16feecee3501",
+          "verified_at": "2026-12-21T23:19:51Z",
+          "verified_commit": "3bb586db8aac582724c7c55b088ca385042cff38",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/base_reference.png",
+          "bytes": 2037756,
+          "sha256": "4fec7423709392b430da8997d9e06dc494f65ec11242e4fbe5d945625779d484",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 606988,
+          "partial_alpha_pixels": 6197,
+          "opaque_pixels": 960167,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3bb586db8aac582724c7c55b088ca385042cff38/assets/wallpapers/scenes/skierniewice-palac-prymasowski/base_reference.png",
+          "git_blob_sha": "61904bef0f0cb9172bc5cef115523861da309af2",
+          "verified_at": "2026-12-21T23:19:51Z",
+          "verified_commit": "3bb586db8aac582724c7c55b088ca385042cff38",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "role": "supporting"
+        }
+      ],
       "qa": {
-        "status": "REWORK",
-        "production_approved": false,
+        "status": "PASS",
+        "production_approved": true,
         "quality_gate": "ACCEPT_FOR_REPAIR",
-        "report_path": "docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json",
-        "reviewed_at": "2026-12-05",
+        "report_path": "docs/wallpapers/audit/2026-12-22/skierniewice-base-v5.json",
+        "reviewed_at": "2026-12-21T23:19:51Z",
         "findings": [
+          "Attyka zamiast błędnego szczytu, dach ciągły w układzie felców, dodana oś okienna z każdej strony okna środkowego. Tożsamość pałacu czytelna, brak wad krytycznych."
+        ],
+        "camera_frozen": true,
+        "findings_previous": [
           "Actual primary Commons photo and independent oblique photographs inspected in this run. Recognizable two-storey ochre palace, white quoins, rusticated lower storey, tall arched central window, balcony over arched entrance, weathered green roof, right corner pavilion and cobbled drive/lawn. No fatal identity flaw. Main building too close to lateral edges, left side exposed rather than the primary reference right-side view; camera remains unfrozen. Right connecting wing simplified and recessed relative to real polygonal projection; cupola too large, balcony rail heavier, window spacing/detail differs; bare shrubs baked along facade. Ground continuous, no water/people/vehicles/active lights/weather. RGB magenta sky is valid for candidate only.",
           "Actual rendered RGB inspected against observed alternate reference photographs of the palace facade and courtyard. Recognizable low ochre two-storey palace, rusticated lower storey, white quoins and trim, central round-arched upper window, black iron balcony, central arched entry, shallow patinated green roof, right polygonal projecting wing and distinct higher square pavilion. Roofline and planting beds, iron balcony and unlit lamps are usable; continuous cobbles and grass, no baked shrubs or foreground trees, no visible water/people/cars/precipitation or active lights. New master, not the exact old lost original. Left-oblique rather than preferred right-oblique camera; reference shows projecting wing two-storey while candidate projects a single-storey section with recessed wing, tower and main facade window proportions differ. Far too little horizontal clearance (approx. 8 px left and 4 px right in upper 73% mask); generous top clearance (226 px first nonkey row). No fatal loss of place identity. Treat as material for local correction, not geometry freeze or production BASE.",
           "Observed actual generated RGB and alternate real palace photographs. Recognizable yellow two-storey main block, white quoins and rustication, central arch and iron balcony, green roofs, projecting two-storey polygonal wing and taller right pavilion, continuous cobbles and grass, bare planting sites and unlit lamps. No baked seasonal shrubs, water or active lighting. Nonfatal discrepancies: added central triangular roof pediment, simplified window/pilaster rhythm and overly wide iron balcony; pavilion and roof proportions differ, lateral clearance still narrow. Independent replacement, not identical to either lost original. Camera not frozen; no production alpha, layers or composite.",
           "Correct identity: pale ochre two-storey palace, weathered green roof, central round-arched upper window, balcony, entrance and continuous cobbled drive/lawn; right polygonal connector and pavilion recognizable. Compared full 1672x941 RGB with primary Commons photo and alternate oblique/entrance images. Added triangular central gable absent in references; balcony too wide, real pilaster/pediment rhythm simplified, entrance arch too round, right wing lacks actual intermediate small windows and tall pavilion attic proportions. Unlit wall lamps supported by entrance photograph; margins narrow but complete silhouette. Bare beds allow future plant placement; no baked water, weather or lights. Color and minor window differences tolerable. No fatal identity flaw. Chroma sky valid as repair input, not final alpha."
         ],
-        "camera_frozen": false
+        "checks": [
+          {
+            "name": "Porównanie z obejrzaną fotografią tego samego ujęcia",
+            "result": "PASS"
+          },
+          {
+            "name": "Prawdziwa alfa i despill, przegląd krawędzi na jasnym i ciemnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Złożenie warstw równe base_reference.png co do piksela",
+            "result": "PASS"
+          },
+          {
+            "name": "Kompozyty z sky_day oraz sky_night i stars",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z rewizji 3bb586db8aac582724c7c55b088ca385042cff38",
+            "result": "PASS"
+          }
+        ],
+        "tolerated_differences": [
+          "Ryzalit ma trzy osie na piętrze zamiast pięciu i nie ma pilastrów z kapitelami.",
+          "Balkon jest szerszy niż w rzeczywistości.",
+          "Parter ryzalitu ma latarnie zamiast bocznych okien.",
+          "Sygnaturka stoi bliżej środka dachu.",
+          "Pawilon jest niższy niż na fotografii."
+        ],
+        "output_waivers": []
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
@@ -3795,63 +3929,31 @@
         "2026-12-05: PR #23 exact original received, full byte SHA-256 and receipt verified; ACCEPT_FOR_REPAIR; REWORK unchanged. docs/wallpapers/audit/2026-12-05/skierniewice-replacement-intake-pr23.json",
         "2026-12-11: exact replacement RGB V3 matte and sparse RGB delta verified using actual day/night shared skies. Preliminary repair only; see docs/wallpapers/audit/2026-12-11/skierniewice-replacement-matte-v3.json",
         "2026-12-15: bounded enclosed cupola RGBA repair; 69 selected pixels, selected excess >25 reduced 69 to 0; two full readbacks. Original RGB and V3 retained. docs/wallpapers/audit/2026-12-15/skierniewice-cupola-aperture.json",
-        "2026-12-16: full registered replay and actual shared day/night comparison verified, 69 patch pixels only; full candidate PNG upload failed, retained reproducible recipe. docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json"
+        "2026-12-16: full registered replay and actual shared day/night comparison verified, 69 patch pixels only; full candidate PNG upload failed, retained reproducible recipe. docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json",
+        "2026-12-22: BASE V5 DONE, docs/wallpapers/audit/2026-12-22/skierniewice-base-v5.json"
       ],
       "queue_order": -993,
-      "lease": {
-        "run_id": "wallpapers-20261221T2315Z-skierniewice-base-layers",
-        "started_at": "2026-12-21T23:15:00Z",
-        "heartbeat_at": "2026-12-21T23:15:00Z",
-        "expires_at": "2026-12-22T01:15:00Z"
-      },
-      "updated_at": "2026-12-16",
-      "attempts": 6,
+      "lease": null,
+      "updated_at": "2026-12-21T23:19:51Z",
+      "attempts": 7,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "HOLD this same-source roof/cornice warp method. Retain the exact RGB replacement plus previous V3 matte/delta and cupola patch recipe. Resume only on a new registered artistic donor or a bounded art edit establishing the real continuous roof/cornice and raised horizontal parapet across the central window axes; preserve chimneys and balcony and assess pilaster/window rhythm. Do not retry the same triangular clone, or prior chroma/replay. Continue another independent scene. No camera freeze or BASE DONE.",
+        "next_action": "BASE zamknięte. Następny etap: skierniewice-palac-prymasowski:DEPTH na zamrożonym kadrze.",
         "source_candidates": [
           "skierniewice-palac-prymasowski-20261201T0702Z-master-v1",
           "skierniewice-palac-prymasowski-20261201T2205Z-redelivery-v1",
           "skierniewice-palac-prymasowski-20261204T2101Z-replacement-v1"
         ],
-        "best_version": "skierniewice-palac-prymasowski-20261204T2101Z-replacement-v1",
+        "best_version": "skierniewice-parapet-v5-20261222",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-12-16/skierniewice-cupola-fullframe-v4.json",
-          "decision": "PASS_REGISTERED_REPLAY_AND_ACTUAL_SHARED_SKY_DIAGNOSTIC_ONLY",
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "fixture_id": "skierniewice-cupola-fullframe-v4-20261216",
-          "source_commit": "cff551e44e5536b8c3685615349fba0f18f7ebc3",
-          "staged_commit": "17e530576cb97383f634e329dc332b2e1f71269b",
-          "changed_pixels": 69,
-          "after_rgba_sha256": "ff8f19fbb052d0ef04df9b3078415f79d1870b0ed846a60fbb32b6182572808e",
-          "full_png_persisted": false,
-          "files": [
-            {
-              "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-full-before-after.png",
-              "blob": "0673f5477d794bec27c92fbb2165f6e714cd76bd",
-              "sha256": "90de712084b55ef963137df69b0904aa2317c6881034458f2534cf9f984601e5",
-              "bytes": 754003,
-              "width": 668,
-              "height": 376,
-              "staged_full_readback": true
-            },
-            {
-              "path": "assets/wallpapers/fixtures/skierniewice-cupola-full-v4-20261216/day-night-cupola-before-after.png",
-              "blob": "8265b7e03cb730ae200d80798ccef115a539fc8e",
-              "sha256": "97b7f2a733b0e50613259719c8a78653569f58f0caf2c2b10776684b0b7abbd8",
-              "bytes": 469727,
-              "width": 416,
-              "height": 376,
-              "staged_full_readback": true
-            }
-          ],
-          "production_ready": false,
-          "next_action": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE."
+          "report": "docs/wallpapers/audit/2026-12-22/skierniewice-base-v5.json",
+          "decision": "PASS_BASE_DONE",
+          "date": "2026-12-22"
         },
         "active_method": null,
         "latest_technical_fixture": {
@@ -3939,18 +4041,24 @@
             "historical_visual_decision_preserved": true
           }
         ],
-        "best_master_path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
+        "best_master_path": "assets/wallpapers/candidates/skierniewice-parapet-v5-20261222/master.png",
         "active_source": {
-          "candidate_id": "skierniewice-palac-prymasowski-20261204T2101Z-replacement-v1",
-          "path": "assets/wallpapers/candidates/skierniewice-palac-prymasowski-local-intake-dbe0e05e33b77a33/master.png",
-          "sha256": "dbe0e05e33b77a33f680df7d6e700b0d73d1437f3b660a68605dccbc17845bfd",
-          "bytes": 2444747,
+          "path": "assets/wallpapers/candidates/skierniewice-parapet-v5-20261222/master.png",
+          "bytes": 2139140,
+          "sha256": "534002ab8575adfdb48d2bcac0eb6b87fe864f9a641cb8086cacc86bfffa8054",
+          "media_type": "image/png",
           "width": 1672,
           "height": 941,
-          "ref": "1687ac64aa93b2c3b68270590f1d8c2efd1551f2",
-          "availability": "Exact original received in candidate-only intake; independently verified PR bytes"
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/3bb586db8aac582724c7c55b088ca385042cff38/assets/wallpapers/candidates/skierniewice-parapet-v5-20261222/master.png",
+          "git_blob_sha": "9cc3b5e4c7c854e4b47fef5cc964d803650ed4b9",
+          "verified_at": "2026-12-21T23:19:51Z",
+          "verified_commit": "3bb586db8aac582724c7c55b088ca385042cff38",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "ref": "3bb586db8aac582724c7c55b088ca385042cff38"
         },
-        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "quality_gate": "PASS",
         "last_transfer_recovery": {
           "run_id": "wallpapers-20261202T0656Z-native-candidate-readback",
           "report": "docs/wallpapers/audit/2026-12-02/native-candidate-readback.json",
@@ -4278,8 +4386,16 @@
         "production_ready": false,
         "local_cleanup_confirmed": false
       },
-      "resume_condition": "Keep the exact original RGB plus V3 matte/delta and registered cupola patch as the best reproducible recipe. Actual shared day/night full-frame and enlarged aperture diagnostic reviewed; do not repeat this replay or chroma pass. Full PNG upload failed at 4,025,579 bytes (h2 protocol error); do not retry unchanged large transfer. Resume durable native export with an authorized working binary route, or advance independent source-pinned local architectural correction for the false central pediment, actual pilaster/window rhythm, balcony, right-wing small windows and pavilion. Reassess cupola placement and planting, re-register alpha after geometry changes; final native audit, optimize, layer separation and compositing are still required. No freeze or BASE DONE.",
-      "failure_key": "SKIERNIEWICE_ART_GEOMETRY_AND_NATIVE_EXPORT_PENDING"
+      "lease_history": [
+        {
+          "run_id": "wallpapers-20261221T2315Z-skierniewice-base-layers",
+          "started_at": "2026-12-21T23:15:00Z",
+          "heartbeat_at": "2026-12-21T23:15:00Z",
+          "expires_at": "2026-12-22T01:15:00Z",
+          "released_at": "2026-12-21T23:19:51Z",
+          "result": "DONE"
+        }
+      ]
     },
     {
       "id": "wiskitki-kosciol:DEPTH",
@@ -8145,5 +8261,15 @@
       "wiskitki-kosciol:BASE"
     ],
     "kind": "Native cloud matte, registered BASE layers and DEPTH; Claude scheduled run"
+  },
+  "last_skierniewice_base_v5": {
+    "run_id": "wallpapers-20261221T2315Z-skierniewice-base-layers",
+    "task_id": "skierniewice-palac-prymasowski:BASE",
+    "report": "docs/wallpapers/audit/2026-12-22/skierniewice-base-v5.json",
+    "decision": "PASS_BASE_DONE",
+    "source_commit": "3bb586db8aac582724c7c55b088ca385042cff38",
+    "new_done": 1,
+    "new_generations": 0,
+    "lease_released": true
   }
 }
