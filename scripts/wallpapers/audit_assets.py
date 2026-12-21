@@ -110,6 +110,13 @@ def audit(root: Path, task_ids: list[str] | None = None) -> dict:
     backlog_raw = backlog_path.read_bytes()
     backlog = json.loads(backlog_raw)
     tasks = {task["id"]: task for task in backlog["tasks"]}
+    # Owner-approved extension queue (local scenes); same record schema, IDs may not collide.
+    local_path = root / "docs/wallpapers/BACKLOG-LOCAL.json"
+    if local_path.is_file():
+        for task in json.loads(local_path.read_bytes())["tasks"]:
+            if task["id"] in tasks:
+                raise ValueError("Extension task ID collides with BACKLOG.json: " + task["id"])
+            tasks[task["id"]] = task
     selected = list(dict.fromkeys(task_ids)) if task_ids else [t["id"] for t in tasks.values() if t["status"] == "DONE"]
     report = {"schema_version": 1, "generated_at": datetime.now(timezone.utc).isoformat(),
         "root": str(root), "backlog_sha256": hashlib.sha256(backlog_raw).hexdigest(),
