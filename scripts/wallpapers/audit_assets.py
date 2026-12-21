@@ -87,6 +87,9 @@ def check_file(root: Path, relative: str, record: dict | None,
                     "partial_alpha_pixels": sum(histogram[1:255])})
             opaque_allowed = (relative.startswith("assets/wallpapers/shared/sky_")
                               or "/previews/" in relative)
+            # An invisible PNG is not a layer; document absent roles as waivers.
+            if observed["alpha_max"] == 0:
+                errors.append(issue("EMPTY_VISIBLE_PNG"))
             if not opaque_allowed and not has_alpha:
                 errors.append(issue("MISSING_REAL_ALPHA"))
             if record is not None:
