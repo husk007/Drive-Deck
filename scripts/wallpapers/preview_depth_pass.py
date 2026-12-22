@@ -12,14 +12,15 @@ from PIL import Image
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--scene', type=Path, required=True); ap.add_argument('--shared', type=Path, required=True); ap.add_argument('--out', type=Path, required=True)
-    a = ap.parse_args(); base = np.array(Image.open(a.scene / 'base_reference.png')); H, W = base.shape[:2]
+    ap.add_argument('--fog-rows', type=int, nargs=2, default=(480, 900), help='vertical extent of the test fog bank')
+    a = ap.parse_args(); y0, y1 = a.fog_rows; base = np.array(Image.open(a.scene / 'base_reference.png')); H, W = base.shape[:2]
     def plane(n, f=1.):
         p = base.astype(float); p[..., :3] *= f; p[..., 3] = np.array(Image.open(a.scene / f'occlusion_{n}.png'))[..., 3]; return Image.fromarray(p.round().astype(np.uint8))
     sh = lambda n: Image.open(a.shared / f'{n}.png').convert('RGBA')
     fog = sh('fog_far').resize((W, W * sh('fog_far').height // sh('fog_far').width), 3); f = np.zeros((H, W, 4), np.uint8)
     # fog bank stands on the ground line; strong alpha makes the ordering readable
-    al = np.array(fog)[..., 3].astype(float); al = np.array(Image.fromarray(al.astype(np.uint8)).resize((W, 420), 3)).astype(float)
-    f[480:900, :, :3] = (222, 228, 233); f[480:900, :, 3] = (al / max(al.max(), 1) * 235).astype(np.uint8); fog = Image.fromarray(f)
+    al = np.array(fog)[..., 3].astype(float); al = np.array(Image.fromarray(al.astype(np.uint8)).resize((W, y1 - y0), 3)).astype(float)
+    f[y0:y1, :, :3] = (222, 228, 233); f[y0:y1, :, 3] = (al / max(al.max(), 1) * 235).astype(np.uint8); fog = Image.fromarray(f)
     rng = np.random.default_rng(3); snow = np.zeros((H, W))
     yy, xx = np.mgrid[-6:7, -6:7]
     for x, y, r in zip(rng.integers(8, W - 8, 900), rng.integers(8, H - 8, 900), rng.uniform(1.6, 3.6, 900)):
