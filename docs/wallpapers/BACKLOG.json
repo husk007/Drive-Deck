@@ -66,12 +66,12 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "REVIEW": 0,
+    "IN_PROGRESS": 3,
     "DONE": 68,
-    "REWORK": 52,
+    "REWORK": 51,
     "BLOCKED": 0,
-    "TODO": 489,
+    "TODO": 488,
     "N_A": 0
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-22",
   "status_counts": {
     "DONE": 68,
-    "REWORK": 52,
-    "TODO": 489,
-    "REVIEW": 1,
-    "IN_PROGRESS": 0
+    "REWORK": 51,
+    "TODO": 488,
+    "REVIEW": 0,
+    "IN_PROGRESS": 3
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -13797,7 +13797,7 @@
       "id": "shared:LEAF_PARTICLES",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/leaf_particles.png",
@@ -14008,9 +14008,15 @@
         "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
       ],
       "queue_order": 44,
-      "updated_at": "2026-12-22T15:42:51Z",
-      "attempts": 4,
-      "lease": null,
+      "updated_at": "2026-12-22T16:36:59Z",
+      "attempts": 5,
+      "lease": {
+        "run_id": "wallpapers-20261222T1637Z-shared-close",
+        "started_at": "2026-12-22T16:36:59Z",
+        "heartbeat_at": "2026-12-22T16:36:59Z",
+        "expires_at": "2026-12-22T18:36:59Z",
+        "previous_status": "REWORK"
+      },
       "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
@@ -14040,7 +14046,7 @@
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -14693,12 +14699,18 @@
         "2026-11-27T06:12:23Z: P0 fractional cumulus filtering: 7/7 actual archived source SHA-256 matches; 8 cases across two rejected native BASE fixtures, 20 new local full native composites (4 baselines + 16 variants), 29 local audit core checks PASS. Weighted source-over oracle max 1; naive straight-RGB filtering differs by >=3 in 474 pixel occurrences (>=8: 64, max 12/255), 487,298 opaque support occurrences, zero leaks. Contact sheet and enlarged actual edge reviewed; differences small, no approval. One full native two-color indexed diagnostic mask (79 pixels, 485 B) published and full remote bytes verified in Python hashlib; replay script published. Full color composites retained locally, not runtime. No new art, full audit, APK/animation or DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, full scene QA 0/49, shared 13/22 DONE. Preserve prior failure keys; no repeat without changed inputs. docs/wallpapers/audit/2026-11-27/p0-cumulus-fractional-sampling.json"
       ],
       "queue_order": 45,
-      "attempts": 15,
-      "updated_at": "2026-12-22T15:42:51Z",
+      "attempts": 16,
+      "updated_at": "2026-12-22T16:36:59Z",
       "failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T06:09:00Z",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261222T1637Z-shared-close",
+        "started_at": "2026-12-22T16:36:59Z",
+        "heartbeat_at": "2026-12-22T16:36:59Z",
+        "expires_at": "2026-12-22T18:36:59Z",
+        "previous_status": "REVIEW"
+      },
       "latest_export_preflight": "docs/wallpapers/audit/2026-11-25/p0-runtime-eligibility.json",
       "latest_native_handoff": {
         "run_id": "wallpapers-20261127T0205Z-native-termux-handoff",
@@ -14753,7 +14765,7 @@
       "id": "shared:QA",
       "scene_id": null,
       "stage": "QA",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "shared:PREVIEW"
       ],
@@ -14768,7 +14780,15 @@
         "2026-11-24T20:17:12Z: no QA promotion; PREVIEW and seven shared material repairs outstanding. docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md"
       ],
       "queue_order": 46,
-      "updated_at": "2026-11-24T20:17:12Z"
+      "updated_at": "2026-12-22T16:36:59Z",
+      "lease": {
+        "run_id": "wallpapers-20261222T1637Z-shared-close",
+        "started_at": "2026-12-22T16:36:59Z",
+        "heartbeat_at": "2026-12-22T16:36:59Z",
+        "expires_at": "2026-12-22T18:36:59Z",
+        "previous_status": "TODO"
+      },
+      "attempts": 1
     },
     {
       "id": "warszawa-pkin:REF",
