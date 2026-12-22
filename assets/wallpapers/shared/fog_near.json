@@ -1,36 +1,76 @@
 {
+  "schema_version": 2,
   "id": "shared:FOG_NEAR",
   "asset_version": "assets-v1",
+  "version": "v3",
+  "run_id": "wallpapers-20261222T1537Z-shared-weather",
   "path": "assets/wallpapers/shared/fog_near.png",
-  "width": 1280,
-  "height": 720,
-  "png": {
-    "color_type": "indexed8+tRNS",
-    "alpha": "real 8-bit transparency via indexed tRNS",
-    "alpha_min": 0,
-    "alpha_max": 37,
-    "nontransparent_pixels": 316292,
-    "border_nonzero_pixels": 0,
-    "bytes": 923506,
-    "sha256": "45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98"
+  "width": 1672,
+  "height": 941,
+  "bytes": 257281,
+  "sha256": "4a639fad1bf1c61ccab9d9644707fdd0adda3dd82f460694ca613267f466d319",
+  "mode": "RGBA",
+  "alpha": {
+    "mode": "straight",
+    "min": 0,
+    "max": 204
   },
-  "art": {
-    "method": "deterministic procedural master based on separate real image_gen fog concept; committed pixels are NOT image_gen pixels",
-    "kind": "four non-repeating semi-transparent horizontal mist wisps",
-    "purpose": "foreground fog overlay, separate from background fog and precipitation",
-    "transparent_background": true,
-    "contains_no_sky_or_buildings": true
-  },
-  "qa": {
-    "status": "PASS",
-    "visual_inspection": "native decoded PNG composited on dark navy and viewed; separated low-opacity bands without clipped edges",
-    "technical_inspection": "Pillow PNG 1280x720 RGBA after palette expansion; min/max alpha 0/37; no nontransparent edge; CRC/Adler valid",
-    "source_sha256": "45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98",
-    "checked_at": "2026-11-22T07:10:45.457Z"
-  },
+  "description": "Bliska mgła: drobne smugi z postrzępioną górą.",
   "compositing": {
-    "weather_and_wetness_independent": true,
-    "tileable": false,
-    "animation_implemented": false
+    "tileable": true,
+    "axis": "x",
+    "note": "Powtarzalna tylko w poziomie; góra i dół mają zerową alfę.",
+    "animation_implemented": false,
+    "night": "renderer mnoży kolor przez (0.50, 0.56, 0.70); alfa bez zmian"
+  },
+  "use": {
+    "plane": "między occlusion_main i occlusion_front oraz przed całością",
+    "anchor": "dolna krawędź pasma (93% wysokości) około 60 px poniżej styku muru z gruntem",
+    "suggested_scale": 0.95,
+    "suggested_opacity": 0.55
+  },
+  "sources": [
+    {
+      "path": "assets/wallpapers/candidates/recovered-qa-2026-11-27/fog/master.png",
+      "bytes": 942402,
+      "sha256": "7a6d8b6daf07613e7c6c500e7daa5de4f093e24418932ca3a027cb7aa6b9d8cb",
+      "origin": "odzyskany master ImageGen projektu",
+      "license": "własny materiał projektu"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_shared_weather.py",
+      "bytes": 10179,
+      "sha256": "a8f67a2ad7b6cf21cc68233211696df893a51597b9e1184ad3f2f39b3d867919"
+    },
+    {
+      "path": "scripts/wallpapers/preview_shared_weather.py",
+      "bytes": 5842,
+      "sha256": "47d261800630e711f978415e2fee71a769651b0ca1fbb2b16cd1eb9cd9c0ceac"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-fog-day.png",
+      "bytes": 1794501,
+      "sha256": "d9e698e47a07e8a16f1a712abbc3cc0211842781fd7eb2f980f69dd17720f656"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-fog-night.png",
+      "bytes": 1441781,
+      "sha256": "7648dbabf895509fd03531b9ea6b51b1d5c99883099ddb2d8334394e3360b779"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/mszczonow-fog-day.png",
+      "bytes": 1553830,
+      "sha256": "fbd78937b58279d8e7760bc788b83012d8f7da90b289c3f0f8e7ca70d9cf8503"
+    }
+  ],
+  "canvas_note": "Płótno równe masterowi 1672x941; bez sztucznego powiększania do 2048x1152.",
+  "supersedes": {
+    "version": "v1",
+    "source_commit": "0ce19ed89456098251913ab0ff0a9759288696fb",
+    "path": "assets/wallpapers/shared/fog_near.png"
   }
 }

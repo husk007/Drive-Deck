@@ -1,52 +1,75 @@
 {
+  "schema_version": 2,
   "id": "shared:RAIN_FINE",
-  "path": "assets/wallpapers/shared/rain_fine.png",
   "asset_version": "assets-v1",
-  "width": 1280,
-  "height": 720,
-  "png": {
-    "bit_depth": 8,
-    "color_type": "indexed8",
-    "palette_rgb": [
-      207,
-      221,
-      234
-    ],
-    "alpha": "tRNS straight",
-    "alpha_min": 0,
-    "alpha_max": 86,
-    "nontransparent_pixels": 57439,
-    "bytes": 923506,
-    "sha256": "613161339e2507705adce90c73d9c59dac478ce4ed8f15ec4c9c95cb647b5bde"
+  "version": "v3",
+  "run_id": "wallpapers-20261222T1537Z-shared-weather",
+  "path": "assets/wallpapers/shared/rain_fine.png",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 102414,
+  "sha256": "fd53b89a0368bca69b4fac41023bb0c80e500b9ed0f86e9823b17777eb994614",
+  "mode": "RGBA",
+  "alpha": {
+    "mode": "straight",
+    "min": 0,
+    "max": 144
   },
-  "art": {
-    "style": "delicate long motion-blurred streaks at different lengths and angles",
-    "sources": "image_gen reference tests + custom deterministic production procedural redraw; PNG is NOT a pixel-copy of image_gen",
-    "seed": 90471,
-    "particle_count": 750,
-    "streak_length_pixels": [
-      8,
-      46
-    ],
-    "opacity": "0..86 of 255",
-    "background": "fully transparent"
-  },
+  "description": "Drobny deszcz: krótkie, delikatne smugi.",
   "compositing": {
-    "independent_from_wet_surfaces": true,
-    "independent_from_snow": true,
-    "animated": false,
-    "repeatable": false,
-    "brightness_should_be_low": true
+    "tileable": true,
+    "axis": "xy",
+    "animation_implemented": false,
+    "night": "renderer mnoży kolor przez (0.50, 0.56, 0.70); alfa bez zmian"
   },
-  "qa": {
-    "status": "PASS",
-    "verified_at": "2026-11-22T05:05:48.474Z",
-    "checks": [
-      "Reconstructed exact PNG bytes with independent Python implementation; SHA-256 matches Git binary upload",
-      "Decoded locally with Pillow; PNG indexed+tRNS yields actual transparent pixels",
-      "Visual 1280x720 preview composited onto dark navy background; individual rain streaks distinguishable without large dark rectangles",
-      "Native 1280x720 canvas; no synthetic upscaling or baked sky",
-      "Top/bottom and side wrap in source-generation formula, not declared as seamless texture"
+  "use": {
+    "plane": "daleki przebieg przed occlusion_main, bliski przed całością",
+    "suggested_scale": [
+      0.7,
+      1.0
+    ],
+    "suggested_opacity": [
+      0.7,
+      1.0
     ]
+  },
+  "sources": [
+    {
+      "path": "assets/wallpapers/candidates/recovered-qa-2026-11-27/rain/master.png",
+      "bytes": 503758,
+      "sha256": "19e0988f9bc2dade8f415789b72e7228c95b0f615b88ecfcc0ac8647d4493c9c",
+      "origin": "odzyskany master ImageGen projektu",
+      "license": "własny materiał projektu"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_shared_weather.py",
+      "bytes": 10179,
+      "sha256": "a8f67a2ad7b6cf21cc68233211696df893a51597b9e1184ad3f2f39b3d867919"
+    },
+    {
+      "path": "scripts/wallpapers/preview_shared_weather.py",
+      "bytes": 5842,
+      "sha256": "47d261800630e711f978415e2fee71a769651b0ca1fbb2b16cd1eb9cd9c0ceac"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-rain-fine-day.png",
+      "bytes": 1927376,
+      "sha256": "1570ca91b8e6ebbd15865a555ec07f6245dc20e34ae882a8db412cdf5989a0ef"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-rain-fine-night.png",
+      "bytes": 1533259,
+      "sha256": "110c708981687d889e06a9cf8b2f8330b1e749d30af0ec14be5c25f625890f48"
+    }
+  ],
+  "canvas_note": "Płótno 1024x1024 zgodne z kontraktem.",
+  "supersedes": {
+    "version": "v1",
+    "source_commit": "0ce19ed89456098251913ab0ff0a9759288696fb",
+    "path": "assets/wallpapers/shared/rain_fine.png"
   }
 }

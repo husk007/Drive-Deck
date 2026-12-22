@@ -1,44 +1,76 @@
 {
+  "schema_version": 2,
   "id": "shared:FOG_FAR",
   "asset_version": "assets-v1",
+  "version": "v3",
+  "run_id": "wallpapers-20261222T1537Z-shared-weather",
   "path": "assets/wallpapers/shared/fog_far.png",
-  "width": 1280,
-  "height": 720,
-  "png": {
-    "color_type": "indexed8",
-    "bit_depth": 8,
-    "alpha": "8-bit tRNS, indexed opacity, actual transparency",
-    "alpha_min": 0,
-    "alpha_max": 39,
-    "nontransparent_pixels": 221131,
-    "border_nonzero_pixels": 0,
-    "bytes": 923506,
-    "sha256": "c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030"
+  "width": 1672,
+  "height": 941,
+  "bytes": 102013,
+  "sha256": "3078a8d4903fda99b4750ea8ea6c277e88c8b173bde1a257aa7e8e3f5b187fd9",
+  "mode": "RGBA",
+  "alpha": {
+    "mode": "straight",
+    "min": 0,
+    "max": 189
   },
-  "art": {
-    "method": "deterministic procedural illustration rendered into PNG pixels",
-    "source_concepts": "image_gen trials produced conceptual images; the committed bytes are independent procedural redraws, not pixel-for-pixel imagegen files",
-    "style": "translucent distant mist, three loose uneven horizontal bands; no wetness or rain",
-    "purpose": "three separate low-lying distant bands behind architecture",
-    "transparent_background": true,
-    "contains_no_buildings_or_sky": true
-  },
+  "description": "Daleka mgła: szerokie, miękkie pasmo.",
   "compositing": {
-    "no_animation_yet": true,
-    "weather_and_wetness_independent": true,
-    "tileable": false
+    "tileable": true,
+    "axis": "x",
+    "note": "Powtarzalna tylko w poziomie; góra i dół mają zerową alfę.",
+    "animation_implemented": false,
+    "night": "renderer mnoży kolor przez (0.50, 0.56, 0.70); alfa bez zmian"
   },
-  "qa": {
-    "status": "PASS",
-    "tested_on": "2026-11-22",
-    "checks": [
-      "Procedural master PNG created byte-for-byte in memory with PNG IHDR/PLTE/tRNS/IDAT/IEND, CRC-32 and zlib Adler-32",
-      "1280x720, indexed8+tRNS, actual alpha 0..39, nonzero 221131, exposed border 0 pixels",
-      "Visual composite of equivalent raster algorithm on dark navy background inspected locally; no scene or fixed weather background",
-      "GitHub tree verified PNG blob SHA 23fe276e6033cf12e747e685390ed4741954328e and size 923506 bytes",
-      "Correct scope: no animation, meteorology, building or wetness baked into source"
-    ],
-    "notes": "Not an astronomical/weather observation; graphic asset only.",
-    "verified_at": "2026-11-22T06:01:59.374Z"
+  "use": {
+    "plane": "między occlusion_back i occlusion_main",
+    "anchor": "dolna krawędź pasma (93% wysokości) około 40 px nad stykiem muru z gruntem",
+    "suggested_scale": 1.25,
+    "suggested_opacity": 1.0
+  },
+  "sources": [
+    {
+      "path": "assets/wallpapers/candidates/recovered-qa-2026-11-27/fog/master.png",
+      "bytes": 942402,
+      "sha256": "7a6d8b6daf07613e7c6c500e7daa5de4f093e24418932ca3a027cb7aa6b9d8cb",
+      "origin": "odzyskany master ImageGen projektu",
+      "license": "własny materiał projektu"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_shared_weather.py",
+      "bytes": 10179,
+      "sha256": "a8f67a2ad7b6cf21cc68233211696df893a51597b9e1184ad3f2f39b3d867919"
+    },
+    {
+      "path": "scripts/wallpapers/preview_shared_weather.py",
+      "bytes": 5842,
+      "sha256": "47d261800630e711f978415e2fee71a769651b0ca1fbb2b16cd1eb9cd9c0ceac"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-fog-day.png",
+      "bytes": 1794501,
+      "sha256": "d9e698e47a07e8a16f1a712abbc3cc0211842781fd7eb2f980f69dd17720f656"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-fog-night.png",
+      "bytes": 1441781,
+      "sha256": "7648dbabf895509fd03531b9ea6b51b1d5c99883099ddb2d8334394e3360b779"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/mszczonow-fog-day.png",
+      "bytes": 1553830,
+      "sha256": "fbd78937b58279d8e7760bc788b83012d8f7da90b289c3f0f8e7ca70d9cf8503"
+    }
+  ],
+  "canvas_note": "Płótno równe masterowi 1672x941; bez sztucznego powiększania do 2048x1152.",
+  "supersedes": {
+    "version": "v1",
+    "source_commit": "0ce19ed89456098251913ab0ff0a9759288696fb",
+    "path": "assets/wallpapers/shared/fog_far.png"
   }
 }
