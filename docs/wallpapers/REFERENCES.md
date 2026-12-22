@@ -157,3 +157,7 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 ### Wiskitki — materiał drzew (2026-12-22)
 
 - [Jesion wyniosły w Bobrownikach Śląskich.jpg](https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg), PanRedaktor, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): piksele użyte po przeróbce w `wiskitki-kosciol/trunks_front.png`. `trunks_back.png` używa lipy Horsta Bechtela opisanej przy Mszczonowie. Obie warstwy pozostają na CC BY-SA 4.0; aplikacja musi podać autorów, licencję i fakt zmian. [Raport](audit/2026-12-22/wiskitki-trunks-v1.json).
+
+### Grodzisk Mazowiecki i Skierniewice — materiał drzew (2026-12-22)
+
+- Lipa Horsta Bechtela i jesion użytkownika PanRedaktor, opisane wyżej przy Mszczonowie i Wiskitkach, oba [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): piksele użyte po przeróbce w `grodzisk-mazowiecki-kosciol/trunks_back.png` (tylko lipa), `grodzisk-mazowiecki-kosciol/trunks_front.png` i `skierniewice-palac-prymasowski/trunks_back.png`. Warstwy pozostają na CC BY-SA 4.0; aplikacja musi podać autorów, licencję i fakt zmian. [Raport](audit/2026-12-22/grodzisk-skierniewice-trunks-v1.json).
