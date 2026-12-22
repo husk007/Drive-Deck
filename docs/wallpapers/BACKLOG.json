@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 78,
     "REWORK": 48,
     "BLOCKED": 0,
-    "TODO": 484,
+    "TODO": 482,
     "N_A": 0
   },
   "format": {
@@ -132,9 +132,9 @@
   "status_counts": {
     "DONE": 78,
     "REWORK": 48,
-    "TODO": 484,
+    "TODO": 482,
     "REVIEW": 0,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -10436,7 +10436,7 @@
       "id": "zyrardow-hiellego:LIGHT",
       "scene_id": "zyrardow-hiellego",
       "stage": "LIGHT",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:BASE",
         "zyrardow-hiellego:DEPTH"
@@ -10454,13 +10454,22 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 9
+      "queue_order": 9,
+      "lease": {
+        "run_id": "wallpapers-20261222T2035Z-hiellego-light-surface",
+        "started_at": "2026-12-22T20:36:23Z",
+        "heartbeat_at": "2026-12-22T20:36:23Z",
+        "expires_at": "2026-12-22T22:36:23Z",
+        "previous_status": "TODO"
+      },
+      "attempts": 1,
+      "updated_at": "2026-12-22T20:36:23Z"
     },
     {
       "id": "zyrardow-hiellego:SURFACE",
       "scene_id": "zyrardow-hiellego",
       "stage": "SURFACE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:BASE",
         "zyrardow-hiellego:DEPTH",
@@ -10483,7 +10492,16 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 10
+      "queue_order": 10,
+      "lease": {
+        "run_id": "wallpapers-20261222T2035Z-hiellego-light-surface",
+        "started_at": "2026-12-22T20:36:23Z",
+        "heartbeat_at": "2026-12-22T20:36:23Z",
+        "expires_at": "2026-12-22T22:36:23Z",
+        "previous_status": "TODO"
+      },
+      "attempts": 1,
+      "updated_at": "2026-12-22T20:36:23Z"
     },
     {
       "id": "zyrardow-hiellego:PREVIEW",
