@@ -149,3 +149,7 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 ### Wiskitki — supplementary planting reference (2026-12-20)
 
 - [Frontal aerial, 17.08.2022](https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_i_Plac_Wiskitki.jpg) and [side/rear aerial, same date](https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_w_Wiskitkach.jpg), SylwiaP84, CC BY-SA 4.0: visually inspected, group-level constraints only. No photograph pixels copied. Keep pinned camera and REF status unchanged; [report](audit/2026-12-20/wiskitki-aerial-planting-reference-gate.json).
+
+### Mszczonów — materiał drzew (2026-12-22)
+
+- [2021 Elv.,neue Kaiserlinde am 28.01.21-3.jpg](https://commons.wikimedia.org/wiki/File:2021_Elv.,neue_Kaiserlinde_am_28.01.21-3.jpg), Horst Bechtel, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): piksele użyte po przeróbce w `mszczonow-kosciol/trunks_back.png`. Warstwa i jej przeróbki pozostają na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. [Raport](audit/2026-12-22/mszczonow-light-v1-trunks-v1.json).
