@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 82,
-    "REWORK": 48,
+    "REWORK": 47,
     "BLOCKED": 0,
-    "TODO": 480,
+    "TODO": 479,
     "N_A": 0
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-22",
   "status_counts": {
     "DONE": 82,
-    "REWORK": 48,
-    "TODO": 480,
+    "REWORK": 47,
+    "TODO": 479,
     "REVIEW": 0,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -11052,7 +11052,7 @@
       "id": "zyrardow-kosciol:BASE",
       "scene_id": "zyrardow-kosciol",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:REF"
       ],
@@ -11259,11 +11259,17 @@
         "2026-12-02 mixed fringe gate: only 5 partial pixels corrected, no material visual improvement; retain source; no new BASE. docs/wallpapers/audit/2026-12-02/church-v1-mixed-edge-gate.json"
       ],
       "queue_order": 14,
-      "updated_at": "2026-12-02T19:00:00Z",
+      "updated_at": "2026-12-22T21:37:18Z",
       "failure_key": "KOSCIOL_FACADE_PROPORTIONS_AND_FORECOURT",
       "resume_condition": "HOLD for the exhausted mixed red fringe method: keep existing v1 as ACCEPT_FOR_REPAIR, no more opacity/chroma passes without new evidence of visible defect. Resume on a bounded registered extension of finials and camera margin, or independently documented alternate camera retaining the full silhouette and continuous ground; compare asymmetric side frontage, actual planting and fountain with the 2024 reference. Advance independent eligible BASE work meanwhile; 4/4 handoffs pending.",
-      "lease": null,
-      "attempts": 6,
+      "lease": {
+        "run_id": "wallpapers-20261222T2137Z-kosciol-base-depth",
+        "started_at": "2026-12-22T21:37:18Z",
+        "heartbeat_at": "2026-12-22T21:37:18Z",
+        "expires_at": "2026-12-22T23:37:18Z",
+        "previous_status": "REWORK"
+      },
+      "attempts": 7,
       "last_failed_condition_checked_at": "2026-11-25T01:05:00Z",
       "additional_failure_key": "KOSCIOL_MASTER_TOP_MARGIN_AND_FORECOURT_GEOMETRY",
       "recovered_native_reacceptance": {
@@ -11321,7 +11327,7 @@
       "id": "zyrardow-kosciol:DEPTH",
       "scene_id": "zyrardow-kosciol",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:BASE"
       ],
@@ -11334,7 +11340,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 15
+      "queue_order": 15,
+      "lease": {
+        "run_id": "wallpapers-20261222T2137Z-kosciol-base-depth",
+        "started_at": "2026-12-22T21:37:18Z",
+        "heartbeat_at": "2026-12-22T21:37:18Z",
+        "expires_at": "2026-12-22T23:37:18Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-22T21:37:18Z",
+      "attempts": 1
     },
     {
       "id": "zyrardow-kosciol:TRUNKS",
