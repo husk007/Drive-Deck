@@ -180,3 +180,8 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 
 - [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): liście w `crowns_spring_*`, `crowns_summer_*` i `crowns_autumn_*` Wiskitek, warunki jak dla Grodziska.
 - [Skierniewice palac prymasowski.jpg](https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg), Piotr Kożurno, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): iglaki w `crowns_*_front` i krzewy w `ground_*` Wiskitek. Przeróbka na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. [Raport](audit/2026-12-22/wiskitki-seasons-v1.json).
+
+### Żyrardów, kościół — nasadzenia i materiał roślin (2026-12-22)
+
+- [Zdjęcie placu z 2024 r.](https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg), Madryczlawiek, CC BY-SA 4.0: tylko referencja układu drzew i rabat, pikseli nie użyto.
+- Lipa Horsta Bechtela, jesion użytkownika PanRedaktor, liście ImreKiss, rośliny Piotra Kożurno (opisane wyżej) oraz atlas opadłych liści ze zdjęć Dmitry Makeeva (CC BY-SA 4.0): piksele użyte po przeróbce w `zyrardow-kosciol/trunks_back.png`, `crowns_*_back.png` i `ground_*.png`. Warstwy pozostają na CC BY-SA 4.0; aplikacja musi podać autorów, licencje i fakt zmian. [Raport](audit/2026-12-22/kosciol-trunks-v1-seasons-v1.json).

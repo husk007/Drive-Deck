@@ -67,8 +67,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 5,
-    "DONE": 84,
+    "IN_PROGRESS": 0,
+    "DONE": 89,
     "REWORK": 47,
     "BLOCKED": 0,
     "TODO": 474,
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-22",
   "status_counts": {
-    "DONE": 84,
+    "DONE": 89,
     "REWORK": 47,
     "TODO": 474,
     "REVIEW": 0,
-    "IN_PROGRESS": 5
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -10283,7 +10283,8 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
         "Partia field-batch-v1 zawiera dwie korony dopasowane do demonstracyjnych pni. Odbiór gruntu i zależności BASE/DEPTH/TRUNKS pozostaje otwarty.",
-        "2026-12-22: warstwa ground po koronach; tylne korony wyłączone, bo za zabudową nie ma drzew."
+        "2026-12-22: warstwa ground po koronach; tylne korony wyłączone, bo za zabudową nie ma drzew.",
+        "2026-12-22: DO POPRAWY w metadanych: season_autumn.json podaje atlas liści jako własny materiał, a jego źródłem są zdjęcia Dmitry Makeeva (CC BY-SA 4.0, leaf_particles.json). Uzupełnić atrybucję, scene_manifest.json i scene.zip. Grafika bez zmian."
       ],
       "queue_order": 7,
       "updated_at": "2026-12-22T19:45:26Z",
@@ -11579,7 +11580,7 @@
       "id": "zyrardow-kosciol:TRUNKS",
       "scene_id": "zyrardow-kosciol",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "zyrardow-kosciol:BASE",
         "zyrardow-kosciol:DEPTH"
@@ -11589,27 +11590,86 @@
         "assets/wallpapers/scenes/zyrardow-kosciol/trunks_front.png",
         "assets/wallpapers/scenes/zyrardow-kosciol/vegetation_anchors.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/trunks_back.png",
+          "bytes": 592192,
+          "sha256": "ce6c7b645be8f1aaf3d38293f0658bff8fda534cce3b72a9852263790f207854",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1368167,
+          "partial_alpha_pixels": 188452,
+          "opaque_pixels": 16733,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/trunks_back.png",
+          "git_blob_sha": "2f403d0b9dfb856e4e565e6c110965ceb12b49d6",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/vegetation_anchors.json",
+          "bytes": 16965,
+          "sha256": "dd15b4720750dcb86826363f2964bc199973bd1fdf4c7ce7ed7e01f2956cdfab",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/vegetation_anchors.json",
+          "git_blob_sha": "ab94a73e7bbde4f1e595d96d4e211acfa7b807bf",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/kosciol-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-22T22:54:46Z",
+        "checks": [
+          {
+            "name": "Grupy drzew po obu bokach kościoła i krzewy pod nimi jak na zdjęciu z 2024 r.",
+            "result": "PASS"
+          },
+          {
+            "name": "Pnie i gałęzie obejrzane na czarnym tle i w kompozycie zimowym",
+            "result": "PASS"
+          },
+          {
+            "name": "Drzewa zasłaniają: kościół, boczne domy, płot i latarnie (maska main i front)",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zyrardow-kosciol/trunks_front.png",
+            "reason": "Między kamerą a kościołem nie ma drzewa z widocznym pniem; na placu rosną tylko żywopłoty, krzewy i iglaki ulistnione do ziemi, które są w ground_<sezon>.png. Pusta warstwa byłaby plikiem wyłącznie dla licznika.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg (obejrzane 2026-12-22); assets/wallpapers/candidates/kosciol-trunks-v1-20261222/day-trunks.png"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-22: drzewa za żywopłotem i płotem, malować między BASE back i main; warstwa przednia wyłączona, bo na placu nie ma drzew."
       ],
       "queue_order": 16,
-      "lease": {
-        "run_id": "wallpapers-20261222T2236Z-kosciol-trunks-seasons",
-        "started_at": "2026-12-22T22:36:44Z",
-        "heartbeat_at": "2026-12-22T22:36:44Z",
-        "expires_at": "2026-12-23T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-22T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-22T22:54:46Z",
       "attempts": 1
     },
     {
       "id": "zyrardow-kosciol:SPRING",
       "scene_id": "zyrardow-kosciol",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "zyrardow-kosciol:BASE",
         "zyrardow-kosciol:DEPTH",
@@ -11621,29 +11681,109 @@
         "assets/wallpapers/scenes/zyrardow-kosciol/ground_spring.png",
         "assets/wallpapers/scenes/zyrardow-kosciol/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/crowns_spring_back.png",
+          "bytes": 663339,
+          "sha256": "8b114eafff0459f6626cedbc63110340b24efad00cd3080880ba815f9266a06c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 253,
+          "transparent_pixels": 1417602,
+          "partial_alpha_pixels": 155750,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/crowns_spring_back.png",
+          "git_blob_sha": "cfafceb0906cf300b992e5e9727f5ac497ea49b2",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/ground_spring.png",
+          "bytes": 133991,
+          "sha256": "ccc94202b905340c8d57f4c3a8a9f0c5cf1776e95cc7263e10f84486eee3f534",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1528257,
+          "partial_alpha_pixels": 17171,
+          "opaque_pixels": 27924,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/ground_spring.png",
+          "git_blob_sha": "1ef9579dea56527751fd723b8b40d62db9ec7aa2",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/season_spring.json",
+          "bytes": 12183,
+          "sha256": "c3d03742e011c6de0619a49076679b50bcacec5ca4b6392c47be5ab2865ba027",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/season_spring.json",
+          "git_blob_sha": "a5ed1f0fbf8d7ee62fa683ba413c67ae71e682df",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/kosciol-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-22T22:54:46Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się kotwic pni; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Rośliny rabat stoją w ziemi, za latarniami, słupkami i fontanną; pręty płotu odsłonięte",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie obejrzane na białym lub czarnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zyrardow-kosciol/crowns_spring_front.png",
+            "reason": "Przed kościołem nie stoi żadne drzewo. Niskie rośliny rosną w rabatach na BASE front, więc są w ground; w warstwie koron frontowych zasłoniłaby je rabata.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg (obejrzane 2026-12-22); assets/wallpapers/candidates/kosciol-seasons-v1-20261222/day-spring.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-22: ground malować na końcu; zawiera rośliny rabat i żywopłot między prętami, już wycięte za latarniami i fontanną."
       ],
       "queue_order": 17,
-      "lease": {
-        "run_id": "wallpapers-20261222T2236Z-kosciol-trunks-seasons",
-        "started_at": "2026-12-22T22:36:44Z",
-        "heartbeat_at": "2026-12-22T22:36:44Z",
-        "expires_at": "2026-12-23T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-22T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-22T22:54:46Z",
       "attempts": 1
     },
     {
       "id": "zyrardow-kosciol:SUMMER",
       "scene_id": "zyrardow-kosciol",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "zyrardow-kosciol:BASE",
         "zyrardow-kosciol:DEPTH",
@@ -11655,29 +11795,109 @@
         "assets/wallpapers/scenes/zyrardow-kosciol/ground_summer.png",
         "assets/wallpapers/scenes/zyrardow-kosciol/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/crowns_summer_back.png",
+          "bytes": 663558,
+          "sha256": "a5b37cb1b538058b938eaa50233b17cc6442745f08f6c527a14a59de4b6b61ad",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1344677,
+          "partial_alpha_pixels": 45008,
+          "opaque_pixels": 183667,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/crowns_summer_back.png",
+          "git_blob_sha": "e7363e7f6bf22544e01ae46ce54a626bd76c42b9",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/ground_summer.png",
+          "bytes": 131648,
+          "sha256": "2efb655cd6fed9ca659a2a7beeed92621fc3695358d49d58dcbf8e3f6d5a2675",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1528277,
+          "partial_alpha_pixels": 17090,
+          "opaque_pixels": 27985,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/ground_summer.png",
+          "git_blob_sha": "cb8ec73ba625ebbb7963d53887144a94bdb87fc4",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/season_summer.json",
+          "bytes": 12039,
+          "sha256": "8851339ccc98458678c0915c08afb69c82236abf4b506bec77eb258fa1919ddf",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/season_summer.json",
+          "git_blob_sha": "702ca004cfa76d2d4e7ba44df822c71b206abc9d",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/kosciol-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-22T22:54:46Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się kotwic pni; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Rośliny rabat stoją w ziemi, za latarniami, słupkami i fontanną; pręty płotu odsłonięte",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie obejrzane na białym lub czarnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zyrardow-kosciol/crowns_summer_front.png",
+            "reason": "Przed kościołem nie stoi żadne drzewo. Niskie rośliny rosną w rabatach na BASE front, więc są w ground; w warstwie koron frontowych zasłoniłaby je rabata.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg (obejrzane 2026-12-22); assets/wallpapers/candidates/kosciol-seasons-v1-20261222/day-summer.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-22: ground malować na końcu; zawiera rośliny rabat i żywopłot między prętami, już wycięte za latarniami i fontanną."
       ],
       "queue_order": 18,
-      "lease": {
-        "run_id": "wallpapers-20261222T2236Z-kosciol-trunks-seasons",
-        "started_at": "2026-12-22T22:36:44Z",
-        "heartbeat_at": "2026-12-22T22:36:44Z",
-        "expires_at": "2026-12-23T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-22T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-22T22:54:46Z",
       "attempts": 1
     },
     {
       "id": "zyrardow-kosciol:AUTUMN",
       "scene_id": "zyrardow-kosciol",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "zyrardow-kosciol:BASE",
         "zyrardow-kosciol:DEPTH",
@@ -11689,29 +11909,109 @@
         "assets/wallpapers/scenes/zyrardow-kosciol/ground_autumn.png",
         "assets/wallpapers/scenes/zyrardow-kosciol/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/crowns_autumn_back.png",
+          "bytes": 728901,
+          "sha256": "5fdd8b9a83ead5f4bf0eb92dc7d249017ecff753635f6b60c11b8ada3bce389f",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1383903,
+          "partial_alpha_pixels": 112774,
+          "opaque_pixels": 76675,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/crowns_autumn_back.png",
+          "git_blob_sha": "ca46a317ae9eb4fa9dd88e636090497d14a900e8",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/ground_autumn.png",
+          "bytes": 151620,
+          "sha256": "e8662b729af1ebeb334aead51ff91e9790c2bb8d807167fbdbb1ee21bbfd2d89",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1524868,
+          "partial_alpha_pixels": 20444,
+          "opaque_pixels": 28040,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/ground_autumn.png",
+          "git_blob_sha": "11c5595515ad41ed101fde1c40a07b0e498d5c2b",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/season_autumn.json",
+          "bytes": 13571,
+          "sha256": "99dc127f0cc800e0e601a4b733f38302c7a6b629b83482ab29f5b079f5082369",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/season_autumn.json",
+          "git_blob_sha": "56cbc2d7cf62513fff15ade62b6fad4de011d472",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/kosciol-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-22T22:54:46Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się kotwic pni; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Rośliny rabat stoją w ziemi, za latarniami, słupkami i fontanną; pręty płotu odsłonięte",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie obejrzane na białym lub czarnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zyrardow-kosciol/crowns_autumn_front.png",
+            "reason": "Przed kościołem nie stoi żadne drzewo. Niskie rośliny rosną w rabatach na BASE front, więc są w ground; w warstwie koron frontowych zasłoniłaby je rabata.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg (obejrzane 2026-12-22); assets/wallpapers/candidates/kosciol-seasons-v1-20261222/day-autumn.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-22: ground malować na końcu; zawiera rośliny rabat i żywopłot między prętami, już wycięte za latarniami i fontanną."
       ],
       "queue_order": 19,
-      "lease": {
-        "run_id": "wallpapers-20261222T2236Z-kosciol-trunks-seasons",
-        "started_at": "2026-12-22T22:36:44Z",
-        "heartbeat_at": "2026-12-22T22:36:44Z",
-        "expires_at": "2026-12-23T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-22T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-22T22:54:46Z",
       "attempts": 1
     },
     {
       "id": "zyrardow-kosciol:WINTER",
       "scene_id": "zyrardow-kosciol",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "zyrardow-kosciol:BASE",
         "zyrardow-kosciol:DEPTH",
@@ -11723,22 +12023,86 @@
         "assets/wallpapers/scenes/zyrardow-kosciol/ground_winter.png",
         "assets/wallpapers/scenes/zyrardow-kosciol/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/ground_winter.png",
+          "bytes": 135543,
+          "sha256": "701b2b48ad81815946927a2a5368fa2cfb41d6404b303f75c5ba25e3e794bae6",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1528116,
+          "partial_alpha_pixels": 18333,
+          "opaque_pixels": 26903,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/ground_winter.png",
+          "git_blob_sha": "2a37c5a52be8fe49a11a64e30fd037c677113956",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zyrardow-kosciol/season_winter.json",
+          "bytes": 9402,
+          "sha256": "6decb4a6c27e5d429ce2fd8d3f53e5a31e8ef567280b429e0bdb49b3075792de",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/ed8a5553d43b0fa1f21d46117367677958e493d1/assets/wallpapers/scenes/zyrardow-kosciol/season_winter.json",
+          "git_blob_sha": "0d572b2d0ad064ce8dc8fb662af51da7d0ebff4d",
+          "verified_at": "2026-12-22T22:54:46Z",
+          "verified_commit": "ed8a5553d43b0fa1f21d46117367677958e493d1",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/kosciol-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-22T22:54:46Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się kotwic pni; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Rośliny rabat stoją w ziemi, za latarniami, słupkami i fontanną; pręty płotu odsłonięte",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie obejrzane na białym lub czarnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zyrardow-kosciol/crowns_winter_back.png",
+            "reason": "Drzewa i krzewy za płotem są liściaste i zimą bezlistne; pełny rysunek gałęzi jest już w trunks_back.png.",
+            "evidence": "vegetation_anchors.json; assets/wallpapers/candidates/kosciol-seasons-v1-20261222/day-winter.png"
+          },
+          {
+            "path": "assets/wallpapers/scenes/zyrardow-kosciol/crowns_winter_front.png",
+            "reason": "Przed kościołem nie stoi żadne drzewo. Niskie rośliny rosną w rabatach na BASE front, więc są w ground; w warstwie koron frontowych zasłoniłaby je rabata.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg (obejrzane 2026-12-22); assets/wallpapers/candidates/kosciol-seasons-v1-20261222/day-winter.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-22: ground malować na końcu; zawiera rośliny rabat i żywopłot między prętami, już wycięte za latarniami i fontanną."
       ],
       "queue_order": 20,
-      "lease": {
-        "run_id": "wallpapers-20261222T2236Z-kosciol-trunks-seasons",
-        "started_at": "2026-12-22T22:36:44Z",
-        "heartbeat_at": "2026-12-22T22:36:44Z",
-        "expires_at": "2026-12-23T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-22T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-22T22:54:46Z",
       "attempts": 1
     },
     {
