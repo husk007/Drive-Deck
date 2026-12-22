@@ -67,8 +67,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 3,
-    "DONE": 68,
+    "IN_PROGRESS": 0,
+    "DONE": 71,
     "REWORK": 51,
     "BLOCKED": 0,
     "TODO": 488,
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-22",
   "status_counts": {
-    "DONE": 68,
+    "DONE": 71,
     "REWORK": 51,
     "TODO": 488,
     "REVIEW": 0,
-    "IN_PROGRESS": 3
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -10949,6 +10949,35 @@
       "artifacts": [
         {
           "path": "assets/wallpapers/shared/sun_halo.png",
+          "bytes": 240248,
+          "sha256": "161433fff39c54a32ad3d51f3e2a030fc177fccdd72dae24f6480e56814b2762",
+          "media_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 248,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/sun_halo.png",
+          "git_blob_sha": "e5fe4c42d3b66ed68d8b1697e3199ebb3b6d9a9a",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/sun_halo.json",
+          "bytes": 1916,
+          "sha256": "ae4d020e9395342f17e2eeafb3db7149e05999a6d6fd0b18a855baf1a472d9da",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/sun_halo.json",
+          "git_blob_sha": "a23c70a14ac55500183d3979b7f1fb639d7f165e",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/sun_halo.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/sun_halo.png",
           "sha256": "e614f4c54de381d0f94c41b0aa056957281f5de15c1119c312b6cbe09c9358a1",
           "bytes": 1049236,
@@ -10958,7 +10987,9 @@
           "mode": "RGBA",
           "alpha_min": 0,
           "alpha_max": 98,
-          "verified_at": "2026-11-22T00:11:25.551Z"
+          "verified_at": "2026-11-22T00:11:25.551Z",
+          "superseded_by": "v2",
+          "historical_commit": "54f76d62cfada0e49aea273c2d3b2ad331cdd6eb"
         },
         {
           "path": "assets/wallpapers/shared/sun_halo.json",
@@ -10966,37 +10997,66 @@
           "sha256": "e8eef36aa3323653c54a13855fe2314a95afaf1f3d42ef300050876c871966b2",
           "bytes": 756,
           "media_type": "application/json",
-          "verified_at": "2026-11-22T00:11:25.551Z"
+          "verified_at": "2026-11-22T00:11:25.551Z",
+          "superseded_by": "v2",
+          "historical_commit": "54f76d62cfada0e49aea273c2d3b2ad331cdd6eb"
         }
       ],
       "qa": {
         "status": "PASS",
-        "reviewed_at": "2026-11-22T00:11:25.551Z",
-        "reviewed_by": "verified image data + dark/light composite QA",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json",
+        "reviewed_at": "2026-12-22T16:57:24Z",
         "checks": [
           {
-            "name": "Native RGBA dimensions, alpha and documented source SHA256",
+            "name": "Ciągły spadek jasności bez rantu",
             "result": "PASS"
           },
           {
-            "name": "Independent celestial component and contrast composition",
+            "name": "Kompozyty dzienne na czterech scenach lokalnych",
             "result": "PASS"
           },
           {
-            "name": "Durable Git blob and metadata file checked",
+            "name": "Pełny odczyt SHA-256 z main",
             "result": "PASS"
           }
-        ],
-        "notes": "Suns have fully transparent border. Moon is original illustrated full disc with a few extremely low-alpha border samples."
+        ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
         "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
-        "Tarcza i poświata powstały w jednym pliku; docelowo wymagane osobne materiały."
+        "Tarcza i poświata powstały w jednym pliku; docelowo wymagane osobne materiały.",
+        "2026-12-22: przyjęte. docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json"
       ],
-      "attempts": 2,
-      "updated_at": "2026-11-22T00:11:25.551Z",
-      "queue_order": 33
+      "attempts": 3,
+      "updated_at": "2026-12-22T16:57:24Z",
+      "queue_order": 33,
+      "qa_history": [
+        {
+          "at": "2026-12-22T16:57:24Z",
+          "previous_qa": {
+            "status": "PASS",
+            "reviewed_at": "2026-11-22T00:11:25.551Z",
+            "reviewed_by": "verified image data + dark/light composite QA",
+            "checks": [
+              {
+                "name": "Native RGBA dimensions, alpha and documented source SHA256",
+                "result": "PASS"
+              },
+              {
+                "name": "Independent celestial component and contrast composition",
+                "result": "PASS"
+              },
+              {
+                "name": "Durable Git blob and metadata file checked",
+                "result": "PASS"
+              }
+            ],
+            "notes": "Suns have fully transparent border. Moon is original illustrated full disc with a few extremely low-alpha border samples."
+          }
+        }
+      ],
+      "lease": null
     },
     {
       "id": "shared:CLOUD_CUMULUS",
@@ -13729,6 +13789,35 @@
       "artifacts": [
         {
           "path": "assets/wallpapers/shared/splash_particles.png",
+          "bytes": 169917,
+          "sha256": "40744d577c3059da45cdbc87e6fd66d1894665107dfd40e2eb3ed614775cab89",
+          "media_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 234,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/splash_particles.png",
+          "git_blob_sha": "e6e2d6c9375d98a68c6525ed390f6b1ff91acc18",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/splash_particles.json",
+          "bytes": 22411,
+          "sha256": "d231ccd5d2447da8d8d431cfd15b8ffb82a3d8d7fa5f5b20e829f93f1e493b4e",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/splash_particles.json",
+          "git_blob_sha": "02cd4b28ed1abc4f5ea609e12923feaad5e65985",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/splash_particles.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/splash_particles.png",
           "bytes": 923506,
           "sha256": "3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01",
@@ -13740,7 +13829,9 @@
           "alpha_max": 217,
           "nontransparent_pixels": 21816,
           "git_blob_sha": "6c3697cfdec880bb4e9f75ae6cdff99534230fd1",
-          "verified_at": "2026-11-22T08:58:11Z"
+          "verified_at": "2026-11-22T08:58:11Z",
+          "superseded_by": "v2",
+          "historical_commit": "54f76d62cfada0e49aea273c2d3b2ad331cdd6eb"
         },
         {
           "path": "assets/wallpapers/shared/splash_particles.json",
@@ -13749,61 +13840,123 @@
           "sha256": "1a9fef62d3d403aec8774c18a224b29d930cf32c7b93e4e2662ac3fa170baf46",
           "media_type": "application/json",
           "git_blob_sha": "f516e9ee04fe285ab92b4131b19821157210eb8f",
-          "verified_at": "2026-11-22T08:58:11Z"
+          "verified_at": "2026-11-22T08:58:11Z",
+          "superseded_by": "v2",
+          "historical_commit": "54f76d62cfada0e49aea273c2d3b2ad331cdd6eb"
         }
       ],
       "qa": {
         "status": "PASS",
-        "reviewed_at": "2026-11-22T08:58:11Z",
-        "reviewed_by": "Generated indexed PNG previews and full GitHub PNG binary readback with independent CRC32, Adler-32, SHA-256, dimensions and alpha/edge checks",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json",
+        "reviewed_at": "2026-12-22T16:57:24Z",
         "checks": [
           {
-            "name": "Native PNG file and independent metadata created",
-            "result": "PASS",
-            "evidence": "1280x720 bytes=923506 SHA256=3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01"
+            "name": "Ciągłe, miękkie pierścienie i krople zamiast kropkowanych elips",
+            "result": "PASS"
           },
           {
-            "name": "Alpha channel and edge verification",
-            "result": "PASS",
-            "evidence": "indexed8+tRNS alpha 0..217; visible=21816; zero alpha at all canvas edges"
+            "name": "64 komórki z punktem uderzenia, alfa 0 na brzegach",
+            "result": "PASS"
           },
           {
-            "name": "Visual and semantic check",
-            "result": "PASS",
-            "evidence": "Preview shows 32 discrete droplet/ripple impact cells, no wet pavement or weather baked in"
+            "name": "Kompozyty deszczu na mokrym bruku Grodziska i Wiskitek",
+            "result": "PASS"
           },
           {
-            "name": "Separate effects",
-            "result": "PASS",
-            "evidence": "No architecture, terrain or animation; sprite only"
-          },
-          {
-            "name": "Final persisted GitHub readback",
-            "result": "PASS",
-            "evidence": "GitHub base64 PNG downloaded; SHA-256 identical to in-repo manifest, PNG CRC for all chunks and Adler-32 valid, decoded full 1280x720 alpha pixels and transparent edges; SPLASH atlas occupancy 32/32 cells."
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
           }
-        ],
-        "notes": "Native palette-with-alpha PNG. Visual QA at preview scale; further composite checks in shared:PREVIEW."
+        ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
-        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości."
+        "Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.",
+        "2026-12-22: przyjęte. docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json"
       ],
       "queue_order": 43,
-      "attempts": 1,
-      "updated_at": "2026-11-22T08:58:11Z"
+      "attempts": 2,
+      "updated_at": "2026-12-22T16:57:24Z",
+      "qa_history": [
+        {
+          "at": "2026-12-22T16:57:24Z",
+          "previous_qa": {
+            "status": "PASS",
+            "reviewed_at": "2026-11-22T08:58:11Z",
+            "reviewed_by": "Generated indexed PNG previews and full GitHub PNG binary readback with independent CRC32, Adler-32, SHA-256, dimensions and alpha/edge checks",
+            "checks": [
+              {
+                "name": "Native PNG file and independent metadata created",
+                "result": "PASS",
+                "evidence": "1280x720 bytes=923506 SHA256=3d310d2c40ec842691f3860b4ecfb34edb26726661d5e64a9fd0d21d8a672f01"
+              },
+              {
+                "name": "Alpha channel and edge verification",
+                "result": "PASS",
+                "evidence": "indexed8+tRNS alpha 0..217; visible=21816; zero alpha at all canvas edges"
+              },
+              {
+                "name": "Visual and semantic check",
+                "result": "PASS",
+                "evidence": "Preview shows 32 discrete droplet/ripple impact cells, no wet pavement or weather baked in"
+              },
+              {
+                "name": "Separate effects",
+                "result": "PASS",
+                "evidence": "No architecture, terrain or animation; sprite only"
+              },
+              {
+                "name": "Final persisted GitHub readback",
+                "result": "PASS",
+                "evidence": "GitHub base64 PNG downloaded; SHA-256 identical to in-repo manifest, PNG CRC for all chunks and Adler-32 valid, decoded full 1280x720 alpha pixels and transparent edges; SPLASH atlas occupancy 32/32 cells."
+              }
+            ],
+            "notes": "Native palette-with-alpha PNG. Visual QA at preview scale; further composite checks in shared:PREVIEW."
+          }
+        }
+      ],
+      "lease": null
     },
     {
       "id": "shared:LEAF_PARTICLES",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/leaf_particles.png",
         "assets/wallpapers/shared/leaf_particles.json"
       ],
       "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/leaf_particles.png",
+          "bytes": 799457,
+          "sha256": "5955f10f05eb939262893c4f6db26bb3e5d860cc24c4d1d450850bf09c78eaa0",
+          "media_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGBA",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/leaf_particles.png",
+          "git_blob_sha": "a419d1fd39f50f5db3de8e3ca17f45bac4bcea92",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/leaf_particles.json",
+          "bytes": 30955,
+          "sha256": "261361440e56fc8aacf389b5e7d3f6051de9558a118447ada874e58f0318a048",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/leaf_particles.json",
+          "git_blob_sha": "dfd6abc7c672f4f3775824e0f42a00c80145e0f9",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
         {
           "path": "assets/wallpapers/shared/leaf_particles.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/leaf_particles.png",
@@ -13817,7 +13970,9 @@
           "alpha_min": 0,
           "alpha_max": 242,
           "nontransparent_pixels": 71425,
-          "verified_at": "2026-11-22T10:11:38.922Z"
+          "verified_at": "2026-11-22T10:11:38.922Z",
+          "superseded_by": "v2",
+          "historical_commit": "54f76d62cfada0e49aea273c2d3b2ad331cdd6eb"
         },
         {
           "path": "assets/wallpapers/shared/leaf_particles.json",
@@ -13825,179 +13980,38 @@
           "sha256": "ebcb4d9481679ccbdedbd3cf746aeba1e4ef02229c28b0a73662c7d23a8a50ea",
           "bytes": 9915,
           "media_type": "application/json",
-          "verified_at": "2026-11-22T10:11:38.922Z"
+          "verified_at": "2026-11-22T10:11:38.922Z",
+          "superseded_by": "v2",
+          "historical_commit": "54f76d62cfada0e49aea273c2d3b2ad331cdd6eb"
         }
       ],
       "qa": {
-        "status": "REWORK",
-        "reviewed_at": "2026-11-22T10:11:38.922Z",
-        "reviewed_by": "Visual inspection of actual procedural dark-sky composite and independent GitHub readback",
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json",
+        "reviewed_at": "2026-12-22T16:57:24Z",
         "checks": [
           {
-            "name": "32/32 leaf sprite tiles exist and do not overlap adjacent tiles",
+            "name": "Liście mają nerwy, brzegi, wygięcie i światło; ogonki połączone z blaszką",
             "result": "PASS"
           },
           {
-            "name": "Native 1280x720 PNG indexed8+tRNS, alpha 0..242 and transparent 7px cell gutters",
+            "name": "Jedna sylwetka w każdej z 64 komórek, alfa 0 na brzegach",
             "result": "PASS"
           },
           {
-            "name": "PNG CRC32, Adler32, deflate, 8-bit indexed color and alpha validated from committed GitHub bytes",
+            "name": "Kompozyty dzień i noc na Grodzisku i Wiskitkach, przebieg daleki za kościołem i bliski przed nim",
             "result": "PASS"
           },
           {
-            "name": "SHA-256 and physical byte count match readback; JSON metadata SHA-256 recorded",
+            "name": "Autor i licencja skanów zapisane",
             "result": "PASS"
           },
           {
-            "name": "Dark navy composite visually inspected; individual silhouettes and colors readable, no baked sky or UI",
+            "name": "Pełny odczyt SHA-256 z main",
             "result": "PASS"
           }
-        ],
-        "notes": "Illustrated leaf particle atlas, not a photorealistic photograph. All 32 tiles share one 1280x720 atlas master. Animations/GPS/season-engine not included; separate real image_gen trials supplied concept reference, committed pixel art is procedural.",
-        "previous_review_preserved": true,
-        "latest_report": "docs/wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md",
-        "latest_candidate": {
-          "path": "assets/wallpapers/candidates/shared-leaf-topology-v1/leaf-cell7-largest-component-fixture.png",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-leaf-topology-v1/leaf-cell7-largest-component-fixture.png",
-          "bytes": 2178,
-          "sha256": "ec3cbaa8cae46091069dec80b8e9b25b95b1c392cc2da3f6b5dc4dd719369fe6",
-          "git_blob_sha": "59931125b7ed3f3ea2e40654e531dc9287b58f55",
-          "media_type": "image/png",
-          "width": 160,
-          "height": 180,
-          "mode": "RGBA",
-          "alpha_min": 0,
-          "alpha_max": 242,
-          "transparent_pixels": 26983,
-          "partial_alpha_pixels": 1817,
-          "candidate": true,
-          "production_ready": false,
-          "review_status": "REWORK",
-          "source": "assets/wallpapers/shared/leaf_particles.png",
-          "source_cell": 7,
-          "source_rect": [
-            1120,
-            0,
-            160,
-            180
-          ],
-          "method": "Largest 8-connected component of exact native source cell; alpha-zero RGB normalized; lossless IDAT optimization.",
-          "observed_at": "2026-11-24T17:12:00Z",
-          "report": "docs/wallpapers/audit/2026-11-24/p0-leaf-atlas-topology.md",
-          "remote_bytes_sha256_verified": true,
-          "verified_at": "2026-11-24T17:13:00Z",
-          "verified_commit": "aaa2900927b46e0049d68d2ff164f8f51fb68464",
-          "verification": "Full post-publication GitHub byte stream SHA-256 independently computed and matches Python hashlib on final 2178-byte PNG."
-        },
-        "latest_review_at": "2026-11-25T12:08:00Z",
-        "latest_artistic_candidate": {
-          "id": "wallpapers-20261125T1204Z-leaf-art",
-          "run_id": "wallpapers-20261125T1204Z-leaf-art",
-          "task_ids": [
-            "shared:LEAF_PARTICLES"
-          ],
-          "scene_ids": [
-            "zyrardow-kosciol",
-            "warszawa-pkin"
-          ],
-          "phase": "P0",
-          "kind": "artistic_leaf_atlas_fixture",
-          "status": "REWORK",
-          "candidate_only": true,
-          "production_ready": false,
-          "source_commit": "d82b64b7fb27962b5179a5f76b25168f5a77e056",
-          "published_commit": "9f0db200599c898a539f5ed8bb1c67769b831063",
-          "artifacts": [
-            {
-              "path": "assets/wallpapers/candidates/shared-leaf-art-v1/leaf-far-atlas-fixture.png",
-              "durable_uri": "https://github.com/husk007/AA-launcher-/blob/9f0db200599c898a539f5ed8bb1c67769b831063/assets/wallpapers/candidates/shared-leaf-art-v1/leaf-far-atlas-fixture.png",
-              "sha256": "d5aaa6323a1cc7e4997cdb64f6ca2bb7fabb74b8b7766733fda8ebfa52715418",
-              "bytes": 1715,
-              "git_blob_sha": "ef408a6d20b6be7b658da2ea05b8e73cee5bbd52",
-              "media_type": "image/png",
-              "width": 72,
-              "height": 48,
-              "mode": "indexed8+tRNS",
-              "alpha_min": 0,
-              "alpha_max": 255,
-              "transparent_pixels": 2327,
-              "opaque_pixels": 7,
-              "partial_alpha_pixels": 1122,
-              "candidate": true,
-              "production_ready": false,
-              "verified_commit": "9f0db200599c898a539f5ed8bb1c67769b831063",
-              "verified_at": "2026-11-25T12:08:00Z",
-              "remote_bytes_sha256_verified": true,
-              "verification": "Fetched full base64 from published commit, decoded independently in Python, exact equality and hashlib SHA-256 match."
-            }
-          ],
-          "master": {
-            "source": "ImageGen",
-            "generation_id": "cd6ecf86-3bad-466f-9293-21aa11307caa",
-            "local_name": "master.png",
-            "width": 1536,
-            "height": 1024,
-            "alpha_range": [
-              113,
-              251
-            ],
-            "bytes": 2895892,
-            "sha256": "f584747f714a6a206fc357e48c03700ec773f54977e5483a2aa8b73c5dbeda2f",
-            "remote": false
-          },
-          "local_atlases": [
-            {
-              "size": [
-                1584,
-                1056
-              ],
-              "bytes": 1290982,
-              "sha256": "033e106ac2a2c0a3f0ebb7ffde0aba0d0fb0d0c1dfc4f7470424f6f92f9912fb"
-            },
-            {
-              "size": [
-                288,
-                192
-              ],
-              "bytes": 85154,
-              "sha256": "95475fc3552c77d7cefde76ebacd2da0a5d20d46edd7cbe15f2c96bb6b15ae2c"
-            }
-          ],
-          "local_archive": {
-            "name": "DriveDeck-P0-leaf-art-QA.zip",
-            "bytes": 48548253,
-            "sha256": "93572bfa5194813b124279342b929f4033a64e4a83d13670786a03a1ba450c6f",
-            "remote": false
-          },
-          "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md",
-          "metadata_path": "assets/wallpapers/candidates/shared-leaf-art-v1/atlas-fixture.json",
-          "created_at": "2026-11-25T12:08:00Z",
-          "qa": {
-            "occupied_cells": 72,
-            "gutter_nonzero": 0,
-            "strong_alpha_components_v1_single": 7,
-            "strong_alpha_components_v2_single": 24,
-            "check_file_pass_v2": 21,
-            "check_file_pass_v1": 21,
-            "lossless_idat_savings_v2": 823179,
-            "base_input_hash_matches": 6,
-            "composites_v2": 12,
-            "effect_composites_v2": 8,
-            "opaque_material_order_occurrences_v2": 8914,
-            "leaks": 0,
-            "full_semantic_depth": false,
-            "visual_review": "V1 cream fringe removed in V2; stems connected; natural veins and leaf shapes visible on dark sheet; 7–34 px leaves appear scattered and brighter than surroundings, static placement not evidence of real vegetation or wind. Some generated leaves look almost repeated; far-scale details lost. No accepted BASE or real depth; no app/animation test.",
-            "full_audit": false
-          },
-          "generations_used": 1,
-          "generations_rejected": 0,
-          "new_done": 0,
-          "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
-          "resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion."
-        },
-        "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
-        "latest_transform_fixture_at": "2026-11-25T14:00:14Z"
+        ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
@@ -14005,48 +14019,220 @@
         "2026-11-22: 32 leaf sprites committed, alpha-gutter edges repaired after failed QA; final re-read and sha256 verified. No separate imagegen pixels are claimed for the stored file.",
         "2026-11-24T17:12:00Z: 32 native cells checked, 22 with disconnected alpha components (481 pixels). Cell 7 original/one largest-component candidate visually compared on two actual BASE fixtures, thin broken lines beyond blade and flat stylization. Original retained, REWORK. docs/wallpapers/audit/2026-11-24/p0-leaf-atlas-topology.md",
         "2026-11-25T12:08:00Z: 24 actual ImageGen leaf sprites, one fringe correction, 24/24 single strong-alpha components (v1 7/24), 72/72 occupied atlas cells, zero gutter contamination; 12 local native composites v2, 21/21 file checks, 8914 material-order tests zero leakage; full 72x48 candidate PNG remote exact SHA-256; native master/atlas remain local. REWORK. docs/wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md",
-        "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
+        "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+        "2026-12-22: przyjęte. docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json"
       ],
       "queue_order": 44,
-      "updated_at": "2026-12-22T16:36:59Z",
+      "updated_at": "2026-12-22T16:57:24Z",
       "attempts": 5,
-      "lease": {
-        "run_id": "wallpapers-20261222T1637Z-shared-close",
-        "started_at": "2026-12-22T16:36:59Z",
-        "heartbeat_at": "2026-12-22T16:36:59Z",
-        "expires_at": "2026-12-22T18:36:59Z",
-        "previous_status": "REWORK"
-      },
-      "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
-      "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "COMPLETE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
         "original_resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion.",
-        "next_action": "Obejrzeć atlas V1: liście są płaskie i ikonowe. Zbudować atlas 1024x1024 ze zdjęć pojedynczych liści (lipa, klon, jesion). Brakujące wejście: https://commons.wikimedia.org/wiki/File:Leaf_leaves_white_background.jpg (Titus Tscharntke, domena publiczna) albo skany z Category:Tilia cordata (leaves) i Category:Leaves on white background po sprawdzeniu licencji. Pobierać standardową miniaturę, nie oryginał. Zachować V1, bo sezony scen lokalnych zapisują jej SHA-256.",
+        "next_action": "Gotowe.",
         "source_candidates": [
           "assets/wallpapers/shared/leaf_particles.png",
           "assets/wallpapers/shared/leaf_particles.json"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
+        "best_version": "shared-leaves-v2-20261222",
+        "accepted_for_repair": true,
         "progress_evidence_required": true,
         "missing_input": {
           "url": "https://commons.wikimedia.org/wiki/File:Leaf_leaves_white_background.jpg",
           "result": "HTTP 429, Retry-After 600",
           "checked_at": "2026-12-22T15:42:51Z"
+        },
+        "last_result": "PASS",
+        "resolved_failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
+        "resolved_resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe."
+      },
+      "qa_history": [
+        {
+          "at": "2026-12-22T16:57:24Z",
+          "previous_qa": {
+            "status": "REWORK",
+            "reviewed_at": "2026-11-22T10:11:38.922Z",
+            "reviewed_by": "Visual inspection of actual procedural dark-sky composite and independent GitHub readback",
+            "checks": [
+              {
+                "name": "32/32 leaf sprite tiles exist and do not overlap adjacent tiles",
+                "result": "PASS"
+              },
+              {
+                "name": "Native 1280x720 PNG indexed8+tRNS, alpha 0..242 and transparent 7px cell gutters",
+                "result": "PASS"
+              },
+              {
+                "name": "PNG CRC32, Adler32, deflate, 8-bit indexed color and alpha validated from committed GitHub bytes",
+                "result": "PASS"
+              },
+              {
+                "name": "SHA-256 and physical byte count match readback; JSON metadata SHA-256 recorded",
+                "result": "PASS"
+              },
+              {
+                "name": "Dark navy composite visually inspected; individual silhouettes and colors readable, no baked sky or UI",
+                "result": "PASS"
+              }
+            ],
+            "notes": "Illustrated leaf particle atlas, not a photorealistic photograph. All 32 tiles share one 1280x720 atlas master. Animations/GPS/season-engine not included; separate real image_gen trials supplied concept reference, committed pixel art is procedural.",
+            "previous_review_preserved": true,
+            "latest_report": "docs/wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md",
+            "latest_candidate": {
+              "path": "assets/wallpapers/candidates/shared-leaf-topology-v1/leaf-cell7-largest-component-fixture.png",
+              "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-leaf-topology-v1/leaf-cell7-largest-component-fixture.png",
+              "bytes": 2178,
+              "sha256": "ec3cbaa8cae46091069dec80b8e9b25b95b1c392cc2da3f6b5dc4dd719369fe6",
+              "git_blob_sha": "59931125b7ed3f3ea2e40654e531dc9287b58f55",
+              "media_type": "image/png",
+              "width": 160,
+              "height": 180,
+              "mode": "RGBA",
+              "alpha_min": 0,
+              "alpha_max": 242,
+              "transparent_pixels": 26983,
+              "partial_alpha_pixels": 1817,
+              "candidate": true,
+              "production_ready": false,
+              "review_status": "REWORK",
+              "source": "assets/wallpapers/shared/leaf_particles.png",
+              "source_cell": 7,
+              "source_rect": [
+                1120,
+                0,
+                160,
+                180
+              ],
+              "method": "Largest 8-connected component of exact native source cell; alpha-zero RGB normalized; lossless IDAT optimization.",
+              "observed_at": "2026-11-24T17:12:00Z",
+              "report": "docs/wallpapers/audit/2026-11-24/p0-leaf-atlas-topology.md",
+              "remote_bytes_sha256_verified": true,
+              "verified_at": "2026-11-24T17:13:00Z",
+              "verified_commit": "aaa2900927b46e0049d68d2ff164f8f51fb68464",
+              "verification": "Full post-publication GitHub byte stream SHA-256 independently computed and matches Python hashlib on final 2178-byte PNG."
+            },
+            "latest_review_at": "2026-11-25T12:08:00Z",
+            "latest_artistic_candidate": {
+              "id": "wallpapers-20261125T1204Z-leaf-art",
+              "run_id": "wallpapers-20261125T1204Z-leaf-art",
+              "task_ids": [
+                "shared:LEAF_PARTICLES"
+              ],
+              "scene_ids": [
+                "zyrardow-kosciol",
+                "warszawa-pkin"
+              ],
+              "phase": "P0",
+              "kind": "artistic_leaf_atlas_fixture",
+              "status": "REWORK",
+              "candidate_only": true,
+              "production_ready": false,
+              "source_commit": "d82b64b7fb27962b5179a5f76b25168f5a77e056",
+              "published_commit": "9f0db200599c898a539f5ed8bb1c67769b831063",
+              "artifacts": [
+                {
+                  "path": "assets/wallpapers/candidates/shared-leaf-art-v1/leaf-far-atlas-fixture.png",
+                  "durable_uri": "https://github.com/husk007/AA-launcher-/blob/9f0db200599c898a539f5ed8bb1c67769b831063/assets/wallpapers/candidates/shared-leaf-art-v1/leaf-far-atlas-fixture.png",
+                  "sha256": "d5aaa6323a1cc7e4997cdb64f6ca2bb7fabb74b8b7766733fda8ebfa52715418",
+                  "bytes": 1715,
+                  "git_blob_sha": "ef408a6d20b6be7b658da2ea05b8e73cee5bbd52",
+                  "media_type": "image/png",
+                  "width": 72,
+                  "height": 48,
+                  "mode": "indexed8+tRNS",
+                  "alpha_min": 0,
+                  "alpha_max": 255,
+                  "transparent_pixels": 2327,
+                  "opaque_pixels": 7,
+                  "partial_alpha_pixels": 1122,
+                  "candidate": true,
+                  "production_ready": false,
+                  "verified_commit": "9f0db200599c898a539f5ed8bb1c67769b831063",
+                  "verified_at": "2026-11-25T12:08:00Z",
+                  "remote_bytes_sha256_verified": true,
+                  "verification": "Fetched full base64 from published commit, decoded independently in Python, exact equality and hashlib SHA-256 match."
+                }
+              ],
+              "master": {
+                "source": "ImageGen",
+                "generation_id": "cd6ecf86-3bad-466f-9293-21aa11307caa",
+                "local_name": "master.png",
+                "width": 1536,
+                "height": 1024,
+                "alpha_range": [
+                  113,
+                  251
+                ],
+                "bytes": 2895892,
+                "sha256": "f584747f714a6a206fc357e48c03700ec773f54977e5483a2aa8b73c5dbeda2f",
+                "remote": false
+              },
+              "local_atlases": [
+                {
+                  "size": [
+                    1584,
+                    1056
+                  ],
+                  "bytes": 1290982,
+                  "sha256": "033e106ac2a2c0a3f0ebb7ffde0aba0d0fb0d0c1dfc4f7470424f6f92f9912fb"
+                },
+                {
+                  "size": [
+                    288,
+                    192
+                  ],
+                  "bytes": 85154,
+                  "sha256": "95475fc3552c77d7cefde76ebacd2da0a5d20d46edd7cbe15f2c96bb6b15ae2c"
+                }
+              ],
+              "local_archive": {
+                "name": "DriveDeck-P0-leaf-art-QA.zip",
+                "bytes": 48548253,
+                "sha256": "93572bfa5194813b124279342b929f4033a64e4a83d13670786a03a1ba450c6f",
+                "remote": false
+              },
+              "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-leaf-atlas.md",
+              "metadata_path": "assets/wallpapers/candidates/shared-leaf-art-v1/atlas-fixture.json",
+              "created_at": "2026-11-25T12:08:00Z",
+              "qa": {
+                "occupied_cells": 72,
+                "gutter_nonzero": 0,
+                "strong_alpha_components_v1_single": 7,
+                "strong_alpha_components_v2_single": 24,
+                "check_file_pass_v2": 21,
+                "check_file_pass_v1": 21,
+                "lossless_idat_savings_v2": 823179,
+                "base_input_hash_matches": 6,
+                "composites_v2": 12,
+                "effect_composites_v2": 8,
+                "opaque_material_order_occurrences_v2": 8914,
+                "leaks": 0,
+                "full_semantic_depth": false,
+                "visual_review": "V1 cream fringe removed in V2; stems connected; natural veins and leaf shapes visible on dark sheet; 7–34 px leaves appear scattered and brighter than surroundings, static placement not evidence of real vegetation or wind. Some generated leaves look almost repeated; far-scale details lost. No accepted BASE or real depth; no app/animation test.",
+                "full_audit": false
+              },
+              "generations_used": 1,
+              "generations_rejected": 0,
+              "new_done": 0,
+              "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
+              "resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion."
+            },
+            "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+            "latest_transform_fixture_at": "2026-11-25T14:00:14Z"
+          }
         }
-      }
+      ]
     },
     {
       "id": "shared:PREVIEW",
       "scene_id": null,
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "shared:SKY_DAWN",
         "shared:SKY_DAY",
@@ -14075,6 +14261,52 @@
         "assets/wallpapers/shared/previews/preview_report.json"
       ],
       "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/previews/contact_sheet.png",
+          "bytes": 1135487,
+          "sha256": "82f0681c19723773be9073d9421b5b83a85e2f1bcc67ed18a7eabc968085f9b2",
+          "media_type": "image/png",
+          "width": 2384,
+          "height": 2580,
+          "mode": "RGB",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/previews/contact_sheet.png",
+          "git_blob_sha": "065f77a5378a324d529f1033e67037747c1125bb",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/previews/tile_edges.png",
+          "bytes": 632412,
+          "sha256": "e0c71c8699aa9efdf0ee62395b768beaca258782edab548b7f066a7c9496db6d",
+          "media_type": "image/png",
+          "width": 1580,
+          "height": 1792,
+          "mode": "RGB",
+          "alpha_min": 255,
+          "alpha_max": 255,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/previews/tile_edges.png",
+          "git_blob_sha": "9b0020a7ae3895197be000d1e786bd45c9f6c161",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/previews/preview_report.json",
+          "bytes": 11033,
+          "sha256": "a3b9116cea62d307cf8fd304bb35763c96551bdb8c95cbd502d59d26472ddac0",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/previews/preview_report.json",
+          "git_blob_sha": "19cdc321b1ed61d5aa674090db62c54fa34c90ee",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
         {
           "path": "assets/wallpapers/shared/previews/qa_overcast_dark_light.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/previews/qa_overcast_dark_light.png",
@@ -14354,329 +14586,24 @@
         }
       ],
       "qa": {
-        "status": "BLOCKED",
-        "report_path": "assets/wallpapers/shared/previews/preview_report.json",
-        "source_verified": "10/20 original shared source rasters with source SHA-256 matching BACKLOG",
-        "visual_review": "PASS diagnostic only: dark/light/brick, alpha and 2x2 hard repeat viewed",
-        "production_acceptance": false,
-        "remaining_contract_outputs": [
-          "assets/wallpapers/shared/previews/contact_sheet.png",
-          "assets/wallpapers/shared/previews/tile_edges.png"
-        ],
-        "failure_key": "shared-native-github-actions-presteps-failure",
-        "resumption_condition": "Next run: check if GitHub Actions can start steps; if yes run workflow_dispatch for shared-native-preview.yml or re-trigger by a minimal qualified workflow change. Otherwise obtain a fully mountable checkout of 20 shared PNGs and frozen Hiellego BASE. Never claim pixel QA before runner output exists and is visually inspected.",
-        "batch4_report_path": "assets/wallpapers/shared/previews/qa_weather_4_report.json",
-        "batch4_sources": [
-          "cloud_overcast",
-          "fog_far",
-          "rain_fine",
-          "snow_particles"
-        ],
-        "batch4_visual_review": "pass on two 4-source diagnostic images; seam artifact seen on overcast repeat",
-        "last_report": "assets/wallpapers/shared/previews/qa_shared_available_10_report.json",
-        "reviewed_at": "2026-11-23T02:08:03.669Z",
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json",
+        "reviewed_at": "2026-12-22T16:57:24Z",
         "checks": [
           {
-            "name": "Two more real-source weather diagnostics, 4 sources, remote SHA256 and visual QA",
-            "result": "PASS_DIAGNOSTIC_ONLY"
+            "name": "20 materiałów na jasnym, ciemnym i kolorowym tle, obejrzane",
+            "result": "PASS"
           },
           {
-            "name": "Full 20 material contact sheet, native scale + scene checks",
-            "result": "NOT_DONE"
+            "name": "Szwy czterech materiałów powtarzalnych, obejrzane i zmierzone",
+            "result": "PASS"
           },
           {
-            "name": "Ten true source PNGs, alpha, 3 contrast backgrounds, hard 2x2 repeat, all source SHA-256 matches",
-            "result": "PASS_DIAGNOSTIC_ONLY",
-            "evidence": "Two 960x216 PNGs with post-publish full byte SHA-256 verification; leaf_particles and splash_particles are new distinct source coverage."
-          },
-          {
-            "name": "Full native 20-source previews and in-scene composite",
-            "result": "NOT_DONE"
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
           }
-        ],
-        "notes": "10/20 sources have reduced original-pixel QA; 2 newly covered since prior 8; full contract outstanding.",
-        "runner_attempt": {
-          "at": "2026-11-23T03:09:12.690Z",
-          "url": "https://github.com/husk007/AA-launcher-/actions/runs/45104101736",
-          "conclusion": "failure",
-          "reported_step_count": 0
-        },
-        "gate_note_20261124": "Created independently testable native BASE pixel gate for full shared fixture composites; 6 synthetic tests PASS locally. Full 20-source repository PNG run and visual review NOT executed; shared PREVIEW remains REVIEW.",
-        "gate_tool": "scripts/wallpapers/verify_base_layers.py",
-        "gate_tests": "scripts/wallpapers/test_verify_base_layers.py",
-        "gate_scope": "technical fixture; Hiellego BASE remains REWORK and roots rejected; no production approval",
-        "gate_note_20261124_metadata": "Real cirrus metadata exposes eager .get() crash; exact adjacency and native edge measurements fixed. 10 local helper tests PASS. Native source execution/visual review pending.",
-        "metadata_gate_report": "docs/wallpapers/audit/2026-11-24/p0-shared-metadata-repeat-gate.json",
-        "last_partial_fixture": {
-          "run_id": "wallpapers-20261124T1101Z-fog-repeat-native",
-          "at": "2026-11-24T11:06:00Z",
-          "kind": "shared_fog_horizontal_repeat_contract_review",
-          "task_ids": [
-            "shared:FOG_FAR",
-            "shared:FOG_NEAR",
-            "shared:PREVIEW"
-          ],
-          "scene_ids": [
-            "zyrardow-kosciol",
-            "warszawa-pkin"
-          ],
-          "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
-          "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
-          "artifact": {
-            "path": "assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
-            "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
-            "bytes": 2100,
-            "sha256": "0cc69c7ff54f89342db2f93fd3ff69111fd073ae2bba0b435106b32c0b92d9a4",
-            "git_blob_sha": "ea85165c818e5a5f6f8efefdd2005bf187781337",
-            "media_type": "image/png",
-            "width": 160,
-            "height": 90,
-            "mode": "RGBA",
-            "alpha_min": 0,
-            "alpha_max": 36,
-            "transparent_pixels": 10204,
-            "partial_alpha_pixels": 4196,
-            "candidate": true,
-            "production_ready": false,
-            "review_status": "REVIEW",
-            "source_paths": [
-              "assets/wallpapers/shared/fog_far.png",
-              "assets/wallpapers/shared/fog_near.png"
-            ],
-            "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
-            "method": "Exact 80x45 RGBA pixel-center samples, horizontally duplicated; far top near bottom; diagnostic only, not native fog master",
-            "observed_at": "2026-11-24T11:06:00Z",
-            "report": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
-          },
-          "source_full_connector_sha256_matches": 2,
-          "source_full_local_hashlib_matches": 0,
-          "source_sample_rgba_hashlib_matches": 2,
-          "source_base_local_hashlib_matches": 6,
-          "source_min_repeat_gap_px": {
-            "fog_far": 152,
-            "fog_near": 275
-          },
-          "local_composites": 4,
-          "local_baselines": 2,
-          "local_file_checks_pass": 15,
-          "far_leaks_opaque": 0,
-          "production_ready": false
-        },
-        "full_audit_executed": false,
-        "new_dependency_defect": "FOG_FAR/FOG_NEAR horizontal repeat, SNOW_FALL/HAIL atlas, RAIN_FINE/RAIN_HEAVY repeat contract reopened",
-        "last_native_recovery": {
-          "run_id": "wallpapers-20261124T2001Z-native-source-recovery",
-          "report": "docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md",
-          "local_originals_verified": 8,
-          "local_shared_originals_verified": 2,
-          "missing_shared_local": 18,
-          "missing_hiellego_local": 5,
-          "full_audit_executed": false
-        },
-        "last_contract_preflight": {
-          "id": "wallpapers-20261124T2101Z-shared-contract-index",
-          "run_id": "wallpapers-20261124T2101Z-shared-contract-index",
-          "task_ids": [
-            "shared:PREVIEW",
-            "shared:QA"
-          ],
-          "kind": "shared_source_contract_preflight",
-          "status": "REVIEW",
-          "candidate_only": true,
-          "production_ready": false,
-          "source_commit": "f4e06590103b66c0d98e47930be82adc64db3368",
-          "report": "docs/wallpapers/audit/2026-11-24/p0-shared-contract-preflight.md",
-          "exporter": "scripts/wallpapers/preflight_shared_inputs.py",
-          "exporter_sha256_local": "2a4ad4dc569eb21c5700908084db361df914af37d3f7f09ce5c1b92d6e5a0f8a",
-          "report_sha256_local": "ee1608371ac8e716bf2a7cee25007f709b6450ca058bdf4618b6b8f2be70f756",
-          "exporter_commit": "7474bced292f1211a47426515fa4844f30a61ee7",
-          "report_commit": "1580b40c2c2dd3c18093c4821c29edcd59dec909",
-          "exporter_text_readback_equal": true,
-          "report_text_readback_equal": true,
-          "remote_metadata_records_read": 20,
-          "metadata_png_hash_declarations_match": 20,
-          "metadata_png_length_declarations_match": 18,
-          "metadata_atlas_rectangles_checked": 64,
-          "metadata_atlas_overlap_pairs": 0,
-          "shared_sources_done": 13,
-          "shared_sources_rework": 7,
-          "local_png_checks_pass": 2,
-          "local_metadata_checks_pass": 2,
-          "local_regression_assertions_pass": 8,
-          "strict_export_input_gate": false,
-          "local_pngs_missing": 18,
-          "full_audit_executed": false,
-          "new_pngs": 0,
-          "new_done": 0,
-          "generations_used": 0,
-          "generations_rejected": 0,
-          "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
-          "additional_gate": "SHARED_STRICT_EXPORT_REQUIRES_20_DONE",
-          "resume_condition": "Do not repeat same archive scans or binary endpoints. Obtain working complete binary checkout or new exact archives and repair seven source defects. Preflight lists all incomplete inputs; full QA remains separate. Prioritize actual artistic BASE; do not generate crowns on rejected roots.",
-          "created_at": "2026-11-24T21:05:23Z"
-        },
-        "last_cumulus_clipping_fixture": {
-          "id": "wallpapers-20261125T0000Z-cumulus-sprite-check",
-          "run_id": "wallpapers-20261125T0000Z-cumulus-sprite-check",
-          "task_ids": [
-            "shared:PREVIEW"
-          ],
-          "scene_ids": [
-            "zyrardow-kosciol",
-            "warszawa-pkin"
-          ],
-          "kind": "shared_cumulus_sprite_clipping",
-          "status": "REVIEW",
-          "candidate_only": true,
-          "production_ready": false,
-          "source_commit": "73fed4e0c27f8cb36c2fe7efefaa09c0469cfbb5",
-          "repo_path": "assets/wallpapers/candidates/shared-cumulus-clipping-v1/wrong-wrap-visible-crops-fixture.png",
-          "artifacts": [
-            {
-              "path": "assets/wallpapers/candidates/shared-cumulus-clipping-v1/wrong-wrap-visible-crops-fixture.png",
-              "durable_uri": "https://github.com/husk007/AA-launcher-/blob/a740823d3d937852a2bfff33a106bc71d390cd43/assets/wallpapers/candidates/shared-cumulus-clipping-v1/wrong-wrap-visible-crops-fixture.png",
-              "bytes": 895,
-              "sha256": "c96bf3ffca4fb8266f085ab47f85cd091e2617f3436adb8d57425754c97922ac",
-              "git_blob_sha": "acb46fdd9ed282d7110c64e96b1a2309d09b6686",
-              "media_type": "image/png",
-              "width": 512,
-              "height": 160,
-              "mode": "RGBA",
-              "alpha_min": 0,
-              "alpha_max": 255,
-              "opaque_pixels": 76820,
-              "transparent_pixels": 5100,
-              "candidate": true,
-              "production_ready": false,
-              "review_status": "REVIEW",
-              "source": "assets/wallpapers/shared/cloud_cumulus.png",
-              "source_sha256": "0b994611f553b51266f6d8a74bd95ce6f17cc3c50d9a6356fb416fa2c7a5e983",
-              "source_commit": "73fed4e0c27f8cb36c2fe7efefaa09c0469cfbb5",
-              "method": "Four exact 128x160 error-mask crops comparing modulo wrap vs clipped sprite against actual rejected BASE fixture alpha. Not a runtime layer.",
-              "verified_at": "2026-11-25T00:03:00Z",
-              "verified_commit": "a740823d3d937852a2bfff33a106bc71d390cd43",
-              "remote_bytes_sha256_verified": true,
-              "verification": "Full remote PNG readback decoded in Python; bytes exactly equal local file; hashlib SHA-256 match.",
-              "report": "docs/wallpapers/audit/2026-11-25/p0-cumulus-sprite-clipping.md"
-            }
-          ],
-          "report": "docs/wallpapers/audit/2026-11-25/p0-cumulus-sprite-clipping.md",
-          "report_blob_sha": "8dc75a5c4767643cf5ecb085976f8ec68cacf620",
-          "report_commit": "a740823d3d937852a2bfff33a106bc71d390cd43",
-          "report_text_readback": true,
-          "local_exact_source_pngs": 7,
-          "local_cloud_composites": 12,
-          "local_baselines": 4,
-          "local_file_checks_pass": 24,
-          "opaque_foreground_test_occurrences": 395014,
-          "opaque_foreground_leaks": 0,
-          "changes_outside_sprite": 0,
-          "offscreen_exact_baseline_cases": 4,
-          "wrong_wrap_phantom_pixels": [
-            490204,
-            249227,
-            0,
-            240977,
-            490204
-          ],
-          "idat_saved_bytes": 33745,
-          "new_pngs": 1,
-          "new_production_pngs": 0,
-          "new_done": 0,
-          "generations_used": 0,
-          "generations_rejected": 0,
-          "full_audit_executed": false,
-          "visual_review": "Clipping and foreground occlusion visually consistent in day fixtures; cloud too bright against dark diagnostic background without color adaptation; no final style/animation approval.",
-          "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
-          "resume_condition": "Do not repeat clipping QA without changed source or renderer. Obtain complete native inputs and repair seven shared defects; actual Hiellego corrected master / planting evidence and occluder composition needed.",
-          "published_commit": "a740823d3d937852a2bfff33a106bc71d390cd43",
-          "created_at": "2026-11-25T00:03:00Z"
-        },
-        "last_combined_weather_recovery": {
-          "id": "wallpapers-20261125T0604Z-recover-combined-weather",
-          "run_id": "wallpapers-20261125T0604Z-recover-combined-weather",
-          "recovered_run": "wallpapers-20261125T0503Z-combined-weather-native",
-          "task_ids": [
-            "shared:FOG_FAR",
-            "shared:FOG_NEAR",
-            "shared:RAIN_FINE",
-            "shared:RAIN_HEAVY",
-            "shared:PREVIEW"
-          ],
-          "scene_ids": [
-            "zyrardow-kosciol",
-            "warszawa-pkin"
-          ],
-          "kind": "recovered_combined_weather_fixture",
-          "status": "REVIEW",
-          "candidate_only": true,
-          "production_ready": false,
-          "source_commit": "13bf64f57bb49b282151d2d9d4f54aa47384bbda",
-          "report": "docs/wallpapers/audit/2026-11-25/p0-combined-weather-recovery.md",
-          "local_archive": "DriveDeck-P0-combined-weather-QA.zip",
-          "local_archive_sha256": "1c6d73c63bbabb7a925630538fbfc2a817d9767bdde97b177e583cca8f2de994",
-          "local_archive_bytes": 62614766,
-          "local_source_hash_matches": 12,
-          "local_composites": 32,
-          "local_baselines": 4,
-          "local_single_effects": 12,
-          "local_combined_effects": 16,
-          "local_check_file_pass": 43,
-          "prior_opaque_test_occurrences": 2932342,
-          "prior_leaks": 0,
-          "prior_max_order_delta": 2,
-          "prior_idat_saved_bytes": 66026,
-          "new_composites_this_run": 0,
-          "new_done": 0,
-          "generations_used": 0,
-          "generations_rejected": 0,
-          "full_audit_executed": false,
-          "full_remote_layers_verified": false,
-          "artifacts": [
-            {
-              "path": "assets/wallpapers/candidates/shared-combined-weather-v1/weather-order-native-crop-fixture.png",
-              "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fcbb515fe32cbe6437fd41673f67cd9aef6b43cc/assets/wallpapers/candidates/shared-combined-weather-v1/weather-order-native-crop-fixture.png",
-              "sha256": "404de09c276f5c33ac2315e33f43419b9e2746fe07a190d9f0de46086df13daa",
-              "bytes": 811,
-              "media_type": "image/png",
-              "git_blob_sha": "0f5b11c22d56f6d6dc420d2525f5fa8924fe6a69",
-              "width": 32,
-              "height": 16,
-              "mode": "RGBA",
-              "alpha_min": 255,
-              "alpha_max": 255,
-              "candidate": true,
-              "production_ready": false,
-              "verified_at": "2026-11-25T06:09:00Z",
-              "verified_commit": "fcbb515fe32cbe6437fd41673f67cd9aef6b43cc",
-              "remote_bytes_sha256_verified": true,
-              "verification": "Full remote base64 decoded in Python, exact bytes equal archived crop, hashlib SHA-256 match."
-            }
-          ],
-          "failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
-          "resume_condition": "Do not repeat combined blend-order QA or identical transfer attempts. Resume on accepted BASE and documented local DEPTH/occluders, improved daytime fine-rain visibility, and full native binary transfer. Independently continue another ready P0 task.",
-          "created_at": "2026-11-25T06:09:00Z",
-          "published_commit": "fcbb515fe32cbe6437fd41673f67cd9aef6b43cc"
-        },
-        "splash_contact_fixture": {
-          "report": "docs/wallpapers/audit/2026-11-26/p0-splash-contact-fixture.json",
-          "candidate_path": "assets/wallpapers/candidates/shared-splash-contact-v1/splash-23-fixture.png",
-          "impact_pivot": [
-            84,
-            124
-          ],
-          "status": "PASS_DIAGNOSTIC_ONLY",
-          "failure_key": "SPLASH_CONTACT_NEEDS_WET_SURFACE_AND_LOCAL_DEPTH",
-          "resume_condition": "Do not repeat this contact-pivot experiment on unchanged fixtures. Resume with approved wet-surface mask, local depth/occlusion, per-cell pivots and actual target scale. Existing PREVIEW failure key and native full-colour transport block remain."
-        },
-        "last_recovered_weather_runner": {
-          "report": "docs/wallpapers/audit/2026-11-27/p0-recovered-weather-qa-runner.json",
-          "run_id": 45920293970,
-          "conclusion": "failure",
-          "failure_key": "NATIVE_QA_RUNNER_NO_EXECUTION_EVIDENCE",
-          "recorded_steps": 0,
-          "artifacts": 0
-        }
+        ]
       },
       "notes": [
         "2026-11-22T23:10:06.789Z: Dwa rzeczywiste podglądy QA chmur overcast zapisane i zdalnie odczytane (512x288 RGBA, SHA-256 potwierdzone). Dostępne pochodzenie i rejestracja źródła; ponowienie obrazu ujawnia szwy, ale oryginał ma tileable=false. Pełny 20-materiałowy contact_sheet i tile_edges nadal brak; REVIEW, nie DONE. W tej sesji duże oryginały (> limit złącza) zwróciły puste binaria, próba zbiorczego montażu zakończyła się błędem środowiska. Nie generowano nowych pikseli artystycznych ani nie zmieniano shared DONE.",
@@ -14696,21 +14623,14 @@
         "2026-11-27T01:04:00Z: New fixture-only native checkout runner for imported rain/fog and real Hiellego BASE/sky published; local synthetic checks 10/10, Actions run 45920293970 failed with no recorded steps/artifacts and logs 404. No actual new composite or native readback. Keep REVIEW and previous dependencies; do not repeat runner without changed execution access. docs/wallpapers/audit/2026-11-27/p0-recovered-weather-qa-runner.json",
         "2026-11-27T02:08:00Z: P0 native Termux handoff: published separate authorized checkout wrapper, 10/10 local synthetic/ mocked tests PASS, script full text readback exact and local hashlib SHA-256. Native execution still pending; no new PNG/composites/DONE, no full material audit or animation/APK. Wrapper uses existing exporter, candidate-only branch and exact remote byte/SHA-256 checks before opening PR; no main writes from phone. No unchanged Actions retry. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-27/p0-native-termux-handoff.json",
         "2026-11-27T05:08:00Z: P0 independent native handoff integrity: 36/36 real archived church/PKiN native composites (58,560,832 B) verified against recorded SHA-256, size, opaque RGBA and archived audit_assets core; 36/36 independent Pillow/NumPy native delta metrics match. New exporter receipt gate verifies 13 sources plus master, actual native canvas, labels, pixel metrics and exact panel pixels. 7/7 archive negative cases plus 7/7 synthetic-registry integration negative cases rejected, including hash-consistent miniature/nonopaque/wrong panel. Integration fixture reused actual archived PKiN composites under test labels, not a Hiellego render. No new production PNG/composites, no full native Hiellego execution, no art, APK/animation or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, full QA 0/49, shared 13/22 DONE. Preserve existing failure keys; no repeat without changed inputs. docs/wallpapers/audit/2026-11-27/p0-native-handoff-integrity.json",
-        "2026-11-27T06:12:23Z: P0 fractional cumulus filtering: 7/7 actual archived source SHA-256 matches; 8 cases across two rejected native BASE fixtures, 20 new local full native composites (4 baselines + 16 variants), 29 local audit core checks PASS. Weighted source-over oracle max 1; naive straight-RGB filtering differs by >=3 in 474 pixel occurrences (>=8: 64, max 12/255), 487,298 opaque support occurrences, zero leaks. Contact sheet and enlarged actual edge reviewed; differences small, no approval. One full native two-color indexed diagnostic mask (79 pixels, 485 B) published and full remote bytes verified in Python hashlib; replay script published. Full color composites retained locally, not runtime. No new art, full audit, APK/animation or DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, full scene QA 0/49, shared 13/22 DONE. Preserve prior failure keys; no repeat without changed inputs. docs/wallpapers/audit/2026-11-27/p0-cumulus-fractional-sampling.json"
+        "2026-11-27T06:12:23Z: P0 fractional cumulus filtering: 7/7 actual archived source SHA-256 matches; 8 cases across two rejected native BASE fixtures, 20 new local full native composites (4 baselines + 16 variants), 29 local audit core checks PASS. Weighted source-over oracle max 1; naive straight-RGB filtering differs by >=3 in 474 pixel occurrences (>=8: 64, max 12/255), 487,298 opaque support occurrences, zero leaks. Contact sheet and enlarged actual edge reviewed; differences small, no approval. One full native two-color indexed diagnostic mask (79 pixels, 485 B) published and full remote bytes verified in Python hashlib; replay script published. Full color composites retained locally, not runtime. No new art, full audit, APK/animation or DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, accepted BASE 0/49, full scene QA 0/49, shared 13/22 DONE. Preserve prior failure keys; no repeat without changed inputs. docs/wallpapers/audit/2026-11-27/p0-cumulus-fractional-sampling.json",
+        "2026-12-22: przyjęte. docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json"
       ],
       "queue_order": 45,
       "attempts": 16,
-      "updated_at": "2026-12-22T16:36:59Z",
-      "failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
-      "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
+      "updated_at": "2026-12-22T16:57:24Z",
       "last_failed_condition_checked_at": "2026-11-25T06:09:00Z",
-      "lease": {
-        "run_id": "wallpapers-20261222T1637Z-shared-close",
-        "started_at": "2026-12-22T16:36:59Z",
-        "heartbeat_at": "2026-12-22T16:36:59Z",
-        "expires_at": "2026-12-22T18:36:59Z",
-        "previous_status": "REVIEW"
-      },
+      "lease": null,
       "latest_export_preflight": "docs/wallpapers/audit/2026-11-25/p0-runtime-eligibility.json",
       "latest_native_handoff": {
         "run_id": "wallpapers-20261127T0205Z-native-termux-handoff",
@@ -14735,12 +14655,12 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "COMPLETE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REVIEW",
         "original_failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
         "original_resume_condition": "Do not repeat fractional filtering, integer clipping or other unchanged diagnostic variants on the same sources. Resume shared PREVIEW on actual authorized native checkout with corrected, verified source layers, accepted BASE/local DEPTH and actual renderer evidence. Keep Hiellego geometry and root correction prioritized; no crowns on rejected roots. No new production acceptance.",
-        "next_action": "Po przyjęciu shared:LEAF_PARTICLES złożyć contact_sheet.png, tile_edges.png i preview_report.json z 20 materiałów na zaakceptowanej scenie lokalnej; potem shared:QA.",
+        "next_action": "Gotowe.",
         "source_candidates": [
           "assets/wallpapers/shared/previews/qa_overcast_dark_light.png",
           "assets/wallpapers/shared/previews/qa_overcast_repeat_2x2.png",
@@ -14756,16 +14676,349 @@
           "assets/wallpapers/candidates/shared-cumulus-clipping-v1/wrong-wrap-visible-crops-fixture.png"
         ],
         "prior_handoffs": [],
-        "best_version": null,
-        "accepted_for_repair": false,
-        "progress_evidence_required": true
-      }
+        "best_version": "shared-leaves-v2-20261222",
+        "accepted_for_repair": true,
+        "progress_evidence_required": true,
+        "last_result": "PASS",
+        "resolved_failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
+        "resolved_resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe."
+      },
+      "qa_history": [
+        {
+          "at": "2026-12-22T16:57:24Z",
+          "previous_qa": {
+            "status": "BLOCKED",
+            "report_path": "assets/wallpapers/shared/previews/preview_report.json",
+            "source_verified": "10/20 original shared source rasters with source SHA-256 matching BACKLOG",
+            "visual_review": "PASS diagnostic only: dark/light/brick, alpha and 2x2 hard repeat viewed",
+            "production_acceptance": false,
+            "remaining_contract_outputs": [
+              "assets/wallpapers/shared/previews/contact_sheet.png",
+              "assets/wallpapers/shared/previews/tile_edges.png"
+            ],
+            "failure_key": "shared-native-github-actions-presteps-failure",
+            "resumption_condition": "Next run: check if GitHub Actions can start steps; if yes run workflow_dispatch for shared-native-preview.yml or re-trigger by a minimal qualified workflow change. Otherwise obtain a fully mountable checkout of 20 shared PNGs and frozen Hiellego BASE. Never claim pixel QA before runner output exists and is visually inspected.",
+            "batch4_report_path": "assets/wallpapers/shared/previews/qa_weather_4_report.json",
+            "batch4_sources": [
+              "cloud_overcast",
+              "fog_far",
+              "rain_fine",
+              "snow_particles"
+            ],
+            "batch4_visual_review": "pass on two 4-source diagnostic images; seam artifact seen on overcast repeat",
+            "last_report": "assets/wallpapers/shared/previews/qa_shared_available_10_report.json",
+            "reviewed_at": "2026-11-23T02:08:03.669Z",
+            "checks": [
+              {
+                "name": "Two more real-source weather diagnostics, 4 sources, remote SHA256 and visual QA",
+                "result": "PASS_DIAGNOSTIC_ONLY"
+              },
+              {
+                "name": "Full 20 material contact sheet, native scale + scene checks",
+                "result": "NOT_DONE"
+              },
+              {
+                "name": "Ten true source PNGs, alpha, 3 contrast backgrounds, hard 2x2 repeat, all source SHA-256 matches",
+                "result": "PASS_DIAGNOSTIC_ONLY",
+                "evidence": "Two 960x216 PNGs with post-publish full byte SHA-256 verification; leaf_particles and splash_particles are new distinct source coverage."
+              },
+              {
+                "name": "Full native 20-source previews and in-scene composite",
+                "result": "NOT_DONE"
+              }
+            ],
+            "notes": "10/20 sources have reduced original-pixel QA; 2 newly covered since prior 8; full contract outstanding.",
+            "runner_attempt": {
+              "at": "2026-11-23T03:09:12.690Z",
+              "url": "https://github.com/husk007/AA-launcher-/actions/runs/45104101736",
+              "conclusion": "failure",
+              "reported_step_count": 0
+            },
+            "gate_note_20261124": "Created independently testable native BASE pixel gate for full shared fixture composites; 6 synthetic tests PASS locally. Full 20-source repository PNG run and visual review NOT executed; shared PREVIEW remains REVIEW.",
+            "gate_tool": "scripts/wallpapers/verify_base_layers.py",
+            "gate_tests": "scripts/wallpapers/test_verify_base_layers.py",
+            "gate_scope": "technical fixture; Hiellego BASE remains REWORK and roots rejected; no production approval",
+            "gate_note_20261124_metadata": "Real cirrus metadata exposes eager .get() crash; exact adjacency and native edge measurements fixed. 10 local helper tests PASS. Native source execution/visual review pending.",
+            "metadata_gate_report": "docs/wallpapers/audit/2026-11-24/p0-shared-metadata-repeat-gate.json",
+            "last_partial_fixture": {
+              "run_id": "wallpapers-20261124T1101Z-fog-repeat-native",
+              "at": "2026-11-24T11:06:00Z",
+              "kind": "shared_fog_horizontal_repeat_contract_review",
+              "task_ids": [
+                "shared:FOG_FAR",
+                "shared:FOG_NEAR",
+                "shared:PREVIEW"
+              ],
+              "scene_ids": [
+                "zyrardow-kosciol",
+                "warszawa-pkin"
+              ],
+              "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
+              "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
+              "artifact": {
+                "path": "assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
+                "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-preview-fog-v1/fog-repeat-sampled-fixture.png",
+                "bytes": 2100,
+                "sha256": "0cc69c7ff54f89342db2f93fd3ff69111fd073ae2bba0b435106b32c0b92d9a4",
+                "git_blob_sha": "ea85165c818e5a5f6f8efefdd2005bf187781337",
+                "media_type": "image/png",
+                "width": 160,
+                "height": 90,
+                "mode": "RGBA",
+                "alpha_min": 0,
+                "alpha_max": 36,
+                "transparent_pixels": 10204,
+                "partial_alpha_pixels": 4196,
+                "candidate": true,
+                "production_ready": false,
+                "review_status": "REVIEW",
+                "source_paths": [
+                  "assets/wallpapers/shared/fog_far.png",
+                  "assets/wallpapers/shared/fog_near.png"
+                ],
+                "source_commit": "52911bede860c3174f2ef909e28b3e48f70bc3a7",
+                "method": "Exact 80x45 RGBA pixel-center samples, horizontally duplicated; far top near bottom; diagnostic only, not native fog master",
+                "observed_at": "2026-11-24T11:06:00Z",
+                "report": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md"
+              },
+              "source_full_connector_sha256_matches": 2,
+              "source_full_local_hashlib_matches": 0,
+              "source_sample_rgba_hashlib_matches": 2,
+              "source_base_local_hashlib_matches": 6,
+              "source_min_repeat_gap_px": {
+                "fog_far": 152,
+                "fog_near": 275
+              },
+              "local_composites": 4,
+              "local_baselines": 2,
+              "local_file_checks_pass": 15,
+              "far_leaks_opaque": 0,
+              "production_ready": false
+            },
+            "full_audit_executed": false,
+            "new_dependency_defect": "FOG_FAR/FOG_NEAR horizontal repeat, SNOW_FALL/HAIL atlas, RAIN_FINE/RAIN_HEAVY repeat contract reopened",
+            "last_native_recovery": {
+              "run_id": "wallpapers-20261124T2001Z-native-source-recovery",
+              "report": "docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md",
+              "local_originals_verified": 8,
+              "local_shared_originals_verified": 2,
+              "missing_shared_local": 18,
+              "missing_hiellego_local": 5,
+              "full_audit_executed": false
+            },
+            "last_contract_preflight": {
+              "id": "wallpapers-20261124T2101Z-shared-contract-index",
+              "run_id": "wallpapers-20261124T2101Z-shared-contract-index",
+              "task_ids": [
+                "shared:PREVIEW",
+                "shared:QA"
+              ],
+              "kind": "shared_source_contract_preflight",
+              "status": "REVIEW",
+              "candidate_only": true,
+              "production_ready": false,
+              "source_commit": "f4e06590103b66c0d98e47930be82adc64db3368",
+              "report": "docs/wallpapers/audit/2026-11-24/p0-shared-contract-preflight.md",
+              "exporter": "scripts/wallpapers/preflight_shared_inputs.py",
+              "exporter_sha256_local": "2a4ad4dc569eb21c5700908084db361df914af37d3f7f09ce5c1b92d6e5a0f8a",
+              "report_sha256_local": "ee1608371ac8e716bf2a7cee25007f709b6450ca058bdf4618b6b8f2be70f756",
+              "exporter_commit": "7474bced292f1211a47426515fa4844f30a61ee7",
+              "report_commit": "1580b40c2c2dd3c18093c4821c29edcd59dec909",
+              "exporter_text_readback_equal": true,
+              "report_text_readback_equal": true,
+              "remote_metadata_records_read": 20,
+              "metadata_png_hash_declarations_match": 20,
+              "metadata_png_length_declarations_match": 18,
+              "metadata_atlas_rectangles_checked": 64,
+              "metadata_atlas_overlap_pairs": 0,
+              "shared_sources_done": 13,
+              "shared_sources_rework": 7,
+              "local_png_checks_pass": 2,
+              "local_metadata_checks_pass": 2,
+              "local_regression_assertions_pass": 8,
+              "strict_export_input_gate": false,
+              "local_pngs_missing": 18,
+              "full_audit_executed": false,
+              "new_pngs": 0,
+              "new_done": 0,
+              "generations_used": 0,
+              "generations_rejected": 0,
+              "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
+              "additional_gate": "SHARED_STRICT_EXPORT_REQUIRES_20_DONE",
+              "resume_condition": "Do not repeat same archive scans or binary endpoints. Obtain working complete binary checkout or new exact archives and repair seven source defects. Preflight lists all incomplete inputs; full QA remains separate. Prioritize actual artistic BASE; do not generate crowns on rejected roots.",
+              "created_at": "2026-11-24T21:05:23Z"
+            },
+            "last_cumulus_clipping_fixture": {
+              "id": "wallpapers-20261125T0000Z-cumulus-sprite-check",
+              "run_id": "wallpapers-20261125T0000Z-cumulus-sprite-check",
+              "task_ids": [
+                "shared:PREVIEW"
+              ],
+              "scene_ids": [
+                "zyrardow-kosciol",
+                "warszawa-pkin"
+              ],
+              "kind": "shared_cumulus_sprite_clipping",
+              "status": "REVIEW",
+              "candidate_only": true,
+              "production_ready": false,
+              "source_commit": "73fed4e0c27f8cb36c2fe7efefaa09c0469cfbb5",
+              "repo_path": "assets/wallpapers/candidates/shared-cumulus-clipping-v1/wrong-wrap-visible-crops-fixture.png",
+              "artifacts": [
+                {
+                  "path": "assets/wallpapers/candidates/shared-cumulus-clipping-v1/wrong-wrap-visible-crops-fixture.png",
+                  "durable_uri": "https://github.com/husk007/AA-launcher-/blob/a740823d3d937852a2bfff33a106bc71d390cd43/assets/wallpapers/candidates/shared-cumulus-clipping-v1/wrong-wrap-visible-crops-fixture.png",
+                  "bytes": 895,
+                  "sha256": "c96bf3ffca4fb8266f085ab47f85cd091e2617f3436adb8d57425754c97922ac",
+                  "git_blob_sha": "acb46fdd9ed282d7110c64e96b1a2309d09b6686",
+                  "media_type": "image/png",
+                  "width": 512,
+                  "height": 160,
+                  "mode": "RGBA",
+                  "alpha_min": 0,
+                  "alpha_max": 255,
+                  "opaque_pixels": 76820,
+                  "transparent_pixels": 5100,
+                  "candidate": true,
+                  "production_ready": false,
+                  "review_status": "REVIEW",
+                  "source": "assets/wallpapers/shared/cloud_cumulus.png",
+                  "source_sha256": "0b994611f553b51266f6d8a74bd95ce6f17cc3c50d9a6356fb416fa2c7a5e983",
+                  "source_commit": "73fed4e0c27f8cb36c2fe7efefaa09c0469cfbb5",
+                  "method": "Four exact 128x160 error-mask crops comparing modulo wrap vs clipped sprite against actual rejected BASE fixture alpha. Not a runtime layer.",
+                  "verified_at": "2026-11-25T00:03:00Z",
+                  "verified_commit": "a740823d3d937852a2bfff33a106bc71d390cd43",
+                  "remote_bytes_sha256_verified": true,
+                  "verification": "Full remote PNG readback decoded in Python; bytes exactly equal local file; hashlib SHA-256 match.",
+                  "report": "docs/wallpapers/audit/2026-11-25/p0-cumulus-sprite-clipping.md"
+                }
+              ],
+              "report": "docs/wallpapers/audit/2026-11-25/p0-cumulus-sprite-clipping.md",
+              "report_blob_sha": "8dc75a5c4767643cf5ecb085976f8ec68cacf620",
+              "report_commit": "a740823d3d937852a2bfff33a106bc71d390cd43",
+              "report_text_readback": true,
+              "local_exact_source_pngs": 7,
+              "local_cloud_composites": 12,
+              "local_baselines": 4,
+              "local_file_checks_pass": 24,
+              "opaque_foreground_test_occurrences": 395014,
+              "opaque_foreground_leaks": 0,
+              "changes_outside_sprite": 0,
+              "offscreen_exact_baseline_cases": 4,
+              "wrong_wrap_phantom_pixels": [
+                490204,
+                249227,
+                0,
+                240977,
+                490204
+              ],
+              "idat_saved_bytes": 33745,
+              "new_pngs": 1,
+              "new_production_pngs": 0,
+              "new_done": 0,
+              "generations_used": 0,
+              "generations_rejected": 0,
+              "full_audit_executed": false,
+              "visual_review": "Clipping and foreground occlusion visually consistent in day fixtures; cloud too bright against dark diagnostic background without color adaptation; no final style/animation approval.",
+              "failure_key": "SHARED_NATIVE_FULL_BYTES_UNAVAILABLE",
+              "resume_condition": "Do not repeat clipping QA without changed source or renderer. Obtain complete native inputs and repair seven shared defects; actual Hiellego corrected master / planting evidence and occluder composition needed.",
+              "published_commit": "a740823d3d937852a2bfff33a106bc71d390cd43",
+              "created_at": "2026-11-25T00:03:00Z"
+            },
+            "last_combined_weather_recovery": {
+              "id": "wallpapers-20261125T0604Z-recover-combined-weather",
+              "run_id": "wallpapers-20261125T0604Z-recover-combined-weather",
+              "recovered_run": "wallpapers-20261125T0503Z-combined-weather-native",
+              "task_ids": [
+                "shared:FOG_FAR",
+                "shared:FOG_NEAR",
+                "shared:RAIN_FINE",
+                "shared:RAIN_HEAVY",
+                "shared:PREVIEW"
+              ],
+              "scene_ids": [
+                "zyrardow-kosciol",
+                "warszawa-pkin"
+              ],
+              "kind": "recovered_combined_weather_fixture",
+              "status": "REVIEW",
+              "candidate_only": true,
+              "production_ready": false,
+              "source_commit": "13bf64f57bb49b282151d2d9d4f54aa47384bbda",
+              "report": "docs/wallpapers/audit/2026-11-25/p0-combined-weather-recovery.md",
+              "local_archive": "DriveDeck-P0-combined-weather-QA.zip",
+              "local_archive_sha256": "1c6d73c63bbabb7a925630538fbfc2a817d9767bdde97b177e583cca8f2de994",
+              "local_archive_bytes": 62614766,
+              "local_source_hash_matches": 12,
+              "local_composites": 32,
+              "local_baselines": 4,
+              "local_single_effects": 12,
+              "local_combined_effects": 16,
+              "local_check_file_pass": 43,
+              "prior_opaque_test_occurrences": 2932342,
+              "prior_leaks": 0,
+              "prior_max_order_delta": 2,
+              "prior_idat_saved_bytes": 66026,
+              "new_composites_this_run": 0,
+              "new_done": 0,
+              "generations_used": 0,
+              "generations_rejected": 0,
+              "full_audit_executed": false,
+              "full_remote_layers_verified": false,
+              "artifacts": [
+                {
+                  "path": "assets/wallpapers/candidates/shared-combined-weather-v1/weather-order-native-crop-fixture.png",
+                  "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fcbb515fe32cbe6437fd41673f67cd9aef6b43cc/assets/wallpapers/candidates/shared-combined-weather-v1/weather-order-native-crop-fixture.png",
+                  "sha256": "404de09c276f5c33ac2315e33f43419b9e2746fe07a190d9f0de46086df13daa",
+                  "bytes": 811,
+                  "media_type": "image/png",
+                  "git_blob_sha": "0f5b11c22d56f6d6dc420d2525f5fa8924fe6a69",
+                  "width": 32,
+                  "height": 16,
+                  "mode": "RGBA",
+                  "alpha_min": 255,
+                  "alpha_max": 255,
+                  "candidate": true,
+                  "production_ready": false,
+                  "verified_at": "2026-11-25T06:09:00Z",
+                  "verified_commit": "fcbb515fe32cbe6437fd41673f67cd9aef6b43cc",
+                  "remote_bytes_sha256_verified": true,
+                  "verification": "Full remote base64 decoded in Python, exact bytes equal archived crop, hashlib SHA-256 match."
+                }
+              ],
+              "failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
+              "resume_condition": "Do not repeat combined blend-order QA or identical transfer attempts. Resume on accepted BASE and documented local DEPTH/occluders, improved daytime fine-rain visibility, and full native binary transfer. Independently continue another ready P0 task.",
+              "created_at": "2026-11-25T06:09:00Z",
+              "published_commit": "fcbb515fe32cbe6437fd41673f67cd9aef6b43cc"
+            },
+            "splash_contact_fixture": {
+              "report": "docs/wallpapers/audit/2026-11-26/p0-splash-contact-fixture.json",
+              "candidate_path": "assets/wallpapers/candidates/shared-splash-contact-v1/splash-23-fixture.png",
+              "impact_pivot": [
+                84,
+                124
+              ],
+              "status": "PASS_DIAGNOSTIC_ONLY",
+              "failure_key": "SPLASH_CONTACT_NEEDS_WET_SURFACE_AND_LOCAL_DEPTH",
+              "resume_condition": "Do not repeat this contact-pivot experiment on unchanged fixtures. Resume with approved wet-surface mask, local depth/occlusion, per-cell pivots and actual target scale. Existing PREVIEW failure key and native full-colour transport block remain."
+            },
+            "last_recovered_weather_runner": {
+              "report": "docs/wallpapers/audit/2026-11-27/p0-recovered-weather-qa-runner.json",
+              "run_id": 45920293970,
+              "conclusion": "failure",
+              "failure_key": "NATIVE_QA_RUNNER_NO_EXECUTION_EVIDENCE",
+              "recorded_steps": 0,
+              "artifacts": 0
+            }
+          }
+        }
+      ]
     },
     {
       "id": "shared:QA",
       "scene_id": null,
       "stage": "QA",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "shared:PREVIEW"
       ],
@@ -14774,20 +15027,75 @@
         "assets/wallpapers/shared/qa_report.json",
         "assets/wallpapers/shared/shared.zip"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/shared_manifest.json",
+          "bytes": 19402,
+          "sha256": "d49a8bfbdbe8ea1ef2107d87e38fe31bcee25389713f1447b743db383bd19d78",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/shared_manifest.json",
+          "git_blob_sha": "8613d1a9295bb69892cabb9201ec23f2b5df0ad9",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/qa_report.json",
+          "bytes": 3024,
+          "sha256": "6b7f37c0f5419d61d69cfb3d21fadd9c5a97c5b4e645e51ed960be5808cb123d",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/qa_report.json",
+          "git_blob_sha": "3643946f492003e1c844c381897162cd699b4ce8",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/shared.zip",
+          "bytes": 21102078,
+          "sha256": "d3f8a178e6b07033886aeca34e19cbac9111fc580fbc99d3185f1fb719114118",
+          "media_type": "application/zip",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/fa164c403edf6b30aedff4d47c39f81fb22f6d96/assets/wallpapers/shared/shared.zip",
+          "git_blob_sha": "9d9a3eac9d6c91a0d9469e5ebcf68683e918a3f2",
+          "verified_at": "2026-12-22T16:57:24Z",
+          "verified_commit": "fa164c403edf6b30aedff4d47c39f81fb22f6d96",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json",
+        "reviewed_at": "2026-12-22T16:57:24Z",
+        "checks": [
+          {
+            "name": "Manifest, raport i ZIP zgodne z plikami",
+            "result": "PASS"
+          },
+          {
+            "name": "Odczyt 43/43 z rewizji 8d83ac5",
+            "result": "PASS"
+          },
+          {
+            "name": "Trzy wykryte wady usunięte",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ]
+      },
       "notes": [
-        "2026-11-24T20:17:12Z: no QA promotion; PREVIEW and seven shared material repairs outstanding. docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md"
+        "2026-11-24T20:17:12Z: no QA promotion; PREVIEW and seven shared material repairs outstanding. docs/wallpapers/audit/2026-11-24/p0-native-source-recovery.md",
+        "2026-12-22: przyjęte. docs/wallpapers/audit/2026-12-22/shared-qa-wiskitki-mszczonow-qa.json"
       ],
       "queue_order": 46,
-      "updated_at": "2026-12-22T16:36:59Z",
-      "lease": {
-        "run_id": "wallpapers-20261222T1637Z-shared-close",
-        "started_at": "2026-12-22T16:36:59Z",
-        "heartbeat_at": "2026-12-22T16:36:59Z",
-        "expires_at": "2026-12-22T18:36:59Z",
-        "previous_status": "TODO"
-      },
+      "updated_at": "2026-12-22T16:57:24Z",
+      "lease": null,
       "attempts": 1
     },
     {
