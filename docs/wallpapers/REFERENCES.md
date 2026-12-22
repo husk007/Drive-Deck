@@ -161,3 +161,7 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 ### Grodzisk Mazowiecki i Skierniewice — materiał drzew (2026-12-22)
 
 - Lipa Horsta Bechtela i jesion użytkownika PanRedaktor, opisane wyżej przy Mszczonowie i Wiskitkach, oba [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): piksele użyte po przeróbce w `grodzisk-mazowiecki-kosciol/trunks_back.png` (tylko lipa), `grodzisk-mazowiecki-kosciol/trunks_front.png` i `skierniewice-palac-prymasowski/trunks_back.png`. Warstwy pozostają na CC BY-SA 4.0; aplikacja musi podać autorów, licencję i fakt zmian. [Raport](audit/2026-12-22/grodzisk-skierniewice-trunks-v1.json).
+
+### Grodzisk Mazowiecki — materiał koron (2026-12-22)
+
+- [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): piksele użyte po przeróbce w `crowns_spring_*`, `crowns_summer_*` i `crowns_autumn_*` Grodziska. Zasięg gałązek pochodzi z warstw pni (Horst Bechtel, PanRedaktor, CC BY-SA 4.0), dlatego warstwy koron są na CC BY-SA 4.0; aplikacja musi podać wszystkich autorów, licencje i fakt zmian. [Raport](audit/2026-12-22/grodzisk-seasons-v1.json).
