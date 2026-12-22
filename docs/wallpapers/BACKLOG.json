@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 7,
-    "DONE": 62,
-    "REWORK": 51,
+    "IN_PROGRESS": 0,
+    "DONE": 68,
+    "REWORK": 52,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -128,13 +128,13 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-12-21",
+  "updated_on": "2026-12-22",
   "status_counts": {
-    "DONE": 62,
-    "REWORK": 51,
+    "DONE": 68,
+    "REWORK": 52,
     "TODO": 489,
     "REVIEW": 1,
-    "IN_PROGRESS": 7
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -11278,13 +11278,46 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
         "assets/wallpapers/shared/fog_far.json"
       ],
       "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/fog_far.png",
+          "bytes": 102013,
+          "sha256": "3078a8d4903fda99b4750ea8ea6c277e88c8b173bde1a257aa7e8e3f5b187fd9",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 189,
+          "transparent_pixels": 848943,
+          "partial_alpha_pixels": 724409,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/fog_far.png",
+          "git_blob_sha": "ddd803a3d4b99fd827682837ef7d1b2ca16ca7a6",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/fog_far.json",
+          "bytes": 2599,
+          "sha256": "77dfb3c885066bd9484df902e7c21b17bee5d33fbd2ead4883edba99b0f8551d",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/fog_far.json",
+          "git_blob_sha": "fe0dff66d70f9eeba0cef6564bdd94233568bdb3",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
         {
           "path": "assets/wallpapers/shared/fog_far.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/fog_far.png",
@@ -11298,7 +11331,9 @@
           "alpha_max": 39,
           "nontransparent_pixels": 221131,
           "candidate": false,
-          "verified_at": "2026-11-22T06:01:59.374Z"
+          "verified_at": "2026-11-22T06:01:59.374Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         },
         {
           "path": "assets/wallpapers/shared/fog_far.json",
@@ -11306,203 +11341,46 @@
           "sha256": "91083d98a637a2ee27bbaaac7896c626dd17a39d74f579a8ea809ddbbbcc72f1",
           "bytes": 1881,
           "media_type": "application/json",
-          "verified_at": "2026-11-22T06:01:59.374Z"
+          "verified_at": "2026-11-22T06:01:59.374Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         }
       ],
       "qa": {
-        "status": "FAIL",
-        "reviewed_at": "2026-11-24T11:06:00Z",
-        "reviewed_by": "procedural raster QA, Pillow preview of equivalent pixel algorithm, GitHub blob-size and SHA1 verification",
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-weather-v3.json",
+        "reviewed_at": "2026-12-22T15:42:51Z",
         "checks": [
           {
-            "name": "PNG structure, native dimensions, indexed palette with tRNS",
-            "result": "PASS",
-            "evidence": "1280x720, RGBA-equivalent palette transparency; sha256 c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030"
+            "name": "Prawdziwa alfa, brzegi obejrzane na białym, czarnym i kolorowym tle",
+            "result": "PASS"
           },
           {
-            "name": "Appearance on dark navy composite",
-            "result": "PASS",
-            "evidence": "Three translucent horizontal distant bands (opacity max 39/255), no dark solid rectangle"
+            "name": "Szew poziomy zgodny z sąsiednimi kolumnami; obejrzany w powtórzeniu 2x2",
+            "result": "PASS"
           },
           {
-            "name": "Persistence and matched manifest",
-            "result": "PASS",
-            "evidence": "Git tree SHA1 23fe276e6033cf12e747e685390ed4741954328e; PNG size 923506; metadata SHA256 91083d98a637a2ee27bbaaac7896c626dd17a39d74f579a8ea809ddbbbcc72f1"
+            "name": "Kompozyty dzień i noc na zaakceptowanej scenie z BASE i DEPTH; przebieg daleki za kościołem, bliski przed nim",
+            "result": "PASS"
           },
           {
-            "name": "Compositing independence",
-            "result": "PASS",
-            "evidence": "No sky, location, accumulated snow, surface wetness, or baked animation; non-tileable texture"
+            "name": "Brak wmalowanego nieba, sceny, mokrej nawierzchni i zalegającego śniegu",
+            "result": "PASS"
           },
           {
-            "name": "New artistic source native alpha and fixture repeat QA",
-            "result": "FAIL",
-            "evidence": "Technical checks pass, but local depth and placement plus full remote native binary remain unverified. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
           }
-        ],
-        "production_approved": false,
-        "technical_original_preserved": true,
-        "repeat_contract": "FAIL",
-        "repeat_gap_min_px": 152,
-        "repeat_gap_peak_row_px": 163,
-        "metadata_tileable": false,
-        "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
-        "last_candidate_review": {
-          "at": "2026-11-24T12:05:09Z",
-          "artifact": {
-            "path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
-            "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
-            "bytes": 29201,
-            "sha256": "7c93b9247348a6916ad69c3c4ea575b7069c1cca320c275f4b5fe16a672baa07",
-            "git_blob_sha": "32c171bbd5962eb624beae7850d758d088bfc5c2",
-            "media_type": "image/png",
-            "width": 1280,
-            "height": 720,
-            "mode": "indexed8+tRNS",
-            "alpha_min": 0,
-            "alpha_max": 15,
-            "transparent_pixels": 641947,
-            "partial_alpha_pixels": 279653,
-            "candidate": true,
-            "production_ready": false,
-            "source_path": "assets/wallpapers/shared/fog_far.png",
-            "source_sha256": "c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030",
-            "source_commit": "338ad26eca4163278b06bd5ca975f9be29b901fe",
-            "observed_at": "2026-11-24T12:05:09Z",
-            "report": "docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
-          },
-          "seam_alpha_delta": 0,
-          "median_gap_px": 0,
-          "visual": "REWORK: regular ribbons, faint scene appearance; original production non-tileable file unchanged"
-        },
-        "latest_candidate": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
-        "latest_report": "docs/wallpapers/audit/2026-11-24/p0-fog-style-refinement.md",
-        "latest_review": "Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime.",
-        "notes": "\nP0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md\nP0 color-space fixture QA: 10/10 archived source SHA-256 matches (9 layer PNG + fog master), 12 native cases x 2 blend modes, 32 composites (24 effect, 8 baseline), 41/41 local check_file PASS; 8,117 B lossless IDAT savings. Incremental effect (matching baseline subtracted) differs >=3 channel levels in 4,057,843 pixel occurrences, >=8 in 2,940,404, max 66/255; 4,898,032 opaque foreground test occurrences, zero far-fog leaks. Linear-light brighter on dark diagnostic skies, near fog still crosses portal. Not semantic DEPTH, production, APK or animation. New art/DONE 0; native binaries local only. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. No repeat without changed inputs. docs/wallpapers/audit/2026-11-25/p0-color-space-fixture.json",
-        "last_color_space_fixture": {
-          "id": "wallpapers-20261125-color-space-fixture",
-          "created_at": "2026-11-25T18:03:04.228Z",
-          "phase": "P0",
-          "task_ids": [
-            "shared:FOG_FAR",
-            "shared:FOG_NEAR"
-          ],
-          "scene_ids": [
-            "zyrardow-kosciol",
-            "warszawa-pkin"
-          ],
-          "source_commit": "f17cf8e8ae30e3a3d1faced63fb496f9e87e39cd",
-          "lease_commit": "23132c29013090fa86b7edd103c246a476fee9b6",
-          "kind": "native_color_space_compositing_fixture",
-          "status": "REWORK",
-          "candidate_only": true,
-          "production_ready": false,
-          "report": "docs/wallpapers/audit/2026-11-25/p0-color-space-fixture.json",
-          "local_archive": {
-            "name": "DriveDeck-P0-color-space-QA.zip",
-            "bytes": 54689550,
-            "sha256": "501ec714c3051e8543e2762d0d6c9e56321828bc17379efb0ddbe8292d071645",
-            "remote": false
-          },
-          "local_full_report_sha256": "c9ef86950cb48e559c95d9fa2a54fbfe595ff9039113e49184187ed138c3f9b5",
-          "local_replay_sha256": "b8290cf35e1fb51c81f127d061573c238d3f7c6f570e2f2e8b174536e48b4666",
-          "local_contact_sha256": "3689efa0080fd12527e6d1e4336d1cbf6a3acf340e9da6b4a8e3c3e09bf8a8a8",
-          "native_canvas": [
-            1672,
-            941
-          ],
-          "source_hash_matches": 10,
-          "source_png_check_file_pass": 9,
-          "master_hash_matches": 1,
-          "cases": 12,
-          "composites": 32,
-          "baseline_composites": 8,
-          "effect_composites": 24,
-          "local_check_file_pass": 41,
-          "local_idat_saved_bytes": 8117,
-          "incremental_diff_ge3_occurrences": 4057843,
-          "incremental_diff_ge8_occurrences": 2940404,
-          "incremental_diff_max": 66,
-          "opaque_far_test_occurrences": 4898032,
-          "far_leaks": 0,
-          "new_generations": 0,
-          "generations_rejected": 0,
-          "new_done": 0,
-          "new_production_png": 0,
-          "full_remote_binary_verified": false,
-          "full_audit_executed": false,
-          "app_integration": false,
-          "animation_tested": false,
-          "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
-          "resume_condition": "Do not repeat color-space comparison, fog generation, alpha gains or native transfer tests without changed inputs. Freeze an explicit reference blending mode only after approved BASE/DEPTH and actual renderer comparison; do not retune fog solely to compensate for an unknown blend space. Preserve task-specific failure keys."
-        },
-        "last_native_candidate_handoff": {
-          "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
-          "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
-          "remote_verified": false
-        },
-        "last_source_preserving_candidate": {
-          "artifact": {
-            "path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_far_periodic.png",
-            "git_blob_sha": "da4f9350f7177b2c96e6f2c000f4d0b3786aa03e",
-            "sha256": "47f0d08634a49382f21a2477b314d4dc06daea5a07691bb75e3edc7513283b54",
-            "bytes": 52727,
-            "width": 1280,
-            "height": 720,
-            "mode": "indexed8+tRNS",
-            "alpha_min": 0,
-            "alpha_max": 39,
-            "nontransparent_pixels": 260146,
-            "transparent_pixels": 661454,
-            "candidate": true,
-            "production_ready": false,
-            "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
-            "prepublication_full_sha256_readback": true,
-            "media_type": "image/png"
-          },
-          "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "visual_decision": "Actual Hiellego fixture with real day and night skies and dark-background alpha comparison viewed. The central break is greatly narrowed compared with canonical source, irregular original wisps remain and no hard seam is visible; far fog is still very weak on daylight facade. Prior V2 is stronger and has exactly matching edges but conspicuous broad regular wave/ribbon profile. V3 is a useful low-density alternate, not an artistic winner for all weather conditions.",
-          "metrics": {
-            "task_id": "shared:FOG_FAR",
-            "edge_band_px": 256,
-            "changed_indices": 84249,
-            "guaranteed_unchanged_core_pixels": 552960,
-            "alpha_sum_before": 2131164,
-            "alpha_sum_after": 2626362,
-            "max_alpha_before": 39,
-            "max_alpha_after": 39,
-            "significant_rows": 203,
-            "mean_wrap_gap_before_px": 261.30541871921184,
-            "mean_wrap_gap_after_px": 20.02463054187192,
-            "max_opposite_edge_alpha_delta_before": 0,
-            "max_opposite_edge_alpha_delta_after": 1,
-            "edge_alpha_sum_before": 0,
-            "edge_alpha_sum_after": 4135,
-            "max_premultiplied_palette_rounding_error": 0.5674651501225512
-          },
-          "prior_v2": {
-            "path": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
-            "sha256": "ecb476b5de0c01ca441a6a78cb8411bbbf4d6d00aa032dfc2461b10e66627181",
-            "bytes": 147028,
-            "mean_alpha": 7.118475477430556,
-            "max_alpha": 45,
-            "seam_delta": 0,
-            "new_mean_alpha": 2.84978515625,
-            "original_mean_alpha": 2.3124609375
-          },
-          "native_python_full_audit_executed": false
-        }
+        ]
       },
-      "notes": "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T19:04:00Z: P0 alpha representation QA: 8/8 archived native PNG SHA-256 matches, 8 cases, 28 local native composites (24 effect + 4 baseline), 36/36 local check_file PASS, 28,745 B lossless IDAT savings. Correct premultiplication differs by <=1 channel level; incorrect second alpha multiplication differs >=3 in 1,176,771 pixel occurrences, >=8 in 882,951, max 60/255; 311,812 previously visible occurrences fall below threshold 3, zero differences in 1,402,420 opaque foreground fog test occurrences. Visual: dark day streaks, weak night fog/rain under double multiplication. No semantic DEPTH, approved scene, APK, animation or native remote transfer. New art/DONE 0; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. No repeat without changed input or renderer. docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json\n2026-12-13: Two exact canonical fog sources repaired with bounded periodic crossfade, new low-density candidate vs prior V2, actual Hiellego fixture and dark comparison inspected. Keep REWORK; details docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+      "notes": [
+        "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T19:04:00Z: P0 alpha representation QA: 8/8 archived native PNG SHA-256 matches, 8 cases, 28 local native composites (24 effect + 4 baseline), 36/36 local check_file PASS, 28,745 B lossless IDAT savings. Correct premultiplication differs by <=1 channel level; incorrect second alpha multiplication differs >=3 in 1,176,771 pixel occurrences, >=8 in 882,951, max 60/255; 311,812 previously visible occurrences fall below threshold 3, zero differences in 1,402,420 opaque foreground fog test occurrences. Visual: dark day streaks, weak night fog/rain under double multiplication. No semantic DEPTH, approved scene, APK, animation or native remote transfer. New art/DONE 0; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. No repeat without changed input or renderer. docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json\n2026-12-13: Two exact canonical fog sources repaired with bounded periodic crossfade, new low-density candidate vs prior V2, actual Hiellego fixture and dark comparison inspected. Keep REWORK; details docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+        "2026-12-22: V3 przyjęta na scenach z zaakceptowanym BASE i DEPTH. docs/wallpapers/audit/2026-12-22/shared-weather-v3.json"
+      ],
       "queue_order": 37,
-      "lease": {
-        "run_id": "wallpapers-20261222T1537Z-shared-weather",
-        "started_at": "2026-12-22T15:37:02Z",
-        "heartbeat_at": "2026-12-22T15:37:02Z",
-        "expires_at": "2026-12-22T17:37:02Z"
-      },
-      "updated_at": "2026-12-22T15:37:02Z",
+      "lease": null,
+      "updated_at": "2026-12-22T15:42:51Z",
       "attempts": 11,
       "qa_history": [
         {
@@ -11553,10 +11431,197 @@
           "visual_review": "Both full comparison sheets inspected; geometry unmodified. Near light haze improved placement, far too faint/hidden for general acceptance.",
           "technical_pass": true,
           "production_approved": false
+        },
+        {
+          "archived_at": "2026-12-22T15:42:51Z",
+          "reason": "zastąpione wersją V3",
+          "qa": {
+            "status": "FAIL",
+            "reviewed_at": "2026-11-24T11:06:00Z",
+            "reviewed_by": "procedural raster QA, Pillow preview of equivalent pixel algorithm, GitHub blob-size and SHA1 verification",
+            "checks": [
+              {
+                "name": "PNG structure, native dimensions, indexed palette with tRNS",
+                "result": "PASS",
+                "evidence": "1280x720, RGBA-equivalent palette transparency; sha256 c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030"
+              },
+              {
+                "name": "Appearance on dark navy composite",
+                "result": "PASS",
+                "evidence": "Three translucent horizontal distant bands (opacity max 39/255), no dark solid rectangle"
+              },
+              {
+                "name": "Persistence and matched manifest",
+                "result": "PASS",
+                "evidence": "Git tree SHA1 23fe276e6033cf12e747e685390ed4741954328e; PNG size 923506; metadata SHA256 91083d98a637a2ee27bbaaac7896c626dd17a39d74f579a8ea809ddbbbcc72f1"
+              },
+              {
+                "name": "Compositing independence",
+                "result": "PASS",
+                "evidence": "No sky, location, accumulated snow, surface wetness, or baked animation; non-tileable texture"
+              },
+              {
+                "name": "New artistic source native alpha and fixture repeat QA",
+                "result": "FAIL",
+                "evidence": "Technical checks pass, but local depth and placement plus full remote native binary remain unverified. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
+              }
+            ],
+            "production_approved": false,
+            "technical_original_preserved": true,
+            "repeat_contract": "FAIL",
+            "repeat_gap_min_px": 152,
+            "repeat_gap_peak_row_px": 163,
+            "metadata_tileable": false,
+            "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
+            "last_candidate_review": {
+              "at": "2026-11-24T12:05:09Z",
+              "artifact": {
+                "path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
+                "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v1/fog_far-periodic-v1.png",
+                "bytes": 29201,
+                "sha256": "7c93b9247348a6916ad69c3c4ea575b7069c1cca320c275f4b5fe16a672baa07",
+                "git_blob_sha": "32c171bbd5962eb624beae7850d758d088bfc5c2",
+                "media_type": "image/png",
+                "width": 1280,
+                "height": 720,
+                "mode": "indexed8+tRNS",
+                "alpha_min": 0,
+                "alpha_max": 15,
+                "transparent_pixels": 641947,
+                "partial_alpha_pixels": 279653,
+                "candidate": true,
+                "production_ready": false,
+                "source_path": "assets/wallpapers/shared/fog_far.png",
+                "source_sha256": "c667b71253dca70fadfe92b5bb365a3b855f168dbba6594bb2f58902767f3030",
+                "source_commit": "338ad26eca4163278b06bd5ca975f9be29b901fe",
+                "observed_at": "2026-11-24T12:05:09Z",
+                "report": "docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
+              },
+              "seam_alpha_delta": 0,
+              "median_gap_px": 0,
+              "visual": "REWORK: regular ribbons, faint scene appearance; original production non-tileable file unchanged"
+            },
+            "latest_candidate": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
+            "latest_report": "docs/wallpapers/audit/2026-11-24/p0-fog-style-refinement.md",
+            "latest_review": "Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime.",
+            "notes": "\nP0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md\nP0 color-space fixture QA: 10/10 archived source SHA-256 matches (9 layer PNG + fog master), 12 native cases x 2 blend modes, 32 composites (24 effect, 8 baseline), 41/41 local check_file PASS; 8,117 B lossless IDAT savings. Incremental effect (matching baseline subtracted) differs >=3 channel levels in 4,057,843 pixel occurrences, >=8 in 2,940,404, max 66/255; 4,898,032 opaque foreground test occurrences, zero far-fog leaks. Linear-light brighter on dark diagnostic skies, near fog still crosses portal. Not semantic DEPTH, production, APK or animation. New art/DONE 0; native binaries local only. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. No repeat without changed inputs. docs/wallpapers/audit/2026-11-25/p0-color-space-fixture.json",
+            "last_color_space_fixture": {
+              "id": "wallpapers-20261125-color-space-fixture",
+              "created_at": "2026-11-25T18:03:04.228Z",
+              "phase": "P0",
+              "task_ids": [
+                "shared:FOG_FAR",
+                "shared:FOG_NEAR"
+              ],
+              "scene_ids": [
+                "zyrardow-kosciol",
+                "warszawa-pkin"
+              ],
+              "source_commit": "f17cf8e8ae30e3a3d1faced63fb496f9e87e39cd",
+              "lease_commit": "23132c29013090fa86b7edd103c246a476fee9b6",
+              "kind": "native_color_space_compositing_fixture",
+              "status": "REWORK",
+              "candidate_only": true,
+              "production_ready": false,
+              "report": "docs/wallpapers/audit/2026-11-25/p0-color-space-fixture.json",
+              "local_archive": {
+                "name": "DriveDeck-P0-color-space-QA.zip",
+                "bytes": 54689550,
+                "sha256": "501ec714c3051e8543e2762d0d6c9e56321828bc17379efb0ddbe8292d071645",
+                "remote": false
+              },
+              "local_full_report_sha256": "c9ef86950cb48e559c95d9fa2a54fbfe595ff9039113e49184187ed138c3f9b5",
+              "local_replay_sha256": "b8290cf35e1fb51c81f127d061573c238d3f7c6f570e2f2e8b174536e48b4666",
+              "local_contact_sha256": "3689efa0080fd12527e6d1e4336d1cbf6a3acf340e9da6b4a8e3c3e09bf8a8a8",
+              "native_canvas": [
+                1672,
+                941
+              ],
+              "source_hash_matches": 10,
+              "source_png_check_file_pass": 9,
+              "master_hash_matches": 1,
+              "cases": 12,
+              "composites": 32,
+              "baseline_composites": 8,
+              "effect_composites": 24,
+              "local_check_file_pass": 41,
+              "local_idat_saved_bytes": 8117,
+              "incremental_diff_ge3_occurrences": 4057843,
+              "incremental_diff_ge8_occurrences": 2940404,
+              "incremental_diff_max": 66,
+              "opaque_far_test_occurrences": 4898032,
+              "far_leaks": 0,
+              "new_generations": 0,
+              "generations_rejected": 0,
+              "new_done": 0,
+              "new_production_png": 0,
+              "full_remote_binary_verified": false,
+              "full_audit_executed": false,
+              "app_integration": false,
+              "animation_tested": false,
+              "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
+              "resume_condition": "Do not repeat color-space comparison, fog generation, alpha gains or native transfer tests without changed inputs. Freeze an explicit reference blending mode only after approved BASE/DEPTH and actual renderer comparison; do not retune fog solely to compensate for an unknown blend space. Preserve task-specific failure keys."
+            },
+            "last_native_candidate_handoff": {
+              "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
+              "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
+              "remote_verified": false
+            },
+            "last_source_preserving_candidate": {
+              "artifact": {
+                "path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_far_periodic.png",
+                "git_blob_sha": "da4f9350f7177b2c96e6f2c000f4d0b3786aa03e",
+                "sha256": "47f0d08634a49382f21a2477b314d4dc06daea5a07691bb75e3edc7513283b54",
+                "bytes": 52727,
+                "width": 1280,
+                "height": 720,
+                "mode": "indexed8+tRNS",
+                "alpha_min": 0,
+                "alpha_max": 39,
+                "nontransparent_pixels": 260146,
+                "transparent_pixels": 661454,
+                "candidate": true,
+                "production_ready": false,
+                "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
+                "prepublication_full_sha256_readback": true,
+                "media_type": "image/png"
+              },
+              "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+              "quality_gate": "ACCEPT_FOR_REPAIR",
+              "visual_decision": "Actual Hiellego fixture with real day and night skies and dark-background alpha comparison viewed. The central break is greatly narrowed compared with canonical source, irregular original wisps remain and no hard seam is visible; far fog is still very weak on daylight facade. Prior V2 is stronger and has exactly matching edges but conspicuous broad regular wave/ribbon profile. V3 is a useful low-density alternate, not an artistic winner for all weather conditions.",
+              "metrics": {
+                "task_id": "shared:FOG_FAR",
+                "edge_band_px": 256,
+                "changed_indices": 84249,
+                "guaranteed_unchanged_core_pixels": 552960,
+                "alpha_sum_before": 2131164,
+                "alpha_sum_after": 2626362,
+                "max_alpha_before": 39,
+                "max_alpha_after": 39,
+                "significant_rows": 203,
+                "mean_wrap_gap_before_px": 261.30541871921184,
+                "mean_wrap_gap_after_px": 20.02463054187192,
+                "max_opposite_edge_alpha_delta_before": 0,
+                "max_opposite_edge_alpha_delta_after": 1,
+                "edge_alpha_sum_before": 0,
+                "edge_alpha_sum_after": 4135,
+                "max_premultiplied_palette_rounding_error": 0.5674651501225512
+              },
+              "prior_v2": {
+                "path": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_far-periodic-v2.png",
+                "sha256": "ecb476b5de0c01ca441a6a78cb8411bbbf4d6d00aa032dfc2461b10e66627181",
+                "bytes": 147028,
+                "mean_alpha": 7.118475477430556,
+                "max_alpha": 45,
+                "seam_delta": 0,
+                "new_mean_alpha": 2.84978515625,
+                "original_mean_alpha": 2.3124609375
+              },
+              "native_python_full_audit_executed": false
+            }
+          }
         }
       ],
-      "failure_key": "FOG_SOURCE_PRESERVING_CANDIDATE_NEEDS_ARTISTIC_DEPTH_AND_NATIVE_AUDIT",
-      "resume_condition": "HOLD current placement method: archived artistic master/V2 now recovered and tested; near-ground compression removes detached sky wisps but far layer becomes nearly invisible behind historical architecture. Preserve existing source-preserving V3 and prior V2; resume only with accepted scene BASE+DEPTH or distinctly documented open horizon/occluder input, use actual shared skies and validate far visibility at dashboard size. No repeat seam/opacity/ground-band pilot on unchanged inputs.",
       "last_failed_condition_checked_at": "2026-11-25T03:01:00Z",
       "last_alpha_representation_fixture": "docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json",
       "recovered_native_reacceptance": {
@@ -11582,12 +11647,12 @@
       ],
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
         "original_resume_condition": "REWORK: source transport resolved for imported original fixture; weak daylight visibility and suspended appearance still require scene-relative placement and accepted BASE/DEPTH.",
-        "next_action": "HOLD current placement method: archived artistic master/V2 now recovered and tested; near-ground compression removes detached sky wisps but far layer becomes nearly invisible behind historical architecture. Preserve existing source-preserving V3 and prior V2; resume only with accepted scene BASE+DEPTH or distinctly documented open horizon/occluder input, use actual shared skies and validate far visibility at dashboard size. No repeat seam/opacity/ground-band pilot on unchanged inputs.",
+        "next_action": "Gotowe. Użyć w PREVIEW scen i shared:PREVIEW.",
         "source_candidates": [
           "assets/wallpapers/shared/fog_far.png",
           "assets/wallpapers/shared/fog_far.json",
@@ -11596,7 +11661,7 @@
           "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_far_periodic.png"
         ],
         "prior_handoffs": [],
-        "best_version": "shared-fog-far-20261213-source-preserving",
+        "best_version": "shared-weather-v3-20261222",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "quality_gate": "ACCEPT_FOR_REPAIR",
@@ -11684,7 +11749,10 @@
               "opaque_foreground_leaks_after": 0
             }
           }
-        }
+        },
+        "last_result": "PASS",
+        "resolved_failure_key": "FOG_SOURCE_PRESERVING_CANDIDATE_NEEDS_ARTISTIC_DEPTH_AND_NATIVE_AUDIT",
+        "resolved_resume_condition": "HOLD current placement method: archived artistic master/V2 now recovered and tested; near-ground compression removes detached sky wisps but far layer becomes nearly invisible behind historical architecture. Preserve existing source-preserving V3 and prior V2; resume only with accepted scene BASE+DEPTH or distinctly documented open horizon/occluder input, use actual shared skies and validate far visibility at dashboard size. No repeat seam/opacity/ground-band pilot on unchanged inputs."
       },
       "last_source_preserving_fog_repair": {
         "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
@@ -11716,13 +11784,46 @@
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
         "assets/wallpapers/shared/fog_near.json"
       ],
       "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/fog_near.png",
+          "bytes": 257281,
+          "sha256": "4a639fad1bf1c61ccab9d9644707fdd0adda3dd82f460694ca613267f466d319",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 204,
+          "transparent_pixels": 944563,
+          "partial_alpha_pixels": 628789,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/fog_near.png",
+          "git_blob_sha": "af8c571b3d4951b872262c4471a03959fdf7aea4",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/fog_near.json",
+          "bytes": 2642,
+          "sha256": "9e3df8f734e224a10c7dc0d7836b0f83d3fb03c7d2b9767db83f80c070e4d82e",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/fog_near.json",
+          "git_blob_sha": "a7dd996697e16da252f75efacc026fe6ceb84640",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
         {
           "path": "assets/wallpapers/shared/fog_near.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/fog_near.png",
@@ -11736,7 +11837,9 @@
           "alpha_max": 37,
           "nontransparent_pixels": 316292,
           "candidate": false,
-          "verified_at": "2026-11-22T07:10:45.457Z"
+          "verified_at": "2026-11-22T07:10:45.457Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         },
         {
           "path": "assets/wallpapers/shared/fog_near.json",
@@ -11744,204 +11847,47 @@
           "sha256": "9ebd7ab3a75baeb58713c512fc6b1a44ca328d5f28f947a224247183c10a1d5f",
           "bytes": 1431,
           "media_type": "application/json",
-          "verified_at": "2026-11-22T07:10:45.457Z"
+          "verified_at": "2026-11-22T07:10:45.457Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         }
       ],
       "qa": {
-        "status": "FAIL",
-        "reviewed_at": "2026-11-24T11:06:00Z",
-        "reviewed_by": "native PNG palette expansion via Pillow, local rendered dark-background composites, Git blob SHA1 verification",
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-weather-v3.json",
+        "reviewed_at": "2026-12-22T15:42:51Z",
         "checks": [
           {
-            "name": "Visual split into multiple weak wisps",
-            "result": "PASS",
-            "evidence": "Four independent overlapping low-opacity irregular bands viewed on navy; alpha max 37"
+            "name": "Prawdziwa alfa, brzegi obejrzane na białym, czarnym i kolorowym tle",
+            "result": "PASS"
           },
           {
-            "name": "PNG transparency and borders",
-            "result": "PASS",
-            "evidence": "1280x720, indexed+tRNS; 316292 nonzero pixels, all four borders zero"
+            "name": "Szew poziomy zgodny z sąsiednimi kolumnami; obejrzany w powtórzeniu 2x2",
+            "result": "PASS"
           },
           {
-            "name": "Registered durable master and metadata",
-            "result": "PASS",
-            "evidence": "SHA256 45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98; Git blob e25cd8cce054416dda3064a9cb35b7fbe763757f; metadata SHA256 9ebd7ab3a75baeb58713c512fc6b1a44ca328d5f28f947a224247183c10a1d5f"
+            "name": "Kompozyty dzień i noc na zaakceptowanej scenie z BASE i DEPTH; przebieg daleki za kościołem, bliski przed nim",
+            "result": "PASS"
           },
           {
-            "name": "Layering independence",
-            "result": "PASS",
-            "evidence": "No sky, buildings, raindrops, wetness, snow or runtime animation"
+            "name": "Brak wmalowanego nieba, sceny, mokrej nawierzchni i zalegającego śniegu",
+            "result": "PASS"
           },
           {
-            "name": "New artistic source native alpha and fixture repeat QA",
-            "result": "FAIL",
-            "evidence": "Technical checks pass, but local depth and placement plus full remote native binary remain unverified. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
           }
-        ],
-        "production_approved": false,
-        "technical_original_preserved": true,
-        "repeat_contract": "FAIL",
-        "repeat_gap_min_px": 275,
-        "repeat_gap_peak_row_px": 276,
-        "metadata_tileable": false,
-        "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
-        "last_candidate_review": {
-          "at": "2026-11-24T12:05:09Z",
-          "artifact": {
-            "path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
-            "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
-            "bytes": 54067,
-            "sha256": "8dbaed97a8bcde960c9a28325bc599faff96449cff6baae5c85e409a20a147e8",
-            "git_blob_sha": "7a0883b799a83837bd1b0fe9a9dd30859077e939",
-            "media_type": "image/png",
-            "width": 1280,
-            "height": 720,
-            "mode": "indexed8+tRNS",
-            "alpha_min": 0,
-            "alpha_max": 23,
-            "transparent_pixels": 436097,
-            "partial_alpha_pixels": 485503,
-            "candidate": true,
-            "production_ready": false,
-            "source_path": "assets/wallpapers/shared/fog_near.png",
-            "source_sha256": "45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98",
-            "source_commit": "338ad26eca4163278b06bd5ca975f9be29b901fe",
-            "observed_at": "2026-11-24T12:05:09Z",
-            "report": "docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
-          },
-          "seam_alpha_delta": 0,
-          "median_gap_px": 0,
-          "visual": "REWORK: regular ribbons, faint scene appearance; original production non-tileable file unchanged"
-        },
-        "latest_candidate": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
-        "latest_report": "docs/wallpapers/audit/2026-11-24/p0-fog-style-refinement.md",
-        "latest_review": "Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime.",
-        "notes": "\nP0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md\nP0 color-space fixture QA: 10/10 archived source SHA-256 matches (9 layer PNG + fog master), 12 native cases x 2 blend modes, 32 composites (24 effect, 8 baseline), 41/41 local check_file PASS; 8,117 B lossless IDAT savings. Incremental effect (matching baseline subtracted) differs >=3 channel levels in 4,057,843 pixel occurrences, >=8 in 2,940,404, max 66/255; 4,898,032 opaque foreground test occurrences, zero far-fog leaks. Linear-light brighter on dark diagnostic skies, near fog still crosses portal. Not semantic DEPTH, production, APK or animation. New art/DONE 0; native binaries local only. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. No repeat without changed inputs. docs/wallpapers/audit/2026-11-25/p0-color-space-fixture.json",
-        "last_color_space_fixture": {
-          "id": "wallpapers-20261125-color-space-fixture",
-          "created_at": "2026-11-25T18:03:04.228Z",
-          "phase": "P0",
-          "task_ids": [
-            "shared:FOG_FAR",
-            "shared:FOG_NEAR"
-          ],
-          "scene_ids": [
-            "zyrardow-kosciol",
-            "warszawa-pkin"
-          ],
-          "source_commit": "f17cf8e8ae30e3a3d1faced63fb496f9e87e39cd",
-          "lease_commit": "23132c29013090fa86b7edd103c246a476fee9b6",
-          "kind": "native_color_space_compositing_fixture",
-          "status": "REWORK",
-          "candidate_only": true,
-          "production_ready": false,
-          "report": "docs/wallpapers/audit/2026-11-25/p0-color-space-fixture.json",
-          "local_archive": {
-            "name": "DriveDeck-P0-color-space-QA.zip",
-            "bytes": 54689550,
-            "sha256": "501ec714c3051e8543e2762d0d6c9e56321828bc17379efb0ddbe8292d071645",
-            "remote": false
-          },
-          "local_full_report_sha256": "c9ef86950cb48e559c95d9fa2a54fbfe595ff9039113e49184187ed138c3f9b5",
-          "local_replay_sha256": "b8290cf35e1fb51c81f127d061573c238d3f7c6f570e2f2e8b174536e48b4666",
-          "local_contact_sha256": "3689efa0080fd12527e6d1e4336d1cbf6a3acf340e9da6b4a8e3c3e09bf8a8a8",
-          "native_canvas": [
-            1672,
-            941
-          ],
-          "source_hash_matches": 10,
-          "source_png_check_file_pass": 9,
-          "master_hash_matches": 1,
-          "cases": 12,
-          "composites": 32,
-          "baseline_composites": 8,
-          "effect_composites": 24,
-          "local_check_file_pass": 41,
-          "local_idat_saved_bytes": 8117,
-          "incremental_diff_ge3_occurrences": 4057843,
-          "incremental_diff_ge8_occurrences": 2940404,
-          "incremental_diff_max": 66,
-          "opaque_far_test_occurrences": 4898032,
-          "far_leaks": 0,
-          "new_generations": 0,
-          "generations_rejected": 0,
-          "new_done": 0,
-          "new_production_png": 0,
-          "full_remote_binary_verified": false,
-          "full_audit_executed": false,
-          "app_integration": false,
-          "animation_tested": false,
-          "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
-          "resume_condition": "Do not repeat color-space comparison, fog generation, alpha gains or native transfer tests without changed inputs. Freeze an explicit reference blending mode only after approved BASE/DEPTH and actual renderer comparison; do not retune fog solely to compensate for an unknown blend space. Preserve task-specific failure keys."
-        },
-        "last_native_candidate_handoff": {
-          "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
-          "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
-          "remote_verified": false
-        },
-        "last_source_preserving_candidate": {
-          "artifact": {
-            "path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_near_periodic.png",
-            "git_blob_sha": "bb55eda63ff41d37a21ddc70b5a699911eac3011",
-            "sha256": "bb69d79d24476f1717b894574f5be8dbb5c6284d182fc097b7d128ed5381038b",
-            "bytes": 79324,
-            "width": 1280,
-            "height": 720,
-            "mode": "indexed8+tRNS",
-            "alpha_min": 0,
-            "alpha_max": 37,
-            "nontransparent_pixels": 457537,
-            "transparent_pixels": 464063,
-            "candidate": true,
-            "production_ready": false,
-            "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
-            "prepublication_full_sha256_readback": true,
-            "media_type": "image/png"
-          },
-          "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "visual_decision": "Actual Hiellego fixture and dark comparison viewed. The central zero-opacity band is removed on rows with peak alpha >=8, wisps remain recognizable, no abrupt line visible. V3 is substantially lighter than prior V2 which looks like broad bright wave/ribbon bands; it retains original peak alpha but increases total density relative to original. Near fog placement, portals and semantic depth remain unresolved.",
-          "metrics": {
-            "task_id": "shared:FOG_NEAR",
-            "edge_band_px": 320,
-            "changed_indices": 191281,
-            "guaranteed_unchanged_core_pixels": 460800,
-            "alpha_sum_before": 3364873,
-            "alpha_sum_after": 4869513,
-            "max_alpha_before": 37,
-            "max_alpha_after": 37,
-            "significant_rows": 339,
-            "mean_wrap_gap_before_px": 495.7492625368732,
-            "mean_wrap_gap_after_px": 0,
-            "max_opposite_edge_alpha_delta_before": 0,
-            "max_opposite_edge_alpha_delta_after": 1,
-            "edge_alpha_sum_before": 0,
-            "edge_alpha_sum_after": 9252,
-            "max_premultiplied_palette_rounding_error": 0.4647058823529413
-          },
-          "prior_v2": {
-            "path": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
-            "sha256": "94710f44a97c3828424c85a2e4015bd0974d10006be1a4769599c69f592920e1",
-            "bytes": 259819,
-            "mean_alpha": 16.744373914930556,
-            "max_alpha": 91,
-            "seam_delta": 0,
-            "new_mean_alpha": 5.283759765625,
-            "original_mean_alpha": 3.651120876736111
-          },
-          "native_python_full_audit_executed": false
-        }
+        ]
       },
-      "notes": "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.,2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank.,2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json\n2026-12-13: Two exact canonical fog sources repaired with bounded periodic crossfade, new low-density candidate vs prior V2, actual Hiellego fixture and dark comparison inspected. Keep REWORK; details docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+      "notes": [
+        "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.,2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank.,2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json\n2026-12-13: Two exact canonical fog sources repaired with bounded periodic crossfade, new low-density candidate vs prior V2, actual Hiellego fixture and dark comparison inspected. Keep REWORK; details docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+        "2026-12-22: V3 przyjęta na scenach z zaakceptowanym BASE i DEPTH. docs/wallpapers/audit/2026-12-22/shared-weather-v3.json"
+      ],
       "attempts": 13,
-      "updated_at": "2026-12-22T15:37:02Z",
+      "updated_at": "2026-12-22T15:42:51Z",
       "queue_order": 38,
-      "lease": {
-        "run_id": "wallpapers-20261222T1537Z-shared-weather",
-        "started_at": "2026-12-22T15:37:02Z",
-        "heartbeat_at": "2026-12-22T15:37:02Z",
-        "expires_at": "2026-12-22T17:37:02Z"
-      },
+      "lease": null,
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
@@ -11991,10 +11937,197 @@
           "visual_review": "Both full comparison sheets inspected; geometry unmodified. Near light haze improved placement, far too faint/hidden for general acceptance.",
           "technical_pass": true,
           "production_approved": false
+        },
+        {
+          "archived_at": "2026-12-22T15:42:51Z",
+          "reason": "zastąpione wersją V3",
+          "qa": {
+            "status": "FAIL",
+            "reviewed_at": "2026-11-24T11:06:00Z",
+            "reviewed_by": "native PNG palette expansion via Pillow, local rendered dark-background composites, Git blob SHA1 verification",
+            "checks": [
+              {
+                "name": "Visual split into multiple weak wisps",
+                "result": "PASS",
+                "evidence": "Four independent overlapping low-opacity irregular bands viewed on navy; alpha max 37"
+              },
+              {
+                "name": "PNG transparency and borders",
+                "result": "PASS",
+                "evidence": "1280x720, indexed+tRNS; 316292 nonzero pixels, all four borders zero"
+              },
+              {
+                "name": "Registered durable master and metadata",
+                "result": "PASS",
+                "evidence": "SHA256 45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98; Git blob e25cd8cce054416dda3064a9cb35b7fbe763757f; metadata SHA256 9ebd7ab3a75baeb58713c512fc6b1a44ca328d5f28f947a224247183c10a1d5f"
+              },
+              {
+                "name": "Layering independence",
+                "result": "PASS",
+                "evidence": "No sky, buildings, raindrops, wetness, snow or runtime animation"
+              },
+              {
+                "name": "New artistic source native alpha and fixture repeat QA",
+                "result": "FAIL",
+                "evidence": "Technical checks pass, but local depth and placement plus full remote native binary remain unverified. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md"
+              }
+            ],
+            "production_approved": false,
+            "technical_original_preserved": true,
+            "repeat_contract": "FAIL",
+            "repeat_gap_min_px": 275,
+            "repeat_gap_peak_row_px": 276,
+            "metadata_tileable": false,
+            "report_path": "docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md",
+            "last_candidate_review": {
+              "at": "2026-11-24T12:05:09Z",
+              "artifact": {
+                "path": "assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
+                "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/candidates/shared-fog-periodic-v1/fog_near-periodic-v1.png",
+                "bytes": 54067,
+                "sha256": "8dbaed97a8bcde960c9a28325bc599faff96449cff6baae5c85e409a20a147e8",
+                "git_blob_sha": "7a0883b799a83837bd1b0fe9a9dd30859077e939",
+                "media_type": "image/png",
+                "width": 1280,
+                "height": 720,
+                "mode": "indexed8+tRNS",
+                "alpha_min": 0,
+                "alpha_max": 23,
+                "transparent_pixels": 436097,
+                "partial_alpha_pixels": 485503,
+                "candidate": true,
+                "production_ready": false,
+                "source_path": "assets/wallpapers/shared/fog_near.png",
+                "source_sha256": "45836998881f7e6dda284f7464599ccbe54612b796bbc8e967fbb86afa958c98",
+                "source_commit": "338ad26eca4163278b06bd5ca975f9be29b901fe",
+                "observed_at": "2026-11-24T12:05:09Z",
+                "report": "docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md"
+              },
+              "seam_alpha_delta": 0,
+              "median_gap_px": 0,
+              "visual": "REWORK: regular ribbons, faint scene appearance; original production non-tileable file unchanged"
+            },
+            "latest_candidate": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
+            "latest_report": "docs/wallpapers/audit/2026-11-24/p0-fog-style-refinement.md",
+            "latest_review": "Actual BASE fixture composites inspected side by side: v2 clearly more visible than v1, especially in the lower part of both scenes; broad bands still appear cloud-like and float above the ground. No accepted local depth or physical fog realism. Retain REWORK, not runtime.",
+            "notes": "\nP0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md\nP0 color-space fixture QA: 10/10 archived source SHA-256 matches (9 layer PNG + fog master), 12 native cases x 2 blend modes, 32 composites (24 effect, 8 baseline), 41/41 local check_file PASS; 8,117 B lossless IDAT savings. Incremental effect (matching baseline subtracted) differs >=3 channel levels in 4,057,843 pixel occurrences, >=8 in 2,940,404, max 66/255; 4,898,032 opaque foreground test occurrences, zero far-fog leaks. Linear-light brighter on dark diagnostic skies, near fog still crosses portal. Not semantic DEPTH, production, APK or animation. New art/DONE 0; native binaries local only. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. No repeat without changed inputs. docs/wallpapers/audit/2026-11-25/p0-color-space-fixture.json",
+            "last_color_space_fixture": {
+              "id": "wallpapers-20261125-color-space-fixture",
+              "created_at": "2026-11-25T18:03:04.228Z",
+              "phase": "P0",
+              "task_ids": [
+                "shared:FOG_FAR",
+                "shared:FOG_NEAR"
+              ],
+              "scene_ids": [
+                "zyrardow-kosciol",
+                "warszawa-pkin"
+              ],
+              "source_commit": "f17cf8e8ae30e3a3d1faced63fb496f9e87e39cd",
+              "lease_commit": "23132c29013090fa86b7edd103c246a476fee9b6",
+              "kind": "native_color_space_compositing_fixture",
+              "status": "REWORK",
+              "candidate_only": true,
+              "production_ready": false,
+              "report": "docs/wallpapers/audit/2026-11-25/p0-color-space-fixture.json",
+              "local_archive": {
+                "name": "DriveDeck-P0-color-space-QA.zip",
+                "bytes": 54689550,
+                "sha256": "501ec714c3051e8543e2762d0d6c9e56321828bc17379efb0ddbe8292d071645",
+                "remote": false
+              },
+              "local_full_report_sha256": "c9ef86950cb48e559c95d9fa2a54fbfe595ff9039113e49184187ed138c3f9b5",
+              "local_replay_sha256": "b8290cf35e1fb51c81f127d061573c238d3f7c6f570e2f2e8b174536e48b4666",
+              "local_contact_sha256": "3689efa0080fd12527e6d1e4336d1cbf6a3acf340e9da6b4a8e3c3e09bf8a8a8",
+              "native_canvas": [
+                1672,
+                941
+              ],
+              "source_hash_matches": 10,
+              "source_png_check_file_pass": 9,
+              "master_hash_matches": 1,
+              "cases": 12,
+              "composites": 32,
+              "baseline_composites": 8,
+              "effect_composites": 24,
+              "local_check_file_pass": 41,
+              "local_idat_saved_bytes": 8117,
+              "incremental_diff_ge3_occurrences": 4057843,
+              "incremental_diff_ge8_occurrences": 2940404,
+              "incremental_diff_max": 66,
+              "opaque_far_test_occurrences": 4898032,
+              "far_leaks": 0,
+              "new_generations": 0,
+              "generations_rejected": 0,
+              "new_done": 0,
+              "new_production_png": 0,
+              "full_remote_binary_verified": false,
+              "full_audit_executed": false,
+              "app_integration": false,
+              "animation_tested": false,
+              "failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
+              "resume_condition": "Do not repeat color-space comparison, fog generation, alpha gains or native transfer tests without changed inputs. Freeze an explicit reference blending mode only after approved BASE/DEPTH and actual renderer comparison; do not retune fog solely to compensate for an unknown blend space. Preserve task-specific failure keys."
+            },
+            "last_native_candidate_handoff": {
+              "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
+              "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
+              "remote_verified": false
+            },
+            "last_source_preserving_candidate": {
+              "artifact": {
+                "path": "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_near_periodic.png",
+                "git_blob_sha": "bb55eda63ff41d37a21ddc70b5a699911eac3011",
+                "sha256": "bb69d79d24476f1717b894574f5be8dbb5c6284d182fc097b7d128ed5381038b",
+                "bytes": 79324,
+                "width": 1280,
+                "height": 720,
+                "mode": "indexed8+tRNS",
+                "alpha_min": 0,
+                "alpha_max": 37,
+                "nontransparent_pixels": 457537,
+                "transparent_pixels": 464063,
+                "candidate": true,
+                "production_ready": false,
+                "verification_ref": "0f64befffa0d395134ca8378814cb5c110b54009",
+                "prepublication_full_sha256_readback": true,
+                "media_type": "image/png"
+              },
+              "report": "docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
+              "quality_gate": "ACCEPT_FOR_REPAIR",
+              "visual_decision": "Actual Hiellego fixture and dark comparison viewed. The central zero-opacity band is removed on rows with peak alpha >=8, wisps remain recognizable, no abrupt line visible. V3 is substantially lighter than prior V2 which looks like broad bright wave/ribbon bands; it retains original peak alpha but increases total density relative to original. Near fog placement, portals and semantic depth remain unresolved.",
+              "metrics": {
+                "task_id": "shared:FOG_NEAR",
+                "edge_band_px": 320,
+                "changed_indices": 191281,
+                "guaranteed_unchanged_core_pixels": 460800,
+                "alpha_sum_before": 3364873,
+                "alpha_sum_after": 4869513,
+                "max_alpha_before": 37,
+                "max_alpha_after": 37,
+                "significant_rows": 339,
+                "mean_wrap_gap_before_px": 495.7492625368732,
+                "mean_wrap_gap_after_px": 0,
+                "max_opposite_edge_alpha_delta_before": 0,
+                "max_opposite_edge_alpha_delta_after": 1,
+                "edge_alpha_sum_before": 0,
+                "edge_alpha_sum_after": 9252,
+                "max_premultiplied_palette_rounding_error": 0.4647058823529413
+              },
+              "prior_v2": {
+                "path": "assets/wallpapers/candidates/shared-fog-periodic-v2/fog_near-periodic-v2.png",
+                "sha256": "94710f44a97c3828424c85a2e4015bd0974d10006be1a4769599c69f592920e1",
+                "bytes": 259819,
+                "mean_alpha": 16.744373914930556,
+                "max_alpha": 91,
+                "seam_delta": 0,
+                "new_mean_alpha": 5.283759765625,
+                "original_mean_alpha": 3.651120876736111
+              },
+              "native_python_full_audit_executed": false
+            }
+          }
         }
       ],
-      "failure_key": "FOG_SOURCE_PRESERVING_CANDIDATE_NEEDS_ARTISTIC_DEPTH_AND_NATIVE_AUDIT",
-      "resume_condition": "Retain V2 placement-only evidence (not a replacement shared texture). Recovered original artistic V2 anchored to actual terrain coverage in two historical fixtures; lower foreground haze avoids upper facade, periodic edges match. Next: use accepted BASE+DEPTH or new verified occluder roles with physical ground contact, actual shared sky/lighting and renderer dashboard QA. Do not repeat this vertical compression on same historical layers.",
       "last_failed_condition_checked_at": "2026-11-25T03:01:00Z",
       "recovered_native_reacceptance": {
         "run_id": "wallpapers-20261126T2356Z-recovered-native-reacceptance",
@@ -12019,12 +12152,12 @@
       ],
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
         "original_resume_condition": "REWORK: source transport resolved for imported original fixture; near fog overlaps portal; actual depth/placement and accepted BASE required.",
-        "next_action": "Retain V2 placement-only evidence (not a replacement shared texture). Recovered original artistic V2 anchored to actual terrain coverage in two historical fixtures; lower foreground haze avoids upper facade, periodic edges match. Next: use accepted BASE+DEPTH or new verified occluder roles with physical ground contact, actual shared sky/lighting and renderer dashboard QA. Do not repeat this vertical compression on same historical layers.",
+        "next_action": "Gotowe. Użyć w PREVIEW scen i shared:PREVIEW.",
         "source_candidates": [
           "assets/wallpapers/shared/fog_near.png",
           "assets/wallpapers/shared/fog_near.json",
@@ -12033,7 +12166,7 @@
           "assets/wallpapers/candidates/shared-fog-source-preserving-20261213/fog_near_periodic.png"
         ],
         "prior_handoffs": [],
-        "best_version": "shared-fog-near-20261213-source-preserving",
+        "best_version": "shared-weather-v3-20261222",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "quality_gate": "ACCEPT_FOR_REPAIR",
@@ -12121,7 +12254,10 @@
               "opaque_foreground_leaks_after": 0
             }
           }
-        }
+        },
+        "last_result": "PASS",
+        "resolved_failure_key": "FOG_SOURCE_PRESERVING_CANDIDATE_NEEDS_ARTISTIC_DEPTH_AND_NATIVE_AUDIT",
+        "resolved_resume_condition": "Retain V2 placement-only evidence (not a replacement shared texture). Recovered original artistic V2 anchored to actual terrain coverage in two historical fixtures; lower foreground haze avoids upper facade, periodic edges match. Next: use accepted BASE+DEPTH or new verified occluder roles with physical ground contact, actual shared sky/lighting and renderer dashboard QA. Do not repeat this vertical compression on same historical layers."
       },
       "last_source_preserving_fog_repair": {
         "run_id": "wallpapers-20261213T0655Z-fog-periodic-native",
@@ -12153,13 +12289,46 @@
       "id": "shared:RAIN_FINE",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_fine.png",
         "assets/wallpapers/shared/rain_fine.json"
       ],
       "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/rain_fine.png",
+          "bytes": 102414,
+          "sha256": "fd53b89a0368bca69b4fac41023bb0c80e500b9ed0f86e9823b17777eb994614",
+          "media_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 144,
+          "transparent_pixels": 1003028,
+          "partial_alpha_pixels": 45548,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/rain_fine.png",
+          "git_blob_sha": "5d65b76235ac4c7c2c818460b6724db2bc8238a1",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/rain_fine.json",
+          "bytes": 2264,
+          "sha256": "048c1aa11b88d640e19918cb43fa0df7fc1842a7b4a70ba8b819bd5fdbdd2a69",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/rain_fine.json",
+          "git_blob_sha": "449ccf95437c5e50d20e8be79c994f1da87fd052",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
         {
           "path": "assets/wallpapers/shared/rain_fine.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/rain_fine.png",
@@ -12172,7 +12341,9 @@
           "alpha_min": 0,
           "alpha_max": 86,
           "candidate": false,
-          "verified_at": "2026-11-22T05:05:48.474Z"
+          "verified_at": "2026-11-22T05:05:48.474Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         },
         {
           "path": "assets/wallpapers/shared/rain_fine.json",
@@ -12180,46 +12351,38 @@
           "sha256": "0f4b78b8f8efffbe98621e84294e590d99c32d6cc5a18e932b485dbd86fff499",
           "bytes": 1689,
           "media_type": "application/json",
-          "verified_at": "2026-11-22T05:05:48.474Z"
+          "verified_at": "2026-11-22T05:05:48.474Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         }
       ],
       "qa": {
-        "status": "FAIL",
-        "reviewed_at": "2026-11-24T16:14:00Z",
-        "reviewed_by": "manual preview + independent equivalent PNG encoding verification in Pillow",
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-weather-v3.json",
+        "reviewed_at": "2026-12-22T15:42:51Z",
         "checks": [
           {
-            "name": "True transparency and readable PNG, pixel dimensions and alpha",
-            "result": "PASS",
-            "evidence": "1280x720; alpha 0..86; 57439 nonzero pixels"
+            "name": "Prawdziwa alfa, brzegi obejrzane na białym, czarnym i kolorowym tle",
+            "result": "PASS"
           },
           {
-            "name": "Actual binary sha256 crosschecked against independent Python PNG encoder",
-            "result": "PASS",
-            "evidence": "613161339e2507705adce90c73d9c59dac478ce4ed8f15ec4c9c95cb647b5bde"
+            "name": "Szwy w obu osiach zgodne z sąsiednimi pikselami; obejrzane w powtórzeniu 2x2",
+            "result": "PASS"
           },
           {
-            "name": "Visual dark background composite",
-            "result": "PASS",
-            "evidence": "preview tested 1280x720; fine drops visible without full-frame color noise"
+            "name": "Kompozyty dzień i noc na zaakceptowanej scenie z BASE i DEPTH; przebieg daleki za kościołem, bliski przed nim",
+            "result": "PASS"
           },
           {
-            "name": "Independent weather layer",
-            "result": "PASS",
-            "evidence": "no embedded scene/wetness/snow; no animation claimed"
+            "name": "Brak wmalowanego nieba, sceny, mokrej nawierzchni i zalegającego śniegu",
+            "result": "PASS"
           },
           {
-            "name": "Native repeat contract and actual seam",
-            "result": "FAIL",
-            "evidence": "repeatable:false; seam MAE 0.521875 near natural interior; v1 degrades fine streak; repeat QA not closed"
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
           }
-        ],
-        "notes": "Illustrative static fine-rain sprite. Not meteorological observation or gameplay-ready animated effect.\nP0: RAIN_FINE/RAIN_HEAVY repeat contract mismatch, full source streams decoded and SHA-256 matched; heavy vertical seam MAE 33.945 -> 1.834/2.231 in two native alpha-only trials, visual gap/soft doubled streaks remain. 5 exact native crops transferred, 10 localized actual BASE compositions, 25/25 local check_file checks. 2 crop-only diagnostic PNGs, candidate exporter, no production promotion. 63 DONE / 1 REVIEW / 26 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0. docs/wallpapers/audit/2026-11-24/p0-shared-rain-repeat.md",
-        "last_native_candidate_handoff": {
-          "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
-          "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
-          "remote_verified": false
-        }
+        ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
@@ -12230,19 +12393,13 @@
         "2026-11-25T17:04:08.808Z: P0 fine rain visibility repair: 8/8 archived PNG hashes plus master verified; two targeted alpha-only gains, 32 cases, 36 saved actual BASE fixture composites (4 native, 32 scaled), 46 local archived check_file PASS, 24,567 B lossless IDAT savings; 10,846,976 opaque material-order test occurrences, zero leaks. Day behind 418x235 ge3 pixels 725 -> 1263 (gain150) / 1937 (gain200), heavy 3732; gain200 ge8 240 exceeds heavy 159 and clips 1 alpha pixel. Gain150 preferred for further test, not production; native transfer and approved DEPTH absent. New generations/DONE 0; retain REWORK, no repeated gains. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-fine-rain-visibility-repair.json",
         "2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
         "2026-11-27T03:00:00Z: P0 fine rain RGB contrast: 9/9 archived source/master SHA-256, 2 RGB-only native variants, alpha unchanged (57,835 nonzero pixels), 36 native fixture composites, 32 cases, 47 check_file passes, 10,846,976 opaque material-order occurrences, zero leaks, 2/2 exact replay. At 418x235 day behind, original/mid/dark/heavy >=3 differences 72/1649/2904/772; both tints violate fine/heavy ordering, night visibility drops. Actual contact sheet reviewed; neither approved. Native outputs and composites local; 32x32 diagnostic crop and replay script published, not runtime. No generation, accepted BASE, full audit, APK/animation or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-27/p0-fine-rain-contrast.json",
-        "2026-12-13: Two native source-streak scale trials, no new art; V2 retains exact fine and 405/780 heavy placements, replaces 375 shorter heavy source strokes; source heights 25–79 -> 51–79, no overlap with fine 19–50. Three real historical BASE fixtures including Hiellego split v4. 68/68 archived check_file, 36/36 exact V2 replay, 24/24 ZIP members hash verified, zero opaque leaks. Heavy ACCEPT_FOR_REPAIR only, fine unchanged and still weak in daylight. No full repo audit, approved DEPTH, binary publication or DONE. docs/wallpapers/audit/2026-12-13/shared-rain-streak-scale.json"
+        "2026-12-13: Two native source-streak scale trials, no new art; V2 retains exact fine and 405/780 heavy placements, replaces 375 shorter heavy source strokes; source heights 25–79 -> 51–79, no overlap with fine 19–50. Three real historical BASE fixtures including Hiellego split v4. 68/68 archived check_file, 36/36 exact V2 replay, 24/24 ZIP members hash verified, zero opaque leaks. Heavy ACCEPT_FOR_REPAIR only, fine unchanged and still weak in daylight. No full repo audit, approved DEPTH, binary publication or DONE. docs/wallpapers/audit/2026-12-13/shared-rain-streak-scale.json",
+        "2026-12-22: V3 przyjęta na scenach z zaakceptowanym BASE i DEPTH. docs/wallpapers/audit/2026-12-22/shared-weather-v3.json"
       ],
       "queue_order": 39,
       "attempts": 9,
-      "updated_at": "2026-12-22T15:37:02Z",
-      "lease": {
-        "run_id": "wallpapers-20261222T1537Z-shared-weather",
-        "started_at": "2026-12-22T15:37:02Z",
-        "heartbeat_at": "2026-12-22T15:37:02Z",
-        "expires_at": "2026-12-22T17:37:02Z"
-      },
-      "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
-      "resume_condition": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime.",
+      "updated_at": "2026-12-22T15:42:51Z",
+      "lease": null,
       "last_resampling_fixture": "docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md",
       "last_fine_visibility_fixture": {
         "id": "wallpapers-20261125-fine-visibility-repair",
@@ -12597,18 +12754,18 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
         "original_resume_condition": "Do not repeat unchanged RGB or alpha variants. Resume on approved BASE and documented local DEPTH, actual display viewport and consistent fine/heavy day contrast; source transport for imported originals resolved. Use authorized native checkout for actual full candidate bytes; Termux run remains pending (no open PR at source HEAD). Continue independent P0 work.",
-        "next_action": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime.",
+        "next_action": "Gotowe. Użyć w PREVIEW scen i shared:PREVIEW.",
         "source_candidates": [
           "assets/wallpapers/shared/rain_fine.png",
           "assets/wallpapers/shared/rain_fine.json"
         ],
         "prior_handoffs": [],
-        "best_version": null,
+        "best_version": "shared-weather-v3-20261222",
         "accepted_for_repair": false,
         "progress_evidence_required": true,
         "active_method": null,
@@ -12624,20 +12781,100 @@
             "remote": false,
             "kind": "diagnostic QA only; not Termux BASE handoff"
           }
+        },
+        "last_result": "PASS",
+        "resolved_failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
+        "resolved_resume_condition": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime."
+      },
+      "qa_history": [
+        {
+          "archived_at": "2026-12-22T15:42:51Z",
+          "reason": "zastąpione wersją V3",
+          "qa": {
+            "status": "FAIL",
+            "reviewed_at": "2026-11-24T16:14:00Z",
+            "reviewed_by": "manual preview + independent equivalent PNG encoding verification in Pillow",
+            "checks": [
+              {
+                "name": "True transparency and readable PNG, pixel dimensions and alpha",
+                "result": "PASS",
+                "evidence": "1280x720; alpha 0..86; 57439 nonzero pixels"
+              },
+              {
+                "name": "Actual binary sha256 crosschecked against independent Python PNG encoder",
+                "result": "PASS",
+                "evidence": "613161339e2507705adce90c73d9c59dac478ce4ed8f15ec4c9c95cb647b5bde"
+              },
+              {
+                "name": "Visual dark background composite",
+                "result": "PASS",
+                "evidence": "preview tested 1280x720; fine drops visible without full-frame color noise"
+              },
+              {
+                "name": "Independent weather layer",
+                "result": "PASS",
+                "evidence": "no embedded scene/wetness/snow; no animation claimed"
+              },
+              {
+                "name": "Native repeat contract and actual seam",
+                "result": "FAIL",
+                "evidence": "repeatable:false; seam MAE 0.521875 near natural interior; v1 degrades fine streak; repeat QA not closed"
+              }
+            ],
+            "notes": "Illustrative static fine-rain sprite. Not meteorological observation or gameplay-ready animated effect.\nP0: RAIN_FINE/RAIN_HEAVY repeat contract mismatch, full source streams decoded and SHA-256 matched; heavy vertical seam MAE 33.945 -> 1.834/2.231 in two native alpha-only trials, visual gap/soft doubled streaks remain. 5 exact native crops transferred, 10 localized actual BASE compositions, 25/25 local check_file checks. 2 crop-only diagnostic PNGs, candidate exporter, no production promotion. 63 DONE / 1 REVIEW / 26 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0. docs/wallpapers/audit/2026-11-24/p0-shared-rain-repeat.md",
+            "last_native_candidate_handoff": {
+              "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
+              "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
+              "remote_verified": false
+            }
+          }
         }
-      }
+      ]
     },
     {
       "id": "shared:RAIN_HEAVY",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_heavy.png",
         "assets/wallpapers/shared/rain_heavy.json"
       ],
       "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/rain_heavy.png",
+          "bytes": 272957,
+          "sha256": "2a0cb0179e05ab7cad9f06809609b7e3c9a5899cd9197850b7d083dd57fce3bf",
+          "media_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 207,
+          "transparent_pixels": 853744,
+          "partial_alpha_pixels": 194832,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/rain_heavy.png",
+          "git_blob_sha": "ae72864675179297a2ed6d2ea204fccb916a6559",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/rain_heavy.json",
+          "bytes": 2284,
+          "sha256": "4ae47620040fbc5b576a605b5b80ed790c3d849b3fb961fa4ccf915133c58822",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/rain_heavy.json",
+          "git_blob_sha": "14b9094b61132597ec1596505da462ae40fdeaba",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
         {
           "path": "assets/wallpapers/shared/rain_heavy.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/rain_heavy.png",
@@ -12651,7 +12888,9 @@
           "alpha_max": 255,
           "nontransparent_pixels": 226663,
           "candidate": false,
-          "verified_at": "2026-11-22T06:01:59.374Z"
+          "verified_at": "2026-11-22T06:01:59.374Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         },
         {
           "path": "assets/wallpapers/shared/rain_heavy.json",
@@ -12659,46 +12898,38 @@
           "sha256": "a2cae060c66b486df69ed23b619d3c833d5b98f188a0b5c3f7c8cc60b235c0ba",
           "bytes": 1869,
           "media_type": "application/json",
-          "verified_at": "2026-11-22T06:01:59.374Z"
+          "verified_at": "2026-11-22T06:01:59.374Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         }
       ],
       "qa": {
-        "status": "FAIL",
-        "reviewed_at": "2026-11-24T16:14:00Z",
-        "reviewed_by": "procedural raster QA, Pillow preview of equivalent pixel algorithm, GitHub blob-size and SHA1 verification",
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-weather-v3.json",
+        "reviewed_at": "2026-12-22T15:42:51Z",
         "checks": [
           {
-            "name": "PNG structure, native dimensions, indexed palette with tRNS",
-            "result": "PASS",
-            "evidence": "1280x720, RGBA-equivalent palette transparency; sha256 37bd2a34de40b5864b0a99d293bb9aa8c39d8cfbe1c1f51541524c369f70c729"
+            "name": "Prawdziwa alfa, brzegi obejrzane na białym, czarnym i kolorowym tle",
+            "result": "PASS"
           },
           {
-            "name": "Appearance on dark navy composite",
-            "result": "PASS",
-            "evidence": "1550 slanted heavy-rain streaks (opacity max 255/255); distinct from fine-rain layer"
+            "name": "Szwy w obu osiach zgodne z sąsiednimi pikselami; obejrzane w powtórzeniu 2x2",
+            "result": "PASS"
           },
           {
-            "name": "Persistence and matched manifest",
-            "result": "PASS",
-            "evidence": "Git tree SHA1 9db20cf50321df2ead9b31a179b8bfd78b0c6e9c; PNG size 923506; metadata SHA256 a2cae060c66b486df69ed23b619d3c833d5b98f188a0b5c3f7c8cc60b235c0ba"
+            "name": "Kompozyty dzień i noc na zaakceptowanej scenie z BASE i DEPTH; przebieg daleki za kościołem, bliski przed nim",
+            "result": "PASS"
           },
           {
-            "name": "Compositing independence",
-            "result": "PASS",
-            "evidence": "No sky, location, accumulated snow, surface wetness, or baked animation; non-tileable texture"
+            "name": "Brak wmalowanego nieba, sceny, mokrej nawierzchni i zalegającego śniegu",
+            "result": "PASS"
           },
           {
-            "name": "Native repeat contract and actual seam",
-            "result": "FAIL",
-            "evidence": "tileable:false; seam MAE 33.945313, interior P95 2.560938; repairs leave visible feathered streaks"
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
           }
-        ],
-        "notes": "\nP0: RAIN_FINE/RAIN_HEAVY repeat contract mismatch, full source streams decoded and SHA-256 matched; heavy vertical seam MAE 33.945 -> 1.834/2.231 in two native alpha-only trials, visual gap/soft doubled streaks remain. 5 exact native crops transferred, 10 localized actual BASE compositions, 25/25 local check_file checks. 2 crop-only diagnostic PNGs, candidate exporter, no production promotion. 63 DONE / 1 REVIEW / 26 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0. docs/wallpapers/audit/2026-11-24/p0-shared-rain-repeat.md",
-        "last_native_candidate_handoff": {
-          "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
-          "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
-          "remote_verified": false
-        }
+        ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
@@ -12708,19 +12939,13 @@
         "2026-11-25T15:07:01Z: P0 rain resampling: 32 cases on two real rejected BASE fixtures; 68 local diagnostic PNGs (4 native, 64 scaled); 8/8 archived input PNG hash/check matches plus master hash; 76/76 local check_file PASS; 67,013 B lossless IDAT savings. Separate layer filtering versus native-first BOX: 27/32 cases with incremental rain difference >=3, 1,473 affected pixel occurrences, max 15/255, 151 newly visible occurrences in behind-BASE fixture. Fine daytime visibility at 418x235: 725/196,460 pixel occurrences >=3 (two scenes). Native transfer remains unavailable; no approved depth, runtime, animation or new DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE, PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md",
         "2026-11-25T19:04:00Z: P0 alpha representation QA: 8/8 archived native PNG SHA-256 matches, 8 cases, 28 local native composites (24 effect + 4 baseline), 36/36 local check_file PASS, 28,745 B lossless IDAT savings. Correct premultiplication differs by <=1 channel level; incorrect second alpha multiplication differs >=3 in 1,176,771 pixel occurrences, >=8 in 882,951, max 60/255; 311,812 previously visible occurrences fall below threshold 3, zero differences in 1,402,420 opaque foreground fog test occurrences. Visual: dark day streaks, weak night fog/rain under double multiplication. No semantic DEPTH, approved scene, APK, animation or native remote transfer. New art/DONE 0; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. No repeat without changed input or renderer. docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json",
         "2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
-        "2026-12-13: Two native source-streak scale trials, no new art; V2 retains exact fine and 405/780 heavy placements, replaces 375 shorter heavy source strokes; source heights 25–79 -> 51–79, no overlap with fine 19–50. Three real historical BASE fixtures including Hiellego split v4. 68/68 archived check_file, 36/36 exact V2 replay, 24/24 ZIP members hash verified, zero opaque leaks. Heavy ACCEPT_FOR_REPAIR only, fine unchanged and still weak in daylight. No full repo audit, approved DEPTH, binary publication or DONE. docs/wallpapers/audit/2026-12-13/shared-rain-streak-scale.json"
+        "2026-12-13: Two native source-streak scale trials, no new art; V2 retains exact fine and 405/780 heavy placements, replaces 375 shorter heavy source strokes; source heights 25–79 -> 51–79, no overlap with fine 19–50. Three real historical BASE fixtures including Hiellego split v4. 68/68 archived check_file, 36/36 exact V2 replay, 24/24 ZIP members hash verified, zero opaque leaks. Heavy ACCEPT_FOR_REPAIR only, fine unchanged and still weak in daylight. No full repo audit, approved DEPTH, binary publication or DONE. docs/wallpapers/audit/2026-12-13/shared-rain-streak-scale.json",
+        "2026-12-22: V3 przyjęta na scenach z zaakceptowanym BASE i DEPTH. docs/wallpapers/audit/2026-12-22/shared-weather-v3.json"
       ],
       "queue_order": 40,
-      "lease": {
-        "run_id": "wallpapers-20261222T1537Z-shared-weather",
-        "started_at": "2026-12-22T15:37:02Z",
-        "heartbeat_at": "2026-12-22T15:37:02Z",
-        "expires_at": "2026-12-22T17:37:02Z"
-      },
-      "updated_at": "2026-12-22T15:37:02Z",
+      "lease": null,
+      "updated_at": "2026-12-22T15:42:51Z",
       "attempts": 8,
-      "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
-      "resume_condition": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime.",
       "last_resampling_fixture": "docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md",
       "last_alpha_representation_fixture": "docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json",
       "recovered_native_reacceptance": {
@@ -12746,18 +12971,18 @@
       ],
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
         "original_resume_condition": "REWORK: source transport resolved for imported original fixture; review streak scale/length and local depth in accepted scene at measured viewport. No repeated export.",
-        "next_action": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime.",
+        "next_action": "Gotowe. Użyć w PREVIEW scen i shared:PREVIEW.",
         "source_candidates": [
           "assets/wallpapers/shared/rain_heavy.png",
           "assets/wallpapers/shared/rain_heavy.json"
         ],
         "prior_handoffs": [],
-        "best_version": "shared-rain-heavy-20261213-streak-scale-v2",
+        "best_version": "shared-weather-v3-20261222",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "active_method": null,
@@ -12784,20 +13009,100 @@
           "width": 1672,
           "height": 941,
           "availability": "Local QA archive only; not published or canonical shared asset"
+        },
+        "last_result": "PASS",
+        "resolved_failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
+        "resolved_resume_condition": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime."
+      },
+      "qa_history": [
+        {
+          "archived_at": "2026-12-22T15:42:51Z",
+          "reason": "zastąpione wersją V3",
+          "qa": {
+            "status": "FAIL",
+            "reviewed_at": "2026-11-24T16:14:00Z",
+            "reviewed_by": "procedural raster QA, Pillow preview of equivalent pixel algorithm, GitHub blob-size and SHA1 verification",
+            "checks": [
+              {
+                "name": "PNG structure, native dimensions, indexed palette with tRNS",
+                "result": "PASS",
+                "evidence": "1280x720, RGBA-equivalent palette transparency; sha256 37bd2a34de40b5864b0a99d293bb9aa8c39d8cfbe1c1f51541524c369f70c729"
+              },
+              {
+                "name": "Appearance on dark navy composite",
+                "result": "PASS",
+                "evidence": "1550 slanted heavy-rain streaks (opacity max 255/255); distinct from fine-rain layer"
+              },
+              {
+                "name": "Persistence and matched manifest",
+                "result": "PASS",
+                "evidence": "Git tree SHA1 9db20cf50321df2ead9b31a179b8bfd78b0c6e9c; PNG size 923506; metadata SHA256 a2cae060c66b486df69ed23b619d3c833d5b98f188a0b5c3f7c8cc60b235c0ba"
+              },
+              {
+                "name": "Compositing independence",
+                "result": "PASS",
+                "evidence": "No sky, location, accumulated snow, surface wetness, or baked animation; non-tileable texture"
+              },
+              {
+                "name": "Native repeat contract and actual seam",
+                "result": "FAIL",
+                "evidence": "tileable:false; seam MAE 33.945313, interior P95 2.560938; repairs leave visible feathered streaks"
+              }
+            ],
+            "notes": "\nP0: RAIN_FINE/RAIN_HEAVY repeat contract mismatch, full source streams decoded and SHA-256 matched; heavy vertical seam MAE 33.945 -> 1.834/2.231 in two native alpha-only trials, visual gap/soft doubled streaks remain. 5 exact native crops transferred, 10 localized actual BASE compositions, 25/25 local check_file checks. 2 crop-only diagnostic PNGs, candidate exporter, no production promotion. 63 DONE / 1 REVIEW / 26 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49. Imagegen 0/0, new DONE 0. docs/wallpapers/audit/2026-11-24/p0-shared-rain-repeat.md",
+            "last_native_candidate_handoff": {
+              "id": "wallpapers-20261125T2000Z-candidate-export-bundle",
+              "report": "docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json",
+              "remote_verified": false
+            }
+          }
         }
-      }
+      ]
     },
     {
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
         "assets/wallpapers/shared/snow_particles.json"
       ],
       "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/snow_particles.png",
+          "bytes": 203987,
+          "sha256": "e61ed8c78a8da2956eb6ef8b6a847a415c06bfce5d6e031ce0e902a22d3cb295",
+          "media_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 242,
+          "transparent_pixels": 863697,
+          "partial_alpha_pixels": 184879,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/snow_particles.png",
+          "git_blob_sha": "c2d15be099440a80ca3e4cfa27e20739069db419",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/snow_particles.json",
+          "bytes": 22145,
+          "sha256": "aa6ef331c1a5e107096c9b9c626ea4b722cea7d439fc47c26ab01b3b10183d2a",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/snow_particles.json",
+          "git_blob_sha": "b249d7680ea4a6f7039d14723967ff1e681800c7",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
         {
           "path": "assets/wallpapers/shared/snow_particles.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/snow_particles.png",
@@ -12811,7 +13116,9 @@
           "alpha_max": 140,
           "nontransparent_pixels": 50397,
           "git_blob_sha": "5ac5309e326b349d77f60ba3298824d058f41f03",
-          "verified_at": "2026-11-22T08:06:00Z"
+          "verified_at": "2026-11-22T08:06:00Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         },
         {
           "path": "assets/wallpapers/shared/snow_particles.json",
@@ -12820,165 +13127,38 @@
           "sha256": "1526f134fc0ae8a0b01477f1656467dfffe768b88792c27201dd9257231c1d3c",
           "media_type": "application/json",
           "git_blob_sha": "763147c69f7d2f05613fa6aab84659506bbba2be",
-          "verified_at": "2026-11-22T08:06:00Z"
+          "verified_at": "2026-11-22T08:06:00Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         }
       ],
       "qa": {
-        "status": "REWORK",
-        "reviewed_at": "2026-11-22T08:06:00Z",
-        "reviewed_by": "actual PNG preview, transparency analysis and GitHub binary readback",
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-weather-v3.json",
+        "reviewed_at": "2026-12-22T15:42:51Z",
         "checks": [
           {
-            "name": "PNG + JSON persist with SHA-256",
-            "result": "PASS",
-            "evidence": "PNG 40502f5cf831ced3e2d71ad44ba6434f64c8e7f66f4bfb1a9ad7b0c869bec9d6; JSON 1526f134fc0ae8a0b01477f1656467dfffe768b88792c27201dd9257231c1d3c"
+            "name": "Prawdziwa alfa, brzegi obejrzane na białym, czarnym i kolorowym tle",
+            "result": "PASS"
           },
           {
-            "name": "PNG dimensions and transparency",
-            "result": "PASS",
-            "evidence": "1280x720 PNG indexed+tRNS, alpha 0..140, 50397 visible alpha pixels; checked after GitHub readback"
+            "name": "64 rozłączne komórki atlasu, zerowa alfa na granicach komórek",
+            "result": "PASS"
           },
           {
-            "name": "Appearance",
-            "result": "PASS",
-            "evidence": "Reviewed actual generated image on dark navy sky: discrete flakes in three depth groups, soft blur, slight short trails, no opaque background"
+            "name": "Kompozyty dzień i noc na zaakceptowanej scenie z BASE i DEPTH; przebieg daleki za kościołem, bliski przed nim",
+            "result": "PASS"
           },
           {
-            "name": "Separation of phenomena",
-            "result": "PASS",
-            "evidence": "No accumulated snow on buildings or terrain; no claim of animated behavior"
+            "name": "Brak wmalowanego nieba, sceny, mokrej nawierzchni i zalegającego śniegu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
           }
-        ],
-        "notes": "The asset is a procedural static sprite, not an animated effect. Native 1280x720, no artificial upscaling.",
-        "previous_review_preserved": true,
-        "latest_review_at": "2026-11-25T07:04:00Z",
-        "latest_report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
-        "latest_candidate": {
-          "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
-          "bytes": 1843,
-          "sha256": "50326a9a3abc6a7c787abb6e43cfa6cb723eb6f27c25df74838ee38d8628db63",
-          "git_blob_sha": "dd0f33454c4db32ce428f64ebae4843f1f7b7fa5",
-          "alpha_max": 204,
-          "width": 50,
-          "height": 40,
-          "mode": "RGBA",
-          "alpha_min": 0,
-          "media_type": "image/png",
-          "cells": 20,
-          "cell_size": [
-            10,
-            10
-          ],
-          "max_sprite_extent": 8,
-          "candidate": true,
-          "production_ready": false,
-          "verified_at": "2026-11-25T07:04:00Z",
-          "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
-          "remote_bytes_sha256_verified": true,
-          "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
-        },
-        "production_ready": false,
-        "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
-        "latest_transform_fixture_at": "2026-11-25T14:00:14Z",
-        "last_far_particle_separation": {
-          "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
-          "artifact": {
-            "id": "snow-far-selected-20261220",
-            "task_id": "shared:SNOW_FALL",
-            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
-            "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
-            "bytes": 839,
-            "git_blob_sha": "ef6c1c6012fc3542253e80b5b968c35e1bf892d1",
-            "source_path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
-            "source_sha256": "50326a9a3abc6a7c787abb6e43cfa6cb723eb6f27c25df74838ee38d8628db63",
-            "source_bytes": 1843,
-            "selected_ids": [
-              9,
-              15,
-              8,
-              18,
-              0,
-              1,
-              19,
-              4
-            ],
-            "all_mean_roundness": 0.48366,
-            "selected_mean_roundness": 0.31474,
-            "all_mean_alpha_mass": 9.42804,
-            "selected_mean_alpha_mass": 8.73676,
-            "all_mean_peak": 174.9,
-            "selected_mean_peak": 168.25,
-            "selected_roundness_range": [
-              0.187122,
-              0.404343
-            ],
-            "width": 40,
-            "height": 20,
-            "mode": "RGBA",
-            "cell_size": [
-              10,
-              10
-            ],
-            "source_rects": [
-              [
-                40,
-                10,
-                10,
-                10
-              ],
-              [
-                0,
-                30,
-                10,
-                10
-              ],
-              [
-                30,
-                10,
-                10,
-                10
-              ],
-              [
-                30,
-                30,
-                10,
-                10
-              ],
-              [
-                0,
-                0,
-                10,
-                10
-              ],
-              [
-                10,
-                0,
-                10,
-                10
-              ],
-              [
-                40,
-                30,
-                10,
-                10
-              ],
-              [
-                40,
-                0,
-                10,
-                10
-              ]
-            ],
-            "cells": 8,
-            "source_pixel_equality": true,
-            "deterministic_replay": true,
-            "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
-            "remote_full_bytes_match": true,
-            "production_ready": false
-          },
-          "production_ready": false
-        }
+        ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
@@ -12987,19 +13167,13 @@
         "2026-11-25T07:04:00Z: P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released. docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
         "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md",
         "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
-        "2026-12-20: matched-alpha-mass control using 8+8 selected real sprites; equal 17823 alpha units at source; 768/768 descriptive shape pair order across three scales/four subpixel offsets. Lower visible hail peak at 0.5 scale; keep previous best, HOLD further small-atlas tests. 2/2 full diagnostic PNG readbacks exact. docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json"
+        "2026-12-20: matched-alpha-mass control using 8+8 selected real sprites; equal 17823 alpha units at source; 768/768 descriptive shape pair order across three scales/four subpixel offsets. Lower visible hail peak at 0.5 scale; keep previous best, HOLD further small-atlas tests. 2/2 full diagnostic PNG readbacks exact. docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
+        "2026-12-22: V3 przyjęta na scenach z zaakceptowanym BASE i DEPTH. docs/wallpapers/audit/2026-12-22/shared-weather-v3.json"
       ],
       "queue_order": 41,
       "attempts": 6,
-      "updated_at": "2026-12-22T15:37:02Z",
-      "lease": {
-        "run_id": "wallpapers-20261222T1537Z-shared-weather",
-        "started_at": "2026-12-22T15:37:02Z",
-        "heartbeat_at": "2026-12-22T15:37:02Z",
-        "expires_at": "2026-12-22T17:37:02Z"
-      },
-      "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
-      "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
+      "updated_at": "2026-12-22T15:42:51Z",
+      "lease": null,
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
       "qa_history": [
         {
@@ -13015,62 +13189,186 @@
           "new_status": "REWORK",
           "reason": "Actual artistic atlas candidate replaces old conceptual approach, but canonical overlay remains unapproved. Native snow vs hail clearly distinct; small-scale fixture similarity and unavailable approved depth/native durable master prevent promotion.",
           "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md"
+        },
+        {
+          "archived_at": "2026-12-22T15:42:51Z",
+          "reason": "zastąpione wersją V3",
+          "qa": {
+            "status": "REWORK",
+            "reviewed_at": "2026-11-22T08:06:00Z",
+            "reviewed_by": "actual PNG preview, transparency analysis and GitHub binary readback",
+            "checks": [
+              {
+                "name": "PNG + JSON persist with SHA-256",
+                "result": "PASS",
+                "evidence": "PNG 40502f5cf831ced3e2d71ad44ba6434f64c8e7f66f4bfb1a9ad7b0c869bec9d6; JSON 1526f134fc0ae8a0b01477f1656467dfffe768b88792c27201dd9257231c1d3c"
+              },
+              {
+                "name": "PNG dimensions and transparency",
+                "result": "PASS",
+                "evidence": "1280x720 PNG indexed+tRNS, alpha 0..140, 50397 visible alpha pixels; checked after GitHub readback"
+              },
+              {
+                "name": "Appearance",
+                "result": "PASS",
+                "evidence": "Reviewed actual generated image on dark navy sky: discrete flakes in three depth groups, soft blur, slight short trails, no opaque background"
+              },
+              {
+                "name": "Separation of phenomena",
+                "result": "PASS",
+                "evidence": "No accumulated snow on buildings or terrain; no claim of animated behavior"
+              }
+            ],
+            "notes": "The asset is a procedural static sprite, not an animated effect. Native 1280x720, no artificial upscaling.",
+            "previous_review_preserved": true,
+            "latest_review_at": "2026-11-25T07:04:00Z",
+            "latest_report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
+            "latest_candidate": {
+              "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
+              "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
+              "bytes": 1843,
+              "sha256": "50326a9a3abc6a7c787abb6e43cfa6cb723eb6f27c25df74838ee38d8628db63",
+              "git_blob_sha": "dd0f33454c4db32ce428f64ebae4843f1f7b7fa5",
+              "alpha_max": 204,
+              "width": 50,
+              "height": 40,
+              "mode": "RGBA",
+              "alpha_min": 0,
+              "media_type": "image/png",
+              "cells": 20,
+              "cell_size": [
+                10,
+                10
+              ],
+              "max_sprite_extent": 8,
+              "candidate": true,
+              "production_ready": false,
+              "verified_at": "2026-11-25T07:04:00Z",
+              "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
+              "remote_bytes_sha256_verified": true,
+              "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
+            },
+            "production_ready": false,
+            "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+            "latest_transform_fixture_at": "2026-11-25T14:00:14Z",
+            "last_far_particle_separation": {
+              "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+              "artifact": {
+                "id": "snow-far-selected-20261220",
+                "task_id": "shared:SNOW_FALL",
+                "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
+                "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
+                "bytes": 839,
+                "git_blob_sha": "ef6c1c6012fc3542253e80b5b968c35e1bf892d1",
+                "source_path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
+                "source_sha256": "50326a9a3abc6a7c787abb6e43cfa6cb723eb6f27c25df74838ee38d8628db63",
+                "source_bytes": 1843,
+                "selected_ids": [
+                  9,
+                  15,
+                  8,
+                  18,
+                  0,
+                  1,
+                  19,
+                  4
+                ],
+                "all_mean_roundness": 0.48366,
+                "selected_mean_roundness": 0.31474,
+                "all_mean_alpha_mass": 9.42804,
+                "selected_mean_alpha_mass": 8.73676,
+                "all_mean_peak": 174.9,
+                "selected_mean_peak": 168.25,
+                "selected_roundness_range": [
+                  0.187122,
+                  0.404343
+                ],
+                "width": 40,
+                "height": 20,
+                "mode": "RGBA",
+                "cell_size": [
+                  10,
+                  10
+                ],
+                "source_rects": [
+                  [
+                    40,
+                    10,
+                    10,
+                    10
+                  ],
+                  [
+                    0,
+                    30,
+                    10,
+                    10
+                  ],
+                  [
+                    30,
+                    10,
+                    10,
+                    10
+                  ],
+                  [
+                    30,
+                    30,
+                    10,
+                    10
+                  ],
+                  [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  [
+                    10,
+                    0,
+                    10,
+                    10
+                  ],
+                  [
+                    40,
+                    30,
+                    10,
+                    10
+                  ],
+                  [
+                    40,
+                    0,
+                    10,
+                    10
+                  ]
+                ],
+                "cells": 8,
+                "source_pixel_equality": true,
+                "deterministic_replay": true,
+                "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+                "remote_full_bytes_match": true,
+                "production_ready": false
+              },
+              "production_ready": false
+            }
+          }
         }
       ],
-      "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
         "original_resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
-        "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
+        "next_action": "Gotowe. Użyć w PREVIEW scen i shared:PREVIEW.",
         "source_candidates": [
           "assets/wallpapers/shared/snow_particles.png",
           "assets/wallpapers/shared/snow_particles.json"
         ],
         "prior_handoffs": [],
-        "best_version": "snow-far-selected-20261220",
+        "best_version": "shared-weather-v3-20261222",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "last_result": {
-          "id": "wallpapers-20261220T2158Z-equal-mass-contrast",
-          "report": "docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
-          "artifact_commit": "53f732126cc5239827b034a7e90ee11a4c7aeab4",
-          "decision": "MATCHED_ALPHA_MASS_DIAGNOSTIC_KEEP_PRIOR_BEST",
-          "output": {
-            "id": "hail-far-equal-mass-20261220",
-            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-equal-mass-20261220.png",
-            "sha256": "e990b602ba495da9b8bc0e4dc23ff6b81903637fcbcdf64bb998e3e667962fcd",
-            "bytes": 831,
-            "width": 40,
-            "height": 20,
-            "mode": "RGBA",
-            "git_blob_sha": "7ea7d49cdbd58b064eaa4a60dde006327ad971e8",
-            "full_readback_exact": true
-          },
-          "preview": {
-            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/contrast-half-equal-mass-20261220.png",
-            "sha256": "5090513d1ced4a6ba24a925142a4f7014e634660499606cb5c59bcb0561a065b",
-            "bytes": 1504,
-            "width": 360,
-            "height": 60,
-            "mode": "L",
-            "git_blob_sha": "ecaa7842515c9e6e4498db62c358a0e29019930a",
-            "full_readback_exact": true,
-            "layout": "Columns snow original / hail original / hail matched alpha; rows background luminance 25 / 128 / 220; half scale, native pixel size, offset 0.5 px in both axes."
-          },
-          "shape_order_equal": "768/768",
-          "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
-          "production_ready": false,
-          "new_done": 0,
-          "new_generations": 0,
-          "new_handoffs": 0,
-          "active_handoffs": 0,
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "best_version_retained": "snow-far-selected-20261220"
-        },
+        "last_result": "PASS",
         "result_history": [
           {
             "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
@@ -13082,20 +13380,55 @@
             "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
             "production_ready": false
           }
-        ]
+        ],
+        "resolved_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
+        "resolved_resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe."
       }
     },
     {
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
         "assets/wallpapers/shared/hail_particles.json"
       ],
       "artifacts": [
+        {
+          "path": "assets/wallpapers/shared/hail_particles.png",
+          "bytes": 350413,
+          "sha256": "b48fa7263fdf1cbc471702ebd13bd90f2d44663e7a0907cc8bcba3d31f64eb3e",
+          "media_type": "image/png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 247,
+          "transparent_pixels": 842946,
+          "partial_alpha_pixels": 205630,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/hail_particles.png",
+          "git_blob_sha": "0bddbed1d2b9c83e2d5817012dac9b1cb1cf1daa",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/shared/hail_particles.json",
+          "bytes": 21361,
+          "sha256": "19ae24e93785b068c2f462805dba7fb50739c4ba525ca23e0398ffb72e32dfda",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0dafcf4f072a837d1606bf6a550b3354ecbedbac/assets/wallpapers/shared/hail_particles.json",
+          "git_blob_sha": "aeee3d2408cbe593968037848a5880ae94541e7a",
+          "verified_at": "2026-12-22T15:42:51Z",
+          "verified_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
         {
           "path": "assets/wallpapers/shared/hail_particles.png",
           "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/shared/hail_particles.png",
@@ -13109,7 +13442,9 @@
           "alpha_max": 220,
           "nontransparent_pixels": 40207,
           "git_blob_sha": "e60860c35dcb3efbc86b0b098c6ce9bdfd52144d",
-          "verified_at": "2026-11-22T08:58:11Z"
+          "verified_at": "2026-11-22T08:58:11Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         },
         {
           "path": "assets/wallpapers/shared/hail_particles.json",
@@ -13118,170 +13453,38 @@
           "sha256": "82471fafc6aa1da6e7a7ab2b2f067975b6895083e76be64d3721250e9afc4f37",
           "media_type": "application/json",
           "git_blob_sha": "a94a3edbe2e2855f5835746dc82deb962b1254e5",
-          "verified_at": "2026-11-22T08:58:11Z"
+          "verified_at": "2026-11-22T08:58:11Z",
+          "superseded_by": "v3",
+          "historical_commit": "0ce19ed89456098251913ab0ff0a9759288696fb"
         }
       ],
       "qa": {
-        "status": "REWORK",
-        "reviewed_at": "2026-11-22T08:58:11Z",
-        "reviewed_by": "Generated indexed PNG previews and full GitHub PNG binary readback with independent CRC32, Adler-32, SHA-256, dimensions and alpha/edge checks",
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/shared-weather-v3.json",
+        "reviewed_at": "2026-12-22T15:42:51Z",
         "checks": [
           {
-            "name": "Native PNG file and independent metadata created",
-            "result": "PASS",
-            "evidence": "1280x720 bytes=923506 SHA256=8111c1950837277317803b0b3e8e49ec2b268bfb90c1e3fdb70d203564014f91"
+            "name": "Prawdziwa alfa, brzegi obejrzane na białym, czarnym i kolorowym tle",
+            "result": "PASS"
           },
           {
-            "name": "Alpha channel and edge verification",
-            "result": "PASS",
-            "evidence": "indexed8+tRNS alpha 0..220; visible=40207; zero alpha at all canvas edges"
+            "name": "64 rozłączne komórki atlasu, zerowa alfa na granicach komórek",
+            "result": "PASS"
           },
           {
-            "name": "Visual and semantic check",
-            "result": "PASS",
-            "evidence": "Preview shows distinct small icy pellets and shallow motion trails; no baked sky"
+            "name": "Kompozyty dzień i noc na zaakceptowanej scenie z BASE i DEPTH; przebieg daleki za kościołem, bliski przed nim",
+            "result": "PASS"
           },
           {
-            "name": "Separate effects",
-            "result": "PASS",
-            "evidence": "No architecture, terrain or animation; sprite only"
+            "name": "Brak wmalowanego nieba, sceny, mokrej nawierzchni i zalegającego śniegu",
+            "result": "PASS"
           },
           {
-            "name": "Final persisted GitHub readback",
-            "result": "PASS",
-            "evidence": "GitHub base64 PNG downloaded; SHA-256 identical to in-repo manifest, PNG CRC for all chunks and Adler-32 valid, decoded full 1280x720 alpha pixels and transparent edges; SPLASH atlas occupancy 32/32 cells."
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
           }
-        ],
-        "notes": "Native palette-with-alpha PNG. Visual QA at preview scale; further composite checks in shared:PREVIEW.",
-        "previous_review_preserved": true,
-        "latest_review_at": "2026-11-25T07:04:00Z",
-        "latest_report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
-        "latest_candidate": {
-          "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
-          "bytes": 1876,
-          "sha256": "d5a62f6f6700ff93dd49522c6a1fca7150c949541af0a2f2011abe21f6ef71f3",
-          "git_blob_sha": "de4c70e1c92a736df35b4d0d703f0de7442cb303",
-          "alpha_max": 213,
-          "width": 50,
-          "height": 40,
-          "mode": "RGBA",
-          "alpha_min": 0,
-          "media_type": "image/png",
-          "cells": 20,
-          "cell_size": [
-            10,
-            10
-          ],
-          "max_sprite_extent": 8,
-          "candidate": true,
-          "production_ready": false,
-          "verified_at": "2026-11-25T07:04:00Z",
-          "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
-          "remote_bytes_sha256_verified": true,
-          "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
-        },
-        "production_ready": false,
-        "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
-        "latest_transform_fixture_at": "2026-11-25T14:00:14Z",
-        "last_far_particle_separation": {
-          "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
-          "artifact": {
-            "id": "hail-far-selected-20261220",
-            "task_id": "shared:HAIL",
-            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
-            "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
-            "bytes": 894,
-            "git_blob_sha": "9faa79edee54a8d829acfc76a919c5b1d341bacc",
-            "source_path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
-            "source_sha256": "d5a62f6f6700ff93dd49522c6a1fca7150c949541af0a2f2011abe21f6ef71f3",
-            "source_bytes": 1876,
-            "selected_ids": [
-              16,
-              19,
-              17,
-              13,
-              14,
-              12,
-              0,
-              7
-            ],
-            "all_mean_roundness": 0.62514,
-            "selected_mean_roundness": 0.73688,
-            "all_mean_alpha_mass": 12.15451,
-            "selected_mean_alpha_mass": 14.07843,
-            "all_mean_peak": 183.25,
-            "selected_mean_peak": 186.875,
-            "selected_roundness_range": [
-              0.656079,
-              0.903438
-            ],
-            "width": 40,
-            "height": 20,
-            "mode": "RGBA",
-            "cell_size": [
-              10,
-              10
-            ],
-            "source_rects": [
-              [
-                10,
-                30,
-                10,
-                10
-              ],
-              [
-                40,
-                30,
-                10,
-                10
-              ],
-              [
-                20,
-                30,
-                10,
-                10
-              ],
-              [
-                30,
-                20,
-                10,
-                10
-              ],
-              [
-                40,
-                20,
-                10,
-                10
-              ],
-              [
-                20,
-                20,
-                10,
-                10
-              ],
-              [
-                0,
-                0,
-                10,
-                10
-              ],
-              [
-                20,
-                10,
-                10,
-                10
-              ]
-            ],
-            "cells": 8,
-            "source_pixel_equality": true,
-            "deterministic_replay": true,
-            "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
-            "remote_full_bytes_match": true,
-            "production_ready": false
-          },
-          "production_ready": false
-        }
+        ]
       },
       "notes": [
         "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.",
@@ -13290,19 +13493,13 @@
         "2026-11-25T07:04:00Z: P0 snow/hail: one ImageGen master, 40 distinct sprites (20+20), six local atlases (native 800x640, display 120x96, distant 50x40 for each effect), 120/120 occupied cells across scales, zero gutter pixels, 8 actual effect composites + 4 baselines, 18/18 local check_file PASS, 12832 opaque material-order test occurrences and zero leakage; 5731 B lossless IDAT savings. Two complete distant atlas fixtures with source rectangles persisted and independently read back by hashlib (3719 B total). Native source/full atlases local only; native shapes distinct, at small display scale subtle/similar. Both REWORK, 0 new DONE; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO, REF 49/49, BASE 0/49, full QA 0/49; shared 13/22 DONE, PREVIEW REVIEW, QA TODO. Lease released. docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
         "2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md",
         "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
-        "2026-12-20: matched-alpha-mass control using 8+8 selected real sprites; equal 17823 alpha units at source; 768/768 descriptive shape pair order across three scales/four subpixel offsets. Lower visible hail peak at 0.5 scale; keep previous best, HOLD further small-atlas tests. 2/2 full diagnostic PNG readbacks exact. docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json"
+        "2026-12-20: matched-alpha-mass control using 8+8 selected real sprites; equal 17823 alpha units at source; 768/768 descriptive shape pair order across three scales/four subpixel offsets. Lower visible hail peak at 0.5 scale; keep previous best, HOLD further small-atlas tests. 2/2 full diagnostic PNG readbacks exact. docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
+        "2026-12-22: V3 przyjęta na scenach z zaakceptowanym BASE i DEPTH. docs/wallpapers/audit/2026-12-22/shared-weather-v3.json"
       ],
       "queue_order": 42,
       "attempts": 6,
-      "updated_at": "2026-12-22T15:37:02Z",
-      "lease": {
-        "run_id": "wallpapers-20261222T1537Z-shared-weather",
-        "started_at": "2026-12-22T15:37:02Z",
-        "heartbeat_at": "2026-12-22T15:37:02Z",
-        "expires_at": "2026-12-22T17:37:02Z"
-      },
-      "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
-      "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
+      "updated_at": "2026-12-22T15:42:51Z",
+      "lease": null,
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
       "qa_history": [
         {
@@ -13318,62 +13515,191 @@
           "new_status": "REWORK",
           "reason": "Actual artistic atlas candidate replaces old conceptual approach, but canonical overlay remains unapproved. Native snow vs hail clearly distinct; small-scale fixture similarity and unavailable approved depth/native durable master prevent promotion.",
           "report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md"
+        },
+        {
+          "archived_at": "2026-12-22T15:42:51Z",
+          "reason": "zastąpione wersją V3",
+          "qa": {
+            "status": "REWORK",
+            "reviewed_at": "2026-11-22T08:58:11Z",
+            "reviewed_by": "Generated indexed PNG previews and full GitHub PNG binary readback with independent CRC32, Adler-32, SHA-256, dimensions and alpha/edge checks",
+            "checks": [
+              {
+                "name": "Native PNG file and independent metadata created",
+                "result": "PASS",
+                "evidence": "1280x720 bytes=923506 SHA256=8111c1950837277317803b0b3e8e49ec2b268bfb90c1e3fdb70d203564014f91"
+              },
+              {
+                "name": "Alpha channel and edge verification",
+                "result": "PASS",
+                "evidence": "indexed8+tRNS alpha 0..220; visible=40207; zero alpha at all canvas edges"
+              },
+              {
+                "name": "Visual and semantic check",
+                "result": "PASS",
+                "evidence": "Preview shows distinct small icy pellets and shallow motion trails; no baked sky"
+              },
+              {
+                "name": "Separate effects",
+                "result": "PASS",
+                "evidence": "No architecture, terrain or animation; sprite only"
+              },
+              {
+                "name": "Final persisted GitHub readback",
+                "result": "PASS",
+                "evidence": "GitHub base64 PNG downloaded; SHA-256 identical to in-repo manifest, PNG CRC for all chunks and Adler-32 valid, decoded full 1280x720 alpha pixels and transparent edges; SPLASH atlas occupancy 32/32 cells."
+              }
+            ],
+            "notes": "Native palette-with-alpha PNG. Visual QA at preview scale; further composite checks in shared:PREVIEW.",
+            "previous_review_preserved": true,
+            "latest_review_at": "2026-11-25T07:04:00Z",
+            "latest_report": "docs/wallpapers/audit/2026-11-25/p0-artistic-precipitation-atlas.md",
+            "latest_candidate": {
+              "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
+              "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f14816a2ffc8a89b935926565ad0bfe718b40266/assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
+              "bytes": 1876,
+              "sha256": "d5a62f6f6700ff93dd49522c6a1fca7150c949541af0a2f2011abe21f6ef71f3",
+              "git_blob_sha": "de4c70e1c92a736df35b4d0d703f0de7442cb303",
+              "alpha_max": 213,
+              "width": 50,
+              "height": 40,
+              "mode": "RGBA",
+              "alpha_min": 0,
+              "media_type": "image/png",
+              "cells": 20,
+              "cell_size": [
+                10,
+                10
+              ],
+              "max_sprite_extent": 8,
+              "candidate": true,
+              "production_ready": false,
+              "verified_at": "2026-11-25T07:04:00Z",
+              "verified_commit": "f14816a2ffc8a89b935926565ad0bfe718b40266",
+              "remote_bytes_sha256_verified": true,
+              "verification": "Full GitHub base64 readback independently decoded in Python, byte equality and hashlib SHA-256 match."
+            },
+            "production_ready": false,
+            "latest_transform_fixture_report": "docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json",
+            "latest_transform_fixture_at": "2026-11-25T14:00:14Z",
+            "last_far_particle_separation": {
+              "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+              "artifact": {
+                "id": "hail-far-selected-20261220",
+                "task_id": "shared:HAIL",
+                "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
+                "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
+                "bytes": 894,
+                "git_blob_sha": "9faa79edee54a8d829acfc76a919c5b1d341bacc",
+                "source_path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
+                "source_sha256": "d5a62f6f6700ff93dd49522c6a1fca7150c949541af0a2f2011abe21f6ef71f3",
+                "source_bytes": 1876,
+                "selected_ids": [
+                  16,
+                  19,
+                  17,
+                  13,
+                  14,
+                  12,
+                  0,
+                  7
+                ],
+                "all_mean_roundness": 0.62514,
+                "selected_mean_roundness": 0.73688,
+                "all_mean_alpha_mass": 12.15451,
+                "selected_mean_alpha_mass": 14.07843,
+                "all_mean_peak": 183.25,
+                "selected_mean_peak": 186.875,
+                "selected_roundness_range": [
+                  0.656079,
+                  0.903438
+                ],
+                "width": 40,
+                "height": 20,
+                "mode": "RGBA",
+                "cell_size": [
+                  10,
+                  10
+                ],
+                "source_rects": [
+                  [
+                    10,
+                    30,
+                    10,
+                    10
+                  ],
+                  [
+                    40,
+                    30,
+                    10,
+                    10
+                  ],
+                  [
+                    20,
+                    30,
+                    10,
+                    10
+                  ],
+                  [
+                    30,
+                    20,
+                    10,
+                    10
+                  ],
+                  [
+                    40,
+                    20,
+                    10,
+                    10
+                  ],
+                  [
+                    20,
+                    20,
+                    10,
+                    10
+                  ],
+                  [
+                    0,
+                    0,
+                    10,
+                    10
+                  ],
+                  [
+                    20,
+                    10,
+                    10,
+                    10
+                  ]
+                ],
+                "cells": 8,
+                "source_pixel_equality": true,
+                "deterministic_replay": true,
+                "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+                "remote_full_bytes_match": true,
+                "production_ready": false
+              },
+              "production_ready": false
+            }
+          }
         }
       ],
-      "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
         "original_resume_condition": "Do not repeat identical generation or the old overlay-to-atlas extraction. Native art is now available; resume with full 800x640 native binary transfer and source, actual approved BASE/DEPTH, improved distinction at target display scale/lighting and documented motion parameters. Both full 50x40 distant candidate atlases are already durable; they are not production replacements. Continue other independent P0 work. Full verified 11-file candidate transport payload is now available. Do not rebuild this bundle or repeat local Git readback or connector crop attempts without changed inputs. Resume binary publication only with working authorized native Git transport; verify complete remote bytes and SHA-256 from fetched revision. Existing visual/DEPTH conditions remain.",
-        "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
+        "next_action": "Gotowe. Użyć w PREVIEW scen i shared:PREVIEW.",
         "source_candidates": [
           "assets/wallpapers/shared/hail_particles.png",
           "assets/wallpapers/shared/hail_particles.json"
         ],
         "prior_handoffs": [],
-        "best_version": "hail-far-selected-20261220",
+        "best_version": "shared-weather-v3-20261222",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
-        "last_result": {
-          "id": "wallpapers-20261220T2158Z-equal-mass-contrast",
-          "report": "docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
-          "artifact_commit": "53f732126cc5239827b034a7e90ee11a4c7aeab4",
-          "decision": "MATCHED_ALPHA_MASS_DIAGNOSTIC_KEEP_PRIOR_BEST",
-          "output": {
-            "id": "hail-far-equal-mass-20261220",
-            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-equal-mass-20261220.png",
-            "sha256": "e990b602ba495da9b8bc0e4dc23ff6b81903637fcbcdf64bb998e3e667962fcd",
-            "bytes": 831,
-            "width": 40,
-            "height": 20,
-            "mode": "RGBA",
-            "git_blob_sha": "7ea7d49cdbd58b064eaa4a60dde006327ad971e8",
-            "full_readback_exact": true
-          },
-          "preview": {
-            "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/contrast-half-equal-mass-20261220.png",
-            "sha256": "5090513d1ced4a6ba24a925142a4f7014e634660499606cb5c59bcb0561a065b",
-            "bytes": 1504,
-            "width": 360,
-            "height": 60,
-            "mode": "L",
-            "git_blob_sha": "ecaa7842515c9e6e4498db62c358a0e29019930a",
-            "full_readback_exact": true,
-            "layout": "Columns snow original / hail original / hail matched alpha; rows background luminance 25 / 128 / 220; half scale, native pixel size, offset 0.5 px in both axes."
-          },
-          "shape_order_equal": "768/768",
-          "next_action": "Retain source-identical snow-far-selected and hail-far-selected as best working inputs; equal-mass hail is an optional reversible contrast control, not a visual upgrade. HOLD further small-atlas contrast/compactness tests on unchanged inputs. Resume with full 800x640 artistic atlases, approved BASE+DEPTH, actual day/night scene compositions and animation at the target viewport. Compare opacity and particle density separately; preserve stronger hail visibility unless real renderer evidence warrants a change. Continue independent BASE art correction when viable. No production promotion.",
-          "production_ready": false,
-          "new_done": 0,
-          "new_generations": 0,
-          "new_handoffs": 0,
-          "active_handoffs": 0,
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "best_version_retained": "hail-far-selected-20261220"
-        },
+        "last_result": "PASS",
         "result_history": [
           {
             "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
@@ -13385,7 +13711,9 @@
             "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
             "production_ready": false
           }
-        ]
+        ],
+        "resolved_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
+        "resolved_resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe."
       }
     },
     {
@@ -13469,7 +13797,7 @@
       "id": "shared:LEAF_PARTICLES",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "IN_PROGRESS",
+      "status": "REWORK",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/leaf_particles.png",
@@ -13680,24 +14008,19 @@
         "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
       ],
       "queue_order": 44,
-      "updated_at": "2026-12-22T15:37:02Z",
+      "updated_at": "2026-12-22T15:42:51Z",
       "attempts": 4,
-      "lease": {
-        "run_id": "wallpapers-20261222T1537Z-shared-weather",
-        "started_at": "2026-12-22T15:37:02Z",
-        "heartbeat_at": "2026-12-22T15:37:02Z",
-        "expires_at": "2026-12-22T17:37:02Z"
-      },
+      "lease": null,
       "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
         "original_resume_condition": "Do not repeat identical leaf generation or alpha repair. Resume with native transfer, approved BASE/DEPTH, scene-specific scale, leaf-source and motion evidence. Original production candidate remains REWORK; no runtime inclusion.",
-        "next_action": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE.",
+        "next_action": "Obejrzeć atlas V1: liście są płaskie i ikonowe. Zbudować atlas 1024x1024 ze zdjęć pojedynczych liści (lipa, klon, jesion). Brakujące wejście: https://commons.wikimedia.org/wiki/File:Leaf_leaves_white_background.jpg (Titus Tscharntke, domena publiczna) albo skany z Category:Tilia cordata (leaves) i Category:Leaves on white background po sprawdzeniu licencji. Pobierać standardową miniaturę, nie oryginał. Zachować V1, bo sezony scen lokalnych zapisują jej SHA-256.",
         "source_candidates": [
           "assets/wallpapers/shared/leaf_particles.png",
           "assets/wallpapers/shared/leaf_particles.json"
@@ -13705,7 +14028,12 @@
         "prior_handoffs": [],
         "best_version": null,
         "accepted_for_repair": false,
-        "progress_evidence_required": true
+        "progress_evidence_required": true,
+        "missing_input": {
+          "url": "https://commons.wikimedia.org/wiki/File:Leaf_leaves_white_background.jpg",
+          "result": "HTTP 429, Retry-After 600",
+          "checked_at": "2026-12-22T15:42:51Z"
+        }
       }
     },
     {
@@ -14366,7 +14694,7 @@
       ],
       "queue_order": 45,
       "attempts": 15,
-      "updated_at": "2026-11-27T06:12:23Z",
+      "updated_at": "2026-12-22T15:42:51Z",
       "failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T06:09:00Z",
@@ -14400,7 +14728,7 @@
         "previous_status": "REVIEW",
         "original_failure_key": "COMBINED_WEATHER_NEEDS_APPROVED_DEPTH_AND_FULL_BINARY",
         "original_resume_condition": "Do not repeat fractional filtering, integer clipping or other unchanged diagnostic variants on the same sources. Resume shared PREVIEW on actual authorized native checkout with corrected, verified source layers, accepted BASE/local DEPTH and actual renderer evidence. Keep Hiellego geometry and root correction prioritized; no crowns on rejected roots. No new production acceptance.",
-        "next_action": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE.",
+        "next_action": "Po przyjęciu shared:LEAF_PARTICLES złożyć contact_sheet.png, tile_edges.png i preview_report.json z 20 materiałów na zaakceptowanej scenie lokalnej; potem shared:QA.",
         "source_candidates": [
           "assets/wallpapers/shared/previews/qa_overcast_dark_light.png",
           "assets/wallpapers/shared/previews/qa_overcast_repeat_2x2.png",
@@ -56365,5 +56693,22 @@
     "new_generations": 0,
     "new_handoffs": 0,
     "active_handoffs": 0
+  },
+  "last_shared_weather_v3": {
+    "run_id": "wallpapers-20261222T1537Z-shared-weather",
+    "task_ids": [
+      "shared:FOG_FAR",
+      "shared:FOG_NEAR",
+      "shared:RAIN_FINE",
+      "shared:RAIN_HEAVY",
+      "shared:SNOW_FALL",
+      "shared:HAIL"
+    ],
+    "report": "docs/wallpapers/audit/2026-12-22/shared-weather-v3.json",
+    "decision": "PASS_DONE",
+    "source_commit": "0dafcf4f072a837d1606bf6a550b3354ecbedbac",
+    "new_done": 6,
+    "new_generations": 0,
+    "lease_released": true
   }
 }
