@@ -29,11 +29,13 @@
     "scene_tasks": 48,
     "tasks": 48,
     "DONE": 11,
-    "TODO": 37
+    "IN_PROGRESS": 2,
+    "TODO": 35
   },
   "status_counts": {
     "DONE": 11,
-    "TODO": 37
+    "IN_PROGRESS": 2,
+    "TODO": 35
   },
   "scenes": [
     {
@@ -4991,7 +4993,7 @@
       "id": "skierniewice-palac-prymasowski:DEPTH",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "skierniewice-palac-prymasowski:BASE"
       ],
@@ -5004,7 +5006,15 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": -989
+      "queue_order": -989,
+      "lease": {
+        "run_id": "wallpapers-20261222T0236Z-skierniewice-depth-light",
+        "started_at": "2026-12-22T02:36:15Z",
+        "heartbeat_at": "2026-12-22T02:36:15Z",
+        "expires_at": "2026-12-22T04:36:15Z"
+      },
+      "attempts": 1,
+      "updated_at": "2026-12-22T02:36:15Z"
     },
     {
       "id": "wiskitki-kosciol:TRUNKS",
@@ -5566,7 +5576,7 @@
       "id": "skierniewice-palac-prymasowski:LIGHT",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "LIGHT",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "skierniewice-palac-prymasowski:BASE",
         "skierniewice-palac-prymasowski:DEPTH"
@@ -5584,7 +5594,15 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": -965
+      "queue_order": -965,
+      "lease": {
+        "run_id": "wallpapers-20261222T0236Z-skierniewice-depth-light",
+        "started_at": "2026-12-22T02:36:15Z",
+        "heartbeat_at": "2026-12-22T02:36:15Z",
+        "expires_at": "2026-12-22T04:36:15Z"
+      },
+      "attempts": 1,
+      "updated_at": "2026-12-22T02:36:15Z"
     },
     {
       "id": "wiskitki-kosciol:SURFACE",
@@ -8785,7 +8803,17 @@
     "new_generations": 0,
     "new_handoffs": 0
   },
-  "active_run": null,
+  "active_run": {
+    "run_id": "wallpapers-20261222T0236Z-skierniewice-depth-light",
+    "started_at": "2026-12-22T02:36:15Z",
+    "heartbeat_at": "2026-12-22T02:36:15Z",
+    "expires_at": "2026-12-22T04:36:15Z",
+    "task_ids": [
+      "skierniewice-palac-prymasowski:DEPTH",
+      "skierniewice-palac-prymasowski:LIGHT"
+    ],
+    "kind": "Physical depth planes and registered night light layers; Claude scheduled run"
+  },
   "last_skierniewice_base_v5": {
     "run_id": "wallpapers-20261221T2315Z-skierniewice-base-layers",
     "task_id": "skierniewice-palac-prymasowski:BASE",
