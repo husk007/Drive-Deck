@@ -28,14 +28,12 @@
     "scenes": 4,
     "scene_tasks": 48,
     "tasks": 48,
-    "DONE": 24,
-    "TODO": 20,
-    "IN_PROGRESS": 4
+    "DONE": 28,
+    "TODO": 20
   },
   "status_counts": {
-    "DONE": 24,
-    "TODO": 20,
-    "IN_PROGRESS": 4
+    "DONE": 28,
+    "TODO": 20
   },
   "scenes": [
     {
@@ -5713,7 +5711,7 @@
       "id": "skierniewice-palac-prymasowski:SPRING",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "skierniewice-palac-prymasowski:BASE",
         "skierniewice-palac-prymasowski:DEPTH",
@@ -5725,22 +5723,111 @@
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_spring.png",
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_spring_back.png",
+          "bytes": 848463,
+          "sha256": "07121917c7f709c5a46061f51f3753437632fd39697c93742a13b1a5278bd8ba",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 253,
+          "transparent_pixels": 1367468,
+          "partial_alpha_pixels": 205884,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_spring_back.png",
+          "git_blob_sha": "8c3039638f19d6daab0c959076f0b4dcffc8112b",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_spring.png",
+          "bytes": 589600,
+          "sha256": "f3e391d3809d615b3dec1e30b40801b843d9df173aecd2a9d564e19958bf5a45",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1321025,
+          "partial_alpha_pixels": 23196,
+          "opaque_pixels": 229131,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_spring.png",
+          "git_blob_sha": "b46a02ee906c46bf8a30cd85d8e611792e4a33f8",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_spring.json",
+          "bytes": 8935,
+          "sha256": "397fe324ff1409f0ef8b479f82d28c20bf64566fb3bac38699d73be17aea0ea0",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_spring.json",
+          "git_blob_sha": "e5e3f13da9b4eec7244ef2dec421323c4edec724",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/skierniewice-seasons-v1.json",
+        "reviewed_at": "2026-12-22T08:52:12Z",
+        "checks": [
+          {
+            "name": "Korony zaczepione na pniach TRUNKS, w dopuszczonym zasięgu; pałac bez zmian pikseli",
+            "result": "PASS"
+          },
+          {
+            "name": "Iglaki i żywopłot wewnątrz krawężnika rabaty, z cieniem styku; wyłączenie crowns_front uzasadnione",
+            "result": "PASS"
+          },
+          {
+            "name": "Warstwy obejrzane na jasnym i czarnym tle; brak resztek nieba i tynku",
+            "result": "PASS"
+          },
+          {
+            "name": "Obejrzany kompozyt dzienny w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Źródła, licencje i zmiany zapisane w season_spring.json",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_spring_front.png",
+            "reason": "Między pałacem a BASE front nie stoi żadna roślina. Iglaki, krzewy i żywopłot rosną na rabatach i bruku, czyli na BASE front, więc są w ground_spring.png; w warstwie koron frontowych zasłoniłaby je rabata. Pusta warstwa byłaby plikiem wyłącznie dla licznika.",
+            "evidence": "Zdjęcie P. Kożurno obejrzane 2026-12-22: https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg; vegetation_anchors.json; kompozyt assets/wallpapers/candidates/skierniewice-seasons-v1-20261222/day-spring.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-22: iglaki, krzewy i żywopłot ze zdjęcia pałacu P. Kożurno (CC BY-SA 3.0) w warstwie ground, bo rosną na BASE front; warstwy na CC BY-SA 4.0."
       ],
       "queue_order": -981,
-      "lease": {
-        "run_id": "wallpapers-20261222T0836Z-skierniewice-seasons",
-        "started_at": "2026-12-22T08:36:11Z",
-        "heartbeat_at": "2026-12-22T08:36:11Z",
-        "expires_at": "2026-12-22T10:36:11Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-12-22T08:36:11Z"
+      "updated_at": "2026-12-22T08:52:12Z"
     },
     {
       "id": "wiskitki-kosciol:SUMMER",
@@ -5929,7 +6016,7 @@
       "id": "skierniewice-palac-prymasowski:SUMMER",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "skierniewice-palac-prymasowski:BASE",
         "skierniewice-palac-prymasowski:DEPTH",
@@ -5941,22 +6028,111 @@
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_summer.png",
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_summer_back.png",
+          "bytes": 780492,
+          "sha256": "93ac1b6a2b34b1749782ec891678d5eb7e92fa1db3c211f3a288d40235ce3134",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1300644,
+          "partial_alpha_pixels": 33006,
+          "opaque_pixels": 239702,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_summer_back.png",
+          "git_blob_sha": "fac97230cb1040029b8ef8162a60195f9888a1c4",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_summer.png",
+          "bytes": 173431,
+          "sha256": "30445345aa8b4711987d5f427a198d4f74032660b404b0c007b05e8c5b9d4994",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1511049,
+          "partial_alpha_pixels": 16565,
+          "opaque_pixels": 45738,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_summer.png",
+          "git_blob_sha": "034e3bec87d3767946ca8b110a52474d9780c512",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_summer.json",
+          "bytes": 8717,
+          "sha256": "d2a00e1edd9ce564c7c02c2d59bed65483676b43f8cba4e5fd20bd10aad5e0c6",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_summer.json",
+          "git_blob_sha": "77db415c10581d838c2307d230f11e97cde43bee",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/skierniewice-seasons-v1.json",
+        "reviewed_at": "2026-12-22T08:52:12Z",
+        "checks": [
+          {
+            "name": "Korony zaczepione na pniach TRUNKS, w dopuszczonym zasięgu; pałac bez zmian pikseli",
+            "result": "PASS"
+          },
+          {
+            "name": "Iglaki i żywopłot wewnątrz krawężnika rabaty, z cieniem styku; wyłączenie crowns_front uzasadnione",
+            "result": "PASS"
+          },
+          {
+            "name": "Warstwy obejrzane na jasnym i czarnym tle; brak resztek nieba i tynku",
+            "result": "PASS"
+          },
+          {
+            "name": "Obejrzany kompozyt dzienny w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Źródła, licencje i zmiany zapisane w season_summer.json",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_summer_front.png",
+            "reason": "Między pałacem a BASE front nie stoi żadna roślina. Iglaki, krzewy i żywopłot rosną na rabatach i bruku, czyli na BASE front, więc są w ground_summer.png; w warstwie koron frontowych zasłoniłaby je rabata. Pusta warstwa byłaby plikiem wyłącznie dla licznika.",
+            "evidence": "Zdjęcie P. Kożurno obejrzane 2026-12-22: https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg; vegetation_anchors.json; kompozyt assets/wallpapers/candidates/skierniewice-seasons-v1-20261222/day-summer.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-22: iglaki, krzewy i żywopłot ze zdjęcia pałacu P. Kożurno (CC BY-SA 3.0) w warstwie ground, bo rosną na BASE front; warstwy na CC BY-SA 4.0."
       ],
       "queue_order": -977,
-      "lease": {
-        "run_id": "wallpapers-20261222T0836Z-skierniewice-seasons",
-        "started_at": "2026-12-22T08:36:11Z",
-        "heartbeat_at": "2026-12-22T08:36:11Z",
-        "expires_at": "2026-12-22T10:36:11Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-12-22T08:36:11Z"
+      "updated_at": "2026-12-22T08:52:12Z"
     },
     {
       "id": "wiskitki-kosciol:AUTUMN",
@@ -6145,7 +6321,7 @@
       "id": "skierniewice-palac-prymasowski:AUTUMN",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "skierniewice-palac-prymasowski:BASE",
         "skierniewice-palac-prymasowski:DEPTH",
@@ -6157,22 +6333,111 @@
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_autumn.png",
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_autumn_back.png",
+          "bytes": 883377,
+          "sha256": "20d45d742d2066e37fe57b4cdd97899b05ae593e1ab4f155eb20c378a5d50bab",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1333788,
+          "partial_alpha_pixels": 117838,
+          "opaque_pixels": 121726,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_autumn_back.png",
+          "git_blob_sha": "100faeeb59ccab2b51737bf4ef42e5fd1f592eff",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_autumn.png",
+          "bytes": 581235,
+          "sha256": "a58974eb8f4803b3f6d14f795ab6a95463526cecde9013154e117f6df02a723e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1321025,
+          "partial_alpha_pixels": 23192,
+          "opaque_pixels": 229135,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_autumn.png",
+          "git_blob_sha": "e4bdb1a79b43ec8cbab1e48be2333746e7816de0",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_autumn.json",
+          "bytes": 9740,
+          "sha256": "6371ab1b1b16aa6c1b0c0333f7bc640fb76190e4f2676df4493ac7045419fd7e",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_autumn.json",
+          "git_blob_sha": "ad544aa952a538567e79483cce3f5111026f3e25",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/skierniewice-seasons-v1.json",
+        "reviewed_at": "2026-12-22T08:52:12Z",
+        "checks": [
+          {
+            "name": "Korony zaczepione na pniach TRUNKS, w dopuszczonym zasięgu; pałac bez zmian pikseli",
+            "result": "PASS"
+          },
+          {
+            "name": "Iglaki i żywopłot wewnątrz krawężnika rabaty, z cieniem styku; wyłączenie crowns_front uzasadnione",
+            "result": "PASS"
+          },
+          {
+            "name": "Warstwy obejrzane na jasnym i czarnym tle; brak resztek nieba i tynku",
+            "result": "PASS"
+          },
+          {
+            "name": "Obejrzany kompozyt dzienny w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Źródła, licencje i zmiany zapisane w season_autumn.json",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_autumn_front.png",
+            "reason": "Między pałacem a BASE front nie stoi żadna roślina. Iglaki, krzewy i żywopłot rosną na rabatach i bruku, czyli na BASE front, więc są w ground_autumn.png; w warstwie koron frontowych zasłoniłaby je rabata. Pusta warstwa byłaby plikiem wyłącznie dla licznika.",
+            "evidence": "Zdjęcie P. Kożurno obejrzane 2026-12-22: https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg; vegetation_anchors.json; kompozyt assets/wallpapers/candidates/skierniewice-seasons-v1-20261222/day-autumn.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-22: iglaki, krzewy i żywopłot ze zdjęcia pałacu P. Kożurno (CC BY-SA 3.0) w warstwie ground, bo rosną na BASE front; warstwy na CC BY-SA 4.0."
       ],
       "queue_order": -973,
-      "lease": {
-        "run_id": "wallpapers-20261222T0836Z-skierniewice-seasons",
-        "started_at": "2026-12-22T08:36:11Z",
-        "heartbeat_at": "2026-12-22T08:36:11Z",
-        "expires_at": "2026-12-22T10:36:11Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-12-22T08:36:11Z"
+      "updated_at": "2026-12-22T08:52:12Z"
     },
     {
       "id": "wiskitki-kosciol:WINTER",
@@ -6330,7 +6595,7 @@
       "id": "skierniewice-palac-prymasowski:WINTER",
       "scene_id": "skierniewice-palac-prymasowski",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "skierniewice-palac-prymasowski:BASE",
         "skierniewice-palac-prymasowski:DEPTH",
@@ -6342,22 +6607,95 @@
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_winter.png",
         "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_winter.png",
+          "bytes": 558833,
+          "sha256": "53f7ba7f53d1ed354d2e66489b346616704a3f446c27a70de61670713b9c5d63",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1320132,
+          "partial_alpha_pixels": 22956,
+          "opaque_pixels": 230264,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/ground_winter.png",
+          "git_blob_sha": "19494d99362e2dc5bc32f62577cd57e3887789c0",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_winter.json",
+          "bytes": 7290,
+          "sha256": "17294fe07090e1b6d623868a53ef333e19d4c3d8a2080f578c64c8aebb5b226e",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b204134fe3ed9388bab6aa186d63e9927d2d0d70/assets/wallpapers/scenes/skierniewice-palac-prymasowski/season_winter.json",
+          "git_blob_sha": "2a243e9d53e4f242e69d45757abc7f4abc1ebd07",
+          "verified_at": "2026-12-22T08:52:12Z",
+          "verified_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/skierniewice-seasons-v1.json",
+        "reviewed_at": "2026-12-22T08:52:12Z",
+        "checks": [
+          {
+            "name": "Drzewa liściaste bezlistne; wyłączenie koron uzasadnione",
+            "result": "PASS"
+          },
+          {
+            "name": "Iglaki i żywopłot wewnątrz krawężnika rabaty, z cieniem styku; wyłączenie crowns_front uzasadnione",
+            "result": "PASS"
+          },
+          {
+            "name": "Warstwy obejrzane na jasnym i czarnym tle; brak resztek nieba i tynku",
+            "result": "PASS"
+          },
+          {
+            "name": "Obejrzany kompozyt dzienny w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Źródła, licencje i zmiany zapisane w season_winter.json",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_winter_back.png",
+            "reason": "Wszystkie drzewa za pałacem są liściaste i zimą bezlistne; pełny rysunek gałęzi jest już w warstwie trunks_back.png. Pusta warstwa byłaby plikiem wyłącznie dla licznika.",
+            "evidence": "vegetation_anchors.json (gatunki i warstwy pni); obejrzany kompozyt assets/wallpapers/candidates/skierniewice-seasons-v1-20261222/day-winter.png"
+          },
+          {
+            "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/crowns_winter_front.png",
+            "reason": "Między pałacem a BASE front nie stoi żadna roślina. Iglaki, krzewy i żywopłot rosną na rabatach i bruku, czyli na BASE front, więc są w ground_winter.png; w warstwie koron frontowych zasłoniłaby je rabata. Pusta warstwa byłaby plikiem wyłącznie dla licznika.",
+            "evidence": "Zdjęcie P. Kożurno obejrzane 2026-12-22: https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg; vegetation_anchors.json; kompozyt assets/wallpapers/candidates/skierniewice-seasons-v1-20261222/day-winter.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-22: iglaki, krzewy i żywopłot ze zdjęcia pałacu P. Kożurno (CC BY-SA 3.0) w warstwie ground, bo rosną na BASE front; warstwy na CC BY-SA 4.0."
       ],
       "queue_order": -969,
-      "lease": {
-        "run_id": "wallpapers-20261222T0836Z-skierniewice-seasons",
-        "started_at": "2026-12-22T08:36:11Z",
-        "heartbeat_at": "2026-12-22T08:36:11Z",
-        "expires_at": "2026-12-22T10:36:11Z"
-      },
+      "lease": null,
       "attempts": 1,
-      "updated_at": "2026-12-22T08:36:11Z"
+      "updated_at": "2026-12-22T08:52:12Z"
     },
     {
       "id": "wiskitki-kosciol:LIGHT",
@@ -10139,18 +10477,7 @@
     "new_generations": 0,
     "new_handoffs": 0
   },
-  "active_run": {
-    "run_id": "wallpapers-20261222T0836Z-skierniewice-seasons",
-    "started_at": "2026-12-22T08:36:11Z",
-    "heartbeat_at": "2026-12-22T08:36:11Z",
-    "expires_at": "2026-12-22T10:36:11Z",
-    "task_ids": [
-      "skierniewice-palac-prymasowski:SPRING",
-      "skierniewice-palac-prymasowski:SUMMER",
-      "skierniewice-palac-prymasowski:AUTUMN",
-      "skierniewice-palac-prymasowski:WINTER"
-    ]
-  },
+  "active_run": null,
   "last_skierniewice_base_v5": {
     "run_id": "wallpapers-20261221T2315Z-skierniewice-base-layers",
     "task_id": "skierniewice-palac-prymasowski:BASE",
@@ -10275,6 +10602,21 @@
     "report": "docs/wallpapers/audit/2026-12-22/grodzisk-seasons-v1.json",
     "decision": "PASS_SEASONS_DONE",
     "source_commit": "9e24b039e77fb01983cc1c6f0ad18aa47ac7974b",
+    "new_done": 4,
+    "new_generations": 0,
+    "lease_released": true
+  },
+  "last_skierniewice_seasons": {
+    "run_id": "wallpapers-20261222T0836Z-skierniewice-seasons",
+    "task_ids": [
+      "skierniewice-palac-prymasowski:SPRING",
+      "skierniewice-palac-prymasowski:SUMMER",
+      "skierniewice-palac-prymasowski:AUTUMN",
+      "skierniewice-palac-prymasowski:WINTER"
+    ],
+    "report": "docs/wallpapers/audit/2026-12-22/skierniewice-seasons-v1.json",
+    "decision": "PASS_SEASONS_DONE",
+    "source_commit": "b204134fe3ed9388bab6aa186d63e9927d2d0d70",
     "new_done": 4,
     "new_generations": 0,
     "lease_released": true

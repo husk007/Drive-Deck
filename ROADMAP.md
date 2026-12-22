@@ -1,3 +1,7 @@
+## 2026-12-22 — Skierniewice: SPRING, SUMMER, AUTUMN i WINTER V1 DONE
+
+`skierniewice-palac-prymasowski`, cztery sezony: korony pięciu drzew parku za pałacem (świeże wiosną, pełne latem, żółte i rdzawe jesienią, bezlistne zimą) oraz rośliny przy fasadzie: dwa strzyżone krzewy przy wejściu, wysoki iglak, cis, jałowiec i żywopłot na prawej rabacie. Rośliny przy fasadzie wycięto ze zdjęcia tego pałacu (Piotr Kożurno, Wikimedia Commons, CC BY-SA 3.0), a liście drzew ze zdjęcia lipy (ImreKiss, CC BY 3.0); warstwy są na CC BY-SA 4.0 i wymagają podania autorów. Trawnik ma osobny wygląd wiosną, jesienią i zimą. `crowns_*_front.png` ma udokumentowane wyłączenie, bo te rośliny rosną na rabatach i są w `ground_*.png`; zimą wyłączona jest też tylna warstwa koron. Korony nie zmieniają żadnego piksela pałacu. Obejrzano krawędzie na białym i czarnym tle, cztery kompozyty dzienne i nocny jesienny. Bez nowej generacji. Pełny odczyt SHA-256 18/18 z rewizji b204134. Assets-v1 62/610, lokalne 28/48. Następny etap: sezony Mszczonowa i Wiskitek, potem SURFACE Grodziska i Skierniewic. [Raport](https://github.com/husk007/AA-launcher-/blob/main/docs/wallpapers/audit/2026-12-22/skierniewice-seasons-v1.json).
+
 
 ## 2026-12-22 — Grodzisk Mazowiecki: SPRING, SUMMER, AUTUMN i WINTER V1 DONE
 

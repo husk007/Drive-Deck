@@ -165,3 +165,8 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 ### Grodzisk Mazowiecki — materiał koron (2026-12-22)
 
 - [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): piksele użyte po przeróbce w `crowns_spring_*`, `crowns_summer_*` i `crowns_autumn_*` Grodziska. Zasięg gałązek pochodzi z warstw pni (Horst Bechtel, PanRedaktor, CC BY-SA 4.0), dlatego warstwy koron są na CC BY-SA 4.0; aplikacja musi podać wszystkich autorów, licencje i fakt zmian. [Raport](audit/2026-12-22/grodzisk-seasons-v1.json).
+
+### Skierniewice — rośliny przy pałacu i korony (2026-12-22)
+
+- [Skierniewice palac prymasowski.jpg](https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg), Piotr Kożurno, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): piksele krzewów, iglaków i żywopłotu użyte po przeróbce w `ground_*` Skierniewic. Przeróbka na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. Pikseli pałacu nie użyto.
+- [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): liście w `crowns_*_back` Skierniewic, warunki jak dla Grodziska. [Raport](audit/2026-12-22/skierniewice-seasons-v1.json).
