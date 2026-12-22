@@ -153,3 +153,7 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 ### Mszczonów — materiał drzew (2026-12-22)
 
 - [2021 Elv.,neue Kaiserlinde am 28.01.21-3.jpg](https://commons.wikimedia.org/wiki/File:2021_Elv.,neue_Kaiserlinde_am_28.01.21-3.jpg), Horst Bechtel, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): piksele użyte po przeróbce w `mszczonow-kosciol/trunks_back.png`. Warstwa i jej przeróbki pozostają na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. [Raport](audit/2026-12-22/mszczonow-light-v1-trunks-v1.json).
+
+### Wiskitki — materiał drzew (2026-12-22)
+
+- [Jesion wyniosły w Bobrownikach Śląskich.jpg](https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg), PanRedaktor, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): piksele użyte po przeróbce w `wiskitki-kosciol/trunks_front.png`. `trunks_back.png` używa lipy Horsta Bechtela opisanej przy Mszczonowie. Obie warstwy pozostają na CC BY-SA 4.0; aplikacja musi podać autorów, licencję i fakt zmian. [Raport](audit/2026-12-22/wiskitki-trunks-v1.json).
