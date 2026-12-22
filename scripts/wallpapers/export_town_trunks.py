@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TRUNKS for Grodzisk Mazowiecki and Skierniewice: bare trees at the photographed tree groups, registered to the frozen BASE.
+"""TRUNKS for Grodzisk Mazowiecki, Skierniewice and the Zyrardow church: bare trees at the photographed tree groups, registered to the frozen BASE.
 
 Two photographed specimens, both CC BY-SA 4.0 on Wikimedia Commons: a lime (Horst Bechtel) and an ash (PanRedaktor). Their mattes come
 from export_mszczonow_trunks.py and export_wiskitki_trunks.py; every exported layer is a CC BY-SA 4.0 adaptation.
@@ -25,7 +25,21 @@ SCENES = {
         ('back', 'ash_behind_left_wing', 'park_left', 'ash', 214, 690, 486, False, .18, 1.0, (22, 340, .3, -12)),
         ('back', 'lime_right_far', 'park_right', 'lime', 1564, 700, 468, True, .24, 1.0, (30, 150, 5.0, -24)),
         ('back', 'lime_left', 'park_left', 'lime', 30, 704, 446, False, .06, 1.0, (30, 190, 3.1, 18)),
-        ('back', 'ash_right', 'park_right', 'ash', 1650, 709, 508, True, .04, .92, (20, 330, 2.2, 8))]}
+        ('back', 'ash_right', 'park_right', 'ash', 1650, 709, 508, True, .04, .92, (20, 330, 2.2, 8))],
+    'zyrardow-kosciol': [                                                  # groups beside the church as on the 2024 photograph; the outer two stand behind the side houses
+        ('back', 'lime_behind_left_house', 'back_left_yard', 'lime', 74, 826, 268, False, .22, 1.06, (32, 160, 1.1, 18)),
+        ('back', 'ash_behind_right_house', 'back_right_yard', 'ash', 1536, 826, 312, True, .20, 1.04, (22, 340, 1.0, 10)),
+        ('back', 'lime_left_by_church', 'back_left_yard', 'lime', 538, 831, 262, True, .16, 1.0, (34, 170, 3.3, 24)),
+        ('back', 'lime_right_by_church', 'back_right_yard', 'lime', 1142, 831, 232, False, .16, 1.0, (30, 150, 5.4, -22)),
+        ('back', 'lime_left_large', 'back_left_yard', 'lime', 402, 832, 338, False, .06, 1.08, (28, 190, .5, -18)),
+        ('back', 'lime_right_large', 'back_right_yard', 'lime', 1262, 832, 356, True, .06, .98, (30, 180, 2.4, 22)),
+        # tall bushes under the trees: only the crown of the specimen is above ground, the last number is the sunken stem in px
+        ('back', 'bush_left_house', 'back_left_yard', 'lime', 350, 832, 142, True, .06, 1.12, (40, 140, 2.0, 20), 48),
+        ('back', 'bush_left_mid', 'back_left_yard', 'lime', 466, 832, 122, False, .10, 1.20, (44, 130, 4.1, -24), 41),
+        ('back', 'bush_left_church', 'back_left_yard', 'lime', 584, 832, 136, True, .06, 1.10, (40, 150, 5.6, 16), 46),
+        ('back', 'bush_right_church', 'back_right_yard', 'lime', 1090, 832, 128, False, .06, 1.14, (42, 135, .9, -18), 43),
+        ('back', 'bush_right_mid', 'back_right_yard', 'lime', 1198, 832, 138, True, .10, 1.16, (40, 145, 3.0, 22), 46),
+        ('back', 'bush_right_house', 'back_right_yard', 'lime', 1328, 832, 126, False, .06, 1.20, (44, 130, 5.0, -14), 42)]}
 LIME_MARKS = dict(first_fork=(478, 690), boughs_low=(484, 600), boughs_mid=(486, 505), leader_mid=(474, 380), leader_top=(494, 150), crown_center=(478, 410))
 HAZE = np.array([139, 137, 134])
 
@@ -49,8 +63,8 @@ if __name__ == '__main__':
     SP = {'lime': (s, (593, 1334), {m: (x + 120, y + 90) for m, (x, y) in LIME_MARKS.items()}),
           'ash': (p, ((716 * K + 160) * k, fy + max(pad, 0)), {m: ((x * K + 160) * k, y * K * k + max(pad, 0)) for m, (x, y) in ASH_MARKS.items()})}
     out, anchors = {}, []
-    for n, (layer, i, zone, kind, x, y, h, flip, haze, sx, b) in enumerate(SCENES[a.scene.name]):
-        src, foot, marks = SP[kind]; put = lambda v: place(bend(v, *b), foot, h / 1236., sx, (x, y), flip)
+    for n, (layer, i, zone, kind, x, y, h, flip, haze, sx, b, *sink) in enumerate(SCENES[a.scene.name]):
+        src, foot, marks = SP[kind]; put = lambda v: place(bend(v, *b), foot, h / 1236., sx, (x, y + sum(sink)), flip)
         t = put(src); t[..., :3] = t[..., :3] * (1 - haze) + HAZE * haze; t[..., 3] *= grass(y, n)
         out[layer] = over(over(out.get(layer, np.zeros((H, W, 4))), contact(x, y, h * (.034 if kind == 'lime' else .05))), t)
         c = dict(id=i, planting_zone=zone, specimen=kind, layer=f'trunks_{layer}.png', trunk_foot_xy=[x, y],
