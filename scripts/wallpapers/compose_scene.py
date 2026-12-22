@@ -9,11 +9,13 @@ from scipy import ndimage as ndi
 
 # rows where paved ground meets the wall it mirrors, and position of sun and moon (x, y, moon diameter)
 SCENES = {'wiskitki-kosciol': dict(contact=846, moon=(1560, 150, 74), sun=(1560, 140)), 'mszczonow-kosciol': dict(contact='mszczonow', moon=(1440, 170, 74), sun=(1450, 150)),
-          'grodzisk-mazowiecki-kosciol': dict(contact=880, moon=(1235, 170, 74), sun=(1240, 160), own_wet=1), 'skierniewice-palac-prymasowski': dict(contact=716, moon=(1330, 120, 62), sun=(1350, 110), own_wet=1, glow_behind_plants=1)}
-# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow
+          'grodzisk-mazowiecki-kosciol': dict(contact=880, moon=(1235, 170, 74), sun=(1240, 160), own_wet=1), 'skierniewice-palac-prymasowski': dict(contact=716, moon=(1330, 120, 62), sun=(1350, 110), own_wet=1, glow_behind_plants=1),
+          'zyrardow-hiellego': dict(contact='hiellego', moon=(560, 150, 62), sun=(600, 120), own_wet=1, trees_front=1)}
+# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; trees_front: trees rooted in the paving of BASE front, drawn after it
 PRESETS = {  # name: season, night, sky, options
     'spring_day': dict(season='spring', sky=['sun', 'cumulus']), 'summer_day': dict(season='summer', sky=['sun', 'cirrus']), 'autumn_clear_night': dict(season='autumn', night=1, sky=['moon']),
     'autumn_rain_wet': dict(season='autumn', sky=['overcast'], wet=1, fx='rain'), 'winter_clear_snow': dict(season='winter', sky=['sun', 'cirrus'], snow=1), 'fog_depth': dict(season='autumn', sky=['overcast'], fx='fog'),
+    'winter_night_snow': dict(season='winter', night=1, sky=['moon'], snow=1), 'autumn_wet_day': dict(season='autumn', sky=['sun', 'cirrus'], wet=1), 'autumn_wet_night': dict(season='autumn', night=1, sky=['moon'], wet=1),
     'autumn_leaves_day': dict(season='autumn', sky=['sun', 'cumulus'], fx='leaves'), 'autumn_leaves_night': dict(season='autumn', night=1, sky=['moon'], fx='leaves')}
 
 
@@ -21,7 +23,7 @@ class Scene:
     def __init__(s, folder, shared):
         s.d, s.sh, s.used = Path(folder), Path(shared), {}; s.name = s.d.name; s.cfg = SCENES[s.name]; s.W, s.H = Image.open(s.d / 'base_reference.png').size; s.y, s.x = np.mgrid[0:s.H, 0:s.W].astype(float)
         s.base = s.rd('base_reference'); s.lum = s.base[..., :3] @ [.299, .587, .114]; s.occ = {p: s.rd('occlusion_' + p)[..., 3:] / 255. for p in ('back', 'main', 'front')}; s.ls = s.rd('light_on_surfaces')
-        c = s.cfg['contact']; s.contact = np.where(s.y < 879, 850., np.where((s.x > 535) & (s.x < 1141), 937., 923.)) if c == 'mszczonow' else np.full((s.H, s.W), float(c)); s.cmin = float(s.contact.min())
+        c = s.cfg['contact']; s.contact = np.where(s.y < 879, 850., np.where((s.x > 535) & (s.x < 1141), 937., 923.)) if c == 'mszczonow' else np.interp(s.x, [0, 200, 300, 400, 480, 520, 790, 905, 1190, 1515, 1672], [880, 793, 748, 705, 672, 668, 688, 697, 731, 768, 780]) if c == 'hiellego' else np.full((s.H, s.W), float(c)); s.cmin = float(s.contact.min())
 
     def rd(s, n):
         p = s.d / f'{n}.png'
@@ -33,7 +35,11 @@ class Scene:
     def paint(s, im, v): im.alpha_composite(Image.fromarray(np.asarray(v, float).round().clip(0, 255).astype(np.uint8)))
 
     def emit(s, im, n, lo, hi, t):
-        m = s.rd(n); t = np.clip((s.lum - t[0]) / (t[1] - t[0]), 0, 1)[..., None]; m[..., :3] = np.array(lo) * (1 - t) + np.array(hi) * t; s.paint(im, m)
+        m = s.rd(n)
+        if n == 'windows_mask':                                                     # suggested evening state, where lighting.json has one
+            for w in json.loads((s.d / 'lighting.json').read_text())['sources']['windows']:
+                if 'level' in w: x0, y0, x1, y1 = w['bbox_xyxy']; m[y0:y1, x0:x1, 3] *= w['level']
+        t = np.clip((s.lum - t[0]) / (t[1] - t[0]), 0, 1)[..., None]; m[..., :3] = np.array(lo) * (1 - t) + np.array(hi) * t; s.paint(im, m)
 
     def lit(s, f, k):   # lamp light on snow: strength from light_on_surfaces, colour of the snow; slivers beside posts and bars are ignored
         w = ndi.gaussian_filter(ndi.grey_dilation(ndi.grey_opening(s.ls[..., 3] / 255., (1, 7)), (7, 21)), 3)[..., None]; v = f * k; v[..., :3] = f[..., :3] * (k[:3] * (1 - w) + w * np.array([1.0, .87, .63]) * 1.05); return v
@@ -97,14 +103,17 @@ class Scene:
         if fx == 'fog': P(s.fog('fog_near', s.cmin + 60, .95, 900, .54) * kw)
         if msz: P(cut(tf, 1 - of) * k); P(cut(cf, 1 - of) * k)
         else:
-            P(tf * k); P(cf * k); P(plane('front'))
+            tr = lambda: (P(tf * k), P(cf * k)); late = s.cfg.get('trees_front')
+            if not late: tr()
+            P(plane('front'))
             if night: P(cut(s.ls, of))
+            if late: tr()
         P(gr * k)
         if snow: f = s.rd('snow_cover_front'); P(s.lit(f, k) if night else f * k)
         lamps = lambda: s.emit(im, 'lamps_mask', (255, 196, 110), (255, 236, 190), (60, 200))
         if wet:
-            m = s.rd('wetness_mask'); w = m[..., 3:] / 255.; clear = 1 - (np.maximum(cf[..., 3:], tf[..., 3:]) / 255. * (1 - of) if msz else gr[..., 3:] / 255.); p = np.asarray(im).astype(float)[..., :3]; gl = (abs(m[..., :3] - [0, 120, 255]).max(2) < 4)[..., None] * w * clear
-            if s.cfg.get('own_wet'): turf = (abs(m[..., :3] - [60, 170, 60]).max(2) < 4)[..., None]; ga = gr[..., 3:] / 255. * ~turf; w = w * (1 - ga) + .5 * ga
+            m = s.rd('wetness_mask'); w = m[..., 3:] / 255.; plants = np.maximum.reduce([gr[..., 3:], cf[..., 3:], tf[..., 3:]]) if s.cfg.get('trees_front') else gr[..., 3:]; clear = 1 - (np.maximum(cf[..., 3:], tf[..., 3:]) / 255. * (1 - of) if msz else plants / 255.); p = np.asarray(im).astype(float)[..., :3]; gl = (abs(m[..., :3] - [0, 120, 255]).max(2) < 4)[..., None] * w * clear
+            if s.cfg.get('own_wet'): turf = (abs(m[..., :3] - [60, 170, 60]).max(2) < 4)[..., None]; ga = plants / 255. * ~turf; w = w * (1 - ga) + .5 * ga
             if night: lamps()
             p2 = np.asarray(im).astype(float)[..., :3]; dd = np.maximum(s.y - s.contact, 0); r = np.dstack([ndi.map_coordinates(ndi.gaussian_filter(p2[..., i], (7, 1.5)), [s.contact - 2 - 1.8 * dd, s.x], order=1, mode='nearest') for i in range(3)])
             g = gl * np.clip(.30 + .10 * (ndi.gaussian_filter(s.lum, 1) - ndi.gaussian_filter(s.lum, 9))[..., None] / 12, .12, .45); im = Image.fromarray(np.dstack([p * (1 - .36 * w) * (1 - g) + r * g, np.full((s.H, s.W), 255.)]).round().clip(0, 255).astype(np.uint8)); P = lambda v: s.paint(im, v)
