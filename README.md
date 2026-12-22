@@ -49,3 +49,12 @@ Toyota potwierdza dla Corolli E210 z 2019 r. przekątną ekranu **8 cali**, lecz
 ## Bezpieczeństwo i licencje
 
 DriveDeck jest aplikacją działającą w Android Auto, a nie jego zamiennikiem; testy w aucie wykonuj na postoju. Ekran telefonu pochodzi z [Open Car Project](https://github.com/maldos23/open-car-project) (Apache 2.0); zmienione pliki i biblioteki wymienia [NOTICE](NOTICE). Pełny opis, co jest cudze, co nasze i od czego zależy działanie: [docs/ORIGIN.md](docs/ORIGIN.md). W działaniu DriveDeck potrzebuje tylko Android Auto (w aucie) i opcjonalnie Shizuku; nie używa kodu ani aplikacji AA Anything, AnyAuto, AA Suite ani innych narzędzi do „nieznanych źródeł”.
+
+---
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/husk/husk-lockup-light.svg">
+  <img src="brand/husk/husk-lockup-dark.svg" alt="huSk" width="120">
+</picture>
+
+Zrobione przez **huSk** · ekran telefonu oparty na Open Car Project (Apache 2.0)
