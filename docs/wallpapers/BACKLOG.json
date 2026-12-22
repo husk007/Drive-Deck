@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 1,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 7,
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 51,
     "BLOCKED": 0,
     "TODO": 489,
     "N_A": 0
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-21",
   "status_counts": {
     "DONE": 62,
-    "REWORK": 58,
+    "REWORK": 51,
     "TODO": 489,
     "REVIEW": 1,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 7
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -11278,7 +11278,7 @@
       "id": "shared:FOG_FAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_far.png",
@@ -11496,9 +11496,14 @@
       },
       "notes": "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,2026-11-24T11:06:00Z: shared:FOG_FAR reopened from DONE after full connector source alpha scan found min blank repeat gap 152px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T19:04:00Z: P0 alpha representation QA: 8/8 archived native PNG SHA-256 matches, 8 cases, 28 local native composites (24 effect + 4 baseline), 36/36 local check_file PASS, 28,745 B lossless IDAT savings. Correct premultiplication differs by <=1 channel level; incorrect second alpha multiplication differs >=3 in 1,176,771 pixel occurrences, >=8 in 882,951, max 60/255; 311,812 previously visible occurrences fall below threshold 3, zero differences in 1,402,420 opaque foreground fog test occurrences. Visual: dark day streaks, weak night fog/rain under double multiplication. No semantic DEPTH, approved scene, APK, animation or native remote transfer. New art/DONE 0; 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, QA 0/49, shared 13/22 DONE. No repeat without changed input or renderer. docs/wallpapers/audit/2026-11-25/p0-alpha-representation-fixture.json\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json\n2026-12-13: Two exact canonical fog sources repaired with bounded periodic crossfade, new low-density candidate vs prior V2, actual Hiellego fixture and dark comparison inspected. Keep REWORK; details docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
       "queue_order": 37,
-      "lease": null,
-      "updated_at": "2026-12-13T09:02:20Z",
-      "attempts": 10,
+      "lease": {
+        "run_id": "wallpapers-20261222T1537Z-shared-weather",
+        "started_at": "2026-12-22T15:37:02Z",
+        "heartbeat_at": "2026-12-22T15:37:02Z",
+        "expires_at": "2026-12-22T17:37:02Z"
+      },
+      "updated_at": "2026-12-22T15:37:02Z",
+      "attempts": 11,
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
@@ -11577,7 +11582,7 @@
       ],
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "HOLD",
+        "state": "ACTIVE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
@@ -11711,7 +11716,7 @@
       "id": "shared:FOG_NEAR",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/fog_near.png",
@@ -11928,10 +11933,15 @@
         }
       },
       "notes": "Brak warstwy architektury, sezonowego krajobrazu i gotowej animacji.,Rozmiar preferowany nie jest bramką odbioru; zapisać rzeczywisty native canvas i nie zwiększać sztucznie rozdzielczości.,Mgła dochodzi do bocznych krawędzi; sprawdzić szwy i uzyskać łagodną przezroczystość. Niezweryfikowana powtarzalność.,2026-11-22 v3: additional generated/procedural candidate at assets/wallpapers/candidates/weather_fog_near_v3_soft.png; visual acceptance pending due to broad connected fog bank.,2026-11-24T11:06:00Z: shared:FOG_NEAR reopened from DONE after full connector source alpha scan found min blank repeat gap 275px; metadata tileable=false, contract requires horizontal repeat. Original bytes preserved. docs/wallpapers/audit/2026-11-24/p0-shared-fog-repeat.md,2026-11-24T12:05:09Z: native periodic v1 candidate published outside runtime; seam gap median 0 px, boundary alpha delta 0; visual bands too regular and weak, production originals retained. docs/wallpapers/audit/2026-11-24/p0-native-periodic-fog-repair.md,2026-11-25T03:01:00Z: P0 artistic fog: 1 new ImageGen source, 2 native alpha layers x 2 trials, 24 effect composites + 8 baselines on actual church/PKiN BASE fixtures, 54/54 local check_file PASS; 2,348,476 opaque foreground test occurrences, zero leakage. V2 horizontal edge MAE 4.544/0.308 -> 0/0; 186244 B lossless savings across both trials. One exact 48x48 native crop remote readback SHA-256 verified; complete layers/master local only. Visual improvement; far weak by day, near still overlaps portals; no accepted DEPTH/BASE. 0 new DONE, 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49. shared PREVIEW REVIEW, shared QA TODO. docs/wallpapers/audit/2026-11-25/p0-artistic-fog.md,2026-11-25T08:06:00Z: P0 native transport gate: 11/11 exact complete PNGs recovered from three known QA archives, 2,974,903 B; 3 RGB masters (intentional no alpha), 4 native RGBA weather layers, 2 native 800x640 atlases, 2 display atlases. 8/8 RGBA check_file PASS; all 11 decode/hash match; 11/11 exact local Git push/fresh clone readback, 4 negative tests PASS. New staging utility and manifest on main; actual full PNGs remain local due to direct Git DNS failure and no connector path upload. No new composites, generations, or DONE. 62 DONE / 1 REVIEW / 27 REWORK / 520 TODO; REF 49/49, BASE 0/49, full QA 0/49, shared 13/22 DONE. PREVIEW REVIEW, QA TODO. docs/wallpapers/audit/2026-11-25/p0-native-transport-gate.md\nwallpapers-20261125-color-space-fixture: static blend-space comparison, no new art or acceptance; preserve prior failure keys.\n2026-11-25T20:01:00Z: P0 native candidate handoff: 13 existing full 1672x941 PNGs (2 masters, 5 layers, 6 real prior fixture composites), 13/13 SHA-256 matches, 11/11 local audit core passes + 2 intentional RGB master checks; 11,927,936 B ZIP; local Git importer staged/read back 14 exact files, idempotence and active lease rejection passed. Full binaries not remotely published. No new art/composites/DONE; existing REWORK and semantic gates retained. REF 49/49, BASE 0/49, scene QA 0/49, shared 13/22 DONE. docs/wallpapers/audit/2026-11-25/p0-native-candidate-handoff.json\n2026-12-13: Two exact canonical fog sources repaired with bounded periodic crossfade, new low-density candidate vs prior V2, actual Hiellego fixture and dark comparison inspected. Keep REWORK; details docs/wallpapers/audit/2026-12-13/shared-fog-source-preserving.json",
-      "attempts": 12,
-      "updated_at": "2026-12-13T09:02:20Z",
+      "attempts": 13,
+      "updated_at": "2026-12-22T15:37:02Z",
       "queue_order": 38,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261222T1537Z-shared-weather",
+        "started_at": "2026-12-22T15:37:02Z",
+        "heartbeat_at": "2026-12-22T15:37:02Z",
+        "expires_at": "2026-12-22T17:37:02Z"
+      },
       "qa_history": [
         {
           "at": "2026-11-24T11:06:00Z",
@@ -12009,7 +12019,7 @@
       ],
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_FOG_NEEDS_APPROVED_LOCAL_DEPTH_AND_FULL_BINARY",
@@ -12143,7 +12153,7 @@
       "id": "shared:RAIN_FINE",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_fine.png",
@@ -12223,9 +12233,14 @@
         "2026-12-13: Two native source-streak scale trials, no new art; V2 retains exact fine and 405/780 heavy placements, replaces 375 shorter heavy source strokes; source heights 25–79 -> 51–79, no overlap with fine 19–50. Three real historical BASE fixtures including Hiellego split v4. 68/68 archived check_file, 36/36 exact V2 replay, 24/24 ZIP members hash verified, zero opaque leaks. Heavy ACCEPT_FOR_REPAIR only, fine unchanged and still weak in daylight. No full repo audit, approved DEPTH, binary publication or DONE. docs/wallpapers/audit/2026-12-13/shared-rain-streak-scale.json"
       ],
       "queue_order": 39,
-      "attempts": 8,
-      "updated_at": "2026-11-27T03:00:00Z",
-      "lease": null,
+      "attempts": 9,
+      "updated_at": "2026-12-22T15:37:02Z",
+      "lease": {
+        "run_id": "wallpapers-20261222T1537Z-shared-weather",
+        "started_at": "2026-12-22T15:37:02Z",
+        "heartbeat_at": "2026-12-22T15:37:02Z",
+        "expires_at": "2026-12-22T17:37:02Z"
+      },
       "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
       "resume_condition": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime.",
       "last_resampling_fixture": "docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md",
@@ -12582,7 +12597,7 @@
       },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "HOLD",
+        "state": "ACTIVE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
@@ -12616,7 +12631,7 @@
       "id": "shared:RAIN_HEAVY",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/rain_heavy.png",
@@ -12696,9 +12711,14 @@
         "2026-12-13: Two native source-streak scale trials, no new art; V2 retains exact fine and 405/780 heavy placements, replaces 375 shorter heavy source strokes; source heights 25–79 -> 51–79, no overlap with fine 19–50. Three real historical BASE fixtures including Hiellego split v4. 68/68 archived check_file, 36/36 exact V2 replay, 24/24 ZIP members hash verified, zero opaque leaks. Heavy ACCEPT_FOR_REPAIR only, fine unchanged and still weak in daylight. No full repo audit, approved DEPTH, binary publication or DONE. docs/wallpapers/audit/2026-12-13/shared-rain-streak-scale.json"
       ],
       "queue_order": 40,
-      "lease": null,
-      "updated_at": "2026-11-26T23:59:00Z",
-      "attempts": 7,
+      "lease": {
+        "run_id": "wallpapers-20261222T1537Z-shared-weather",
+        "started_at": "2026-12-22T15:37:02Z",
+        "heartbeat_at": "2026-12-22T15:37:02Z",
+        "expires_at": "2026-12-22T17:37:02Z"
+      },
+      "updated_at": "2026-12-22T15:37:02Z",
+      "attempts": 8,
       "failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
       "resume_condition": "Keep exact old fine and selected V2 heavy as working option; no further length, gain or tint retry until an approved BASE+DEPTH and actual display viewport/renderer are available. No change to canonical shared textures or runtime.",
       "last_resampling_fixture": "docs/wallpapers/audit/2026-11-25/p0-rain-resampling-contract.md",
@@ -12726,7 +12746,7 @@
       ],
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_RAIN_NEEDS_FULL_BINARY_AND_APPROVED_DEPTH",
@@ -12771,7 +12791,7 @@
       "id": "shared:SNOW_FALL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/snow_particles.png",
@@ -12970,9 +12990,14 @@
         "2026-12-20: matched-alpha-mass control using 8+8 selected real sprites; equal 17823 alpha units at source; 768/768 descriptive shape pair order across three scales/four subpixel offsets. Lower visible hail peak at 0.5 scale; keep previous best, HOLD further small-atlas tests. 2/2 full diagnostic PNG readbacks exact. docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json"
       ],
       "queue_order": 41,
-      "attempts": 5,
-      "updated_at": "2026-11-25T14:00:14Z",
-      "lease": null,
+      "attempts": 6,
+      "updated_at": "2026-12-22T15:37:02Z",
+      "lease": {
+        "run_id": "wallpapers-20261222T1537Z-shared-weather",
+        "started_at": "2026-12-22T15:37:02Z",
+        "heartbeat_at": "2026-12-22T15:37:02Z",
+        "expires_at": "2026-12-22T17:37:02Z"
+      },
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -12995,7 +13020,7 @@
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "HOLD",
+        "state": "ACTIVE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
@@ -13064,7 +13089,7 @@
       "id": "shared:HAIL",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/hail_particles.png",
@@ -13268,9 +13293,14 @@
         "2026-12-20: matched-alpha-mass control using 8+8 selected real sprites; equal 17823 alpha units at source; 768/768 descriptive shape pair order across three scales/four subpixel offsets. Lower visible hail peak at 0.5 scale; keep previous best, HOLD further small-atlas tests. 2/2 full diagnostic PNG readbacks exact. docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json"
       ],
       "queue_order": 42,
-      "attempts": 5,
-      "updated_at": "2026-11-25T14:00:14Z",
-      "lease": null,
+      "attempts": 6,
+      "updated_at": "2026-12-22T15:37:02Z",
+      "lease": {
+        "run_id": "wallpapers-20261222T1537Z-shared-weather",
+        "started_at": "2026-12-22T15:37:02Z",
+        "heartbeat_at": "2026-12-22T15:37:02Z",
+        "expires_at": "2026-12-22T17:37:02Z"
+      },
       "failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "last_failed_condition_checked_at": "2026-11-25T07:04:00Z",
@@ -13293,7 +13323,7 @@
       "transport_failure_key": "NATIVE_BINARY_TRANSPORT_NO_AUTHORIZED_PATH",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "HOLD",
+        "state": "ACTIVE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "ARTISTIC_PRECIPITATION_NATIVE_TRANSFER_AND_SCALE_DEPTH",
@@ -13439,7 +13469,7 @@
       "id": "shared:LEAF_PARTICLES",
       "scene_id": null,
       "stage": "SHARED",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [],
       "expected_outputs": [
         "assets/wallpapers/shared/leaf_particles.png",
@@ -13650,14 +13680,19 @@
         "2026-11-25T14:00:14Z: Static transform fixture QA, 64 art sprites / 1344 cases, tight clipping in 864, padded border clear in all; 14 native fixture composites, no production promotion. docs/wallpapers/audit/2026-11-25/p0-atlas-transform-fixture.json"
       ],
       "queue_order": 44,
-      "updated_at": "2026-11-25T14:00:14Z",
-      "attempts": 3,
-      "lease": null,
+      "updated_at": "2026-12-22T15:37:02Z",
+      "attempts": 4,
+      "lease": {
+        "run_id": "wallpapers-20261222T1537Z-shared-weather",
+        "started_at": "2026-12-22T15:37:02Z",
+        "heartbeat_at": "2026-12-22T15:37:02Z",
+        "expires_at": "2026-12-22T17:37:02Z"
+      },
       "failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_LAYER_OR_QA",
         "previous_status": "REWORK",
         "original_failure_key": "LEAF_ART_NATIVE_TRANSFER_AND_APPROVED_DEPTH",
