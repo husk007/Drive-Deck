@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "zyrardow-hiellego:QA",
+  "run_id": "wallpapers-20261222T2035Z-hiellego-light-surface",
+  "status": "PASS",
+  "reviewed_at": "2026-12-22T20:49:48Z",
+  "remote_readback": {
+    "commit": "eba3df22a5568694b4a4bfb0c286197fe4186a58",
+    "matched": 41,
+    "total": 41,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-22T20:49:48Z"
+  },
+  "checks": [
+    {
+      "name": "21 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/zyrardow-hiellego/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/zyrardow-hiellego/crowns_spring_back.png",
+        "assets/wallpapers/scenes/zyrardow-hiellego/crowns_summer_back.png",
+        "assets/wallpapers/scenes/zyrardow-hiellego/crowns_winter_back.png",
+        "assets/wallpapers/scenes/zyrardow-hiellego/crowns_winter_front.png",
+        "assets/wallpapers/scenes/zyrardow-hiellego/water_mask.png",
+        "assets/wallpapers/scenes/zyrardow-hiellego/trunks_back.png"
+      ]
+    },
+    {
+      "name": "Hashe 84 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Sześć złożeń obejrzanych w pełnym kadrze: wiosna, lato, pogodna noc, deszcz, zima, mgła",
+      "result": "PASS",
+      "evidence": "previews/*.png"
+    },
+    {
+      "name": "Wszystkie warstwy obejrzane na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Maska okien, czapy śniegu i korony obejrzane w powiększeniu",
+      "result": "PASS",
+      "evidence": "windows_mask.png, snow_cover_front.png, crowns_summer_front.png"
+    }
+  ],
+  "resolved_defects": [
+    "Mgła wisiała pasem na ścianach, a koniec ulicy był czystszy niż bliższy plan; warstwy mgły ułożono dla długiej ulicy w compose_scene.py.",
+    "Koleiny w śniegu miały ząbkowane brzegi, a pachołki poszarpane czapy.",
+    "Śnieg zasłaniał pień najdalszego drzewa i bok prawego pachołka."
+  ],
+  "tolerated": [
+    "Światło kinkietów na chodniku obejmuje też dół czerwonej skrzynki.",
+    "Barierka stoi przed ceglanym cokołem; w rzeczywistości ma jasne betonowe słupki, a fasada za nią jest jasna.",
+    "Czerwona skrzynka zastępuje czerwoną budkę telefoniczną.",
+    "Gatunek (klon kulisty) jest rozpoznany z pokroju, nie potwierdzony.",
+    "Gatunku zieleni w donicach zdjęcie nie rozstrzyga; pokazano jałowiec.",
+    "Granica śniegu przy prawej fasadzie zostawia wąski suchy pas pod ścianą.",
+    "Kilka opadłych liści jest czerwonych, choć korony są żółte i pomarańczowe.",
+    "Kładka ma sześć przeszklonych okien; na zdjęciu otwory są częściowo otwarte.",
+    "Liście pochodzą z lipy, nie z klonu; w tej skali kształt liścia nie jest czytelny.",
+    "Na końcu ulicy nie ma niskiego jasnego budynku.",
+    "Na listwach największych okien zostają cienkie jasne nitki, bo ich odblask ma jasność szyby.",
+    "Na zdjęciu za kładką po lewej stoi rdzawy daszek wejścia na słupach; w masterze był zniekształcony, więc go usunięto.",
+    "Najdalsze pachołki za kładką nie mają osobnych czap, bo mają kilka pikseli.",
+    "Odstępy drzew wynikają z krat namalowanych w BASE i nie są równe.",
+    "Pachołki na zdjęciu są niskimi donicami z zielenią.",
+    "Pięć drzew pochodzi z jednego okazu; różnią się wygięciem, odbiciem i skalą.",
+    "W odbiciu w podglądzie nie ma pachołków i barierki.",
+    "Wiosna i jesień to zmiana gęstości i koloru zdjęcia letniego.",
+    "Zimą cienkie gałązki są słabo widoczne na tle cegły."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu."
+  ]
+}
