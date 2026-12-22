@@ -170,3 +170,8 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 
 - [Skierniewice palac prymasowski.jpg](https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg), Piotr Kożurno, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): piksele krzewów, iglaków i żywopłotu użyte po przeróbce w `ground_*` Skierniewic. Przeróbka na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. Pikseli pałacu nie użyto.
 - [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): liście w `crowns_*_back` Skierniewic, warunki jak dla Grodziska. [Raport](audit/2026-12-22/skierniewice-seasons-v1.json).
+
+### Mszczonów — korony i iglak (2026-12-22)
+
+- [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): liście w `crowns_spring_*`, `crowns_summer_*` i `crowns_autumn_*` Mszczonowa, warunki jak dla Grodziska.
+- [Skierniewice palac prymasowski.jpg](https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg), Piotr Kożurno, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): iglak w `crowns_*_front` Mszczonowa. Przeróbka na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. [Raport](audit/2026-12-22/mszczonow-seasons-v1.json).
