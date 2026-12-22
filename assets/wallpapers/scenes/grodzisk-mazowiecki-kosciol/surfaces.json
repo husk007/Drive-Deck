@@ -11,8 +11,8 @@
   },
   "base_reference": {
     "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/base_reference.png",
-    "bytes": 1226524,
-    "sha256": "10b048eca711e6c23fdb56f3bfd1a1ba5a0f8a845683f6090c5f94cbb15e3925",
+    "bytes": 1225906,
+    "sha256": "4a15a5353a89032445faf85411ad20c1f1c2866ccc150f8af4f42ec79dfe54db",
     "media_type": "image/png",
     "width": 1672,
     "height": 941,
@@ -20,15 +20,15 @@
     "alpha_mode": "straight",
     "alpha_min": 0,
     "alpha_max": 255,
-    "transparent_pixels": 878242,
-    "partial_alpha_pixels": 9640,
-    "opaque_pixels": 685470
+    "transparent_pixels": 878418,
+    "partial_alpha_pixels": 9726,
+    "opaque_pixels": 685208
   },
   "layers": [
     {
       "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/wetness_mask.png",
-      "bytes": 74872,
-      "sha256": "d5375165d9d544b36b94d1d9af4a195d649eeee13fd2c3a2a470ba0b2972ac5e",
+      "bytes": 74902,
+      "sha256": "b6a92961afb7911b37e8d04cd48d4f13399358ae544b7efc0361947a3f902540",
       "media_type": "image/png",
       "width": 1672,
       "height": 941,
@@ -36,15 +36,15 @@
       "alpha_mode": "straight",
       "alpha_min": 0,
       "alpha_max": 255,
-      "transparent_pixels": 883587,
-      "partial_alpha_pixels": 584336,
+      "transparent_pixels": 883799,
+      "partial_alpha_pixels": 584124,
       "opaque_pixels": 105429,
       "role": "Podatność na zamoczenie: kolor RGB to klasa materiału, alfa to siła. Bez deszczu, kałuż i odbić."
     },
     {
       "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/snow_cover_back.png",
-      "bytes": 304571,
-      "sha256": "5974d2d0a0ae4bedd5bd231c559b4c2c8db02f9212d6e7d449c430c54c654845",
+      "bytes": 304236,
+      "sha256": "89b0f5f605b1bd10f5c98211a7ba83df49ab91a55c71ded7803756bd26d680e7",
       "media_type": "image/png",
       "width": 1672,
       "height": 941,
@@ -52,9 +52,9 @@
       "alpha_mode": "straight",
       "alpha_min": 0,
       "alpha_max": 255,
-      "transparent_pixels": 1460259,
-      "partial_alpha_pixels": 105776,
-      "opaque_pixels": 7317,
+      "transparent_pixels": 1460339,
+      "partial_alpha_pixels": 105773,
+      "opaque_pixels": 7240,
       "role": "Śnieg na dachach domów i kościoła, hełmie, gzymsach i parapetach, na podwórzu za furtą oraz na gałęziach dwóch dalszych lip.",
       "license": "CC BY-SA 4.0; kształt śniegu na drzewach wynika z trunks_back.png (Horst Bechtel, CC BY-SA 4.0)"
     },
@@ -322,5 +322,16 @@
       "reason": "W wybranym kadrze nie ma żadnej wody. Pusta maska byłaby plikiem wyłącznie dla licznika.",
       "evidence": "camera.json: material_inventory.water ABSENT; obejrzany kompozyt assets/wallpapers/candidates/grodzisk-surface-v1-20261222/day-wet-autumn.png"
     }
-  ]
+  ],
+  "revisions": [
+    {
+      "version": "v1.1",
+      "run_id": "wallpapers-20261222T1740Z-grodzisk-skierniewice-close",
+      "date": "2026-12-22",
+      "change": "Usunięto odłamek blachy nad prawym spadkiem szczytu (x 804-846, y 296-331), którego nie ma na zdjęciu referencyjnym. Krawędź dachu sklonowano z tego samego spadku.",
+      "script": "scripts/wallpapers/repair_grodzisk_ridge.py",
+      "previous": "warstwy sprzed poprawki: rewizja 3e4e8fa"
+    }
+  ],
+  "vegetation_wetness": "Rośliny z ground_<season> (oprócz trawnika w klasie turf) ciemnieją równo, z siłą 0,5. Nie bierz dla nich klasy materiału zasłoniętego przez liście, bo na żywopłocie powstaje pozioma linia."
 }
