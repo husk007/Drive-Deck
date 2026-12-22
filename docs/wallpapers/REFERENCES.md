@@ -175,3 +175,8 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 
 - [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): liście w `crowns_spring_*`, `crowns_summer_*` i `crowns_autumn_*` Mszczonowa, warunki jak dla Grodziska.
 - [Skierniewice palac prymasowski.jpg](https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg), Piotr Kożurno, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): iglak w `crowns_*_front` Mszczonowa. Przeróbka na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. [Raport](audit/2026-12-22/mszczonow-seasons-v1.json).
+
+### Wiskitki — korony, iglaki i rabaty (2026-12-22)
+
+- [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): liście w `crowns_spring_*`, `crowns_summer_*` i `crowns_autumn_*` Wiskitek, warunki jak dla Grodziska.
+- [Skierniewice palac prymasowski.jpg](https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg), Piotr Kożurno, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): iglaki w `crowns_*_front` i krzewy w `ground_*` Wiskitek. Przeróbka na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. [Raport](audit/2026-12-22/wiskitki-seasons-v1.json).
