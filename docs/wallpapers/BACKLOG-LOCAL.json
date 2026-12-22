@@ -28,14 +28,13 @@
     "scenes": 4,
     "scene_tasks": 48,
     "tasks": 48,
-    "DONE": 7,
-    "TODO": 41
+    "DONE": 9,
+    "TODO": 39
   },
   "status_counts": {
-    "DONE": 7,
-    "IN_PROGRESS": 1,
+    "DONE": 9,
     "REWORK": 1,
-    "TODO": 39
+    "TODO": 38
   },
   "scenes": [
     {
@@ -103,12 +102,14 @@
         },
         {
           "path": "assets/wallpapers/scenes/wiskitki-kosciol/camera.json",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/18c724a12f8ea91b756f40cc34e625bdbc72b5ae/assets/wallpapers/scenes/wiskitki-kosciol/camera.json",
-          "bytes": 3130,
-          "sha256": "f6e5cfe001ee9c88f20bdf30dfcc3243990414a4a6bc19be8e6a3d3b154dcec3",
-          "git_blob_sha": "a31bc11ea2a0b079dc9a60acf414f71ebeb6975b",
+          "bytes": 5046,
+          "sha256": "48deeeadee17046e120f2e1239b87959f88799810c48e12fa18a0b5ed418b812",
           "media_type": "application/json",
-          "verified_at": "2026-11-30T20:00:00Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/camera.json",
+          "git_blob_sha": "bbda9b963ef02e345d94bf6a34c4e8ce1559ee13",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
           "candidate": false
         }
       ],
@@ -135,13 +136,14 @@
           }
         ],
         "notes": "REF-only; final generated 16:9 master frame, geometry and all production PNG still require independent BASE QA.",
-        "base_geometry_frozen": false,
-        "base_geometry_approved": false
+        "base_geometry_frozen": true,
+        "base_geometry_approved": true
       },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
-        "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen."
+        "2026-11-30: Commons photo thumbnail visually inspected; camera deliberately unfrozen.",
+        "2026-12-22: camera.json zamrożona na natywnym kadrze BASE V5 1672x941; hash zaktualizowany."
       ],
       "queue_order": -1000,
       "attempts": 1,
@@ -362,7 +364,7 @@
       "id": "wiskitki-kosciol:BASE",
       "scene_id": "wiskitki-kosciol",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "wiskitki-kosciol:REF"
       ],
@@ -372,20 +374,144 @@
         "assets/wallpapers/scenes/wiskitki-kosciol/architecture.png",
         "assets/wallpapers/scenes/wiskitki-kosciol/base_manifest.json"
       ],
-      "artifacts": [],
-      "qa": {},
-      "notes": "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.,W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.,Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.,2026-12-01: PR #15 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained.,Upper louver local pilot: 1,183 changed pixels, 0 outside aperture boxes; old active transfer unchanged. docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json,2026-12-02: registered lower-lancet repair from exact v2 + original v1 donor; 4608 changed pixels, zero outside patch boxes; verified new ZIP handoff. docs/wallpapers/audit/2026-12-01/wiskitki-registered-redelivery-2304.json\n2026-12-04: Exact original intake #18 independently verified; ACCEPT_FOR_REPAIR only. Correct upper gables and reddish louvers with registered donor, protect restored lancets; separate vegetation/architecture and refine spire/fence matte.",
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/terrain_far.png",
+          "bytes": 65545,
+          "sha256": "c5cb2e69eea0c02974b17ec3c07bcd833ee93753782fcd7be6c4f2621c71e5e8",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1542220,
+          "partial_alpha_pixels": 95,
+          "opaque_pixels": 31037,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/terrain_far.png",
+          "git_blob_sha": "a6ac6d7e69ec8332f000f143748ea7e9e40ad96d",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/terrain_near.png",
+          "bytes": 321302,
+          "sha256": "2428d5f3d5836e19c733785fccf4e525c69c22a066eb516d42b5d9a942e87a34",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1413536,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 159816,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/terrain_near.png",
+          "git_blob_sha": "09f6884798ab4f930ad3154ae8928699a455d15b",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/architecture.png",
+          "bytes": 1006032,
+          "sha256": "84614ea1bc6b6c2ce28ba9ad6e7fd45c1423b1290c4ffc0705d8220009cceb0c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1053387,
+          "partial_alpha_pixels": 11583,
+          "opaque_pixels": 508382,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/architecture.png",
+          "git_blob_sha": "4bb14e7544839aad30a4815471c5f75f5ae9e9a9",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/base_manifest.json",
+          "bytes": 6432,
+          "sha256": "fc5ed0f291b034ae883cee242d26a581d106dc954d4f2683e40b3bb3591569b5",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/base_manifest.json",
+          "git_blob_sha": "fa731de9d76b56ca1966ac0aa432397ed476b345",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/base_reference.png",
+          "bytes": 1331189,
+          "sha256": "cf89bf39c9bc9d5bb2b6a2e53e9ae7022094858c6bc07670c1f0bbc8647862eb",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 884069,
+          "partial_alpha_pixels": 11678,
+          "opaque_pixels": 677605,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/base_reference.png",
+          "git_blob_sha": "aca1e7d8a2129df56529f2bcbd1f3fff697fdf65",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/wiskitki-base-v5-depth-v1.json",
+        "reviewed_at": "2026-12-22T00:43:47Z",
+        "checks": [
+          {
+            "name": "Krawędzie obejrzane na jasnym i ciemnym tle oraz w kompozytach sky_day i sky_night+stars",
+            "result": "PASS"
+          },
+          {
+            "name": "Złożenie warstw równe base_reference.png",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "tolerated_differences": [
+          "Kadr jest frontalny, a zdjęcie referencyjne REF ukośne; to dopuszczony kadr alternatywny zgodny z fotografią P. Jahra (2012).",
+          "Dzwonnica jest ośmioboczna, z szerszym hełmem i jednym dzwonem; w rzeczywistości jest smukła, czworoboczna, z białymi trójkątnymi szczytami i kilkoma dzwonami. To największe odstępstwo sceny, do rozważenia w wersji 2.",
+          "Okna fasady nie mają białych sterczyn; wejście ma trójkątną wimpergę, której w rzeczywistości nie ma.",
+          "Zegar jest tylko na lewej wieży i ma jasną tarczę; brak kotew w kształcie krzyża i figur przy bramie.",
+          "Tylne domy i pas drzew za ogrodzeniem są uproszczone."
+        ],
+        "output_waivers": []
+      },
+      "notes": "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.,W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.,Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.,2026-12-01: PR #15 candidate receipt verified against local original and Git blob at both revisions; ACCEPT_FOR_REPAIR only. Existing repair plan retained.,Upper louver local pilot: 1,183 changed pixels, 0 outside aperture boxes; old active transfer unchanged. docs/wallpapers/audit/2026-12-01/wiskitki-upper-louvers-pilot.json,2026-12-02: registered lower-lancet repair from exact v2 + original v1 donor; 4608 changed pixels, zero outside patch boxes; verified new ZIP handoff. docs/wallpapers/audit/2026-12-01/wiskitki-registered-redelivery-2304.json\n2026-12-04: Exact original intake #18 independently verified; ACCEPT_FOR_REPAIR only. Correct upper gables and reddish louvers with registered donor, protect restored lancets; separate vegetation/architecture and refine spire/fence matte.\n2026-12-22: BASE V5 DONE, docs/wallpapers/audit/2026-12-22/wiskitki-base-v5-depth-v1.json",
       "queue_order": -996,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Preserve exact V4 and V4 foreground. Two newly inspected 2022 aerial photos establish semantic planting bands: mature deciduous group between belfry and left tower inside churchyard; columnar conifers in two bands flanking the unobstructed central entrance behind fence; additional conifers along side aisle, not in outside pavement beds. 2013 pinned view confirms front benches/low planted beds and major intervening trunks. Do not equate aerial pixel coordinates with V4, which is more frontal and has no tree art. Next obtain source-specific registered neutral churchyard backing and independent trunk/crown donors with bases constrained behind fence, separate exterior foreground beds from inner churchyard, preserve center access and avoid transplanting photographic pixels. Verify camera/projection against actual fence returns and facade axes before assigning individual anchor coordinates. No repeat pedestal threshold or blind alpha fill; no freeze, BASE/DEPTH/TRUNKS/LIGHT DONE. If art/registration input unavailable, choose independent scene.",
+        "next_action": "BASE i DEPTH zamknięte. Następny etap: TRUNKS na zamrożonym kadrze, strefy nasadzeń w camera.json.",
         "progress_evidence_required": true,
         "active_method": null,
-        "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
-        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "best_version": "wiskitki-base-v5-20261222",
+        "quality_gate": "PASS",
         "accepted_for_repair": true,
         "source_candidates": [
           "wiskitki-kosciol-20261130T2304Z-v2",
@@ -426,7 +552,7 @@
           "lease_released": true,
           "next_action": "Retain RGB V4 and improved registered foreground-despill as separate best working materials. Do not repeat blanket green clamp or broad chroma. Residual green on thin crosses/lamp and small magenta at crenellations/belfry require source-specific local ownership if material. Prioritize a verified camera/planting reference, then registered role separation, native audit and full-resolution true day/night composites. Do not invent anchors or freeze camera; move to an independent feasible scene if new planting or local source evidence is unavailable."
         },
-        "best_master_path": "assets/wallpapers/candidates/wiskitki-source-gable-louvers-seam-v4-20261215/master.png",
+        "best_master_path": "assets/wallpapers/candidates/wiskitki-base-v5-20261222/master.png",
         "active_source": {
           "path": "assets/wallpapers/candidates/wiskitki-source-gable-louvers-seam-v4-20261215/master.png",
           "git_blob_sha": "28970e11c0c3d689470f597803bee878e0da4e9a",
@@ -635,6 +761,11 @@
               "availability": "Exact full repaired RGB stored as candidate; full staged SHA-256 readback passed."
             },
             "report": "docs/wallpapers/audit/2026-12-15/wiskitki-gable-louver-integration.json"
+          },
+          {
+            "best_version": "wiskitki-kosciol-20261215T0757Z-gable-louvers-seam-v4",
+            "best_master_path": "assets/wallpapers/candidates/wiskitki-source-gable-louvers-seam-v4-20261215/master.png",
+            "next_action": "Preserve exact V4 and V4 foreground. Two newly inspected 2022 aerial photos establish semantic planting bands: mature deciduous group between belfry and left tower inside churchyard; columnar conifers in two bands flanking the unobstructed central entrance behind fence; additional conifers along side aisle, not in outside pavement beds. 2013 pinned view confirms front benches/low planted beds and major intervening trunks. Do not equate aerial pixel coordinates with V4, which is more frontal and has no tree art. Next obtain source-specific registered neutral churchyard backing and independent trunk/crown donors with bases constrained behind fence, separate exterior foreground beds from inner churchyard, preserve center access and avoid transplanting photographic pixels. Verify camera/projection against actual fence returns and facade axes before assigning individual anchor coordinates. No repeat pedestal threshold or blind alpha fill; no freeze, BASE/DEPTH/TRUNKS/LIGHT DONE. If art/registration input unavailable, choose independent scene."
           }
         ],
         "previous_iteration_result": {
@@ -875,151 +1006,9 @@
           "candidate_only": true
         },
         "last_progress": {
-          "id": "wiskitki-v4-pedestal-contour-20261217",
-          "report": "docs/wallpapers/audit/2026-12-17/wiskitki-v4-pedestal-contour.json",
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "decision": "ACCEPT_BOUNDED_PEDESTAL_CORE_ONLY",
-          "metrics": {
-            "source_canvas": [
-              1672,
-              941
-            ],
-            "crop_bounds_xyxy": [
-              670,
-              570,
-              718,
-              880
-            ],
-            "added_domain_y_inclusive": [
-              846,
-              871
-            ],
-            "old_assigned": 3403,
-            "new_assigned": 3546,
-            "added_opaque_pixels": 143,
-            "old_assigned_changed": 0,
-            "source_rgba_changed": 0,
-            "added_outside_domain": 0,
-            "selected_row_ranges": [
-              [
-                846,
-                685,
-                701,
-                3
-              ],
-              [
-                847,
-                685,
-                701,
-                3
-              ],
-              [
-                848,
-                685,
-                701,
-                3
-              ],
-              [
-                849,
-                684,
-                701,
-                4
-              ],
-              [
-                850,
-                684,
-                701,
-                4
-              ],
-              [
-                851,
-                684,
-                701,
-                4
-              ],
-              [
-                852,
-                684,
-                701,
-                4
-              ],
-              [
-                853,
-                684,
-                701,
-                4
-              ],
-              [
-                854,
-                684,
-                693,
-                2
-              ],
-              [
-                855,
-                684,
-                693,
-                1
-              ],
-              [
-                856,
-                684,
-                702,
-                3
-              ],
-              [
-                859,
-                683,
-                703,
-                3
-              ],
-              [
-                860,
-                683,
-                702,
-                1
-              ],
-              [
-                865,
-                680,
-                706,
-                6
-              ],
-              [
-                867,
-                679,
-                706,
-                6
-              ],
-              [
-                868,
-                679,
-                706,
-                6
-              ],
-              [
-                869,
-                679,
-                706,
-                28
-              ],
-              [
-                870,
-                679,
-                707,
-                29
-              ],
-              [
-                871,
-                679,
-                707,
-                29
-              ]
-            ]
-          },
-          "production_ready": false,
-          "staged_commit": "5ee2c2047aa8e754e983a172aba6b04debfe6d7f",
-          "next_action": "Preserve exact RGB V4 and full despill foreground; V2 pedestal ownership is a registered visible opaque core only. Do not repeat this row-threshold extraction. Right shoulder remains jagged and the soft contact/shadow at y872+ is intentionally unassigned; fence overlap and hidden backing are unresolved. Actual county square image confirms formal hedges, paved promenade and mature trees, not a registered match for the current beds. Next obtain a source-specific bounded art donor for neutral churchyard/ground behind the fence, or independently registered tree sites, before separating full ownership; if unavailable move to another eligible scene. No inferred roots, no camera freeze, final BASE/DEPTH/LIGHT or runtime promotion."
+          "report": "docs/wallpapers/audit/2026-12-22/wiskitki-base-v5-depth-v1.json",
+          "decision": "PASS_BASE_DONE",
+          "date": "2026-12-22"
         },
         "remote_candidate_readbacks": [
           {
@@ -1480,16 +1469,19 @@
           "expires_at": "2026-12-21T23:26:42Z",
           "released_at": "2026-12-22T00:36:47Z",
           "result": "EXPIRED_WITHOUT_RESULT_RECOVERED"
+        },
+        {
+          "run_id": "wallpapers-20261222T0036Z-wiskitki-base-depth",
+          "started_at": "2026-12-22T00:36:47Z",
+          "heartbeat_at": "2026-12-22T00:36:47Z",
+          "expires_at": "2026-12-22T02:36:47Z",
+          "released_at": "2026-12-22T00:43:47Z",
+          "result": "DONE"
         }
       ],
-      "updated_at": "2026-12-15",
-      "attempts": 12,
-      "lease": {
-        "run_id": "wallpapers-20261222T0036Z-wiskitki-base-depth",
-        "started_at": "2026-12-22T00:36:47Z",
-        "heartbeat_at": "2026-12-22T00:36:47Z",
-        "expires_at": "2026-12-22T02:36:47Z"
-      }
+      "updated_at": "2026-12-22T00:43:47Z",
+      "attempts": 13,
+      "lease": null
     },
     {
       "id": "mszczonow-kosciol:BASE",
@@ -4524,7 +4516,7 @@
       "id": "wiskitki-kosciol:DEPTH",
       "scene_id": "wiskitki-kosciol",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "wiskitki-kosciol:BASE"
       ],
@@ -4534,10 +4526,111 @@
         "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_front.png",
         "assets/wallpapers/scenes/wiskitki-kosciol/depth.json"
       ],
-      "artifacts": [],
-      "qa": {},
-      "notes": [],
-      "queue_order": -992
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_back.png",
+          "bytes": 21030,
+          "sha256": "c79a79cfded5c1a534a98be3dc993248d729b5d12582b4c2289f864e8f65dea0",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1490671,
+          "partial_alpha_pixels": 2415,
+          "opaque_pixels": 80266,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/occlusion_back.png",
+          "git_blob_sha": "f66a90a9d9c4d9cb949c5571d78fa29a4ec4f317",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_main.png",
+          "bytes": 38464,
+          "sha256": "509bb147e57bebd4e4a0f2db840a7f657cc50b752958f5d3c423515d6774f500",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1204611,
+          "partial_alpha_pixels": 8113,
+          "opaque_pixels": 360628,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/occlusion_main.png",
+          "git_blob_sha": "32c2fe11918e28bc1372deca10c515cf66cce3bd",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_front.png",
+          "bytes": 71971,
+          "sha256": "a7fea1788168971d6a15d147be522af3548b25bfc4bd4908b71b81c7ab70ddf3",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1312197,
+          "partial_alpha_pixels": 24413,
+          "opaque_pixels": 236742,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/occlusion_front.png",
+          "git_blob_sha": "317339890c8199ce99754d473c07ac698f258fcf",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/wiskitki-kosciol/depth.json",
+          "bytes": 5097,
+          "sha256": "f406fed935a71fb2c11bb00a505cff44e40c4010c0a2582ec03ae8a650bd30ee",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/db5922bec7ce784647d23f90aa54b9316e0702be/assets/wallpapers/scenes/wiskitki-kosciol/depth.json",
+          "git_blob_sha": "37c5d2d4a39bc1cc6e5909fa1c70b03e051e169c",
+          "verified_at": "2026-12-22T00:43:47Z",
+          "verified_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-22/wiskitki-base-v5-depth-v1.json",
+        "reviewed_at": "2026-12-22T00:43:47Z",
+        "checks": [
+          {
+            "name": "Mgła za kościołem, mgła za płotem i cząstki za kościołem: właściwe zasłanianie, prześwity płotu, furty i dzwonnicy zachowane",
+            "result": "PASS"
+          },
+          {
+            "name": "max(back, main, front) = alfa BASE",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
+      "notes": [
+        "2026-12-22: plany fizyczne domy i tło / kościół z dzwonnicą / płot z placem."
+      ],
+      "queue_order": -992,
+      "lease": null,
+      "updated_at": "2026-12-22T00:43:47Z",
+      "attempts": 1
     },
     {
       "id": "mszczonow-kosciol:DEPTH",
@@ -8505,6 +8598,19 @@
     "report": "docs/wallpapers/audit/2026-12-22/grodzisk-base-v5-depth-v1.json",
     "decision": "PASS_BASE_AND_DEPTH_DONE",
     "source_commit": "66a4dda9904fd4d15acde42ce2930430a62948be",
+    "new_done": 2,
+    "new_generations": 0,
+    "lease_released": true
+  },
+  "last_wiskitki_base_v5": {
+    "run_id": "wallpapers-20261222T0036Z-wiskitki-base-depth",
+    "task_ids": [
+      "wiskitki-kosciol:BASE",
+      "wiskitki-kosciol:DEPTH"
+    ],
+    "report": "docs/wallpapers/audit/2026-12-22/wiskitki-base-v5-depth-v1.json",
+    "decision": "PASS_BASE_AND_DEPTH_DONE",
+    "source_commit": "db5922bec7ce784647d23f90aa54b9316e0702be",
     "new_done": 2,
     "new_generations": 0,
     "lease_released": true
