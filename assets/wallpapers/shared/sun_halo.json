@@ -1,25 +1,65 @@
 {
-  "schema_version": "1.0",
-  "asset_id": "sun_halo",
-  "task_id": "shared:SUN_HALO",
-  "source_candidate": "assets/wallpapers/candidates/weather_sun_glow_01.png",
-  "file": "sun_halo.png",
-  "sha256": "e614f4c54de381d0f94c41b0aa056957281f5de15c1119c312b6cbe09c9358a1",
-  "bytes": 1049236,
-  "width": 512,
-  "height": 512,
-  "pixel_format": "RGBA8",
-  "alpha": "straight",
-  "color_space": "sRGB",
-  "alpha_min": 0,
-  "alpha_max": 98,
-  "border_alpha_max": 0,
-  "qa": {
-    "visual_dark_light": "PASS",
-    "alpha_and_dimensions": "PASS",
-    "geom": "PASS",
-    "hash": "PASS"
+  "schema_version": 2,
+  "id": "shared:SUN_HALO",
+  "asset_version": "assets-v1",
+  "version": "v2",
+  "run_id": "wallpapers-20261222T1637Z-shared-close",
+  "path": "assets/wallpapers/shared/sun_halo.png",
+  "bytes": 240248,
+  "sha256": "161433fff39c54a32ad3d51f3e2a030fc177fccdd72dae24f6480e56814b2762",
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "alpha": {
+    "mode": "straight",
+    "min": 0,
+    "max": 248
   },
-  "description": "Separate warm translucent radial halo, without solid solar disk. Procedural reconstruction from AI reference.",
-  "verified_at": "2026-11-22T00:15:00Z"
+  "description": "Ciepła poświata Słońca bez tarczy, z ciągłym spadkiem jasności.",
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_sun_halo.py",
+      "bytes": 826,
+      "sha256": "bcbb64de54f8d273d27bfe663831cacc5082fbb718f63277154fb9577aa48a4e"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 11695,
+      "sha256": "7f15aabd0f38b96df57465424c9884a09a419c6fe87b430db3551baaa1ae14c6"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/grodzisk-spring_day.png",
+      "bytes": 2009484,
+      "sha256": "5ffbd1267c291e1067c916dce11946282878a4c85977563b747a64d31e79f9b9",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/wiskitki-spring_day.png",
+      "bytes": 1971848,
+      "sha256": "3ec8789e02c67c44a33b6f51ff4f5c86bbe317da62600221780076e6311b9a3c",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "supersedes": {
+    "version": "v1",
+    "source_commit": "54f76d62cfada0e49aea273c2d3b2ad331cdd6eb",
+    "path": "assets/wallpapers/shared/sun_halo.png",
+    "reason": "widoczny okrągły rant na niebie, płótno 512 zamiast 1024"
+  },
+  "compositing": {
+    "tileable": false,
+    "blend": "screen; zwykłe source-over szarzy niebo"
+  },
+  "sources": [
+    {
+      "origin": "render własny",
+      "license": "własny materiał projektu"
+    }
+  ]
 }

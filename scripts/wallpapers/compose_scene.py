@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Full static composites of an accepted scene with the shared sky and weather: season, day/night, lying snow, wet ground, fog, rain, falling leaves.
+Reads only layers from the repository. One frozen moment, not an animation. Used for PREVIEW and as evidence for shared:LEAF_PARTICLES."""
+import argparse, json
+from pathlib import Path
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+
+# rows where paved ground meets the wall it mirrors, and position of sun and moon (x, y, moon diameter)
+SCENES = {'wiskitki-kosciol': dict(contact=846, moon=(1560, 150, 74), sun=(1560, 140)), 'mszczonow-kosciol': dict(contact='mszczonow', moon=(1440, 170, 74), sun=(1450, 150)),
+          'grodzisk-mazowiecki-kosciol': dict(contact=880, moon=(1235, 170, 74), sun=(1240, 160)), 'skierniewice-palac-prymasowski': dict(contact=716, moon=(1330, 120, 62), sun=(1350, 110))}
+PRESETS = {  # name: season, night, sky, options
+    'spring_day': dict(season='spring', sky=['sun', 'cumulus']), 'summer_day': dict(season='summer', sky=['sun', 'cirrus']), 'autumn_clear_night': dict(season='autumn', night=1, sky=['moon']),
+    'autumn_rain_wet': dict(season='autumn', sky=['overcast'], wet=1, fx='rain'), 'winter_clear_snow': dict(season='winter', sky=['sun', 'cirrus'], snow=1), 'fog_depth': dict(season='autumn', sky=['overcast'], fx='fog'),
+    'autumn_leaves_day': dict(season='autumn', sky=['sun', 'cumulus'], fx='leaves'), 'autumn_leaves_night': dict(season='autumn', night=1, sky=['moon'], fx='leaves')}
+
+
+class Scene:
+    def __init__(s, folder, shared):
+        s.d, s.sh, s.used = Path(folder), Path(shared), {}; s.name = s.d.name; s.cfg = SCENES[s.name]; s.W, s.H = Image.open(s.d / 'base_reference.png').size; s.y, s.x = np.mgrid[0:s.H, 0:s.W].astype(float)
+        s.base = s.rd('base_reference'); s.lum = s.base[..., :3] @ [.299, .587, .114]; s.occ = {p: s.rd('occlusion_' + p)[..., 3:] / 255. for p in ('back', 'main', 'front')}; s.ls = s.rd('light_on_surfaces')
+        c = s.cfg['contact']; s.contact = np.where(s.y < 879, 850., np.where((s.x > 535) & (s.x < 1141), 937., 923.)) if c == 'mszczonow' else np.full((s.H, s.W), float(c)); s.cmin = float(s.contact.min())
+
+    def rd(s, n):
+        p = s.d / f'{n}.png'
+        if not p.exists(): return np.zeros((s.H, s.W, 4))                       # documented waiver in the stage metadata
+        s.used.setdefault('scene', set()).add(p.name); return np.array(Image.open(p).convert('RGBA')).astype(float)
+
+    def tex(s, n): s.used.setdefault('shared', set()).add(f'{n}.png'); return Image.open(s.sh / f'{n}.png').convert('RGBA')
+
+    def paint(s, im, v): im.alpha_composite(Image.fromarray(np.asarray(v, float).round().clip(0, 255).astype(np.uint8)))
+
+    def emit(s, im, n, lo, hi, t):
+        m = s.rd(n); t = np.clip((s.lum - t[0]) / (t[1] - t[0]), 0, 1)[..., None]; m[..., :3] = np.array(lo) * (1 - t) + np.array(hi) * t; s.paint(im, m)
+
+    def lit(s, f, k):   # lamp light on snow: strength from light_on_surfaces, colour of the snow; slivers beside posts and bars are ignored
+        w = ndi.gaussian_filter(ndi.grey_dilation(ndi.grey_opening(s.ls[..., 3] / 255., (1, 7)), (7, 21)), 3)[..., None]; v = f * k; v[..., :3] = f[..., :3] * (k[:3] * (1 - w) + w * np.array([1.0, .87, .63]) * 1.05); return v
+
+    def sky(s, night, parts, cloud_shift=0):
+        if parts and not isinstance(parts[0], str): return Image.new('RGBA', (s.W, s.H), tuple(parts) + (255,))      # flat colour for edge checks
+        im = s.tex('sky_night' if night else 'sky_day').resize((s.W, s.H), 3); full = lambda n: s.tex(n).resize((s.W, s.H), 3); k = np.array([.34, .40, .56, 1]) if night else np.ones(4)
+        def put(n, x, y, w, gain=1.):
+            t = np.asarray(s.tex(n).resize((w, w), 1)).astype(float) * [1, 1, 1, gain]; c = Image.new('RGBA', im.size); c.paste(Image.fromarray(t.round().astype(np.uint8)), (round(x - w / 2), round(y - w / 2))); im.alpha_composite(c)
+        def glow(n, x, y, w, gain=1.):   # halos add light (screen); source-over would grey the sky
+            t = np.zeros((s.H + 2 * w, s.W + 2 * w, 4)); h = np.asarray(s.tex(n).resize((w, w), 3)).astype(float); y0, x0 = round(y - w / 2) + w, round(x - w / 2) + w; t[y0:y0 + w, x0:x0 + w] = h; t = t[w:-w, w:-w]
+            b = np.asarray(im).astype(float); e = 1 - (1 - b[..., :3] / 255) * (1 - np.clip(t[..., :3] / 255 * t[..., 3:] / 255 * gain, 0, 1)); im.paste(Image.fromarray((e * 255).round().astype(np.uint8)).convert('RGBA'))
+        if night: im.alpha_composite(full('stars'))
+        if 'moon' in parts: x, y, w = s.cfg['moon']; glow('moon_halo', x, y, w * 6); put('moon_disc', x, y, w)
+        if 'sun' in parts: x, y = s.cfg['sun']; glow('sun_halo', x, y, 860); put('sun_disc', x, y, 110)
+        for n in ('cirrus', 'cumulus'):
+            if n in parts: s.paint(im, np.asarray(full('cloud_' + n)).astype(float) * k * [1, 1, 1, .85])
+        if 'overcast' in parts:   # overcast texture is translucent: a flat grey deck closes the blue behind it
+            g = np.linspace(0, 1, s.H)[:, None, None]; deck = np.broadcast_to((1 - g) * [140, 147, 156, 236] + g * [186, 191, 196, 236], (s.H, s.W, 4)); s.paint(im, deck * k); big = s.tex('cloud_overcast').resize((round(s.W * 1.5), round(s.H * 1.55)), 3); o = np.asarray(big.crop((round(s.W * .22), round(s.H * .28), round(s.W * .22) + s.W, round(s.H * .28) + s.H))).astype(float); s.paint(im, o * k); s.paint(im, o[:, ::-1] * k * [1, 1, 1, .7])
+        return im
+
+    def fog(s, n, bottom, scale, dx, gain):
+        t = s.tex(n); w = t.resize((round(t.width * scale), round(t.height * scale)), 1); c = Image.new('RGBA', (s.W, s.H)); y = round(bottom - .93 * w.height)
+        for x in range(-(dx % w.width), s.W, w.width): c.paste(w, (x, y))
+        return np.asarray(c).astype(float) * [1, 1, 1, gain]
+
+    def rain(s, n, scale, dx, dy, gain):
+        t = s.tex(n); k = round(t.width * scale); w = np.asarray(t.resize((k, k), 1)); return np.tile(np.roll(w, (dy, dx), (0, 1)), (s.H // k + 1, s.W // k + 1, 1))[:s.H, :s.W].astype(float) * [1, 1, 1, gain]
+
+    def leaves(s, crowns, count, lo, hi, seed, kinds, spread):
+        """Leaves drift down and sideways from the crowns that exist in the scene."""
+        r = np.random.default_rng(seed); t = s.tex('leaf_particles'); c = Image.new('RGBA', (s.W, s.H)); m = ndi.zoom(np.maximum.reduce(crowns), .125, order=1) > .3
+        if not m.any(): return np.zeros((s.H, s.W, 4))
+        ys, xs = np.where(m)
+        for _ in range(count):
+            j = r.integers(len(ys)); y0 = ys[j] * 8.; y = y0 + (s.H + 10 - y0) * r.random() ** .9; x = xs[j] * 8 + r.normal() * spread * (.3 + (y - y0) / s.H) + .18 * (y - y0); i = int(r.choice(kinds)); d = lo + (hi - lo) * r.random() ** 2
+            q = t.crop((i % 8 * 128, i // 8 * 128, i % 8 * 128 + 128, i // 8 * 128 + 128)); k = max(5, round(d * 128 / 96)); q = Image.fromarray(np.asarray(q)).resize((k, k), 1); b = c.crop((round(x), round(y), round(x) + k, round(y) + k)); b.alpha_composite(q); c.paste(b, (round(x), round(y)))
+        return np.asarray(c).astype(float)
+
+    def splashes(s, m, count, seed):
+        """Impacts only on wet paving; size grows with the distance of the row from the wall, as on a flat ground."""
+        r = np.random.default_rng(seed); t = s.tex('splash_particles'); c = Image.new('RGBA', (s.W, s.H)); ys, xs = np.where(m); w = 1 / (6 + np.maximum(ys - s.cmin, 0)); j = r.choice(len(ys), count, p=w / w.sum())
+        for q in j[np.argsort(ys[j])]:
+            i = int(r.integers(64)); k = min(46, round(15 + .34 * max(ys[q] - s.cmin, 0))); x, y = round(xs[q] - k * .5), round(ys[q] - k * 98 / 128); g = t.crop((i % 8 * 128, i // 8 * 128, i % 8 * 128 + 128, i // 8 * 128 + 128)).resize((k, k), 1); b = c.crop((x, y, x + k, y + k)); b.alpha_composite(g); c.paste(b, (x, y))
+        return np.asarray(c).astype(float)
+
+    def frame(s, season, night=0, sky=(), snow=0, wet=0, fx=None):
+        k = np.array([.34, .40, .56, 1]) if night else np.array([.86, .88, .91, 1]) if 'overcast' in sky else np.ones(4); kw = np.array([.50, .56, .70, 1]) if night else np.array([.97, .98, 1, 1]); msz = s.name.startswith('mszczonow'); of = s.occ['front']
+        cut = lambda v, m: np.dstack([v[..., :3], v[..., 3:] * m]); plane = lambda p: np.dstack([s.base[..., :3], s.occ[p] * 255]) * k; im = s.sky(night, sky); P = lambda v: s.paint(im, v); cb, cf = s.rd(f'crowns_{season}_back'), s.rd(f'crowns_{season}_front')
+        crowns = [cb[..., 3] / 255, cf[..., 3] / 255]; win = lambda: s.emit(im, 'windows_mask', (214, 142, 66), (255, 216, 146), (60, 135)); sb = s.rd('snow_cover_back') if snow else None; tb, tf, gr = s.rd('trunks_back'), s.rd('trunks_front'), s.rd(f'ground_{season}')
+        if not msz: P(plane('back'))
+        P(tb * k); P(cb * k)
+        if fx == 'fog': P(s.fog('fog_far', s.cmin - 40, 1.25, 300, 1.) * kw)
+        if fx == 'rain': P(s.rain('rain_fine', .8, 0, 0, 1) * kw); P(s.rain('rain_heavy', .45, 77, 40, .55) * kw)
+        if fx == 'leaves': P(s.leaves(crowns, 90, 4, 8, 31, list(range(48)), 120) * k)
+        if msz: P(s.base * k)
+        else: P(plane('main'))
+        if snow and not msz: P(s.lit(sb, k) if night else sb * k)
+        if night: P(s.ls if msz else cut(s.ls, (1 - of) * (1 - (sb[..., 3:] / 255. if snow else 0)))); win()
+        if snow and msz: P(s.lit(sb, k) if night else sb * k)
+        if fx == 'fog': P(s.fog('fog_near', s.cmin + 60, .95, 900, .54) * kw)
+        if msz: P(cut(tf, 1 - of) * k); P(cut(cf, 1 - of) * k)
+        else:
+            P(tf * k); P(cf * k); P(plane('front'))
+            if night: P(cut(s.ls, of))
+        P(gr * k)
+        if snow: f = s.rd('snow_cover_front'); P(s.lit(f, k) if night else f * k)
+        lamps = lambda: s.emit(im, 'lamps_mask', (255, 196, 110), (255, 236, 190), (60, 200))
+        if wet:
+            m = s.rd('wetness_mask'); w = m[..., 3:] / 255.; clear = 1 - (np.maximum(cf[..., 3:], tf[..., 3:]) / 255. * (1 - of) if msz else gr[..., 3:] / 255.); p = np.asarray(im).astype(float)[..., :3]; gl = (abs(m[..., :3] - [0, 120, 255]).max(2) < 4)[..., None] * w * clear
+            if night: lamps()
+            p2 = np.asarray(im).astype(float)[..., :3]; dd = np.maximum(s.y - s.contact, 0); r = np.dstack([ndi.map_coordinates(ndi.gaussian_filter(p2[..., i], (7, 1.5)), [s.contact - 2 - 1.8 * dd, s.x], order=1, mode='nearest') for i in range(3)])
+            g = gl * np.clip(.30 + .10 * (ndi.gaussian_filter(s.lum, 1) - ndi.gaussian_filter(s.lum, 9))[..., None] / 12, .12, .45); im = Image.fromarray(np.dstack([p * (1 - .36 * w) * (1 - g) + r * g, np.full((s.H, s.W), 255.)]).round().clip(0, 255).astype(np.uint8)); P = lambda v: s.paint(im, v)
+        if wet and fx == 'rain': P(s.splashes((gl[..., 0] > .5) & (np.asarray(im)[..., 3] > 0), 330, 51) * kw * [1, 1, 1, .8])
+        if night: lamps(); P(s.rd('light_glow'))
+        if fx == 'fog': P(s.fog('fog_near', s.cmin + 60, .95, 900, .54) * kw)
+        if fx == 'rain': P(s.rain('rain_heavy', .62, 0, 0, .72) * kw)
+        if fx == 'leaves': P(s.leaves(crowns, 75, 7, 15, 32, list(range(48)), 160) * k); P(s.leaves(crowns, 9, 18, 34, 33, list(range(48, 64)), 260) * k)
+        return im.convert('RGB')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--scene', type=Path, required=True); ap.add_argument('--shared', type=Path, required=True); ap.add_argument('--out', type=Path, required=True); ap.add_argument('--presets', nargs='+', required=True); ap.add_argument('--prefix', default=''); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    for n in a.presets: Scene(a.scene, a.shared).frame(**PRESETS[n]).save(a.out / f'{a.prefix}{n}.png', optimize=True)
