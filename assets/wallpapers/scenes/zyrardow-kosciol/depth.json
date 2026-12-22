@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "scene_id": "zyrardow-kosciol",
+  "stage": "DEPTH",
+  "version": "kosciol-depth-v1",
+  "run_id": "wallpapers-20261222T2137Z-kosciol-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/zyrardow-kosciol/base_reference.png",
+    "bytes": 1205435,
+    "sha256": "3dcb2988d8da462e05e26f7b5fd68d02f6cf91104d6daf474afeab125ca8b173",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 1050924,
+    "partial_alpha_pixels": 17321,
+    "opaque_pixels": 505107
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-kosciol/occlusion_back.png",
+      "bytes": 7992,
+      "sha256": "02eadd193a84b90ad36c9483c6acd83cf6f8d182df57fcdedb711814504d14d5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1561164,
+      "partial_alpha_pixels": 440,
+      "opaque_pixels": 11748,
+      "role": "Żywopłot i trawnik za płotem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-kosciol/occlusion_main.png",
+      "bytes": 44536,
+      "sha256": "046fd4b12efa9f89ec8e62a89e6510089f8b15e0e910f4b7b204b2066f425985",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1245974,
+      "partial_alpha_pixels": 16330,
+      "opaque_pixels": 311048,
+      "role": "Kościół ze schodami, boczne domy i wszystkie płoty; prześwity dzwonnic i prętów są otwarte."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-kosciol/occlusion_front.png",
+      "bytes": 27452,
+      "sha256": "9985d18a28d724270bc9498eb5eef488830f33b3f20815869252c5e925888783",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1384485,
+      "partial_alpha_pixels": 6556,
+      "opaque_pixels": 182311,
+      "role": "Plac, rabaty, fontanna, cztery latarnie i kamienne słupki."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "trees_behind_fence",
+    "occlusion_main",
+    "occlusion_front",
+    "bed_plants",
+    "lamps_and_fountain"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main + front, rozdzielone maskami",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trees": "za płotem: po back, przed main",
+    "bed_plants": "po front, przycięte do latarni i słupków (architecture.png w obrębie front)"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_kosciol_base_depth.py",
+      "bytes": 8495,
+      "sha256": "2b297f672a7742f8c056a75796783e8dde179fde75d9c2b2cc640c4c093c609e"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/kosciol-depth-v1-20261222/fog-behind-church.png",
+      "bytes": 1081185,
+      "sha256": "9740e3c4c0a6c59f71b1e083b0a834ad4068691ff93f5dc2342ccae278999245",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/kosciol-depth-v1-20261222/fog-behind-square.png",
+      "bytes": 1048057,
+      "sha256": "fbda9f1478dc1ddf9b20fd77f118e4f904dc4b6aa0293a00ecd72ce44fbebc47",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/kosciol-depth-v1-20261222/particles-behind-church-night.png",
+      "bytes": 845781,
+      "sha256": "9d19088ad11eeff2b176a1c1d6b34900a1c6c3085a2f1e65bcda41ad8fb72f36",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 21
+  },
+  "output_waivers": []
+}
