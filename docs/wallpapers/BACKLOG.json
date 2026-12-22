@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 71,
-    "REWORK": 51,
+    "REWORK": 49,
     "BLOCKED": 0,
     "TODO": 488,
     "N_A": 0
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-22",
   "status_counts": {
     "DONE": 71,
-    "REWORK": 51,
+    "REWORK": 49,
     "TODO": 488,
     "REVIEW": 0,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -734,7 +734,7 @@
       "id": "zyrardow-hiellego:BASE",
       "scene_id": "zyrardow-hiellego",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:REF"
       ],
@@ -7529,8 +7529,8 @@
         "2026-12-08: Five newly recovered library artworks inspected and independently hashed; 15 local SIFT/RANSAC domains, zero eligible lower-facade/closure donors. Keep best endpoint-v2, no pixel repair or DONE. docs/wallpapers/audit/2026-12-08/hiellego-library-donor-qualification.json",
         "2026-12-19: Three dated same-day SchiDD CC BY-SA 4.0 street photographs newly inspected; same-direction farther view and reverse corroboration establish recessed tall-building railing, shop-side clipped trees/portable containers and an open distant gap beside pale block. Exact endpoint-v2 fully read and visual review; SHA-256 matches. No new donor or pixel correction. HOLD unchanged. docs/wallpapers/audit/2026-12-19/hiellego-dated-reference-gate.json"
       ],
-      "attempts": 10,
-      "updated_at": "2026-12-19",
+      "attempts": 11,
+      "updated_at": "2026-12-22T18:36:39Z",
       "queue_order": 2,
       "blocked_reason": null,
       "superseded_artifacts": [
@@ -8992,13 +8992,19 @@
           "next_action": "HOLD repeated source/donor warp methods. Keep endpoint-v2 and upper masonry patch. Use new dated same-day CC BY-SA 4.0 reference set as constraints for a genuinely bounded original art correction: preserve recognizable bridge, left/right topology and corrected pavement/railing; reconstruct left lower recessed railing/parapet transition if needed, restore distant pale right block and open vegetated gap without inventing a closure across the roadway, and distinguish right-side rooted tree sites from portable cafe planters. Reference #2 is same direction but NOT registered; #1 entrance and #3 reverse are corroboration only. Do not copy/mirror photo coordinates, force exact window/plant counts, mix camera dates, or repeat the five rejected art donors. Resume only when actual bounded art edit or new registered neutral donor is available and before/after plus full composites can be verified; no roots/crowns, camera freeze, runtime or BASE DONE meanwhile."
         }
       },
-      "lease": null
+      "lease": {
+        "run_id": "wallpapers-20261222T1836Z-hiellego-base-depth",
+        "started_at": "2026-12-22T18:36:39Z",
+        "heartbeat_at": "2026-12-22T18:36:39Z",
+        "expires_at": "2026-12-22T20:36:39Z",
+        "previous_status": "REWORK"
+      }
     },
     {
       "id": "zyrardow-hiellego:DEPTH",
       "scene_id": "zyrardow-hiellego",
       "stage": "DEPTH",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-hiellego:BASE"
       ],
@@ -9164,8 +9170,8 @@
         "2026-11-22T22:29:49.935088+00:00: Audit found incorrect recorded SHA-256 and insufficient material-class masks for local occlusion. Hashes corrected from actual bytes; DEPTH remains REWORK pending semantic effect tests."
       ],
       "queue_order": 3,
-      "updated_at": "2026-11-22T22:29:49.935088+00:00",
-      "attempts": 1,
+      "updated_at": "2026-12-22T18:36:39Z",
+      "attempts": 2,
       "audit_history": [
         {
           "at": "2026-11-22T22:29:49.935088+00:00",
@@ -9203,7 +9209,13 @@
         }
       ],
       "previous_completed_at": "2026-11-22T16:12:10.421Z",
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261222T1836Z-hiellego-base-depth",
+        "started_at": "2026-12-22T18:36:39Z",
+        "heartbeat_at": "2026-12-22T18:36:39Z",
+        "expires_at": "2026-12-22T20:36:39Z",
+        "previous_status": "REWORK"
+      },
       "blocked_reason": null,
       "failure_key": "HIELLEGO_DEPTH_LOCAL_PLANTER_OCCLUSION",
       "resume_condition": "Odzyskaj istniejace zrodla i wykonaj konkretna poprawke, nie powtarzaj starych testow. Zachowaj zaleznosci, wymagane maski i dowody koncowe; robocza korekta nie oznacza DONE. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
