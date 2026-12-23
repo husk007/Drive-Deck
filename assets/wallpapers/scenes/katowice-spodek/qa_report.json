@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "katowice-spodek:QA",
+  "run_id": "wallpapers-20261223T1836Z-spodek-scene",
+  "status": "PASS",
+  "reviewed_at": "2026-12-23T18:54:54Z",
+  "remote_readback": {
+    "commit": "acfce4ff234b37472368ae426850509a0dc9504c",
+    "matched": 37,
+    "total": 37,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-23T18:54:54Z"
+  },
+  "checks": [
+    {
+      "name": "17 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/katowice-spodek/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/katowice-spodek/ground_autumn.png",
+        "assets/wallpapers/scenes/katowice-spodek/crowns_spring_back.png",
+        "assets/wallpapers/scenes/katowice-spodek/ground_spring.png",
+        "assets/wallpapers/scenes/katowice-spodek/crowns_summer_back.png",
+        "assets/wallpapers/scenes/katowice-spodek/ground_summer.png",
+        "assets/wallpapers/scenes/katowice-spodek/crowns_winter_back.png",
+        "assets/wallpapers/scenes/katowice-spodek/ground_winter.png",
+        "assets/wallpapers/scenes/katowice-spodek/crowns_winter_front.png",
+        "assets/wallpapers/scenes/katowice-spodek/water_mask.png",
+        "assets/wallpapers/scenes/katowice-spodek/trunks_back.png"
+      ]
+    },
+    {
+      "name": "Hashe 78 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Złożenia dzień, noc, deszcz, mgła i śnieg obejrzane w pełnym kadrze",
+      "result": "PASS",
+      "evidence": "previews/*.png"
+    },
+    {
+      "name": "Krzewy w donicach obejrzane w zbliżeniu we wszystkich porach",
+      "result": "PASS",
+      "evidence": "trunks_front.png, crowns_*_front.png"
+    },
+    {
+      "name": "Szyby parteru, wejście, świetlik, Centrum Kongresowe i misa obejrzane nocą w zbliżeniu",
+      "result": "PASS",
+      "evidence": "previews/autumn_clear_night.png"
+    },
+    {
+      "name": "Śnieg na świetliku, okapie, rampach, schodach, latarniach i placu obejrzany w zbliżeniu",
+      "result": "PASS",
+      "evidence": "previews/winter_clear_snow.png"
+    },
+    {
+      "name": "Wszystkie warstwy na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    }
+  ],
+  "resolved_defects": [
+    "Szyby drzwi i Centrum Kongresowego miały poszarpane plamy od odbić w BASE; mają teraz proste podziały.",
+    "Okna świeciły płaską plamą; alfa niesie teraz głębię wnętrz.",
+    "Odbicie w mokrym placu miało pionowe uskoki; linia odbicia jest teraz ciągła.",
+    "Ziarno kamienia przebijało przez śnieg jak szum; zostały tylko spoiny i przetarcia.",
+    "Białe kreski śniegu między szybami świetlika usunięto.",
+    "Pędy krzewów nachodziły na obrzeże donic i ginęły pod śniegiem; stoją w ziemi i w śniegu."
+  ],
+  "tolerated": [
+    "Mgła zostawia trzy latarnie i donice ostre, bo należą do przedniego planu.",
+    "Iluminację odtworzono z opisu koncepcji, bez obejrzenia nocnego zdjęcia.",
+    "Ciemne drobne elementy pod misą, wzdłuż tarasu, pozostawiono z mastera.",
+    "Dach jest wypoziomowany i symetryczny, prawdziwa hala sprawia wrażenie przechylonej.",
+    "Gatunek krzewów jest umowny; liście pochodzą ze zdjęcia lipy, gałęzie z własnej grafiki drzewa.",
+    "Kopuła świetlika jest widoczna wyżej, niż wynikałoby z bliskiego punktu patrzenia; liczbę pól szkła i żeber dobrano umownie.",
+    "Odbicie w mokrym placu ma wyraźny obrys okapu.",
+    "Oprawy oświetlające misę nie są widoczne w BASE.",
+    "Szyby świetlika świecą ciepło, bo renderer ma jeden kolor okien; opis koncepcji mówi o białym pasie.",
+    "Trzy latarnie i trzy donice na placu są umowne.",
+    "Układ ramp, tarasów, podpór i schodów jest umowny; nie porównano go w tym przebiegu ze zdjęciem frontu.",
+    "Wnętrza za szybami (słupy, światła sufitu, podziały) są umowne.",
+    "Śnieg na wąskich krawędziach jest prostą linią z lekkim falowaniem.",
+    "Światło latarni nie rzuca cieni słupów."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu.",
+    "Zgodność nocnej iluminacji ze zdjęciem."
+  ]
+}
