@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Krakow Cloth Hall BASE V2: bounded repair of the field-batch-v1 master. Own masters only: no generation, no photo pixels.
 
-1. Chroma-key residue (green/magenta) on finials, attic, cornices and wall ends is removed; alpha pinholes are closed.
+1. Chroma-key residue (green/magenta) on finials, attic, cornices and wall ends is removed; enclosed alpha specks are made opaque.
 2. The identifying corner turrets were missing. Both corner blocks are raised above the balustrade with their own
    cornice and stone, then get a sheet-metal hip roof and a small domed lantern from the project's own Ksiaz master.
 3. The side gaps showed bare sky down to the paving; they get distant tenements from the project's own Opole master.
