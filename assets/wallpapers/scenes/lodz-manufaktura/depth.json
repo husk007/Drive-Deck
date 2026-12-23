@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "scene_id": "lodz-manufaktura",
+  "stage": "DEPTH",
+  "version": "lodz-depth-v1",
+  "run_id": "wallpapers-20261223T1536Z-lodz-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/lodz-manufaktura/base_reference.png",
+    "bytes": 2300812,
+    "sha256": "b844d7077b9fa7adfd1544d2558b9b096e44e533077ede0a34c5bf1ee0ef9b9f",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 539478,
+    "partial_alpha_pixels": 2811,
+    "opaque_pixels": 1031063
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/occlusion_back.png",
+      "bytes": 8686,
+      "sha256": "36f7d0abc8d49b7296e06ccccc510afeec8a5a5dc1101ab81230abdfd211811b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1491827,
+      "partial_alpha_pixels": 697,
+      "opaque_pixels": 80828,
+      "role": "Skrzydło zamykające plac."
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/occlusion_main.png",
+      "bytes": 17625,
+      "sha256": "21f669df8a6396f65c08f3e31cbe5e1f8254356676f3e7e871bec3327687dc60",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 924996,
+      "partial_alpha_pixels": 2114,
+      "opaque_pixels": 646242,
+      "role": "Wykańczalnia z wieżą i cztery dalekie latarnie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/occlusion_front.png",
+      "bytes": 8920,
+      "sha256": "8c5c8752e004333a0f6f6c9b2cd7478582a3060b6c4253510c162dc9adf745aa",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1269359,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 303993,
+      "role": "Trzy bliskie latarnie, donice, bruk i kanał."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main (budynek, dalekie latarnie) i front (bliskie latarnie, donice)",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "krzewy donic między main i front, za przednią ścianą donicy"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_lodz_base_depth.py",
+      "bytes": 7638,
+      "sha256": "7f7c7b626ba07f173e96f35ebc17b7977dcfe2aedc0f15e0665fc953f3cf0fe4"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/lodz-depth-v1-20261223/fog-behind-building.png",
+      "bytes": 2027102,
+      "sha256": "0c38850dc51af6d3457a5deb8cd4fa953ff77085912acbcabe62256956e11adf",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lodz-depth-v1-20261223/fog-before-building.png",
+      "bytes": 1992898,
+      "sha256": "dae3484f21dd2886981089bd8d67568f7e9714dbcd0880caa0ff999497b58529",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lodz-depth-v1-20261223/particles-behind-building-night.png",
+      "bytes": 1552307,
+      "sha256": "638c2c59e89ab79dda34fdc6704497074fae2b893e298a5229a741caa4b239ed",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}
