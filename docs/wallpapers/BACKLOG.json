@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 143,
-    "REWORK": 41,
+    "REWORK": 40,
     "BLOCKED": 0,
-    "TODO": 410,
+    "TODO": 409,
     "N_A": 16
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-23",
   "status_counts": {
     "DONE": 143,
-    "REWORK": 41,
-    "TODO": 410,
+    "REWORK": 40,
+    "TODO": 409,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "N_A": 16
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -26000,7 +26000,7 @@
       "id": "katowice-spodek:BASE",
       "scene_id": "katowice-spodek",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "katowice-spodek:REF"
       ],
@@ -26122,8 +26122,14 @@
         "2026-12-13: V2 roof-edge RGB repair on exact local skylight V2, 3558 pixels, zero alpha/outside-domain changes; source-local chroma residual 26.57 -> 4.00. docs/wallpapers/audit/2026-12-13/spodek-roof-edge-repair.json"
       ],
       "queue_order": 120,
-      "updated_at": "2026-12-13T12:04:10.342Z",
-      "lease": null,
+      "updated_at": "2026-12-23T17:36:53Z",
+      "lease": {
+        "run_id": "wallpapers-20261223T1736Z-spodek-base-depth",
+        "started_at": "2026-12-23T17:36:53Z",
+        "heartbeat_at": "2026-12-23T17:36:53Z",
+        "expires_at": "2026-12-23T19:36:53Z",
+        "previous_status": "REWORK"
+      },
       "failure_key": "SPODEK_ROOF_SUPPORTS_CAMERA",
       "resume_condition": "Retain exact field source and locally selected V2 rounded skylight. Do not retry dome scaling without new actual sightline evidence. Correct lower support/ramp geometry with a registered donor, restore skylight glazing and neutral edge only if new evidence supports them. Re-register camera and all roles before final QA; no camera freeze, BASE DONE or runtime.",
       "iteration": {
@@ -26312,13 +26318,14 @@
           "reason": "ACCEPT_FOR_REPAIR_BOUNDED_SKYLIGHT_GEOMETRY",
           "report": "docs/wallpapers/audit/2026-12-13/spodek-skylight-repair.json"
         }
-      ]
+      ],
+      "attempts": 1
     },
     {
       "id": "katowice-spodek:DEPTH",
       "scene_id": "katowice-spodek",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "katowice-spodek:BASE"
       ],
@@ -26331,7 +26338,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 121
+      "queue_order": 121,
+      "lease": {
+        "run_id": "wallpapers-20261223T1736Z-spodek-base-depth",
+        "started_at": "2026-12-23T17:36:53Z",
+        "heartbeat_at": "2026-12-23T17:36:53Z",
+        "expires_at": "2026-12-23T19:36:53Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T17:36:53Z",
+      "attempts": 1
     },
     {
       "id": "katowice-spodek:TRUNKS",
