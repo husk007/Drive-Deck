@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 110,
-    "REWORK": 45,
+    "REWORK": 44,
     "BLOCKED": 0,
-    "TODO": 450,
+    "TODO": 449,
     "N_A": 5
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-23",
   "status_counts": {
     "DONE": 110,
-    "REWORK": 45,
-    "TODO": 450,
+    "REWORK": 44,
+    "TODO": 449,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "N_A": 5
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -20627,7 +20627,7 @@
       "id": "gdansk-zuraw:BASE",
       "scene_id": "gdansk-zuraw",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "gdansk-zuraw:REF"
       ],
@@ -20761,9 +20761,15 @@
         "2026-12-03: 178 reversible RGB edge pixel changes, alpha and geometry unchanged, three original layer hashes verified; two actual background composites inspected at 1/3 scale. Candidate only, staged full readback 3/3, artistic geometry still pending. docs/wallpapers/audit/2026-12-03/krakow-gdansk-field-v1-edge.json"
       ],
       "queue_order": 72,
-      "updated_at": "2026-12-03",
-      "lease": null,
-      "attempts": 2,
+      "updated_at": "2026-12-23T08:42:44Z",
+      "lease": {
+        "run_id": "wallpapers-20261223T0850Z-zuraw-base-depth",
+        "started_at": "2026-12-23T08:42:44Z",
+        "heartbeat_at": "2026-12-23T08:42:44Z",
+        "expires_at": "2026-12-23T10:42:44Z",
+        "previous_status": "REWORK"
+      },
+      "attempts": 3,
       "failure_key": "GDANSK_ZURAW_OBLIQUE_CAMERA_AND_RIGHT_FRONTAGE",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
@@ -20847,7 +20853,7 @@
       "id": "gdansk-zuraw:DEPTH",
       "scene_id": "gdansk-zuraw",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "gdansk-zuraw:BASE"
       ],
@@ -20860,7 +20866,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 73
+      "queue_order": 73,
+      "lease": {
+        "run_id": "wallpapers-20261223T0850Z-zuraw-base-depth",
+        "started_at": "2026-12-23T08:42:44Z",
+        "heartbeat_at": "2026-12-23T08:42:44Z",
+        "expires_at": "2026-12-23T10:42:44Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T08:42:44Z",
+      "attempts": 1
     },
     {
       "id": "gdansk-zuraw:TRUNKS",
