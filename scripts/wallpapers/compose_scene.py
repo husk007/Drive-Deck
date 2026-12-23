@@ -18,8 +18,9 @@ SCENES = {'wiskitki-kosciol': dict(contact=846, moon=(1560, 150, 74), sun=(1560,
           'poznan-ratusz': dict(contact=((0, 104, 265, 396, 506, 594, 595, 1073, 1074, 1130, 1182, 1560, 1671), (890, 887, 883, 878, 874.5, 864.5, 874, 874, 862, 867, 873, 872.5, 875)), moon=(1330, 190, 70), sun=(1340, 170), own_wet=1, fog=((0, 1.7), (110, 2.3), (70, 1.2))),
           'wroclaw-ratusz': dict(contact=((0, 235, 241, 320, 400, 470, 560, 640, 720, 800, 860, 950, 1080, 1300, 1335, 1405, 1425, 1671), (836, 836, 839, 839, 841, 843, 845, 848, 850, 852, 854, 854, 851, 851, 848, 847, 838, 841)), moon=(330, 210, 70), sun=(330, 190), own_wet=1, lit_reach=(7, 1), fog=((0, 1.7), (110, 2.3), (70, 1.2))),
           'lodz-manufaktura': dict(contact=((0, 78, 148, 233, 340, 567, 624, 760, 920, 1100, 1160, 1220, 1671), (811, 808, 803, 799, 790, 777, 775, 767.5, 759.5, 751, 748.5, 745, 745)), moon=(1360, 190, 70), sun=(1360, 170), own_wet=1, lit_reach=(7, 1), fog=((0, 1.7), (110, 2.3), (70, 1.2))),
-          'katowice-spodek': dict(contact=((0, 20, 200, 440, 767, 850, 905, 1170, 1300, 1480, 1615, 1671), (718, 719, 732, 730, 728, 735, 735, 731.5, 727, 704, 702, 698)), moon=(330, 170, 70), sun=(330, 150), own_wet=1, trees_front=1, lit_reach=(7, 1), fog=((0, 1.7), (110, 2.3), (70, 1.2)))}
-# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; fog: drop of each fog layer below the nearest contact row and its scale; trees_front: trees rooted in the paving of BASE front, drawn after it; contact as two lists: foot row of the wall by column; contact 'paving': each paved row mirrors what stands on the nearest foot above it in its own column; lit_plants: ground_<season> takes lamp light the way snow does; yard: above this row ground_<season> inside occlusion_back lies behind the fence, so fog is drawn over it; lit_reach: how far lamp light spreads over snow beside a lit surface, rows and columns; city: windows inside occlusion_back light up behind the trees of the back plane
+          'katowice-spodek': dict(contact=((0, 20, 200, 440, 767, 850, 905, 1170, 1300, 1480, 1615, 1671), (718, 719, 732, 730, 728, 735, 735, 731.5, 727, 704, 702, 698)), moon=(330, 170, 70), sun=(330, 150), own_wet=1, trees_front=1, lit_reach=(7, 1), fog=((0, 1.7), (110, 2.3), (70, 1.2))),
+          'gdynia-dar-pomorza': dict(contact=((0, 326, 1455, 1671), (782, 782, 790.5, 790.5)), moon=(1530, 200, 70), sun=(1530, 180), own_wet=1, back_plants=1, splashes=70, lit_reach=(7, 1), fog=((10, 1.7), (110, 2.3), (170, 1.5)))}
+# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; fog: drop of each fog layer below the nearest contact row and its scale; trees_front: trees rooted in the paving of BASE front, drawn after it; contact as two lists: foot row of the wall by column; contact 'paving': each paved row mirrors what stands on the nearest foot above it in its own column; lit_plants: ground_<season> takes lamp light the way snow does; yard: above this row ground_<season> inside occlusion_back lies behind the fence, so fog is drawn over it; lit_reach: how far lamp light spreads over snow beside a lit surface, rows and columns; back_plants: trunks_back and crowns_back cover the lit wall and windows behind them; splashes: number of impacts where the paving is only a strip; city: windows inside occlusion_back light up behind the trees of the back plane
 PRESETS = {  # name: season, night, sky, options
     'spring_day': dict(season='spring', sky=['sun', 'cumulus']), 'summer_day': dict(season='summer', sky=['sun', 'cirrus']), 'autumn_clear_night': dict(season='autumn', night=1, sky=['moon']),
     'autumn_rain_wet': dict(season='autumn', sky=['overcast'], wet=1, fx='rain'), 'winter_clear_snow': dict(season='winter', sky=['sun', 'cirrus'], snow=1), 'fog_depth': dict(season='autumn', sky=['overcast'], fx='fog'),
@@ -114,7 +115,8 @@ class Scene:
         if msz: P(s.base * k)
         else: P(plane('main'))
         if snow and not msz: P(s.lit(sb, k) if night else sb * k)
-        if night: P(s.ls if msz else cut(s.ls, (1 - of) * (1 - (sb[..., 3:] / 255. if snow else 0)))); win(s.occ['back'] <= .5 if city else None)
+        bp = 1 - np.maximum(tb[..., 3:], cb[..., 3:]) / 255. if s.cfg.get('back_plants') else 1
+        if night: P(s.ls if msz else cut(s.ls, (1 - of) * bp * (1 - (sb[..., 3:] / 255. if snow else 0)))); win(s.occ['back'] <= .5 if city else bp if 'back_plants' in s.cfg else None)
         if snow and msz: P(s.lit(sb, k) if night else sb * k)
         if fx == 'fog': P(s.fog('fog_near', s.cmin + fg[1][0], fg[1][1], 900, .54) * kw)
         if msz: P(cut(tf, 1 - of) * k); P(cut(cf, 1 - of) * k)
@@ -128,12 +130,12 @@ class Scene:
         if snow: f = s.rd('snow_cover_front'); P(s.lit(f, k) if night else f * k)
         lamps = lambda: s.emit(im, 'lamps_mask', (255, 196, 110), (255, 236, 190), (60, 200))
         if wet:
-            m = s.rd('wetness_mask'); w = m[..., 3:] / 255.; plants = np.maximum.reduce([gr[..., 3:], cf[..., 3:], tf[..., 3:]]) if s.cfg.get('trees_front') else gr[..., 3:]; clear = 1 - (np.maximum(cf[..., 3:], tf[..., 3:]) / 255. * (1 - of) if msz else plants / 255.); p = np.asarray(im).astype(float)[..., :3]; gl = (abs(m[..., :3] - [0, 120, 255]).max(2) < 4)[..., None] * w * clear
+            m = s.rd('wetness_mask'); w = m[..., 3:] / 255.; plants = np.maximum.reduce([gr[..., 3:], cf[..., 3:], tf[..., 3:]]) if s.cfg.get('trees_front') else np.maximum.reduce([gr[..., 3:], tb[..., 3:], cb[..., 3:]]) if s.cfg.get('back_plants') else gr[..., 3:]; clear = 1 - (np.maximum(cf[..., 3:], tf[..., 3:]) / 255. * (1 - of) if msz else plants / 255.); p = np.asarray(im).astype(float)[..., :3]; gl = (abs(m[..., :3] - [0, 120, 255]).max(2) < 4)[..., None] * w * clear
             if s.cfg.get('own_wet'): turf = (abs(m[..., :3] - [60, 170, 60]).max(2) < 4)[..., None]; ga = plants / 255. * ~turf; w = w * (1 - ga) + .5 * ga
             if night: lamps()
             p2 = np.asarray(im).astype(float)[..., :3]; dd = np.maximum(s.y - s.contact, 0); r = np.dstack([ndi.map_coordinates(ndi.gaussian_filter(p2[..., i], (7, 1.5)), [s.contact - 2 - 1.8 * dd, s.x], order=1, mode='nearest') for i in range(3)])
             g = gl * np.clip(.30 + .10 * (ndi.gaussian_filter(s.lum, 1) - ndi.gaussian_filter(s.lum, 9))[..., None] / 12, .12, .45); im = Image.fromarray(np.dstack([p * (1 - .36 * w) * (1 - g) + r * g, np.full((s.H, s.W), 255.)]).round().clip(0, 255).astype(np.uint8)); P = lambda v: s.paint(im, v)
-        if wet and fx == 'rain': P(s.splashes((gl[..., 0] > .5) & (np.asarray(im)[..., 3] > 0), 330, 51) * kw * [1, 1, 1, .8])
+        if wet and fx == 'rain': P(s.splashes((gl[..., 0] > .5) & (np.asarray(im)[..., 3] > 0), s.cfg.get('splashes', 330), 51) * kw * [1, 1, 1, .8])
         if night: lamps(); lg = s.rd('light_glow'); P(cut(lg, 1 - gr[..., 3:] / 255.) if s.cfg.get('glow_behind_plants') else lg)
         if fx == 'fog': P(s.fog('fog_near', s.cmin + fg[2][0], fg[2][1], 900, .54) * kw)
         if fx == 'rain': P(s.rain('rain_heavy', .62, 0, 0, .72) * kw)

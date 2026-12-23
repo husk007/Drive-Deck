@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "scene_id": "gdynia-dar-pomorza",
+  "stage": "WINTER",
+  "version": "gdynia-winter-v1",
+  "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/base_reference.png",
+    "bytes": 1300432,
+    "sha256": "45cfe2d86e2e785555919c9b25c15aab8a91296d21ebc03f792a4277250481d6",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 918185,
+    "partial_alpha_pixels": 68668,
+    "opaque_pixels": 586499
+  },
+  "layers": [],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back",
+    "crowns_<season>_back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces",
+    "windows_mask",
+    "BASE front",
+    "light_glow"
+  ],
+  "plants": [
+    {
+      "id": "planter_1",
+      "box_xyxy": [
+        39,
+        747,
+        89,
+        775
+      ],
+      "plant": "krzewy liściaste, gatunek umowny",
+      "trunk_layer": "trunks_back.png",
+      "crown_layer": null,
+      "state": "Bezlistne gałązki z trunks_back.png; śnieg należy do SURFACE."
+    },
+    {
+      "id": "planter_2",
+      "box_xyxy": [
+        1577,
+        748,
+        1626,
+        775
+      ],
+      "plant": "krzewy liściaste, gatunek umowny",
+      "trunk_layer": "trunks_back.png",
+      "crown_layer": null,
+      "state": "Bezlistne gałązki z trunks_back.png; śnieg należy do SURFACE."
+    }
+  ],
+  "sources": [],
+  "tolerated": [
+    "Gatunek krzewów jest umowny; liście pochodzą ze zdjęcia lipy, gałęzie z własnej grafiki drzewa."
+  ],
+  "scripts": [],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/gdynia-surface-v1-20261223/day-snow.png",
+      "bytes": 1516283,
+      "sha256": "09be631ed04f5d8e433343bf352b1ef71ac8c2d31bee3ecc5fde70535ba91edd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Bezlistne gałązki z trunks_back.png; śnieg należy do SURFACE."
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_winter_front.png",
+      "reason": "Jedyne rośliny to krzewy w dwóch donicach na nabrzeżu, za statkiem; przed statkiem jest tylko woda.",
+      "evidence": "camera.json (planting_zones: dwie donice); depth.json (effect_rules.trunks)"
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_winter.png",
+      "reason": "Nabrzeże jest w całości wybrukowane: bez trawnika i rabat.",
+      "evidence": "base_reference.png; terrain_far.png"
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_winter_back.png",
+      "reason": "Krzewy są liściaste i zimą bezlistne; gałęzie są w trunks_back.png.",
+      "evidence": "vegetation_anchors.json; assets/wallpapers/candidates/gdynia-surface-v1-20261223/day-snow.png"
+    }
+  ]
+}
