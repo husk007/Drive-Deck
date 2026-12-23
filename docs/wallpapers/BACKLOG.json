@@ -67,8 +67,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
-    "DONE": 156,
+    "IN_PROGRESS": 0,
+    "DONE": 165,
     "REWORK": 39,
     "BLOCKED": 0,
     "TODO": 390,
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-23",
   "status_counts": {
-    "DONE": 156,
+    "DONE": 165,
     "REWORK": 39,
     "TODO": 390,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
+    "IN_PROGRESS": 0,
     "N_A": 16
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -27881,7 +27881,7 @@
       "id": "gdynia-dar-pomorza:TRUNKS",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdynia-dar-pomorza:BASE",
         "gdynia-dar-pomorza:DEPTH"
@@ -27891,27 +27891,82 @@
         "assets/wallpapers/scenes/gdynia-dar-pomorza/trunks_front.png",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/vegetation_anchors.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/trunks_back.png",
+          "bytes": 13128,
+          "sha256": "3fd14f325b93fdd90edddff22612ba6d6fe34ae6d7acace4ba324d4430b44c58",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 251,
+          "transparent_pixels": 1571455,
+          "partial_alpha_pixels": 1897,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/trunks_back.png",
+          "git_blob_sha": "5bd3046adc8ac134e35efb5fa34e807b6f055372",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/vegetation_anchors.json",
+          "bytes": 6085,
+          "sha256": "85fffc0cbff09b06fb34a608acbf795fc5ce882752cd1e260c5fc476d6f45304",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/vegetation_anchors.json",
+          "git_blob_sha": "6e2f9ef07c891e33cdcdfe2a75342db30c778ccc",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T20:51:10Z",
+        "checks": [
+          {
+            "name": "Krzewy w dwóch donicach obejrzane na BASE, jasnym i ciemnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Bliższa krawędź donicy zasłania stopy pędów",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/trunks_front.png",
+            "reason": "Jedyne rośliny to krzewy w dwóch donicach na nabrzeżu, za statkiem; przed statkiem jest tylko woda.",
+            "evidence": "camera.json (planting_zones: dwie donice); depth.json (effect_rules.trunks)"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 134,
-      "lease": {
-        "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
-        "started_at": "2026-12-23T20:36:41Z",
-        "heartbeat_at": "2026-12-23T20:36:41Z",
-        "expires_at": "2026-12-23T22:36:41Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T20:36:41Z",
+      "lease": null,
+      "updated_at": "2026-12-23T20:51:10Z",
       "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:SPRING",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdynia-dar-pomorza:BASE",
         "gdynia-dar-pomorza:DEPTH",
@@ -27923,29 +27978,85 @@
         "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_spring.png",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_spring_back.png",
+          "bytes": 13048,
+          "sha256": "682d9c391e740d9e606556bbe2dd09fe45abaee2db1be1198dc3382c58a4a81b",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 235,
+          "transparent_pixels": 1572069,
+          "partial_alpha_pixels": 1283,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_spring_back.png",
+          "git_blob_sha": "a84380a48b4d680f3108657267a37e6c7ad1bbaa",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/season_spring.json",
+          "bytes": 4698,
+          "sha256": "1343aac4cc05369ddc45052c42578b02b9f6905f3469cf2fa2bbc1f3fc5ce5a7",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/season_spring.json",
+          "git_blob_sha": "55fff06856e3f0fb22c3f1b5f10594cdae3089ec",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T20:51:10Z",
+        "checks": [
+          {
+            "name": "Liście obejrzane na gałęziach w złożeniu dziennym i w zbliżeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_spring_front.png",
+            "reason": "Jedyne rośliny to krzewy w dwóch donicach na nabrzeżu, za statkiem; przed statkiem jest tylko woda.",
+            "evidence": "camera.json (planting_zones: dwie donice); depth.json (effect_rules.trunks)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_spring.png",
+            "reason": "Nabrzeże jest w całości wybrukowane: bez trawnika i rabat.",
+            "evidence": "base_reference.png; terrain_far.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 135,
-      "lease": {
-        "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
-        "started_at": "2026-12-23T20:36:41Z",
-        "heartbeat_at": "2026-12-23T20:36:41Z",
-        "expires_at": "2026-12-23T22:36:41Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T20:36:41Z",
+      "lease": null,
+      "updated_at": "2026-12-23T20:51:10Z",
       "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:SUMMER",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdynia-dar-pomorza:BASE",
         "gdynia-dar-pomorza:DEPTH",
@@ -27957,29 +28068,85 @@
         "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_summer.png",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_summer_back.png",
+          "bytes": 13479,
+          "sha256": "b9ba752756f777d01389b752a9440dc4628c3a9c76f8530d14155f2444702d76",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1571424,
+          "partial_alpha_pixels": 604,
+          "opaque_pixels": 1324,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_summer_back.png",
+          "git_blob_sha": "1d1151b3016c5c770132f1e92d0d8330a011ed16",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/season_summer.json",
+          "bytes": 4624,
+          "sha256": "6de2cd7c329d01febd3c059a584cea4e90a0de2175f8ed3f393cb0880c274290",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/season_summer.json",
+          "git_blob_sha": "b8d80d330313fa4ec944921b122181ad51f48943",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T20:51:10Z",
+        "checks": [
+          {
+            "name": "Liście obejrzane na gałęziach w złożeniu dziennym i w zbliżeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_summer_front.png",
+            "reason": "Jedyne rośliny to krzewy w dwóch donicach na nabrzeżu, za statkiem; przed statkiem jest tylko woda.",
+            "evidence": "camera.json (planting_zones: dwie donice); depth.json (effect_rules.trunks)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_summer.png",
+            "reason": "Nabrzeże jest w całości wybrukowane: bez trawnika i rabat.",
+            "evidence": "base_reference.png; terrain_far.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 136,
-      "lease": {
-        "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
-        "started_at": "2026-12-23T20:36:41Z",
-        "heartbeat_at": "2026-12-23T20:36:41Z",
-        "expires_at": "2026-12-23T22:36:41Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T20:36:41Z",
+      "lease": null,
+      "updated_at": "2026-12-23T20:51:10Z",
       "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:AUTUMN",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdynia-dar-pomorza:BASE",
         "gdynia-dar-pomorza:DEPTH",
@@ -27991,29 +28158,85 @@
         "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_autumn.png",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_autumn_back.png",
+          "bytes": 12654,
+          "sha256": "cb46c5fc47e1d868fb6ea98cac91ae0466a71f6d942bd5bf0faa814e6d14fd66",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1572177,
+          "partial_alpha_pixels": 992,
+          "opaque_pixels": 183,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_autumn_back.png",
+          "git_blob_sha": "0dd9118c67bef8c9bf77d6b5940d8c5d812682c6",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/season_autumn.json",
+          "bytes": 4663,
+          "sha256": "c8221bfaf1b8348116cde785623e7522c07c39ee739a071e72bcb0f78b5318c5",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/season_autumn.json",
+          "git_blob_sha": "bda0f14ee6d18cc8634f693116de131003661b9a",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T20:51:10Z",
+        "checks": [
+          {
+            "name": "Liście obejrzane na gałęziach w złożeniu dziennym i w zbliżeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_autumn_front.png",
+            "reason": "Jedyne rośliny to krzewy w dwóch donicach na nabrzeżu, za statkiem; przed statkiem jest tylko woda.",
+            "evidence": "camera.json (planting_zones: dwie donice); depth.json (effect_rules.trunks)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_autumn.png",
+            "reason": "Nabrzeże jest w całości wybrukowane: bez trawnika i rabat.",
+            "evidence": "base_reference.png; terrain_far.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 137,
-      "lease": {
-        "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
-        "started_at": "2026-12-23T20:36:41Z",
-        "heartbeat_at": "2026-12-23T20:36:41Z",
-        "expires_at": "2026-12-23T22:36:41Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T20:36:41Z",
+      "lease": null,
+      "updated_at": "2026-12-23T20:51:10Z",
       "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:WINTER",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdynia-dar-pomorza:BASE",
         "gdynia-dar-pomorza:DEPTH",
@@ -28025,29 +28248,69 @@
         "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_winter.png",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/season_winter.json",
+          "bytes": 3065,
+          "sha256": "1d486408e7e0609da598757e7c5f856b32fbe3d46d95d2f4d997d8c7684cbe14",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/season_winter.json",
+          "git_blob_sha": "6146a184fd730f188867fc785b10e4981ffd7f02",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T20:51:10Z",
+        "checks": [
+          {
+            "name": "Bezlistne pędy obejrzane w zbliżeniu ze śniegiem",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_winter_back.png",
+            "reason": "Krzewy są liściaste i zimą bezlistne; gałęzie są w trunks_back.png.",
+            "evidence": "vegetation_anchors.json; assets/wallpapers/candidates/gdynia-surface-v1-20261223/day-snow.png"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_winter_front.png",
+            "reason": "Jedyne rośliny to krzewy w dwóch donicach na nabrzeżu, za statkiem; przed statkiem jest tylko woda.",
+            "evidence": "camera.json (planting_zones: dwie donice); depth.json (effect_rules.trunks)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_winter.png",
+            "reason": "Nabrzeże jest w całości wybrukowane: bez trawnika i rabat.",
+            "evidence": "base_reference.png; terrain_far.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 138,
-      "lease": {
-        "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
-        "started_at": "2026-12-23T20:36:41Z",
-        "heartbeat_at": "2026-12-23T20:36:41Z",
-        "expires_at": "2026-12-23T22:36:41Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T20:36:41Z",
+      "lease": null,
+      "updated_at": "2026-12-23T20:51:10Z",
       "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:LIGHT",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "LIGHT",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdynia-dar-pomorza:BASE",
         "gdynia-dar-pomorza:DEPTH"
@@ -28059,28 +28322,129 @@
         "assets/wallpapers/scenes/gdynia-dar-pomorza/light_glow.png",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/lighting.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/windows_mask.png",
+          "bytes": 53614,
+          "sha256": "55ac60257d41ad7e403df33159692f0d3721fb783ae40c340ada8d997476cae9",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1534760,
+          "partial_alpha_pixels": 37909,
+          "opaque_pixels": 683,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/windows_mask.png",
+          "git_blob_sha": "4b1d73efb061102686a3a4964af24ad79a5f4623",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/light_on_surfaces.png",
+          "bytes": 1244444,
+          "sha256": "e02a04f7005d9d16c84b43cd767baab55d970349b03e9c92c4e656b9512e98f4",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 235,
+          "transparent_pixels": 929665,
+          "partial_alpha_pixels": 643687,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/light_on_surfaces.png",
+          "git_blob_sha": "1b52c180f36f66777faeec24c79eba4fdf31c1b0",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/light_glow.png",
+          "bytes": 96347,
+          "sha256": "541b386055723aef514e753024ca5486961fb6f8a179c5a23619ee92c035bc1e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 38,
+          "transparent_pixels": 1054076,
+          "partial_alpha_pixels": 519276,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/light_glow.png",
+          "git_blob_sha": "b3131ec9f8bff6a84d064c235832b952e8ced551",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/lighting.json",
+          "bytes": 23321,
+          "sha256": "e6970d0a8c188c4b7c8d5dc786f6791c388e70caedb75e31312e8eab2d52e7cd",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/lighting.json",
+          "git_blob_sha": "5489727f753cf66d7268345302492f7167097237",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T20:51:10Z",
+        "checks": [
+          {
+            "name": "Okna, bulaje, maszty, kadłub i odbicie w wodzie obejrzane w nocnym złożeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Krzewy zasłaniają światło okien za sobą",
+            "result": "PASS"
+          },
+          {
+            "name": "Brak lamp w kadrze: lamps_mask wyłączona z uzasadnieniem",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/lamps_mask.png",
+            "reason": "W kadrze nie ma żadnej lampy ani latarni; dodanie ich byłoby zmyślaniem wyposażenia.",
+            "evidence": "base_reference.png obejrzany w powiększeniu; reference.json (inventory.lights)"
+          }
+        ]
+      },
       "notes": [
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 139,
-      "lease": {
-        "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
-        "started_at": "2026-12-23T20:36:41Z",
-        "heartbeat_at": "2026-12-23T20:36:41Z",
-        "expires_at": "2026-12-23T22:36:41Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T20:36:41Z",
+      "lease": null,
+      "updated_at": "2026-12-23T20:51:10Z",
       "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:SURFACE",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "SURFACE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdynia-dar-pomorza:BASE",
         "gdynia-dar-pomorza:DEPTH",
@@ -28097,28 +28461,129 @@
         "assets/wallpapers/scenes/gdynia-dar-pomorza/water_mask.png",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/surfaces.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/wetness_mask.png",
+          "bytes": 181579,
+          "sha256": "7fcba8101d143e522cb99a5164387cb9a22497663885df6f296e4dc187a5b1f1",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 217,
+          "transparent_pixels": 1148471,
+          "partial_alpha_pixels": 424881,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/wetness_mask.png",
+          "git_blob_sha": "75fd402b5152351cdfbb611b50403f3e263eb8b9",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/snow_cover_back.png",
+          "bytes": 132784,
+          "sha256": "a85564a8060e4ae1656d36d6d3dca21c375836fe89fcdcca7d95741e176ccb00",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1511568,
+          "partial_alpha_pixels": 60982,
+          "opaque_pixels": 802,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/snow_cover_back.png",
+          "git_blob_sha": "21898898126b43ee679112a81cf825b14253cbf9",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/water_mask.png",
+          "bytes": 6388,
+          "sha256": "07052dc8ccdb2e85cc8e151d60f2c2b8383defa62e91dff73a4403be73277878",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1382744,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 190608,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/water_mask.png",
+          "git_blob_sha": "0eb7909569082cf9d927db2aa5ba70bea11b57f3",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/surfaces.json",
+          "bytes": 8590,
+          "sha256": "1153e01efce2ede3458624bd056ca7946bd42e75d61f86a0dfaf0945a15e834e",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/surfaces.json",
+          "git_blob_sha": "9de4e99864df6d4d70e48e4a9d831aea055c3b23",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T20:51:10Z",
+        "checks": [
+          {
+            "name": "Śnieg w dzień i w nocy oraz mokra nawierzchnia obejrzane w złożeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Bez śniegu i mokrości na wodzie; mokrość nie wchodzi na szyby",
+            "result": "PASS"
+          },
+          {
+            "name": "water_mask równa alfie terrain_near",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/snow_cover_front.png",
+            "reason": "Przedni plan to wyłącznie otwarta woda, na której śnieg nie zalega.",
+            "evidence": "depth.json (occlusion_front: woda); water_mask.png"
+          }
+        ]
+      },
       "notes": [
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 140,
-      "lease": {
-        "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
-        "started_at": "2026-12-23T20:36:41Z",
-        "heartbeat_at": "2026-12-23T20:36:41Z",
-        "expires_at": "2026-12-23T22:36:41Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T20:36:41Z",
+      "lease": null,
+      "updated_at": "2026-12-23T20:51:10Z",
       "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:PREVIEW",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdynia-dar-pomorza:BASE",
         "gdynia-dar-pomorza:DEPTH",
@@ -28141,28 +28606,161 @@
         "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/alpha_contact_sheet.png",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/compositions.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/spring_day.png",
+          "bytes": 1710906,
+          "sha256": "29f5ebf3b5d5cda9e291f52144e5ad5c6ee160d7e63ea879bdc4c8d8c9d1c039",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/previews/spring_day.png",
+          "git_blob_sha": "f6d460e25f5efe08d52e5fc89fb15320f3ab4517",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/summer_day.png",
+          "bytes": 1520602,
+          "sha256": "c7738e5e2a51163eaf903b459b9b1426d861b788f64432c33f7f302b251fd987",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/previews/summer_day.png",
+          "git_blob_sha": "8070db21590eb068a9b4b9d109332353d286c1de",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/autumn_clear_night.png",
+          "bytes": 1238546,
+          "sha256": "53a5268b5aec3bb0b0187761b8bbd424e201c6b7cbb13d280d4adb7a273189b9",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/previews/autumn_clear_night.png",
+          "git_blob_sha": "7b24891b5e656026bfba938c04c2402a6e91e19b",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/autumn_rain_wet.png",
+          "bytes": 1952647,
+          "sha256": "5f8f0a54ddd14c1c093de9bd6ba65c2adfe0f2d5a72fedf88d132275fb781ecd",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/previews/autumn_rain_wet.png",
+          "git_blob_sha": "5520f9e0b6e48393fae8fad99262fdbfbeaeb18c",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/winter_clear_snow.png",
+          "bytes": 1516283,
+          "sha256": "09be631ed04f5d8e433343bf352b1ef71ac8c2d31bee3ecc5fde70535ba91edd",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/previews/winter_clear_snow.png",
+          "git_blob_sha": "82f5109a99b33bf9d6840ad711f5186fae88cca8",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/fog_depth.png",
+          "bytes": 1583061,
+          "sha256": "6ac819e85bc41f0c4b5787bdc6e3444c0764422909e08afc09ca818b04a6348e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/previews/fog_depth.png",
+          "git_blob_sha": "8bb48be9dbce8b41b389e0f51264fb2f99ee55a6",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/alpha_contact_sheet.png",
+          "bytes": 975542,
+          "sha256": "e8478b6e8e8142a8b11af4b816c501bb6c533154dcdec3bf80c47b1a29d633d8",
+          "media_type": "image/png",
+          "width": 2010,
+          "height": 2048,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/previews/alpha_contact_sheet.png",
+          "git_blob_sha": "cb4c958c1f67d7870c7f34d95a6650b23fd556ce",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/previews/compositions.json",
+          "bytes": 26367,
+          "sha256": "93b9b57a4a93c3ef3d30b534ba2de112f6e87a95c2c81d97d8c219acb5d5310d",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/previews/compositions.json",
+          "git_blob_sha": "955ccaff09d91ac794506bd20bfd4b7be89e044d",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T20:51:10Z",
+        "checks": [
+          {
+            "name": "Sześć złożeń z rzeczywistych warstw obejrzanych w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Arkusz alfa na trzech tłach obejrzany",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+        "Brak implementacji animacji; podglądy służą kontroli materiałów.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 141,
-      "lease": {
-        "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
-        "started_at": "2026-12-23T20:36:41Z",
-        "heartbeat_at": "2026-12-23T20:36:41Z",
-        "expires_at": "2026-12-23T22:36:41Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T20:36:41Z",
+      "lease": null,
+      "updated_at": "2026-12-23T20:51:10Z",
       "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:QA",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "QA",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdynia-dar-pomorza:PREVIEW"
       ],
@@ -28171,21 +28769,81 @@
         "assets/wallpapers/scenes/gdynia-dar-pomorza/qa_report.json",
         "assets/wallpapers/scenes/gdynia-dar-pomorza/scene.zip"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/scene_manifest.json",
+          "bytes": 21762,
+          "sha256": "5f1c0b9f14ab15dc52ee2d371a16aa0d8cb4c7df7210a5b91b69bd4efe9b52af",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/scene_manifest.json",
+          "git_blob_sha": "cacee6c661f69c374019e75cb12d235dee3d1330",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/qa_report.json",
+          "bytes": 4623,
+          "sha256": "df7a79ec628decc717278839adbe381933adb68de3fe0aa993d97f54449ab3bd",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/qa_report.json",
+          "git_blob_sha": "7c3c4a7717fdf9cc28e46d8773f2e57bcebd18f4",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/scene.zip",
+          "bytes": 4582741,
+          "sha256": "5a56bbe5dca0aeae02076570061dff142eafbd92b35f5b8429d84965cae0d21a",
+          "media_type": "application/zip",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/cfd646576354135fe09557191922052b871b289b/assets/wallpapers/scenes/gdynia-dar-pomorza/scene.zip",
+          "git_blob_sha": "b66e7c0f1fde9fc11b3a4948638be39ca51b4600",
+          "verified_at": "2026-12-23T20:51:10Z",
+          "verified_commit": "cfd646576354135fe09557191922052b871b289b",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T20:51:10Z",
+        "checks": [
+          {
+            "name": "Komplet wyjść etapów REF–PREVIEW; braki z udokumentowanym wyłączeniem",
+            "result": "PASS"
+          },
+          {
+            "name": "Odczyt plików sceny z osobnego klonu zgodny",
+            "result": "PASS"
+          },
+          {
+            "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+            "result": "PASS"
+          },
+          {
+            "name": "Autorzy i licencje w paczce",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/gdynia-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 142,
-      "lease": {
-        "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
-        "started_at": "2026-12-23T20:36:41Z",
-        "heartbeat_at": "2026-12-23T20:36:41Z",
-        "expires_at": "2026-12-23T22:36:41Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T20:36:41Z",
+      "lease": null,
+      "updated_at": "2026-12-23T20:51:10Z",
       "attempts": 1
     },
     {
