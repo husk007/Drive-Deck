@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 4,
     "DONE": 120,
-    "REWORK": 43,
+    "REWORK": 42,
     "BLOCKED": 0,
-    "TODO": 439,
+    "TODO": 438,
     "N_A": 6
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-23",
   "status_counts": {
     "DONE": 120,
-    "REWORK": 43,
-    "TODO": 439,
+    "REWORK": 42,
+    "TODO": 438,
     "REVIEW": 0,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 4,
     "N_A": 6
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -22504,7 +22504,7 @@
       "id": "poznan-ratusz:BASE",
       "scene_id": "poznan-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "poznan-ratusz:REF"
       ],
@@ -22631,14 +22631,20 @@
         "2026-12-03: Recognizable Renaissance loggias, painted attic, tower, neighboring market houses and pavement. A.Savin photo shows the missing small turret between main spire and right corner tower, a visible left side, a narrower upper arcade rhythm and prominent entry stair. Current front-facing composition differs, not fatal to identity. Day/dark composites show no obvious geometry or color regression; fine patina remains. No invented trees or water. Restore missing intermediate turret and stairs with localized art/donor correction based on actual reference, assess upper loggia spacing and safe margin over spire before geometry freeze. Preserve three loggia levels and market paving. Do not repeat chroma-only pass. Report: docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json"
       ],
       "queue_order": 96,
-      "updated_at": "2026-12-03",
-      "lease": null,
-      "attempts": 1,
+      "updated_at": "2026-12-23T11:36:31Z",
+      "lease": {
+        "run_id": "wallpapers-20261223T1136Z-poznan-base-depth",
+        "started_at": "2026-12-23T11:36:31Z",
+        "heartbeat_at": "2026-12-23T11:36:31Z",
+        "expires_at": "2026-12-23T13:36:31Z",
+        "previous_status": "REWORK"
+      },
+      "attempts": 2,
       "failure_key": "POZNAN_LOGGIA_TURRET_STAIRS_CAMERA",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "POZNAN_LOGGIA_TURRET_STAIRS_CAMERA",
@@ -22669,7 +22675,7 @@
       "id": "poznan-ratusz:DEPTH",
       "scene_id": "poznan-ratusz",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "poznan-ratusz:BASE"
       ],
@@ -22682,7 +22688,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 97
+      "queue_order": 97,
+      "lease": {
+        "run_id": "wallpapers-20261223T1136Z-poznan-base-depth",
+        "started_at": "2026-12-23T11:36:31Z",
+        "heartbeat_at": "2026-12-23T11:36:31Z",
+        "expires_at": "2026-12-23T13:36:31Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T11:36:31Z",
+      "attempts": 1
     },
     {
       "id": "poznan-ratusz:TRUNKS",
