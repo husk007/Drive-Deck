@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 120,
-    "REWORK": 44,
+    "REWORK": 43,
     "BLOCKED": 0,
-    "TODO": 440,
+    "TODO": 439,
     "N_A": 6
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-23",
   "status_counts": {
     "DONE": 120,
-    "REWORK": 44,
-    "TODO": 440,
+    "REWORK": 43,
+    "TODO": 439,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "N_A": 6
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -22003,7 +22003,7 @@
       "id": "wroclaw-ratusz:BASE",
       "scene_id": "wroclaw-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "wroclaw-ratusz:REF"
       ],
@@ -22130,14 +22130,20 @@
         "2026-12-03: Recognizable Gothic town hall, clocked east gable, long brick wing, copper bay roof and paving. The selected Fred Romero photograph shows a narrower visible south wing and a differently proportioned east facade, stepped gables and clock/portal relationship. The copper tower and roof still read as patina after selective edge repair. Day/dark comparisons show no obvious geometric regression. No new trees or lamps. Art changes remain necessary. Use actual photographed southeast view or documented alternate and an isolated art correction for the east gable, adjoining stepped gables and relative wing length; preserve correct copper roof and cobbled plaza. Review tower clearance and paving margin with a common transform. Do not repeat chroma-only pass. Report: docs/wallpapers/audit/2026-12-03/wroclaw-poznan-registered-edge.json"
       ],
       "queue_order": 84,
-      "updated_at": "2026-12-03",
-      "lease": null,
-      "attempts": 1,
+      "updated_at": "2026-12-23T10:36:33Z",
+      "lease": {
+        "run_id": "wallpapers-20261223T1036Z-wroclaw-base-depth",
+        "started_at": "2026-12-23T10:36:33Z",
+        "heartbeat_at": "2026-12-23T10:36:33Z",
+        "expires_at": "2026-12-23T12:36:33Z",
+        "previous_status": "REWORK"
+      },
+      "attempts": 2,
       "failure_key": "WROCLAW_EAST_GABLE_AND_CAMERA",
       "resume_condition": "Odzyskaj i obejrzyj najlepszy rzeczywisty master/warstwy z istniejacych materialow. Ustal wady krytyczne, naprawialne i tolerowane. Zachowaj dobra geometrie/fragmenty, napraw miejscowo lub deterministycznie, porownaj przed/po. Nowa generacja calego kadru tylko jesli nie ma uzytecznego zrodla lub wada zasadnicza nie daje sie naprawic. Wznowienie jednokrotne na nowej metodzie: obejrzane zrodlo, konkretny cel, faktycznie dostepne narzedzia. Poprzedni failure_key i resume_condition zachowane w iteration; nie kasowac historii. Zaleznosci i finalny QA pozostaja obowiazkowe.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "WROCLAW_EAST_GABLE_AND_CAMERA",
@@ -22168,7 +22174,7 @@
       "id": "wroclaw-ratusz:DEPTH",
       "scene_id": "wroclaw-ratusz",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "wroclaw-ratusz:BASE"
       ],
@@ -22181,7 +22187,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 85
+      "queue_order": 85,
+      "updated_at": "2026-12-23T10:36:33Z",
+      "lease": {
+        "run_id": "wallpapers-20261223T1036Z-wroclaw-base-depth",
+        "started_at": "2026-12-23T10:36:33Z",
+        "heartbeat_at": "2026-12-23T10:36:33Z",
+        "expires_at": "2026-12-23T12:36:33Z",
+        "previous_status": "TODO"
+      },
+      "attempts": 1
     },
     {
       "id": "wroclaw-ratusz:TRUNKS",
