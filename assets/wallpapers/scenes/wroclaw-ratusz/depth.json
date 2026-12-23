@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "scene_id": "wroclaw-ratusz",
+  "stage": "DEPTH",
+  "version": "wroclaw-depth-v1",
+  "run_id": "wallpapers-20261223T1337Z-wroclaw-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png",
+    "bytes": 2280007,
+    "sha256": "ff4c214f814465ecc9e87f2610e7da10fb4d8748b1be80f4c5745fb24c3f563f",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 645687,
+    "partial_alpha_pixels": 6060,
+    "opaque_pixels": 921605
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/occlusion_back.png",
+      "bytes": 11852,
+      "sha256": "1997766a6569e5b89d9dceae70c5cfbd93a194063d625c83dd29bf0756740a35",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1424054,
+      "partial_alpha_pixels": 1028,
+      "opaque_pixels": 148270,
+      "role": "Kamienice po obu stronach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/occlusion_main.png",
+      "bytes": 32138,
+      "sha256": "328463f89eaf535c087d990a599c11a1c33fbf4c090f46d29babeec663eba726",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 962871,
+      "partial_alpha_pixels": 5032,
+      "opaque_pixels": 605449,
+      "role": "Ratusz."
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/occlusion_front.png",
+      "bytes": 8144,
+      "sha256": "11f9b7879bafdfd04edb07465e680f68c0a2bf598b608d2e4cb743a657c71916",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1405466,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 167886,
+      "role": "Latarnie i bruk."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main (ratusz) i front (latarnie)",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "spire_lantern": "prześwity latarni wieży i szczelina przy sterczynie x 1158 pokazują niebo"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_wroclaw_base_depth.py",
+      "bytes": 4234,
+      "sha256": "116b0ed4c70fe70f90e19c926fada2a10aba4934b41bb721ad343dbbbad9f8e7"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/wroclaw-depth-v1-20261223/fog-behind-hall.png",
+      "bytes": 2002584,
+      "sha256": "f74062816f6d170ce861175be7ee3f5c285f5eaff409b0c3e2468b0b32200c0a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wroclaw-depth-v1-20261223/fog-before-hall.png",
+      "bytes": 1947993,
+      "sha256": "d43a04e36c5781b1d5ac4bf3c62be87f4baf91ea2399b920e14481a2c4951a39",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wroclaw-depth-v1-20261223/particles-behind-hall-night.png",
+      "bytes": 1561695,
+      "sha256": "01b505d96fafdae8327ff6c79be7a1371d904b06da806c9e3740c32b57d130e7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}
