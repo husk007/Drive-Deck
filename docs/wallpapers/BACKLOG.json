@@ -132,9 +132,10 @@
   "status_counts": {
     "DONE": 106,
     "REWORK": 45,
-    "TODO": 459,
+    "TODO": 452,
     "REVIEW": 0,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 2,
+    "N_A": 5
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -19711,7 +19712,7 @@
       "id": "krakow-sukiennice:TRUNKS",
       "scene_id": "krakow-sukiennice",
       "stage": "TRUNKS",
-      "status": "TODO",
+      "status": "N_A",
       "dependencies": [
         "krakow-sukiennice:BASE",
         "krakow-sukiennice:DEPTH"
@@ -19722,17 +19723,49 @@
         "assets/wallpapers/scenes/krakow-sukiennice/vegetation_anchors.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "W wybranym kadrze zachodniej elewacji nie ma drzew. Zasada sceny: nie sadzić drzew na pustym zabytkowym placu.",
+        "evidence": [
+          "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:20190112_123037_Sukiennice,_Krakow.jpg (12.01.2019): cały plac przed zachodnią elewacją bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:Krakow_market_dusk.JPG: starszy, inny kadr z północnego zachodu pokazuje jedno małe drzewo na placu; nie ma go na zdjęciach z 2019 i 2022",
+          "assets/wallpapers/scenes/krakow-sukiennice/reference.json (inventory.permanent_trees_in_selected_frame=false, seasonal_vegetation=false)",
+          "assets/wallpapers/scenes/krakow-sukiennice/base_reference.png: sam bruk, brak gruntu pod nasadzenia"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T07:40:01Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/trunks_back.png",
+            "reason": "W wybranym kadrze zachodniej elewacji nie ma drzew. Zasada sceny: nie sadzić drzew na pustym zabytkowym placu.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/trunks_front.png",
+            "reason": "W wybranym kadrze zachodniej elewacji nie ma drzew. Zasada sceny: nie sadzić drzew na pustym zabytkowym placu.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/vegetation_anchors.json",
+            "reason": "W wybranym kadrze zachodniej elewacji nie ma drzew. Zasada sceny: nie sadzić drzew na pustym zabytkowym placu.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-23: N_A po obejrzeniu zdjęć zachodniej elewacji z 2019 i 2022 r.; brak roślinności w kadrze."
       ],
-      "queue_order": 62
+      "queue_order": 62,
+      "lease": null,
+      "updated_at": "2026-12-23T07:40:01Z"
     },
     {
       "id": "krakow-sukiennice:SPRING",
       "scene_id": "krakow-sukiennice",
       "stage": "SPRING",
-      "status": "TODO",
+      "status": "N_A",
       "dependencies": [
         "krakow-sukiennice:BASE",
         "krakow-sukiennice:DEPTH",
@@ -19745,19 +19778,56 @@
         "assets/wallpapers/scenes/krakow-sukiennice/season_spring.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:20190112_123037_Sukiennice,_Krakow.jpg (12.01.2019): cały plac przed zachodnią elewacją bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:Krakow_market_dusk.JPG: starszy, inny kadr z północnego zachodu pokazuje jedno małe drzewo na placu; nie ma go na zdjęciach z 2019 i 2022",
+          "assets/wallpapers/scenes/krakow-sukiennice/reference.json (inventory.permanent_trees_in_selected_frame=false, seasonal_vegetation=false)",
+          "assets/wallpapers/scenes/krakow-sukiennice/base_reference.png: sam bruk, brak gruntu pod nasadzenia"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T07:40:01Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/crowns_spring_back.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/crowns_spring_front.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/ground_spring.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/season_spring.json",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A po obejrzeniu zdjęć zachodniej elewacji z 2019 i 2022 r.; brak roślinności w kadrze."
       ],
-      "queue_order": 63
+      "queue_order": 63,
+      "lease": null,
+      "updated_at": "2026-12-23T07:40:01Z"
     },
     {
       "id": "krakow-sukiennice:SUMMER",
       "scene_id": "krakow-sukiennice",
       "stage": "SUMMER",
-      "status": "TODO",
+      "status": "N_A",
       "dependencies": [
         "krakow-sukiennice:BASE",
         "krakow-sukiennice:DEPTH",
@@ -19770,19 +19840,56 @@
         "assets/wallpapers/scenes/krakow-sukiennice/season_summer.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:20190112_123037_Sukiennice,_Krakow.jpg (12.01.2019): cały plac przed zachodnią elewacją bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:Krakow_market_dusk.JPG: starszy, inny kadr z północnego zachodu pokazuje jedno małe drzewo na placu; nie ma go na zdjęciach z 2019 i 2022",
+          "assets/wallpapers/scenes/krakow-sukiennice/reference.json (inventory.permanent_trees_in_selected_frame=false, seasonal_vegetation=false)",
+          "assets/wallpapers/scenes/krakow-sukiennice/base_reference.png: sam bruk, brak gruntu pod nasadzenia"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T07:40:01Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/crowns_summer_back.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/crowns_summer_front.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/ground_summer.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/season_summer.json",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A po obejrzeniu zdjęć zachodniej elewacji z 2019 i 2022 r.; brak roślinności w kadrze."
       ],
-      "queue_order": 64
+      "queue_order": 64,
+      "lease": null,
+      "updated_at": "2026-12-23T07:40:01Z"
     },
     {
       "id": "krakow-sukiennice:AUTUMN",
       "scene_id": "krakow-sukiennice",
       "stage": "AUTUMN",
-      "status": "TODO",
+      "status": "N_A",
       "dependencies": [
         "krakow-sukiennice:BASE",
         "krakow-sukiennice:DEPTH",
@@ -19795,19 +19902,56 @@
         "assets/wallpapers/scenes/krakow-sukiennice/season_autumn.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:20190112_123037_Sukiennice,_Krakow.jpg (12.01.2019): cały plac przed zachodnią elewacją bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:Krakow_market_dusk.JPG: starszy, inny kadr z północnego zachodu pokazuje jedno małe drzewo na placu; nie ma go na zdjęciach z 2019 i 2022",
+          "assets/wallpapers/scenes/krakow-sukiennice/reference.json (inventory.permanent_trees_in_selected_frame=false, seasonal_vegetation=false)",
+          "assets/wallpapers/scenes/krakow-sukiennice/base_reference.png: sam bruk, brak gruntu pod nasadzenia"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T07:40:01Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/crowns_autumn_back.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/crowns_autumn_front.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/ground_autumn.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/season_autumn.json",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A po obejrzeniu zdjęć zachodniej elewacji z 2019 i 2022 r.; brak roślinności w kadrze."
       ],
-      "queue_order": 65
+      "queue_order": 65,
+      "lease": null,
+      "updated_at": "2026-12-23T07:40:01Z"
     },
     {
       "id": "krakow-sukiennice:WINTER",
       "scene_id": "krakow-sukiennice",
       "stage": "WINTER",
-      "status": "TODO",
+      "status": "N_A",
       "dependencies": [
         "krakow-sukiennice:BASE",
         "krakow-sukiennice:DEPTH",
@@ -19820,19 +19964,56 @@
         "assets/wallpapers/scenes/krakow-sukiennice/season_winter.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:20190112_123037_Sukiennice,_Krakow.jpg (12.01.2019): cały plac przed zachodnią elewacją bez drzew i rabat",
+          "https://commons.wikimedia.org/wiki/File:Krakow_market_dusk.JPG: starszy, inny kadr z północnego zachodu pokazuje jedno małe drzewo na placu; nie ma go na zdjęciach z 2019 i 2022",
+          "assets/wallpapers/scenes/krakow-sukiennice/reference.json (inventory.permanent_trees_in_selected_frame=false, seasonal_vegetation=false)",
+          "assets/wallpapers/scenes/krakow-sukiennice/base_reference.png: sam bruk, brak gruntu pod nasadzenia"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T07:40:01Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/crowns_winter_back.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/crowns_winter_front.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/ground_winter.png",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          },
+          {
+            "path": "assets/wallpapers/scenes/krakow-sukiennice/season_winter.json",
+            "reason": "Kadr to budynek i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg (3.03.2022, Volodymyr Vlasenko, CC BY-SA 3.0): cała zachodnia elewacja i oba boki kadru bez drzew i rabat"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A po obejrzeniu zdjęć zachodniej elewacji z 2019 i 2022 r.; brak roślinności w kadrze."
       ],
-      "queue_order": 66
+      "queue_order": 66,
+      "lease": null,
+      "updated_at": "2026-12-23T07:40:01Z"
     },
     {
       "id": "krakow-sukiennice:LIGHT",
       "scene_id": "krakow-sukiennice",
       "stage": "LIGHT",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "krakow-sukiennice:BASE",
         "krakow-sukiennice:DEPTH"
@@ -19850,13 +20031,22 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 67
+      "queue_order": 67,
+      "lease": {
+        "run_id": "wallpapers-20261223T0740Z-sukiennice-light-surface",
+        "started_at": "2026-12-23T07:40:01Z",
+        "heartbeat_at": "2026-12-23T07:40:01Z",
+        "expires_at": "2026-12-23T09:40:01Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T07:40:01Z",
+      "attempts": 1
     },
     {
       "id": "krakow-sukiennice:SURFACE",
       "scene_id": "krakow-sukiennice",
       "stage": "SURFACE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "krakow-sukiennice:BASE",
         "krakow-sukiennice:DEPTH",
@@ -19879,7 +20069,16 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 68
+      "queue_order": 68,
+      "lease": {
+        "run_id": "wallpapers-20261223T0740Z-sukiennice-light-surface",
+        "started_at": "2026-12-23T07:40:01Z",
+        "heartbeat_at": "2026-12-23T07:40:01Z",
+        "expires_at": "2026-12-23T09:40:01Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T07:40:01Z",
+      "attempts": 1
     },
     {
       "id": "krakow-sukiennice:PREVIEW",
