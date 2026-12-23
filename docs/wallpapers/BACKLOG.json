@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 171,
-    "REWORK": 38,
+    "REWORK": 37,
     "BLOCKED": 0,
-    "TODO": 380,
+    "TODO": 379,
     "N_A": 21
   },
   "format": {
@@ -128,13 +128,13 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-12-23",
+  "updated_on": "2026-12-24",
   "status_counts": {
     "DONE": 171,
-    "REWORK": 38,
-    "TODO": 380,
+    "REWORK": 37,
+    "TODO": 379,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "N_A": 21
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -30269,7 +30269,7 @@
       "id": "bydgoszcz-spichrze:BASE",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "bydgoszcz-spichrze:REF"
       ],
@@ -30329,9 +30329,15 @@
         "2026-12-18: accepted bounded Brda tonal patch only; 239555 water RGB changes, no alpha or outside-mask changes. docs/wallpapers/audit/2026-12-18/bydgoszcz-water-tone.json"
       ],
       "queue_order": 156,
-      "attempts": 1,
-      "lease": null,
-      "updated_at": "2026-12-18",
+      "attempts": 2,
+      "lease": {
+        "run_id": "wallpapers-20261223T2337Z-bydgoszcz-base-depth",
+        "started_at": "2026-12-23T23:37:36Z",
+        "heartbeat_at": "2026-12-23T23:37:36Z",
+        "expires_at": "2026-12-24T01:37:36Z",
+        "previous_status": "REWORK"
+      },
+      "updated_at": "2026-12-23T23:37:36Z",
       "failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
       "resume_condition": "Targeted correction of right granary curved gable; preserve good central and left architecture, then retrace vegetation/water masks and compare composites.",
       "iteration": {
@@ -30818,7 +30824,7 @@
       "id": "bydgoszcz-spichrze:DEPTH",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "bydgoszcz-spichrze:BASE"
       ],
@@ -30831,7 +30837,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 157
+      "queue_order": 157,
+      "attempts": 1,
+      "updated_at": "2026-12-23T23:37:36Z",
+      "lease": {
+        "run_id": "wallpapers-20261223T2337Z-bydgoszcz-base-depth",
+        "started_at": "2026-12-23T23:37:36Z",
+        "heartbeat_at": "2026-12-23T23:37:36Z",
+        "expires_at": "2026-12-24T01:37:36Z",
+        "previous_status": "TODO"
+      }
     },
     {
       "id": "bydgoszcz-spichrze:TRUNKS",
