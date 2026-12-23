@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "krakow-sukiennice:QA",
+  "run_id": "wallpapers-20261223T0840Z-sukiennice-preview-qa",
+  "status": "PASS",
+  "reviewed_at": "2026-12-23T08:38:38Z",
+  "remote_readback": {
+    "commit": "8ab1cc567ac4dae37af535e5d948ec99b7cf6d9d",
+    "matched": 28,
+    "total": 28,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-23T08:38:38Z"
+  },
+  "checks": [
+    {
+      "name": "13 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/krakow-sukiennice/water_mask.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/trunks_back.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/trunks_front.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/vegetation_anchors.json",
+        "assets/wallpapers/scenes/krakow-sukiennice/crowns_spring_back.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/crowns_spring_front.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/ground_spring.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/season_spring.json",
+        "assets/wallpapers/scenes/krakow-sukiennice/crowns_summer_back.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/crowns_summer_front.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/ground_summer.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/season_summer.json",
+        "assets/wallpapers/scenes/krakow-sukiennice/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/ground_autumn.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/season_autumn.json",
+        "assets/wallpapers/scenes/krakow-sukiennice/crowns_winter_back.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/crowns_winter_front.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/ground_winter.png",
+        "assets/wallpapers/scenes/krakow-sukiennice/season_winter.json"
+      ],
+      "not_applicable_stages": [
+        "TRUNKS",
+        "SPRING",
+        "SUMMER",
+        "AUTUMN",
+        "WINTER"
+      ]
+    },
+    {
+      "name": "Hashe 67 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Sześć złożeń obejrzanych w pełnym kadrze: wiosna, lato, pogodna noc, deszcz, zima, mgła",
+      "result": "PASS",
+      "evidence": "previews/*.png"
+    },
+    {
+      "name": "Wszystkie warstwy obejrzane na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Lewy narożnik z wieżyczką, podcienia z latarniami, środkowy ryzalit, prawa attyka, mokry bruk i śnieg obejrzane w powiększeniu 2x",
+      "result": "PASS",
+      "evidence": "autumn_clear_night, autumn_rain_wet, winter_clear_snow"
+    }
+  ],
+  "resolved_defects": [
+    "Mgła urywała się nad podcieniami, więc piętro i attyka pozostawały całkiem ostre; warstwy mgły podwyższono i obejmują całą elewację."
+  ],
+  "tolerated": [
+    "Wiosna i lato różnią się tylko chmurami, bo w kadrze nie ma roślinności.",
+    "Krople w deszczu rysują się także na tle podcieni; to opad przed budynkiem.",
+    "Mgła jest płaską warstwą przed całą elewacją, bez zależności od skrótu perspektywy.",
+    "Górna hala stoi w jednej płaszczyźnie z podcieniami, bez pasa dachu, sterczyn i lukarn nad balustradą.",
+    "Kamienice po bokach są umowne; Wieży Ratuszowej i kościoła Mariackiego nie ma w kadrze.",
+    "Kilka czerwonych plam klasy brick w balustradzie obejmuje tylko część prześwitów.",
+    "Najwęższe szprosy w bramach po prawej są nieregularne w skali 1:1.",
+    "Oprawy iluminacji nie są widoczne w BASE.",
+    "Podział okien świecących i ciemnych na piętrze jest umowny.",
+    "Wieżyczki są mniejsze i mniej wysunięte niż w rzeczywistości, a kopułka ma prostokątne prześwity zamiast okrągłych okienek.",
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem, bez nawisów.",
+    "Środkowy szczyt z dużym maszkaronem, liczba arkad i jednakowe przeszklone bramy są uproszczone."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu.",
+    "Ponowne porównanie ze zdjęciem w tym przebiegu; bryłę porównano przy BASE V2, a iluminację przy LIGHT V1 (23.12.2026)."
+  ]
+}
