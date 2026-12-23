@@ -67,12 +67,12 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
-    "DONE": 106,
+    "IN_PROGRESS": 2,
+    "DONE": 108,
     "REWORK": 45,
     "BLOCKED": 0,
-    "TODO": 459,
-    "N_A": 0
+    "TODO": 450,
+    "N_A": 5
   },
   "format": {
     "preferred_scene_canvas": {
@@ -132,9 +132,9 @@
   "status_counts": {
     "DONE": 108,
     "REWORK": 45,
-    "TODO": 452,
+    "TODO": 450,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "N_A": 5
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -20305,7 +20305,7 @@
       "id": "krakow-sukiennice:PREVIEW",
       "scene_id": "krakow-sukiennice",
       "stage": "PREVIEW",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "krakow-sukiennice:BASE",
         "krakow-sukiennice:DEPTH",
@@ -20334,13 +20334,22 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 69
+      "queue_order": 69,
+      "lease": {
+        "run_id": "wallpapers-20261223T0840Z-sukiennice-preview-qa",
+        "started_at": "2026-12-23T08:36:32Z",
+        "heartbeat_at": "2026-12-23T08:36:32Z",
+        "expires_at": "2026-12-23T10:36:32Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T08:36:32Z",
+      "attempts": 1
     },
     {
       "id": "krakow-sukiennice:QA",
       "scene_id": "krakow-sukiennice",
       "stage": "QA",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "krakow-sukiennice:PREVIEW"
       ],
@@ -20355,7 +20364,16 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 70
+      "queue_order": 70,
+      "lease": {
+        "run_id": "wallpapers-20261223T0840Z-sukiennice-preview-qa",
+        "started_at": "2026-12-23T08:36:32Z",
+        "heartbeat_at": "2026-12-23T08:36:32Z",
+        "expires_at": "2026-12-23T10:36:32Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T08:36:32Z",
+      "attempts": 1
     },
     {
       "id": "gdansk-zuraw:REF",
