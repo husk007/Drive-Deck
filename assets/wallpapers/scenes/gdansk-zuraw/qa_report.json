@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "gdansk-zuraw:QA",
+  "run_id": "wallpapers-20261223T0952Z-zuraw-preview-qa",
+  "status": "PASS",
+  "reviewed_at": "2026-12-23T09:53:49Z",
+  "remote_readback": {
+    "commit": "246acaf50d48aaf64ab67e621f9dfb46ab920585",
+    "matched": 36,
+    "total": 36,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-23T09:53:49Z"
+  },
+  "checks": [
+    {
+      "name": "17 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/gdansk-zuraw/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/crowns_spring_back.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/crowns_spring_front.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/crowns_summer_back.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/crowns_summer_front.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/crowns_winter_back.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/crowns_winter_front.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/ground_winter.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/trunks_back.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/trunks_front.png",
+        "assets/wallpapers/scenes/gdansk-zuraw/vegetation_anchors.json"
+      ],
+      "not_applicable_stages": [
+        "TRUNKS"
+      ]
+    },
+    {
+      "name": "Hashe 72 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Sześć złożeń obejrzanych: wiosna, lato, pogodna noc, deszcz, zima, mgła",
+      "result": "PASS",
+      "evidence": "previews/*.png"
+    },
+    {
+      "name": "Wszystkie warstwy obejrzane na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Donice, kamienice po obu stronach, dźwig, dach lewej baszty, balustrada i nabrzeże obejrzane w powiększeniu",
+      "result": "PASS",
+      "evidence": "autumn_clear_night, winter_clear_snow, spring_day, summer_day"
+    },
+    {
+      "name": "Iluminacja porównana z dwoma nocnymi zdjęciami z Commons",
+      "result": "PASS",
+      "evidence": "lighting.json (floodlight.references)"
+    }
+  ],
+  "resolved_defects": [
+    "Lewa krawędź dachu baszty należała w maskach głębi do planu tylnego: bielała we mgle i zimą była bez śniegu. Maski, światło, śnieg i mokrość poprawiono.",
+    "Mgła kończyła się na nabrzeżu; sięga teraz nad wodę.",
+    "Odbicia ścian na Motławie były za mocne i ostro ucięte; osłabiono je i rozmyto."
+  ],
+  "tolerated": [
+    "Mgła jest płaską warstwą, bez zależności od skrótu perspektywy.",
+    "Deszcz nie zostawia kręgów na wodzie; brak takiego materiału w shared.",
+    "Tafla Motławy w dzień jest neutralna, bez odbić budynków; odbicia dzienne liczy renderer.",
+    "Balustrada i latarnie nad linią bruku należą do planu ściany za nimi, więc mgła między planami przechodzi także przed nimi.",
+    "Chorągiew i metalowe detale baszt należą do klasy brick.",
+    "Drewniany dźwig jest węższy i mniej wysunięty niż w rzeczywistości, a dachy baszt mają poziomą kalenicę.",
+    "Dwa ceglane segmenty po prawej upraszczają ceglano-szklany Ośrodek Kultury Morskiej; schodkowa kamienica między nimi a basztą jest umowna.",
+    "Gatunek krzewów jest umowny; liście pochodzą ze zdjęcia lipy.",
+    "Kamienice po lewej są umowne: układ szczytów zgodny z charakterem Długiego Pobrzeża, nie z konkretnymi adresami.",
+    "Latarnia przy x 1466 ma tylko wąską stopę.",
+    "Najwęższe szprosy w budynkach po prawej są nieregularne w skali 1:1.",
+    "Oprawy lampek pod okapem i reflektorów nie są widoczne w BASE.",
+    "Podział okien świecących i ciemnych jest umowny.",
+    "Stopa latarni x 1466 jest nierówna już w BASE i na śniegu to widać.",
+    "Suche gałązki w trzech donicach są częścią BASE.",
+    "Widok jest niemal na wprost, z drugiego brzegu Motławy; zdjęcia referencyjne pokazują Żuraw z ukosa.",
+    "Śnieg na dachówce pokazuje regularną siatkę spoin."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu.",
+    "Kadry 1600×720 i 1920×720 (wieża dźwigu i złoty żuraw są blisko górnej krawędzi)."
+  ]
+}
