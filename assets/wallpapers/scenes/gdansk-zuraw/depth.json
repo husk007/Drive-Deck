@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "scene_id": "gdansk-zuraw",
+  "stage": "DEPTH",
+  "version": "zuraw-depth-v1",
+  "run_id": "wallpapers-20261223T0850Z-zuraw-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/gdansk-zuraw/base_reference.png",
+    "bytes": 2132439,
+    "sha256": "0c913ac5f21230fc37ccc1a08f3b37e9b6732d09036710cbeade53b1b1dff16c",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 556871,
+    "partial_alpha_pixels": 3407,
+    "opaque_pixels": 1013074
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/gdansk-zuraw/occlusion_back.png",
+      "bytes": 16889,
+      "sha256": "6750b2bdb5833ad2fd3d37911ec41a2f04268ade610fe18b8ebc7c4a72de5f83",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1201638,
+      "partial_alpha_pixels": 2280,
+      "opaque_pixels": 369434,
+      "role": "Kamienice po obu stronach Żurawia, z latarniami przed nimi."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdansk-zuraw/occlusion_main.png",
+      "bytes": 12817,
+      "sha256": "8d90f5aa597d8368d9c799345118aea4b6c02078949d7d6c845f35f3e7a86249",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1292276,
+      "partial_alpha_pixels": 1127,
+      "opaque_pixels": 279949,
+      "role": "Żuraw z basztami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdansk-zuraw/occlusion_front.png",
+      "bytes": 6619,
+      "sha256": "7bc5bdce7c93dbf8bdaced131fa8e6ac4edd424ae4b707d754df97e88e498245",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1209661,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 363691,
+      "role": "Promenada, nabrzeże i Motława."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "architecture.png": "back i main",
+    "terrain_far.png": "front",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "open_hoist": "otwory dźwigu są nieprzezroczyste i należą do main"
+  },
+  "tolerated": [
+    "Balustrada i latarnie nad linią bruku należą do planu ściany za nimi, więc mgła między planami przechodzi także przed nimi."
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_zuraw_base_depth.py",
+      "bytes": 2503,
+      "sha256": "92c4c86272b9c4e5c13e2af56e6cab1b8bf2ffa2aa0077ea98e845fa4fd74ea5"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/zuraw-depth-v1-20261223/fog-behind-crane.png",
+      "bytes": 1861913,
+      "sha256": "9ec8a7df34a208e604350072fcd900888e3fb7a5ad1b87f0b0a8a040a464785f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zuraw-depth-v1-20261223/fog-before-crane.png",
+      "bytes": 1833860,
+      "sha256": "6e9f07ff0d8998a8bbd324b085c3eaab402c8d79225c9f656599888b799eec8b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zuraw-depth-v1-20261223/particles-behind-crane-night.png",
+      "bytes": 1443900,
+      "sha256": "210136b46412ef9652428805b68893a268860dc82d210c7b23eb3862af0b5c14",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}
