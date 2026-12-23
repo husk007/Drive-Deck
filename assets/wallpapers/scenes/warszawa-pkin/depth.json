@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "scene_id": "warszawa-pkin",
+  "stage": "DEPTH",
+  "version": "pkin-depth-v1",
+  "run_id": "wallpapers-20261223T0236Z-pkin-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/warszawa-pkin/base_reference.png",
+    "bytes": 1523837,
+    "sha256": "4e1d3a42ff8161788e9c8dc936e9b48a6240dfd4efe9b71cf990779b3fa359e0",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 900799,
+    "partial_alpha_pixels": 6396,
+    "opaque_pixels": 666157
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/warszawa-pkin/occlusion_back.png",
+      "bytes": 14952,
+      "sha256": "ef4c103aa342b1e17957b94bcc24164de3a59e910be9c3642ed05676c5b45c0b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1468157,
+      "partial_alpha_pixels": 2203,
+      "opaque_pixels": 102992,
+      "role": "Panorama miasta."
+    },
+    {
+      "path": "assets/wallpapers/scenes/warszawa-pkin/occlusion_main.png",
+      "bytes": 22585,
+      "sha256": "5997870b001286dcfe538859fc48cda86238a9adde04fa78f72e8873460e58ba",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1359499,
+      "partial_alpha_pixels": 3899,
+      "opaque_pixels": 209954,
+      "role": "Pałac Kultury."
+    },
+    {
+      "path": "assets/wallpapers/scenes/warszawa-pkin/occlusion_front.png",
+      "bytes": 8196,
+      "sha256": "037f08f3681336704e828d9a4fe430c4e5cd4fe4e30200eba73c823f03b51559",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1219847,
+      "partial_alpha_pixels": 294,
+      "opaque_pixels": 353211,
+      "role": "Trawniki, kwietnik, alejka, ławki i siedem latarni."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "trees_back",
+    "occlusion_main",
+    "occlusion_front",
+    "bed_plants",
+    "lamps"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main + front (latarnie), rozdzielone maskami",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trees": "przy panoramie: po back, przed main",
+    "bed_plants": "po front, przycięte do latarni x 414"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_pkin_base_depth.py",
+      "bytes": 4289,
+      "sha256": "dab5d51151fdee136dbaa160dadcb56ade5cbd539778913def6fb6070d30b25c"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/pkin-depth-v1-20261223/fog-behind-palace.png",
+      "bytes": 1354343,
+      "sha256": "42836e27bb787b79d77b60608fbd97eb7e580bcddddcde113f0e9d7756d03243",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/pkin-depth-v1-20261223/fog-before-palace.png",
+      "bytes": 1334554,
+      "sha256": "bd93f6c41934d5ac636a1e1d7ca38d14710e0d1e67bb7ff9695aa8f497caf6d5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/pkin-depth-v1-20261223/particles-behind-palace-night.png",
+      "bytes": 1047278,
+      "sha256": "b2fc315e0094fc25d94bdf4d09f2039c07e60075c2a71f7b3bf3cddadc6154f6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}

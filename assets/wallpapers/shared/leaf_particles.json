@@ -1,494 +1,1524 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "id": "shared:LEAF_PARTICLES",
-  "version": "atlas_v1",
-  "file": "leaf_particles.png",
-  "format": "PNG indexed8 + tRNS (actual transparency)",
-  "native_canvas": {
-    "width": 1280,
-    "height": 720,
-    "aspect_ratio": "16:9"
+  "asset_version": "assets-v1",
+  "version": "v2",
+  "run_id": "wallpapers-20261222T1637Z-shared-close",
+  "path": "assets/wallpapers/shared/leaf_particles.png",
+  "bytes": 799457,
+  "sha256": "5955f10f05eb939262893c4f6db26bb3e5d860cc24c4d1d450850bf09c78eaa0",
+  "width": 1024,
+  "height": 1024,
+  "mode": "RGBA",
+  "alpha": {
+    "mode": "straight",
+    "min": 0,
+    "max": 255
+  },
+  "description": "Pojedyncze jesienne liście: 24 lipy, 24 klonu i 16 rozmytych ruchem.",
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_shared_leaves.py",
+      "bytes": 7887,
+      "sha256": "41758ef195399343c1675e4e76eb18f4371678507e1619ff93dd2dfd08952bb2"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 11695,
+      "sha256": "7f15aabd0f38b96df57465424c9884a09a419c6fe87b430db3551baaa1ae14c6"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/grodzisk-autumn_leaves_day.png",
+      "bytes": 2039155,
+      "sha256": "ecaf840166c60266903eaca791a0532c5861335a1aa8eb203c7b8e9e89faf539",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/grodzisk-autumn_leaves_night.png",
+      "bytes": 1453012,
+      "sha256": "3b5b2ad7782704886dcdc1a42f668c78e71eb3eac4a74b3af8b82d42fc870116",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/wiskitki-autumn_leaves_day.png",
+      "bytes": 1980668,
+      "sha256": "a7d723c7b517f5b8ae98e76059a6fd0aedf65e05aec906b9e2d54267c59044f0",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/wiskitki-autumn_leaves_night.png",
+      "bytes": 1445819,
+      "sha256": "f1cacb8a2dff2c897b3e824a5d25ea10d9e610540cbcbc1320f1f8e0d8b3c1b9",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "supersedes": {
+    "version": "v1",
+    "source_commit": "54f76d62cfada0e49aea273c2d3b2ad331cdd6eb",
+    "path": "assets/wallpapers/shared/leaf_particles.png",
+    "reason": "płaskie jednokolorowe sylwetki"
+  },
+  "compositing": {
+    "tileable": false,
+    "animation_implemented": false,
+    "night": "renderer mnoży kolor przez (0.34, 0.40, 0.56); alfa bez zmian"
+  },
+  "use": {
+    "plane": "daleki przebieg przed occlusion_main, bliski przed całością",
+    "suggested_content_px": {
+      "far": [
+        4,
+        8
+      ],
+      "near": [
+        7,
+        15
+      ],
+      "near_blurred": [
+        18,
+        34
+      ]
+    },
+    "spawn": "tylko z koron, które są w scenie, wyłącznie jesienią; liście leżące są osobno w ground_autumn"
   },
   "atlas": {
     "columns": 8,
-    "rows": 4,
-    "cell_width": 160,
-    "cell_height": 180,
-    "cell_count": 32,
-    "padding": "transparent space in each cell",
+    "rows": 8,
+    "cell_width": 128,
+    "cell_height": 128,
+    "cell_count": 64,
     "cells": [
       {
         "index": 0,
         "x": 0,
         "y": 0,
-        "width": 160,
-        "height": 180,
-        "center": [
-          80,
-          87
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          65.9,
+          57.3
         ],
-        "kind": "oval",
-        "color": "#e0ad43",
-        "rotation_deg": 29
+        "content_box": [
+          26,
+          17,
+          76,
+          94
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
       },
       {
         "index": 1,
-        "x": 160,
+        "x": 128,
         "y": 0,
-        "width": 160,
-        "height": 180,
-        "center": [
-          245,
-          86
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          69.5,
+          66.3
         ],
-        "kind": "oak_lobed",
-        "color": "#d47123",
-        "rotation_deg": 13
+        "content_box": [
+          10,
+          29,
+          108,
+          70
+        ],
+        "species": "linden",
+        "pigment": "gold",
+        "source": "linden-013"
       },
       {
         "index": 2,
-        "x": 320,
+        "x": 256,
         "y": 0,
-        "width": 160,
-        "height": 180,
-        "center": [
-          400,
-          92
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          58.8,
+          67.6
         ],
-        "kind": "lanceolate",
-        "color": "#aa4627",
-        "rotation_deg": -31
+        "content_box": [
+          10,
+          23,
+          108,
+          82
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
       },
       {
         "index": 3,
-        "x": 480,
+        "x": 384,
         "y": 0,
-        "width": 160,
-        "height": 180,
-        "center": [
-          565,
-          96
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          56.5,
+          64.6
         ],
-        "kind": "maple_like",
-        "color": "#933830",
-        "rotation_deg": 33
+        "content_box": [
+          17,
+          28,
+          94,
+          72
+        ],
+        "species": "linden",
+        "pigment": "brown",
+        "source": "linden-013"
       },
       {
         "index": 4,
-        "x": 640,
+        "x": 512,
         "y": 0,
-        "width": 160,
-        "height": 180,
-        "center": [
-          714,
-          87
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          64.2,
+          63.2
         ],
-        "kind": "oval",
-        "color": "#717c3e",
-        "rotation_deg": 44
+        "content_box": [
+          19,
+          17,
+          90,
+          94
+        ],
+        "species": "linden",
+        "pigment": "green-yellow",
+        "source": "linden-001"
       },
       {
         "index": 5,
-        "x": 800,
+        "x": 640,
         "y": 0,
-        "width": 160,
-        "height": 180,
-        "center": [
-          882,
-          88
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          62.2,
+          60.1
         ],
-        "kind": "oak_lobed",
-        "color": "#925d33",
-        "rotation_deg": -24
+        "content_box": [
+          26,
+          13,
+          76,
+          102
+        ],
+        "species": "linden",
+        "pigment": "gold",
+        "source": "linden-013"
       },
       {
         "index": 6,
-        "x": 960,
+        "x": 768,
         "y": 0,
-        "width": 160,
-        "height": 180,
-        "center": [
-          1049,
-          84
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          60.5,
+          53.6
         ],
-        "kind": "lanceolate",
-        "color": "#c29f4c",
-        "rotation_deg": 63
+        "content_box": [
+          23,
+          9,
+          83,
+          110
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
       },
       {
         "index": 7,
-        "x": 1120,
+        "x": 896,
         "y": 0,
-        "width": 160,
-        "height": 180,
-        "center": [
-          1203,
-          94
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          54.8,
+          63.5
         ],
-        "kind": "maple_like",
-        "color": "#cb5033",
-        "rotation_deg": -84
+        "content_box": [
+          9,
+          18,
+          110,
+          92
+        ],
+        "species": "linden",
+        "pigment": "brown",
+        "source": "linden-013"
       },
       {
         "index": 8,
         "x": 0,
-        "y": 180,
-        "width": 160,
-        "height": 180,
-        "center": [
-          78,
-          274
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          61.4,
+          59.7
         ],
-        "kind": "oval",
-        "color": "#e0ad43",
-        "rotation_deg": -9
+        "content_box": [
+          17,
+          17,
+          95,
+          94
+        ],
+        "species": "linden",
+        "pigment": "gold",
+        "source": "linden-013"
       },
       {
         "index": 9,
-        "x": 160,
-        "y": 180,
-        "width": 160,
-        "height": 180,
-        "center": [
-          235,
-          267
+        "x": 128,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          66.4,
+          52.9
         ],
-        "kind": "oak_lobed",
-        "color": "#d47123",
-        "rotation_deg": 41
+        "content_box": [
+          32,
+          16,
+          65,
+          96
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
       },
       {
         "index": 10,
-        "x": 320,
-        "y": 180,
-        "width": 160,
-        "height": 180,
-        "center": [
-          392,
-          275
+        "x": 256,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          61.7,
+          65.2
         ],
-        "kind": "lanceolate",
-        "color": "#aa4627",
-        "rotation_deg": -12
+        "content_box": [
+          16,
+          21,
+          97,
+          86
+        ],
+        "species": "linden",
+        "pigment": "brown",
+        "source": "linden-013"
       },
       {
         "index": 11,
-        "x": 480,
-        "y": 180,
-        "width": 160,
-        "height": 180,
-        "center": [
-          566,
-          270
+        "x": 384,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          63.7,
+          56.3
         ],
-        "kind": "maple_like",
-        "color": "#933830",
-        "rotation_deg": -32
+        "content_box": [
+          40,
+          9,
+          48,
+          110
+        ],
+        "species": "linden",
+        "pigment": "green-yellow",
+        "source": "linden-001"
       },
       {
         "index": 12,
-        "x": 640,
-        "y": 180,
-        "width": 160,
-        "height": 180,
-        "center": [
-          710,
-          271
+        "x": 512,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          60.2,
+          54.6
         ],
-        "kind": "oval",
-        "color": "#717c3e",
-        "rotation_deg": -14
+        "content_box": [
+          23,
+          9,
+          82,
+          110
+        ],
+        "species": "linden",
+        "pigment": "gold",
+        "source": "linden-013"
       },
       {
         "index": 13,
-        "x": 800,
-        "y": 180,
-        "width": 160,
-        "height": 180,
-        "center": [
-          871,
-          273
+        "x": 640,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          62.5,
+          53.2
         ],
-        "kind": "oak_lobed",
-        "color": "#925d33",
-        "rotation_deg": 82
+        "content_box": [
+          28,
+          8,
+          72,
+          112
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
       },
       {
         "index": 14,
-        "x": 960,
-        "y": 180,
-        "width": 160,
-        "height": 180,
-        "center": [
-          1043,
-          266
+        "x": 768,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          62.1,
+          60.2
         ],
-        "kind": "lanceolate",
-        "color": "#c29f4c",
-        "rotation_deg": -44
+        "content_box": [
+          14,
+          34,
+          100,
+          60
+        ],
+        "species": "linden",
+        "pigment": "brown",
+        "source": "linden-013"
       },
       {
         "index": 15,
-        "x": 1120,
-        "y": 180,
-        "width": 160,
-        "height": 180,
-        "center": [
-          1195,
-          270
+        "x": 896,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          70.5,
+          61.1
         ],
-        "kind": "maple_like",
-        "color": "#cb5033",
-        "rotation_deg": 37
+        "content_box": [
+          19,
+          23,
+          90,
+          82
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
       },
       {
         "index": 16,
         "x": 0,
-        "y": 360,
-        "width": 160,
-        "height": 180,
-        "center": [
-          69,
-          450
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          60.4,
+          57.6
         ],
-        "kind": "oval",
-        "color": "#e0ad43",
-        "rotation_deg": 59
+        "content_box": [
+          18,
+          16,
+          92,
+          96
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
       },
       {
         "index": 17,
-        "x": 160,
-        "y": 360,
-        "width": 160,
-        "height": 180,
-        "center": [
-          249,
-          444
+        "x": 128,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          63.6,
+          61.7
         ],
-        "kind": "oak_lobed",
-        "color": "#d47123",
-        "rotation_deg": 67
+        "content_box": [
+          11,
+          31,
+          106,
+          66
+        ],
+        "species": "linden",
+        "pigment": "brown",
+        "source": "linden-013"
       },
       {
         "index": 18,
-        "x": 320,
-        "y": 360,
-        "width": 160,
-        "height": 180,
-        "center": [
-          391,
-          448
+        "x": 256,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          70.9,
+          66.9
         ],
-        "kind": "lanceolate",
-        "color": "#aa4627",
-        "rotation_deg": -28
+        "content_box": [
+          18,
+          15,
+          92,
+          99
+        ],
+        "species": "linden",
+        "pigment": "green-yellow",
+        "source": "linden-001"
       },
       {
         "index": 19,
-        "x": 480,
-        "y": 360,
-        "width": 160,
-        "height": 180,
-        "center": [
-          559,
-          443
+        "x": 384,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          61.5,
+          59.5
         ],
-        "kind": "maple_like",
-        "color": "#933830",
-        "rotation_deg": -81
+        "content_box": [
+          22,
+          17,
+          84,
+          95
+        ],
+        "species": "linden",
+        "pigment": "gold",
+        "source": "linden-013"
       },
       {
         "index": 20,
-        "x": 640,
-        "y": 360,
-        "width": 160,
-        "height": 180,
-        "center": [
-          720,
-          456
+        "x": 512,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          45.2,
+          69.9
         ],
-        "kind": "oval",
-        "color": "#717c3e",
-        "rotation_deg": 56
+        "content_box": [
+          10,
+          35,
+          108,
+          58
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
       },
       {
         "index": 21,
-        "x": 800,
-        "y": 360,
-        "width": 160,
-        "height": 180,
-        "center": [
-          871,
-          452
+        "x": 640,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          73.1,
+          63.0
         ],
-        "kind": "oak_lobed",
-        "color": "#925d33",
-        "rotation_deg": 77
+        "content_box": [
+          7,
+          38,
+          114,
+          53
+        ],
+        "species": "linden",
+        "pigment": "brown",
+        "source": "linden-013"
       },
       {
         "index": 22,
-        "x": 960,
-        "y": 360,
-        "width": 160,
-        "height": 180,
-        "center": [
-          1042,
-          445
+        "x": 768,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          68.3,
+          62.5
         ],
-        "kind": "lanceolate",
-        "color": "#c29f4c",
-        "rotation_deg": 69
+        "content_box": [
+          7,
+          31,
+          114,
+          66
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
       },
       {
         "index": 23,
-        "x": 1120,
-        "y": 360,
-        "width": 160,
-        "height": 180,
-        "center": [
-          1197,
-          455
+        "x": 896,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          68.0,
+          60.7
         ],
-        "kind": "maple_like",
-        "color": "#cb5033",
-        "rotation_deg": 2
+        "content_box": [
+          25,
+          17,
+          78,
+          94
+        ],
+        "species": "linden",
+        "pigment": "gold",
+        "source": "linden-013"
       },
       {
         "index": 24,
         "x": 0,
-        "y": 540,
-        "width": 160,
-        "height": 180,
-        "center": [
-          79,
-          625
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          64.9,
+          53.6
         ],
-        "kind": "oval",
-        "color": "#e0ad43",
-        "rotation_deg": 58
+        "content_box": [
+          20,
+          11,
+          88,
+          106
+        ],
+        "species": "maple",
+        "pigment": "gold",
+        "source": "maple-029"
       },
       {
         "index": 25,
-        "x": 160,
-        "y": 540,
-        "width": 160,
-        "height": 180,
-        "center": [
-          235,
-          635
+        "x": 128,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          63.0,
+          60.7
         ],
-        "kind": "oak_lobed",
-        "color": "#d47123",
-        "rotation_deg": -36
+        "content_box": [
+          10,
+          14,
+          108,
+          100
+        ],
+        "species": "maple",
+        "pigment": "orange",
+        "source": "maple-001"
       },
       {
         "index": 26,
-        "x": 320,
-        "y": 540,
-        "width": 160,
-        "height": 180,
-        "center": [
-          398,
-          624
+        "x": 256,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          67.5,
+          59.0
         ],
-        "kind": "lanceolate",
-        "color": "#aa4627",
-        "rotation_deg": -36
+        "content_box": [
+          21,
+          13,
+          86,
+          102
+        ],
+        "species": "maple",
+        "pigment": "yellow",
+        "source": "maple-029"
       },
       {
         "index": 27,
-        "x": 480,
-        "y": 540,
-        "width": 160,
-        "height": 180,
-        "center": [
-          550,
-          627
+        "x": 384,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          61.4,
+          58.7
         ],
-        "kind": "maple_like",
-        "color": "#933830",
-        "rotation_deg": -27
+        "content_box": [
+          13,
+          16,
+          102,
+          97
+        ],
+        "species": "maple",
+        "pigment": "brown",
+        "source": "maple-001"
       },
       {
         "index": 28,
-        "x": 640,
-        "y": 540,
-        "width": 160,
-        "height": 180,
-        "center": [
-          725,
-          627
+        "x": 512,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          53.4,
+          63.0
         ],
-        "kind": "oval",
-        "color": "#717c3e",
-        "rotation_deg": -16
+        "content_box": [
+          21,
+          25,
+          86,
+          78
+        ],
+        "species": "maple",
+        "pigment": "red",
+        "source": "maple-029"
       },
       {
         "index": 29,
-        "x": 800,
-        "y": 540,
-        "width": 160,
-        "height": 180,
-        "center": [
-          879,
-          623
+        "x": 640,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          63.7,
+          56.9
         ],
-        "kind": "oak_lobed",
-        "color": "#925d33",
-        "rotation_deg": -67
+        "content_box": [
+          14,
+          19,
+          100,
+          90
+        ],
+        "species": "maple",
+        "pigment": "orange",
+        "source": "maple-001"
       },
       {
         "index": 30,
-        "x": 960,
-        "y": 540,
-        "width": 160,
-        "height": 180,
-        "center": [
-          1038,
-          626
+        "x": 768,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          56.8,
+          60.8
         ],
-        "kind": "lanceolate",
-        "color": "#c29f4c",
-        "rotation_deg": 77
+        "content_box": [
+          10,
+          11,
+          108,
+          106
+        ],
+        "species": "maple",
+        "pigment": "yellow",
+        "source": "maple-029"
       },
       {
         "index": 31,
-        "x": 1120,
-        "y": 540,
-        "width": 160,
-        "height": 180,
-        "center": [
-          1192,
-          636
+        "x": 896,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          64.5,
+          64.8
         ],
-        "kind": "maple_like",
-        "color": "#cb5033",
-        "rotation_deg": -13
+        "content_box": [
+          13,
+          12,
+          102,
+          104
+        ],
+        "species": "maple",
+        "pigment": "red",
+        "source": "maple-001"
+      },
+      {
+        "index": 32,
+        "x": 0,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          60.6,
+          65.1
+        ],
+        "content_box": [
+          15,
+          15,
+          98,
+          99
+        ],
+        "species": "maple",
+        "pigment": "orange",
+        "source": "maple-001"
+      },
+      {
+        "index": 33,
+        "x": 128,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          70.3,
+          64.1
+        ],
+        "content_box": [
+          24,
+          14,
+          81,
+          100
+        ],
+        "species": "maple",
+        "pigment": "yellow",
+        "source": "maple-029"
+      },
+      {
+        "index": 34,
+        "x": 256,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          61.4,
+          63.2
+        ],
+        "content_box": [
+          22,
+          24,
+          85,
+          81
+        ],
+        "species": "maple",
+        "pigment": "brown",
+        "source": "maple-001"
+      },
+      {
+        "index": 35,
+        "x": 384,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          51.8,
+          69.4
+        ],
+        "content_box": [
+          9,
+          27,
+          110,
+          75
+        ],
+        "species": "maple",
+        "pigment": "red",
+        "source": "maple-029"
+      },
+      {
+        "index": 36,
+        "x": 512,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          67.9,
+          61.0
+        ],
+        "content_box": [
+          8,
+          11,
+          112,
+          106
+        ],
+        "species": "maple",
+        "pigment": "orange",
+        "source": "maple-001"
+      },
+      {
+        "index": 37,
+        "x": 640,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          68.0,
+          52.5
+        ],
+        "content_box": [
+          12,
+          28,
+          104,
+          72
+        ],
+        "species": "maple",
+        "pigment": "yellow",
+        "source": "maple-029"
+      },
+      {
+        "index": 38,
+        "x": 768,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          64.0,
+          62.8
+        ],
+        "content_box": [
+          8,
+          17,
+          112,
+          95
+        ],
+        "species": "maple",
+        "pigment": "red",
+        "source": "maple-001"
+      },
+      {
+        "index": 39,
+        "x": 896,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          57.8,
+          66.0
+        ],
+        "content_box": [
+          24,
+          22,
+          80,
+          84
+        ],
+        "species": "maple",
+        "pigment": "gold",
+        "source": "maple-029"
+      },
+      {
+        "index": 40,
+        "x": 0,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          54.4,
+          60.1
+        ],
+        "content_box": [
+          11,
+          14,
+          106,
+          100
+        ],
+        "species": "maple",
+        "pigment": "yellow",
+        "source": "maple-029"
+      },
+      {
+        "index": 41,
+        "x": 128,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          60.4,
+          58.1
+        ],
+        "content_box": [
+          19,
+          12,
+          90,
+          104
+        ],
+        "species": "maple",
+        "pigment": "brown",
+        "source": "maple-001"
+      },
+      {
+        "index": 42,
+        "x": 256,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          66.8,
+          65.1
+        ],
+        "content_box": [
+          19,
+          17,
+          90,
+          94
+        ],
+        "species": "maple",
+        "pigment": "red",
+        "source": "maple-029"
+      },
+      {
+        "index": 43,
+        "x": 384,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          57.7,
+          58.3
+        ],
+        "content_box": [
+          23,
+          18,
+          82,
+          92
+        ],
+        "species": "maple",
+        "pigment": "orange",
+        "source": "maple-001"
+      },
+      {
+        "index": 44,
+        "x": 512,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          67.2,
+          74.4
+        ],
+        "content_box": [
+          18,
+          22,
+          93,
+          84
+        ],
+        "species": "maple",
+        "pigment": "yellow",
+        "source": "maple-029"
+      },
+      {
+        "index": 45,
+        "x": 640,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          69.0,
+          63.3
+        ],
+        "content_box": [
+          18,
+          18,
+          92,
+          92
+        ],
+        "species": "maple",
+        "pigment": "red",
+        "source": "maple-001"
+      },
+      {
+        "index": 46,
+        "x": 768,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          54.3,
+          62.3
+        ],
+        "content_box": [
+          12,
+          17,
+          104,
+          95
+        ],
+        "species": "maple",
+        "pigment": "gold",
+        "source": "maple-029"
+      },
+      {
+        "index": 47,
+        "x": 896,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "leaf",
+        "pivot": [
+          57.5,
+          72.3
+        ],
+        "content_box": [
+          10,
+          22,
+          108,
+          85
+        ],
+        "species": "maple",
+        "pigment": "orange",
+        "source": "maple-001"
+      },
+      {
+        "index": 48,
+        "x": 0,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          71.6,
+          63.7
+        ],
+        "content_box": [
+          8,
+          12,
+          113,
+          104
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
+      },
+      {
+        "index": 49,
+        "x": 128,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          63.5,
+          57.7
+        ],
+        "content_box": [
+          23,
+          5,
+          82,
+          118
+        ],
+        "species": "linden",
+        "pigment": "brown",
+        "source": "linden-013"
+      },
+      {
+        "index": 50,
+        "x": 256,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          60.6,
+          52.1
+        ],
+        "content_box": [
+          10,
+          9,
+          108,
+          110
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
+      },
+      {
+        "index": 51,
+        "x": 384,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          63.3,
+          58.5
+        ],
+        "content_box": [
+          18,
+          4,
+          92,
+          119
+        ],
+        "species": "linden",
+        "pigment": "gold",
+        "source": "linden-013"
+      },
+      {
+        "index": 52,
+        "x": 512,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          63.9,
+          57.0
+        ],
+        "content_box": [
+          15,
+          3,
+          98,
+          122
+        ],
+        "species": "linden",
+        "pigment": "yellow",
+        "source": "linden-001"
+      },
+      {
+        "index": 53,
+        "x": 640,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          66.8,
+          61.8
+        ],
+        "content_box": [
+          8,
+          16,
+          112,
+          97
+        ],
+        "species": "linden",
+        "pigment": "brown",
+        "source": "linden-013"
+      },
+      {
+        "index": 54,
+        "x": 768,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          62.0,
+          63.2
+        ],
+        "content_box": [
+          16,
+          13,
+          96,
+          102
+        ],
+        "species": "linden",
+        "pigment": "green-yellow",
+        "source": "linden-001"
+      },
+      {
+        "index": 55,
+        "x": 896,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          68.3,
+          57.0
+        ],
+        "content_box": [
+          18,
+          17,
+          92,
+          94
+        ],
+        "species": "linden",
+        "pigment": "gold",
+        "source": "linden-013"
+      },
+      {
+        "index": 56,
+        "x": 0,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          63.5,
+          70.2
+        ],
+        "content_box": [
+          20,
+          18,
+          89,
+          93
+        ],
+        "species": "maple",
+        "pigment": "red",
+        "source": "maple-029"
+      },
+      {
+        "index": 57,
+        "x": 128,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          66.8,
+          57.3
+        ],
+        "content_box": [
+          22,
+          16,
+          85,
+          97
+        ],
+        "species": "maple",
+        "pigment": "orange",
+        "source": "maple-001"
+      },
+      {
+        "index": 58,
+        "x": 256,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          74.2,
+          58.5
+        ],
+        "content_box": [
+          14,
+          18,
+          100,
+          92
+        ],
+        "species": "maple",
+        "pigment": "yellow",
+        "source": "maple-029"
+      },
+      {
+        "index": 59,
+        "x": 384,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          66.0,
+          67.6
+        ],
+        "content_box": [
+          15,
+          26,
+          100,
+          77
+        ],
+        "species": "maple",
+        "pigment": "red",
+        "source": "maple-001"
+      },
+      {
+        "index": 60,
+        "x": 512,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          59.2,
+          62.8
+        ],
+        "content_box": [
+          21,
+          19,
+          87,
+          90
+        ],
+        "species": "maple",
+        "pigment": "gold",
+        "source": "maple-029"
+      },
+      {
+        "index": 61,
+        "x": 640,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          63.2,
+          61.4
+        ],
+        "content_box": [
+          13,
+          10,
+          102,
+          108
+        ],
+        "species": "maple",
+        "pigment": "orange",
+        "source": "maple-001"
+      },
+      {
+        "index": 62,
+        "x": 768,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          64.1,
+          61.2
+        ],
+        "content_box": [
+          21,
+          12,
+          86,
+          106
+        ],
+        "species": "maple",
+        "pigment": "yellow",
+        "source": "maple-029"
+      },
+      {
+        "index": 63,
+        "x": 896,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "falling",
+        "pivot": [
+          65.6,
+          64.3
+        ],
+        "content_box": [
+          16,
+          10,
+          96,
+          108
+        ],
+        "species": "maple",
+        "pigment": "brown",
+        "source": "maple-001"
       }
     ]
   },
-  "palette": [
-    "#e0ad43",
-    "#d47123",
-    "#aa4627",
-    "#933830",
-    "#717c3e",
-    "#925d33",
-    "#c29f4c",
-    "#cb5033"
+  "license": "CC BY-SA 4.0",
+  "attribution": "Dmitry Makeev (Wikimedia Commons), CC BY-SA 4.0",
+  "changes": "wycięcie z kartki, jesienne barwy zamiast oryginalnych, plamy i brązowe brzegi, wygięcie w 3D, światło, rozmycie ruchu; ogonek liścia 001 dodany do liści 013 i 029",
+  "sources": [
+    {
+      "title": "2020 year. Herbarium. Tilia cordata. img-001.jpg",
+      "author": "Dmitry Makeev",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Tilia_cordata._img-001.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence": "strona pliku i EXIF",
+      "retrieved_on": "2026-12-22",
+      "file": {
+        "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/source-linden-001-makeev-cc-by-sa-4.0-960.jpg",
+        "bytes": 245983,
+        "sha256": "b84fb2f9e1a03a380f2cdbeb1ab7b9466c02b4096d83ca7c89149b005f96735a",
+        "width": 960,
+        "height": 1190,
+        "mode": "RGB"
+      }
+    },
+    {
+      "title": "2020 year. Herbarium. Tilia cordata. img-013.jpg",
+      "author": "Dmitry Makeev",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Tilia_cordata._img-013.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence": "EXIF pliku (Copyright: CC-BY-SA-4.0)",
+      "retrieved_on": "2026-12-22",
+      "file": {
+        "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/source-linden-013-makeev-cc-by-sa-4.0-960.jpg",
+        "bytes": 304682,
+        "sha256": "c43d2586da11cf002c27e3bf8d57b314b79252af216e6e06810d475d2e1a33b3",
+        "width": 960,
+        "height": 1192,
+        "mode": "RGB"
+      }
+    },
+    {
+      "title": "2020 year. Herbarium. Acer platanoides. img-001.jpg",
+      "author": "Dmitry Makeev",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Acer_platanoides._img-001.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence": "strona pliku i EXIF",
+      "retrieved_on": "2026-12-22",
+      "file": {
+        "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/source-maple-001-makeev-cc-by-sa-4.0-960.jpg",
+        "bytes": 178087,
+        "sha256": "93f24d3879bffa64b80d94b41d3922a6eb784d688ec2566cfe2c86107c96a890",
+        "width": 960,
+        "height": 854,
+        "mode": "RGB"
+      }
+    },
+    {
+      "title": "2020 year. Herbarium. Acer platanoides. img-029.jpg",
+      "author": "Dmitry Makeev",
+      "url": "https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Acer_platanoides._img-029.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence": "EXIF pliku (Copyright: CC-BY-SA-4.0)",
+      "retrieved_on": "2026-12-22",
+      "file": {
+        "path": "assets/wallpapers/candidates/shared-leaves-v2-20261222/source-maple-029-makeev-cc-by-sa-4.0-960.jpg",
+        "bytes": 218378,
+        "sha256": "093b3d2761343418751f3aa611685adf22e398be3678e1de265823d0a5db3ff0",
+        "width": 960,
+        "height": 1019,
+        "mode": "RGB"
+      }
+    }
   ],
-  "alpha": {
-    "min": 0,
-    "max": 242,
-    "nontransparent_pixels": 71425
-  },
-  "png_bytes": 923506,
-  "png_sha256": "ced458f90c9ddf09b41f7e10afd446c4d7474c419e9940559cf24f861e6097eb",
-  "design_notes": "32 separate illustrated falling-leaf sprites. Independently movable later; no wind animation implemented, no scene or sky baked into the atlas.",
-  "source": "Procedural per-pixel native 1280x720 render, with separate real image_gen calls for visual concepts; not a native image_gen pixel copy.",
-  "qa": {
-    "visual_inspection": "Inspected dark-navy composite of all 32 cells; leaf silhouettes and distinct cell areas visible.",
-    "alpha_edges": "All 32 tiles have transparent 7-pixel gutters and soft 11-pixel fade beyond them; sheet edges alpha 0",
-    "readback": "PASS: re-read committed GitHub native PNG; SHA256 independently computed; IHDR 1280x720 indexed8+tRNS; all CRC32, Adler32, alpha and 32 cell/gutter checks passed."
-  }
+  "known_limits": [
+    "Lipa i klon; w kadrze Wiskitek jest też jesion, którego liści atlas nie zawiera.",
+    "Barwy jesienne są opracowaniem, skany pokazują liście z maja."
+  ]
 }

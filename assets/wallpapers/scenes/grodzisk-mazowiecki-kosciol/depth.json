@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "scene_id": "grodzisk-mazowiecki-kosciol",
+  "stage": "DEPTH",
+  "version": "grodzisk-depth-v1",
+  "run_id": "wallpapers-20261221T2337Z-grodzisk-base-layers",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/base_reference.png",
+    "bytes": 1225906,
+    "sha256": "4a15a5353a89032445faf85411ad20c1f1c2866ccc150f8af4f42ec79dfe54db",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 878418,
+    "partial_alpha_pixels": 9726,
+    "opaque_pixels": 685208
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości. Pod cienkimi prętami furty back trwa pod front.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/occlusion_back.png",
+      "bytes": 14470,
+      "sha256": "81473bd52fc7bacf78b4829028500524e2f6f4ba13a8fe28e7148e0889ed7357",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1520249,
+      "partial_alpha_pixels": 2252,
+      "opaque_pixels": 50851,
+      "role": "Domy miasteczka, odległe wzniesienie i dziedziniec widoczny przez furtę; plan za murem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/occlusion_main.png",
+      "bytes": 29187,
+      "sha256": "7b23d065810557c0b4b669a8fb2f6a2fc2cb328d005e3c5ad9dcfd513e0fbb93",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1124949,
+      "partial_alpha_pixels": 6602,
+      "opaque_pixels": 441801,
+      "role": "Kościół z kruchtą, stopniami i rynnami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/grodzisk-mazowiecki-kosciol/occlusion_front.png",
+      "bytes": 16708,
+      "sha256": "aa52f2f6cc55a8b56aab72216eb773824915e5c5cae1c6c01b1ef8375fc77243",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1375315,
+      "partial_alpha_pixels": 3457,
+      "opaque_pixels": 194580,
+      "role": "Mur ze słupami, pręty furty, latarnia i bruk placu; plan przed kościołem."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "trees_behind_wall",
+    "occlusion_main",
+    "occlusion_front",
+    "hedge_right"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "back + main + front, rozdzielone maskami",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trees": "korony za murem rysuj po back; przycinaj przez occlusion_front, a pnie za murem kończ pod koroną muru",
+    "hedge": "żywopłot stoi na placu przed prawym murem: rysuj po front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_grodzisk_depth.py",
+      "bytes": 4138,
+      "sha256": "a8865d73967d6d004b033a0c12d392eb45370d07751309de245a5b2638a6aec7"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 2866,
+      "sha256": "ad30c136fc1e1fd107d5568ae1219389b5d8ec16d863677bb8f914be89832986"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/grodzisk-depth-v1-20261222/fog-behind-church.png",
+      "bytes": 1102164,
+      "sha256": "0a055d0e51b15bda25be721713f522d1c943fa224e415e566f7b886f9deba4e1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/grodzisk-depth-v1-20261222/fog-behind-wall.png",
+      "bytes": 1098423,
+      "sha256": "6cbb0f9ced834c956d3c3e9f8e81a5ce0428644d4936ff3185d03c16fcdcbd27",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/grodzisk-depth-v1-20261222/particles-behind-church-night.png",
+      "bytes": 828550,
+      "sha256": "ecddfe7486238151b3362813c0f2d91015cd7b15a9f0bd455768a74f564ba92a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 47,
+    "planes_vs_base_note": "47 pikseli na miękkich stykach dwóch planów różni się o ponad 8 poziomów od zwykłego złożenia BASE; niewidoczne w pełnym kadrze."
+  },
+  "output_waivers": [],
+  "revisions": [
+    {
+      "version": "v1.1",
+      "run_id": "wallpapers-20261222T1740Z-grodzisk-skierniewice-close",
+      "date": "2026-12-22",
+      "change": "Usunięto odłamek blachy nad prawym spadkiem szczytu (x 804-846, y 296-331), którego nie ma na zdjęciu referencyjnym. Krawędź dachu sklonowano z tego samego spadku.",
+      "script": "scripts/wallpapers/repair_grodzisk_ridge.py",
+      "previous": "warstwy sprzed poprawki: rewizja 3e4e8fa"
+    }
+  ]
+}

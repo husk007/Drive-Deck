@@ -11848,7 +11848,7 @@
     ],
     "next_action": "Keep existing field-batch v1 repaired architecture as best master; retain exact frontal donor and V2 as optional art reconstruction input. No repeat alpha/chroma passes on either source absent a newly visible defect. Use documented park viewpoint, reconstruct correctly registered fountain/basin, skyline and paths; restore complete spire and safe margin by bounded art or common transform with valid geometry. Run actual shared-sky and full role compositing only after re-registration, then full audit/readback."
   },
-  "updated_on": "2026-12-18",
+  "updated_on": "2026-12-20",
   "last_agent_upload_evidence_reconciliation": {
     "report": "docs/wallpapers/audit/2026-12-08/agent-upload-evidence-reconciliation-pr28-30.json",
     "source_commit": "016241fbe7361eea0f8889ed2bd7a70e3d6fb52f",
@@ -15946,5 +15946,437 @@
     "new_handoffs": 0,
     "active_handoffs": 0,
     "lease_released": true
+  },
+  "last_bydgoszcz_water_tone": {
+    "schema_version": 1,
+    "id": "bydgoszcz-water-tone-20261218",
+    "date": "2026-12-18",
+    "run_id": "wallpapers-20261218T1703Z-bydgoszcz-water-tone",
+    "task_id": "bydgoszcz-spichrze:BASE",
+    "scene_id": "bydgoszcz-spichrze",
+    "report": "docs/wallpapers/audit/2026-12-18/bydgoszcz-water-tone.json",
+    "source_commit": "17932154737b75231d370f3f9215a63547e25212",
+    "lease_commit": "846daf2598642c8b021003998cd7ee18ec48aab9",
+    "staged_commit": "50c8df6b38bc695ed18615a042b0fa41ca17dc8a",
+    "kind": "source_registered_water_only_low_frequency_tone_pilot",
+    "decision": "ACCEPT_BOUNDED_WATER_TONE_PATCH_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "iteration_state": "QUEUED",
+    "candidate_only": true,
+    "production_ready": false,
+    "best_master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+    "source": {
+      "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+      "sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+      "bytes": 2945237,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "full_sha256_verified": true
+    },
+    "mask": {
+      "path": "assets/wallpapers/fixtures/bydgoszcz-spichrze-recovery/water-mask-candidate.png",
+      "sha256": "6ce1c9726a0c47e8d2ff2b93b134e877ae8e42c29e0a17884cfeb907a763fe52",
+      "bytes": 1883,
+      "full_sha256_verified": true
+    },
+    "reference_views": [
+      {
+        "url": "https://motowhizzer.com/gallery/place/image_5b069b34234de.jpg",
+        "viewed": true,
+        "notes": "Front across Brda: two triangular granaries and distinct curved pointed Dutch gable on right; real water reflections, no source pixels reused."
+      },
+      {
+        "url": "https://www.turystyka.bydgoszcz.pl/art/24/spichrze.html",
+        "viewed_as_text": true,
+        "notes": "Officially described Dutch granary has pointed gables and curved roof surfaces, confirming separate outstanding art correction."
+      }
+    ],
+    "previous_report": "docs/wallpapers/audit/2026-11-29/brda-water-footprint.json",
+    "method": {
+      "description": "On full decoded durable V2 RGBA, reuse exact binary conservative water mask. Each row, compute RGB channel mean within mask and radius-64 local masked mean; subtract 0.60*(local mean-row mean) times min(1,(y-first_masked_y[x])/14), round and clamp each channel. Retain all original alpha. Zero changes outside mask and at first waterline row. Output cropped registered RGBA water patch with transparent complement, x0 y774; use only as replacement within mask over exact V2, not canonical water texture. PNG lossless stored-deflate encode/decode pixel equality. Preview upper/lower panels from full-width source/repaired crop y737..940 averaged 2x2. Coarse luminance RMS is within-row variation of means of 32-pixel blocks, rows 840..940; adjacent luminance RMS measured same rows. Luma coefficients 0.2126/0.7152/0.0722.",
+      "radius_px": 64,
+      "strength": 0.6,
+      "shoreline_taper_px": 14,
+      "patch_box_xyxy": [
+        0,
+        774,
+        1672,
+        941
+      ]
+    },
+    "visual_decision": "Inspected source and actual before/after comparison. Broad bright/dark and green/brown reflection bands are less pronounced in lower panel, fine ripples preserved, bank and posts unchanged. Reflections, dark vertical bands and seasonal color remain clearly visible; this does not create neutral water or reconstruct missing scenery. Accept as optional bounded tonal improvement only, not complete BASE or final water layer.",
+    "metrics": {
+      "mask_pixels": 242340,
+      "source_water_alpha_min": 255,
+      "source_water_alpha_max": 255,
+      "rgb_changed_pixels": 239555,
+      "outside_mask_changed_pixels": 0,
+      "alpha_changed_pixels": 0,
+      "clipped_channels": 0,
+      "coarse_luma_rms_before": 23.10063866248132,
+      "coarse_luma_rms_after": 14.848503544398731,
+      "adjacent_luma_rms_before": 6.901275910778475,
+      "adjacent_luma_rms_after": 6.903399117356535,
+      "lossless_png_roundtrip": 2,
+      "staged_complete_sha256_readback": 2
+    },
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/bydgoszcz-water-tone-20261218/water-rgb-patch.png",
+        "blob": "6119611b8a1cbf602d7a5f5e2108694c7a074d47",
+        "sha256": "84bff9b4d9e18b279f544b11ee5982d860f1e35a803db0631f37dc6c90da41d2",
+        "bytes": 1117216,
+        "width": 1672,
+        "height": 167,
+        "mode": "RGBA",
+        "staged_full_sha256_readback": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/bydgoszcz-water-tone-20261218/water-before-after.png",
+        "blob": "59ddc43590e458eafc06ce33ce8d1a686bf7dcbc",
+        "sha256": "89d8768ddb915d74150d9e6e990276ad1688e85d85c8d7e28590c50a6c368531",
+        "bytes": 521975,
+        "width": 836,
+        "height": 208,
+        "mode": "RGB",
+        "staged_full_sha256_readback": true
+      }
+    ],
+    "next_action": "Retain exact V2 as best full master and this separate source-registered tonal patch as an optional bounded repair. Do not repeat the same row-local filter or interior alpha recovery. Obtain a genuine registered local art edit for the right Dutch granary pointed-curved gable and roof plane; preserve two other granaries and quay. Independent neutral water art/material donor or physically separated reflection reconstruction required: the current vertical building/tree reflections remain visible, especially near quay. Reassess visible foliage, water/ground ownership, replay exact patch at x0 y774 only if selected camera and mask remain valid, and inspect full shared-sky day/night compositions before final audit. No camera freeze or BASE DONE.",
+    "limitations": [
+      "Native DNS EAI_AGAIN persists for api.github.com and raw.githubusercontent.com; no native hashlib, audit_assets.py or optimize_png_idat.py. JS SHA-256 self-tested against abc, both full input hashes and both staged output hashes verified. Diagnostic PNGs are not optimized production layers.",
+      "No complete actual shared day/night render, no independent neutral water donor; curved right granary and vegetation remain unresolved. The patch is not promoted to runtime or full master.",
+      "No open PR, no active handoff; old receipts not exhaustively replayed; all assets-v1 BASE are REWORK, no undelivered TODO BASE. No new generation/duplicate handoff."
+    ],
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0,
+    "lease_released": true
+  },
+  "last_bydgoszcz_gable_guide": {
+    "schema_version": 1,
+    "id": "bydgoszcz-gable-guide-20261218",
+    "date": "2026-12-18",
+    "run_id": "wallpapers-20261218T2202Z-bydgoszcz-gable-guide",
+    "task_id": "bydgoszcz-spichrze:BASE",
+    "scene_id": "bydgoszcz-spichrze",
+    "report": "docs/wallpapers/audit/2026-12-18/bydgoszcz-gable-guide.json",
+    "source_commit": "fae64f2de01ad39f159c701af3d04092bd34a4b5",
+    "lease_commit": "d1c1bb8e8b80518140f948036d33ce5d58ecf498",
+    "staged_commit": "9cd5e8e29cf1e6c56b9c7a5a329f27404790c1cd",
+    "kind": "source_registered_dutch_gable_outline_guide",
+    "decision": "ACCEPT_BOUNDED_GEOMETRY_GUIDE_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "iteration_state": "QUEUED",
+    "candidate_only": true,
+    "production_ready": false,
+    "best_master_path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+    "source": {
+      "path": "assets/wallpapers/candidates/bydgoszcz-spichrze-alpha-repair-20261212/repaired-master-v2.png",
+      "sha256": "bcd6abcf7e752e613820e5b8cd1c1746d9378e8c7eecf60795cbe50887d0529f",
+      "bytes": 2945237,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "full_sha256_verified": true,
+      "decoded_rgba_sha256": "ecb0425be126cc3491411f2b2be454ab1699e3a2e76c7153eb8b878969bfad8a"
+    },
+    "reference_views": [
+      {
+        "url": "https://motowhizzer.com/gallery/place/image_5b069b34234de.jpg",
+        "viewed": true,
+        "notes": "Direct front view shows two triangular granaries and bowed, pointed smaller right gable."
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/7-11_Grodzka_Street_in_Bydgoszcz_01.jpg",
+        "viewed": true,
+        "notes": "Oblique opposite-bank view confirms the curved pointed gable and separate roof plane; no photo pixels copied."
+      },
+      {
+        "url": "https://www.turystyka.bydgoszcz.pl/art/24/spichrze.html",
+        "viewed_as_text": true,
+        "notes": "Official tourism description confirms pointed gables and curved roof surfaces."
+      }
+    ],
+    "previous_report": "docs/wallpapers/audit/2026-12-18/bydgoszcz-water-tone.json",
+    "method": {
+      "description": "Horizontal source-only row remap in the existing right front gable, not new art. For y=329..530, t=(y-329)/201; L=1368+(1212-1368)t, R=1368+(1558-1368)t, outward bow delta=22 sin(pi*t). Inner fixed bounds are 1368+(L-1368)*p and 1368+(R-1368)*p. In expanded outer bands use linear inverse map from new edge to old edge with fixed inner bound, interpolate horizontally between native source pixels; one pixel boundary blend with original. Modify only fully opaque destination and source neighbors, retain alpha. V1 p=.43 and V2 p=.80. Crop box x1175 y300 to x1590 y570 exclusive, patch alpha=255 only for changed RGB, zero elsewhere; apply as replacement to exact original. Three-panel RGB crop original/V1/V2; diagnostic RGB contains hidden source colors in transparent sky and is not a composited scene. Source and decoded hash pinned; lossless PNG roundtrip and staged complete SHA-256 verified.",
+      "apex": [
+        1368,
+        329
+      ],
+      "left_eave": [
+        1212,
+        530
+      ],
+      "right_eave": [
+        1558,
+        530
+      ],
+      "max_outward_bow_px": 22,
+      "protected_halfwidth_fraction_v1": 0.43,
+      "protected_halfwidth_fraction_v2": 0.8,
+      "patch_box_xyxy": [
+        1175,
+        300,
+        1590,
+        570
+      ]
+    },
+    "visual_decision": "Inspected the full source, actual reference photographs and native three-panel comparison. V1 brings curved silhouette but bends vertical timbers and distorts two windows; reject V1 as artwork. V2 visibly restores a bowed pointed profile while protecting central windows and much of the timber grid. However stretched dark fascia is too thick, outer timber edges still distorted, and side roof plane remains straight/incorrect. Accept V2 only as a reversible registered geometry guide to the required localized art reconstruction, not as the best full master or production architecture. Reference and existing full master retained. No user handoff.",
+    "metrics": {
+      "v1_changed_pixels": 24916,
+      "v2_changed_pixels": 12343,
+      "v2_reduction_vs_v1_percent": 50.47,
+      "v2_nonopaque_skips": 0,
+      "v2_outside_crop_changed_pixels": 0,
+      "v2_alpha_changed_pixels": 0,
+      "lossless_png_roundtrip": 2,
+      "staged_complete_sha256_readback": 2,
+      "red_roof_outlier_readonly_check": {
+        "region": [
+          1000,
+          70,
+          1672,
+          460
+        ],
+        "criteria": "R>=200,R-G>=120,R-B>=120,max(G,B)<=100,A>0",
+        "count_alpha_1_to_128": 1213,
+        "count_alpha_129_to_255": 0,
+        "decision": "No newly evidenced high-alpha red spill; do not repeat chroma repair."
+      }
+    },
+    "files": [
+      {
+        "path": "assets/wallpapers/fixtures/bydgoszcz-gable-guide-20261218/gable-guide-v2.png",
+        "blob": "9b9a252439f12bd270b0152f1607bb9411149cf8",
+        "sha256": "8790840b4b6c1527ad69a777159662a22413916bee81b142848f28db3782f3fa",
+        "bytes": 448568,
+        "width": 415,
+        "height": 270,
+        "mode": "RGBA",
+        "staged_full_sha256_readback": true
+      },
+      {
+        "path": "assets/wallpapers/fixtures/bydgoszcz-gable-guide-20261218/gable-before-v1-v2.png",
+        "blob": "a9bfd2c1729e58f6a9a0f48059e0a108dd2b48e3",
+        "sha256": "87ba6f3ac8440d6058053fa9d184782437f3a47e3e7c97ea5c462201666bcae2",
+        "bytes": 1008863,
+        "width": 1245,
+        "height": 270,
+        "mode": "RGB",
+        "staged_full_sha256_readback": true
+      }
+    ],
+    "next_action": "Keep the exact alpha-repaired V2 as best full master and previous Brda water-tone patch. Retain the new V2 crop only as an optional outline guide for a genuine registered art edit: reconstruct the curved pointed front and roof plane together, retain straight facade framing/windows, correct the overly thick dark fascia and roof-to-wall contact. Do not repeat this horizontal warp or the low-alpha/opacity or water-tone filter on unchanged source. New bounded source-specific art edit or independently licensed, registered donor required for architectural finish. Separate foliage and reflections, review actual shared day/night render, audit/optimize and full readback before BASE DONE.",
+    "limitations": [
+      "No native DNS (EAI_AGAIN for api.github.com, raw.githubusercontent.com and commons.wikimedia.org); native hashlib/audit_assets.py/optimize_png_idat.py not executed. JS SHA-256 self-tested on abc and source plus decoded pixel hashes matched. PNGs are diagnostic unoptimized files.",
+      "No new source-specific artistic donor, no full shared sky composite, no completed BASE. No new generation because current BASE routes are repairs and new art workflow cannot be safely completed with required immediate readback/QA in this run. Hiellego remains HOLD pending changed donor evidence, no new artwork evaluated there.",
+      "Latest index checked: schema 1, canvas 1672x941, 33 scene keys, 4 skies, 2 moon-related bodies, not production acceptance."
+    ],
+    "new_done": 0,
+    "new_base_done": 0,
+    "new_full_qa": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "active_handoffs": 0,
+    "lease_released": true
+  },
+  "last_gdynia_berth_orientation_gate": {
+    "report": "docs/wallpapers/audit/2026-12-19/gdynia-berth-orientation-gate.json",
+    "source_commit": "fc71b135ab3fd89541fdf0496d87b4fa794b426a",
+    "decision": "CURRENT_BERTH_ORIENTATION_CONSTRAINT_CONFIRMED_KEEP_EXISTING_ART",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "next_action": "Choose one documented coherent camera before further rigging work: preferred contemporary across-water view with bow left and quay behind, or a documented quay-side bow-right alternate with paving in foreground and appropriate water/skyline. Reuse existing hull/mast art where geometrically valid, with genuinely bounded registered art correction/donor; if direction changes, re-register all roles and rebuild affected rigging and backing without full-image mirroring. Preserve original, prior water split and V2 rigging delta (valid only on source geometry). Then actual shared-sky day/night compositions, audit/optimization and full readback before BASE DONE. No camera freeze or N_A."
+  },
+  "last_grodzisk_helm_panel_ownership_gate": {
+    "report": "docs/wallpapers/audit/2026-12-19/grodzisk-helm-panel-ownership-gate.json",
+    "source_commit": "5e82f3091ae9e8544f9a42eee920516864b0f389",
+    "decision": "CONFIRM_FALSE_LANTERN_APERTURE_ART_GEOMETRY_GATE_KEEP_V4",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "production_ready": false,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "new_done": 0,
+    "next_action": "Repair compact helm and solid panel backing with registered art before matte; preserve exterior railing gaps; no duplicate handoff."
+  },
+  "last_wiskitki_aerial_planting_reference_gate": {
+    "report": "docs/wallpapers/audit/2026-12-20/wiskitki-aerial-planting-reference-gate.json",
+    "date": "2026-12-20",
+    "decision": "ACCEPT_NEW_SEMANTIC_REFERENCE_CONSTRAINTS_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "source_sha256_verified": 2,
+    "new_viewed_reference_photos": 2,
+    "semantic_constraints": [
+      {
+        "role": "deciduous",
+        "location": "between belfry and church, behind fence",
+        "certainty": "high at group level; individual anchors unregistered"
+      },
+      {
+        "role": "columnar conifers",
+        "location": "two frontal bands behind fence flanking central access",
+        "certainty": "high at group level; individual anchors unregistered"
+      },
+      {
+        "role": "side conifers",
+        "location": "along side aisle inside churchyard",
+        "certainty": "high at group level; visible side in V4 requires camera check"
+      },
+      {
+        "role": "foreground planting",
+        "location": "outside fence within low beds separate from churchyard roots",
+        "certainty": "existing ground photo supports planted beds; V4 exact bed layout not established"
+      },
+      {
+        "role": "protected_access",
+        "location": "clear path from gate to central entrance",
+        "certainty": "high"
+      }
+    ],
+    "next_action": "Preserve exact V4 and V4 foreground. Two newly inspected 2022 aerial photos establish semantic planting bands: mature deciduous group between belfry and left tower inside churchyard; columnar conifers in two bands flanking the unobstructed central entrance behind fence; additional conifers along side aisle, not in outside pavement beds. 2013 pinned view confirms front benches/low planted beds and major intervening trunks. Do not equate aerial pixel coordinates with V4, which is more frontal and has no tree art. Next obtain source-specific registered neutral churchyard backing and independent trunk/crown donors with bases constrained behind fence, separate exterior foreground beds from inner churchyard, preserve center access and avoid transplanting photographic pixels. Verify camera/projection against actual fence returns and facade axes before assigning individual anchor coordinates. No repeat pedestal threshold or blind alpha fill; no freeze, BASE/DEPTH/TRUNKS/LIGHT DONE. If art/registration input unavailable, choose independent scene.",
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0
+  },
+  "last_szczecin_aperture_edge_delta": {
+    "run_id": "wallpapers-20261220T0504Z-szczecin-aperture-edge",
+    "task_id": "szczecin-waly-chrobrego:BASE",
+    "report": "docs/wallpapers/audit/2026-12-20/szczecin-aperture-edge.json",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "iteration_state": "QUEUED",
+    "best_version": "szczecin-20261203T1100Z-field-v1-apertures",
+    "candidate_only": true,
+    "production_ready": false,
+    "source": {
+      "path": "assets/wallpapers/candidates/szczecin-waly-chrobrego-field-v1-apertures-20261203/architecture.png",
+      "sha256": "27ee7d6ab357f07a2adeed5643530a697cb0917d8b876ee619ab7bedb3d2f6a8",
+      "blob": "a8f1f47f563e8e0ded84cc9a8a4a2af326c0111d",
+      "bytes": 2701605
+    },
+    "metrics": {
+      "targets": 21,
+      "changed": 14,
+      "opaqueBluePreserved": 30,
+      "partialBlueAfter": 7,
+      "skippedNoDonor": 7,
+      "alphaChanged": 0,
+      "outsideChanged": 0
+    },
+    "patch_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/patch.json",
+    "review_path": "assets/wallpapers/fixtures/szczecin-aperture-edge-20261220/aperture-edge-review.png",
+    "next_action": "Retain existing best full architecture and apply this reversible delta only to its exact source. Do not repeat chroma-only passes. Next distinct work: registered art/geometry correction of actual fountain niche, figures, basin and foreground columns; verify built backing versus genuine open spans against coherent reference; full compositing, audit, optimized PNG and full readback before BASE DONE.",
+    "handoff_created": false,
+    "active_handoffs": 0
+  },
+  "last_szczecin_shared_day_composite": {
+    "id": "szczecin-shared-day-composite-20261220",
+    "run_id": "wallpapers-20261220T0902Z-szczecin-composite",
+    "task_id": "szczecin-waly-chrobrego:BASE",
+    "report": "docs/wallpapers/audit/2026-12-20/szczecin-shared-day-composite.json",
+    "decision": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "iteration_state": "QUEUED",
+    "best_version": "szczecin-20261203T1100Z-field-v1-apertures",
+    "candidate_only": true,
+    "production_ready": false,
+    "preview": {
+      "path": "assets/wallpapers/fixtures/szczecin-shared-day-composite-20261220/preview-day.png",
+      "bytes": 1179383,
+      "sha256": "b1684fa6495b88753ebfa81d5049db8f61a068a7faab11bad02c4dbd0940d0fc",
+      "git_blob_sha": "fa33534f3578fd945e2a58c8cc19c7c159bc86d2",
+      "width": 836,
+      "height": 470,
+      "mode": "RGB"
+    },
+    "metrics": {
+      "native_width": 1672,
+      "native_height": 941,
+      "native_changed_pixels": 14,
+      "max_channel_delta": 37,
+      "outside_patch_changed": 0,
+      "patch_alpha_changed": 0
+    },
+    "next_action": "Preserve the exact best full master and reversible aperture delta. Full native daylight diagnostic confirms patch integration; do not repeat chroma-only passes or this same composite on unchanged inputs. Next use a genuine registered local artistic donor/edit for the real empty arched niche, two side figures, cartouche, separate projecting basin and foreground lighthouse columns. Municipal aerial views confirm the upper terrace and sculpture relationship; avoid merging viewpoints or copying photo pixels. Re-register corrected geometry, resolve residual aperture backing and water, validate day/night and production layers. No camera freeze or BASE DONE.",
+    "handoff_created": false,
+    "active_handoffs": 0
+  },
+  "last_lublin_alternate_camera_reference_gate": {
+    "id": "lublin-alternate-camera-reference-gate-20261220",
+    "task_id": "lublin-brama-krakowska:BASE",
+    "report": "docs/wallpapers/audit/2026-12-20/lublin-alternate-camera-reference-gate.json",
+    "source_commit": "c3d1bf58718455cf518712c0a476c16d9cb5fec0",
+    "date": "2026-12-20",
+    "decision": "NEW_ALTERNATE_FRAME_AND_FINIAL_REFERENCE_EVIDENCE_ONLY",
+    "quality_gate": "ACCEPT_FOR_REPAIR",
+    "status": "REWORK",
+    "iteration_state": "QUEUED",
+    "best_version": "lublin-brama-krakowska-20261212T1403Z-alpha-repair-v2",
+    "source_sha256": "ea827abff238e27e5f14095a7e2922bc9eaac4727ba6d0c6f7301615c63715af",
+    "source_bytes": 2412802,
+    "production_ready": false,
+    "new_done": 0,
+    "new_generations": 0,
+    "new_handoffs": 0,
+    "next_action": "Preserve the exact V2 master and original. Qualify the 2009 west-square landscape as a documented alternate framing study (not a frozen camera); the new 2021 west view and NID architectural inventory corroborate the complete SAR finial, clock balcony, narrow half-turrets and continuous planar foregate. For a bounded original art correction, fit the gate with safe headroom and sufficient plaza, reconstruct the complete fine finial and small balcony, and reduce the exaggerated front half-turrets only where needed; retain the recognizable brick shaft, arch, adjoining roof context and neutral pavement. If the necessary surrounding canvas cannot be reconstructed locally, use an independently framed alternate art master rather than shrinking/padding the existing clipped image alone. Review lamps and portable planters against the chosen single frame; do not infer permanent tree roots or water. Do not copy photograph pixels or merge dated viewpoints. No repeat of prior alpha/RGB filter. Re-register layer ownership, actual day/night composites, audit/optimize and full readback before BASE DONE."
+  },
+  "last_bieszczady_full_source_recovery": {
+    "id": "bieszczady-full-source-recovery-20261220",
+    "report": "docs/wallpapers/audit/2026-12-20/bieszczady-full-source-recovery.json",
+    "source_commit": "6c297069e664153a2dcf1654fb817bd8229bbb55",
+    "files_verified": 5,
+    "transfer_required": false,
+    "registry_entries_changed": 0
+  },
+  "last_far_particle_separation": {
+    "id": "wallpapers-20261220T2100Z-far-particle-separation",
+    "report": "docs/wallpapers/audit/2026-12-20/far-particle-separation.json",
+    "artifact_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+    "artifacts": [
+      {
+        "id": "snow-far-selected-20261220",
+        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
+        "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
+        "bytes": 839
+      },
+      {
+        "id": "hail-far-selected-20261220",
+        "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
+        "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
+        "bytes": 894
+      }
+    ],
+    "new_done": 0,
+    "transfer_required": false,
+    "registry_entries_changed": 0
+  },
+  "last_far_particle_equal_mass": {
+    "id": "wallpapers-20261220T2158Z-equal-mass-contrast",
+    "report": "docs/wallpapers/audit/2026-12-20/far-particle-equal-mass.json",
+    "artifact_commit": "53f732126cc5239827b034a7e90ee11a4c7aeab4",
+    "decision": "MATCHED_ALPHA_MASS_DIAGNOSTIC_KEEP_PRIOR_BEST",
+    "active_handoffs": 0,
+    "new_handoffs": 0,
+    "transfer_required": false,
+    "registry_entries_changed": 0
+  },
+  "last_zulawy_portal_door_reference_gate": {
+    "report": "docs/wallpapers/audit/2026-12-21/zulawy-portal-door-reference-gate.json",
+    "source_handoff_id": "region-zulawy-20261210T0902Z-first-master",
+    "decision": "REFINE_PORTAL_REPAIR_SCOPE_CLOSED_DOORS_TOLERATED",
+    "existing_handoff_unchanged": true,
+    "new_handoffs": 0
   }
 }

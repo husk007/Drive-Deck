@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "scene_id": "skierniewice-palac-prymasowski",
+  "stage": "DEPTH",
+  "version": "skierniewice-depth-v1",
+  "run_id": "wallpapers-20261222T0236Z-skierniewice-depth-light",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/base_reference.png",
+    "bytes": 2037756,
+    "sha256": "4fec7423709392b430da8997d9e06dc494f65ec11242e4fbe5d945625779d484",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 606988,
+    "partial_alpha_pixels": 6197,
+    "opaque_pixels": 960167
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/occlusion_back.png",
+      "bytes": 6847,
+      "sha256": "a86c0aa6a42561ac040118aef98e1cc87b5cb62722f6743057cb281a7fcf1ab0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1570832,
+      "partial_alpha_pixels": 313,
+      "opaque_pixels": 2207,
+      "role": "Trawnik parku za narożnikami pałacu."
+    },
+    {
+      "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/occlusion_main.png",
+      "bytes": 25822,
+      "sha256": "5ced8aa261ff168c2ef3507881621b3a710a761ffe5dbbb08345495d2cff02e7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 982111,
+      "partial_alpha_pixels": 5884,
+      "opaque_pixels": 585357,
+      "role": "Pałac, łącznik i pawilon ze schodkami wejścia, balkonem i sygnaturką z prześwitami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/skierniewice-palac-prymasowski/occlusion_front.png",
+      "bytes": 7009,
+      "sha256": "e15bf7a4878376cff6277598a88a1f6c7610bbed9bfa0f90858cece19ddfecae",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1200749,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 372603,
+      "role": "Rabaty, krawężniki, bruk podjazdu i trawnik pierwszego planu."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "park_trees_behind_palace",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front",
+    "facade_shrubs_and_conifer",
+    "foreground_trees"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "po front, przed drzewami pierwszego planu; gęstość rośnie z odległością od kamery",
+    "precipitation": "przebieg daleki między back i main, bliski po całości",
+    "trees": "drzewa parku przed back i za main; krzewy rabat i stożkowy iglak rosną w gruncie planu front, więc rysuj je po front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_skierniewice_depth.py",
+      "bytes": 2553,
+      "sha256": "07fedcb5b810943572b103ba92fe9591dae6649c0bc43a4c63fbbe093862b609"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 2866,
+      "sha256": "ad30c136fc1e1fd107d5568ae1219389b5d8ec16d863677bb8f914be89832986"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/skierniewice-depth-v1-20261222/fog-behind-palace.png",
+      "bytes": 1821509,
+      "sha256": "1af7a74ab7f62ff563fbb67c4391eff7a5a39c88fa45a5f238295fb82e68264b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/skierniewice-depth-v1-20261222/fog-before-palace.png",
+      "bytes": 1798508,
+      "sha256": "2c3d712e5cac0ee0ee3aebc33167767d34e121299b02f18e7a778bce0b79fd76",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/skierniewice-depth-v1-20261222/particles-behind-church-night.png",
+      "bytes": 1335569,
+      "sha256": "89b7f5c4958c91cb09922aadd03e27c28049961528e6760362403b61a8b08cef",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "known_limits": [
+    "Pas mgły w dowodzie podniesiono do wysokości dachu, bo pałac wypełnia prawie całą szerokość kadru.",
+    "Balkon i konsole należą do planu main; nie mają osobnego planu."
+  ],
+  "output_waivers": []
+}

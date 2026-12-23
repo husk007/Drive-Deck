@@ -1,212 +1,145 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "scene_id": "zyrardow-hiellego",
   "stage": "DEPTH",
-  "status": "REWORK",
-  "run_id": "hourly-depth-20261122T160654Z",
+  "version": "hiellego-depth-v1",
+  "run_id": "wallpapers-20261222T1836Z-hiellego-base-depth",
   "canvas": {
     "width": 1672,
     "height": 941,
-    "bit_depth": 8,
-    "pixel_format": "PNG RGBA",
-    "alpha_mode": "straight",
     "frozen": true
   },
-  "base_master": {
+  "base_reference": {
     "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
-    "sha256": "fcf2e9365cb0edb8b99da330548481c4e8c4b092e84e994fe881b54946454126",
-    "version": "hiellego-base-v7",
-    "rgb_transform": "identity"
+    "bytes": 2837526,
+    "sha256": "aaa061e5c37050a54dd2f712be865398494607e0266be298db866c1447841f30",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 220654,
+    "partial_alpha_pixels": 13810,
+    "opaque_pixels": 1338888
   },
-  "role_source": {
-    "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_roles.png",
-    "sha256": "aeb83e2d1b0a4f954a9526dbce747760ea0113babb7f896333879305741637ee",
-    "git_blob_sha": "b8cc708926f3ae77ce7ad4ec339c2ec1f8868c62",
-    "encoding": "RGBA semantic ownership map",
-    "colors_rgba": {
-      "terrain_far": [
-        33,
-        196,
-        226,
-        255
-      ],
-      "architecture": [
-        174,
-        104,
-        221,
-        255
-      ],
-      "terrain_near": [
-        255,
-        166,
-        64,
-        255
-      ],
-      "unassigned": [
-        0,
-        0,
-        0,
-        0
-      ]
-    }
-  },
-  "method": "Pixel-registered material-class coverage export from BASE v7. Exact role-map equality is verified; this is not sufficient evidence of physical depth or local planter/vegetation occlusion.",
-  "mask_semantics": "255 = coverage of a material class; 0 = no coverage. Do not treat these three class masks alone as approved depth or final effect occluders.",
-  "layers": [
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
     {
       "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png",
-      "role": "terrain_far",
-      "bytes": 58937,
-      "sha256": "eab338a249e3573d8bc5b93bcd230c8537332a417caba296f8f798f395eb3379",
-      "git_blob_sha": "fd9db419aca7d895daf4cb5a191bbe8833d3ee48",
+      "bytes": 18389,
+      "sha256": "c325d1656b94c36261dde45d92ac802550af68c1ecb56418dfe55f582e1046dd",
       "media_type": "image/png",
       "width": 1672,
       "height": 941,
       "mode": "RGBA",
+      "alpha_mode": "straight",
       "alpha_min": 0,
       "alpha_max": 255,
-      "opaque_pixels": 66340,
-      "transparent_pixels": 1507012,
-      "partial_alpha_pixels": 0,
-      "alpha_bbox": [
-        200,
-        651,
-        1631,
-        785
-      ]
+      "transparent_pixels": 1494637,
+      "partial_alpha_pixels": 5552,
+      "opaque_pixels": 73163,
+      "role": "Wszystko za kładką: dalsza zabudowa widoczna w obu łukach, wyższy blok nad kładką, jezdnia i chodniki za filarami, odległe wzniesienie."
     },
     {
       "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png",
-      "role": "architecture",
-      "bytes": 67698,
-      "sha256": "df6fa3df1d6f5a56480426678c3b6c2679356c522859ac047cab1b3f4077a337",
-      "git_blob_sha": "fbd38adc28ca5167618291f107d6ea37fa6e8e24",
+      "bytes": 22726,
+      "sha256": "2162622237ba88121bd625f2cb9fecfa4b9a2d5f24fe1215a20b67fdb204a17e",
       "media_type": "image/png",
       "width": 1672,
       "height": 941,
       "mode": "RGBA",
+      "alpha_mode": "straight",
       "alpha_min": 0,
       "alpha_max": 255,
-      "opaque_pixels": 1088653,
-      "transparent_pixels": 484699,
-      "partial_alpha_pixels": 0,
-      "alpha_bbox": [
-        0,
-        0,
-        1672,
-        941
-      ]
+      "transparent_pixels": 683393,
+      "partial_alpha_pixels": 9669,
+      "opaque_pixels": 880290,
+      "role": "Obie przędzalnie, kładka z filarami i wieżowy blok za prawą fasadą."
     },
     {
       "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png",
-      "role": "terrain_near",
-      "bytes": 57633,
-      "sha256": "b28d9533a97281d51d849566969b361a8e808f7e56ec027cd3515a19071df95d",
-      "git_blob_sha": "af0f6f8fd44c0d7d66cfc4aae357bc0931ebee17",
+      "bytes": 7908,
+      "sha256": "fc6545216ee3b5689cfe05b6b2d6edbcb06bffbaf1d1a2714013bb68ae47c75d",
       "media_type": "image/png",
       "width": 1672,
       "height": 941,
       "mode": "RGBA",
+      "alpha_mode": "straight",
       "alpha_min": 0,
       "alpha_max": 255,
-      "opaque_pixels": 198572,
-      "transparent_pixels": 1374780,
-      "partial_alpha_pixels": 0,
-      "alpha_bbox": [
-        82,
-        785,
-        1672,
-        941
-      ]
+      "transparent_pixels": 1187516,
+      "partial_alpha_pixels": 401,
+      "opaque_pixels": 385435,
+      "role": "Jezdnia i chodniki przed kładką, barierka z cokołem, pachołki, stojaki i czerwona skrzynka."
     }
   ],
-  "base_order": [
-    "terrain_far.png",
-    "terrain_near.png",
-    "architecture.png"
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "ground_part_of_front",
+    "trees_right_pavement",
+    "bollards_and_railing"
   ],
-  "depth_roles": {
-    "back": "terrain_far.png",
-    "main": "architecture.png",
-    "front": "terrain_near.png"
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "back + main + front, rozdzielone maskami",
+    "terrain_near.png": "back za kładką, front przed nią"
   },
-  "occlusion_rules": {
-    "far_fog": "Fog behind main architecture and foreground terrain must be clipped by occlusion_main / occlusion_front",
-    "near_fog": "Fog may cover the scene but must not fill fully transparent sky holes in the opaque-layer mattes",
-    "rain_snow_hail": "Separate far and near particle passes; geometry shadows and masking from the corresponding depth classes",
-    "priority": "Depth class masks are non-overlapping by construction; final BASE rendering order remains base_order",
-    "antialiasing": "Multiply hard depth mattes with the related original BASE layer alpha when the final effect compositor is implemented; masks do not replace original layer edges"
+  "effect_rules": {
+    "far_fog": "między back i main; widoczna tylko w łukach i nad kładką",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trees": "drzewa na prawym chodniku rysuj po front; pnie przytnij do pachołków stojących bliżej krawężnika (architecture.png w obrębie front)",
+    "distant_trees": "drzewa na końcu ulicy rysuj przed back"
   },
-  "qa": {
-    "status": "REWORK",
-    "reviewed_at": "2026-11-22T22:29:49.935088+00:00",
-    "technical_role_export": "PASS: all three masks reproduce corresponding base_roles classes exactly",
-    "corrected_binary_readback": "PASS: actual downloaded bytes match Git SHA-1; SHA-256 independently calculated with hashlib and sha256sum",
-    "previous_sha256_claims_valid": false,
-    "checksum_corrections": [
-      {
-        "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_back.png",
-        "previous_sha256": "f6ff24efa066944d9a8088225e33e858ea5a02142a3a1fe9ab28a69fc2a7744e",
-        "actual_sha256": "eab338a249e3573d8bc5b93bcd230c8537332a417caba296f8f798f395eb3379",
-        "bytes": 58937,
-        "git_blob_sha": "fd9db419aca7d895daf4cb5a191bbe8833d3ee48"
-      },
-      {
-        "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_main.png",
-        "previous_sha256": "2bb84b8622521af25fa2c2e3b8082575c87478e7106f62b26f49fcbcd3754eba",
-        "actual_sha256": "df6fa3df1d6f5a56480426678c3b6c2679356c522859ac047cab1b3f4077a337",
-        "bytes": 67698,
-        "git_blob_sha": "fbd38adc28ca5167618291f107d6ea37fa6e8e24"
-      },
-      {
-        "path": "assets/wallpapers/scenes/zyrardow-hiellego/occlusion_front.png",
-        "previous_sha256": "2d98b76632625053b9fd2971bc73688bd318a01935da20fcaefa9f915d2a97ac",
-        "actual_sha256": "b28d9533a97281d51d849566969b361a8e808f7e56ec027cd3515a19071df95d",
-        "bytes": 57633,
-        "git_blob_sha": "af0f6f8fd44c0d7d66cfc4aae357bc0931ebee17"
-      }
-    ],
-    "semantic_occlusion": "FAIL: near planters and distant facades share architecture/main; local trunk-planter relationship is not represented",
-    "required_checks": [
-      "local planting surface and rim masks",
-      "explicit draw order with actual PNGs",
-      "fog/particle pass through near and far objects",
-      "edge-alpha multiplication and sky holes"
-    ],
-    "evidence_report": "docs/wallpapers/AUDIT-2026-11-22.md",
-    "previous_acceptance": {
-      "status": "PASS",
-      "manual_visual": "PASS: all three actual saved masks viewed separately after remote readback; silhouettes, sky gaps, passage and street contacts visually matched frozen ownership map",
-      "expected_canvas": [
-        1672,
-        941
-      ],
-      "actual_canvas_each": [
-        1672,
-        941
-      ],
-      "alpha_type": "RGBA8, 0 or 255 with true transparency",
-      "role_pixel_counts": {
-        "terrain_far": 66340,
-        "architecture": 1088653,
-        "terrain_near": 198572,
-        "transparent_sky": 219787
-      },
-      "union_opaque": 1353565,
-      "overlapping_opaque_pixels": 0,
-      "unassigned_visible_role_pixels": 0,
-      "missing_or_extra_role_pixels": 0,
-      "reconstruction": "PASS: per-pixel union and exclusive classes exactly reproduce approved 4-color base_roles.png semantic map",
-      "remote_sha256_readback": "PASS: all 3 GitHub files fetched, binary SHA-256 matched authoring bytes, PNG signature/IHDR 1672x941 RGBA8 verified",
-      "warnings": [
-        "This validates DEPTH semantic masks only; full artwork QA remains pending until vegetation/light/weather compositing.",
-        "Rejected unregistered image_gen visual experiments in this run have no production artifact and were not substituted for these precise masks."
-      ]
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_hiellego_base_depth.py",
+      "bytes": 6779,
+      "sha256": "13908313f89ff04e6e82ae057a71d19189f625dc9645fe63b84054d272c632c7"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
     }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/hiellego-depth-v1-20261222/fog-behind-bridge.png",
+      "bytes": 2493400,
+      "sha256": "427bafc0b377781a24e06d867a5d919065f2a21dbcafaae0f724eeda3d25cb94",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/hiellego-depth-v1-20261222/fog-behind-railing.png",
+      "bytes": 2474509,
+      "sha256": "4d8532125f3a5f23581057656b1f57935205bff9755a8d5e62061d2ac82c1743",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/hiellego-depth-v1-20261222/particles-behind-bridge-night.png",
+      "bytes": 1840963,
+      "sha256": "347e9126d9bbfa5cf201a4c64b53d4d0abc24de4e2601feb25a26db5e7177ae2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 130,
+    "planes_vs_base_note": "130 pikseli na miękkich stykach planów różni się o 9-20 poziomów od zwykłego złożenia BASE; niewidoczne w pełnym kadrze."
   },
-  "asset_commit": "4ff40a1e21009e923ed977e3fbd5b81a1fd5cd21",
-  "previous_completed_at": "2026-11-22T16:12:10.421Z",
-  "production_ready": false,
-  "audited_at": "2026-11-22T22:29:49.935088+00:00",
-  "occlusion_rules_status": "PROVISIONAL_REWORK: former rules retained as an unvalidated draft; local foreground fixture masks and actual effect compositions are required."
+  "output_waivers": []
 }

@@ -1,44 +1,1251 @@
 {
+  "schema_version": 2,
   "id": "shared:SNOW_FALL",
   "asset_version": "assets-v1",
+  "version": "v3",
+  "run_id": "wallpapers-20261222T1537Z-shared-weather",
   "path": "assets/wallpapers/shared/snow_particles.png",
-  "png": {
-    "width": 1280,
-    "height": 720,
-    "mode": "indexed8+tRNS",
-    "bit_depth": 8,
-    "alpha_min": 0,
-    "alpha_max": 140,
-    "nontransparent_pixels": 50397,
-    "bytes": 923506,
-    "sha256": "40502f5cf831ced3e2d71ad44ba6434f64c8e7f66f4bfb1a9ad7b0c869bec9d6",
-    "git_blob_sha": "5ac5309e326b349d77f60ba3298824d058f41f03",
-    "background": "transparent"
+  "width": 1024,
+  "height": 1024,
+  "bytes": 203987,
+  "sha256": "e61ed8c78a8da2956eb6ef8b6a847a415c06bfce5d6e031ce0e902a22d3cb295",
+  "mode": "RGBA",
+  "alpha": {
+    "mode": "straight",
+    "min": 0,
+    "max": 242
   },
-  "generation": {
-    "type": "deterministic pure JS procedural pixel renderer",
-    "seed": 202611220901,
-    "particle_count": 1046,
-    "group_counts": [
-      690,
-      260,
-      96
-    ],
-    "animated": false,
-    "note": "Not a byte copy of image_gen image; genuine procedural PNG"
-  },
+  "description": "Padające płatki: 16 kryształów, 32 zlepki, 16 nieostrych.",
   "compositing": {
-    "independent_of_snow_accumulation": true,
-    "independent_of_scene": true,
-    "repeatable": false
+    "tileable": false,
+    "animation_implemented": false,
+    "night": "renderer mnoży kolor przez (0.50, 0.56, 0.70); alfa bez zmian"
   },
-  "qa": {
-    "status": "PASS",
-    "checks": [
-      "GitHub PNG read back and SHA256 verified",
-      "Native PNG indexed8 with tRNS and alpha 0..140",
-      "Dark navy visual preview inspected: 3 flake sizes with soft blur and small motion tails",
-      "No baked scene, sky, or snow accumulation"
+  "use": {
+    "plane": "daleki przebieg przed occlusion_main, bliski przed całością",
+    "suggested_content_px": {
+      "far": [
+        2.5,
+        6
+      ],
+      "near": [
+        5,
+        13
+      ],
+      "defocused": [
+        18,
+        34
+      ]
+    },
+    "independent_of": "śniegu zalegającego (snow_cover_*)"
+  },
+  "atlas": {
+    "columns": 8,
+    "rows": 8,
+    "cell_width": 128,
+    "cell_height": 128,
+    "cell_count": 64,
+    "cells": [
+      {
+        "index": 0,
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          64.0,
+          63.9
+        ],
+        "content_box": [
+          39,
+          28,
+          52,
+          72
+        ]
+      },
+      {
+        "index": 1,
+        "x": 128,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          63.3,
+          63.9
+        ],
+        "content_box": [
+          32,
+          40,
+          65,
+          49
+        ]
+      },
+      {
+        "index": 2,
+        "x": 256,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          63.5,
+          63.4
+        ],
+        "content_box": [
+          37,
+          48,
+          54,
+          33
+        ]
+      },
+      {
+        "index": 3,
+        "x": 384,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          66.1,
+          64.3
+        ],
+        "content_box": [
+          29,
+          31,
+          74,
+          67
+        ]
+      },
+      {
+        "index": 4,
+        "x": 512,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          62.9,
+          63.1
+        ],
+        "content_box": [
+          42,
+          24,
+          42,
+          79
+        ]
+      },
+      {
+        "index": 5,
+        "x": 640,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          62.5,
+          62.8
+        ],
+        "content_box": [
+          42,
+          23,
+          43,
+          82
+        ]
+      },
+      {
+        "index": 6,
+        "x": 768,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          63.9,
+          63.8
+        ],
+        "content_box": [
+          28,
+          34,
+          72,
+          60
+        ]
+      },
+      {
+        "index": 7,
+        "x": 896,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          63.9,
+          64.0
+        ],
+        "content_box": [
+          44,
+          34,
+          41,
+          60
+        ]
+      },
+      {
+        "index": 8,
+        "x": 0,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          62.2,
+          63.3
+        ],
+        "content_box": [
+          28,
+          29,
+          72,
+          69
+        ]
+      },
+      {
+        "index": 9,
+        "x": 128,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          63.1,
+          63.4
+        ],
+        "content_box": [
+          30,
+          37,
+          66,
+          52
+        ]
+      },
+      {
+        "index": 10,
+        "x": 256,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          63.8,
+          64.5
+        ],
+        "content_box": [
+          42,
+          39,
+          46,
+          52
+        ]
+      },
+      {
+        "index": 11,
+        "x": 384,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          65.8,
+          64.5
+        ],
+        "content_box": [
+          28,
+          23,
+          76,
+          83
+        ]
+      },
+      {
+        "index": 12,
+        "x": 512,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          63.8,
+          63.8
+        ],
+        "content_box": [
+          38,
+          39,
+          52,
+          50
+        ]
+      },
+      {
+        "index": 13,
+        "x": 640,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          62.5,
+          63.5
+        ],
+        "content_box": [
+          40,
+          38,
+          48,
+          52
+        ]
+      },
+      {
+        "index": 14,
+        "x": 768,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          62.8,
+          64.0
+        ],
+        "content_box": [
+          38,
+          41,
+          53,
+          46
+        ]
+      },
+      {
+        "index": 15,
+        "x": 896,
+        "y": 128,
+        "width": 128,
+        "height": 128,
+        "kind": "crystal",
+        "pivot": [
+          62.6,
+          63.4
+        ],
+        "content_box": [
+          21,
+          43,
+          85,
+          42
+        ]
+      },
+      {
+        "index": 16,
+        "x": 0,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          64.6,
+          62.8
+        ],
+        "content_box": [
+          32,
+          32,
+          69,
+          57
+        ]
+      },
+      {
+        "index": 17,
+        "x": 128,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          65.4,
+          58.9
+        ],
+        "content_box": [
+          23,
+          33,
+          87,
+          53
+        ]
+      },
+      {
+        "index": 18,
+        "x": 256,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          67.4,
+          63.5
+        ],
+        "content_box": [
+          41,
+          37,
+          60,
+          58
+        ]
+      },
+      {
+        "index": 19,
+        "x": 384,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          69.7,
+          65.0
+        ],
+        "content_box": [
+          46,
+          43,
+          56,
+          43
+        ]
+      },
+      {
+        "index": 20,
+        "x": 512,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          65.1,
+          60.9
+        ],
+        "content_box": [
+          31,
+          32,
+          73,
+          55
+        ]
+      },
+      {
+        "index": 21,
+        "x": 640,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          51.4,
+          63.6
+        ],
+        "content_box": [
+          27,
+          38,
+          55,
+          55
+        ]
+      },
+      {
+        "index": 22,
+        "x": 768,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          65.2,
+          61.8
+        ],
+        "content_box": [
+          34,
+          21,
+          68,
+          80
+        ]
+      },
+      {
+        "index": 23,
+        "x": 896,
+        "y": 256,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          73.8,
+          69.6
+        ],
+        "content_box": [
+          44,
+          29,
+          59,
+          82
+        ]
+      },
+      {
+        "index": 24,
+        "x": 0,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          62.6,
+          66.8
+        ],
+        "content_box": [
+          27,
+          31,
+          80,
+          70
+        ]
+      },
+      {
+        "index": 25,
+        "x": 128,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          57.3,
+          55.9
+        ],
+        "content_box": [
+          29,
+          19,
+          57,
+          71
+        ]
+      },
+      {
+        "index": 26,
+        "x": 256,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          60.5,
+          59.8
+        ],
+        "content_box": [
+          28,
+          32,
+          62,
+          62
+        ]
+      },
+      {
+        "index": 27,
+        "x": 384,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          64.0,
+          67.1
+        ],
+        "content_box": [
+          40,
+          46,
+          49,
+          43
+        ]
+      },
+      {
+        "index": 28,
+        "x": 512,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          61.6,
+          61.7
+        ],
+        "content_box": [
+          25,
+          27,
+          74,
+          64
+        ]
+      },
+      {
+        "index": 29,
+        "x": 640,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          64.1,
+          65.2
+        ],
+        "content_box": [
+          35,
+          19,
+          60,
+          84
+        ]
+      },
+      {
+        "index": 30,
+        "x": 768,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          53.4,
+          58.8
+        ],
+        "content_box": [
+          25,
+          26,
+          57,
+          62
+        ]
+      },
+      {
+        "index": 31,
+        "x": 896,
+        "y": 384,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          63.2,
+          71.2
+        ],
+        "content_box": [
+          18,
+          44,
+          93,
+          57
+        ]
+      },
+      {
+        "index": 32,
+        "x": 0,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          63.7,
+          58.8
+        ],
+        "content_box": [
+          20,
+          31,
+          82,
+          70
+        ]
+      },
+      {
+        "index": 33,
+        "x": 128,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          65.2,
+          60.2
+        ],
+        "content_box": [
+          38,
+          29,
+          52,
+          59
+        ]
+      },
+      {
+        "index": 34,
+        "x": 256,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          59.2,
+          66.1
+        ],
+        "content_box": [
+          18,
+          39,
+          77,
+          51
+        ]
+      },
+      {
+        "index": 35,
+        "x": 384,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          60.1,
+          60.6
+        ],
+        "content_box": [
+          30,
+          30,
+          57,
+          58
+        ]
+      },
+      {
+        "index": 36,
+        "x": 512,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          69.5,
+          69.5
+        ],
+        "content_box": [
+          36,
+          39,
+          68,
+          59
+        ]
+      },
+      {
+        "index": 37,
+        "x": 640,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          53.8,
+          65.9
+        ],
+        "content_box": [
+          24,
+          22,
+          68,
+          81
+        ]
+      },
+      {
+        "index": 38,
+        "x": 768,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          66.7,
+          63.6
+        ],
+        "content_box": [
+          40,
+          32,
+          52,
+          65
+        ]
+      },
+      {
+        "index": 39,
+        "x": 896,
+        "y": 512,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          63.3,
+          66.0
+        ],
+        "content_box": [
+          29,
+          23,
+          73,
+          85
+        ]
+      },
+      {
+        "index": 40,
+        "x": 0,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          57.0,
+          74.0
+        ],
+        "content_box": [
+          17,
+          46,
+          67,
+          52
+        ]
+      },
+      {
+        "index": 41,
+        "x": 128,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          83.7,
+          67.9
+        ],
+        "content_box": [
+          66,
+          49,
+          37,
+          38
+        ]
+      },
+      {
+        "index": 42,
+        "x": 256,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          67.6,
+          58.9
+        ],
+        "content_box": [
+          29,
+          25,
+          78,
+          64
+        ]
+      },
+      {
+        "index": 43,
+        "x": 384,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          60.5,
+          60.8
+        ],
+        "content_box": [
+          25,
+          20,
+          73,
+          93
+        ]
+      },
+      {
+        "index": 44,
+        "x": 512,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          70.6,
+          66.5
+        ],
+        "content_box": [
+          31,
+          43,
+          81,
+          48
+        ]
+      },
+      {
+        "index": 45,
+        "x": 640,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          68.3,
+          65.1
+        ],
+        "content_box": [
+          32,
+          24,
+          65,
+          82
+        ]
+      },
+      {
+        "index": 46,
+        "x": 768,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          60.8,
+          69.7
+        ],
+        "content_box": [
+          27,
+          40,
+          64,
+          56
+        ]
+      },
+      {
+        "index": 47,
+        "x": 896,
+        "y": 640,
+        "width": 128,
+        "height": 128,
+        "kind": "aggregate",
+        "pivot": [
+          66.7,
+          64.6
+        ],
+        "content_box": [
+          31,
+          27,
+          71,
+          73
+        ]
+      },
+      {
+        "index": 48,
+        "x": 0,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          64.9,
+          65.6
+        ],
+        "content_box": [
+          34,
+          29,
+          67,
+          71
+        ]
+      },
+      {
+        "index": 49,
+        "x": 128,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          65.5,
+          69.9
+        ],
+        "content_box": [
+          37,
+          44,
+          62,
+          53
+        ]
+      },
+      {
+        "index": 50,
+        "x": 256,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          67.2,
+          64.2
+        ],
+        "content_box": [
+          38,
+          28,
+          59,
+          78
+        ]
+      },
+      {
+        "index": 51,
+        "x": 384,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          59.0,
+          59.9
+        ],
+        "content_box": [
+          32,
+          28,
+          58,
+          59
+        ]
+      },
+      {
+        "index": 52,
+        "x": 512,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          63.0,
+          65.9
+        ],
+        "content_box": [
+          28,
+          34,
+          68,
+          65
+        ]
+      },
+      {
+        "index": 53,
+        "x": 640,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          60.4,
+          69.7
+        ],
+        "content_box": [
+          29,
+          38,
+          65,
+          65
+        ]
+      },
+      {
+        "index": 54,
+        "x": 768,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          59.0,
+          61.0
+        ],
+        "content_box": [
+          29,
+          31,
+          61,
+          57
+        ]
+      },
+      {
+        "index": 55,
+        "x": 896,
+        "y": 768,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          59.1,
+          58.8
+        ],
+        "content_box": [
+          17,
+          24,
+          79,
+          68
+        ]
+      },
+      {
+        "index": 56,
+        "x": 0,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          68.5,
+          60.2
+        ],
+        "content_box": [
+          33,
+          26,
+          69,
+          66
+        ]
+      },
+      {
+        "index": 57,
+        "x": 128,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          65.2,
+          65.2
+        ],
+        "content_box": [
+          28,
+          19,
+          81,
+          92
+        ]
+      },
+      {
+        "index": 58,
+        "x": 256,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          62.7,
+          62.3
+        ],
+        "content_box": [
+          26,
+          36,
+          81,
+          56
+        ]
+      },
+      {
+        "index": 59,
+        "x": 384,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          57.6,
+          61.2
+        ],
+        "content_box": [
+          22,
+          18,
+          77,
+          82
+        ]
+      },
+      {
+        "index": 60,
+        "x": 512,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          64.8,
+          64.6
+        ],
+        "content_box": [
+          34,
+          18,
+          63,
+          93
+        ]
+      },
+      {
+        "index": 61,
+        "x": 640,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          57.7,
+          72.5
+        ],
+        "content_box": [
+          27,
+          34,
+          60,
+          79
+        ]
+      },
+      {
+        "index": 62,
+        "x": 768,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          58.4,
+          62.3
+        ],
+        "content_box": [
+          21,
+          30,
+          73,
+          64
+        ]
+      },
+      {
+        "index": 63,
+        "x": 896,
+        "y": 896,
+        "width": 128,
+        "height": 128,
+        "kind": "defocused",
+        "pivot": [
+          63.5,
+          68.8
+        ],
+        "content_box": [
+          36,
+          36,
+          63,
+          74
+        ]
+      }
     ]
+  },
+  "sources": [
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/source-snow-crystals-wilson-bentley-public-domain.jpg",
+      "bytes": 719126,
+      "sha256": "5930ebbf7331f7c5a5ddae0cc6a2359dc2e99764e52ec91640e486dfa47e99ed",
+      "url": "https://commons.wikimedia.org/wiki/File:SnowflakesWilsonBentley.jpg",
+      "title": "SnowflakesWilsonBentley.jpg",
+      "author": "Wilson A. Bentley (zm. 1931)",
+      "license": "domena publiczna",
+      "retrieved_on": "2026-12-22",
+      "changes": "wycięcie kryształów bez numerów, skala, przechylenie w 3D, łączenie w zlepki, rozmycie, barwa neutralna"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_shared_weather.py",
+      "bytes": 10179,
+      "sha256": "a8f67a2ad7b6cf21cc68233211696df893a51597b9e1184ad3f2f39b3d867919"
+    },
+    {
+      "path": "scripts/wallpapers/preview_shared_weather.py",
+      "bytes": 5842,
+      "sha256": "47d261800630e711f978415e2fee71a769651b0ca1fbb2b16cd1eb9cd9c0ceac"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-snow-day.png",
+      "bytes": 1686405,
+      "sha256": "c28f34ea4d64a44fd9955adaa0dd0432b8937799d1205b69064a4dba00db8def"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-snow-night.png",
+      "bytes": 1331323,
+      "sha256": "1949982fc7372a7159ac22638a9f3b7372b485715f5e1059213f6b0c18b3f8e5"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/mszczonow-snow-night.png",
+      "bytes": 1204308,
+      "sha256": "ee2f878d1772ccc08ac28b1c4f98e1c8cf2070aaa75badd15994182cbc48a985"
+    }
+  ],
+  "canvas_note": "Płótno 1024x1024 zgodne z kontraktem.",
+  "supersedes": {
+    "version": "v1",
+    "source_commit": "0ce19ed89456098251913ab0ff0a9759288696fb",
+    "path": "assets/wallpapers/shared/snow_particles.png"
   }
 }

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "run_id": "wallpapers-20261221T0400Z-empty-alpha-production-gate",
+  "date": "2026-12-21",
+  "source_commit": "f993b8b679d18f41a851a6aede9fb4b7f801d1fa",
+  "kind": "production_audit_tool_repair",
+  "finding": "Required PNGs with alpha_max=0 passed check_file if bytes, hashes and metadata matched; a real alpha channel alone does not establish visible content.",
+  "decision": "Reject fully invisible PNGs with EMPTY_VISIBLE_PNG; use existing documented waiver for absent role. Do not invent minimal visible pixels to bypass visual QA.",
+  "source_verified": {
+    "bytes": 12240,
+    "git_blob_sha": "559121324444c7cb809824b7c5682791e1d0ed9b",
+    "sha256": "ddbe7e24184e4b5006be6e4286bed4a62b7208988c146764a57a1c4925364a2a"
+  },
+  "tests": {
+    "command": "python -m unittest -v test_audit_assets_empty_alpha",
+    "before": {
+      "total": 8,
+      "pass": 4,
+      "fail": 4
+    },
+    "after": {
+      "total": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "fixtures": "Temporary 2x2 unit fixtures removed by TemporaryDirectory; no artwork or runtime output. Four false passes reproduced: RGBA, palette tRNS, sky and preview. Soft alpha, RGB sky, missing alpha rejection and documented waiver preserved."
+  },
+  "files": [
+    {
+      "path": "scripts/wallpapers/audit_assets.py",
+      "bytes": 12422,
+      "sha256": "be894d2549a6090297b69bf9f3679f5aeb96c0d5e36708f9e5db5f4478f4171f",
+      "git_blob_sha": "81448f76ea398621c785b4cd72e7e3ab2e42a39d"
+    },
+    {
+      "path": "scripts/wallpapers/test_audit_assets_empty_alpha.py",
+      "bytes": 2664,
+      "sha256": "d8132e15f47b11577997f506946392d5b194978d4bb57c90f9559c2a2f6ba28d",
+      "git_blob_sha": "3cb54cb649bd7a292c805179efc417458b27d669"
+    }
+  ],
+  "production_snapshot": {
+    "tasks": 610,
+    "DONE": 62,
+    "REWORK": 58,
+    "TODO": 489,
+    "REVIEW": 1,
+    "base_done": 0,
+    "scene_qa_done": 0,
+    "active_handoffs": 0,
+    "open_prs": 0,
+    "active_run": null,
+    "recorded_active_done_png_alpha_max_positive": 13
+  },
+  "limits": "DNS resolution for api.github.com and raw.githubusercontent.com failed in native environment. No complete source checkout, original art edit or new production composite. Existing recorded PNG alpha metadata is not new byte verification. No new generations, handoffs, task status or camera changes. No full production audit; semantic visual review remains mandatory.",
+  "production_ready": false,
+  "new_done": 0,
+  "new_generations": 0,
+  "new_handoffs": 0
+}

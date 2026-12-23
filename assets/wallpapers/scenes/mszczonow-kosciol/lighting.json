@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "scene_id": "mszczonow-kosciol",
+  "stage": "LIGHT",
+  "version": "mszczonow-light-v1",
+  "run_id": "wallpapers-20261222T0436Z-mszczonow-light-trunks",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/mszczonow-kosciol/base_reference.png",
+    "bytes": 917818,
+    "sha256": "9c317770cfe371c870f1ee73a314a66ca2baf09cc0ceb2477307e9d168f7f93a",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 1035337,
+    "partial_alpha_pixels": 17093,
+    "opaque_pixels": 520922
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/mszczonow-kosciol/windows_mask.png",
+      "bytes": 8399,
+      "sha256": "3356c6a10ddde9e8f64009c0fbb3546c32b8ef99ba10cae70d321b667da2b5ba",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1570972,
+      "partial_alpha_pixels": 670,
+      "opaque_pixels": 1710,
+      "role": "Szyby dwóch okien nad portalem i naświetla drzwi; bez szprosów i ram."
+    },
+    {
+      "path": "assets/wallpapers/scenes/mszczonow-kosciol/light_on_surfaces.png",
+      "bytes": 72604,
+      "sha256": "2b5bb50d4338dbd2d100217b71e4e7e86442683e81179c3cb452641f8579ceb3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 120,
+      "transparent_pixels": 1549709,
+      "partial_alpha_pixels": 23643,
+      "opaque_pixels": 0,
+      "role": "Światło z tych otworów na glifach, gzymsie, łuku portalu i bruku dziedzińca przy drzwiach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/mszczonow-kosciol/light_glow.png",
+      "bytes": 10024,
+      "sha256": "e6a9ff7332d0639d8d30ba6498fcdfb5b58bd8b8c55a71156cd3753b858a8a9c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 60,
+      "transparent_pixels": 1564775,
+      "partial_alpha_pixels": 8577,
+      "opaque_pixels": 0,
+      "role": "Słaba poświata okien, tylko na ścianie."
+    }
+  ],
+  "composition_order": [
+    "darkened trunks_back",
+    "darkened BASE",
+    "light_on_surfaces",
+    "windows_mask",
+    "light_glow",
+    "rośliny przed fasadą"
+  ],
+  "blend": "Zwykłe source-over z prostą alfą. light_on_surfaces zawiera kolor oświetlonego materiału, a siłę światła w alfie. Maska okien ma biały RGB; kolor emisji nadaje renderer.",
+  "emission_colours": {
+    "windows": {
+      "dark_glass": [
+        214,
+        142,
+        66
+      ],
+      "light_glass": [
+        255,
+        216,
+        146
+      ],
+      "modulation": "jasność szyby z BASE, zakres 60–135"
+    }
+  },
+  "sources": {
+    "windows": [
+      {
+        "id": "nave_left",
+        "bbox_xyxy": [
+          781,
+          586,
+          804,
+          612
+        ],
+        "mask_pixels": 341
+      },
+      {
+        "id": "nave_right",
+        "bbox_xyxy": [
+          867,
+          586,
+          891,
+          612
+        ],
+        "mask_pixels": 341
+      },
+      {
+        "id": "door_fanlight",
+        "bbox_xyxy": [
+          802,
+          698,
+          874,
+          732
+        ],
+        "mask_pixels": 1404
+      }
+    ],
+    "lamps": []
+  },
+  "light_model": {
+    "note": "Przybliżony model metryczny z proporcji obrazu, nie pomiar w terenie.",
+    "horizon_row": 790.0,
+    "eye_height_m": 1.42,
+    "focal_px": 1400.0,
+    "emitter": "naświetle jako mały pionowy emiter; cos·cos/d², wykładnik tonalny 0.72"
+  },
+  "depth_assignment": "Szyby i glify należą do main, bruk dziedzińca do back; światło jest przycięte przez front, więc brama pozostaje ciemna.",
+  "exclusions": [
+    "Cztery blendy obok okien są ślepe i nie świecą.",
+    "Tarcza zegara i żaluzje wieży nie świecą: brak dowodu podświetlenia.",
+    "Reflektorów elewacji i latarni nie dodano: wyszukiwanie nie dało zdjęcia nocnego, które by je potwierdzało.",
+    "Budynki boczne nie mają widocznych okien.",
+    "Księżyc, Słońce, odbicia mokrego bruku i niebo są poza LIGHT."
+  ],
+  "reference_note": "Obrysy pochodzą z zamrożonego BASE; które okna świecą, to decyzja renderera.",
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_mszczonow_light.py",
+      "bytes": 3598,
+      "sha256": "5546c0564a265f96075ba8d7e3dc902f0228cd3823e82c9f336e18cc610a55cc"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_light.py",
+      "bytes": 8711,
+      "sha256": "39564f8b0782379b35fc962115045db522342b387375379eb40da6bc8676273d"
+    },
+    {
+      "path": "scripts/wallpapers/preview_mszczonow_scene.py",
+      "bytes": 2066,
+      "sha256": "868584c73d458429bf37c95e31722ee247c170d166ece4f0c38d1ecc7173aff5"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/mszczonow-light-v1-20261222/night-light-off.png",
+      "bytes": 703805,
+      "sha256": "3f455be7721f03c530cee37db65eec62238c37f7eb842a61909e58eaa0ca2178",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "sky_night + stars, BASE x(0.34,0.40,0.56), światła wyłączone"
+    },
+    {
+      "path": "assets/wallpapers/candidates/mszczonow-light-v1-20261222/night-light-on.png",
+      "bytes": 710573,
+      "sha256": "3840d753059e19b885a6bce455688c1efe3c4aefe07db4709415d0369c8a6116",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "to samo z warstwami LIGHT"
+    },
+    {
+      "path": "assets/wallpapers/candidates/mszczonow-trunks-v1-20261222/night-trunks-light.png",
+      "bytes": 1021652,
+      "sha256": "63b06a90cb69fb59b5066c42890645c05f157f1b129454dc80b19c18bc26e0d3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "LIGHT razem z TRUNKS"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/mszczonow-kosciol/lamps_mask.png",
+      "reason": "W zamrożonym kadrze nie ma żadnej latarni ani oprawy, więc nie istnieje obrys źródła; pusta maska byłaby plikiem wyłącznie dla licznika.",
+      "evidence": "base_reference.png (sha256 9c317770…) obejrzany w pełnym kadrze; reference.json inventory.lights: „No street lamp in the main view”; zdjęcie P. Jahr 2013 obejrzane ponownie 2026-12-22: https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw_Jana_Chrzciciela_w_Mszczonowie.jpg"
+    }
+  ]
+}

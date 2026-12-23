@@ -100,6 +100,7 @@ fun DriveDeckSettingsSection() {
             stringResource(R.string.drivedeck_diagnostics_desc),
             settings.showDiagnostics,
         ) { v -> update { it.copy(showDiagnostics = v) } }
+        HuskMark()
         HorizontalDivider()
     }
 }

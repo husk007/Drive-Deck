@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "warszawa-pkin:QA",
+  "run_id": "wallpapers-20261223T0540Z-pkin-preview-qa",
+  "status": "PASS",
+  "reviewed_at": "2026-12-23T05:38:41Z",
+  "remote_readback": {
+    "commit": "5137ac0102b1f2e17c6c5a76aea5d9183f2df12a",
+    "matched": 45,
+    "total": 45,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-23T05:38:41Z"
+  },
+  "checks": [
+    {
+      "name": "25 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/warszawa-pkin/crowns_winter_back.png",
+        "assets/wallpapers/scenes/warszawa-pkin/crowns_winter_front.png",
+        "assets/wallpapers/scenes/warszawa-pkin/water_mask.png"
+      ]
+    },
+    {
+      "name": "Hashe 95 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Sześć złożeń obejrzanych w pełnym kadrze: wiosna, lato, pogodna noc, deszcz, zima, mgła",
+      "result": "PASS",
+      "evidence": "previews/*.png"
+    },
+    {
+      "name": "Wszystkie warstwy obejrzane na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Wieża z zegarem, korpus i skrzydła, okna, latarnie, korony, mokry bruk i śnieg obejrzane w powiększeniu 2x",
+      "result": "PASS",
+      "evidence": "summer_day, autumn_clear_night, autumn_rain_wet, winter_clear_snow, fog_depth"
+    }
+  ],
+  "resolved_defects": [
+    "We mgle wieża stojąca za korpusem była ostrzejsza i ciemniejsza niż korpus, bo mgła kończyła się nad attyką; warstwy mgły podwyższono."
+  ],
+  "tolerated": [
+    "Mgła jest płaską warstwą przed całym pałacem, więc wieża i korpus na tej samej wysokości kadru mają tę samą gęstość mgły.",
+    "Pełne wypełnienie ekranu 1600×720 i 1920×720 przycina wieżę; musi to rozwiązać kadrowanie w aplikacji.",
+    "Duży jesion po prawej częściowo zasłania biurowiec i ramuje kadr.",
+    "Gatunków drzew i krzewów nie potwierdzono.",
+    "Gatunków nie potwierdzono; lipy pochodzą z jednego okazu, jesiony z drugiego, różnią się odbiciem, wygięciem i skalą.",
+    "Gzyms boczny bloku przedniego (x 1066–1140) i część blach skrzydeł mają tylko cienki lub przerwany śnieg.",
+    "Latarnie i drzewa odbijają się względem linii pałacu, nie własnej stopy.",
+    "Liście wszystkich drzew pochodzą z jednej lipy.",
+    "Na zdjęciu pałac widać z innego narożnika i bliżej ulicy; układ skrzydeł w masterze jest uproszczony.",
+    "Okna boczne ryzalitu przy x 1090–1135 są wąskie i pozostają ciemne.",
+    "Oprawy iluminacji nie są widoczne w BASE; w rzeczywistości stoją na dachach uskoków.",
+    "Pozycje pojedynczych drzew są umowne; zdjęcia potwierdzają grupy młodych drzew na trawnikach i starsze drzewa przed zabudową.",
+    "W dużym powiększeniu widać pojedyncze jasne, pionowe pędy.",
+    "Wieża jest o ok. 5% niższa niż w masterze V1.",
+    "Wieżowce między Złotą 44 a pałacem i kopuła po lewej są umowne.",
+    "Wiosna i jesień to zmiana gęstości i koloru zdjęcia letniego.",
+    "Zamiast ulicy i torów na pierwszym planie jest spokojny plac z trawnikami.",
+    "Zimowy wygląd krzewów jest przyjęty; zdjęcie z kwietnia 2018 pokazuje suche niskie krzewy w innej rabacie."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu.",
+    "Ponowne porównanie ze zdjęciem w tym przebiegu; bryłę porównano przy BASE V2, a iluminację przy LIGHT V1 (23.12.2026)."
+  ]
+}

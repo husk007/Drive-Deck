@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "id": "wallpapers-20261220T2100Z-far-particle-separation",
+  "date": "2026-12-20",
+  "source_head": "12500fe5f046fd1e88aa25f0c4c31070a9ec8a1c",
+  "lease_commit": "bdaa05d5213d32fdf49efb5087bedee40ebec807",
+  "artifact_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+  "task_ids": [
+    "shared:SNOW_FALL",
+    "shared:HAIL"
+  ],
+  "decision": "ACCEPT_FOR_REPAIR",
+  "scope": "technical distant sprite selection pilot only; not canonical or production QA",
+  "method": "Decode actual 50x40 RGBA source atlases; for each 10x10 tile compute ratio of smaller to larger eigenvalue of alpha-weighted coordinate covariance. Select 8 lowest-ratio snow tiles and 8 highest-ratio hail tiles; copy complete RGBA tiles without resampling or source pixel edits to 4x2 grid. Pillow lossless optimized PNG; repeat encoding and decode compare.",
+  "artifacts": [
+    {
+      "id": "snow-far-selected-20261220",
+      "task_id": "shared:SNOW_FALL",
+      "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-selected-20261220.png",
+      "sha256": "fecc162d2433b90bcdf403ee358ca71444102109a2e3f12c8d0a5528aec9c996",
+      "bytes": 839,
+      "git_blob_sha": "ef6c1c6012fc3542253e80b5b968c35e1bf892d1",
+      "source_path": "assets/wallpapers/candidates/shared-precipitation-art-v1/snow-far-atlas-fixture.png",
+      "source_sha256": "50326a9a3abc6a7c787abb6e43cfa6cb723eb6f27c25df74838ee38d8628db63",
+      "source_bytes": 1843,
+      "selected_ids": [
+        9,
+        15,
+        8,
+        18,
+        0,
+        1,
+        19,
+        4
+      ],
+      "all_mean_roundness": 0.48366,
+      "selected_mean_roundness": 0.31474,
+      "all_mean_alpha_mass": 9.42804,
+      "selected_mean_alpha_mass": 8.73676,
+      "all_mean_peak": 174.9,
+      "selected_mean_peak": 168.25,
+      "selected_roundness_range": [
+        0.187122,
+        0.404343
+      ],
+      "width": 40,
+      "height": 20,
+      "mode": "RGBA",
+      "cell_size": [
+        10,
+        10
+      ],
+      "source_rects": [
+        [
+          40,
+          10,
+          10,
+          10
+        ],
+        [
+          0,
+          30,
+          10,
+          10
+        ],
+        [
+          30,
+          10,
+          10,
+          10
+        ],
+        [
+          30,
+          30,
+          10,
+          10
+        ],
+        [
+          0,
+          0,
+          10,
+          10
+        ],
+        [
+          10,
+          0,
+          10,
+          10
+        ],
+        [
+          40,
+          30,
+          10,
+          10
+        ],
+        [
+          40,
+          0,
+          10,
+          10
+        ]
+      ],
+      "cells": 8,
+      "source_pixel_equality": true,
+      "deterministic_replay": true,
+      "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+      "remote_full_bytes_match": true,
+      "production_ready": false
+    },
+    {
+      "id": "hail-far-selected-20261220",
+      "task_id": "shared:HAIL",
+      "path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-selected-20261220.png",
+      "sha256": "27ad6369c80b1acdf0f71569f43f8efac38429b3cbd61e7b14931bb1b8c2476e",
+      "bytes": 894,
+      "git_blob_sha": "9faa79edee54a8d829acfc76a919c5b1d341bacc",
+      "source_path": "assets/wallpapers/candidates/shared-precipitation-art-v1/hail-far-atlas-fixture.png",
+      "source_sha256": "d5a62f6f6700ff93dd49522c6a1fca7150c949541af0a2f2011abe21f6ef71f3",
+      "source_bytes": 1876,
+      "selected_ids": [
+        16,
+        19,
+        17,
+        13,
+        14,
+        12,
+        0,
+        7
+      ],
+      "all_mean_roundness": 0.62514,
+      "selected_mean_roundness": 0.73688,
+      "all_mean_alpha_mass": 12.15451,
+      "selected_mean_alpha_mass": 14.07843,
+      "all_mean_peak": 183.25,
+      "selected_mean_peak": 186.875,
+      "selected_roundness_range": [
+        0.656079,
+        0.903438
+      ],
+      "width": 40,
+      "height": 20,
+      "mode": "RGBA",
+      "cell_size": [
+        10,
+        10
+      ],
+      "source_rects": [
+        [
+          10,
+          30,
+          10,
+          10
+        ],
+        [
+          40,
+          30,
+          10,
+          10
+        ],
+        [
+          20,
+          30,
+          10,
+          10
+        ],
+        [
+          30,
+          20,
+          10,
+          10
+        ],
+        [
+          40,
+          20,
+          10,
+          10
+        ],
+        [
+          20,
+          20,
+          10,
+          10
+        ],
+        [
+          0,
+          0,
+          10,
+          10
+        ],
+        [
+          20,
+          10,
+          10,
+          10
+        ]
+      ],
+      "cells": 8,
+      "source_pixel_equality": true,
+      "deterministic_replay": true,
+      "verified_commit": "a4e897b12963a1d4a99aaae3c8e4aab497798242",
+      "remote_full_bytes_match": true,
+      "production_ready": false
+    }
+  ],
+  "pairwise_order_before": 0.7475,
+  "pairwise_order_after": 1,
+  "mean_ratio_gap_before": 0.14148,
+  "mean_ratio_gap_after": 0.42214,
+  "visual_review": "Actual before/after sheet on dark navy and light grey backgrounds, enlarged nearest-neighbor and native-size samples: selected snow is more irregular/elongated, hail more compact/round; at original scale distinction remains subtle. Selected hail also has higher alpha mass; metric is in-sample descriptive, not independent recognition accuracy.",
+  "limitations": [
+    "No approved BASE+DEPTH and no actual scene composite or motion validation in this pilot.",
+    "Full 800x640 artistic sources not accessible locally; native network DNS unavailable.",
+    "Production audit_assets and optimize_png_idat not run for this noncanonical pilot; actual PNG lossless decode equality, Python hashlib and full remote byte readback performed.",
+    "All original sources and canonical assets unchanged; selected subset reduces variety from 20 to 8 per class."
+  ],
+  "next_action": "Use selected distant source-identical subsets as optional diagnostic inputs. Do not repeat compactness selection on unchanged inputs. Obtain full 800x640 artistic atlases and an approved BASE+DEPTH; compare snowfall/hail at equal alpha mass and particle density, in actual day/night scene composites and motion, then optimize and audit final output. Existing canonical assets and prior failure conditions remain unchanged.",
+  "generations_used": 0,
+  "generations_rejected": 0,
+  "new_handoffs": 0,
+  "new_done": 0,
+  "active_handoffs": 0,
+  "production_ready": false
+}

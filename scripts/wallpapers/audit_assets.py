@@ -87,6 +87,9 @@ def check_file(root: Path, relative: str, record: dict | None,
                     "partial_alpha_pixels": sum(histogram[1:255])})
             opaque_allowed = (relative.startswith("assets/wallpapers/shared/sky_")
                               or "/previews/" in relative)
+            # An invisible PNG is not a layer; document absent roles as waivers.
+            if observed["alpha_max"] == 0:
+                errors.append(issue("EMPTY_VISIBLE_PNG"))
             if not opaque_allowed and not has_alpha:
                 errors.append(issue("MISSING_REAL_ALPHA"))
             if record is not None:
@@ -107,6 +110,13 @@ def audit(root: Path, task_ids: list[str] | None = None) -> dict:
     backlog_raw = backlog_path.read_bytes()
     backlog = json.loads(backlog_raw)
     tasks = {task["id"]: task for task in backlog["tasks"]}
+    # Owner-approved extension queue (local scenes); same record schema, IDs may not collide.
+    local_path = root / "docs/wallpapers/BACKLOG-LOCAL.json"
+    if local_path.is_file():
+        for task in json.loads(local_path.read_bytes())["tasks"]:
+            if task["id"] in tasks:
+                raise ValueError("Extension task ID collides with BACKLOG.json: " + task["id"])
+            tasks[task["id"]] = task
     selected = list(dict.fromkeys(task_ids)) if task_ids else [t["id"] for t in tasks.values() if t["status"] == "DONE"]
     report = {"schema_version": 1, "generated_at": datetime.now(timezone.utc).isoformat(),
         "root": str(root), "backlog_sha256": hashlib.sha256(backlog_raw).hexdigest(),

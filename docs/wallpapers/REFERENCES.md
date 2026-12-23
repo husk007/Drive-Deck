@@ -145,3 +145,43 @@ Zdjęcia obejrzane (miniatury 900 px); bajty zdjęć nie są kopiowane do repozy
 | mszczonow-kosciol | https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw_Jana_Chrzciciela_w_Mszczonowie.jpg | Przemysław Jahr, 2013-02-15, domena publiczna | Sylwia Botev 2022 (CC BY 3.0 PL) |
 | grodzisk-mazowiecki-kosciol | https://commons.wikimedia.org/wiki/File:Grodzisk_Maz.,_Ko%C5%9Bci%C3%B3%C5%82_p.w._%C5%9Awi%C4%99tej_Anny_03.jpg | Andrzej Błaszczak, 2021-05-13, CC BY-SA 4.0 | to samo 01 (CC BY-SA 4.0), Jan Stradowski 2007 (CC BY 3.0) |
 | skierniewice-palac-prymasowski | https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg | Piotr Kożurno, 2012-05-03, CC BY-SA 3.0 | Pko 2012 (CC BY-SA 4.0), Piotr Cyniak 2015 nocą (CC BY-SA 4.0) |
+
+### Wiskitki — supplementary planting reference (2026-12-20)
+
+- [Frontal aerial, 17.08.2022](https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_i_Plac_Wiskitki.jpg) and [side/rear aerial, same date](https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_w_Wiskitkach.jpg), SylwiaP84, CC BY-SA 4.0: visually inspected, group-level constraints only. No photograph pixels copied. Keep pinned camera and REF status unchanged; [report](audit/2026-12-20/wiskitki-aerial-planting-reference-gate.json).
+
+### Mszczonów — materiał drzew (2026-12-22)
+
+- [2021 Elv.,neue Kaiserlinde am 28.01.21-3.jpg](https://commons.wikimedia.org/wiki/File:2021_Elv.,neue_Kaiserlinde_am_28.01.21-3.jpg), Horst Bechtel, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): piksele użyte po przeróbce w `mszczonow-kosciol/trunks_back.png`. Warstwa i jej przeróbki pozostają na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. [Raport](audit/2026-12-22/mszczonow-light-v1-trunks-v1.json).
+
+### Wiskitki — materiał drzew (2026-12-22)
+
+- [Jesion wyniosły w Bobrownikach Śląskich.jpg](https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg), PanRedaktor, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): piksele użyte po przeróbce w `wiskitki-kosciol/trunks_front.png`. `trunks_back.png` używa lipy Horsta Bechtela opisanej przy Mszczonowie. Obie warstwy pozostają na CC BY-SA 4.0; aplikacja musi podać autorów, licencję i fakt zmian. [Raport](audit/2026-12-22/wiskitki-trunks-v1.json).
+
+### Grodzisk Mazowiecki i Skierniewice — materiał drzew (2026-12-22)
+
+- Lipa Horsta Bechtela i jesion użytkownika PanRedaktor, opisane wyżej przy Mszczonowie i Wiskitkach, oba [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): piksele użyte po przeróbce w `grodzisk-mazowiecki-kosciol/trunks_back.png` (tylko lipa), `grodzisk-mazowiecki-kosciol/trunks_front.png` i `skierniewice-palac-prymasowski/trunks_back.png`. Warstwy pozostają na CC BY-SA 4.0; aplikacja musi podać autorów, licencję i fakt zmian. [Raport](audit/2026-12-22/grodzisk-skierniewice-trunks-v1.json).
+
+### Grodzisk Mazowiecki — materiał koron (2026-12-22)
+
+- [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): piksele użyte po przeróbce w `crowns_spring_*`, `crowns_summer_*` i `crowns_autumn_*` Grodziska. Zasięg gałązek pochodzi z warstw pni (Horst Bechtel, PanRedaktor, CC BY-SA 4.0), dlatego warstwy koron są na CC BY-SA 4.0; aplikacja musi podać wszystkich autorów, licencje i fakt zmian. [Raport](audit/2026-12-22/grodzisk-seasons-v1.json).
+
+### Skierniewice — rośliny przy pałacu i korony (2026-12-22)
+
+- [Skierniewice palac prymasowski.jpg](https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg), Piotr Kożurno, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): piksele krzewów, iglaków i żywopłotu użyte po przeróbce w `ground_*` Skierniewic. Przeróbka na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. Pikseli pałacu nie użyto.
+- [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): liście w `crowns_*_back` Skierniewic, warunki jak dla Grodziska. [Raport](audit/2026-12-22/skierniewice-seasons-v1.json).
+
+### Mszczonów — korony i iglak (2026-12-22)
+
+- [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): liście w `crowns_spring_*`, `crowns_summer_*` i `crowns_autumn_*` Mszczonowa, warunki jak dla Grodziska.
+- [Skierniewice palac prymasowski.jpg](https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg), Piotr Kożurno, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): iglak w `crowns_*_front` Mszczonowa. Przeróbka na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. [Raport](audit/2026-12-22/mszczonow-seasons-v1.json).
+
+### Wiskitki — korony, iglaki i rabaty (2026-12-22)
+
+- [Tilia cordata, Lipa2009.jpg](https://commons.wikimedia.org/wiki/File:Tilia_cordata,_Lipa2009.jpg), ImreKiss, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): liście w `crowns_spring_*`, `crowns_summer_*` i `crowns_autumn_*` Wiskitek, warunki jak dla Grodziska.
+- [Skierniewice palac prymasowski.jpg](https://commons.wikimedia.org/wiki/File:Skierniewice_palac_prymasowski.jpg), Piotr Kożurno, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): iglaki w `crowns_*_front` i krzewy w `ground_*` Wiskitek. Przeróbka na CC BY-SA 4.0; aplikacja musi podać autora, licencję i fakt zmian. [Raport](audit/2026-12-22/wiskitki-seasons-v1.json).
+
+### Żyrardów, kościół — nasadzenia i materiał roślin (2026-12-22)
+
+- [Zdjęcie placu z 2024 r.](https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_Matki_Bo%C5%BCej_Pocieszenia_w_%C5%BByrardowie_2024.jpg), Madryczlawiek, CC BY-SA 4.0: tylko referencja układu drzew i rabat, pikseli nie użyto.
+- Lipa Horsta Bechtela, jesion użytkownika PanRedaktor, liście ImreKiss, rośliny Piotra Kożurno (opisane wyżej) oraz atlas opadłych liści ze zdjęć Dmitry Makeeva (CC BY-SA 4.0): piksele użyte po przeróbce w `zyrardow-kosciol/trunks_back.png`, `crowns_*_back.png` i `ground_*.png`. Warstwy pozostają na CC BY-SA 4.0; aplikacja musi podać autorów, licencje i fakt zmian. [Raport](audit/2026-12-22/kosciol-trunks-v1-seasons-v1.json).

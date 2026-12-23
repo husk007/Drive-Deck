@@ -1,44 +1,75 @@
 {
+  "schema_version": 2,
   "id": "shared:RAIN_HEAVY",
   "asset_version": "assets-v1",
+  "version": "v3",
+  "run_id": "wallpapers-20261222T1537Z-shared-weather",
   "path": "assets/wallpapers/shared/rain_heavy.png",
-  "width": 1280,
-  "height": 720,
-  "png": {
-    "color_type": "indexed8",
-    "bit_depth": 8,
-    "alpha": "8-bit tRNS, indexed opacity, actual transparency",
-    "alpha_min": 0,
-    "alpha_max": 255,
-    "nontransparent_pixels": 226663,
-    "border_nonzero_pixels": 891,
-    "bytes": 923506,
-    "sha256": "37bd2a34de40b5864b0a99d293bb9aa8c39d8cfbe1c1f51541524c369f70c729"
+  "width": 1024,
+  "height": 1024,
+  "bytes": 272957,
+  "sha256": "2a0cb0179e05ab7cad9f06809609b7e3c9a5899cd9197850b7d083dd57fce3bf",
+  "mode": "RGBA",
+  "alpha": {
+    "mode": "straight",
+    "min": 0,
+    "max": 207
   },
-  "art": {
-    "method": "deterministic procedural illustration rendered into PNG pixels",
-    "source_concepts": "image_gen trials produced conceptual images; the committed bytes are independent procedural redraws, not pixel-for-pixel imagegen files",
-    "style": "1550 slanted anti-aliased streaks with varied lengths and softness",
-    "purpose": "independent dense rain sprite for future movement",
-    "transparent_background": true,
-    "contains_no_buildings_or_sky": true
-  },
+  "description": "Ulewa: długie smugi o różnej grubości i jasności.",
   "compositing": {
-    "no_animation_yet": true,
-    "weather_and_wetness_independent": true,
-    "tileable": false
+    "tileable": true,
+    "axis": "xy",
+    "animation_implemented": false,
+    "night": "renderer mnoży kolor przez (0.50, 0.56, 0.70); alfa bez zmian"
   },
-  "qa": {
-    "status": "PASS",
-    "tested_on": "2026-11-22",
-    "checks": [
-      "Procedural master PNG created byte-for-byte in memory with PNG IHDR/PLTE/tRNS/IDAT/IEND, CRC-32 and zlib Adler-32",
-      "1280x720, indexed8+tRNS, actual alpha 0..255, nonzero 226663, exposed border 891 pixels",
-      "Visual composite of equivalent raster algorithm on dark navy background inspected locally; no scene or fixed weather background",
-      "GitHub tree verified PNG blob SHA 9db20cf50321df2ead9b31a179b8bfd78b0c6e9c and size 923506 bytes",
-      "Correct scope: no animation, meteorology, building or wetness baked into source"
+  "use": {
+    "plane": "daleki przebieg przed occlusion_main, bliski przed całością",
+    "suggested_scale": [
+      0.55,
+      0.8
     ],
-    "notes": "Not an astronomical/weather observation; graphic asset only.",
-    "verified_at": "2026-11-22T06:01:59.374Z"
+    "suggested_opacity": [
+      0.7,
+      0.85
+    ]
+  },
+  "sources": [
+    {
+      "path": "assets/wallpapers/candidates/recovered-qa-2026-11-27/rain/master.png",
+      "bytes": 503758,
+      "sha256": "19e0988f9bc2dade8f415789b72e7228c95b0f615b88ecfcc0ac8647d4493c9c",
+      "origin": "odzyskany master ImageGen projektu",
+      "license": "własny materiał projektu"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_shared_weather.py",
+      "bytes": 10179,
+      "sha256": "a8f67a2ad7b6cf21cc68233211696df893a51597b9e1184ad3f2f39b3d867919"
+    },
+    {
+      "path": "scripts/wallpapers/preview_shared_weather.py",
+      "bytes": 5842,
+      "sha256": "47d261800630e711f978415e2fee71a769651b0ca1fbb2b16cd1eb9cd9c0ceac"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-rain-heavy-day.png",
+      "bytes": 2260479,
+      "sha256": "5dbb74f9d06a10c38ab399250d635aecbec289718f501d0a1bcdb893c85c734d"
+    },
+    {
+      "path": "assets/wallpapers/candidates/shared-weather-v3-20261222/grodzisk-rain-heavy-night.png",
+      "bytes": 1825912,
+      "sha256": "ddcf331703f96c96861b998590d4a8ac3188f1be0e80a808dba20f41309db096"
+    }
+  ],
+  "canvas_note": "Płótno 1024x1024 zgodne z kontraktem.",
+  "supersedes": {
+    "version": "v1",
+    "source_commit": "0ce19ed89456098251913ab0ff0a9759288696fb",
+    "path": "assets/wallpapers/shared/rain_heavy.png"
   }
 }

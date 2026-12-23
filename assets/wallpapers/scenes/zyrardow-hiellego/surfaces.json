@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "scene_id": "zyrardow-hiellego",
+  "stage": "SURFACE",
+  "version": "hiellego-surface-v1",
+  "run_id": "wallpapers-20261222T2035Z-hiellego-light-surface",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/zyrardow-hiellego/base_reference.png",
+    "bytes": 2837526,
+    "sha256": "aaa061e5c37050a54dd2f712be865398494607e0266be298db866c1447841f30",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 220654,
+    "partial_alpha_pixels": 13810,
+    "opaque_pixels": 1338888
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/wetness_mask.png",
+      "bytes": 243862,
+      "sha256": "0d43e9eba0a039982191aa1aa54c88f90810784b7bda47a144e78c1d30b3b026",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 346499,
+      "partial_alpha_pixels": 910748,
+      "opaque_pixels": 316105,
+      "role": "Podatność na zamoczenie: kolor RGB to klasa materiału, alfa to siła. Bez deszczu, kałuż i odbić."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/snow_cover_back.png",
+      "bytes": 99983,
+      "sha256": "35927f9e1bf7ea4816b1abbf40168810cd00fa470eb814e1c168adad60655602",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1542043,
+      "partial_alpha_pixels": 19278,
+      "opaque_pixels": 12031,
+      "role": "Śnieg na dachach, gzymsach, parapetach, balustradach okien, nadokiennikach, kinkietach, kładce oraz na ulicy i dachach za kładką."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/snow_cover_front.png",
+      "bytes": 533798,
+      "sha256": "08605b71ffd9f75581ede1abf27b66112e1dc0999cc3a45a111ee7cdc85d9ac2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1228106,
+      "partial_alpha_pixels": 342103,
+      "opaque_pixels": 3143,
+      "role": "Śnieg na jezdni z czterema koleinami, obu chodnikach z wydeptaną ścieżką, murku i barierce, pachołkach, stojakach, skrzynce i gałęziach drzew.",
+      "license": "CC BY-SA 4.0; kształt śniegu na zieleni donic wynika z ground_winter.png (Piotr Kożurno, CC BY-SA 3.0)"
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "bruk jezdni i płyty chodników",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 1.0,
+      "pixels": 316177,
+      "max_darkening": 0.36,
+      "gloss": "połysk i odbicie; siła według jasności kostki"
+    },
+    {
+      "id": "brick",
+      "name": "cegła obu fasad, cokół barierki",
+      "rgb": [
+        200,
+        90,
+        60
+      ],
+      "wettability": 0.42,
+      "pixels": 443561,
+      "max_darkening": 0.15,
+      "gloss": "tylko ściemnienie"
+    },
+    {
+      "id": "stone",
+      "name": "kamień i beton: parter lewej przędzalni, kładka, blok wieżowy, pachołki",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.6,
+      "pixels": 320366,
+      "max_darkening": 0.22,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "roof_sheet",
+      "name": "blacha dachu kładki i niskiego skrzydła",
+      "rgb": [
+        90,
+        90,
+        110
+      ],
+      "wettability": 0.85,
+      "pixels": 3284,
+      "max_darkening": 0.3,
+      "gloss": "słaby połysk"
+    },
+    {
+      "id": "metal",
+      "name": "ramy okien, balustrady, barierka, stojaki, kinkiety, skrzynka",
+      "rgb": [
+        40,
+        40,
+        40
+      ],
+      "wettability": 0.55,
+      "pixels": 141718,
+      "max_darkening": 0.2,
+      "gloss": "drobny połysk krawędzi"
+    }
+  ],
+  "unwettable": "Szyby okien i wyloty kinkietów mają alfę 0.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces poza front i windows_mask w nocy",
+    "BASE front",
+    "light_on_surfaces w front",
+    "trunks_front",
+    "crowns_<season>_front",
+    "ground_<season>",
+    "snow_cover_front"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front. snow_cover_front ma otwory na pnie i paliki.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "seasons": "Warstwy pasują do WINTER. Przy innych porach roku śnieg na gałęziach nie pasuje do liści.",
+    "excluded": [
+      "pionowe ściany, okna i drzwi",
+      "rury spustowe",
+      "poręcz tarasu",
+      "pnie i paliki",
+      "boki pachołków"
+    ],
+    "path": "Cztery koleiny na jezdni; wydeptane pasy na obu chodnikach."
+  },
+  "ground_model": {
+    "note": "Ta sama przybliżona geometria co w lighting.json, nie pomiar w terenie.",
+    "horizon_row": 668.0,
+    "vanishing_x": 570.0,
+    "eye_height_m": 1.6,
+    "focal_px": 1100.0,
+    "contact_rows": {
+      "0": 880,
+      "200": 793,
+      "300": 748,
+      "400": 705,
+      "480": 672,
+      "520": 668,
+      "790": 688,
+      "905": 697,
+      "1190": 731,
+      "1515": 768,
+      "1672": 780
+    }
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło kinkietów bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia liczy renderer tylko dla klasy paving i poza roślinami, względem stopy ściany w danej kolumnie (contact_rows: x → y).",
+  "vegetation_wetness": "Drzewa i zieleń donic ciemnieją równo, z siłą 0,5, zamiast klasy zasłoniętego materiału.",
+  "water": "W kadrze nie ma rzeki, stawu ani fontanny.",
+  "sources": "Materiał śniegu jest własny (kod projektu). Żaden obcy piksel nie wszedł do warstw; w tym przebiegu nie pobierano plików z sieci.",
+  "tolerated": [
+    "Granica śniegu przy prawej fasadzie zostawia wąski suchy pas pod ścianą.",
+    "Najdalsze pachołki za kładką nie mają osobnych czap, bo mają kilka pikseli.",
+    "W odbiciu w podglądzie nie ma pachołków i barierki."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 945,
+    "street_covered_percent": 99.4,
+    "wetness_on_glass_px": 0,
+    "snow_back_over_solid_front_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_light.py",
+      "bytes": 11513,
+      "sha256": "76604c34da47662df60ea102423c6ec8403d8861b2df74cd8f5c690677c9e296"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 13686,
+      "sha256": "a7dc8f7fee52199f19ff6c9f71942ce4d6ab7f7b8a00164d1e7a86afc409644e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/hiellego-surface-v1-20261222/day-snow.png",
+      "bytes": 2504545,
+      "sha256": "a7c0fe7a706833e145539baaaccb5c6229cd8548eff181913e5e87c09a6c9d07",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "WINTER i obie warstwy śniegu"
+    },
+    {
+      "path": "assets/wallpapers/candidates/hiellego-surface-v1-20261222/night-snow.png",
+      "bytes": 1901940,
+      "sha256": "940d424b379441addf87c7786844be50a751ba232d5c12325bb29eb18743cf19",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "jak wyżej, z LIGHT"
+    },
+    {
+      "path": "assets/wallpapers/candidates/hiellego-surface-v1-20261222/day-wet-autumn.png",
+      "bytes": 2504530,
+      "sha256": "1c3f716a5610649859074aa33d6b68cd95cc69626970f0a052cff48e28006a97",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "AUTUMN, mokro bez deszczu"
+    },
+    {
+      "path": "assets/wallpapers/candidates/hiellego-surface-v1-20261222/night-wet-autumn.png",
+      "bytes": 1902524,
+      "sha256": "791b09f183e10ddf90c3ca754adc384f2131ba9f6d2acdf2a46061f14098ec4c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "AUTUMN, mokro bez deszczu, z LIGHT"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/zyrardow-hiellego/water_mask.png",
+      "reason": "W wybranym kadrze nie ma żadnej wody. Pusta maska byłaby plikiem wyłącznie dla licznika.",
+      "evidence": "camera.json; obejrzany kompozyt assets/wallpapers/candidates/hiellego-surface-v1-20261222/day-wet-autumn.png"
+    }
+  ]
+}

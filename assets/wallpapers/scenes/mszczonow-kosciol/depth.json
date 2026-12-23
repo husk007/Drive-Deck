@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "scene_id": "mszczonow-kosciol",
+  "stage": "DEPTH",
+  "version": "mszczonow-depth-v1",
+  "run_id": "wallpapers-20261222T0136Z-mszczonow-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/mszczonow-kosciol/base_reference.png",
+    "bytes": 917818,
+    "sha256": "9c317770cfe371c870f1ee73a314a66ca2baf09cc0ceb2477307e9d168f7f93a",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 1035337,
+    "partial_alpha_pixels": 17093,
+    "opaque_pixels": 520922
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości. Pod częściowo kryjącymi prętami plany back i main trwają pod front.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/mszczonow-kosciol/occlusion_back.png",
+      "bytes": 11162,
+      "sha256": "22fe7cf2eb3e6e1aef680ac6b212686b4b2321f77cce5bb8d370539aa9f03c63",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1514609,
+      "partial_alpha_pixels": 1626,
+      "opaque_pixels": 57117,
+      "role": "Budynki boczne, żywopłot i grunt dziedzińca, także bruk widoczny przez bramę."
+    },
+    {
+      "path": "assets/wallpapers/scenes/mszczonow-kosciol/occlusion_main.png",
+      "bytes": 26382,
+      "sha256": "d1e205ed2bcb797dc88b01fd187ec548d2628fab1dde61ac4e1778bf02beb1ac",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1288370,
+      "partial_alpha_pixels": 5200,
+      "opaque_pixels": 279782,
+      "role": "Kościół z prześwitami latarni."
+    },
+    {
+      "path": "assets/wallpapers/scenes/mszczonow-kosciol/occlusion_front.png",
+      "bytes": 70376,
+      "sha256": "d9b27210d9321ce3de76c4898543c9863d8d260b137a6a238f88efd4486477c6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1344203,
+      "partial_alpha_pixels": 45126,
+      "opaque_pixels": 184023,
+      "role": "Płot, słupy z urnami, brama, mur, schody i bruk ulicy."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "large_trees_behind_yard",
+    "occlusion_back",
+    "large_trees_in_yard",
+    "occlusion_main",
+    "spruce_and_small_tree_before_facade",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "back + main + front, rozdzielone maskami",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trees": "drzewa dziedzińca po back, świerk i małe drzewo po main; wszystkie przycinaj przez occlusion_front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_mszczonow_depth.py",
+      "bytes": 4525,
+      "sha256": "77c846bc3c234f7ff91e665aaf6a013c73a6875cf801dbe6afedffdfd7157afa"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 2866,
+      "sha256": "ad30c136fc1e1fd107d5568ae1219389b5d8ec16d863677bb8f914be89832986"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/mszczonow-depth-v1-20261222/fog-behind-church.png",
+      "bytes": 841780,
+      "sha256": "e809895647c4558f31973c4ddb59edeab17f2f20b7f4398c133fdb3e18666eca",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/mszczonow-depth-v1-20261222/fog-behind-wall.png",
+      "bytes": 841413,
+      "sha256": "d728852f519dda6b2b900f8a56b9a33257acffa3a2ee2d5431062b4b709a5166",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/mszczonow-depth-v1-20261222/particles-behind-church-night.png",
+      "bytes": 629760,
+      "sha256": "6ae007a78890011590b289ed1224fbd4a51142f1ce98c3fd47ef9ddd5c23fa32",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 193,
+    "planes_vs_base_note": "Różnice tylko na miękkich stykach dwóch planów."
+  },
+  "known_limits": [
+    "Maskę prętów bramy wyznaczono z kontrastu obrazu, a przed ciemnymi drzwiami z położenia prętów."
+  ],
+  "output_waivers": []
+}

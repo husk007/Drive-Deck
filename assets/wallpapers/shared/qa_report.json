@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "shared:QA",
+  "run_id": "wallpapers-20261222T1637Z-shared-close",
+  "status": "PASS",
+  "reviewed_at": "2026-12-22T16:54:06Z",
+  "remote_readback": {
+    "commit": "8d83ac500787a68e9cc73bd0354c5b88f9ae8ce4",
+    "matched": 43,
+    "total": 43,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-22T16:54:05Z"
+  },
+  "checks": [
+    {
+      "name": "20 materiałów: dekodowanie, wymiary, alfa i metadane",
+      "result": "PASS"
+    },
+    {
+      "name": "Materiały obejrzane na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "assets/wallpapers/shared/previews/contact_sheet.png"
+    },
+    {
+      "name": "Szwy czterech materiałów z deklaracją powtarzalności",
+      "result": "PASS",
+      "evidence": "assets/wallpapers/shared/previews/tile_edges.png"
+    },
+    {
+      "name": "Atlasy śniegu, gradu, rozbryzgów i liści: brak pustych komórek, alfa 0 na brzegach komórek",
+      "result": "PASS"
+    },
+    {
+      "name": "Rzeczywiste złożenia: dzień, noc, deszcz, śnieg i mgła na czterech zaakceptowanych scenach lokalnych, spadające liście na Grodzisku i Wiskitkach",
+      "result": "PASS",
+      "evidence": [
+        "assets/wallpapers/candidates/shared-leaves-v2-20261222/",
+        "assets/wallpapers/scenes/wiskitki-kosciol/previews/",
+        "assets/wallpapers/scenes/mszczonow-kosciol/previews/"
+      ],
+      "note": "Złożenia Skierniewic i część Grodziska obejrzano roboczo; ich pliki powstaną w etapie PREVIEW tych scen."
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "Licencje i autorzy",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w shared.zip"
+    }
+  ],
+  "resolved_defects": [
+    {
+      "asset": "leaf_particles",
+      "was": "płaskie jednokolorowe sylwetki",
+      "now": "64 liście ze skanów, z nerwami, wygięciem i światłem"
+    },
+    {
+      "asset": "splash_particles",
+      "was": "kropkowane elipsy; błąd przeoczony przy wcześniejszym DONE",
+      "now": "64 uderzenia w czterech fazach"
+    },
+    {
+      "asset": "sun_halo",
+      "was": "widoczny rant; błąd przeoczony przy wcześniejszym DONE",
+      "now": "ciągły spadek jasności"
+    }
+  ],
+  "tolerated": [
+    "Gwiazdy, śnieg, mgła, deszcz i rozbryzgi są prawie białe, więc na jasnym tle znikają; to cecha materiału.",
+    "cloud_overcast jest półprzezroczysta i zanika przy brzegach płótna: kompozytor musi dać szary podkład i powiększyć ją poza kadr.",
+    "moon_disc, cloud_cumulus i stars mają na brzegu alfę 1–2 z 255, niewidoczną.",
+    "fog i rain mają alfę na brzegu, bo tam łączą się kolejne kopie.",
+    "sky_dawn i sky_dusk obejrzano tylko na arkuszu, nie w złożeniu ze sceną.",
+    "Gwiazdy są nieco za duże i miękkie w kadrze 1672x941."
+  ],
+  "not_tested": [
+    "animacja i renderer aplikacji",
+    "wydajność na urządzeniu"
+  ]
+}

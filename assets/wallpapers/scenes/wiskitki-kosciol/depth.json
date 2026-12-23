@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "scene_id": "wiskitki-kosciol",
+  "stage": "DEPTH",
+  "version": "wiskitki-depth-v1",
+  "run_id": "wallpapers-20261222T0036Z-wiskitki-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/wiskitki-kosciol/base_reference.png",
+    "bytes": 1331189,
+    "sha256": "cf89bf39c9bc9d5bb2b6a2e53e9ae7022094858c6bc07670c1f0bbc8647862eb",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 884069,
+    "partial_alpha_pixels": 11678,
+    "opaque_pixels": 677605
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości. Pod częściowo kryjącymi prętami plany back i main trwają pod front.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_back.png",
+      "bytes": 21030,
+      "sha256": "c79a79cfded5c1a534a98be3dc993248d729b5d12582b4c2289f864e8f65dea0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1490671,
+      "partial_alpha_pixels": 2415,
+      "opaque_pixels": 80266,
+      "role": "Domy, odległy pas drzew, tylne ogrodzenie i grunt za płotem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_main.png",
+      "bytes": 38464,
+      "sha256": "509bb147e57bebd4e4a0f2db840a7f657cc50b752958f5d3c423515d6774f500",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1204611,
+      "partial_alpha_pixels": 8113,
+      "opaque_pixels": 360628,
+      "role": "Kościół i wolnostojąca dzwonnica z dzwonem i prześwitem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/wiskitki-kosciol/occlusion_front.png",
+      "bytes": 71971,
+      "sha256": "a7fea1788168971d6a15d147be522af3548b25bfc4bd4908b71b81c7ab70ddf3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1312197,
+      "partial_alpha_pixels": 24413,
+      "opaque_pixels": 236742,
+      "role": "Płot ze słupami i prętami, furta, latarnia, ławki i bruk placu."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "trees_between_belfry_and_church",
+    "occlusion_main",
+    "conifers_before_facade",
+    "occlusion_front",
+    "front_beds"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "back + main + front, rozdzielone maskami",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trees": "drzewa między dzwonnicą i kościołem po back, iglaki przed fasadą po main; wszystkie przycinaj przez occlusion_front",
+    "front_beds": "rośliny rabat na placu rysuj po front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_wiskitki_depth.py",
+      "bytes": 6204,
+      "sha256": "3a15e4eec7d4e14063d7ea7cf46bd5d49982e0e0096de9b452a3c338b0a59892"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 2866,
+      "sha256": "ad30c136fc1e1fd107d5568ae1219389b5d8ec16d863677bb8f914be89832986"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/wiskitki-depth-v1-20261222/fog-behind-church.png",
+      "bytes": 1191941,
+      "sha256": "37b9974dcca36ca14038a02c78a115337acc77ab113becd7c5e260862599c32d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wiskitki-depth-v1-20261222/fog-behind-wall.png",
+      "bytes": 1191580,
+      "sha256": "cee7b8e68148b4e530bb918430e3d1c233b6dd91dc0c1998aa493f21725a2c04",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wiskitki-depth-v1-20261222/particles-behind-church-night.png",
+      "bytes": 897738,
+      "sha256": "060218f5a10a258a671595755335abd899533efcca0ed266dd951d4a766e25cf",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 36,
+    "planes_vs_base_note": "Różnice tylko na miękkich stykach dwóch planów, niewidoczne w pełnym kadrze."
+  },
+  "known_limits": [
+    "Pręty furty na tle ciemnych drzwi odtworzono z rytmu prętów, nie z kontrastu obrazu."
+  ],
+  "output_waivers": []
+}
