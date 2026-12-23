@@ -67,8 +67,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
-    "DONE": 134,
+    "IN_PROGRESS": 0,
+    "DONE": 143,
     "REWORK": 41,
     "BLOCKED": 0,
     "TODO": 410,
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-23",
   "status_counts": {
-    "DONE": 134,
+    "DONE": 143,
     "REWORK": 41,
     "TODO": 410,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
+    "IN_PROGRESS": 0,
     "N_A": 16
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -24916,7 +24916,7 @@
       "id": "lodz-manufaktura:TRUNKS",
       "scene_id": "lodz-manufaktura",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lodz-manufaktura:BASE",
         "lodz-manufaktura:DEPTH"
@@ -24926,27 +24926,82 @@
         "assets/wallpapers/scenes/lodz-manufaktura/trunks_front.png",
         "assets/wallpapers/scenes/lodz-manufaktura/vegetation_anchors.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/trunks_front.png",
+          "bytes": 39617,
+          "sha256": "8a4ee88fe6780091905764cc15655ac2764fbabddf3c980c08ae8bc5bf137519",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 249,
+          "transparent_pixels": 1564078,
+          "partial_alpha_pixels": 9274,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/trunks_front.png",
+          "git_blob_sha": "86ceef70b7ae99e5f1d90917f58fe6c6ac8a8cab",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/vegetation_anchors.json",
+          "bytes": 5417,
+          "sha256": "210d17eb5f1da905718b570fcc3356d154d286cec44207998d496f27b9f7ea00",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/vegetation_anchors.json",
+          "git_blob_sha": "68a75f553610eede2ea8cf93baaed3e158bbf70c",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T16:53:55Z",
+        "checks": [
+          {
+            "name": "Cztery krzewy w donicach obejrzane na BASE, jasnym i ciemnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Stopy pędów zasłonięte przednią ścianą donicy",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/trunks_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w czterech donicach przed budynkiem, w planie między main i front.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: cztery donice)"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 110,
-      "lease": {
-        "run_id": "wallpapers-20261223T1640Z-lodz-scene",
-        "started_at": "2026-12-23T16:37:24Z",
-        "heartbeat_at": "2026-12-23T16:37:24Z",
-        "expires_at": "2026-12-23T18:37:24Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T16:37:24Z",
+      "lease": null,
+      "updated_at": "2026-12-23T16:53:55Z",
       "attempts": 1
     },
     {
       "id": "lodz-manufaktura:SPRING",
       "scene_id": "lodz-manufaktura",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lodz-manufaktura:BASE",
         "lodz-manufaktura:DEPTH",
@@ -24958,29 +25013,89 @@
         "assets/wallpapers/scenes/lodz-manufaktura/ground_spring.png",
         "assets/wallpapers/scenes/lodz-manufaktura/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/crowns_spring_front.png",
+          "bytes": 33422,
+          "sha256": "fcceaf5b9c0d4eb24b0aba01df921f2fc83d8a4fa7f30a3a00362398016971c8",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 235,
+          "transparent_pixels": 1568559,
+          "partial_alpha_pixels": 4793,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/crowns_spring_front.png",
+          "git_blob_sha": "8e47d963b3c265d579146833bd63827559afc70e",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/season_spring.json",
+          "bytes": 5485,
+          "sha256": "4078c28aa4deea8f6d5370e8881003543b5555be65a4d80b468514225ed1be27",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/season_spring.json",
+          "git_blob_sha": "c4c53170d4e6f7f08e55582c6e44ed567e7967da",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T16:53:55Z",
+        "checks": [
+          {
+            "name": "Liście obejrzane w zbliżeniu na wszystkich czterech krzewach",
+            "result": "PASS"
+          },
+          {
+            "name": "Złożenie dzienne obejrzane w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/crowns_spring_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w czterech donicach przed budynkiem, w planie między main i front.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: cztery donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/ground_spring.png",
+            "reason": "Rynek jest w całości wybrukowany: bez trawnika i rabat; ziemi w donicach nie widać znad ich krawędzi.",
+            "evidence": "reference.json (inventory.grass); camera.json"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 111,
-      "lease": {
-        "run_id": "wallpapers-20261223T1640Z-lodz-scene",
-        "started_at": "2026-12-23T16:37:24Z",
-        "heartbeat_at": "2026-12-23T16:37:24Z",
-        "expires_at": "2026-12-23T18:37:24Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T16:37:24Z",
+      "lease": null,
+      "updated_at": "2026-12-23T16:53:55Z",
       "attempts": 1
     },
     {
       "id": "lodz-manufaktura:SUMMER",
       "scene_id": "lodz-manufaktura",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lodz-manufaktura:BASE",
         "lodz-manufaktura:DEPTH",
@@ -24992,29 +25107,89 @@
         "assets/wallpapers/scenes/lodz-manufaktura/ground_summer.png",
         "assets/wallpapers/scenes/lodz-manufaktura/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/crowns_summer_front.png",
+          "bytes": 40433,
+          "sha256": "a9be05bdec74a0cce9b352553c33ad42fbe3944feac19617b2fc72c6b6e3b529",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1564366,
+          "partial_alpha_pixels": 3933,
+          "opaque_pixels": 5053,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/crowns_summer_front.png",
+          "git_blob_sha": "806c04bdf30e36025b0a4b0c50f2b286bc58e489",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/season_summer.json",
+          "bytes": 5404,
+          "sha256": "809454fe882a5c94ed404542a41235235d7163e329a29b468b38b65f0a0982e3",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/season_summer.json",
+          "git_blob_sha": "ad5ca8b04953266aa8bc39739180ecc3c6579f91",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T16:53:55Z",
+        "checks": [
+          {
+            "name": "Liście obejrzane w zbliżeniu na wszystkich czterech krzewach",
+            "result": "PASS"
+          },
+          {
+            "name": "Złożenie dzienne obejrzane w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/crowns_summer_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w czterech donicach przed budynkiem, w planie między main i front.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: cztery donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/ground_summer.png",
+            "reason": "Rynek jest w całości wybrukowany: bez trawnika i rabat; ziemi w donicach nie widać znad ich krawędzi.",
+            "evidence": "reference.json (inventory.grass); camera.json"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 112,
-      "lease": {
-        "run_id": "wallpapers-20261223T1640Z-lodz-scene",
-        "started_at": "2026-12-23T16:37:24Z",
-        "heartbeat_at": "2026-12-23T16:37:24Z",
-        "expires_at": "2026-12-23T18:37:24Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T16:37:24Z",
+      "lease": null,
+      "updated_at": "2026-12-23T16:53:55Z",
       "attempts": 1
     },
     {
       "id": "lodz-manufaktura:AUTUMN",
       "scene_id": "lodz-manufaktura",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lodz-manufaktura:BASE",
         "lodz-manufaktura:DEPTH",
@@ -25026,29 +25201,89 @@
         "assets/wallpapers/scenes/lodz-manufaktura/ground_autumn.png",
         "assets/wallpapers/scenes/lodz-manufaktura/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/crowns_autumn_front.png",
+          "bytes": 38956,
+          "sha256": "3ec7f50daf41535670b75b16449966634a3375fa19662650701aa216bcdc5d6e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1566871,
+          "partial_alpha_pixels": 5281,
+          "opaque_pixels": 1200,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/crowns_autumn_front.png",
+          "git_blob_sha": "8eb6289f0ea520b9716fba125e499aef14e59a32",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/season_autumn.json",
+          "bytes": 5512,
+          "sha256": "f2b2d534f1221c5eae1e6d22f9630302e64b6ff0d648224edc83780a69b347f6",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/season_autumn.json",
+          "git_blob_sha": "681d4dda150a29de1080300ab96ed423e7a43327",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T16:53:55Z",
+        "checks": [
+          {
+            "name": "Liście obejrzane w zbliżeniu na wszystkich czterech krzewach",
+            "result": "PASS"
+          },
+          {
+            "name": "Złożenie dzienne obejrzane w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/crowns_autumn_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w czterech donicach przed budynkiem, w planie między main i front.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: cztery donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/ground_autumn.png",
+            "reason": "Rynek jest w całości wybrukowany: bez trawnika i rabat; ziemi w donicach nie widać znad ich krawędzi.",
+            "evidence": "reference.json (inventory.grass); camera.json"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 113,
-      "lease": {
-        "run_id": "wallpapers-20261223T1640Z-lodz-scene",
-        "started_at": "2026-12-23T16:37:24Z",
-        "heartbeat_at": "2026-12-23T16:37:24Z",
-        "expires_at": "2026-12-23T18:37:24Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T16:37:24Z",
+      "lease": null,
+      "updated_at": "2026-12-23T16:53:55Z",
       "attempts": 1
     },
     {
       "id": "lodz-manufaktura:WINTER",
       "scene_id": "lodz-manufaktura",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lodz-manufaktura:BASE",
         "lodz-manufaktura:DEPTH",
@@ -25060,29 +25295,69 @@
         "assets/wallpapers/scenes/lodz-manufaktura/ground_winter.png",
         "assets/wallpapers/scenes/lodz-manufaktura/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/season_winter.json",
+          "bytes": 3814,
+          "sha256": "f5fe94aedf9acac01c7643c8f961910584ef3c75730283948d12fc31ee43d0c6",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/season_winter.json",
+          "git_blob_sha": "1e4fdea7da945976bfb61e7f37f37f5ea6ae9a11",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T16:53:55Z",
+        "checks": [
+          {
+            "name": "Bezlistne krzewy ze śniegiem obejrzane w dzień i w nocy",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/crowns_winter_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w czterech donicach przed budynkiem, w planie między main i front.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: cztery donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/crowns_winter_front.png",
+            "reason": "Krzewy są liściaste i zimą bezlistne; gałęzie są w trunks_front.png.",
+            "evidence": "vegetation_anchors.json; assets/wallpapers/candidates/lodz-surface-v1-20261223/day-snow.png"
+          },
+          {
+            "path": "assets/wallpapers/scenes/lodz-manufaktura/ground_winter.png",
+            "reason": "Rynek jest w całości wybrukowany: bez trawnika i rabat; ziemi w donicach nie widać znad ich krawędzi.",
+            "evidence": "reference.json (inventory.grass); camera.json"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 114,
-      "lease": {
-        "run_id": "wallpapers-20261223T1640Z-lodz-scene",
-        "started_at": "2026-12-23T16:37:24Z",
-        "heartbeat_at": "2026-12-23T16:37:24Z",
-        "expires_at": "2026-12-23T18:37:24Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T16:37:24Z",
+      "lease": null,
+      "updated_at": "2026-12-23T16:53:55Z",
       "attempts": 1
     },
     {
       "id": "lodz-manufaktura:LIGHT",
       "scene_id": "lodz-manufaktura",
       "stage": "LIGHT",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lodz-manufaktura:BASE",
         "lodz-manufaktura:DEPTH"
@@ -25094,28 +25369,144 @@
         "assets/wallpapers/scenes/lodz-manufaktura/light_glow.png",
         "assets/wallpapers/scenes/lodz-manufaktura/lighting.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/windows_mask.png",
+          "bytes": 268168,
+          "sha256": "239757f56912296d22b079cd2515df2375cd7136f73f6de0bc09e11d61aaa1d8",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1376563,
+          "partial_alpha_pixels": 196341,
+          "opaque_pixels": 448,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/windows_mask.png",
+          "git_blob_sha": "2a90b5f6af90ee6e285305de3f296f65b87a2e1e",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/lamps_mask.png",
+          "bytes": 7147,
+          "sha256": "484622f78729860df3b0bcf656175d3737e08c0b0987f002b556e2e6192e95f0",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1572542,
+          "partial_alpha_pixels": 287,
+          "opaque_pixels": 523,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/lamps_mask.png",
+          "git_blob_sha": "ae196db7ccccc373ad6fa6e194aed62a684b7fbf",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/light_on_surfaces.png",
+          "bytes": 2465347,
+          "sha256": "4897aa72a170e61a018d824fba9f1c53324f49f272a72789531e1ed6f6c30882",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 240,
+          "transparent_pixels": 556701,
+          "partial_alpha_pixels": 1016651,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/light_on_surfaces.png",
+          "git_blob_sha": "cd707da8e910cb2cf9a4942da2acfaac5ee24e54",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/light_glow.png",
+          "bytes": 142814,
+          "sha256": "c898e41143ca91e7bfec6205b3934da9df94bf38fddb924962f386f782290034",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 140,
+          "transparent_pixels": 830707,
+          "partial_alpha_pixels": 742645,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/light_glow.png",
+          "git_blob_sha": "21282445f52a5a9de28d6a0adfe479b9ec9af002",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/lighting.json",
+          "bytes": 23178,
+          "sha256": "8ab691a7c04fc9b6124c6bbbded90ab343afb134e5b0ffdf5b4516a1982fd2eb",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/lighting.json",
+          "git_blob_sha": "fb90f56bcc494ad787eb40420c5f60bb14b12c99",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T16:53:55Z",
+        "checks": [
+          {
+            "name": "Maska okien i latarni obejrzana; ramy główne bez emisji",
+            "result": "PASS"
+          },
+          {
+            "name": "Kompozyt nocny obejrzany w pełnym kadrze i trzech zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Układ iluminacji umowny, bez porównania ze zdjęciem nocnym (zapisane jako tolerowane)",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 115,
-      "lease": {
-        "run_id": "wallpapers-20261223T1640Z-lodz-scene",
-        "started_at": "2026-12-23T16:37:24Z",
-        "heartbeat_at": "2026-12-23T16:37:24Z",
-        "expires_at": "2026-12-23T18:37:24Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T16:37:24Z",
+      "lease": null,
+      "updated_at": "2026-12-23T16:53:55Z",
       "attempts": 1
     },
     {
       "id": "lodz-manufaktura:SURFACE",
       "scene_id": "lodz-manufaktura",
       "stage": "SURFACE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lodz-manufaktura:BASE",
         "lodz-manufaktura:DEPTH",
@@ -25132,28 +25523,144 @@
         "assets/wallpapers/scenes/lodz-manufaktura/water_mask.png",
         "assets/wallpapers/scenes/lodz-manufaktura/surfaces.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/wetness_mask.png",
+          "bytes": 61713,
+          "sha256": "e339691a4523ca3459823424101bde5fe858d9441293421ee48a85816834ed5a",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 217,
+          "transparent_pixels": 755730,
+          "partial_alpha_pixels": 817622,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/wetness_mask.png",
+          "git_blob_sha": "8faccc891f8e378119d11676eca380c793f0f161",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/snow_cover_back.png",
+          "bytes": 78605,
+          "sha256": "202fa005019b81ebaad455beb9f5db424b9c01bdbb7597ada3e891d33eac9c67",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 254,
+          "transparent_pixels": 1546686,
+          "partial_alpha_pixels": 26666,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/snow_cover_back.png",
+          "git_blob_sha": "4457676bafe35f84b9683d94bce6131fad3cde6b",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/snow_cover_front.png",
+          "bytes": 389315,
+          "sha256": "00182df491861ad6db57681bed2d56fac93a7177d8b3fd4be83459291ec212ea",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 254,
+          "transparent_pixels": 1332652,
+          "partial_alpha_pixels": 240700,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/snow_cover_front.png",
+          "git_blob_sha": "c87904c87865ac65ccf37f0086ba6fc46fb05fbd",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/water_mask.png",
+          "bytes": 6505,
+          "sha256": "960120503169854ba07b4b3baf117ddf93ce6a2da80f9b4646e0c63bd99df635",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1563482,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 9870,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/water_mask.png",
+          "git_blob_sha": "86c2a8845a08d7a56acd57c611152cb7763ea277",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/surfaces.json",
+          "bytes": 9470,
+          "sha256": "fb22c64f57a8b86595b46a9144e22d69f73181cb44f54bca16b5b039145ee177",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/surfaces.json",
+          "git_blob_sha": "2c524ea31224134fea2c992e9575ad619e6a527f",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T16:53:55Z",
+        "checks": [
+          {
+            "name": "Zero śniegu i mokrości na wodzie; 24 px krawędzi śniegu na szybach",
+            "result": "PASS"
+          },
+          {
+            "name": "Klasy materiałów obejrzane na mapie",
+            "result": "PASS"
+          },
+          {
+            "name": "Złożenia śnieg i mokro, dzień i noc obejrzane",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 116,
-      "lease": {
-        "run_id": "wallpapers-20261223T1640Z-lodz-scene",
-        "started_at": "2026-12-23T16:37:24Z",
-        "heartbeat_at": "2026-12-23T16:37:24Z",
-        "expires_at": "2026-12-23T18:37:24Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T16:37:24Z",
+      "lease": null,
+      "updated_at": "2026-12-23T16:53:55Z",
       "attempts": 1
     },
     {
       "id": "lodz-manufaktura:PREVIEW",
       "scene_id": "lodz-manufaktura",
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lodz-manufaktura:BASE",
         "lodz-manufaktura:DEPTH",
@@ -25176,28 +25683,165 @@
         "assets/wallpapers/scenes/lodz-manufaktura/previews/alpha_contact_sheet.png",
         "assets/wallpapers/scenes/lodz-manufaktura/previews/compositions.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/previews/spring_day.png",
+          "bytes": 2348786,
+          "sha256": "8ebb2bb31b31c9d55a6b7bde3931289e6883935dbcf908245692f96b00008656",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/previews/spring_day.png",
+          "git_blob_sha": "7ce658e830892232e9e1ea69914a817ae85cb0d5",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/previews/summer_day.png",
+          "bytes": 2287791,
+          "sha256": "7c9234bd77dd8a37fa70975af5870ff73f9ca86a000474c05477bef97d7a2d5b",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/previews/summer_day.png",
+          "git_blob_sha": "8a16572f2a430a5025d9bcdf9e108f93c98276a3",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/previews/autumn_clear_night.png",
+          "bytes": 1880626,
+          "sha256": "3cfa0d4bfe21f3d8f04ad3396fc18d35ee0826b51df11388e0a0f7e9410a1e24",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/previews/autumn_clear_night.png",
+          "git_blob_sha": "b2275ffd8b0eda99abc9b38ec8f31b1703520ac5",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/previews/autumn_rain_wet.png",
+          "bytes": 2386875,
+          "sha256": "cf33d0e2e646c5e831b83fb6636d95ca2924812f768263f3069497fa141f5e93",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/previews/autumn_rain_wet.png",
+          "git_blob_sha": "53a983de2a80639c9d4f9d2de4751d53e01bbd28",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/previews/winter_clear_snow.png",
+          "bytes": 2228752,
+          "sha256": "d79f2341be8ec998d1e26260e9dea5c9e66e3d9456eeccc8de5aa811a3aaaef5",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/previews/winter_clear_snow.png",
+          "git_blob_sha": "42ea8a31c2d37cf477310f0301bb441e2138ebdc",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/previews/fog_depth.png",
+          "bytes": 2139243,
+          "sha256": "fb83abf5473b776defa4ce0a0bdf520cf9fdb00b54b757dfd73b565ebffc94a0",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/previews/fog_depth.png",
+          "git_blob_sha": "6c30bf4aac80cd9d867064daa288c52d7d33b6ae",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/previews/alpha_contact_sheet.png",
+          "bytes": 1002250,
+          "sha256": "c984bbae8455208b2e5aa2eb952271e1b8003a1d532749858b0d0f2170a2a246",
+          "media_type": "image/png",
+          "width": 2010,
+          "height": 2254,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/previews/alpha_contact_sheet.png",
+          "git_blob_sha": "a8527a335884549a92c7c050d5ad81d6450289f5",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/previews/compositions.json",
+          "bytes": 26843,
+          "sha256": "701c8ef643d8ed5cd6ae2ae7629d2dbba2be7b9a54ded1a21bd6d57693bec60a",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/previews/compositions.json",
+          "git_blob_sha": "9547c57c8a3dafdf7f71ba63c21d2332ee65042f",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T16:53:55Z",
+        "checks": [
+          {
+            "name": "Sześć złożeń obejrzanych w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Wszystkie warstwy na jasnym, ciemnym i kolorowym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Wykaz warstw i hashy zgodny",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+        "Brak implementacji animacji; podglądy służą kontroli materiałów.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 117,
-      "lease": {
-        "run_id": "wallpapers-20261223T1640Z-lodz-scene",
-        "started_at": "2026-12-23T16:37:24Z",
-        "heartbeat_at": "2026-12-23T16:37:24Z",
-        "expires_at": "2026-12-23T18:37:24Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T16:37:24Z",
+      "lease": null,
+      "updated_at": "2026-12-23T16:53:55Z",
       "attempts": 1
     },
     {
       "id": "lodz-manufaktura:QA",
       "scene_id": "lodz-manufaktura",
       "stage": "QA",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lodz-manufaktura:PREVIEW"
       ],
@@ -25206,21 +25850,81 @@
         "assets/wallpapers/scenes/lodz-manufaktura/qa_report.json",
         "assets/wallpapers/scenes/lodz-manufaktura/scene.zip"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/scene_manifest.json",
+          "bytes": 22538,
+          "sha256": "c68ba0697cccca4e68e6a4a4f6ae2c545046c1069da15a29e7b125f13dde58c3",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/scene_manifest.json",
+          "git_blob_sha": "1a2dc9f2d6e49b2887bc988aadf1743662943e50",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/qa_report.json",
+          "bytes": 4784,
+          "sha256": "8ce94187a3f064d7e6275f6ea52f14d279ac4a02b6ca3bf362444acbc7ad5328",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/qa_report.json",
+          "git_blob_sha": "43abb0f4a081e053714ff64a6ae7f6602056bad8",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        },
+        {
+          "path": "assets/wallpapers/scenes/lodz-manufaktura/scene.zip",
+          "bytes": 8171972,
+          "sha256": "d7a6de23017dea4b5f2b75b1822704f9bab26fb768072f1225ea4f8c7ba75641",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5700c4fb083e09a263a56594c9ab97abfc4b1223/assets/wallpapers/scenes/lodz-manufaktura/scene.zip",
+          "git_blob_sha": "ab4f84bbf41eca3aede9f0223aeb74c50c4236fe",
+          "verified_at": "2026-12-23T16:53:55Z",
+          "verified_commit": "5700c4fb083e09a263a56594c9ab97abfc4b1223",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/zip"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T16:53:55Z",
+        "checks": [
+          {
+            "name": "Komplet wyjść etapów REF–PREVIEW; braki z udokumentowanym wyłączeniem",
+            "result": "PASS"
+          },
+          {
+            "name": "Odczyt 38 plików sceny z osobnego klonu zgodny",
+            "result": "PASS"
+          },
+          {
+            "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+            "result": "PASS"
+          },
+          {
+            "name": "Autorzy i licencje w paczce",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/lodz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 118,
-      "lease": {
-        "run_id": "wallpapers-20261223T1640Z-lodz-scene",
-        "started_at": "2026-12-23T16:37:24Z",
-        "heartbeat_at": "2026-12-23T16:37:24Z",
-        "expires_at": "2026-12-23T18:37:24Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T16:37:24Z",
+      "lease": null,
+      "updated_at": "2026-12-23T16:53:55Z",
       "attempts": 1
     },
     {
