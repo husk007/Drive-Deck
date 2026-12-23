@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 91,
     "REWORK": 47,
     "BLOCKED": 0,
-    "TODO": 472,
+    "TODO": 470,
     "N_A": 0
   },
   "format": {
@@ -128,13 +128,13 @@
   },
   "overall_status": "IN_PROGRESS",
   "active_run": null,
-  "updated_on": "2026-12-22",
+  "updated_on": "2026-12-23",
   "status_counts": {
     "DONE": 91,
     "REWORK": 47,
-    "TODO": 472,
+    "TODO": 470,
     "REVIEW": 0,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -12400,7 +12400,7 @@
       "id": "zyrardow-kosciol:PREVIEW",
       "scene_id": "zyrardow-kosciol",
       "stage": "PREVIEW",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:BASE",
         "zyrardow-kosciol:DEPTH",
@@ -12429,13 +12429,22 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 23
+      "queue_order": 23,
+      "lease": {
+        "run_id": "wallpapers-20261223T0137Z-kosciol-preview-qa",
+        "started_at": "2026-12-23T01:37:24Z",
+        "heartbeat_at": "2026-12-23T01:37:24Z",
+        "expires_at": "2026-12-23T03:37:24Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T01:37:24Z",
+      "attempts": 1
     },
     {
       "id": "zyrardow-kosciol:QA",
       "scene_id": "zyrardow-kosciol",
       "stage": "QA",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:PREVIEW"
       ],
@@ -12450,7 +12459,16 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 24
+      "queue_order": 24,
+      "lease": {
+        "run_id": "wallpapers-20261223T0137Z-kosciol-preview-qa",
+        "started_at": "2026-12-23T01:37:24Z",
+        "heartbeat_at": "2026-12-23T01:37:24Z",
+        "expires_at": "2026-12-23T03:37:24Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T01:37:24Z",
+      "attempts": 1
     },
     {
       "id": "shared:SKY_DAWN",
