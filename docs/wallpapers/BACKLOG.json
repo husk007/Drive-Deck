@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
+    "IN_PROGRESS": 11,
     "DONE": 122,
     "REWORK": 42,
     "BLOCKED": 0,
-    "TODO": 431,
+    "TODO": 429,
     "N_A": 6
   },
   "format": {
@@ -132,9 +132,9 @@
   "status_counts": {
     "DONE": 122,
     "REWORK": 42,
-    "TODO": 431,
+    "TODO": 429,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
+    "IN_PROGRESS": 11,
     "N_A": 6
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -23091,7 +23091,7 @@
       "id": "poznan-ratusz:PREVIEW",
       "scene_id": "poznan-ratusz",
       "stage": "PREVIEW",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "poznan-ratusz:BASE",
         "poznan-ratusz:DEPTH",
@@ -23120,13 +23120,22 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 105
+      "queue_order": 105,
+      "lease": {
+        "run_id": "wallpapers-20261223T1240Z-poznan-light-surface",
+        "started_at": "2026-12-23T12:47:28Z",
+        "heartbeat_at": "2026-12-23T12:47:28Z",
+        "expires_at": "2026-12-23T14:47:28Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T12:47:28Z",
+      "attempts": 1
     },
     {
       "id": "poznan-ratusz:QA",
       "scene_id": "poznan-ratusz",
       "stage": "QA",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "poznan-ratusz:PREVIEW"
       ],
@@ -23141,7 +23150,16 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 106
+      "queue_order": 106,
+      "lease": {
+        "run_id": "wallpapers-20261223T1240Z-poznan-light-surface",
+        "started_at": "2026-12-23T12:47:28Z",
+        "heartbeat_at": "2026-12-23T12:47:28Z",
+        "expires_at": "2026-12-23T14:47:28Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T12:47:28Z",
+      "attempts": 1
     },
     {
       "id": "lodz-manufaktura:REF",
