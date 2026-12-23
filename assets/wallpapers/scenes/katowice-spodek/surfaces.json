@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "scene_id": "katowice-spodek",
+  "stage": "SURFACE",
+  "version": "spodek-surface-v1",
+  "run_id": "wallpapers-20261223T1836Z-spodek-scene",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/katowice-spodek/base_reference.png",
+    "bytes": 2234109,
+    "sha256": "5fd331f78e38022b615ea5f42fa3fce838d670aee05e86463747dcdacfac3944",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 522236,
+    "partial_alpha_pixels": 3535,
+    "opaque_pixels": 1047581
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/wetness_mask.png",
+      "bytes": 35317,
+      "sha256": "6f39348787591ad871a615957f8af0a05854326775fe9091652ef461771f4052",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 571144,
+      "partial_alpha_pixels": 1002208,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/snow_cover_back.png",
+      "bytes": 147264,
+      "sha256": "9c948a64e893601da9aa37c7aa711e984a05469496ff49cdd18a1baeef98f2a1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1500852,
+      "partial_alpha_pixels": 70880,
+      "opaque_pixels": 1620,
+      "role": "Śnieg na świetliku, krawędzi dachu, tarasie, rampach, balustradach, schodach i Centrum Kongresowym."
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/snow_cover_front.png",
+      "bytes": 446801,
+      "sha256": "3ba1e2ac922e6b792ed644909443aa3c37c191b6a6fe88ddae9d05ace550cb48",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1216640,
+      "partial_alpha_pixels": 356711,
+      "opaque_pixels": 1,
+      "role": "Śnieg na placu, latarniach, donicach i gałązkach."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "płyty placu",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.85,
+      "pixels": 351001,
+      "max_darkening": 0.31,
+      "gloss": "połysk i odbicie"
+    },
+    {
+      "id": "concrete",
+      "name": "beton tarasu, ramp, schodów i donic",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.65,
+      "pixels": 309548,
+      "max_darkening": 0.23,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "scales",
+      "name": "łuski misy",
+      "rgb": [
+        150,
+        150,
+        90
+      ],
+      "wettability": 0.55,
+      "pixels": 213409,
+      "max_darkening": 0.2,
+      "gloss": "słaby połysk"
+    },
+    {
+      "id": "roof_sheet",
+      "name": "blacha świetlika i dach skrzydła",
+      "rgb": [
+        90,
+        90,
+        110
+      ],
+      "wettability": 0.85,
+      "pixels": 12840,
+      "max_darkening": 0.31,
+      "gloss": "słaby połysk"
+    },
+    {
+      "id": "metal",
+      "name": "okap, latarnie, elewacja Centrum Kongresowego",
+      "rgb": [
+        40,
+        40,
+        40
+      ],
+      "wettability": 0.55,
+      "pixels": 115410,
+      "max_darkening": 0.2,
+      "gloss": "słaby połysk"
+    }
+  ],
+  "unwettable": "Szyby i lampy mają alfę 0. Misa pochyla się na zewnątrz pod okapem, więc moknie słabo; parter pod tarasem pozostaje prawie suchy.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces",
+    "windows_mask",
+    "BASE front",
+    "trunks_front",
+    "crowns_<season>_front",
+    "snow_cover_front",
+    "lamps_mask",
+    "light_glow"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front i szyby.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "przewieszona misa i okap",
+      "pionowe ściany i szyby",
+      "parter pod tarasem (śladowy śnieg)"
+    ],
+    "path": "Przetarte ścieżki na schodach i w poprzek placu."
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia w mokrym bruku liczy renderer tylko dla klasy paving, od stopy hali w swojej kolumnie (wiersze 698–735).",
+  "sources": "Materiał śniegu jest własny (kod projektu); żaden obcy piksel nie wszedł do warstw.",
+  "tolerated": [
+    "Odbicie w mokrym placu ma wyraźny obrys okapu.",
+    "Śnieg na wąskich krawędziach jest prostą linią z lekkim falowaniem."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 66,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_spodek_surface.py",
+      "bytes": 12160,
+      "sha256": "aa4bd9f6d47224cb9d16456993f326f272365366159f71e2497ebf25611beb95"
+    },
+    {
+      "path": "scripts/wallpapers/export_spodek_light.py",
+      "bytes": 16109,
+      "sha256": "8c1ad5677cde1fd244b12230abedc6d5760f422d98a6c58f18d8f7b675f4a274"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 17202,
+      "sha256": "d09e5e1a5bac7a506398355e6567000b09bf9b4ba1c9e65a454dad5cf04d8a7b"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/spodek-surface-v1-20261223/day-snow.png",
+      "bytes": 1960632,
+      "sha256": "0e534be2eadd8867f8d0a10693b7b96c8f665389611db338661b5ed1e760b8ca",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-surface-v1-20261223/night-snow.png",
+      "bytes": 1683424,
+      "sha256": "6f503e1bf03613301531cd830a808d2005a15c778eeaaab2ba9a3a71a7ef454e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, noc."
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-surface-v1-20261223/day-wet.png",
+      "bytes": 2005170,
+      "sha256": "94222ed911e88168b4e4b292e9eefc5f6fdb2041c8db11cc23e21ec7c9258a40",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Jesień, mokro, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-surface-v1-20261223/night-wet.png",
+      "bytes": 1718254,
+      "sha256": "1557a8eaac2aaf9e8243915312f11e9c6908d9063471153d35c163c4bffb2fb6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Jesień, mokro, noc."
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/water_mask.png",
+      "reason": "W kadrze nie ma wody: plac jest suchą płytą bez fontanny i zbiornika.",
+      "evidence": "reference.json (inventory.water: absent); camera.json (material_inventory.water)"
+    }
+  ]
+}
