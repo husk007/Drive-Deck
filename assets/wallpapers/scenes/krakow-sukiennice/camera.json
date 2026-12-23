@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "scene_id": "krakow-sukiennice",
-  "projection": "Szerokie, lekko ukośne ujęcie długiej zachodniej elewacji z Rynku Głównego; utrzymać prostą perspektywę arkad i jedną oś obserwacji.",
+  "projection": "Lekko ukośny widok długiej elewacji z płyty Rynku, od strony lewego narożnika; horyzont ok. y 785.",
   "target_canvas": {
-    "width": null,
-    "height": null,
+    "width": 1672,
+    "height": 941,
     "native": true,
-    "frozen": false,
-    "reason": "Docelowe 16:9 ustalić z BASE; nie powiększać materiału źródłowego."
+    "frozen": true,
+    "source": "sukiennice-base-v2"
   },
   "source_photo": {
     "landing_page": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Cloth_Hall._View_from_the_west._Poland.jpg",
@@ -23,7 +23,7 @@
       19.936359
     ]
   },
-  "crop_plan": "Zachować całą rozpoznawalną attykę i rytm arkad; ograniczyć fragment odległej wieży kościelnej na skraju zdjęcia. Współrzędne cropu zostaną zmierzone na masterze, nie zgadywać z podglądu.",
+  "crop_plan": "Cała elewacja z oboma narożnikami i wieżyczkami; margines nad środkowym szczytem 220 px.",
   "reference_landmarks": [
     {
       "id": "west_arcade_row",
@@ -52,10 +52,9 @@
   ],
   "layer_plan": [
     "shared sky, never baked",
-    "terrain_far (tylko jeśli występuje rzeczywisty odległy plan)",
-    "architecture: stała bryła Sukiennic",
-    "terrain_near: suchy bruk",
-    "verified optional lamps and illumination later; no invented trees"
+    "terrain_far: dalekie kamienice po bokach",
+    "architecture: Sukiennice, wieżyczki, latarnie w podcieniach",
+    "terrain_near: suchy bruk"
   ],
   "constraints": [
     "nie mieszać Wawelu ani Mariackiego z bryłą Sukiennic",
@@ -66,8 +65,61 @@
   ],
   "qa": {
     "source_photo_viewed": true,
-    "target_frame_review_pending": true,
-    "master_geometry_approved": false,
-    "reason": "REF nie jest zamrożeniem pikselowych kotwic; dopiero BASE ustali geometrię i plany masek."
-  }
+    "target_frame_review_pending": false,
+    "master_geometry_approved": true,
+    "reviewed_on": "2026-12-23"
+  },
+  "camera_frozen": true,
+  "native_control_points_px": {
+    "central_finial_top": [
+      990,
+      221
+    ],
+    "left_corner_finial_top": [
+      111,
+      246
+    ],
+    "right_corner_finial_top": [
+      1600,
+      427
+    ],
+    "left_turret_ball": [
+      107,
+      447
+    ],
+    "left_turret_eave_right": [
+      159,
+      539
+    ],
+    "right_turret_ball": [
+      1625,
+      558
+    ],
+    "balcony_left_top": [
+      912,
+      553
+    ],
+    "left_wall_foot": [
+      80,
+      801
+    ],
+    "right_wall_foot": [
+      1652,
+      790
+    ],
+    "lantern_x242": [
+      242,
+      672
+    ],
+    "lantern_x988": [
+      988,
+      688
+    ],
+    "lantern_x1543": [
+      1543,
+      707
+    ]
+  },
+  "note": "source_photo i reference_landmarks dotyczą zdjęcia z REF; obowiązują native_control_points_px zmierzone na BASE V2.",
+  "planting_zones": {}
 }

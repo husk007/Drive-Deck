@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "scene_id": "krakow-sukiennice",
+  "stage": "DEPTH",
+  "version": "sukiennice-depth-v1",
+  "run_id": "wallpapers-20261223T0638Z-sukiennice-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/krakow-sukiennice/base_reference.png",
+    "bytes": 1983290,
+    "sha256": "7c310969ecfe262dbc13077e85efbfde62bb278c2ca18d6cae5209395818d432",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 662737,
+    "partial_alpha_pixels": 5887,
+    "opaque_pixels": 904728
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości. Na krawędzi Sukiennic i kamienic maski back i main zachodzą na siebie.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/krakow-sukiennice/occlusion_back.png",
+      "bytes": 6792,
+      "sha256": "e2294ffd011c52a4cdd68cf4f752e1e97fb745b6f3178a46b84727f44e4f38ff",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1569519,
+      "partial_alpha_pixels": 73,
+      "opaque_pixels": 3760,
+      "role": "Dalekie kamienice."
+    },
+    {
+      "path": "assets/wallpapers/scenes/krakow-sukiennice/occlusion_main.png",
+      "bytes": 33725,
+      "sha256": "9d80a8720907e53e7e54488a1e00bf6d98a23513f1712170db7d82b0935a120d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 905683,
+      "partial_alpha_pixels": 6036,
+      "opaque_pixels": 661633,
+      "role": "Sukiennice z wieżyczkami i latarniami podcieni."
+    },
+    {
+      "path": "assets/wallpapers/scenes/krakow-sukiennice/occlusion_front.png",
+      "bytes": 6638,
+      "sha256": "c0be66a2aa48fbc7530234efd5356376665a742dc31c2f34e6912774853225f1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1333993,
+      "partial_alpha_pixels": 24,
+      "opaque_pixels": 239335,
+      "role": "Bruk Rynku."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "arcade": "wnętrze podcieni jest nieprzezroczyste i należy do main; opad nie wchodzi pod sklepienia"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_sukiennice_base_depth.py",
+      "bytes": 2114,
+      "sha256": "2eb4e803f7bf6ea810532f2826ff197301c67ceddac6c7e051f828c219aea1da"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/sukiennice-depth-v1-20261223/fog-behind-hall.png",
+      "bytes": 1774466,
+      "sha256": "05236a08203320adba7af0e5be6dcd872b227368971bb7dcf915a2e7a8542208",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/sukiennice-depth-v1-20261223/fog-before-hall.png",
+      "bytes": 1742594,
+      "sha256": "a54aa72e6ef5e8c70e6e5a8d06db34c3bc551d5704a8e8504410601da30311ee",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/sukiennice-depth-v1-20261223/particles-behind-hall-night.png",
+      "bytes": 1314629,
+      "sha256": "8ca4605b88b1d9eeac270d1bdde0b17f5253d3060cf3954cefeeb5f4232b0859",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}
