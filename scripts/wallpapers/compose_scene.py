@@ -11,8 +11,8 @@ from scipy import ndimage as ndi
 SCENES = {'wiskitki-kosciol': dict(contact=846, moon=(1560, 150, 74), sun=(1560, 140)), 'mszczonow-kosciol': dict(contact='mszczonow', moon=(1440, 170, 74), sun=(1450, 150)),
           'grodzisk-mazowiecki-kosciol': dict(contact=880, moon=(1235, 170, 74), sun=(1240, 160), own_wet=1), 'skierniewice-palac-prymasowski': dict(contact=716, moon=(1330, 120, 62), sun=(1350, 110), own_wet=1, glow_behind_plants=1),
           'zyrardow-hiellego': dict(contact='hiellego', moon=(560, 150, 62), sun=(600, 120), own_wet=1, trees_front=1, fog=((130, 1.25), (150, 1.35), (330, 1.9))),
-          'zyrardow-kosciol': dict(contact='paving', moon=(1300, 170, 70), sun=(1290, 150), own_wet=1, lit_plants=1)}
-# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; fog: drop of each fog layer below the nearest contact row and its scale; trees_front: trees rooted in the paving of BASE front, drawn after it; contact 'paving': each paved row mirrors what stands on the nearest foot above it in its own column; lit_plants: ground_<season> takes lamp light the way snow does
+          'zyrardow-kosciol': dict(contact='paving', moon=(1300, 170, 70), sun=(1290, 150), own_wet=1, lit_plants=1, yard=833, fog=((30, 1.25), (110, 1.15), (330, 1.9)))}
+# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; fog: drop of each fog layer below the nearest contact row and its scale; trees_front: trees rooted in the paving of BASE front, drawn after it; contact 'paving': each paved row mirrors what stands on the nearest foot above it in its own column; lit_plants: ground_<season> takes lamp light the way snow does; yard: above this row ground_<season> inside occlusion_back lies behind the fence, so fog is drawn over it
 PRESETS = {  # name: season, night, sky, options
     'spring_day': dict(season='spring', sky=['sun', 'cumulus']), 'summer_day': dict(season='summer', sky=['sun', 'cirrus']), 'autumn_clear_night': dict(season='autumn', night=1, sky=['moon']),
     'autumn_rain_wet': dict(season='autumn', sky=['overcast'], wet=1, fx='rain'), 'winter_clear_snow': dict(season='winter', sky=['sun', 'cirrus'], snow=1), 'fog_depth': dict(season='autumn', sky=['overcast'], fx='fog'),
@@ -98,6 +98,7 @@ class Scene:
         if not msz: P(plane('back'))
         P(tb * k); P(cb * k)
         fg = s.cfg.get('fog', ((-40, 1.25), (60, .95), (60, .95)))
+        if fx == 'fog' and 'yard' in s.cfg: yard = (s.occ['back'] > 0) & (s.y < s.cfg['yard'])[..., None]; P(cut(gr, yard) * k); gr = cut(gr, ~yard)
         if fx == 'fog': P(s.fog('fog_far', s.cmin + fg[0][0], fg[0][1], 300, 1.) * kw * (np.dstack([np.ones((s.H, s.W, 3)), 1 - .85 * np.clip((s.y - 668) / 28, 0, 1)]) if s.name == 'zyrardow-hiellego' else 1))      # the far street runs up to the bridge: fog thins towards it
         if fx == 'rain': P(s.rain('rain_fine', .8, 0, 0, 1) * kw); P(s.rain('rain_heavy', .45, 77, 40, .55) * kw)
         if fx == 'leaves': P(s.leaves(crowns, 90, 4, 8, 31, list(range(48)), 120) * k)
