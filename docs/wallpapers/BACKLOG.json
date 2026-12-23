@@ -67,8 +67,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
-    "DONE": 145,
+    "IN_PROGRESS": 0,
+    "DONE": 154,
     "REWORK": 40,
     "BLOCKED": 0,
     "TODO": 400,
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-23",
   "status_counts": {
-    "DONE": 145,
+    "DONE": 154,
     "REWORK": 40,
     "TODO": 400,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
+    "IN_PROGRESS": 0,
     "N_A": 16
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -26414,7 +26414,7 @@
       "id": "katowice-spodek:TRUNKS",
       "scene_id": "katowice-spodek",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "katowice-spodek:BASE",
         "katowice-spodek:DEPTH"
@@ -26424,27 +26424,82 @@
         "assets/wallpapers/scenes/katowice-spodek/trunks_front.png",
         "assets/wallpapers/scenes/katowice-spodek/vegetation_anchors.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/trunks_front.png",
+          "bytes": 30394,
+          "sha256": "e53afd52c2789debd7b570c023658183d2631279d388c6251524900548893df9",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 251,
+          "transparent_pixels": 1566564,
+          "partial_alpha_pixels": 6788,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/trunks_front.png",
+          "git_blob_sha": "3e42726cf7b4b4cb8416ef4c7391e6172de910e5",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/vegetation_anchors.json",
+          "bytes": 7229,
+          "sha256": "7afd52b0c75a5e62b502e38d8fc08eb190983f08151267af8cb9ae5c13b3c73b",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/vegetation_anchors.json",
+          "git_blob_sha": "1860ada4ea9356336220d503e47adeec25520099",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T18:55:30Z",
+        "checks": [
+          {
+            "name": "Krzewy w trzech donicach obejrzane na BASE, jasnym i ciemnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Pędy stoją w ziemi donicy, nie na jej obrzeżu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/trunks_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech betonowych donicach na płycie placu, przed halą.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: trzy donice)"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 122,
-      "lease": {
-        "run_id": "wallpapers-20261223T1836Z-spodek-scene",
-        "started_at": "2026-12-23T18:36:53Z",
-        "heartbeat_at": "2026-12-23T18:36:53Z",
-        "expires_at": "2026-12-23T20:36:53Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T18:36:53Z",
+      "lease": null,
+      "updated_at": "2026-12-23T18:55:30Z",
       "attempts": 1
     },
     {
       "id": "katowice-spodek:SPRING",
       "scene_id": "katowice-spodek",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "katowice-spodek:BASE",
         "katowice-spodek:DEPTH",
@@ -26456,29 +26511,85 @@
         "assets/wallpapers/scenes/katowice-spodek/ground_spring.png",
         "assets/wallpapers/scenes/katowice-spodek/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/crowns_spring_front.png",
+          "bytes": 24884,
+          "sha256": "a5a3f7af3b4722090a915399f93f20a4119cf9d71b1dd7e6e339deaaf31b8565",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 235,
+          "transparent_pixels": 1569923,
+          "partial_alpha_pixels": 3429,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/crowns_spring_front.png",
+          "git_blob_sha": "64e9692377084f7d05b8a78cd706de4ea4de36e2",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/season_spring.json",
+          "bytes": 5091,
+          "sha256": "1b4acb81cb2c9279237e0b3388773feb8d160396da6d3bc050a885306968c48f",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/season_spring.json",
+          "git_blob_sha": "c5bfa8f9ee6b6d707fedc2406d849d69e95a9f83",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T18:55:30Z",
+        "checks": [
+          {
+            "name": "Krzewy obejrzane w zbliżeniu: drobne jasnozielone liście",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/crowns_spring_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech betonowych donicach na płycie placu, przed halą.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: trzy donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/ground_spring.png",
+            "reason": "Plac jest w całości wybrukowany: bez trawnika i rabat. Ziemię w donicach zawiera BASE i nie zmienia się ona z porą roku.",
+            "evidence": "reference.json (inventory.grass); architecture.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 123,
-      "lease": {
-        "run_id": "wallpapers-20261223T1836Z-spodek-scene",
-        "started_at": "2026-12-23T18:36:53Z",
-        "heartbeat_at": "2026-12-23T18:36:53Z",
-        "expires_at": "2026-12-23T20:36:53Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T18:36:53Z",
+      "lease": null,
+      "updated_at": "2026-12-23T18:55:30Z",
       "attempts": 1
     },
     {
       "id": "katowice-spodek:SUMMER",
       "scene_id": "katowice-spodek",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "katowice-spodek:BASE",
         "katowice-spodek:DEPTH",
@@ -26490,29 +26601,85 @@
         "assets/wallpapers/scenes/katowice-spodek/ground_summer.png",
         "assets/wallpapers/scenes/katowice-spodek/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/crowns_summer_front.png",
+          "bytes": 30577,
+          "sha256": "eab8050f6be8ca6e5d7db9e35508dcbb642331198bef5f8f2b67a93e8c82b724",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1566937,
+          "partial_alpha_pixels": 2209,
+          "opaque_pixels": 4206,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/crowns_summer_front.png",
+          "git_blob_sha": "b6b4c45cdb4c0fb660d58332c50caa5d7f64e5a6",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/season_summer.json",
+          "bytes": 5024,
+          "sha256": "1f5b98ba3182a1188f0ab5418fd89b39731f50f310ae9a003e86cbc34ac4e35a",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/season_summer.json",
+          "git_blob_sha": "ad482576b2557cba1e7fdacdb21eb896854d1e05",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T18:55:30Z",
+        "checks": [
+          {
+            "name": "Krzewy obejrzane w zbliżeniu: gęste zielone liście",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/crowns_summer_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech betonowych donicach na płycie placu, przed halą.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: trzy donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/ground_summer.png",
+            "reason": "Plac jest w całości wybrukowany: bez trawnika i rabat. Ziemię w donicach zawiera BASE i nie zmienia się ona z porą roku.",
+            "evidence": "reference.json (inventory.grass); architecture.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 124,
-      "lease": {
-        "run_id": "wallpapers-20261223T1836Z-spodek-scene",
-        "started_at": "2026-12-23T18:36:53Z",
-        "heartbeat_at": "2026-12-23T18:36:53Z",
-        "expires_at": "2026-12-23T20:36:53Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T18:36:53Z",
+      "lease": null,
+      "updated_at": "2026-12-23T18:55:30Z",
       "attempts": 1
     },
     {
       "id": "katowice-spodek:AUTUMN",
       "scene_id": "katowice-spodek",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "katowice-spodek:BASE",
         "katowice-spodek:DEPTH",
@@ -26524,29 +26691,85 @@
         "assets/wallpapers/scenes/katowice-spodek/ground_autumn.png",
         "assets/wallpapers/scenes/katowice-spodek/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/crowns_autumn_front.png",
+          "bytes": 29175,
+          "sha256": "bf62831968207ca7ddb5b766af89f1fd230a78b5406c1486ab492fb5b5d6635b",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1568640,
+          "partial_alpha_pixels": 3626,
+          "opaque_pixels": 1086,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/crowns_autumn_front.png",
+          "git_blob_sha": "dca895272ef0ee9f0a9ce5aa7762ce8970bedc7e",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/season_autumn.json",
+          "bytes": 5074,
+          "sha256": "a612e303f30ac9ab8081a592ce4301988506b2027b63c351292cb4d209407624",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/season_autumn.json",
+          "git_blob_sha": "bf00b537a38ab4fc34141ef0b3215478c8184c61",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T18:55:30Z",
+        "checks": [
+          {
+            "name": "Krzewy obejrzane w zbliżeniu: żółte i rdzawe liście",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/crowns_autumn_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech betonowych donicach na płycie placu, przed halą.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: trzy donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/ground_autumn.png",
+            "reason": "Plac jest w całości wybrukowany: bez trawnika i rabat. Ziemię w donicach zawiera BASE i nie zmienia się ona z porą roku.",
+            "evidence": "reference.json (inventory.grass); architecture.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 125,
-      "lease": {
-        "run_id": "wallpapers-20261223T1836Z-spodek-scene",
-        "started_at": "2026-12-23T18:36:53Z",
-        "heartbeat_at": "2026-12-23T18:36:53Z",
-        "expires_at": "2026-12-23T20:36:53Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T18:36:53Z",
+      "lease": null,
+      "updated_at": "2026-12-23T18:55:30Z",
       "attempts": 1
     },
     {
       "id": "katowice-spodek:WINTER",
       "scene_id": "katowice-spodek",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "katowice-spodek:BASE",
         "katowice-spodek:DEPTH",
@@ -26558,29 +26781,69 @@
         "assets/wallpapers/scenes/katowice-spodek/ground_winter.png",
         "assets/wallpapers/scenes/katowice-spodek/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/season_winter.json",
+          "bytes": 3516,
+          "sha256": "e7f2e928b114457e127ac8de2e08e0f3fff8f7a6300a9d8f9c6d9025437e2e9a",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/season_winter.json",
+          "git_blob_sha": "77a6313d1df0d5a2c4539410926916a2eb47114e",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T18:55:30Z",
+        "checks": [
+          {
+            "name": "Bezlistne pędy obejrzane w zbliżeniu ze śniegiem",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/crowns_winter_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech betonowych donicach na płycie placu, przed halą.",
+            "evidence": "reference.json (inventory.near_trees); camera.json (planting_zones: trzy donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/crowns_winter_front.png",
+            "reason": "Krzewy są liściaste i zimą bezlistne; gałęzie są w trunks_front.png.",
+            "evidence": "vegetation_anchors.json; assets/wallpapers/candidates/spodek-surface-v1-20261223/day-snow.png"
+          },
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/ground_winter.png",
+            "reason": "Plac jest w całości wybrukowany: bez trawnika i rabat. Ziemię w donicach zawiera BASE i nie zmienia się ona z porą roku.",
+            "evidence": "reference.json (inventory.grass); architecture.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 126,
-      "lease": {
-        "run_id": "wallpapers-20261223T1836Z-spodek-scene",
-        "started_at": "2026-12-23T18:36:53Z",
-        "heartbeat_at": "2026-12-23T18:36:53Z",
-        "expires_at": "2026-12-23T20:36:53Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T18:36:53Z",
+      "lease": null,
+      "updated_at": "2026-12-23T18:55:30Z",
       "attempts": 1
     },
     {
       "id": "katowice-spodek:LIGHT",
       "scene_id": "katowice-spodek",
       "stage": "LIGHT",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "katowice-spodek:BASE",
         "katowice-spodek:DEPTH"
@@ -26592,28 +26855,144 @@
         "assets/wallpapers/scenes/katowice-spodek/light_glow.png",
         "assets/wallpapers/scenes/katowice-spodek/lighting.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/windows_mask.png",
+          "bytes": 51576,
+          "sha256": "f520293ec2c56a0ee4b51b0c1fabde0cc4e94d9b9f778468352261a11720c40e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 253,
+          "transparent_pixels": 1524226,
+          "partial_alpha_pixels": 49126,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/windows_mask.png",
+          "git_blob_sha": "95728410da97780c8a89898f2f61623c4bee1f10",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/lamps_mask.png",
+          "bytes": 7156,
+          "sha256": "200e58a2914c3fe66477f14fdd81a67ab9d0997f39a40a6f35409b1c334f56fd",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1572588,
+          "partial_alpha_pixels": 364,
+          "opaque_pixels": 400,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/lamps_mask.png",
+          "git_blob_sha": "32e7212df45ece06d8eb0d063755742dbf07385b",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/light_on_surfaces.png",
+          "bytes": 2389410,
+          "sha256": "93f9b3cd5f0ce1b003d475e0e12cd0323670f5ea61ac3968a296e243954cf953",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 235,
+          "transparent_pixels": 638799,
+          "partial_alpha_pixels": 934553,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/light_on_surfaces.png",
+          "git_blob_sha": "dcb03e7afa86da7fd70d8265cffe315d7a756777",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/light_glow.png",
+          "bytes": 129564,
+          "sha256": "9720cb63d5f99c368c220672c96cf85aea37fae5e6a33f4d67434d0512ca4f3c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 83,
+          "transparent_pixels": 1045911,
+          "partial_alpha_pixels": 527441,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/light_glow.png",
+          "git_blob_sha": "9894dc9f555f2c450642259e6579e4c480802536",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/lighting.json",
+          "bytes": 9919,
+          "sha256": "bf7e4df00e007b3363e7f21f712c7d007d874931355ce1e8edeafb3531418524",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/lighting.json",
+          "git_blob_sha": "65bf279a77c835498ad7b49a8b932d4abcbe79a4",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T18:55:30Z",
+        "checks": [
+          {
+            "name": "Maska szyb i lamp obejrzana; słupki i ramy bez emisji",
+            "result": "PASS"
+          },
+          {
+            "name": "Kompozyt nocny obejrzany w pełnym kadrze i zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Układ smug według opisu koncepcji oświetlenia; bez porównania ze zdjęciem nocnym (tolerowane)",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 127,
-      "lease": {
-        "run_id": "wallpapers-20261223T1836Z-spodek-scene",
-        "started_at": "2026-12-23T18:36:53Z",
-        "heartbeat_at": "2026-12-23T18:36:53Z",
-        "expires_at": "2026-12-23T20:36:53Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T18:36:53Z",
+      "lease": null,
+      "updated_at": "2026-12-23T18:55:30Z",
       "attempts": 1
     },
     {
       "id": "katowice-spodek:SURFACE",
       "scene_id": "katowice-spodek",
       "stage": "SURFACE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "katowice-spodek:BASE",
         "katowice-spodek:DEPTH",
@@ -26630,28 +27009,125 @@
         "assets/wallpapers/scenes/katowice-spodek/water_mask.png",
         "assets/wallpapers/scenes/katowice-spodek/surfaces.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/wetness_mask.png",
+          "bytes": 35317,
+          "sha256": "6f39348787591ad871a615957f8af0a05854326775fe9091652ef461771f4052",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 217,
+          "transparent_pixels": 571144,
+          "partial_alpha_pixels": 1002208,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/wetness_mask.png",
+          "git_blob_sha": "8410207576bb36a14ac9e6899539408df220a2a5",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/snow_cover_back.png",
+          "bytes": 147264,
+          "sha256": "9c948a64e893601da9aa37c7aa711e984a05469496ff49cdd18a1baeef98f2a1",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1500852,
+          "partial_alpha_pixels": 70880,
+          "opaque_pixels": 1620,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/snow_cover_back.png",
+          "git_blob_sha": "2ed06406a1e10a42c9c584d82209372856a737dc",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/snow_cover_front.png",
+          "bytes": 446980,
+          "sha256": "fd336a614bf5a7bbc1efb8ed028a0da81f451cc68b6568314b0dfd9c5d3cdeaa",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1216700,
+          "partial_alpha_pixels": 356651,
+          "opaque_pixels": 1,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/snow_cover_front.png",
+          "git_blob_sha": "a4c4deecdf9b602b4f18133dca7f37dac9444992",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/surfaces.json",
+          "bytes": 7795,
+          "sha256": "6cb0ae2527c5d914c807bb49da31d6db9ba34e100737b059e1a773a1a23a7c04",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/surfaces.json",
+          "git_blob_sha": "26b9c1642cff3f6c8e7ada8ae5ab03175bfe86df",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T18:55:30Z",
+        "checks": [
+          {
+            "name": "Śnieg i mokry plac obejrzane w dzień i w nocy, także w zbliżeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Mokrość na szybach i poza BASE: 0 px; śnieg na szybach: 66 px na krawędziach",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/katowice-spodek/water_mask.png",
+            "reason": "W kadrze nie ma wody: plac jest suchą płytą bez fontanny i zbiornika.",
+            "evidence": "reference.json (inventory.water: absent); camera.json (material_inventory.water)"
+          }
+        ]
+      },
       "notes": [
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 128,
-      "lease": {
-        "run_id": "wallpapers-20261223T1836Z-spodek-scene",
-        "started_at": "2026-12-23T18:36:53Z",
-        "heartbeat_at": "2026-12-23T18:36:53Z",
-        "expires_at": "2026-12-23T20:36:53Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T18:36:53Z",
+      "lease": null,
+      "updated_at": "2026-12-23T18:55:30Z",
       "attempts": 1
     },
     {
       "id": "katowice-spodek:PREVIEW",
       "scene_id": "katowice-spodek",
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "katowice-spodek:BASE",
         "katowice-spodek:DEPTH",
@@ -26674,28 +27150,161 @@
         "assets/wallpapers/scenes/katowice-spodek/previews/alpha_contact_sheet.png",
         "assets/wallpapers/scenes/katowice-spodek/previews/compositions.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/previews/spring_day.png",
+          "bytes": 2181186,
+          "sha256": "03ac14f80bfb68220ad6016beb7153410d1f92625ed95c2d1abe877b7e923ff0",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/previews/spring_day.png",
+          "git_blob_sha": "80bfaeb671c24181b7e7a53ed0f9d5476f36da60",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/previews/summer_day.png",
+          "bytes": 2192147,
+          "sha256": "364ea10523e0c7bd3e3b5410c4a2ca14d505b9c0aa95d0738298b3a7c33952fa",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/previews/summer_day.png",
+          "git_blob_sha": "fa789d3e1c19af32414452e40e67f32ac922a0f1",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/previews/autumn_clear_night.png",
+          "bytes": 1876564,
+          "sha256": "d0c488157e8c1307a469148eef68a6c09be1a0961db602d8eb9d4b715cd6c465",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/previews/autumn_clear_night.png",
+          "git_blob_sha": "a40bc2c7c3afbe5962cba744db9f161db8e1d626",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/previews/autumn_rain_wet.png",
+          "bytes": 2360011,
+          "sha256": "a55846c88736e4d920814d43e22e3fc3a271ab693b5c9644078dfab88120eaed",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/previews/autumn_rain_wet.png",
+          "git_blob_sha": "80a5b21150b038d6a6583b48cbd264d6dff85efa",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/previews/winter_clear_snow.png",
+          "bytes": 1960997,
+          "sha256": "bdb22e3ab13617376180fd802f6b264ef5de6cd00a78f0e3eff197b9a41dd78e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/previews/winter_clear_snow.png",
+          "git_blob_sha": "311cae126e0a2b43617b55cce70821ed50bfe64e",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/previews/fog_depth.png",
+          "bytes": 2093943,
+          "sha256": "98a4ccd41ee17afd4092b4c4680cbfa54d53d86de852deb4b6f9972e3cc00956",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/previews/fog_depth.png",
+          "git_blob_sha": "c7ddb23231eb8e299d559c905cf9ba25cd6ef355",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/previews/alpha_contact_sheet.png",
+          "bytes": 914151,
+          "sha256": "5a53d1915b08f8c572222fd23cab07ae66fd74b7195181ca32d87f53159de6cf",
+          "media_type": "image/png",
+          "width": 2010,
+          "height": 2254,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/previews/alpha_contact_sheet.png",
+          "git_blob_sha": "357c772bd49def53aa0bac63f2b416ad0466801f",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/previews/compositions.json",
+          "bytes": 26788,
+          "sha256": "dfc74ee5355930f9399957020f2e009754d9f317f14177853fad5cb5e9ba7efa",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/previews/compositions.json",
+          "git_blob_sha": "599b11f1a5c8569d2aac8f2d45a2d18267c68f44",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T18:55:30Z",
+        "checks": [
+          {
+            "name": "Sześć złożeń z rzeczywistych warstw obejrzanych w pełnym kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Arkusz alfy na trzech tłach obejrzany",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+        "Brak implementacji animacji; podglądy służą kontroli materiałów.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 129,
-      "lease": {
-        "run_id": "wallpapers-20261223T1836Z-spodek-scene",
-        "started_at": "2026-12-23T18:36:53Z",
-        "heartbeat_at": "2026-12-23T18:36:53Z",
-        "expires_at": "2026-12-23T20:36:53Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T18:36:53Z",
+      "lease": null,
+      "updated_at": "2026-12-23T18:55:30Z",
       "attempts": 1
     },
     {
       "id": "katowice-spodek:QA",
       "scene_id": "katowice-spodek",
       "stage": "QA",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "katowice-spodek:PREVIEW"
       ],
@@ -26704,21 +27313,81 @@
         "assets/wallpapers/scenes/katowice-spodek/qa_report.json",
         "assets/wallpapers/scenes/katowice-spodek/scene.zip"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/scene_manifest.json",
+          "bytes": 22281,
+          "sha256": "2af97200726719e6dcb795209c65175717a67ce6aed9d0b3188101e90388d798",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/scene_manifest.json",
+          "git_blob_sha": "6d2d3dfb6cd888b3cd7cce06510478c0fa76a8ad",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/qa_report.json",
+          "bytes": 4702,
+          "sha256": "104ee6ec6750fb0e603de96fe1bdf6898ce9f855bc39d65f9f82914446d31cff",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/qa_report.json",
+          "git_blob_sha": "d2aeda1647bf997f995f85f34c56223668b00927",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/katowice-spodek/scene.zip",
+          "bytes": 7783341,
+          "sha256": "5c5dc4a77a96d3a5483d17da9543fb87a454c5146d0ddfe57b0eb45685d0a1b7",
+          "media_type": "application/zip",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/00b9943df0c4064429e01ba471e182f20dfb5b27/assets/wallpapers/scenes/katowice-spodek/scene.zip",
+          "git_blob_sha": "6c60f27fbc2315d7ad3224e38a2ae2b6ee65e256",
+          "verified_at": "2026-12-23T18:55:30Z",
+          "verified_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-23T18:55:30Z",
+        "checks": [
+          {
+            "name": "Komplet wyjść etapów REF–PREVIEW; braki z udokumentowanym wyłączeniem",
+            "result": "PASS"
+          },
+          {
+            "name": "Odczyt plików sceny z osobnego klonu zgodny",
+            "result": "PASS"
+          },
+          {
+            "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+            "result": "PASS"
+          },
+          {
+            "name": "Autorzy i licencje w paczce",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/spodek-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 130,
-      "lease": {
-        "run_id": "wallpapers-20261223T1836Z-spodek-scene",
-        "started_at": "2026-12-23T18:36:53Z",
-        "heartbeat_at": "2026-12-23T18:36:53Z",
-        "expires_at": "2026-12-23T20:36:53Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T18:36:53Z",
+      "lease": null,
+      "updated_at": "2026-12-23T18:55:30Z",
       "attempts": 1
     },
     {

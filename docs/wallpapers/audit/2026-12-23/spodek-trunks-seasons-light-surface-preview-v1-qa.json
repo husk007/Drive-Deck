@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "id": "spodek-trunks-seasons-light-surface-preview-v1-qa",
+  "date": "2026-12-23",
+  "run_id": "wallpapers-20261223T1836Z-spodek-scene",
+  "task_ids": [
+    "katowice-spodek:TRUNKS",
+    "katowice-spodek:SPRING",
+    "katowice-spodek:SUMMER",
+    "katowice-spodek:AUTUMN",
+    "katowice-spodek:WINTER",
+    "katowice-spodek:LIGHT",
+    "katowice-spodek:SURFACE",
+    "katowice-spodek:PREVIEW",
+    "katowice-spodek:QA"
+  ],
+  "decision": "TRUNKS, SPRING, SUMMER, AUTUMN, WINTER, LIGHT, SURFACE, PREVIEW, QA: PASS_DONE",
+  "source_commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+  "counts_after": {
+    "assets-v1": "154/610",
+    "assets-v1 N_A": 16,
+    "local": "48/48"
+  },
+  "new_generations": 0,
+  "corrections": [
+    "Szyby drzwi i Centrum Kongresowego miały poszarpane plamy od odbić w BASE; mają teraz proste podziały.",
+    "Okna świeciły płaską plamą; alfa niesie teraz głębię wnętrz.",
+    "Odbicie w mokrym placu miało pionowe uskoki; linia odbicia jest teraz ciągła.",
+    "Ziarno kamienia przebijało przez śnieg jak szum; zostały tylko spoiny i przetarcia.",
+    "Białe kreski śniegu między szybami świetlika usunięto.",
+    "Pędy krzewów nachodziły na obrzeże donic i ginęły pod śniegiem; stoją w ziemi i w śniegu."
+  ],
+  "tolerated": [
+    "Mgła zostawia trzy latarnie i donice ostre, bo należą do przedniego planu.",
+    "Iluminację odtworzono z opisu koncepcji, bez obejrzenia nocnego zdjęcia.",
+    "Ciemne drobne elementy pod misą, wzdłuż tarasu, pozostawiono z mastera.",
+    "Dach jest wypoziomowany i symetryczny, prawdziwa hala sprawia wrażenie przechylonej.",
+    "Gatunek krzewów jest umowny; liście pochodzą ze zdjęcia lipy, gałęzie z własnej grafiki drzewa.",
+    "Kopuła świetlika jest widoczna wyżej, niż wynikałoby z bliskiego punktu patrzenia; liczbę pól szkła i żeber dobrano umownie.",
+    "Odbicie w mokrym placu ma wyraźny obrys okapu.",
+    "Oprawy oświetlające misę nie są widoczne w BASE.",
+    "Szyby świetlika świecą ciepło, bo renderer ma jeden kolor okien; opis koncepcji mówi o białym pasie.",
+    "Trzy latarnie i trzy donice na placu są umowne.",
+    "Układ ramp, tarasów, podpór i schodów jest umowny; nie porównano go w tym przebiegu ze zdjęciem frontu.",
+    "Wnętrza za szybami (słupy, światła sufitu, podziały) są umowne.",
+    "Śnieg na wąskich krawędziach jest prostą linią z lekkim falowaniem.",
+    "Światło latarni nie rzuca cieni słupów."
+  ],
+  "measured": {
+    "snow_on_window_glass_px": 66,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "reference": {
+    "status": "Układ iluminacji według tekstu publikacji Philips; nocnego zdjęcia nie obejrzano, bo upload.wikimedia.org zwrócił 429 (dwie próby).",
+    "sources": [
+      {
+        "url": "https://images.philips.com/is/content/PhilipsConsumer/PDFDownloads/Poland/CALI20150707_001-UPD-pl_PL-Spodek_Katowice_07_05_2015.pdf",
+        "use": "opis koncepcji oświetlenia"
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Spodek_Katowice_noc%C4%85_01.jpg",
+        "author": "Lenaklama",
+        "license": "CC BY 4.0",
+        "use": "niepobrane; do porównania w przyszłości"
+      }
+    ]
+  },
+  "not_checked": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu.",
+    "Zgodność nocnej iluminacji ze zdjęciem."
+  ],
+  "network": "Commons: kategorie i jedna strona pliku, dwie nieudane próby pobrania zdjęcia (429); jedno wyszukiwanie i jeden odczyt publikacji. Żaden plik z sieci nie wszedł do repozytorium.",
+  "tool_change": "compose_scene.py zna scenę katowice-spodek; ustawienia innych scen bez zmian.",
+  "readback": {
+    "commit": "00b9943df0c4064429e01ba471e182f20dfb5b27",
+    "files": 29,
+    "method": "osobny klon rewizji z main"
+  },
+  "next_step": "gdynia-dar-pomorza:BASE i DEPTH",
+  "tests": "Dziewięć z dziesięciu plików testów w scripts/wallpapers przechodzi; test_fixture_contract_guard.py wymaga argumentów --root i --out i nie był uruchomiony.",
+  "files": [
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/trunks_front.png",
+      "bytes": 30394,
+      "sha256": "e53afd52c2789debd7b570c023658183d2631279d388c6251524900548893df9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 251,
+      "transparent_pixels": 1566564,
+      "partial_alpha_pixels": 6788,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/vegetation_anchors.json",
+      "bytes": 7229,
+      "sha256": "7afd52b0c75a5e62b502e38d8fc08eb190983f08151267af8cb9ae5c13b3c73b",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/crowns_spring_front.png",
+      "bytes": 24884,
+      "sha256": "a5a3f7af3b4722090a915399f93f20a4119cf9d71b1dd7e6e339deaaf31b8565",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 235,
+      "transparent_pixels": 1569923,
+      "partial_alpha_pixels": 3429,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/season_spring.json",
+      "bytes": 5091,
+      "sha256": "1b4acb81cb2c9279237e0b3388773feb8d160396da6d3bc050a885306968c48f",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/crowns_summer_front.png",
+      "bytes": 30577,
+      "sha256": "eab8050f6be8ca6e5d7db9e35508dcbb642331198bef5f8f2b67a93e8c82b724",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1566937,
+      "partial_alpha_pixels": 2209,
+      "opaque_pixels": 4206
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/season_summer.json",
+      "bytes": 5024,
+      "sha256": "1f5b98ba3182a1188f0ab5418fd89b39731f50f310ae9a003e86cbc34ac4e35a",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/crowns_autumn_front.png",
+      "bytes": 29175,
+      "sha256": "bf62831968207ca7ddb5b766af89f1fd230a78b5406c1486ab492fb5b5d6635b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1568640,
+      "partial_alpha_pixels": 3626,
+      "opaque_pixels": 1086
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/season_autumn.json",
+      "bytes": 5074,
+      "sha256": "a612e303f30ac9ab8081a592ce4301988506b2027b63c351292cb4d209407624",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/season_winter.json",
+      "bytes": 3516,
+      "sha256": "e7f2e928b114457e127ac8de2e08e0f3fff8f7a6300a9d8f9c6d9025437e2e9a",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/windows_mask.png",
+      "bytes": 51576,
+      "sha256": "f520293ec2c56a0ee4b51b0c1fabde0cc4e94d9b9f778468352261a11720c40e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 253,
+      "transparent_pixels": 1524226,
+      "partial_alpha_pixels": 49126,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/lamps_mask.png",
+      "bytes": 7156,
+      "sha256": "200e58a2914c3fe66477f14fdd81a67ab9d0997f39a40a6f35409b1c334f56fd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1572588,
+      "partial_alpha_pixels": 364,
+      "opaque_pixels": 400
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/light_on_surfaces.png",
+      "bytes": 2389410,
+      "sha256": "93f9b3cd5f0ce1b003d475e0e12cd0323670f5ea61ac3968a296e243954cf953",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 235,
+      "transparent_pixels": 638799,
+      "partial_alpha_pixels": 934553,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/light_glow.png",
+      "bytes": 129564,
+      "sha256": "9720cb63d5f99c368c220672c96cf85aea37fae5e6a33f4d67434d0512ca4f3c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 83,
+      "transparent_pixels": 1045911,
+      "partial_alpha_pixels": 527441,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/lighting.json",
+      "bytes": 9919,
+      "sha256": "bf7e4df00e007b3363e7f21f712c7d007d874931355ce1e8edeafb3531418524",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/wetness_mask.png",
+      "bytes": 35317,
+      "sha256": "6f39348787591ad871a615957f8af0a05854326775fe9091652ef461771f4052",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 571144,
+      "partial_alpha_pixels": 1002208,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/snow_cover_back.png",
+      "bytes": 147264,
+      "sha256": "9c948a64e893601da9aa37c7aa711e984a05469496ff49cdd18a1baeef98f2a1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1500852,
+      "partial_alpha_pixels": 70880,
+      "opaque_pixels": 1620
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/snow_cover_front.png",
+      "bytes": 446980,
+      "sha256": "fd336a614bf5a7bbc1efb8ed028a0da81f451cc68b6568314b0dfd9c5d3cdeaa",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1216700,
+      "partial_alpha_pixels": 356651,
+      "opaque_pixels": 1
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/surfaces.json",
+      "bytes": 7795,
+      "sha256": "6cb0ae2527c5d914c807bb49da31d6db9ba34e100737b059e1a773a1a23a7c04",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/previews/spring_day.png",
+      "bytes": 2181186,
+      "sha256": "03ac14f80bfb68220ad6016beb7153410d1f92625ed95c2d1abe877b7e923ff0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/previews/summer_day.png",
+      "bytes": 2192147,
+      "sha256": "364ea10523e0c7bd3e3b5410c4a2ca14d505b9c0aa95d0738298b3a7c33952fa",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/previews/autumn_clear_night.png",
+      "bytes": 1876564,
+      "sha256": "d0c488157e8c1307a469148eef68a6c09be1a0961db602d8eb9d4b715cd6c465",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/previews/autumn_rain_wet.png",
+      "bytes": 2360011,
+      "sha256": "a55846c88736e4d920814d43e22e3fc3a271ab693b5c9644078dfab88120eaed",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/previews/winter_clear_snow.png",
+      "bytes": 1960997,
+      "sha256": "bdb22e3ab13617376180fd802f6b264ef5de6cd00a78f0e3eff197b9a41dd78e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/previews/fog_depth.png",
+      "bytes": 2093943,
+      "sha256": "98a4ccd41ee17afd4092b4c4680cbfa54d53d86de852deb4b6f9972e3cc00956",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/previews/alpha_contact_sheet.png",
+      "bytes": 914151,
+      "sha256": "5a53d1915b08f8c572222fd23cab07ae66fd74b7195181ca32d87f53159de6cf",
+      "media_type": "image/png",
+      "width": 2010,
+      "height": 2254,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/previews/compositions.json",
+      "bytes": 26788,
+      "sha256": "dfc74ee5355930f9399957020f2e009754d9f317f14177853fad5cb5e9ba7efa",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/scene_manifest.json",
+      "bytes": 22281,
+      "sha256": "2af97200726719e6dcb795209c65175717a67ce6aed9d0b3188101e90388d798",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/qa_report.json",
+      "bytes": 4702,
+      "sha256": "104ee6ec6750fb0e603de96fe1bdf6898ce9f855bc39d65f9f82914446d31cff",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/scene.zip",
+      "bytes": 7783341,
+      "sha256": "5c5dc4a77a96d3a5483d17da9543fb87a454c5146d0ddfe57b0eb45685d0a1b7",
+      "media_type": "application/zip"
+    }
+  ]
+}
