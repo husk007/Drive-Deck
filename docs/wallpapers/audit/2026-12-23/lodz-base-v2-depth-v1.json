@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "id": "lodz-base-v2-depth-v1",
+  "date": "2026-12-23",
+  "run_id": "wallpapers-20261223T1536Z-lodz-base-depth",
+  "task_ids": [
+    "lodz-manufaktura:BASE",
+    "lodz-manufaktura:DEPTH"
+  ],
+  "decision": "PASS_BASE_AND_DEPTH_DONE",
+  "source_commit": "847fc6e01a73beb14fc5a7a434235ddc2cdfc348",
+  "frame_change": "Ten sam budynek i kierunek co na zdjęciu z REF, szerszy plac; przyjęto przed zamrożeniem kadru.",
+  "reference_views": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Rynek_Manufaktury,_budynek_wyka%C5%84czalni.jpg",
+      "author": "Michał Węzowski",
+      "license": "CC BY-SA 4.0",
+      "viewed": true,
+      "preview_px": [
+        960,
+        640
+      ],
+      "use": "Referencja bryły, kanału i kolorów; pikseli nie skopiowano."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/Category:Square_in_Manufaktura",
+      "viewed": true,
+      "note": "Dwa podglądy 960 px z tej kategorii (Łódź Manufaktura plac (01), Centrum Handlowe Manufaktura Łódź - panoramio): wzór bruku z jasnymi pasami. Autorów i licencji nie sprawdzano, pikseli nie użyto."
+    }
+  ],
+  "missing_inputs": [
+    "Trzy dalsze podglądy z Commons i kategoria wykańczalni zwróciły 429; nie ponawiano."
+  ],
+  "rgb_repair": {
+    "script": "scripts/wallpapers/repair_lodz_base_v2.py",
+    "method": "Piksele własnych masterów projektu; geometria i układ cegieł obramowania z kodu. Bez nowej generacji i obcych pikseli.",
+    "repairs": [
+      "Usunięto zielony i różowy nalot po kluczowaniu z dachów, kominów i wieży oraz ząbkowaną krawędź alfy; obróbki dachów są szare jak cynk.",
+      "Dobudowano kanał wodny Rynku, którego brakowało: trzy płytkie baseny w ceglanym obramowaniu wzdłuż budynku, w perspektywie bruku mastera. Odcienie cegły pobrano z elewacji mastera, zmarszczki wody z własnej warstwy Motławy (gdansk-zuraw), odbicie elewacji z mastera.",
+      "Cztery bezlistne krzewy zdjęto z donic, bo roślinność należy do TRUNKS i pór roku; elewację za nimi odtworzono z sąsiednich przęseł.",
+      "Nowy podział warstw: skrzydło zamykające plac, wykańczalnia z wieżą, latarniami i donicami, bruk z kanałem."
+    ]
+  },
+  "tolerated_differences": [
+    "Elewacja ma dwie kondygnacje wysokich okien; prawdziwa ma parter z arkadami i dwie kondygnacje nad nim.",
+    "Szklany portal ze stalowym daszkiem jest umowny; na zdjęciu jest mniejszy balkon i markiza.",
+    "Brak ceglanego budynku po prawej i balustrad przy basenach; plac jest szerszy niż na zdjęciu.",
+    "Latarnie są dwuramienne z kloszami, prawdziwe mają latarnie szklane na wielu ramionach.",
+    "Bruk ma prosty układ pasów, prawdziwy także ukośne; drewnianego pomostu nie ma.",
+    "Lewa krawędź dachu jest celowo ucięta górą kadru."
+  ],
+  "layers": {
+    "script": "scripts/wallpapers/export_lodz_base_depth.py",
+    "recompose_diff_pixels": 0
+  },
+  "depth": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "readback": {
+    "commit": "847fc6e01a73beb14fc5a7a434235ddc2cdfc348",
+    "method": "osobny klon main",
+    "files": 21,
+    "sha256_match": 21
+  },
+  "not_checked": [
+    "Animacje i aplikacja.",
+    "Kadrowanie na ekranach szerszych niż 16:9."
+  ],
+  "next_step": "lodz-manufaktura:TRUNKS i pory roku: krzewy w czterech donicach, potem LIGHT i SURFACE z water_mask",
+  "files": [
+    {
+      "path": "assets/wallpapers/candidates/lodz-base-v2-20261223/base-composite-day.png",
+      "bytes": 2036510,
+      "sha256": "6fe9c551c5b79b5d3058592357e10c3a3c20e35e2e9f8f7a4b84e9dcaab5d2cd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lodz-base-v2-20261223/base-composite-night.png",
+      "bytes": 1597655,
+      "sha256": "e22a62164b6ef64f063860f194318dc664a7e5e574fa85c6fc310d1646188b25",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lodz-base-v2-20261223/channel-footprint.png",
+      "bytes": 2454,
+      "sha256": "9b6d0e6b843b3d4a942f16399aff1babf1d53651458f64fdef53171b42d5f0ff",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "L"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lodz-base-v2-20261223/master.png",
+      "bytes": 2300812,
+      "sha256": "b844d7077b9fa7adfd1544d2558b9b096e44e533077ede0a34c5bf1ee0ef9b9f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 539478,
+      "partial_alpha_pixels": 2811,
+      "opaque_pixels": 1031063
+    },
+    {
+      "path": "assets/wallpapers/candidates/lodz-base-v2-20261223/water-footprint.png",
+      "bytes": 2141,
+      "sha256": "f470ad35dbff229069c52a1c9280968d34136eb4bcab54f3b14926cf4056afec",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "L"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lodz-depth-v1-20261223/fog-before-building.png",
+      "bytes": 1992898,
+      "sha256": "dae3484f21dd2886981089bd8d67568f7e9714dbcd0880caa0ff999497b58529",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lodz-depth-v1-20261223/fog-behind-building.png",
+      "bytes": 2027102,
+      "sha256": "0c38850dc51af6d3457a5deb8cd4fa953ff77085912acbcabe62256956e11adf",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lodz-depth-v1-20261223/particles-behind-building-night.png",
+      "bytes": 1552307,
+      "sha256": "638c2c59e89ab79dda34fdc6704497074fae2b893e298a5229a741caa4b239ed",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/architecture.png",
+      "bytes": 1622689,
+      "sha256": "142994bd4d8503e9b9f31c17d041d6f902dc40604dc0b717c9776842993bc292",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 904342,
+      "partial_alpha_pixels": 2114,
+      "opaque_pixels": 666896
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/base_manifest.json",
+      "bytes": 9772,
+      "sha256": "d51f43cbb50528594ba87b07e479a3930a5d4725d312e3b986746ae4972ca752",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/base_reference.png",
+      "bytes": 2300812,
+      "sha256": "b844d7077b9fa7adfd1544d2558b9b096e44e533077ede0a34c5bf1ee0ef9b9f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 539478,
+      "partial_alpha_pixels": 2811,
+      "opaque_pixels": 1031063
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/camera.json",
+      "bytes": 3587,
+      "sha256": "b6670970816e00ae37218e50981b58f3b8ecfa2173021a71291be5bb32641de2",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/depth.json",
+      "bytes": 4549,
+      "sha256": "7eb94761456ae8bc159fa8311e7e9a662fea58df06c4dee65ad2ae615561a73b",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/occlusion_back.png",
+      "bytes": 8686,
+      "sha256": "36f7d0abc8d49b7296e06ccccc510afeec8a5a5dc1101ab81230abdfd211811b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1491827,
+      "partial_alpha_pixels": 697,
+      "opaque_pixels": 80828
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/occlusion_front.png",
+      "bytes": 8920,
+      "sha256": "8c5c8752e004333a0f6f6c9b2cd7478582a3060b6c4253510c162dc9adf745aa",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1269359,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 303993
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/occlusion_main.png",
+      "bytes": 17625,
+      "sha256": "21f669df8a6396f65c08f3e31cbe5e1f8254356676f3e7e871bec3327687dc60",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 924996,
+      "partial_alpha_pixels": 2114,
+      "opaque_pixels": 646242
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/reference.json",
+      "bytes": 3891,
+      "sha256": "5b74d012e9a57a3dd513f5a5fef4fb2779200ffa53e10047632ef4c848d91ae7",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/terrain_far.png",
+      "bytes": 190295,
+      "sha256": "121d1f226e2fed832573565f42e3221c821c18b70cd2dabbb3c79e4cfff1524e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1491827,
+      "partial_alpha_pixels": 697,
+      "opaque_pixels": 80828
+    },
+    {
+      "path": "assets/wallpapers/scenes/lodz-manufaktura/terrain_near.png",
+      "bytes": 530228,
+      "sha256": "586081f405d92f553ed580c7a15fd0924b3502cbceb1454d2049a2802e9f1976",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1290013,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 283339
+    },
+    {
+      "path": "scripts/wallpapers/export_lodz_base_depth.py",
+      "bytes": 7638,
+      "sha256": "7f7c7b626ba07f173e96f35ebc17b7977dcfe2aedc0f15e0665fc953f3cf0fe4"
+    },
+    {
+      "path": "scripts/wallpapers/repair_lodz_base_v2.py",
+      "bytes": 11061,
+      "sha256": "7aef9fde4e459ed8244ff533ad7437c32fbebb229cee481d48a70bace86e62a7"
+    }
+  ],
+  "technical_audit": {
+    "script": "scripts/wallpapers/audit_assets.py",
+    "lodz_ref_base_depth": {
+      "files": 10,
+      "errors": 0
+    },
+    "whole_catalog": {
+      "tasks": 182,
+      "files": 628,
+      "errors": 12,
+      "note": "Wszystkie 12 to wcześniejsze niezgodności rozmiaru i SHA-256 w REF scen elblag-brama-targowa, kalisz-ratusz, gorzow-katedra; nie dotyczą tego przebiegu."
+    }
+  }
+}
