@@ -11,8 +11,9 @@ from scipy import ndimage as ndi
 SCENES = {'wiskitki-kosciol': dict(contact=846, moon=(1560, 150, 74), sun=(1560, 140)), 'mszczonow-kosciol': dict(contact='mszczonow', moon=(1440, 170, 74), sun=(1450, 150)),
           'grodzisk-mazowiecki-kosciol': dict(contact=880, moon=(1235, 170, 74), sun=(1240, 160), own_wet=1), 'skierniewice-palac-prymasowski': dict(contact=716, moon=(1330, 120, 62), sun=(1350, 110), own_wet=1, glow_behind_plants=1),
           'zyrardow-hiellego': dict(contact='hiellego', moon=(560, 150, 62), sun=(600, 120), own_wet=1, trees_front=1, fog=((130, 1.25), (150, 1.35), (330, 1.9))),
-          'zyrardow-kosciol': dict(contact='paving', moon=(1300, 170, 70), sun=(1290, 150), own_wet=1, lit_plants=1, yard=833, fog=((30, 1.25), (110, 1.15), (330, 1.9)))}
-# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; fog: drop of each fog layer below the nearest contact row and its scale; trees_front: trees rooted in the paving of BASE front, drawn after it; contact 'paving': each paved row mirrors what stands on the nearest foot above it in its own column; lit_plants: ground_<season> takes lamp light the way snow does; yard: above this row ground_<season> inside occlusion_back lies behind the fence, so fog is drawn over it
+          'zyrardow-kosciol': dict(contact='paving', moon=(1300, 170, 70), sun=(1290, 150), own_wet=1, lit_plants=1, yard=833, fog=((30, 1.25), (110, 1.15), (330, 1.9))),
+          'warszawa-pkin': dict(contact=733, moon=(740, 170, 70), sun=(730, 150), own_wet=1, trees_front=1, lit_plants=1, city=1)}
+# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; fog: drop of each fog layer below the nearest contact row and its scale; trees_front: trees rooted in the paving of BASE front, drawn after it; contact 'paving': each paved row mirrors what stands on the nearest foot above it in its own column; lit_plants: ground_<season> takes lamp light the way snow does; yard: above this row ground_<season> inside occlusion_back lies behind the fence, so fog is drawn over it; city: windows inside occlusion_back light up behind the trees of the back plane
 PRESETS = {  # name: season, night, sky, options
     'spring_day': dict(season='spring', sky=['sun', 'cumulus']), 'summer_day': dict(season='summer', sky=['sun', 'cirrus']), 'autumn_clear_night': dict(season='autumn', night=1, sky=['moon']),
     'autumn_rain_wet': dict(season='autumn', sky=['overcast'], wet=1, fx='rain'), 'winter_clear_snow': dict(season='winter', sky=['sun', 'cirrus'], snow=1), 'fog_depth': dict(season='autumn', sky=['overcast'], fx='fog'),
@@ -39,8 +40,9 @@ class Scene:
 
     def paint(s, im, v): im.alpha_composite(Image.fromarray(np.asarray(v, float).round().clip(0, 255).astype(np.uint8)))
 
-    def emit(s, im, n, lo, hi, t):
+    def emit(s, im, n, lo, hi, t, part=None):
         m = s.rd(n)
+        if part is not None: m[..., 3:] *= part
         if n == 'windows_mask':                                                     # suggested evening state, where lighting.json has one
             for w in json.loads((s.d / 'lighting.json').read_text())['sources']['windows']:
                 if 'level' in w: x0, y0, x1, y1 = w['bbox_xyxy']; m[y0:y1, x0:x1, 3] *= w['level']
@@ -94,8 +96,9 @@ class Scene:
     def frame(s, season, night=0, sky=(), snow=0, wet=0, fx=None):
         k = np.array([.34, .40, .56, 1]) if night else np.array([.86, .88, .91, 1]) if 'overcast' in sky else np.ones(4); kw = np.array([.50, .56, .70, 1]) if night else np.array([.97, .98, 1, 1]); msz = s.name.startswith('mszczonow'); of = s.occ['front']
         cut = lambda v, m: np.dstack([v[..., :3], v[..., 3:] * m]); plane = lambda p: np.dstack([s.base[..., :3], s.occ[p] * 255]) * k; im = s.sky(night, sky); P = lambda v: s.paint(im, v); cb, cf = s.rd(f'crowns_{season}_back'), s.rd(f'crowns_{season}_front')
-        crowns = [cb[..., 3] / 255, cf[..., 3] / 255]; win = lambda: s.emit(im, 'windows_mask', (214, 142, 66), (255, 216, 146), (60, 135)); sb = s.rd('snow_cover_back') if snow else None; tb, tf, gr = s.rd('trunks_back'), s.rd('trunks_front'), s.rd(f'ground_{season}')
+        crowns = [cb[..., 3] / 255, cf[..., 3] / 255]; city = s.cfg.get('city'); win = lambda part=None: s.emit(im, 'windows_mask', (214, 142, 66), (255, 216, 146), (60, 135), part); sb = s.rd('snow_cover_back') if snow else None; tb, tf, gr = s.rd('trunks_back'), s.rd('trunks_front'), s.rd(f'ground_{season}')
         if not msz: P(plane('back'))
+        if night and city: win(s.occ['back'] > .5)
         P(tb * k); P(cb * k)
         fg = s.cfg.get('fog', ((-40, 1.25), (60, .95), (60, .95)))
         if fx == 'fog' and 'yard' in s.cfg: yard = (s.occ['back'] > 0) & (s.y < s.cfg['yard'])[..., None]; P(cut(gr, yard) * k); gr = cut(gr, ~yard)
@@ -105,7 +108,7 @@ class Scene:
         if msz: P(s.base * k)
         else: P(plane('main'))
         if snow and not msz: P(s.lit(sb, k) if night else sb * k)
-        if night: P(s.ls if msz else cut(s.ls, (1 - of) * (1 - (sb[..., 3:] / 255. if snow else 0)))); win()
+        if night: P(s.ls if msz else cut(s.ls, (1 - of) * (1 - (sb[..., 3:] / 255. if snow else 0)))); win(s.occ['back'] <= .5 if city else None)
         if snow and msz: P(s.lit(sb, k) if night else sb * k)
         if fx == 'fog': P(s.fog('fog_near', s.cmin + fg[1][0], fg[1][1], 900, .54) * kw)
         if msz: P(cut(tf, 1 - of) * k); P(cut(cf, 1 - of) * k)
