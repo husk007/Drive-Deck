@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 154,
-    "REWORK": 40,
+    "REWORK": 39,
     "BLOCKED": 0,
-    "TODO": 400,
+    "TODO": 399,
     "N_A": 16
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-23",
   "status_counts": {
     "DONE": 154,
-    "REWORK": 40,
-    "TODO": 400,
+    "REWORK": 39,
+    "TODO": 399,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "N_A": 16
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -27466,7 +27466,7 @@
       "id": "gdynia-dar-pomorza:BASE",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "gdynia-dar-pomorza:REF"
       ],
@@ -27586,8 +27586,14 @@
         "2026-12-19: New corroborated modern-berth camera constraint; bow points seaward at north side of Nabrzeże Pomorskie. Across-water view with quay behind should put bow left, whereas bow-right quay-side camera needs correct paving/water/skyline. Existing hull remains useful, current composite orientation unqualified. Two full source files SHA-256 matched; no pixel or status change. docs/wallpapers/audit/2026-12-19/gdynia-berth-orientation-gate.json"
       ],
       "queue_order": 132,
-      "updated_at": "2026-12-12T04:00:00Z",
-      "lease": null,
+      "updated_at": "2026-12-23T19:36:45Z",
+      "lease": {
+        "run_id": "wallpapers-20261223T1936Z-gdynia-base-depth",
+        "started_at": "2026-12-23T19:36:45Z",
+        "heartbeat_at": "2026-12-23T19:36:45Z",
+        "expires_at": "2026-12-23T21:36:45Z",
+        "previous_status": "REWORK"
+      },
       "failure_key": "GDYNIA_BOW_ORIENTATION_RIGGING_WATER",
       "resume_condition": "Retain exact field-batch architecture and separate water/terrain, plus this reversible RGB delta on the original geometry. Do not repeat this bounded chroma treatment. Residual spill and interrupted fine lines outside the nine domains, mast/rigging continuity, and actual bow-right camera and quay/skyline correspondence require a genuinely distinct source-pinned local line/alpha or registered art repair. Review all affected areas and full actual composites, then re-register layers, audit and native PNG readback before BASE DONE. No freeze, new generation, water waiver or DEPTH promotion.",
       "iteration": {
@@ -27697,13 +27703,14 @@
           "decision": "CURRENT_BERTH_ORIENTATION_CONSTRAINT_CONFIRMED_KEEP_EXISTING_ART",
           "source_commit": "fc71b135ab3fd89541fdf0496d87b4fa794b426a"
         }
-      }
+      },
+      "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:DEPTH",
       "scene_id": "gdynia-dar-pomorza",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "gdynia-dar-pomorza:BASE"
       ],
@@ -27716,7 +27723,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 133
+      "queue_order": 133,
+      "lease": {
+        "run_id": "wallpapers-20261223T1936Z-gdynia-base-depth",
+        "started_at": "2026-12-23T19:36:45Z",
+        "heartbeat_at": "2026-12-23T19:36:45Z",
+        "expires_at": "2026-12-23T21:36:45Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T19:36:45Z",
+      "attempts": 1
     },
     {
       "id": "gdynia-dar-pomorza:TRUNKS",
