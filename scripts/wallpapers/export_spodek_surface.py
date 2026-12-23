@@ -51,9 +51,9 @@ def back(rd):
 def front(rd):
     base = rd('base_reference'); lu = base[..., :3] @ L; tn = rd('terrain_near')[..., 3] / 255.; of = rd('occlusion_front')[..., 3] / 255.; A = np.zeros((H, W)), np.ones((H, W)); sm = ndi.gaussian_filter(lu, (.9, 1.8)); hp = 1.7 * (sm - ndi.gaussian_filter(lu, (4, 12))); foot = np.interp(X, *FOOT); depth = ss(735, 800, Y); rel = G.relief(4800, ((3.6, .055), (1.4, .035), (.6, .020)))
     walk = np.maximum.reduce([G.track(p, h) * k for (p, h), k in zip(TRACKS, (1., .85, .8, .7))]); prints = ss(-.2, 1., G.field(.7, 4803) + .5 * G.field(1.4, 4804)); thin = ss(.7, 2.1, G.field(5., 4805) + .7 * G.field(1.7, 4806)); joint = ss(-9, -26, hp) * depth       # joints of the slabs, not the grain of the stone
-    cover = .975 - walk * (.16 + .40 * prints) - thin * (.18 + .30 * joint) - .10 * joint; cover *= .60 + .40 * ss(-.5, 3, Y - foot + noise((H, W), (1, 9), 4807)); A = merge(A, tn * cover.clip(0, 1), .925 + .10 * rel * depth - walk * (.05 + .10 * prints) + .003 * np.clip(hp, -16, 8) - .03 * thin)
-    solid = ndi.grey_dilation(of * (1 - tn), (5, 3)); n = 0
     foot_clear = 1 - np.clip(1.3 * rd('trunks_front')[..., 3] / 255., 0, 1)                          # stems stand in the snow of the planter, not behind it
+    cover = .975 - walk * (.16 + .40 * prints) - thin * (.18 + .30 * joint) - .10 * joint; cover *= .60 + .40 * ss(-.5, 3, Y - foot + noise((H, W), (1, 9), 4807)); A = merge(A, foot_clear * tn * cover.clip(0, 1), .925 + .10 * rel * depth - walk * (.05 + .10 * prints) + .003 * np.clip(hp, -16, 8) - .03 * thin)
+    solid = ndi.grey_dilation(of * (1 - tn), (5, 3)); n = 0
     for p in SOIL: A = merge(A, foot_clear * ndi.gaussian_filter(poly(p), .5) * np.clip(.92 - .30 * ss(.4, 1.6, noise((H, W), (1.0, 3), 4811)), 0, 1), .90 + .03 * noise((H, W), (.8, 4), 4812))
     for p, t in HOODS + RIMS: n += 1; a, s = ledge(p, t, .6, 4820 + n); A = merge(A, a * .95 * solid, s)
     tw = rd('trunks_front')[..., 3] / 255.; up = np.clip(tw - .75 * np.roll(tw, 1, 0), 0, 1); hold = np.clip(1.5 * up, 0, 1) * ss(-.9, .5, noise((H, W), (2, 2.6), 4813)); return merge(A, .62 * hold, .97 * np.ones((H, W)))
