@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "gdynia-dar-pomorza:QA",
+  "run_id": "wallpapers-20261223T2036Z-gdynia-scene",
+  "status": "PASS",
+  "reviewed_at": "2026-12-23T20:50:11Z",
+  "remote_readback": {
+    "commit": "2eee035a285aded5ef6be5b63161da7a87c69a0e",
+    "matched": 36,
+    "total": 36,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-23T20:50:11Z"
+  },
+  "checks": [
+    {
+      "name": "16 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/lamps_mask.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_autumn.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_spring_front.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_spring.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_summer_front.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_summer.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_winter_front.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/ground_winter.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/crowns_winter_back.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/snow_cover_front.png",
+        "assets/wallpapers/scenes/gdynia-dar-pomorza/trunks_front.png"
+      ]
+    },
+    {
+      "name": "Hashe 76 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Złożenia dzień, noc, deszcz, mgła i śnieg obejrzane w pełnym kadrze",
+      "result": "PASS",
+      "evidence": "previews/*.png"
+    },
+    {
+      "name": "Krzewy w donicach obejrzane w zbliżeniu we wszystkich porach",
+      "result": "PASS",
+      "evidence": "trunks_back.png, crowns_*_back.png"
+    },
+    {
+      "name": "Okna, bulaje, takielunek, kadłub i odbicie w wodzie obejrzane nocą w zbliżeniu",
+      "result": "PASS",
+      "evidence": "previews/autumn_clear_night.png"
+    },
+    {
+      "name": "Śnieg na żaglach, bukszprycie, dachach, nabrzeżu i donicach obejrzany w zbliżeniu",
+      "result": "PASS",
+      "evidence": "previews/winter_clear_snow.png"
+    },
+    {
+      "name": "Wszystkie warstwy na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    }
+  ],
+  "resolved_defects": [
+    "Jasne kropki w wantach na tle budynków nocą: skrawki ściany między linami świecą teraz tak słabo jak ściana.",
+    "Odbicie świateł w wodzie miało zbyt ostre, ciemne plamy fal; kontrast zmniejszono.",
+    "Fałszywy świecący bulaj na krawędzi rufy usunięto.",
+    "Uskok światła w połowie donic wyrównano.",
+    "Białe obrysy śniegu na siatce pod bukszprytem, przy masztach i pod bomem usunięto.",
+    "Szyby wieży miały poszarpane plamy; podziały są czytelne."
+  ],
+  "tolerated": [
+    "Budynki za statkiem, wieża i rotunda są umowne; nie odtwarzają zabudowy Mola Południowego.",
+    "Fragmenty lin przed oknami i ścianami są miejscami przerywane.",
+    "Gatunek krzewów jest umowny; liście pochodzą ze zdjęcia lipy, gałęzie z własnej grafiki drzewa.",
+    "Iluminacja statku jest umowna.",
+    "Liczba i prowadzenie lin są uproszczone; ustawienie rei i nawiewników umowne.",
+    "Między linami przed budynkami zostały drobne jasne obwódki z mastera.",
+    "Na rufie nie ma nazwy statku.",
+    "Nocą cienkie liny są słabo widoczne na ciemnym niebie.",
+    "Oprawy oświetlające maszty i kadłub nie są widoczne w BASE.",
+    "Przy linach przecinających ośnieżone dachy zostają drobne ciemne przerwy.",
+    "Przęsło okien za prawą donicą mastera powtórzono z sąsiedniego przęsła.",
+    "Wnętrza za szybami i wybór świecących okien są umowne.",
+    "Śnieg na białych łodziach i relingach jest słabo widoczny.",
+    "Śnieg na wąskich krawędziach jest prostą linią z lekkim falowaniem."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu.",
+    "Zgodność nocnej iluminacji ze zdjęciem: żadnego nie znaleziono."
+  ]
+}
