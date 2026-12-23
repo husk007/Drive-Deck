@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "scene_id": "poznan-ratusz",
+  "stage": "DEPTH",
+  "version": "poznan-depth-v1",
+  "run_id": "wallpapers-20261223T1136Z-poznan-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png",
+    "bytes": 1673836,
+    "sha256": "3a58cd955debd654c1965d74480477873e0cca96e65f07855984787563d2b824",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 793523,
+    "partial_alpha_pixels": 5518,
+    "opaque_pixels": 774311
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/occlusion_back.png",
+      "bytes": 17996,
+      "sha256": "2dc09a7c76a22edf2bc7060d2932b7ce642e10cb6ac354e424e08f4071b4c63c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1167823,
+      "partial_alpha_pixels": 2163,
+      "opaque_pixels": 403366,
+      "role": "Kamienice po obu stronach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/occlusion_main.png",
+      "bytes": 21204,
+      "sha256": "80a579255edb532abfd0095bf3ed38fe294145052707d25a9ecda3fedce05262",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1314236,
+      "partial_alpha_pixels": 3355,
+      "opaque_pixels": 255761,
+      "role": "Ratusz."
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/occlusion_front.png",
+      "bytes": 7755,
+      "sha256": "fa8631b3b7ac18297bcbdf582c25c7cdfe9a1accc3f538aa76338e58789283ef",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1458168,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 115184,
+      "role": "Latarnie i bruk."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main (ratusz) i front (latarnie)",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "loggia": "wnętrza loggii są nieprzezroczyste i należą do main; opad nie wchodzi pod sklepienia",
+    "spire_lantern": "prześwity latarni wieży pokazują niebo"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_poznan_base_depth.py",
+      "bytes": 4779,
+      "sha256": "9a9d3432913e2d935bac4842f399a977bd0f64b11897547190e9703add6420ea"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/poznan-depth-v1-20261223/fog-behind-hall.png",
+      "bytes": 1434943,
+      "sha256": "2bb0c8be880bbafc8ccfa4c7eee153f28a17879f328e8f4be8a1f75d04f766bb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/poznan-depth-v1-20261223/fog-before-hall.png",
+      "bytes": 1410317,
+      "sha256": "2fed1463f1cdc82bfa4a9c467a42972aa89834e3b453ddd4a44f431c217a02c4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/poznan-depth-v1-20261223/particles-behind-hall-night.png",
+      "bytes": 1150211,
+      "sha256": "63fa393a4096ac19e432b1581284e763a91c8694715886cdcbd011f8bfc77d89",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}
