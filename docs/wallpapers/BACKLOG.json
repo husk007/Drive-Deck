@@ -67,8 +67,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 5,
-    "DONE": 95,
+    "IN_PROGRESS": 0,
+    "DONE": 100,
     "REWORK": 46,
     "BLOCKED": 0,
     "TODO": 464,
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-23",
   "status_counts": {
-    "DONE": 95,
+    "DONE": 100,
     "REWORK": 46,
     "TODO": 464,
     "REVIEW": 0,
-    "IN_PROGRESS": 5
+    "IN_PROGRESS": 0
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18074,7 +18074,7 @@
       "id": "warszawa-pkin:TRUNKS",
       "scene_id": "warszawa-pkin",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "warszawa-pkin:BASE",
         "warszawa-pkin:DEPTH"
@@ -18084,27 +18084,101 @@
         "assets/wallpapers/scenes/warszawa-pkin/trunks_front.png",
         "assets/wallpapers/scenes/warszawa-pkin/vegetation_anchors.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/trunks_back.png",
+          "bytes": 60403,
+          "sha256": "b0870324cc27c5dc62fbe975dd0b6889a6f92f9e0c884c42fd9fa9fbc01e8fd9",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1556285,
+          "partial_alpha_pixels": 16197,
+          "opaque_pixels": 870,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/trunks_back.png",
+          "git_blob_sha": "e7e72c9175210f017f4f2117da1ee9d1dbd98284",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/trunks_front.png",
+          "bytes": 209352,
+          "sha256": "1082644bb19710e20a0dd54880d6ef88165a512669d32a5cfcae096dc2818736",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1504104,
+          "partial_alpha_pixels": 61450,
+          "opaque_pixels": 7798,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/trunks_front.png",
+          "git_blob_sha": "ea2f25bd7891fc48ef78c6b3eb43f6cea40bc7ae",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/vegetation_anchors.json",
+          "bytes": 23636,
+          "sha256": "6533bb6569c7fb19cc82b994e92fe03ab80c18e68de16b30282a3d385f610605",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/vegetation_anchors.json",
+          "git_blob_sha": "f588ffe7b28fe731c9386a43f45d497c1cdfcaf8",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/pkin-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-23T04:03:55Z",
+        "checks": [
+          {
+            "name": "Grupy młodych drzew na trawnikach i starsze drzewa przed zabudową jak na zdjęciach z 2018 i 2025 r.",
+            "result": "PASS"
+          },
+          {
+            "name": "Pnie i gałęzie obejrzane w kompozycie zimowym oraz na białym i czarnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Drzewa tylne za pałacem, przednie wycięte za bliższymi latarniami; cień i trawa u stóp pni",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-23: trunks_back między BASE back i main; trunks_front po BASE front (drzewa rosną na trawnikach)."
       ],
       "queue_order": 50,
-      "lease": {
-        "run_id": "wallpapers-20261223T0336Z-pkin-trunks-seasons",
-        "started_at": "2026-12-23T03:36:27Z",
-        "heartbeat_at": "2026-12-23T03:36:27Z",
-        "expires_at": "2026-12-23T05:36:27Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T03:36:27Z",
+      "lease": null,
+      "updated_at": "2026-12-23T04:03:55Z",
       "attempts": 1
     },
     {
       "id": "warszawa-pkin:SPRING",
       "scene_id": "warszawa-pkin",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "warszawa-pkin:BASE",
         "warszawa-pkin:DEPTH",
@@ -18116,29 +18190,124 @@
         "assets/wallpapers/scenes/warszawa-pkin/ground_spring.png",
         "assets/wallpapers/scenes/warszawa-pkin/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/crowns_spring_back.png",
+          "bytes": 61671,
+          "sha256": "c162afc4f81de5f7420ee6a42793928233d249a59823b1ff58c7d536f3efce1d",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 253,
+          "transparent_pixels": 1561776,
+          "partial_alpha_pixels": 11576,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/crowns_spring_back.png",
+          "git_blob_sha": "57021dc6ebacda0a2c08d963367fe5ddb9339da7",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/crowns_spring_front.png",
+          "bytes": 245624,
+          "sha256": "6fb1b0911de99fa865084b4ee21e93f8a1f189ab5546ff909d4aa3154f9c13b8",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1518255,
+          "partial_alpha_pixels": 55019,
+          "opaque_pixels": 78,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/crowns_spring_front.png",
+          "git_blob_sha": "412ba187fa342656fd7922c62e2499e5bf06ec3b",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/ground_spring.png",
+          "bytes": 511050,
+          "sha256": "689ff7f7d7630fc30af2b2997601436cc50ade84e48baf99e99c6417f6292c2d",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1364735,
+          "partial_alpha_pixels": 19913,
+          "opaque_pixels": 188704,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/ground_spring.png",
+          "git_blob_sha": "883056515169481d6440a847301bb6bd7659ed14",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/season_spring.json",
+          "bytes": 14838,
+          "sha256": "baee0d819a8abb473b09bd4d1c3ebfb0eb57b6d87a8833789e711817ac59e5b6",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/season_spring.json",
+          "git_blob_sha": "a1883cec098cf2426ad20543065e563f04499c07",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/pkin-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-23T04:03:55Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się kotwic pni; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Krzewy stoją na rabacie, w obrębie krawężnika; latarnia między rzędami; ławki odsłonięte",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie warstw obejrzane na białym lub czarnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: crowns_front po trunks_front, ground na końcu; ground jest już wycięty za pniami i latarniami. W compose_scene.py użyć trees_front."
       ],
       "queue_order": 51,
-      "lease": {
-        "run_id": "wallpapers-20261223T0336Z-pkin-trunks-seasons",
-        "started_at": "2026-12-23T03:36:27Z",
-        "heartbeat_at": "2026-12-23T03:36:27Z",
-        "expires_at": "2026-12-23T05:36:27Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T03:36:27Z",
+      "lease": null,
+      "updated_at": "2026-12-23T04:03:55Z",
       "attempts": 1
     },
     {
       "id": "warszawa-pkin:SUMMER",
       "scene_id": "warszawa-pkin",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "warszawa-pkin:BASE",
         "warszawa-pkin:DEPTH",
@@ -18150,29 +18319,124 @@
         "assets/wallpapers/scenes/warszawa-pkin/ground_summer.png",
         "assets/wallpapers/scenes/warszawa-pkin/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/crowns_summer_back.png",
+          "bytes": 68878,
+          "sha256": "bb1221382ed5702f4b3a1fbad34dd43f5b2fa1bacd40388d0a047e3ead55a010",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1556610,
+          "partial_alpha_pixels": 7189,
+          "opaque_pixels": 9553,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/crowns_summer_back.png",
+          "git_blob_sha": "5e14759acccbe61e10d27b2d58c3a45d347af21b",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/crowns_summer_front.png",
+          "bytes": 256036,
+          "sha256": "a033fb7c1493ba487d23512a544f748a8b6748a34c012ccebb2bf964834885f8",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1501754,
+          "partial_alpha_pixels": 26448,
+          "opaque_pixels": 45150,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/crowns_summer_front.png",
+          "git_blob_sha": "5052ae0067268a9c5d9766aa05c8abec971976d8",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/ground_summer.png",
+          "bytes": 502334,
+          "sha256": "b87ea30fdc79910936a9162b9e6779af845964bde0a5c802162dbc09ddeb2729",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1364740,
+          "partial_alpha_pixels": 19826,
+          "opaque_pixels": 188786,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/ground_summer.png",
+          "git_blob_sha": "bd4ea7620427b8a928ebbe7c80f4570403b1ab22",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/season_summer.json",
+          "bytes": 14659,
+          "sha256": "dd3d82d3562f07cf5e5707265463ca9ab0b34c1b0a4de723805f0eea7ee8fbaa",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/season_summer.json",
+          "git_blob_sha": "3bcaf172f166f861f07806aea3367e2eb529a8a6",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/pkin-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-23T04:03:55Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się kotwic pni; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Krzewy stoją na rabacie, w obrębie krawężnika; latarnia między rzędami; ławki odsłonięte",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie warstw obejrzane na białym lub czarnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: crowns_front po trunks_front, ground na końcu; ground jest już wycięty za pniami i latarniami. W compose_scene.py użyć trees_front."
       ],
       "queue_order": 52,
-      "lease": {
-        "run_id": "wallpapers-20261223T0336Z-pkin-trunks-seasons",
-        "started_at": "2026-12-23T03:36:27Z",
-        "heartbeat_at": "2026-12-23T03:36:27Z",
-        "expires_at": "2026-12-23T05:36:27Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T03:36:27Z",
+      "lease": null,
+      "updated_at": "2026-12-23T04:03:55Z",
       "attempts": 1
     },
     {
       "id": "warszawa-pkin:AUTUMN",
       "scene_id": "warszawa-pkin",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "warszawa-pkin:BASE",
         "warszawa-pkin:DEPTH",
@@ -18184,29 +18448,124 @@
         "assets/wallpapers/scenes/warszawa-pkin/ground_autumn.png",
         "assets/wallpapers/scenes/warszawa-pkin/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/crowns_autumn_back.png",
+          "bytes": 67756,
+          "sha256": "31ed3d35c826ff34a9a8427016e995f2ef79384c1d6dcd77af89d250e08f3177",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1559252,
+          "partial_alpha_pixels": 9256,
+          "opaque_pixels": 4844,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/crowns_autumn_back.png",
+          "git_blob_sha": "5934c5f7dffa2324ce9532813ffa7ad25608a143",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/crowns_autumn_front.png",
+          "bytes": 259445,
+          "sha256": "b4c4484e3558ba8c962e94f7721f9d025c3e8b5ecb4886e7586cf0f0bb9e93c9",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1508100,
+          "partial_alpha_pixels": 37259,
+          "opaque_pixels": 27993,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/crowns_autumn_front.png",
+          "git_blob_sha": "b8eb3ffadb731b592aeafce5125137b3406110d9",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/ground_autumn.png",
+          "bytes": 515794,
+          "sha256": "a247134dc47255a2f631763ab5afe9d34cd651d226777b45a903d73c0ce4c30f",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1363854,
+          "partial_alpha_pixels": 20796,
+          "opaque_pixels": 188702,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/ground_autumn.png",
+          "git_blob_sha": "ed7dd45bbfd8395acc1099394a0247b61b61504f",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/season_autumn.json",
+          "bytes": 16336,
+          "sha256": "42eedc7fafe4b3ee01a22434ee797febed8cc1751c40d930f36ab3b1b1cb38fd",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/season_autumn.json",
+          "git_blob_sha": "6579366c0a8aa1d67edbb7a1a7d7380ae3f3fd36",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/pkin-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-23T04:03:55Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się kotwic pni; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Krzewy stoją na rabacie, w obrębie krawężnika; latarnia między rzędami; ławki odsłonięte",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie warstw obejrzane na białym lub czarnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: crowns_front po trunks_front, ground na końcu; ground jest już wycięty za pniami i latarniami. W compose_scene.py użyć trees_front."
       ],
       "queue_order": 53,
-      "lease": {
-        "run_id": "wallpapers-20261223T0336Z-pkin-trunks-seasons",
-        "started_at": "2026-12-23T03:36:27Z",
-        "heartbeat_at": "2026-12-23T03:36:27Z",
-        "expires_at": "2026-12-23T05:36:27Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T03:36:27Z",
+      "lease": null,
+      "updated_at": "2026-12-23T04:03:55Z",
       "attempts": 1
     },
     {
       "id": "warszawa-pkin:WINTER",
       "scene_id": "warszawa-pkin",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "warszawa-pkin:BASE",
         "warszawa-pkin:DEPTH",
@@ -18218,22 +18577,86 @@
         "assets/wallpapers/scenes/warszawa-pkin/ground_winter.png",
         "assets/wallpapers/scenes/warszawa-pkin/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/ground_winter.png",
+          "bytes": 488444,
+          "sha256": "257e268e55ec183a299f664edb978ecb056e60301fe4422c21fa02b1ecaf8e22",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1364699,
+          "partial_alpha_pixels": 20284,
+          "opaque_pixels": 188369,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/ground_winter.png",
+          "git_blob_sha": "49e122914f70bb559fb92ceeb36d544c784898aa",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/warszawa-pkin/season_winter.json",
+          "bytes": 11063,
+          "sha256": "fcb5d9c3a2b91249c68a2240db54c33d780ef54c716888d7b23cd6f2dd13e0f5",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/f599678249a6d657d4b4f84631677e0b80e016d0/assets/wallpapers/scenes/warszawa-pkin/season_winter.json",
+          "git_blob_sha": "da61ed86e8444d0ed07118c085b3f5859bde16f2",
+          "verified_at": "2026-12-23T04:03:55Z",
+          "verified_commit": "f599678249a6d657d4b4f84631677e0b80e016d0",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false,
+          "media_type": "application/json"
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/pkin-trunks-v1-seasons-v1.json",
+        "reviewed_at": "2026-12-23T04:03:55Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się kotwic pni; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniach",
+            "result": "PASS"
+          },
+          {
+            "name": "Krzewy stoją na rabacie, w obrębie krawężnika; latarnia między rzędami; ławki odsłonięte",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie warstw obejrzane na białym lub czarnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/warszawa-pkin/crowns_winter_back.png",
+            "reason": "Wszystkie drzewa są liściaste i zimą bezlistne; pełny rysunek gałęzi jest już w trunks_back.png.",
+            "evidence": "vegetation_anchors.json; assets/wallpapers/candidates/pkin-seasons-v1-20261223/day-winter.png"
+          },
+          {
+            "path": "assets/wallpapers/scenes/warszawa-pkin/crowns_winter_front.png",
+            "reason": "Wszystkie drzewa są liściaste i zimą bezlistne; pełny rysunek gałęzi jest już w trunks_front.png.",
+            "evidence": "vegetation_anchors.json; assets/wallpapers/candidates/pkin-seasons-v1-20261223/day-winter.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: crowns_front po trunks_front, ground na końcu; ground jest już wycięty za pniami i latarniami. W compose_scene.py użyć trees_front."
       ],
       "queue_order": 54,
-      "lease": {
-        "run_id": "wallpapers-20261223T0336Z-pkin-trunks-seasons",
-        "started_at": "2026-12-23T03:36:27Z",
-        "heartbeat_at": "2026-12-23T03:36:27Z",
-        "expires_at": "2026-12-23T05:36:27Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T03:36:27Z",
+      "lease": null,
+      "updated_at": "2026-12-23T04:03:55Z",
       "attempts": 1
     },
     {
