@@ -67,12 +67,12 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
+    "IN_PROGRESS": 4,
     "DONE": 167,
     "REWORK": 38,
     "BLOCKED": 0,
     "TODO": 380,
-    "N_A": 16
+    "N_A": 21
   },
   "format": {
     "preferred_scene_canvas": {
@@ -134,8 +134,8 @@
     "REWORK": 38,
     "TODO": 380,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
-    "N_A": 16
+    "IN_PROGRESS": 4,
+    "N_A": 21
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -29323,7 +29323,7 @@
       "id": "szczecin-waly-chrobrego:TRUNKS",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "szczecin-waly-chrobrego:BASE",
         "szczecin-waly-chrobrego:DEPTH"
@@ -29334,26 +29334,48 @@
         "assets/wallpapers/scenes/szczecin-waly-chrobrego/vegetation_anchors.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "W zamrożonym kadrze z dolnego placu nie ma drzew. Kamienne misy na cokołach schodów są puste. Zasada sceny: nie dodawać nasadzeń, których nie potwierdza referencja.",
+        "evidence": [
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json (inventory.vegetation: brak pewnych nasadzeń, nie dodawać donic na pierwszym planie), zapisane po obejrzeniu oficjalnego zdjęcia w REF",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json (planting_zones puste) i depth.json (effect_rules.trunks: brak nasadzeń w kadrze)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T22:46:31Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/trunks_back.png",
+            "reason": "W zamrożonym kadrze z dolnego placu nie ma drzew. Kamienne misy na cokołach schodów są puste. Zasada sceny: nie dodawać nasadzeń, których nie potwierdza referencja.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/trunks_front.png",
+            "reason": "W zamrożonym kadrze z dolnego placu nie ma drzew. Kamienne misy na cokołach schodów są puste. Zasada sceny: nie dodawać nasadzeń, których nie potwierdza referencja.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/vegetation_anchors.json",
+            "reason": "W zamrożonym kadrze z dolnego placu nie ma drzew. Kamienne misy na cokołach schodów są puste. Zasada sceny: nie dodawać nasadzeń, których nie potwierdza referencja.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 146,
-      "lease": {
-        "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
-        "started_at": "2026-12-23T22:36:44Z",
-        "heartbeat_at": "2026-12-23T22:36:44Z",
-        "expires_at": "2026-12-24T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-23T22:46:31Z",
       "attempts": 1
     },
     {
       "id": "szczecin-waly-chrobrego:SPRING",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "szczecin-waly-chrobrego:BASE",
         "szczecin-waly-chrobrego:DEPTH",
@@ -29366,28 +29388,55 @@
         "assets/wallpapers/scenes/szczecin-waly-chrobrego/season_spring.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json (inventory.vegetation: brak pewnych nasadzeń, nie dodawać donic na pierwszym planie), zapisane po obejrzeniu oficjalnego zdjęcia w REF",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json (planting_zones puste) i depth.json (effect_rules.trunks: brak nasadzeń w kadrze)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T22:46:31Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/crowns_spring_back.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/crowns_spring_front.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/ground_spring.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/season_spring.json",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 147,
-      "lease": {
-        "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
-        "started_at": "2026-12-23T22:36:44Z",
-        "heartbeat_at": "2026-12-23T22:36:44Z",
-        "expires_at": "2026-12-24T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-23T22:46:31Z",
       "attempts": 1
     },
     {
       "id": "szczecin-waly-chrobrego:SUMMER",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "szczecin-waly-chrobrego:BASE",
         "szczecin-waly-chrobrego:DEPTH",
@@ -29400,28 +29449,55 @@
         "assets/wallpapers/scenes/szczecin-waly-chrobrego/season_summer.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json (inventory.vegetation: brak pewnych nasadzeń, nie dodawać donic na pierwszym planie), zapisane po obejrzeniu oficjalnego zdjęcia w REF",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json (planting_zones puste) i depth.json (effect_rules.trunks: brak nasadzeń w kadrze)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T22:46:31Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/crowns_summer_back.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/crowns_summer_front.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/ground_summer.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/season_summer.json",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 148,
-      "lease": {
-        "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
-        "started_at": "2026-12-23T22:36:44Z",
-        "heartbeat_at": "2026-12-23T22:36:44Z",
-        "expires_at": "2026-12-24T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-23T22:46:31Z",
       "attempts": 1
     },
     {
       "id": "szczecin-waly-chrobrego:AUTUMN",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "szczecin-waly-chrobrego:BASE",
         "szczecin-waly-chrobrego:DEPTH",
@@ -29434,28 +29510,55 @@
         "assets/wallpapers/scenes/szczecin-waly-chrobrego/season_autumn.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json (inventory.vegetation: brak pewnych nasadzeń, nie dodawać donic na pierwszym planie), zapisane po obejrzeniu oficjalnego zdjęcia w REF",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json (planting_zones puste) i depth.json (effect_rules.trunks: brak nasadzeń w kadrze)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T22:46:31Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/crowns_autumn_back.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/crowns_autumn_front.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/ground_autumn.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/season_autumn.json",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 149,
-      "lease": {
-        "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
-        "started_at": "2026-12-23T22:36:44Z",
-        "heartbeat_at": "2026-12-23T22:36:44Z",
-        "expires_at": "2026-12-24T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-23T22:46:31Z",
       "attempts": 1
     },
     {
       "id": "szczecin-waly-chrobrego:WINTER",
       "scene_id": "szczecin-waly-chrobrego",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "szczecin-waly-chrobrego:BASE",
         "szczecin-waly-chrobrego:DEPTH",
@@ -29468,21 +29571,48 @@
         "assets/wallpapers/scenes/szczecin-waly-chrobrego/season_winter.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/reference.json (inventory.vegetation: brak pewnych nasadzeń, nie dodawać donic na pierwszym planie), zapisane po obejrzeniu oficjalnego zdjęcia w REF",
+          "assets/wallpapers/scenes/szczecin-waly-chrobrego/camera.json (planting_zones puste) i depth.json (effect_rules.trunks: brak nasadzeń w kadrze)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T22:46:31Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/crowns_winter_back.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/crowns_winter_front.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/ground_winter.png",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          },
+          {
+            "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/season_winter.json",
+            "reason": "Kadr to kamienne tarasy, schody i plac, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry plac i śnieg.",
+            "evidence": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png: cały kadr obejrzany 23.12.2026, sam kamień, dachy i woda w basenie, bez drzew, trawy, rabat i donic z roślinami"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 150,
-      "lease": {
-        "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
-        "started_at": "2026-12-23T22:36:44Z",
-        "heartbeat_at": "2026-12-23T22:36:44Z",
-        "expires_at": "2026-12-24T00:36:44Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T22:36:44Z",
+      "lease": null,
+      "updated_at": "2026-12-23T22:46:31Z",
       "attempts": 1
     },
     {
@@ -29512,7 +29642,7 @@
         "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
         "started_at": "2026-12-23T22:36:44Z",
         "heartbeat_at": "2026-12-23T22:36:44Z",
-        "expires_at": "2026-12-24T00:36:44Z",
+        "expires_at": "2026-12-23T00:36:44Z",
         "previous_status": "TODO"
       },
       "updated_at": "2026-12-23T22:36:44Z",
@@ -29550,7 +29680,7 @@
         "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
         "started_at": "2026-12-23T22:36:44Z",
         "heartbeat_at": "2026-12-23T22:36:44Z",
-        "expires_at": "2026-12-24T00:36:44Z",
+        "expires_at": "2026-12-23T00:36:44Z",
         "previous_status": "TODO"
       },
       "updated_at": "2026-12-23T22:36:44Z",
@@ -29594,7 +29724,7 @@
         "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
         "started_at": "2026-12-23T22:36:44Z",
         "heartbeat_at": "2026-12-23T22:36:44Z",
-        "expires_at": "2026-12-24T00:36:44Z",
+        "expires_at": "2026-12-23T00:36:44Z",
         "previous_status": "TODO"
       },
       "updated_at": "2026-12-23T22:36:44Z",
@@ -29624,7 +29754,7 @@
         "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
         "started_at": "2026-12-23T22:36:44Z",
         "heartbeat_at": "2026-12-23T22:36:44Z",
-        "expires_at": "2026-12-24T00:36:44Z",
+        "expires_at": "2026-12-23T00:36:44Z",
         "previous_status": "TODO"
       },
       "updated_at": "2026-12-23T22:36:44Z",
