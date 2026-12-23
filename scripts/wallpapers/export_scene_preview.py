@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 from compose_scene import PRESETS, SCENES, Scene
 
 NAMES = {'spring_day': 'wiosna, dzień', 'summer_day': 'lato, dzień', 'autumn_clear_night': 'jesień, pogodna noc z oddzielnym Księżycem', 'autumn_rain_wet': 'jesień, deszcz i mokra nawierzchnia', 'winter_clear_snow': 'zima bez opadu, śnieg zalegający', 'fog_depth': 'mgła w głębi i przed kościołem lub pałacem'}
-LAYERS = 'terrain_far terrain_near architecture occlusion_back occlusion_main occlusion_front trunks_back trunks_front crowns_spring_back crowns_spring_front ground_spring crowns_summer_back crowns_summer_front ground_summer crowns_autumn_back crowns_autumn_front ground_autumn crowns_winter_back crowns_winter_front ground_winter windows_mask lamps_mask light_on_surfaces light_glow wetness_mask snow_cover_back snow_cover_front'.split()
+LAYERS = 'terrain_far terrain_near architecture occlusion_back occlusion_main occlusion_front trunks_back trunks_front crowns_spring_back crowns_spring_front ground_spring crowns_summer_back crowns_summer_front ground_summer crowns_autumn_back crowns_autumn_front ground_autumn crowns_winter_back crowns_winter_front ground_winter windows_mask lamps_mask light_on_surfaces light_glow wetness_mask water_mask snow_cover_back snow_cover_front'.split()
 BG = [(240, 242, 245), (12, 16, 28), (176, 60, 96)]
 
 
