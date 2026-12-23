@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "scene_id": "katowice-spodek",
+  "stage": "DEPTH",
+  "version": "spodek-depth-v1",
+  "run_id": "wallpapers-20261223T1736Z-spodek-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/katowice-spodek/base_reference.png",
+    "bytes": 2234109,
+    "sha256": "5fd331f78e38022b615ea5f42fa3fce838d670aee05e86463747dcdacfac3944",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 522236,
+    "partial_alpha_pixels": 3535,
+    "opaque_pixels": 1047581
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/occlusion_back.png",
+      "bytes": 7839,
+      "sha256": "7905e15815a31942f26f135153e6ea21bf23c51658abec2acc8f174b169f2715",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1547646,
+      "partial_alpha_pixels": 380,
+      "opaque_pixels": 25326,
+      "role": "Centrum Kongresowe."
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/occlusion_main.png",
+      "bytes": 17987,
+      "sha256": "4bb549c884ec8339baafda2f2b033c9f6309be7727011c89fd6f651ee7965abb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 914634,
+      "partial_alpha_pixels": 3155,
+      "opaque_pixels": 655563,
+      "role": "Hala z tarasami, rampami i schodami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/occlusion_front.png",
+      "bytes": 7663,
+      "sha256": "8f66c3550884f54c2d28305a6347c9025dcca590dca88a971af6f703a1dbedca",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1206660,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 366692,
+      "role": "Trzy latarnie, trzy donice i płyta placu."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main (hala) i front (latarnie, donice)",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "nasadzenia donic między main i front, za przednią ścianą donicy"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_spodek_base_depth.py",
+      "bytes": 5225,
+      "sha256": "73f0d05dc96ad2d12789ec5c1ec4882cabd76c9812440e85cae53043647c61fa"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/spodek-depth-v1-20261223/fog-behind-arena.png",
+      "bytes": 2035245,
+      "sha256": "e3fcc9f4240f44da68379b806e33cc1b907345f87270d6aac3dfc2c7ee73aec7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-depth-v1-20261223/fog-before-arena.png",
+      "bytes": 1988662,
+      "sha256": "4cab2ce6aec47fc4dff9644110deef15f3e4ecd73c34ff9eac41fc1a42870130",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-depth-v1-20261223/particles-behind-arena-night.png",
+      "bytes": 1478311,
+      "sha256": "90c41cf45262d54a5e368ea6f8de338a7b8e69d8b9fdb42f1efb35513a90db0a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}

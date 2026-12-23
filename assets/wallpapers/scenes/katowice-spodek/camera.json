@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "scene_id": "katowice-spodek",
-  "projection": "Level broad street-front view toward Spodek; exact position/focal length and base pixels to be determined after approval",
-  "camera_frozen": false,
+  "projection": "Poziom placu, oś wejścia głównego, szeroki widok całej hali.",
+  "camera_frozen": true,
   "canvas": {
-    "width": null,
-    "height": null,
+    "width": 1672,
+    "height": 941,
     "native": true,
-    "frozen": false,
-    "source": "Generated BASE controls native size; don't upscale artificially"
+    "frozen": true,
+    "source": "spodek-base-v2"
   },
   "photo_reference": {
     "primary_url": "https://commons.wikimedia.org/wiki/File:Spodek_(Katowice,_POL).JPG",
@@ -49,30 +49,106 @@
     "architecture": "present",
     "paving": "present",
     "water": "absent",
-    "near_trees": "unverified_in_chosen_crop",
-    "grass": "unverified_in_chosen_crop",
-    "windows": "present_lower_band",
-    "lamps": "unverified_in_chosen_crop",
+    "near_trees": "absent_in_frame; nasadzenia w trzech donicach w TRUNKS",
+    "grass": "absent",
+    "windows": "przeszklony parter, świetlik, Centrum Kongresowe",
+    "lamps": "trzy stojące latarnie",
     "emission": "not_in_base"
   },
   "layer_plan": [
-    "Shared sky",
-    "Neutral Spodek roof and fixed structural masses as separate architectural objects/masks if useful",
-    "Dry paved foreground terrain",
-    "Lower glazed ring and lamp/window emission separate",
-    "Clouds and weather independent"
+    "shared sky, never baked",
+    "terrain_far: Centrum Kongresowe",
+    "architecture: hala, latarnie, donice",
+    "terrain_near: płyta placu"
   ],
   "constraints": [
     "An actual flying UFO or detached bowl hovering over a lawn",
     "Nikiszowiec, a coal mine headframe, Warsaw skyline or unrelated landmarks glued beside arena",
     "Fixed gold night illumination in the neutral BASE",
     "Fake water canal, planted alpine mountains, snow, stars or clouds baked into the base",
-    "All masks and lighting must register to one approved 16:9 master",
-    "Reference anchor pixels remain null until BASE review"
+    "All masks and lighting must register to one approved 16:9 master"
   ],
   "qa": {
     "source_links_checked": true,
-    "master_geometry_approved": false,
-    "base_generated": false
-  }
+    "master_geometry_approved": true,
+    "base_generated": true,
+    "reviewed_on": "2026-12-23"
+  },
+  "native_control_points_px": {
+    "roof_left": [
+      10,
+      440
+    ],
+    "roof_right": [
+      1579,
+      400
+    ],
+    "lantern_top": [
+      874,
+      195
+    ],
+    "lantern_eave_left": [
+      715,
+      264
+    ],
+    "lantern_eave_right": [
+      1033,
+      264
+    ],
+    "roof_front_top": [
+      874,
+      266
+    ],
+    "bowl_bottom_left": [
+      133,
+      541
+    ],
+    "bowl_bottom_right": [
+      1400,
+      560
+    ],
+    "stairs_foot_left": [
+      905,
+      736
+    ],
+    "stairs_foot_right": [
+      1365,
+      725
+    ],
+    "ramp_foot_left": [
+      108,
+      734
+    ],
+    "congress_centre_roof_break": [
+      1560,
+      509
+    ],
+    "lamp_x190": [
+      190,
+      760
+    ],
+    "lamp_x1093": [
+      1093,
+      756
+    ],
+    "lamp_x1552": [
+      1552,
+      736
+    ]
+  },
+  "planting_zones": {
+    "planter_1": [
+      275,
+      718
+    ],
+    "planter_2": [
+      1435,
+      713
+    ],
+    "planter_3": [
+      1624,
+      708
+    ]
+  },
+  "note": "photo_reference i reference_anchors dotyczą zdjęcia z REF; obowiązują native_control_points_px zmierzone na BASE V2."
 }
