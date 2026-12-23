@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "id": "poznan-base-v2-depth-v1",
+  "date": "2026-12-23",
+  "run_id": "wallpapers-20261223T1136Z-poznan-base-depth",
+  "task_ids": [
+    "poznan-ratusz:BASE",
+    "poznan-ratusz:DEPTH"
+  ],
+  "decision": "PASS_BASE_AND_DEPTH_DONE",
+  "source_commit": "ef02528b1004ec27a1136963a89dfbff8dcb15f9",
+  "frame_change": "Widok na wprost przyjęto jako udokumentowany kadr alternatywny przed zamrożeniem; zdjęcie z REF jest ukośne.",
+  "reference_views": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Poznan_10-2013_img10_Town_hall.jpg",
+      "author": "A.Savin",
+      "license": "CC BY-SA 3.0 / FAL",
+      "viewed": true,
+      "preview_px": [
+        1280,
+        1280
+      ],
+      "use": "Referencja bryły; pikseli nie skopiowano."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Pozna%C5%84_Town_Hall",
+      "viewed": "tekst",
+      "use": "Biały orzeł na iglicy, układ elewacji."
+    }
+  ],
+  "missing_inputs": [
+    "Oryginał 3000 px z upload.wikimedia.org zwrócił 429; użyto oficjalnej miniatury 1280 px."
+  ],
+  "rgb_repair": {
+    "script": "scripts/wallpapers/repair_poznan_base_v2.py",
+    "method": "Piksele własnego mastera; orzeł i otwór arkady wieżyczki narysowane w kodzie. Bez nowej generacji i obcych pikseli.",
+    "repairs": [
+      "Loggia ma rytm prawdziwej elewacji: środkowa kondygnacja 5 arkad zamiast 6, górna 10 zamiast 6. Łuki, kolumny i balustrady przeliczono z własnych przęseł mastera, ściana i okna za nimi zostały na miejscu.",
+      "Wieżyczka koziołków nad zegarem dostała brakującą kondygnację z arkadą; jej własny okap i latarnia stoją 36 px wyżej.",
+      "Chorągiewkę na iglicy zastąpił biały orzeł (rysunek własny), a iglicę obniżono, więc margines u góry ma 26 px zamiast 11.",
+      "Pilastry zewnętrzne mają bladą zieleń, jak pilastry portalu w tym samym masterze.",
+      "Zielony i różowy nalot po kluczowaniu na attyce, wieżyczkach, dachach i kominach.",
+      "Nowy podział warstw: kamienice, ratusz z latarniami, bruk."
+    ]
+  },
+  "tolerated_differences": [
+    "Widok na wprost, bez lewego boku ratusza widocznego na zdjęciu z REF.",
+    "Portal w szerszej arkadzie niż sąsiednie, schody na wprost bez murków i kraty; w rzeczywistości pięć równych arkad.",
+    "Malowidła: po trzech władców zamiast czterech z każdej strony zegara, uproszczone postacie i napisy.",
+    "Zegar wieży jest w połowie zasłonięty wieżyczką i uproszczony.",
+    "Kamienice po bokach są umowne, wzorowane na domkach budniczych i pierzejach; brak pręgierza i studni Prozerpiny."
+  ],
+  "layers": {
+    "script": "scripts/wallpapers/export_poznan_base_depth.py",
+    "recompose_diff_pixels": 0
+  },
+  "depth": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "readback": {
+    "commit": "ef02528b1004ec27a1136963a89dfbff8dcb15f9",
+    "method": "GitHub contents API, surowe bajty",
+    "files": 19,
+    "sha256_match": 19
+  },
+  "not_checked": [
+    "Animacje i aplikacja.",
+    "Kadrowanie na ekranach szerszych niż 16:9."
+  ],
+  "next_step": "poznan-ratusz:TRUNKS i sezony: w kadrze nie ma roślinności, więc najpierw rozstrzygnąć wyłączenia, potem LIGHT i SURFACE",
+  "files": [
+    {
+      "path": "assets/wallpapers/candidates/poznan-base-v2-20261223/base-composite-day.png",
+      "bytes": 1491489,
+      "sha256": "5e6f9dc414ef81522489b3e2c4d5511f8698190e134cc5c27b75e0c006267d64",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/poznan-base-v2-20261223/base-composite-night.png",
+      "bytes": 1202759,
+      "sha256": "057e49dc8c2bb8d37184c7c30034191a98a13cb3ab6535f2aec45d3f4f4403b4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/poznan-base-v2-20261223/master.png",
+      "bytes": 1673836,
+      "sha256": "3a58cd955debd654c1965d74480477873e0cca96e65f07855984787563d2b824",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 793523,
+      "partial_alpha_pixels": 5518,
+      "opaque_pixels": 774311
+    },
+    {
+      "path": "assets/wallpapers/candidates/poznan-depth-v1-20261223/fog-before-hall.png",
+      "bytes": 1410317,
+      "sha256": "2fed1463f1cdc82bfa4a9c467a42972aa89834e3b453ddd4a44f431c217a02c4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/poznan-depth-v1-20261223/fog-behind-hall.png",
+      "bytes": 1434943,
+      "sha256": "2bb0c8be880bbafc8ccfa4c7eee153f28a17879f328e8f4be8a1f75d04f766bb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/poznan-depth-v1-20261223/particles-behind-hall-night.png",
+      "bytes": 1150211,
+      "sha256": "63fa393a4096ac19e432b1581284e763a91c8694715886cdcbd011f8bfc77d89",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/architecture.png",
+      "bytes": 602856,
+      "sha256": "8352457ff31bfb4c5657489b3c4ba36b5539ee49cd01645be916253c9c505460",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1309450,
+      "partial_alpha_pixels": 3355,
+      "opaque_pixels": 260547
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/base_manifest.json",
+      "bytes": 8544,
+      "sha256": "40e23745b77e5d8b7f2932ed2da6d3143e4595262358b6d41c7988b2e58a3183"
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png",
+      "bytes": 1673836,
+      "sha256": "3a58cd955debd654c1965d74480477873e0cca96e65f07855984787563d2b824",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 793523,
+      "partial_alpha_pixels": 5518,
+      "opaque_pixels": 774311
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/camera.json",
+      "bytes": 3472,
+      "sha256": "d4934edf79b923eed13fab84bb177fd771fe16c835489b9bf08d387deb180214"
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/depth.json",
+      "bytes": 4520,
+      "sha256": "4098a881c7c95575861b891291ff653e0fb36c098e7414aa6ce2ec2e84ba0541"
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/occlusion_back.png",
+      "bytes": 17996,
+      "sha256": "2dc09a7c76a22edf2bc7060d2932b7ce642e10cb6ac354e424e08f4071b4c63c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1167823,
+      "partial_alpha_pixels": 2163,
+      "opaque_pixels": 403366
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/occlusion_front.png",
+      "bytes": 7755,
+      "sha256": "fa8631b3b7ac18297bcbdf582c25c7cdfe9a1accc3f538aa76338e58789283ef",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1458168,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 115184
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/occlusion_main.png",
+      "bytes": 21204,
+      "sha256": "80a579255edb532abfd0095bf3ed38fe294145052707d25a9ecda3fedce05262",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1314236,
+      "partial_alpha_pixels": 3355,
+      "opaque_pixels": 255761
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/reference.json",
+      "bytes": 3846,
+      "sha256": "e0cd816250ee053894b32ca72c36907e9e6864876321e27ebdc8848c5368e002"
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/terrain_far.png",
+      "bytes": 885485,
+      "sha256": "97ab3d7dac8f249147767d45ae7430c36f0fa89ee041a4bd4de757a121f4685c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1167823,
+      "partial_alpha_pixels": 2163,
+      "opaque_pixels": 403366
+    },
+    {
+      "path": "assets/wallpapers/scenes/poznan-ratusz/terrain_near.png",
+      "bytes": 242078,
+      "sha256": "fbaf1748fc8249bb30bf082c27ce2beb741e7972db4cacb885e9ad986e14cb90",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1462954,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 110398
+    },
+    {
+      "path": "scripts/wallpapers/export_poznan_base_depth.py",
+      "bytes": 4779,
+      "sha256": "9a9d3432913e2d935bac4842f399a977bd0f64b11897547190e9703add6420ea"
+    },
+    {
+      "path": "scripts/wallpapers/repair_poznan_base_v2.py",
+      "bytes": 14286,
+      "sha256": "3e5824d7b1ecc3d0cc6ab8e66607d35e353a95f69e6c0d2f93111c9c6c58ceb5"
+    }
+  ],
+  "audit_assets": {
+    "poznan-ratusz": "0 błędów (REF, BASE, DEPTH; 10 plików)",
+    "całość DONE": "12 błędów (rozmiar i SHA-256) w sześciu plikach REF: elblag-brama-targowa, kalisz-ratusz, gorzow-katedra; znane z wcześniejszych przebiegów, nie poprawiano."
+  }
+}
