@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "zyrardow-kosciol:QA",
+  "run_id": "wallpapers-20261223T0137Z-kosciol-preview-qa",
+  "status": "PASS",
+  "reviewed_at": "2026-12-23T01:42:04Z",
+  "remote_readback": {
+    "commit": "e8594c2680a035f1c6cfe9ce5a0445c5b6d90021",
+    "matched": 41,
+    "total": 41,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-23T01:42:04Z"
+  },
+  "checks": [
+    {
+      "name": "21 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/zyrardow-kosciol/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/zyrardow-kosciol/crowns_spring_front.png",
+        "assets/wallpapers/scenes/zyrardow-kosciol/crowns_summer_front.png",
+        "assets/wallpapers/scenes/zyrardow-kosciol/crowns_winter_back.png",
+        "assets/wallpapers/scenes/zyrardow-kosciol/crowns_winter_front.png",
+        "assets/wallpapers/scenes/zyrardow-kosciol/water_mask.png",
+        "assets/wallpapers/scenes/zyrardow-kosciol/trunks_front.png"
+      ]
+    },
+    {
+      "name": "Hashe 89 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Sześć złożeń obejrzanych w pełnym kadrze: wiosna, lato, pogodna noc, deszcz, zima, mgła",
+      "result": "PASS",
+      "evidence": "previews/*.png"
+    },
+    {
+      "name": "Wszystkie warstwy obejrzane na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Płot, podwórze, rabaty, latarnie, okna, mokry bruk i śnieg obejrzane w powiększeniu",
+      "result": "PASS",
+      "evidence": "autumn_clear_night, autumn_rain_wet, winter_clear_snow, fog_depth"
+    }
+  ],
+  "resolved_defects": [
+    "We mgle żywopłot i trawnik za płotem były ostre i ciemne, bo ground_autumn rysowano po mgle; podwórze jest teraz pod mgłą.",
+    "Mgła kończyła się nad stopniami, choć mur tuż nad nimi był zamglony; warstwy mgły obniżono."
+  ],
+  "tolerated": [
+    "Boczne domy są niskie i symetryczne; na placu stoją wyższe, różne budynki.",
+    "Drzewa rosną nieco bliżej kościoła niż na zdjęciu, bo BASE ma niskie domy po bokach.",
+    "Fontanna jest z jasnego kamienia; na zdjęciu misy są ciemne.",
+    "Gatunków i pozycji pojedynczych pni nie da się potwierdzić; zdjęcia potwierdzają grupy drzew.",
+    "Gatunków krzewów nie potwierdzono; na zdjęciu widać zielone i bordowe.",
+    "Lipy i krzewy pochodzą z jednego okazu, jesion z drugiego; różnią się odbiciem, wygięciem, skalą i tonem.",
+    "Liście wszystkich drzew i krzewów pochodzą z jednej lipy.",
+    "Odbicia w podglądzie są pionowym lustrem bez falowania kostek.",
+    "Rabaty i słupki są ustawione symetrycznie.",
+    "Rabaty w BASE są symetryczne i ceglane; na placu żywopłoty mają inny układ.",
+    "Szyby domów nie mają promienistych szprosów w łuku, bo w BASE są ledwie widoczne.",
+    "W dużym powiększeniu widać krótkie powtórzenia układu liści i pojedyncze gołe gałązki na brzegach koron.",
+    "Wieże są o ok. 5% niższe niż w masterze V1.",
+    "Wiosna i jesień to zmiana gęstości i koloru zdjęcia letniego.",
+    "Zimowy wygląd żywopłotów jest przyjęty, nie potwierdzony zdjęciem."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu.",
+    "Ponowne porównanie ze zdjęciem w tym przebiegu: Wikimedia zwróciła 429. Bryłę porównano wcześniej, przy BASE V3 i 2.12.2026."
+  ]
+}

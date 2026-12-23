@@ -42,7 +42,7 @@ if __name__ == '__main__':
     src = {}
     for m in meta.values():
         for s in m['sources'] if isinstance(m.get('sources'), list) else []:
-            for q in json.loads((root / s['source_details']).read_text())['sources'] if 'source_details' in s else [s]:   # a shared atlas names its own photos
+            for q in json.loads((root / s['source_details']).read_text())['sources'] if 'source_details' in s else [s] if isinstance(s, dict) else []:   # a shared atlas names its own photos
                 if q.get('author') and q.get('used_for', 1): src[q['url']] = f"- {q['author']}, {q['license']}, {q['url']}"
     lic = f'DriveDeck — {a.name}\nWarstwy z roślinami i śniegiem oraz wszystkie złożenia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nPrzy użyciu podaj autorów, link do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji.\n\nZdjęcia źródłowe:\n' + '\n'.join(src.values()) + '\n\nArchitektura i grunt (BASE), maski, światło: materiał projektu. Zakres zmian: season_*.json i vegetation_anchors.json.\n'
     entries = [(Path(f['path']).name, (root / f['path']).read_bytes()) for f in files if '/previews/' not in f['path']] + [('base_reference.png', (d / 'base_reference.png').read_bytes()), ('LICENSES.txt', lic.encode())]
