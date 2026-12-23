@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 100,
     "REWORK": 46,
     "BLOCKED": 0,
-    "TODO": 464,
+    "TODO": 462,
     "N_A": 0
   },
   "format": {
@@ -132,9 +132,9 @@
   "status_counts": {
     "DONE": 100,
     "REWORK": 46,
-    "TODO": 464,
+    "TODO": 462,
     "REVIEW": 0,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18663,7 +18663,7 @@
       "id": "warszawa-pkin:LIGHT",
       "scene_id": "warszawa-pkin",
       "stage": "LIGHT",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "warszawa-pkin:BASE",
         "warszawa-pkin:DEPTH"
@@ -18681,13 +18681,22 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 55
+      "queue_order": 55,
+      "lease": {
+        "run_id": "wallpapers-20261223T0436Z-pkin-light-surface",
+        "started_at": "2026-12-23T04:36:07Z",
+        "heartbeat_at": "2026-12-23T04:36:07Z",
+        "expires_at": "2026-12-23T06:36:07Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T04:36:07Z",
+      "attempts": 1
     },
     {
       "id": "warszawa-pkin:SURFACE",
       "scene_id": "warszawa-pkin",
       "stage": "SURFACE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "warszawa-pkin:BASE",
         "warszawa-pkin:DEPTH",
@@ -18710,7 +18719,16 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 56
+      "queue_order": 56,
+      "lease": {
+        "run_id": "wallpapers-20261223T0436Z-pkin-light-surface",
+        "started_at": "2026-12-23T04:36:07Z",
+        "heartbeat_at": "2026-12-23T04:36:07Z",
+        "expires_at": "2026-12-23T06:36:07Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T04:36:07Z",
+      "attempts": 1
     },
     {
       "id": "warszawa-pkin:PREVIEW",
@@ -52898,8 +52916,8 @@
     "existing_pr_heads_match_reviewed_registry": true,
     "active_handoffs": 1,
     "status_counts": {
-      "TODO": 499,
-      "IN_PROGRESS": 0,
+      "TODO": 497,
+      "IN_PROGRESS": 2,
       "REVIEW": 1,
       "REWORK": 48,
       "BLOCKED": 0,
@@ -53081,8 +53099,8 @@
       "DONE": 62,
       "REWORK": 49,
       "REVIEW": 1,
-      "TODO": 498,
-      "IN_PROGRESS": 0,
+      "TODO": 496,
+      "IN_PROGRESS": 2,
       "BLOCKED": 0,
       "N_A": 0
     },
@@ -53156,8 +53174,8 @@
     "pr_check": "Latest PR #30; #24–30 still open and already recorded; no new intake PR or receipt found. No new full remote binary readback.",
     "runtime_review": "Pinned packer and SceneArtRepository, WallpaperEngine, WallpaperPainter and CarSurfaceRenderer read; 1672x941 flattened WebP foreground, SHA-256 check; no code changes.",
     "status_counts": {
-      "TODO": 497,
-      "IN_PROGRESS": 0,
+      "TODO": 495,
+      "IN_PROGRESS": 2,
       "REVIEW": 1,
       "REWORK": 50,
       "BLOCKED": 0,
@@ -53245,8 +53263,8 @@
       "No pixel edits or production QA, no new independent generation during recovery; handoff limit full. Hiellego no new input established."
     ],
     "status_counts": {
-      "TODO": 496,
-      "IN_PROGRESS": 0,
+      "TODO": 494,
+      "IN_PROGRESS": 2,
       "REVIEW": 1,
       "REWORK": 51,
       "BLOCKED": 0,
