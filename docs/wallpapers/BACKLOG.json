@@ -67,12 +67,12 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 7,
-    "DONE": 112,
+    "IN_PROGRESS": 0,
+    "DONE": 118,
     "REWORK": 44,
     "BLOCKED": 0,
     "TODO": 442,
-    "N_A": 5
+    "N_A": 6
   },
   "format": {
     "preferred_scene_canvas": {
@@ -130,12 +130,12 @@
   "active_run": null,
   "updated_on": "2026-12-23",
   "status_counts": {
-    "DONE": 112,
+    "DONE": 118,
     "REWORK": 44,
     "TODO": 442,
     "REVIEW": 0,
-    "IN_PROGRESS": 7,
-    "N_A": 5
+    "IN_PROGRESS": 0,
+    "N_A": 6
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -20941,7 +20941,7 @@
       "id": "gdansk-zuraw:TRUNKS",
       "scene_id": "gdansk-zuraw",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "gdansk-zuraw:BASE",
         "gdansk-zuraw:DEPTH"
@@ -20952,26 +20952,48 @@
         "assets/wallpapers/scenes/gdansk-zuraw/vegetation_anchors.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "W wybranym kadrze nie ma drzew. Jedyne rośliny to krzewy w trzech donicach; ich gałązki są częścią BASE, a liście należą do ground_<pora>.",
+        "evidence": [
+          "assets/wallpapers/scenes/gdansk-zuraw/reference.json (inventory.permanent_trees_in_selected_frame=false, obejrzane zdjęcie DerHexer z 15.07.2010)",
+          "https://commons.wikimedia.org/wiki/File:%C5%BBuraw_Gda%C5%84ski_2_AW.jpg (Wolskaola, 6.09.2012): przy Żurawiu i na promenadzie obok niego nie ma drzew",
+          "https://commons.wikimedia.org/wiki/File:Noc%C4%85_nad_Mot%C5%82aw%C4%85.jpg (Grażyna Adamczyk, 23.02.2021): na promenadzie obok Żurawia nie ma drzew; jedno bezlistne widać daleko za dachami kamienic"
+        ],
+        "impact_on_other_layers": "Brak pni i koron; punkty roślin są w camera.json (planting_zones) i season_<pora>.json. Opadające liście ze shared nie mają drzew jako źródła.",
+        "reviewed_at": "2026-12-23T09:49:07Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/trunks_back.png",
+            "reason": "W wybranym kadrze nie ma drzew. Jedyne rośliny to krzewy w trzech donicach; ich gałązki są częścią BASE, a liście należą do ground_<pora>.",
+            "evidence": "assets/wallpapers/scenes/gdansk-zuraw/reference.json (inventory.permanent_trees_in_selected_frame=false, obejrzane zdjęcie DerHexer z 15.07.2010)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/trunks_front.png",
+            "reason": "W wybranym kadrze nie ma drzew. Jedyne rośliny to krzewy w trzech donicach; ich gałązki są częścią BASE, a liście należą do ground_<pora>.",
+            "evidence": "assets/wallpapers/scenes/gdansk-zuraw/reference.json (inventory.permanent_trees_in_selected_frame=false, obejrzane zdjęcie DerHexer z 15.07.2010)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/vegetation_anchors.json",
+            "reason": "W wybranym kadrze nie ma drzew. Jedyne rośliny to krzewy w trzech donicach; ich gałązki są częścią BASE, a liście należą do ground_<pora>.",
+            "evidence": "assets/wallpapers/scenes/gdansk-zuraw/reference.json (inventory.permanent_trees_in_selected_frame=false, obejrzane zdjęcie DerHexer z 15.07.2010)"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-23: N_A po obejrzeniu trzech zdjęć; brak drzew w kadrze."
       ],
       "queue_order": 74,
-      "lease": {
-        "run_id": "wallpapers-20261223T0945Z-zuraw-seasons-light-surface",
-        "started_at": "2026-12-23T09:36:48Z",
-        "heartbeat_at": "2026-12-23T09:36:48Z",
-        "expires_at": "2026-12-23T11:36:48Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T09:36:48Z",
+      "lease": null,
+      "updated_at": "2026-12-23T09:49:07Z",
       "attempts": 1
     },
     {
       "id": "gdansk-zuraw:SPRING",
       "scene_id": "gdansk-zuraw",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdansk-zuraw:BASE",
         "gdansk-zuraw:DEPTH",
@@ -20983,29 +21005,84 @@
         "assets/wallpapers/scenes/gdansk-zuraw/ground_spring.png",
         "assets/wallpapers/scenes/gdansk-zuraw/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/ground_spring.png",
+          "bytes": 14334,
+          "sha256": "24052fcd9b48a6fcae9464d19324b208746c81c6e46d9371c8fd9bac84401165",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 235,
+          "transparent_pixels": 1571971,
+          "partial_alpha_pixels": 1381,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/ground_spring.png",
+          "git_blob_sha": "c8e641388c2a73a26d8f125be3d6d1df3501f27b",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/season_spring.json",
+          "bytes": 4463,
+          "sha256": "d2540b785901b1d19a38aa5139d9a7ddee303ae5d4413b23c310fe19896b6c8b",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/season_spring.json",
+          "git_blob_sha": "5777c1c5b9f536caba659e01787b72cb9a85e53e",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json",
+        "reviewed_at": "2026-12-23T09:49:07Z",
+        "checks": [
+          {
+            "name": "Krzewy rosną tylko w trzech donicach, nad balustradą; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/crowns_spring_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech donicach.",
+            "evidence": "reference.json (inventory.permanent_trees_in_selected_frame=false); camera.json (planting_zones: trzy donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/crowns_spring_front.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech donicach.",
+            "evidence": "reference.json (inventory.permanent_trees_in_selected_frame=false); camera.json (planting_zones: trzy donice)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json"
       ],
       "queue_order": 75,
-      "lease": {
-        "run_id": "wallpapers-20261223T0945Z-zuraw-seasons-light-surface",
-        "started_at": "2026-12-23T09:36:48Z",
-        "heartbeat_at": "2026-12-23T09:36:48Z",
-        "expires_at": "2026-12-23T11:36:48Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T09:36:48Z",
+      "lease": null,
+      "updated_at": "2026-12-23T09:49:07Z",
       "attempts": 1
     },
     {
       "id": "gdansk-zuraw:SUMMER",
       "scene_id": "gdansk-zuraw",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdansk-zuraw:BASE",
         "gdansk-zuraw:DEPTH",
@@ -21017,29 +21094,84 @@
         "assets/wallpapers/scenes/gdansk-zuraw/ground_summer.png",
         "assets/wallpapers/scenes/gdansk-zuraw/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/ground_summer.png",
+          "bytes": 16868,
+          "sha256": "b23c255a97c044cf8792aa1813e6824fec5faade0f380e49f503f195aca8cae2",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1570688,
+          "partial_alpha_pixels": 956,
+          "opaque_pixels": 1708,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/ground_summer.png",
+          "git_blob_sha": "ff68fdcbfdb7b15ba98329360a5d569c17057c4f",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/season_summer.json",
+          "bytes": 4379,
+          "sha256": "2bbc7d1c94475a72a88045f84007dc0dc0c7d1a1ce4dbc9e2db9653b7c44e236",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/season_summer.json",
+          "git_blob_sha": "00287a5b9aa2ee7f3e7d87fce0ed89e9cc51a40a",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json",
+        "reviewed_at": "2026-12-23T09:49:07Z",
+        "checks": [
+          {
+            "name": "Krzewy rosną tylko w trzech donicach, nad balustradą; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/crowns_summer_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech donicach.",
+            "evidence": "reference.json (inventory.permanent_trees_in_selected_frame=false); camera.json (planting_zones: trzy donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/crowns_summer_front.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech donicach.",
+            "evidence": "reference.json (inventory.permanent_trees_in_selected_frame=false); camera.json (planting_zones: trzy donice)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json"
       ],
       "queue_order": 76,
-      "lease": {
-        "run_id": "wallpapers-20261223T0945Z-zuraw-seasons-light-surface",
-        "started_at": "2026-12-23T09:36:48Z",
-        "heartbeat_at": "2026-12-23T09:36:48Z",
-        "expires_at": "2026-12-23T11:36:48Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T09:36:48Z",
+      "lease": null,
+      "updated_at": "2026-12-23T09:49:07Z",
       "attempts": 1
     },
     {
       "id": "gdansk-zuraw:AUTUMN",
       "scene_id": "gdansk-zuraw",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdansk-zuraw:BASE",
         "gdansk-zuraw:DEPTH",
@@ -21051,29 +21183,84 @@
         "assets/wallpapers/scenes/gdansk-zuraw/ground_autumn.png",
         "assets/wallpapers/scenes/gdansk-zuraw/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/ground_autumn.png",
+          "bytes": 16435,
+          "sha256": "48b26a041586578da625fbb5ecbbc4bbbb797ac9666967e8566b8e03e566953b",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1571153,
+          "partial_alpha_pixels": 1579,
+          "opaque_pixels": 620,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/ground_autumn.png",
+          "git_blob_sha": "ae5138e75380931e756260f68e0f41ff8134b59e",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/season_autumn.json",
+          "bytes": 4820,
+          "sha256": "82b6fe6979f60bb7b7be3ab3011fe050aab4cd8f15fe3b28c9ef80249ed54718",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/season_autumn.json",
+          "git_blob_sha": "fc8ff174458349a62964abba1c249820b32c97df",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json",
+        "reviewed_at": "2026-12-23T09:49:07Z",
+        "checks": [
+          {
+            "name": "Krzewy rosną tylko w trzech donicach, nad balustradą; kompozyt dzienny obejrzany w pełnym kadrze i zbliżeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/crowns_autumn_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech donicach.",
+            "evidence": "reference.json (inventory.permanent_trees_in_selected_frame=false); camera.json (planting_zones: trzy donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/crowns_autumn_front.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech donicach.",
+            "evidence": "reference.json (inventory.permanent_trees_in_selected_frame=false); camera.json (planting_zones: trzy donice)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json"
       ],
       "queue_order": 77,
-      "lease": {
-        "run_id": "wallpapers-20261223T0945Z-zuraw-seasons-light-surface",
-        "started_at": "2026-12-23T09:36:48Z",
-        "heartbeat_at": "2026-12-23T09:36:48Z",
-        "expires_at": "2026-12-23T11:36:48Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T09:36:48Z",
+      "lease": null,
+      "updated_at": "2026-12-23T09:49:07Z",
       "attempts": 1
     },
     {
       "id": "gdansk-zuraw:WINTER",
       "scene_id": "gdansk-zuraw",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdansk-zuraw:BASE",
         "gdansk-zuraw:DEPTH",
@@ -21085,29 +21272,68 @@
         "assets/wallpapers/scenes/gdansk-zuraw/ground_winter.png",
         "assets/wallpapers/scenes/gdansk-zuraw/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/season_winter.json",
+          "bytes": 3277,
+          "sha256": "af6df96b1cf404c4cb6e930752f653119dfe9fafd16f193d080c6905a633f039",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/season_winter.json",
+          "git_blob_sha": "286e144a9faee04e08aa167c17afc7a69a8894c5",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json",
+        "reviewed_at": "2026-12-23T09:49:07Z",
+        "checks": [
+          {
+            "name": "Bezlistne gałązki BASE obejrzane w kompozycie zimowym; brak innych roślin w kadrze",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/crowns_winter_back.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech donicach.",
+            "evidence": "reference.json (inventory.permanent_trees_in_selected_frame=false); camera.json (planting_zones: trzy donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/crowns_winter_front.png",
+            "reason": "W kadrze nie ma drzew; jedyne rośliny to krzewy w trzech donicach.",
+            "evidence": "reference.json (inventory.permanent_trees_in_selected_frame=false); camera.json (planting_zones: trzy donice)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/gdansk-zuraw/ground_winter.png",
+            "reason": "Bezlistne gałązki w donicach są już narysowane w BASE, a poza donicami nie ma roślin ani trawy; warstwa byłaby pusta.",
+            "evidence": "base_manifest.json („Suche gałązki w trzech donicach są częścią BASE”); assets/wallpapers/candidates/zuraw-surface-v1-20261223/day-snow.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json"
       ],
       "queue_order": 78,
-      "lease": {
-        "run_id": "wallpapers-20261223T0945Z-zuraw-seasons-light-surface",
-        "started_at": "2026-12-23T09:36:48Z",
-        "heartbeat_at": "2026-12-23T09:36:48Z",
-        "expires_at": "2026-12-23T11:36:48Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T09:36:48Z",
+      "lease": null,
+      "updated_at": "2026-12-23T09:49:07Z",
       "attempts": 1
     },
     {
       "id": "gdansk-zuraw:LIGHT",
       "scene_id": "gdansk-zuraw",
       "stage": "LIGHT",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdansk-zuraw:BASE",
         "gdansk-zuraw:DEPTH"
@@ -21119,28 +21345,143 @@
         "assets/wallpapers/scenes/gdansk-zuraw/light_glow.png",
         "assets/wallpapers/scenes/gdansk-zuraw/lighting.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/windows_mask.png",
+          "bytes": 52451,
+          "sha256": "e7eb667677b8b25066aa09494a44a145ab318d68a8339d0631a44f4dffffe942",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1512743,
+          "partial_alpha_pixels": 43421,
+          "opaque_pixels": 17188,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/windows_mask.png",
+          "git_blob_sha": "85076a8a8e2c256ae180f086e55ddc04bd5cf04d",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/lamps_mask.png",
+          "bytes": 7311,
+          "sha256": "db81a77f7ab6fe8048919cdb42ca8f9870897e94e846cc9f662ff6ec3fd5060f",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1572757,
+          "partial_alpha_pixels": 307,
+          "opaque_pixels": 288,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/lamps_mask.png",
+          "git_blob_sha": "4986be987d1d97685b4f97a720465863be3bdbf3",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/light_on_surfaces.png",
+          "bytes": 1625261,
+          "sha256": "9890d04b755d53a389f5e126656530e439ffa4dba5b0cfe5308ffa6a339365b3",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 237,
+          "transparent_pixels": 808533,
+          "partial_alpha_pixels": 764819,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/light_on_surfaces.png",
+          "git_blob_sha": "7ce91541c710072df056a55635b394fdd236c73c",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/light_glow.png",
+          "bytes": 85176,
+          "sha256": "5a8cf6113525b59f76cfb2083f733878c9b17a33432e0238b37c19ce683b5492",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 157,
+          "transparent_pixels": 1208365,
+          "partial_alpha_pixels": 364987,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/light_glow.png",
+          "git_blob_sha": "579972a9f40d713956d860566d07df818e08b642",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/lighting.json",
+          "bytes": 21990,
+          "sha256": "3651a7a851d6f265cc4604dee5ce96d89ed0ee229ec3200315691b8761662b94",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/lighting.json",
+          "git_blob_sha": "3994665d844a6ccb4cdd8cd0a79f9084b6d2d991",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json",
+        "reviewed_at": "2026-12-23T09:49:07Z",
+        "checks": [
+          {
+            "name": "Maski okien i latarni obejrzane w powiększeniu; ramy i balustrada bez emisji",
+            "result": "PASS"
+          },
+          {
+            "name": "Układ iluminacji porównany z dwoma nocnymi zdjęciami",
+            "result": "PASS"
+          },
+          {
+            "name": "Kompozyt nocny obejrzany w pełnym kadrze i zbliżeniach; odbicia tylko na wodzie",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json"
       ],
       "queue_order": 79,
-      "lease": {
-        "run_id": "wallpapers-20261223T0945Z-zuraw-seasons-light-surface",
-        "started_at": "2026-12-23T09:36:48Z",
-        "heartbeat_at": "2026-12-23T09:36:48Z",
-        "expires_at": "2026-12-23T11:36:48Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T09:36:48Z",
+      "lease": null,
+      "updated_at": "2026-12-23T09:49:07Z",
       "attempts": 1
     },
     {
       "id": "gdansk-zuraw:SURFACE",
       "scene_id": "gdansk-zuraw",
       "stage": "SURFACE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "gdansk-zuraw:BASE",
         "gdansk-zuraw:DEPTH",
@@ -21157,21 +21498,144 @@
         "assets/wallpapers/scenes/gdansk-zuraw/water_mask.png",
         "assets/wallpapers/scenes/gdansk-zuraw/surfaces.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/wetness_mask.png",
+          "bytes": 75523,
+          "sha256": "7b3e81e7c0cec8341c467a94bf494dd422dc54a19426b485c203c439abd40a74",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 217,
+          "transparent_pixels": 850607,
+          "partial_alpha_pixels": 722745,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/wetness_mask.png",
+          "git_blob_sha": "2f8340d230769c94bc5720758559d52343d4a2ae",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/snow_cover_back.png",
+          "bytes": 226476,
+          "sha256": "c78cfd822b2ba62cb3250591ea5e95447a5d690c880f250fc9a3da1e61903078",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1477243,
+          "partial_alpha_pixels": 96108,
+          "opaque_pixels": 1,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/snow_cover_back.png",
+          "git_blob_sha": "c0b8ee9c93a2087f6257700d4382b095404d420f",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/snow_cover_front.png",
+          "bytes": 44768,
+          "sha256": "cca224c4df9704b96ccf1c9c92a570ed7b9b7357c823c8522874bf1dd61b3b0e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1551274,
+          "partial_alpha_pixels": 20672,
+          "opaque_pixels": 1406,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/snow_cover_front.png",
+          "git_blob_sha": "c045ebae82a04b1eb13171a708828126d7fe6978",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/water_mask.png",
+          "bytes": 6495,
+          "sha256": "f84ac70f8f1a6eacae5c7a17a3dbdd3cfb285adb89a51b5017015fd3be704a90",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1298276,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 275076,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/water_mask.png",
+          "git_blob_sha": "3a537720d44d62f9f23978ec210cc96d1e579cc8",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/gdansk-zuraw/surfaces.json",
+          "bytes": 8508,
+          "sha256": "9387cfba615132fd7fd90e4505b891fe7108803cef95c18f5ab5da68250210ae",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/90d2b692978c57da1810f46167fa9f3acaf2f330/assets/wallpapers/scenes/gdansk-zuraw/surfaces.json",
+          "git_blob_sha": "c4952c3bafbc3f0e0143a7bd9b2a495ca0110656",
+          "verified_at": "2026-12-23T09:49:07Z",
+          "verified_commit": "90d2b692978c57da1810f46167fa9f3acaf2f330",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json",
+        "reviewed_at": "2026-12-23T09:49:07Z",
+        "checks": [
+          {
+            "name": "Śnieg na powierzchniach poziomych i dachach; zero na wodzie, 4 px krawędzi na szybach",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie śniegu obejrzane na czarnym i kontrastowym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Mokrość: sześć klas materiałów, zero na szybach i na wodzie",
+            "result": "PASS"
+          },
+          {
+            "name": "water_mask równa alfie terrain_near",
+            "result": "PASS"
+          },
+          {
+            "name": "Kompozyty śnieg i mokro, dzień i noc, obejrzane",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1.",
+        "2026-12-23: przyjęte. docs/wallpapers/audit/2026-12-23/zuraw-seasons-v1-light-v1-surface-v1.json"
       ],
       "queue_order": 80,
-      "lease": {
-        "run_id": "wallpapers-20261223T0945Z-zuraw-seasons-light-surface",
-        "started_at": "2026-12-23T09:36:48Z",
-        "heartbeat_at": "2026-12-23T09:36:48Z",
-        "expires_at": "2026-12-23T11:36:48Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T09:36:48Z",
+      "lease": null,
+      "updated_at": "2026-12-23T09:49:07Z",
       "attempts": 1
     },
     {
