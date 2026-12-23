@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "poznan-ratusz:QA",
+  "run_id": "wallpapers-20261223T1240Z-poznan-light-surface",
+  "status": "PASS",
+  "reviewed_at": "2026-12-23T12:49:02Z",
+  "remote_readback": {
+    "commit": "d4accdd7f39af82f389c2911fe36ce36db70e902",
+    "matched": 28,
+    "total": 28,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-23T12:49:02Z"
+  },
+  "checks": [
+    {
+      "name": "13 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/poznan-ratusz/water_mask.png",
+        "assets/wallpapers/scenes/poznan-ratusz/trunks_back.png",
+        "assets/wallpapers/scenes/poznan-ratusz/trunks_front.png",
+        "assets/wallpapers/scenes/poznan-ratusz/vegetation_anchors.json",
+        "assets/wallpapers/scenes/poznan-ratusz/crowns_spring_back.png",
+        "assets/wallpapers/scenes/poznan-ratusz/crowns_spring_front.png",
+        "assets/wallpapers/scenes/poznan-ratusz/ground_spring.png",
+        "assets/wallpapers/scenes/poznan-ratusz/season_spring.json",
+        "assets/wallpapers/scenes/poznan-ratusz/crowns_summer_back.png",
+        "assets/wallpapers/scenes/poznan-ratusz/crowns_summer_front.png",
+        "assets/wallpapers/scenes/poznan-ratusz/ground_summer.png",
+        "assets/wallpapers/scenes/poznan-ratusz/season_summer.json",
+        "assets/wallpapers/scenes/poznan-ratusz/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/poznan-ratusz/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/poznan-ratusz/ground_autumn.png",
+        "assets/wallpapers/scenes/poznan-ratusz/season_autumn.json",
+        "assets/wallpapers/scenes/poznan-ratusz/crowns_winter_back.png",
+        "assets/wallpapers/scenes/poznan-ratusz/crowns_winter_front.png",
+        "assets/wallpapers/scenes/poznan-ratusz/ground_winter.png",
+        "assets/wallpapers/scenes/poznan-ratusz/season_winter.json"
+      ],
+      "not_applicable_stages": [
+        "TRUNKS",
+        "SPRING",
+        "SUMMER",
+        "AUTUMN",
+        "WINTER"
+      ]
+    },
+    {
+      "name": "Hashe 67 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Sześć złożeń obejrzanych w pełnym kadrze: wiosna, lato, pogodna noc, deszcz, zima, mgła",
+      "result": "PASS",
+      "evidence": "previews/*.png"
+    },
+    {
+      "name": "Wszystkie warstwy obejrzane na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Loggie, portal, attyka, wieżyczki, wieża, dachy, szczyty i latarnie obejrzane w powiększeniu 3–6x, nocą i w śniegu",
+      "result": "PASS",
+      "evidence": "autumn_clear_night, winter_clear_snow"
+    }
+  ],
+  "resolved_defects": [
+    "Okna w loggiach zlewały się z oświetloną ścianą; mają teraz poziom 0 i czytelne ciemne szyby.",
+    "Poszarpane brązowe szprosy okien parteru wyznaczono z profilu całego okna.",
+    "Śnieg na okapach wieżyczek przecinał blachę po skosie; linia idzie teraz po krawędzi gzymsu.",
+    "Prostokąty gołej dachówki wokół kominów i przy szczytach pokryto śniegiem."
+  ],
+  "tolerated": [
+    "Wiosna i lato różnią się tylko chmurami, bo w kadrze nie ma roślinności.",
+    "Krople w deszczu rysują się także na tle loggii; to opad przed budynkiem.",
+    "Mgła sięga dolnych kondygnacji ratusza; wieża i attyka pozostają ostre.",
+    "Iluminacji nie porównano z nocnym zdjęciem; jej układ jest umowny.",
+    "Kamienice po bokach są umowne, wzorowane na domkach budniczych i pierzejach; brak pręgierza i studni Prozerpiny.",
+    "Malowidła: po trzech władców zamiast czterech z każdej strony zegara, uproszczone postacie i napisy.",
+    "Najwęższe szprosy w bocznych ścianach kamienic są pominięte.",
+    "Oprawy iluminacji nie są widoczne w BASE.",
+    "Podział okien świecących i ciemnych jest umowny.",
+    "Portal w szerszej arkadzie niż sąsiednie, schody na wprost bez murków i kraty; w rzeczywistości pięć równych arkad.",
+    "Widok na wprost, bez lewego boku ratusza widocznego na zdjęciu z REF.",
+    "Zegar wieży jest w połowie zasłonięty wieżyczką i uproszczony.",
+    "Złocenia zegara i drobne ozdoby należą do klasy stone.",
+    "Śnieg na dachówce pokazuje regularną siatkę spoin.",
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu.",
+    "Zgodność nocnej iluminacji ze zdjęciem; plik referencyjny był niedostępny."
+  ]
+}
