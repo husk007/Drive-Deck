@@ -67,12 +67,12 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 11,
+    "IN_PROGRESS": 6,
     "DONE": 122,
     "REWORK": 42,
     "BLOCKED": 0,
     "TODO": 429,
-    "N_A": 6
+    "N_A": 11
   },
   "format": {
     "preferred_scene_canvas": {
@@ -134,8 +134,8 @@
     "REWORK": 42,
     "TODO": 429,
     "REVIEW": 0,
-    "IN_PROGRESS": 11,
-    "N_A": 6
+    "IN_PROGRESS": 6,
+    "N_A": 11
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -22854,7 +22854,7 @@
       "id": "poznan-ratusz:TRUNKS",
       "scene_id": "poznan-ratusz",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "poznan-ratusz:BASE",
         "poznan-ratusz:DEPTH"
@@ -22865,26 +22865,48 @@
         "assets/wallpapers/scenes/poznan-ratusz/vegetation_anchors.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "W wybranym kadrze wschodniej elewacji nie ma drzew. Zasada sceny: nie sadzić drzew na pustym zabytkowym placu.",
+        "evidence": [
+          "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/poznan-ratusz/reference.json (inventory.near_trees=absent_on_reviewed_front, grass=absent), zapisane po obejrzeniu zdjęcia A. Savina przy BASE V2: https://commons.wikimedia.org/wiki/File:Poznan_10-2013_img10_Town_hall.jpg",
+          "Zdjęcia nie obejrzano ponownie w tym przebiegu: upload.wikimedia.org odmówił pobrania (429)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T12:48:10Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/trunks_back.png",
+            "reason": "W wybranym kadrze wschodniej elewacji nie ma drzew. Zasada sceny: nie sadzić drzew na pustym zabytkowym placu.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/trunks_front.png",
+            "reason": "W wybranym kadrze wschodniej elewacji nie ma drzew. Zasada sceny: nie sadzić drzew na pustym zabytkowym placu.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/vegetation_anchors.json",
+            "reason": "W wybranym kadrze wschodniej elewacji nie ma drzew. Zasada sceny: nie sadzić drzew na pustym zabytkowym placu.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 98,
-      "lease": {
-        "run_id": "wallpapers-20261223T1240Z-poznan-light-surface",
-        "started_at": "2026-12-23T12:37:54Z",
-        "heartbeat_at": "2026-12-23T12:37:54Z",
-        "expires_at": "2026-12-23T14:37:54Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T12:37:54Z",
+      "lease": null,
+      "updated_at": "2026-12-23T12:48:10Z",
       "attempts": 1
     },
     {
       "id": "poznan-ratusz:SPRING",
       "scene_id": "poznan-ratusz",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "poznan-ratusz:BASE",
         "poznan-ratusz:DEPTH",
@@ -22897,28 +22919,55 @@
         "assets/wallpapers/scenes/poznan-ratusz/season_spring.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/poznan-ratusz/reference.json (inventory.near_trees=absent_on_reviewed_front, grass=absent), zapisane po obejrzeniu zdjęcia A. Savina przy BASE V2: https://commons.wikimedia.org/wiki/File:Poznan_10-2013_img10_Town_hall.jpg",
+          "Zdjęcia nie obejrzano ponownie w tym przebiegu: upload.wikimedia.org odmówił pobrania (429)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T12:48:10Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/crowns_spring_back.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/crowns_spring_front.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/ground_spring.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/season_spring.json",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 99,
-      "lease": {
-        "run_id": "wallpapers-20261223T1240Z-poznan-light-surface",
-        "started_at": "2026-12-23T12:37:54Z",
-        "heartbeat_at": "2026-12-23T12:37:54Z",
-        "expires_at": "2026-12-23T14:37:54Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T12:37:54Z",
+      "lease": null,
+      "updated_at": "2026-12-23T12:48:10Z",
       "attempts": 1
     },
     {
       "id": "poznan-ratusz:SUMMER",
       "scene_id": "poznan-ratusz",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "poznan-ratusz:BASE",
         "poznan-ratusz:DEPTH",
@@ -22931,28 +22980,55 @@
         "assets/wallpapers/scenes/poznan-ratusz/season_summer.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/poznan-ratusz/reference.json (inventory.near_trees=absent_on_reviewed_front, grass=absent), zapisane po obejrzeniu zdjęcia A. Savina przy BASE V2: https://commons.wikimedia.org/wiki/File:Poznan_10-2013_img10_Town_hall.jpg",
+          "Zdjęcia nie obejrzano ponownie w tym przebiegu: upload.wikimedia.org odmówił pobrania (429)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T12:48:10Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/crowns_summer_back.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/crowns_summer_front.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/ground_summer.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/season_summer.json",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 100,
-      "lease": {
-        "run_id": "wallpapers-20261223T1240Z-poznan-light-surface",
-        "started_at": "2026-12-23T12:37:54Z",
-        "heartbeat_at": "2026-12-23T12:37:54Z",
-        "expires_at": "2026-12-23T14:37:54Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T12:37:54Z",
+      "lease": null,
+      "updated_at": "2026-12-23T12:48:10Z",
       "attempts": 1
     },
     {
       "id": "poznan-ratusz:AUTUMN",
       "scene_id": "poznan-ratusz",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "poznan-ratusz:BASE",
         "poznan-ratusz:DEPTH",
@@ -22965,28 +23041,55 @@
         "assets/wallpapers/scenes/poznan-ratusz/season_autumn.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/poznan-ratusz/reference.json (inventory.near_trees=absent_on_reviewed_front, grass=absent), zapisane po obejrzeniu zdjęcia A. Savina przy BASE V2: https://commons.wikimedia.org/wiki/File:Poznan_10-2013_img10_Town_hall.jpg",
+          "Zdjęcia nie obejrzano ponownie w tym przebiegu: upload.wikimedia.org odmówił pobrania (429)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T12:48:10Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/crowns_autumn_back.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/crowns_autumn_front.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/ground_autumn.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/season_autumn.json",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 101,
-      "lease": {
-        "run_id": "wallpapers-20261223T1240Z-poznan-light-surface",
-        "started_at": "2026-12-23T12:37:54Z",
-        "heartbeat_at": "2026-12-23T12:37:54Z",
-        "expires_at": "2026-12-23T14:37:54Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T12:37:54Z",
+      "lease": null,
+      "updated_at": "2026-12-23T12:48:10Z",
       "attempts": 1
     },
     {
       "id": "poznan-ratusz:WINTER",
       "scene_id": "poznan-ratusz",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "poznan-ratusz:BASE",
         "poznan-ratusz:DEPTH",
@@ -22999,21 +23102,48 @@
         "assets/wallpapers/scenes/poznan-ratusz/season_winter.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/poznan-ratusz/reference.json (inventory.near_trees=absent_on_reviewed_front, grass=absent), zapisane po obejrzeniu zdjęcia A. Savina przy BASE V2: https://commons.wikimedia.org/wiki/File:Poznan_10-2013_img10_Town_hall.jpg",
+          "Zdjęcia nie obejrzano ponownie w tym przebiegu: upload.wikimedia.org odmówił pobrania (429)"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T12:48:10Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/crowns_winter_back.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/crowns_winter_front.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/ground_winter.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/poznan-ratusz/season_winter.json",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/poznan-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 102,
-      "lease": {
-        "run_id": "wallpapers-20261223T1240Z-poznan-light-surface",
-        "started_at": "2026-12-23T12:37:54Z",
-        "heartbeat_at": "2026-12-23T12:37:54Z",
-        "expires_at": "2026-12-23T14:37:54Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T12:37:54Z",
+      "lease": null,
+      "updated_at": "2026-12-23T12:48:10Z",
       "attempts": 1
     },
     {
