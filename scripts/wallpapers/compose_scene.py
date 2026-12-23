@@ -10,8 +10,9 @@ from scipy import ndimage as ndi
 # rows where paved ground meets the wall it mirrors, and position of sun and moon (x, y, moon diameter)
 SCENES = {'wiskitki-kosciol': dict(contact=846, moon=(1560, 150, 74), sun=(1560, 140)), 'mszczonow-kosciol': dict(contact='mszczonow', moon=(1440, 170, 74), sun=(1450, 150)),
           'grodzisk-mazowiecki-kosciol': dict(contact=880, moon=(1235, 170, 74), sun=(1240, 160), own_wet=1), 'skierniewice-palac-prymasowski': dict(contact=716, moon=(1330, 120, 62), sun=(1350, 110), own_wet=1, glow_behind_plants=1),
-          'zyrardow-hiellego': dict(contact='hiellego', moon=(560, 150, 62), sun=(600, 120), own_wet=1, trees_front=1, fog=((130, 1.25), (150, 1.35), (330, 1.9)))}
-# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; fog: drop of each fog layer below the nearest contact row and its scale; trees_front: trees rooted in the paving of BASE front, drawn after it
+          'zyrardow-hiellego': dict(contact='hiellego', moon=(560, 150, 62), sun=(600, 120), own_wet=1, trees_front=1, fog=((130, 1.25), (150, 1.35), (330, 1.9))),
+          'zyrardow-kosciol': dict(contact='paving', moon=(1300, 170, 70), sun=(1290, 150), own_wet=1, lit_plants=1)}
+# own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; fog: drop of each fog layer below the nearest contact row and its scale; trees_front: trees rooted in the paving of BASE front, drawn after it; contact 'paving': each paved row mirrors what stands on the nearest foot above it in its own column; lit_plants: ground_<season> takes lamp light the way snow does
 PRESETS = {  # name: season, night, sky, options
     'spring_day': dict(season='spring', sky=['sun', 'cumulus']), 'summer_day': dict(season='summer', sky=['sun', 'cirrus']), 'autumn_clear_night': dict(season='autumn', night=1, sky=['moon']),
     'autumn_rain_wet': dict(season='autumn', sky=['overcast'], wet=1, fx='rain'), 'winter_clear_snow': dict(season='winter', sky=['sun', 'cirrus'], snow=1), 'fog_depth': dict(season='autumn', sky=['overcast'], fx='fog'),
@@ -23,7 +24,11 @@ class Scene:
     def __init__(s, folder, shared):
         s.d, s.sh, s.used = Path(folder), Path(shared), {}; s.name = s.d.name; s.cfg = SCENES[s.name]; s.W, s.H = Image.open(s.d / 'base_reference.png').size; s.y, s.x = np.mgrid[0:s.H, 0:s.W].astype(float)
         s.base = s.rd('base_reference'); s.lum = s.base[..., :3] @ [.299, .587, .114]; s.occ = {p: s.rd('occlusion_' + p)[..., 3:] / 255. for p in ('back', 'main', 'front')}; s.ls = s.rd('light_on_surfaces')
-        c = s.cfg['contact']; s.contact = np.where(s.y < 879, 850., np.where((s.x > 535) & (s.x < 1141), 937., 923.)) if c == 'mszczonow' else np.interp(s.x, [0, 200, 300, 400, 480, 520, 790, 905, 1190, 1515, 1672], [880, 793, 748, 705, 672, 668, 688, 697, 731, 768, 780]) if c == 'hiellego' else np.full((s.H, s.W), float(c)); s.cmin = float(s.contact.min())
+        c = s.cfg['contact']; s.contact = np.where(s.y < 879, 850., np.where((s.x > 535) & (s.x < 1141), 937., 923.)) if c == 'mszczonow' else np.interp(s.x, [0, 200, 300, 400, 480, 520, 790, 905, 1190, 1515, 1672], [880, 793, 748, 705, 672, 668, 688, 697, 731, 768, 780]) if c == 'hiellego' else s.feet() if c == 'paving' else np.full((s.H, s.W), float(c)); s.cmin = 836. if c == 'paving' else float(s.contact.min())
+
+    def feet(s):
+        m = s.rd('wetness_mask'); pave = ndi.binary_opening((abs(m[..., :3] - [0, 120, 255]).max(2) < 4) & (m[..., 3] > 0), np.ones((2, 7))); pave = ndi.binary_closing(np.pad(pave, 4, mode='edge'), np.ones((3, 5)))[4:-4, 4:-4]      # lone pixels and joints are not feet
+        f = np.maximum.accumulate(np.where(pave, 0, s.y + 1), axis=0); return np.where(pave, ndi.gaussian_filter1d(ndi.median_filter(f, (1, 9)), 1.5, axis=1), f)
 
     def rd(s, n):
         p = s.d / f'{n}.png'
@@ -109,7 +114,7 @@ class Scene:
             P(plane('front'))
             if night: P(cut(s.ls, of))
             if late: tr()
-        P(gr * k)
+        P(s.lit(gr, k) if night and s.cfg.get('lit_plants') else gr * k)
         if snow: f = s.rd('snow_cover_front'); P(s.lit(f, k) if night else f * k)
         lamps = lambda: s.emit(im, 'lamps_mask', (255, 196, 110), (255, 236, 190), (60, 200))
         if wet:
