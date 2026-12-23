@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 102,
     "REWORK": 46,
     "BLOCKED": 0,
-    "TODO": 462,
+    "TODO": 460,
     "N_A": 0
   },
   "format": {
@@ -132,9 +132,9 @@
   "status_counts": {
     "DONE": 102,
     "REWORK": 46,
-    "TODO": 462,
+    "TODO": 460,
     "REVIEW": 0,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -18954,7 +18954,7 @@
       "id": "warszawa-pkin:PREVIEW",
       "scene_id": "warszawa-pkin",
       "stage": "PREVIEW",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "warszawa-pkin:BASE",
         "warszawa-pkin:DEPTH",
@@ -18983,13 +18983,22 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 57
+      "queue_order": 57,
+      "lease": {
+        "run_id": "wallpapers-20261223T0540Z-pkin-preview-qa",
+        "started_at": "2026-12-23T05:36:59Z",
+        "heartbeat_at": "2026-12-23T05:36:59Z",
+        "expires_at": "2026-12-23T07:36:59Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T05:36:59Z",
+      "attempts": 1
     },
     {
       "id": "warszawa-pkin:QA",
       "scene_id": "warszawa-pkin",
       "stage": "QA",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "warszawa-pkin:PREVIEW"
       ],
@@ -19004,7 +19013,16 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 58
+      "queue_order": 58,
+      "lease": {
+        "run_id": "wallpapers-20261223T0540Z-pkin-preview-qa",
+        "started_at": "2026-12-23T05:36:59Z",
+        "heartbeat_at": "2026-12-23T05:36:59Z",
+        "expires_at": "2026-12-23T07:36:59Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T05:36:59Z",
+      "attempts": 1
     },
     {
       "id": "krakow-sukiennice:REF",
