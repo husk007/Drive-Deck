@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "lodz-manufaktura:QA",
+  "run_id": "wallpapers-20261223T1640Z-lodz-scene",
+  "status": "PASS",
+  "reviewed_at": "2026-12-23T16:50:51Z",
+  "remote_readback": {
+    "commit": "4427d924bdf3c47561d60ae22e1f0149c1ce63f0",
+    "matched": 38,
+    "total": 38,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-23T16:50:51Z"
+  },
+  "checks": [
+    {
+      "name": "18 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/lodz-manufaktura/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/lodz-manufaktura/ground_autumn.png",
+        "assets/wallpapers/scenes/lodz-manufaktura/crowns_spring_back.png",
+        "assets/wallpapers/scenes/lodz-manufaktura/ground_spring.png",
+        "assets/wallpapers/scenes/lodz-manufaktura/crowns_summer_back.png",
+        "assets/wallpapers/scenes/lodz-manufaktura/ground_summer.png",
+        "assets/wallpapers/scenes/lodz-manufaktura/crowns_winter_back.png",
+        "assets/wallpapers/scenes/lodz-manufaktura/ground_winter.png",
+        "assets/wallpapers/scenes/lodz-manufaktura/crowns_winter_front.png",
+        "assets/wallpapers/scenes/lodz-manufaktura/trunks_back.png"
+      ]
+    },
+    {
+      "name": "Hashe 78 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Złożenia dzień, noc, deszcz, mgła i śnieg obejrzane w pełnym kadrze",
+      "result": "PASS",
+      "evidence": "previews/*.png"
+    },
+    {
+      "name": "Krzewy obejrzane w zbliżeniu na BASE we wszystkich porach; gałęzie także na jasnym i ciemnym tle",
+      "result": "PASS",
+      "evidence": "trunks_front.png, crowns_*_front.png"
+    },
+    {
+      "name": "Okna, wejście, baseny i skrzydło w głębi obejrzane nocą w zbliżeniu",
+      "result": "PASS",
+      "evidence": "previews/autumn_clear_night.png"
+    },
+    {
+      "name": "Śnieg na gzymsach, daszku, latarniach i murkach obejrzany w zbliżeniu; woda wolna od śniegu",
+      "result": "PASS",
+      "evidence": "previews/winter_clear_snow.png"
+    },
+    {
+      "name": "Wszystkie warstwy na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    }
+  ],
+  "resolved_defects": [
+    "Pierwsza maska krzewów niosła resztki cegły; zastąpiono ją gałęziami z prawdziwą alfą.",
+    "Iluminacja była jednolita jak o zachodzie słońca; teraz to snopy między oknami.",
+    "Okna świeciły płaską plamą; alfa niesie teraz głębię wnętrz.",
+    "Odbicia w basenach miały regularną kratę; zmiękczono je i przygaszono ściany basenów.",
+    "Pas śniegu na górnej krawędzi kadru usunięty.",
+    "Czoło daszku miało klasę cegły w masce mokrości; ma klasę metalu."
+  ],
+  "tolerated": [
+    "Mgła zostawia trzy bliskie latarnie i donice ostre, bo należą do przedniego planu.",
+    "Iluminacji nie porównano z nocnym zdjęciem tej elewacji; jej układ jest umowny.",
+    "Brak ceglanego budynku po prawej i balustrad przy basenach; plac jest szerszy niż na zdjęciu.",
+    "Bruk ma prosty układ pasów, prawdziwy także ukośne; drewnianego pomostu nie ma.",
+    "Elewacja ma dwie kondygnacje wysokich okien; prawdziwa ma parter z arkadami i dwie kondygnacje nad nim.",
+    "Gatunek krzewów jest umowny; liście pochodzą ze zdjęcia lipy, gałęzie z własnej grafiki drzewa.",
+    "Latarnie są dwuramienne z kloszami, prawdziwe mają latarnie szklane na wielu ramionach.",
+    "Lewa krawędź dachu jest celowo ucięta górą kadru.",
+    "Odbicie jasnego nieba w mokrym bruku ma wyraźny obrys dachu.",
+    "Oprawy świateł przy ścianie i na wieży nie są widoczne w BASE.",
+    "Podział okien świecących i ciemnych jest umowny.",
+    "Szklany portal ze stalowym daszkiem jest umowny; na zdjęciu jest mniejszy balkon i markiza.",
+    "Szprosy części okien parteru są miejscami przerywane, jak w BASE.",
+    "Zimą w basenach zostaje woda; naprawdę kanał może być wtedy opróżniony.",
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem.",
+    "Światło na bruku nie rzuca cieni latarni i donic."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu.",
+    "Zgodność nocnej iluminacji ze zdjęciem."
+  ]
+}
