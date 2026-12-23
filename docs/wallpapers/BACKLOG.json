@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 89,
     "REWORK": 47,
     "BLOCKED": 0,
-    "TODO": 474,
+    "TODO": 472,
     "N_A": 0
   },
   "format": {
@@ -132,9 +132,9 @@
   "status_counts": {
     "DONE": 89,
     "REWORK": 47,
-    "TODO": 474,
+    "TODO": 472,
     "REVIEW": 0,
-    "IN_PROGRESS": 0
+    "IN_PROGRESS": 2
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -12109,7 +12109,7 @@
       "id": "zyrardow-kosciol:LIGHT",
       "scene_id": "zyrardow-kosciol",
       "stage": "LIGHT",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:BASE",
         "zyrardow-kosciol:DEPTH"
@@ -12127,13 +12127,22 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 21
+      "queue_order": 21,
+      "lease": {
+        "run_id": "wallpapers-20261223T0036Z-kosciol-light-surface",
+        "started_at": "2026-12-23T00:36:48Z",
+        "heartbeat_at": "2026-12-23T00:36:48Z",
+        "expires_at": "2026-12-23T02:36:48Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T00:36:48Z",
+      "attempts": 1
     },
     {
       "id": "zyrardow-kosciol:SURFACE",
       "scene_id": "zyrardow-kosciol",
       "stage": "SURFACE",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zyrardow-kosciol:BASE",
         "zyrardow-kosciol:DEPTH",
@@ -12156,7 +12165,16 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 22
+      "queue_order": 22,
+      "lease": {
+        "run_id": "wallpapers-20261223T0036Z-kosciol-light-surface",
+        "started_at": "2026-12-23T00:36:48Z",
+        "heartbeat_at": "2026-12-23T00:36:48Z",
+        "expires_at": "2026-12-23T02:36:48Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-23T00:36:48Z",
+      "attempts": 1
     },
     {
       "id": "zyrardow-kosciol:PREVIEW",
