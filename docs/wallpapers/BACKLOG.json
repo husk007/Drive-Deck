@@ -67,12 +67,12 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
+    "IN_PROGRESS": 4,
     "DONE": 128,
     "REWORK": 42,
     "BLOCKED": 0,
     "TODO": 420,
-    "N_A": 11
+    "N_A": 16
   },
   "format": {
     "preferred_scene_canvas": {
@@ -134,8 +134,8 @@
     "REWORK": 42,
     "TODO": 420,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
-    "N_A": 11
+    "IN_PROGRESS": 4,
+    "N_A": 16
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -22355,7 +22355,7 @@
       "id": "wroclaw-ratusz:TRUNKS",
       "scene_id": "wroclaw-ratusz",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "wroclaw-ratusz:BASE",
         "wroclaw-ratusz:DEPTH"
@@ -22366,26 +22366,47 @@
         "assets/wallpapers/scenes/wroclaw-ratusz/vegetation_anchors.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "W wybranym narożnym kadrze Starego Ratusza nie ma drzew. Zasada sceny: nie sadzić drzew na płycie Rynku.",
+        "evidence": [
+          "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/wroclaw-ratusz/reference.json (inventory.near_trees=absent_in_frame, grass=absent; do_not_add: drzewa w środku płyty Rynku), zapisane po obejrzeniu zdjęcia Freda Romero przy BASE V2: https://commons.wikimedia.org/wiki/File:Wroc%C5%82aw_-_Stary_Ratusz.jpg"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T14:46:48Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/trunks_back.png",
+            "reason": "W wybranym narożnym kadrze Starego Ratusza nie ma drzew. Zasada sceny: nie sadzić drzew na płycie Rynku.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/trunks_front.png",
+            "reason": "W wybranym narożnym kadrze Starego Ratusza nie ma drzew. Zasada sceny: nie sadzić drzew na płycie Rynku.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/vegetation_anchors.json",
+            "reason": "W wybranym narożnym kadrze Starego Ratusza nie ma drzew. Zasada sceny: nie sadzić drzew na płycie Rynku.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 86,
-      "lease": {
-        "run_id": "wallpapers-20261223T1436Z-wroclaw-light-surface-qa",
-        "started_at": "2026-12-23T14:36:35Z",
-        "heartbeat_at": "2026-12-23T14:36:35Z",
-        "expires_at": "2026-12-23T16:36:35Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T14:36:35Z",
+      "lease": null,
+      "updated_at": "2026-12-23T14:46:48Z",
       "attempts": 1
     },
     {
       "id": "wroclaw-ratusz:SPRING",
       "scene_id": "wroclaw-ratusz",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "wroclaw-ratusz:BASE",
         "wroclaw-ratusz:DEPTH",
@@ -22398,28 +22419,54 @@
         "assets/wallpapers/scenes/wroclaw-ratusz/season_spring.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/wroclaw-ratusz/reference.json (inventory.near_trees=absent_in_frame, grass=absent; do_not_add: drzewa w środku płyty Rynku), zapisane po obejrzeniu zdjęcia Freda Romero przy BASE V2: https://commons.wikimedia.org/wiki/File:Wroc%C5%82aw_-_Stary_Ratusz.jpg"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T14:46:48Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/crowns_spring_back.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/crowns_spring_front.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/ground_spring.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/season_spring.json",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 87,
-      "lease": {
-        "run_id": "wallpapers-20261223T1436Z-wroclaw-light-surface-qa",
-        "started_at": "2026-12-23T14:36:35Z",
-        "heartbeat_at": "2026-12-23T14:36:35Z",
-        "expires_at": "2026-12-23T16:36:35Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T14:36:35Z",
+      "lease": null,
+      "updated_at": "2026-12-23T14:46:48Z",
       "attempts": 1
     },
     {
       "id": "wroclaw-ratusz:SUMMER",
       "scene_id": "wroclaw-ratusz",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "wroclaw-ratusz:BASE",
         "wroclaw-ratusz:DEPTH",
@@ -22432,28 +22479,54 @@
         "assets/wallpapers/scenes/wroclaw-ratusz/season_summer.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/wroclaw-ratusz/reference.json (inventory.near_trees=absent_in_frame, grass=absent; do_not_add: drzewa w środku płyty Rynku), zapisane po obejrzeniu zdjęcia Freda Romero przy BASE V2: https://commons.wikimedia.org/wiki/File:Wroc%C5%82aw_-_Stary_Ratusz.jpg"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T14:46:48Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/crowns_summer_back.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/crowns_summer_front.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/ground_summer.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/season_summer.json",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 88,
-      "lease": {
-        "run_id": "wallpapers-20261223T1436Z-wroclaw-light-surface-qa",
-        "started_at": "2026-12-23T14:36:35Z",
-        "heartbeat_at": "2026-12-23T14:36:35Z",
-        "expires_at": "2026-12-23T16:36:35Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T14:36:35Z",
+      "lease": null,
+      "updated_at": "2026-12-23T14:46:48Z",
       "attempts": 1
     },
     {
       "id": "wroclaw-ratusz:AUTUMN",
       "scene_id": "wroclaw-ratusz",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "wroclaw-ratusz:BASE",
         "wroclaw-ratusz:DEPTH",
@@ -22466,28 +22539,54 @@
         "assets/wallpapers/scenes/wroclaw-ratusz/season_autumn.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/wroclaw-ratusz/reference.json (inventory.near_trees=absent_in_frame, grass=absent; do_not_add: drzewa w środku płyty Rynku), zapisane po obejrzeniu zdjęcia Freda Romero przy BASE V2: https://commons.wikimedia.org/wiki/File:Wroc%C5%82aw_-_Stary_Ratusz.jpg"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T14:46:48Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/crowns_autumn_back.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/crowns_autumn_front.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/ground_autumn.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/season_autumn.json",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 89,
-      "lease": {
-        "run_id": "wallpapers-20261223T1436Z-wroclaw-light-surface-qa",
-        "started_at": "2026-12-23T14:36:35Z",
-        "heartbeat_at": "2026-12-23T14:36:35Z",
-        "expires_at": "2026-12-23T16:36:35Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T14:36:35Z",
+      "lease": null,
+      "updated_at": "2026-12-23T14:46:48Z",
       "attempts": 1
     },
     {
       "id": "wroclaw-ratusz:WINTER",
       "scene_id": "wroclaw-ratusz",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "N_A",
       "dependencies": [
         "wroclaw-ratusz:BASE",
         "wroclaw-ratusz:DEPTH",
@@ -22500,21 +22599,47 @@
         "assets/wallpapers/scenes/wroclaw-ratusz/season_winter.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+        "evidence": [
+          "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic",
+          "assets/wallpapers/scenes/wroclaw-ratusz/reference.json (inventory.near_trees=absent_in_frame, grass=absent; do_not_add: drzewa w środku płyty Rynku), zapisane po obejrzeniu zdjęcia Freda Romero przy BASE V2: https://commons.wikimedia.org/wiki/File:Wroc%C5%82aw_-_Stary_Ratusz.jpg"
+        ],
+        "impact_on_other_layers": "Brak przesłon roślinnych; kolejność warstw: back, main, snow_cover_back, front, snow_cover_front. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "reviewed_at": "2026-12-23T14:46:48Z",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/crowns_winter_back.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/crowns_winter_front.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/ground_winter.png",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          },
+          {
+            "path": "assets/wallpapers/scenes/wroclaw-ratusz/season_winter.json",
+            "reason": "Kadr to zabudowa i kamienny bruk, bez drzew, trawy i rabat, więc nie ma roślinności zmieniającej się z porą roku. Pory roku pokazują niebo, światło, mokry bruk i śnieg.",
+            "evidence": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png: cały kadr obejrzany 23.12.2026, sam bruk i zabudowa, bez drzew, trawy, rabat i donic"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-23: N_A, brak roślinności w zamrożonym kadrze BASE V2."
       ],
       "queue_order": 90,
-      "lease": {
-        "run_id": "wallpapers-20261223T1436Z-wroclaw-light-surface-qa",
-        "started_at": "2026-12-23T14:36:35Z",
-        "heartbeat_at": "2026-12-23T14:36:35Z",
-        "expires_at": "2026-12-23T16:36:35Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-23T14:36:35Z",
+      "lease": null,
+      "updated_at": "2026-12-23T14:46:48Z",
       "attempts": 1
     },
     {
