@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 1,
-    "DONE": 356,
+    "IN_PROGRESS": 0,
+    "DONE": 367,
     "REWORK": 20,
     "BLOCKED": 0,
-    "TODO": 210,
+    "TODO": 200,
     "N_A": 23
   },
   "format": {
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-24",
   "status_counts": {
-    "DONE": 356,
+    "DONE": 367,
     "REWORK": 20,
-    "TODO": 210,
+    "TODO": 200,
     "REVIEW": 0,
-    "IN_PROGRESS": 1,
+    "IN_PROGRESS": 0,
     "N_A": 23
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -57067,31 +57067,27 @@
       "artifacts": [
         {
           "path": "assets/wallpapers/scenes/zielona-gora-ratusz/reference.json",
-          "bytes": 3458,
-          "sha256": "d51d060c6dc9cb439f827fd39931aa64f0a6ef4372996ebb77765bd5833e2e37",
-          "git_blob_sha": "a0035602e46029b798718d9dffb92be513f02232",
-          "sha1_readback": "PASS",
-          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/4225ab9d92b2301951d5ff6dd62c08e8731f1e6e/assets/wallpapers/scenes/zielona-gora-ratusz/reference.json",
+          "bytes": 4392,
+          "sha256": "a3996f97ed2642356a244caf6d966ba6cf9026c7194468cbc7142c82c6073f1d",
           "media_type": "application/json",
-          "candidate": false,
-          "verified_at": "2026-11-23T17:05:14Z",
-          "verified_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
-          "sha256_method": "Python hashlib.sha256 on locally reproduced exact UTF-8 bytes, confirmed by matching Git blob SHA-1 and remote pinned-file readback"
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/reference.json",
+          "git_blob_sha": "d6e80169df6d903c454960d393bd3204f3516bbd",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
         },
         {
           "path": "assets/wallpapers/scenes/zielona-gora-ratusz/camera.json",
-          "bytes": 2886,
-          "sha256": "04643d3e306561cd08e7ce45c7bc2be2f2faf63f71964c77c830edce71dad767",
-          "git_blob_sha": "b55e1aea5682469582a27ff7dd1995d18ed19a2a",
-          "sha1_readback": "PASS",
-          "sha256_local_hashlib": "PASS_EXACT_GIT_BLOB_BYTES",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/4225ab9d92b2301951d5ff6dd62c08e8731f1e6e/assets/wallpapers/scenes/zielona-gora-ratusz/camera.json",
+          "bytes": 4895,
+          "sha256": "5d345b1129ae51e6612bb747eaf827958a178ce78e245c2b383bba38a80db121",
           "media_type": "application/json",
-          "candidate": false,
-          "verified_at": "2026-11-23T17:05:14Z",
-          "verified_commit": "4225ab9d92b2301951d5ff6dd62c08e8731f1e6e",
-          "sha256_method": "Python hashlib.sha256 on locally reproduced exact UTF-8 bytes, confirmed by matching Git blob SHA-1 and remote pinned-file readback"
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/camera.json",
+          "git_blob_sha": "5529557dfb5cfbe3c35465140e3bb6d9cfe6e7f1",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
         }
       ],
       "qa": {
@@ -57123,18 +57119,19 @@
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
-        "2026-11-23: source photo visually inspected; native BASE camera deliberately unfrozen; 2 JSON read from pinned GitHub commit, exact bytes confirmed by Git blob hash and Python hashlib SHA-256."
+        "2026-11-23: source photo visually inspected; native BASE camera deliberately unfrozen; 2 JSON read from pinned GitHub commit, exact bytes confirmed by Git blob hash and Python hashlib SHA-256.",
+        "2026-12-24: reference.json i camera.json zaktualizowane po zamrożeniu kadru; nowe hashe. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 359,
       "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T17:05:14Z"
+      "updated_at": "2026-12-24T22:15:50Z"
     },
     {
       "id": "zielona-gora-ratusz:BASE",
       "scene_id": "zielona-gora-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:REF"
       ],
@@ -57144,48 +57141,121 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/architecture.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/base_manifest.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/terrain_far.png",
+          "bytes": 357945,
+          "sha256": "882b3697c2e2574cb959b5e4a8b17f45c6375aab7c2d8263dc2471d91f287d33",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1380338,
+          "partial_alpha_pixels": 2269,
+          "opaque_pixels": 190745,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/terrain_far.png",
+          "git_blob_sha": "2628e7be046470d622b4b56ea77a896201a2922c",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/terrain_near.png",
+          "bytes": 270286,
+          "sha256": "5b64c3b00c2625e6e27fac477ff3e9fb46dbe6590bfe11f848f42f79a27f7c61",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1405262,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 168090,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/terrain_near.png",
+          "git_blob_sha": "e670c64cf8765dca96e156c9aaf53f021904dcb4",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/architecture.png",
+          "bytes": 576735,
+          "sha256": "0205084a69de6b2823889a81db43f41eb3329b4e927d3c561dd55231a34b393b",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1285891,
+          "partial_alpha_pixels": 2782,
+          "opaque_pixels": 284679,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/architecture.png",
+          "git_blob_sha": "5710688c1533ed1bb49333ec17c97fd2af3c0447",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/base_manifest.json",
+          "bytes": 12177,
+          "sha256": "73bb683562c7bbe249756fad1ac71407d6359157442dad613bce4b31580d97b8",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/base_manifest.json",
+          "git_blob_sha": "4de09f0430f7e780cbe6fce0aec7a0359bca2983",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Ratusz, kamienice i posadzka obejrzane obok zdjęcia; zapisane różnice",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-12-06: recovered original first RGB master zielona-gora-ratusz-20261206T1200Z-first-master-v1; ACCEPT_FOR_REPAIR, not camera freeze or BASE DONE. Inspected the native 1672x941 RGB and the exact Dariusz Trubilowicz Commons image preview. Recognizable pale corner town hall with red tiled hipped roof, green multi-tier lantern tower, two grounded bare trees, dry paving and dark windows. Material useful for a targeted architectural correction, not an accepted camera. Major repairable differences: two visible storeys instead of the reference's three, overly broad and low facade, tower lantern tiers too bulbous, tower finial almost touches top edge, clock/shaft details and tree scale need review. Secondary paving, minor window and surrounding frontage differences tolerable before freeze. Flat magenta sky is valid RGB input; actual matte not yet made. No water visible; no N_A granted. Keep original untouched. Locally reconstruct the missing middle storey and actual corner cornice/roof proportions; register tower shaft and green tier silhouette against the pinned photograph, verify clock detail only on the correct visible face; increase safe top margin with a common reversible framing transform. Compare repaired architecture to reference before freezing camera. Then segment sky/branch and lantern apertures, despill edges, retain grounded trees separately, export and inspect actual composites. If the targeted architectural correction cannot preserve a recognizable building, require independent reference-aware regeneration rather than repeated color filters.",
         "2026-12-06: V1 dark sky: red/green/magenta outlines along fine branches. V2 day and dark sky inspected: most magenta substantially reduced, fine branches and finial still visible; some green/red/gray edges and small aperture/pink remnants remain. No geometry correction. Retain the original RGB as the best art source; provisional v2 usable only at unchanged geometry. Repair missing middle storey, actual corner cornice/roof and tower geometry before camera freeze. Recompute affected matte after art correction; use the v2 method only on unchanged tree/sky domains; inspect remaining branch and lantern openings. docs/wallpapers/audit/2026-12-06/zielona-gora-plock-preliminary-mattes.json",
-        "2026-12-06: PR #28, exact candidate master on main 9dfd471d64f14f1c178222a2daaeae1996484fd6; full SHA-256 readback PASS. Handoff REVIEWED. Continue existing local art repair plan, no production acceptance."
+        "2026-12-06: PR #28, exact candidate master on main 9dfd471d64f14f1c178222a2daaeae1996484fd6; full SHA-256 readback PASS. Handoff REVIEWED. Continue existing local art repair plan, no production acceptance.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 360,
-      "updated_at": "2026-12-06T16:01:00Z",
-      "attempts": 2,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 3,
+      "lease": null,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_EXISTING",
-        "previous_status": "TODO",
+        "previous_status": "REWORK",
         "active_method": null,
         "progress_evidence_required": true,
-        "next_action": "Repair missing middle storey, actual corner cornice/roof and tower geometry before camera freeze. Recompute affected matte after art correction; use the v2 method only on unchanged tree/sky domains; inspect remaining branch and lantern openings.",
+        "next_action": "Brak: scena zamknięta.",
         "best_master": "zielona-gora-ratusz-20261206T1200Z-first-master-v1",
         "quality_gate": "ACCEPT_FOR_REPAIR",
         "progress_evidence": "Original native master preserved on main with full SHA-256 readback; docs/wallpapers/audit/2026-12-06/three-new-main-intake-readback.json. Art gate unchanged; not BASE DONE.",
@@ -57210,15 +57280,18 @@
           "source_head": "4d28f5a74d3c775f217c82086ce5b3da67e5fbe2",
           "decision": "PASS_CURRENT_BYTE_INTEGRITY_ONLY",
           "production_ready": false
-        }
+        },
+        "best_version": "zielona-gora-base-v2-20261224",
+        "last_result": "PASS_DONE"
       },
-      "claimed_from_status": "REWORK"
+      "latest_candidate": "zielona-gora-base-v2-20261224",
+      "latest_report": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
     },
     {
       "id": "zielona-gora-ratusz:DEPTH",
       "scene_id": "zielona-gora-ratusz",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:BASE"
       ],
@@ -57228,38 +57301,113 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_front.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/depth.json"
       ],
-      "artifacts": [],
-      "qa": {},
-      "notes": [],
-      "queue_order": 361,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_back.png",
+          "bytes": 11081,
+          "sha256": "363fd457483fa84894fbe33bd8af42bac83a99174b6b9459885724a507cf405b",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1380338,
+          "partial_alpha_pixels": 2269,
+          "opaque_pixels": 190745,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_back.png",
+          "git_blob_sha": "1d609188b5b8a77904b071d0197dd6bc2c97c5b8",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_main.png",
+          "bytes": 17929,
+          "sha256": "ca4e37784fc960257e7c6d5d3be457857a7d8fbbbeabec3a0e829141dd231b76",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1285891,
+          "partial_alpha_pixels": 2782,
+          "opaque_pixels": 284679,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_main.png",
+          "git_blob_sha": "fc4bd292dd399fd9212a593e56e82ac9dc58002a",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_front.png",
+          "bytes": 8322,
+          "sha256": "34ef83327285f66943753ce3eeae86d9bc4c46ded70aafb6b3c95ccac0e42255",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1405262,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 168090,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_front.png",
+          "git_blob_sha": "b288851b38ff7a8ca473528bc53fca51dc4b13b0",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/depth.json",
+          "bytes": 4259,
+          "sha256": "f253b67b11a59ca0897b9f614bfef4159a35492c3250a6797ad1d8b6ead97a8e",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/depth.json",
+          "git_blob_sha": "4993be8d21b608b50ed42e0a05de91f782bbf971",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Mgła i cząstki próbne między planami; suma masek równa alfie BASE",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
         ],
-        "mode": "native_repair_and_export"
+        "output_waivers": []
       },
-      "claimed_from_status": "TODO"
+      "notes": [
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
+      ],
+      "queue_order": 361,
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "zielona-gora-ratusz:TRUNKS",
       "scene_id": "zielona-gora-ratusz",
       "stage": "TRUNKS",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:BASE",
         "zielona-gora-ratusz:DEPTH"
@@ -57269,40 +57417,78 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/trunks_front.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/vegetation_anchors.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/trunks_front.png",
+          "bytes": 561605,
+          "sha256": "35200a4dc7fd57e216175664f1de080da3c89603c6c897f5dd23677b2e685f6b",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1382168,
+          "partial_alpha_pixels": 161601,
+          "opaque_pixels": 29583,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/trunks_front.png",
+          "git_blob_sha": "8359b1a3d8bb36c006b9c727627835cb393d629f",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/vegetation_anchors.json",
+          "bytes": 9372,
+          "sha256": "f0fc7104a7c3b4cf4911573085986cb51971296c3a83454613f90ff89a2e8e0b",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/vegetation_anchors.json",
+          "git_blob_sha": "0ac0fe2d2b02b1316bd966242202a7fa4a6bed20",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Sześć drzew stoi w kwaterach i skrzyniach, za latarniami",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zielona-gora-ratusz/trunks_back.png",
+            "reason": "Za ratuszem i kamienicami nie ma w kadrze drzew; wszystkie stoją na rynku, przed zabudową.",
+            "evidence": "camera.json (planting_zones); vegetation_anchors.json"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 362,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "claimed_from_status": "TODO"
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "zielona-gora-ratusz:SPRING",
       "scene_id": "zielona-gora-ratusz",
       "stage": "SPRING",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:BASE",
         "zielona-gora-ratusz:DEPTH",
@@ -57314,42 +57500,101 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/ground_spring.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_spring_front.png",
+          "bytes": 678942,
+          "sha256": "14dd55362d1ab41d306987c4ee6d7fe1b03681bf517fc89b4151044bb9bc4029",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 253,
+          "transparent_pixels": 1420220,
+          "partial_alpha_pixels": 153132,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/crowns_spring_front.png",
+          "git_blob_sha": "0f31fd0c5e4a573806c61af96d66ad9a419a2dd8",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/ground_spring.png",
+          "bytes": 27036,
+          "sha256": "ecfaf48d88d615dc3b0dc1ae350130ee10f55b31094b0b9623f9ef09b0da411b",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1567915,
+          "partial_alpha_pixels": 5089,
+          "opaque_pixels": 348,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/ground_spring.png",
+          "git_blob_sha": "533ec61523b49ac0661ad6a6c1e837d0dbcefc47",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/season_spring.json",
+          "bytes": 8238,
+          "sha256": "1cdff7fddc6f203844f3b4fc5854571323a233050eded8767a2bb2a087bad0be",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/season_spring.json",
+          "git_blob_sha": "fe2cd7f349687d4c7dc251ad2c89fef89478c619",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Wiosenne korony i trawa obejrzane w pełnym złożeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_spring_back.png",
+            "reason": "Za ratuszem i kamienicami nie ma w kadrze drzew; wszystkie stoją na rynku, przed zabudową.",
+            "evidence": "camera.json (planting_zones); vegetation_anchors.json"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 363,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "claimed_from_status": "TODO"
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "zielona-gora-ratusz:SUMMER",
       "scene_id": "zielona-gora-ratusz",
       "stage": "SUMMER",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:BASE",
         "zielona-gora-ratusz:DEPTH",
@@ -57361,42 +57606,101 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/ground_summer.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_summer_front.png",
+          "bytes": 699125,
+          "sha256": "f4d17dfa7e19b088c7cdb7bbe74c0e6bcc6338478734e905d39f51a29c36b8e0",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1334664,
+          "partial_alpha_pixels": 36564,
+          "opaque_pixels": 202124,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/crowns_summer_front.png",
+          "git_blob_sha": "4fade45b64e349445a2db5c5c8cebff3330f0d00",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/ground_summer.png",
+          "bytes": 39332,
+          "sha256": "d4d6eab78f78a42c51fd3673cf99bb9af6344311f73bbeee1d9b7abbb1409d7e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1565294,
+          "partial_alpha_pixels": 7464,
+          "opaque_pixels": 594,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/ground_summer.png",
+          "git_blob_sha": "e96eb9ee0c8c76dc753e87d24083e846c61ad4f9",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/season_summer.json",
+          "bytes": 9325,
+          "sha256": "e6409a3f17d6fb08fb36f7ab359ee6d3867e6c024526ee2fb9ae2799cc19a13a",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/season_summer.json",
+          "git_blob_sha": "b7d8718309d07b384a67173153bf02e865d4ba1e",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Letnie korony i pelargonie obejrzane w pełnym złożeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_summer_back.png",
+            "reason": "Za ratuszem i kamienicami nie ma w kadrze drzew; wszystkie stoją na rynku, przed zabudową.",
+            "evidence": "camera.json (planting_zones); vegetation_anchors.json"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 364,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "claimed_from_status": "TODO"
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "zielona-gora-ratusz:AUTUMN",
       "scene_id": "zielona-gora-ratusz",
       "stage": "AUTUMN",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:BASE",
         "zielona-gora-ratusz:DEPTH",
@@ -57408,42 +57712,101 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/ground_autumn.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_autumn_front.png",
+          "bytes": 764037,
+          "sha256": "c5b51b92efda5dbfa2e80159c83388dfbf7429b4f40f2dd02aeea10f2f9a8c3c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1382614,
+          "partial_alpha_pixels": 112230,
+          "opaque_pixels": 78508,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/crowns_autumn_front.png",
+          "git_blob_sha": "50262b226f148404d156a27eec68bfe461c10837",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/ground_autumn.png",
+          "bytes": 50120,
+          "sha256": "55df1ace107e89abf62d5fd10b22ff0be8cf103aa503d89c25c4a3c3b8803edd",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1564121,
+          "partial_alpha_pixels": 8806,
+          "opaque_pixels": 425,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/ground_autumn.png",
+          "git_blob_sha": "e9a2d6130b0966a494e20e2748989954373c44c4",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/season_autumn.json",
+          "bytes": 9302,
+          "sha256": "0ae843340b5ee0e5376e9a36f264075c21c3f28bbaf4b2593b4f398314189c90",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/season_autumn.json",
+          "git_blob_sha": "22b6c788eb2786f89f0dfa2210da0ffecbb67672",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Jesienne korony i opadłe liście obejrzane w pełnym złożeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_autumn_back.png",
+            "reason": "Za ratuszem i kamienicami nie ma w kadrze drzew; wszystkie stoją na rynku, przed zabudową.",
+            "evidence": "camera.json (planting_zones); vegetation_anchors.json"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 365,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "claimed_from_status": "TODO"
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "zielona-gora-ratusz:WINTER",
       "scene_id": "zielona-gora-ratusz",
       "stage": "WINTER",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:BASE",
         "zielona-gora-ratusz:DEPTH",
@@ -57455,42 +57818,85 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/ground_winter.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/ground_winter.png",
+          "bytes": 25482,
+          "sha256": "8e15621e3a1f9b0a53b01510accb966a9bd7b1d41dbff2d863ceab22910bea7a",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1568265,
+          "partial_alpha_pixels": 4916,
+          "opaque_pixels": 171,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/ground_winter.png",
+          "git_blob_sha": "41e42dbe00e20effa5da781b75b62d1e6b8f7536",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/season_winter.json",
+          "bytes": 6824,
+          "sha256": "36827f17145ee62e62d3e8ca728d2769e76d043af5408fa49ad15a2db3abeb2e",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/season_winter.json",
+          "git_blob_sha": "5396abc4f695f42b3c6a4df81d04bb94769c3e48",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Bezlistne drzewa i sucha trawa obejrzane w pełnym złożeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_winter_back.png",
+            "reason": "Za ratuszem i kamienicami nie ma w kadrze drzew; wszystkie stoją na rynku, przed zabudową.",
+            "evidence": "camera.json (planting_zones); vegetation_anchors.json"
+          },
+          {
+            "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_winter_front.png",
+            "reason": "Zimą drzewa liściaste są bezlistne; gałęzie zawiera trunks_front.png.",
+            "evidence": "previews/winter_clear_snow.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 366,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "claimed_from_status": "TODO"
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "zielona-gora-ratusz:LIGHT",
       "scene_id": "zielona-gora-ratusz",
       "stage": "LIGHT",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:BASE",
         "zielona-gora-ratusz:DEPTH"
@@ -57502,41 +57908,136 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/light_glow.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/lighting.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/windows_mask.png",
+          "bytes": 41550,
+          "sha256": "511e94c5a5c9f6fcbe919ce2c951e374e9ee07ceb6e35de33d63d4618071652e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1531288,
+          "partial_alpha_pixels": 11772,
+          "opaque_pixels": 30292,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/windows_mask.png",
+          "git_blob_sha": "0c8997eb6771b6a6353df785d2dc49dcf952086e",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/lamps_mask.png",
+          "bytes": 7470,
+          "sha256": "3f6274a42ea52ae827b17fcd8c5dfbdb447c1b753edec5933559489204cd224c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1572363,
+          "partial_alpha_pixels": 231,
+          "opaque_pixels": 758,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/lamps_mask.png",
+          "git_blob_sha": "3fda59e1099d69d2f2835390cf70adf5c2c3f0c9",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/light_on_surfaces.png",
+          "bytes": 1380473,
+          "sha256": "a60cdf98d001c5a7e7f25cfe45790ee3890cfeb425e19601b0200a28d12183e6",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 229,
+          "transparent_pixels": 930798,
+          "partial_alpha_pixels": 642554,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/light_on_surfaces.png",
+          "git_blob_sha": "6315445a3eca4fabebd6a624c42791f965521a58",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/light_glow.png",
+          "bytes": 95573,
+          "sha256": "2a300f5a046b4ecfeb6a9e6baaf4ee8a5aef7f59b2083be6d9567460c1ba1acd",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 136,
+          "transparent_pixels": 1200250,
+          "partial_alpha_pixels": 373102,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/light_glow.png",
+          "git_blob_sha": "ef9849917a7097866c92700116f8904a35ce41f3",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/lighting.json",
+          "bytes": 25094,
+          "sha256": "f4027188e6e0541c29866df51243819a68f7a7e46cfb7b41ce70e811b7fc0849",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/lighting.json",
+          "git_blob_sha": "c531a1ab9a2c6a3b335dc2774fa9201187724077",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Okna, sześć kloszy, zegar i iluminacja obejrzane nocą, także na śniegu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 367,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "claimed_from_status": "TODO"
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "zielona-gora-ratusz:SURFACE",
       "scene_id": "zielona-gora-ratusz",
       "stage": "SURFACE",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:BASE",
         "zielona-gora-ratusz:DEPTH",
@@ -57553,41 +58054,121 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/water_mask.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/surfaces.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/wetness_mask.png",
+          "bytes": 67770,
+          "sha256": "cd86aaec404806c469dd7115e8240972e6c659dc9ca756d0c40369e93ab7eb6f",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 217,
+          "transparent_pixels": 965437,
+          "partial_alpha_pixels": 607915,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/wetness_mask.png",
+          "git_blob_sha": "70ded52df1d22426cd9caac3928951daab9d5d26",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/snow_cover_back.png",
+          "bytes": 211094,
+          "sha256": "6324797d848f3b8f7459d471b2ec7d826cc8a68ee8c02356266ad62adc81a7ce",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1482824,
+          "partial_alpha_pixels": 90383,
+          "opaque_pixels": 145,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/snow_cover_back.png",
+          "git_blob_sha": "0ff8a14bc5bfb8209f5add1df843537ac965f97e",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/snow_cover_front.png",
+          "bytes": 447691,
+          "sha256": "97b2be2f8e3bcc2e43c443e1e65d96332782343c840faa747c816a69508d0369",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1360160,
+          "partial_alpha_pixels": 212977,
+          "opaque_pixels": 215,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/snow_cover_front.png",
+          "git_blob_sha": "c4c93b679d1b7da39054b6b737c977fa7c7e367f",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/surfaces.json",
+          "bytes": 8775,
+          "sha256": "601d0d355594eb4cd432391b93d1eaf3a834a8a4e770daf193ae6dd623c16794",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/surfaces.json",
+          "git_blob_sha": "361b588cb58cf7f1eea8a8b0a6b632ac5b244d9c",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Śnieg, mokra posadzka i odbicia obejrzane w dzień i w nocy",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/zielona-gora-ratusz/water_mask.png",
+            "reason": "W kadrze nie ma wody.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+          }
+        ]
+      },
       "notes": [
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 368,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "claimed_from_status": "TODO"
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "zielona-gora-ratusz:PREVIEW",
       "scene_id": "zielona-gora-ratusz",
       "stage": "PREVIEW",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:BASE",
         "zielona-gora-ratusz:DEPTH",
@@ -57610,41 +58191,157 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/previews/alpha_contact_sheet.png",
         "assets/wallpapers/scenes/zielona-gora-ratusz/previews/compositions.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/spring_day.png",
+          "bytes": 1880318,
+          "sha256": "2b448067e5fa274ba26bfcc331fb62ad763bf9f6ed88d0a84a532fc0976be5eb",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/previews/spring_day.png",
+          "git_blob_sha": "d7ab4c0874a4c524afb710c3e178a4488c634680",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/summer_day.png",
+          "bytes": 1757824,
+          "sha256": "7b0d858a31c8d10cedd1496eb6b54452521e6aa3df53046446af2820aa60fc51",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/previews/summer_day.png",
+          "git_blob_sha": "37d604f906448c20a906e651b07e6092a147eefa",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/autumn_clear_night.png",
+          "bytes": 1498889,
+          "sha256": "ae5c6141d6449b8b8b818d66ff260e9318c93369d6527a902acfa1ba003606e6",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/previews/autumn_clear_night.png",
+          "git_blob_sha": "b88199fa84645277ba9ce7336f43cec2f94210f6",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/autumn_rain_wet.png",
+          "bytes": 2134055,
+          "sha256": "ff5e38aea3bb418cf2d79914f9831d7f1ee8b5c56390b0a67429385ac69995fe",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/previews/autumn_rain_wet.png",
+          "git_blob_sha": "22e494fa0eeef6b4434df265c5148f61d5038da6",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/winter_clear_snow.png",
+          "bytes": 1628095,
+          "sha256": "e392c84d9fcc22b11b9d64e71f78cfd51ab914ea0e1dee33ae2996b5a81d068a",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/previews/winter_clear_snow.png",
+          "git_blob_sha": "a23771b8547c4fd017f9adb427e56151dac89c3e",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/fog_depth.png",
+          "bytes": 1823077,
+          "sha256": "71a63273111e926149dabef281d6044d77f24454c479079b25a5080d641cde12",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/previews/fog_depth.png",
+          "git_blob_sha": "16b1df569d48407e5cfd762bc91ab09083728b0e",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/alpha_contact_sheet.png",
+          "bytes": 1134636,
+          "sha256": "b920715dc1b217f2433b25d37d719fd2f3a8baab25ad3d67f259be30442da26c",
+          "media_type": "image/png",
+          "width": 2010,
+          "height": 2666,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/previews/alpha_contact_sheet.png",
+          "git_blob_sha": "2938e1434694c8b4c0f429ef94b825ac90139e3f",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/compositions.json",
+          "bytes": 28806,
+          "sha256": "0a23a0d3b9caf55bd15c3882b04ccd369ff09fcc576dfcb03b1f0d37fcb9dff8",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/previews/compositions.json",
+          "git_blob_sha": "44e3fd091548a587506477f85fb79c1f729b8afe",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Sześć pełnych złożeń i arkusz alfy obejrzane",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+        "Brak implementacji animacji; podglądy służą kontroli materiałów.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 369,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "claimed_from_status": "TODO"
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "zielona-gora-ratusz:QA",
       "scene_id": "zielona-gora-ratusz",
       "stage": "QA",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "zielona-gora-ratusz:PREVIEW"
       ],
@@ -57653,35 +58350,70 @@
         "assets/wallpapers/scenes/zielona-gora-ratusz/qa_report.json",
         "assets/wallpapers/scenes/zielona-gora-ratusz/scene.zip"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/scene_manifest.json",
+          "bytes": 24124,
+          "sha256": "4478282e103afa8519af33347d00c241450bd9bc132fced55f8e0aeedef42dfb",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/scene_manifest.json",
+          "git_blob_sha": "610aa3f5c51330a049410d354986405ffe043c65",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/qa_report.json",
+          "bytes": 4684,
+          "sha256": "fd176f4a33ffb4352365ca3c2b7c813573b2f8b8414ad1f8c1b27a9836169967",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/qa_report.json",
+          "git_blob_sha": "14cc6f93331305584b2ef999433870127277ef57",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/zielona-gora-ratusz/scene.zip",
+          "bytes": 7382935,
+          "sha256": "4f693ccb337e6c075cdd91e23496c0e443988d36d15592d08c5eab811fab81e9",
+          "media_type": "application/zip",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/baf36891152d967d0ec5c1264c1dc0cd3afb0f0c/assets/wallpapers/scenes/zielona-gora-ratusz/scene.zip",
+          "git_blob_sha": "b99f98b463f21f8e34d8bbbd7819980325b4c323",
+          "verified_at": "2026-12-24T22:15:50Z",
+          "verified_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T22:15:50Z",
+        "checks": [
+          {
+            "name": "Manifest, raport i paczka sprawdzone",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/zielona-gora-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 370,
-      "lease": {
-        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
-        "acquired_at": "2026-12-24T21:37:43Z",
-        "heartbeat_at": "2026-12-24T21:37:43Z",
-        "expires_at": "2026-12-25T00:27:43Z",
-        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
-        "task_ids": [
-          "zielona-gora-ratusz:BASE",
-          "zielona-gora-ratusz:DEPTH",
-          "zielona-gora-ratusz:TRUNKS",
-          "zielona-gora-ratusz:SPRING",
-          "zielona-gora-ratusz:SUMMER",
-          "zielona-gora-ratusz:AUTUMN",
-          "zielona-gora-ratusz:WINTER",
-          "zielona-gora-ratusz:LIGHT",
-          "zielona-gora-ratusz:SURFACE",
-          "zielona-gora-ratusz:PREVIEW",
-          "zielona-gora-ratusz:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "claimed_from_status": "TODO"
+      "lease": null,
+      "updated_at": "2026-12-24T22:15:50Z",
+      "attempts": 1
     },
     {
       "id": "plock-wzgorze-tumskie:REF",
