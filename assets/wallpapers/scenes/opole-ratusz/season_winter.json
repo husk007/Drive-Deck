@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "scene_id": "opole-ratusz",
+  "run_id": "wallpapers-20261224T1037Z-claude-opole",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/opole-ratusz/base_reference.png",
+    "bytes": 1825888,
+    "sha256": "21dd5628d9ffd056a32eef176a53979aa2a4c44c5ee7d6ebb91f40d3b7f76421",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 683890,
+    "partial_alpha_pixels": 4558,
+    "opaque_pixels": 884904
+  },
+  "stage": "WINTER",
+  "version": "opole-winter-v1",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/opole-ratusz/ground_winter.png",
+      "bytes": 32476,
+      "sha256": "140f1e221bbbeaa48dca2e02f9d236020ad525011bd110e59942de13980a770d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1565303,
+      "partial_alpha_pixels": 4378,
+      "opaque_pixels": 3671,
+      "role": "Nasadzenia w dwóch kamiennych kwietnikach.",
+      "license": "materiał projektu"
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "far_fog / far precipitation",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces (main)",
+    "windows_mask",
+    "near_fog",
+    "BASE front",
+    "light_on_surfaces (front)",
+    "ground_<season>",
+    "snow_cover_front",
+    "light_glow",
+    "near precipitation"
+  ],
+  "plants": [
+    {
+      "id": "planter_left",
+      "kind": "niskie nasadzenia w kamiennym kwietniku",
+      "planting_zone": "kwietnik po lewej stronie pomnika, x 640-846"
+    },
+    {
+      "id": "planter_right",
+      "kind": "niskie nasadzenia w kamiennym kwietniku",
+      "planting_zone": "kwietnik po prawej stronie pomnika, x 948-1262"
+    }
+  ],
+  "state": "Ciemna zimozielona okrywa bez kwiatów; śnieg należy do SURFACE.",
+  "ground_rule": "ground_winter.png rysuj po BASE front; ławki, kosze i cokół są już wycięte.",
+  "sources": [],
+  "materials": [
+    "Liście: faktura nasadzeń z własnego mastera. Kwiaty: rysunek z kodu."
+  ],
+  "tolerated": [
+    "Gatunki i układ kwiatów są umowne; zdjęcie potwierdza tylko kwiaty w pojemnikach przy pomniku."
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_opole_plants.py",
+      "bytes": 4157,
+      "sha256": "1a9d436a4556ab0fe891f608859375ca8f3903df565c0798c6aed853f8205108"
+    },
+    {
+      "path": "scripts/wallpapers/repair_opole_base_v2.py",
+      "bytes": 12792,
+      "sha256": "93a435d51fd7bad6ca04689d01b16d6cc0680b0ede1c1e8e25f41e76ea00c97d"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/opole-ratusz/previews/winter_clear_snow.png",
+      "bytes": 1775406,
+      "sha256": "734005665c633968988332c8779c37ae7e6718371ec136f5fe3cd61fa41971a6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "pełne złożenie ze wspólnym niebem"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/opole-ratusz/crowns_winter_back.png",
+      "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+    },
+    {
+      "path": "assets/wallpapers/scenes/opole-ratusz/crowns_winter_front.png",
+      "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+    }
+  ]
+}

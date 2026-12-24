@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "scene_id": "opole-ratusz",
+  "stage": "DEPTH",
+  "version": "opole-depth-v1",
+  "run_id": "wallpapers-20261224T1037Z-claude-opole",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/opole-ratusz/base_reference.png",
+    "bytes": 1825888,
+    "sha256": "21dd5628d9ffd056a32eef176a53979aa2a4c44c5ee7d6ebb91f40d3b7f76421",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 683890,
+    "partial_alpha_pixels": 4558,
+    "opaque_pixels": 884904
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/opole-ratusz/occlusion_back.png",
+      "bytes": 11544,
+      "sha256": "ed826d91d545105c0e424f05a5a2611b2bfc862b3974cc3021280d5312b9b9fa",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1485723,
+      "partial_alpha_pixels": 1362,
+      "opaque_pixels": 86267,
+      "role": "Kamienice po bokach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/opole-ratusz/occlusion_main.png",
+      "bytes": 21082,
+      "sha256": "1308abc71b02a617f5cde1d3f2cae0d6c236c89d4992111d2b8ed7c0143377ea",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 933094,
+      "partial_alpha_pixels": 3196,
+      "opaque_pixels": 637062,
+      "role": "Ratusz z wieżą."
+    },
+    {
+      "path": "assets/wallpapers/scenes/opole-ratusz/occlusion_front.png",
+      "bytes": 8124,
+      "sha256": "a08beb7f455fa7863ab0af56a2063fc6a30eb4b633429563155a41a294126d09",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1411777,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 161575,
+      "role": "Bruk, pomnik, kwietniki, ławki i kosze; prześwity między nogami konia są otwarte."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "back",
+    "main",
+    "front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_opole_base_depth.py",
+      "bytes": 1522,
+      "sha256": "0604d4085722d1cd4850a16a83ff6839eead7d8701f913e349a23468dc3347a8"
+    },
+    {
+      "path": "scripts/wallpapers/repair_opole_base_v2.py",
+      "bytes": 12792,
+      "sha256": "93a435d51fd7bad6ca04689d01b16d6cc0680b0ede1c1e8e25f41e76ea00c97d"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/opole-depth-v1-20261224/fog-behind-hall.png",
+      "bytes": 1617547,
+      "sha256": "5bcc0f0c12c5b038bf77c16fd89276c687195f51b9f7d560911985c42aeb4a72",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/opole-depth-v1-20261224/fog-before-hall.png",
+      "bytes": 1568457,
+      "sha256": "aab3f83862e832f2b9ab9d1c21bd8722d70976e321ac10efb61243525c21c1d2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/opole-depth-v1-20261224/particles-behind-hall-night.png",
+      "bytes": 1215159,
+      "sha256": "f9cd14bb6ab183340a5689822133ad8eaa4be80b78afd54d1a03c43bc51d596c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "recompose_diff_pixels": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Wnętrza podcieni należą do planu main; mgła nie wchodzi w głąb arkad."
+  ]
+}
