@@ -67,8 +67,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
-    "DONE": 173,
+    "IN_PROGRESS": 0,
+    "DONE": 182,
     "REWORK": 37,
     "BLOCKED": 0,
     "TODO": 370,
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-24",
   "status_counts": {
-    "DONE": 173,
+    "DONE": 182,
     "REWORK": 37,
     "TODO": 370,
     "REVIEW": 0,
-    "IN_PROGRESS": 9,
+    "IN_PROGRESS": 0,
     "N_A": 21
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -31047,7 +31047,7 @@
       "id": "bydgoszcz-spichrze:TRUNKS",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "TRUNKS",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "bydgoszcz-spichrze:BASE",
         "bydgoszcz-spichrze:DEPTH"
@@ -31057,27 +31057,82 @@
         "assets/wallpapers/scenes/bydgoszcz-spichrze/trunks_front.png",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/vegetation_anchors.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/trunks_front.png",
+          "bytes": 142436,
+          "sha256": "0781e86a063a3f5f4f805260cef722ccaedc400532a9e07c06262431411af974",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1530166,
+          "partial_alpha_pixels": 41194,
+          "opaque_pixels": 1992,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/trunks_front.png",
+          "git_blob_sha": "955c881535973f54db2db7a926311ad8fe3bde56",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/vegetation_anchors.json",
+          "bytes": 9469,
+          "sha256": "d87136cd428b8197693fcd2591211b324be3b55cd96710e35703ec963b6401be",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/vegetation_anchors.json",
+          "git_blob_sha": "b4ca97a9c4808a06426306031aae58a08d61c3fc",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-24T01:00:55Z",
+        "checks": [
+          {
+            "name": "Lipy i krzewy obejrzane na BASE, jasnym i ciemnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Balustrada, latarnia i pachołki zasłaniają stopy roślin",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/trunks_back.png",
+            "reason": "Wszystkie rośliny rosną na promenadzie, przed budynkami; w planie back nie ma żadnej.",
+            "evidence": "camera.json (planting_zones); depth.json (effect_rules.trunks)"
+          }
+        ]
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 158,
-      "lease": {
-        "run_id": "wallpapers-20261224T0038Z-bydgoszcz-scene",
-        "started_at": "2026-12-24T00:38:09Z",
-        "heartbeat_at": "2026-12-24T00:38:09Z",
-        "expires_at": "2026-12-24T02:38:09Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-24T00:38:09Z",
+      "lease": null,
+      "updated_at": "2026-12-24T01:00:55Z",
       "attempts": 1
     },
     {
       "id": "bydgoszcz-spichrze:SPRING",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "SPRING",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "bydgoszcz-spichrze:BASE",
         "bydgoszcz-spichrze:DEPTH",
@@ -31089,29 +31144,101 @@
         "assets/wallpapers/scenes/bydgoszcz-spichrze/ground_spring.png",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_spring_front.png",
+          "bytes": 146278,
+          "sha256": "ed6beb9aaa7ebb4374f3c6e6e8d5a12d2509d3967ba73e9a31c4d35f16e2ab22",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 235,
+          "transparent_pixels": 1544235,
+          "partial_alpha_pixels": 29117,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_spring_front.png",
+          "git_blob_sha": "372b6152d56ee068ef23f72282ceec0c6a46ceb9",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/ground_spring.png",
+          "bytes": 66035,
+          "sha256": "f36b0e1e6054a826b6fbf1ed2a9e5e1717bf8e928fd1417db285586a356830a0",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1552823,
+          "partial_alpha_pixels": 9005,
+          "opaque_pixels": 11524,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/ground_spring.png",
+          "git_blob_sha": "1e3ca515e75a405d3dc9204ff0f3987022442e65",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/season_spring.json",
+          "bytes": 9422,
+          "sha256": "5cdddecd8c07551df32bd20877486778ff7166dbb7c8e28799381edf1481124f",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/season_spring.json",
+          "git_blob_sha": "d67e53d11972525c2b1351c6815e89dc66a76f33",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-24T01:00:55Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się gałęzi; kompozyt dzienny obejrzany w kadrze i zbliżeniu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_spring_back.png",
+            "reason": "Wszystkie rośliny rosną na promenadzie, przed budynkami; w planie back nie ma żadnej.",
+            "evidence": "camera.json (planting_zones); depth.json (effect_rules.trunks)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 159,
-      "lease": {
-        "run_id": "wallpapers-20261224T0038Z-bydgoszcz-scene",
-        "started_at": "2026-12-24T00:38:09Z",
-        "heartbeat_at": "2026-12-24T00:38:09Z",
-        "expires_at": "2026-12-24T02:38:09Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-24T00:38:09Z",
+      "lease": null,
+      "updated_at": "2026-12-24T01:00:55Z",
       "attempts": 1
     },
     {
       "id": "bydgoszcz-spichrze:SUMMER",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "SUMMER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "bydgoszcz-spichrze:BASE",
         "bydgoszcz-spichrze:DEPTH",
@@ -31123,29 +31250,101 @@
         "assets/wallpapers/scenes/bydgoszcz-spichrze/ground_summer.png",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_summer_front.png",
+          "bytes": 164456,
+          "sha256": "c59e2cfae26d8ea6ea1dd46cc635d32ae4f43cb155068c7a90c7bbd49d6771e3",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1529055,
+          "partial_alpha_pixels": 17398,
+          "opaque_pixels": 26899,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_summer_front.png",
+          "git_blob_sha": "e4f7c33a573d7230a69c3521a2f17ff0c389611d",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/ground_summer.png",
+          "bytes": 65344,
+          "sha256": "ccfa417474a2d75f142407929ab456f1b6d89a35f269ae9c232c0f30926dc60e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1552911,
+          "partial_alpha_pixels": 8941,
+          "opaque_pixels": 11500,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/ground_summer.png",
+          "git_blob_sha": "aa41e9993f31fa8be103dfa96eb1a8f9ebf4b90f",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/season_summer.json",
+          "bytes": 9372,
+          "sha256": "7caa355e4c1ece973829149d78e855e6a6efe7043cecca451fceee56d5a9595f",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/season_summer.json",
+          "git_blob_sha": "0f4ff8b21a69be35433b6a4b1c8d13e2dd8f282a",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-24T01:00:55Z",
+        "checks": [
+          {
+            "name": "Korony trzymają się gałęzi; ściana nie prześwituje przez krzewy; kompozyt dzienny obejrzany",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_summer_back.png",
+            "reason": "Wszystkie rośliny rosną na promenadzie, przed budynkami; w planie back nie ma żadnej.",
+            "evidence": "camera.json (planting_zones); depth.json (effect_rules.trunks)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 160,
-      "lease": {
-        "run_id": "wallpapers-20261224T0038Z-bydgoszcz-scene",
-        "started_at": "2026-12-24T00:38:09Z",
-        "heartbeat_at": "2026-12-24T00:38:09Z",
-        "expires_at": "2026-12-24T02:38:09Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-24T00:38:09Z",
+      "lease": null,
+      "updated_at": "2026-12-24T01:00:55Z",
       "attempts": 1
     },
     {
       "id": "bydgoszcz-spichrze:AUTUMN",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "AUTUMN",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "bydgoszcz-spichrze:BASE",
         "bydgoszcz-spichrze:DEPTH",
@@ -31157,29 +31356,101 @@
         "assets/wallpapers/scenes/bydgoszcz-spichrze/ground_autumn.png",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_autumn_front.png",
+          "bytes": 162043,
+          "sha256": "85a41a7387c25bda79543d6783e05eb01312a47bd11f286f00f3a519edfa90cb",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1536426,
+          "partial_alpha_pixels": 23675,
+          "opaque_pixels": 13251,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_autumn_front.png",
+          "git_blob_sha": "6510ba39e30d981b2e2eea2b4b964aa43bf8fe30",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/ground_autumn.png",
+          "bytes": 70373,
+          "sha256": "92653bed68a23221dfdd0325f140044b6b8c89c967f0c39aecbe4a8ed073009e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1552442,
+          "partial_alpha_pixels": 9452,
+          "opaque_pixels": 11458,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/ground_autumn.png",
+          "git_blob_sha": "16b53683abfe74c83c119db320122d642a2a11ab",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/season_autumn.json",
+          "bytes": 10568,
+          "sha256": "ed05df20a3469d8bf4b904047c52df6bd0c3b59362132f90e3a16f2f3ed83074",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/season_autumn.json",
+          "git_blob_sha": "5e2584b3fe1f4df22b02fc164659274324e77260",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-24T01:00:55Z",
+        "checks": [
+          {
+            "name": "Korony, żywopłot i opadłe liście obejrzane za dnia i nocą",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_autumn_back.png",
+            "reason": "Wszystkie rośliny rosną na promenadzie, przed budynkami; w planie back nie ma żadnej.",
+            "evidence": "camera.json (planting_zones); depth.json (effect_rules.trunks)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 161,
-      "lease": {
-        "run_id": "wallpapers-20261224T0038Z-bydgoszcz-scene",
-        "started_at": "2026-12-24T00:38:09Z",
-        "heartbeat_at": "2026-12-24T00:38:09Z",
-        "expires_at": "2026-12-24T02:38:09Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-24T00:38:09Z",
+      "lease": null,
+      "updated_at": "2026-12-24T01:00:55Z",
       "attempts": 1
     },
     {
       "id": "bydgoszcz-spichrze:WINTER",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "WINTER",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "bydgoszcz-spichrze:BASE",
         "bydgoszcz-spichrze:DEPTH",
@@ -31191,29 +31462,85 @@
         "assets/wallpapers/scenes/bydgoszcz-spichrze/ground_winter.png",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/ground_winter.png",
+          "bytes": 66215,
+          "sha256": "ee9dde93db0b4f98d70ab37cc51b004fd02b4cb9abbe7c754d2a668c286b6942",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1552719,
+          "partial_alpha_pixels": 9262,
+          "opaque_pixels": 11371,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/ground_winter.png",
+          "git_blob_sha": "a2778d084e5220f265354ee4aa24874cf1fc43da",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/season_winter.json",
+          "bytes": 7042,
+          "sha256": "f1d278d82b01d06ee38fc2da0ddd820a28a0003e9985745cec9ffed338de2bba",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/season_winter.json",
+          "git_blob_sha": "cd04fbe688a05184d8f06731c18dda3f09f2b69e",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-24T01:00:55Z",
+        "checks": [
+          {
+            "name": "Bezlistne gałęzie i suchy żywopłot obejrzane ze śniegiem",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_winter_back.png",
+            "reason": "Wszystkie rośliny rosną na promenadzie, przed budynkami; w planie back nie ma żadnej.",
+            "evidence": "camera.json (planting_zones); depth.json (effect_rules.trunks)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/crowns_winter_front.png",
+            "reason": "Drzewa i krzewy są liściaste i zimą bezlistne; gałęzie są w trunks_front.png.",
+            "evidence": "vegetation_anchors.json; assets/wallpapers/candidates/bydgoszcz-surface-v1-20261224/day-snow.png"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 162,
-      "lease": {
-        "run_id": "wallpapers-20261224T0038Z-bydgoszcz-scene",
-        "started_at": "2026-12-24T00:38:09Z",
-        "heartbeat_at": "2026-12-24T00:38:09Z",
-        "expires_at": "2026-12-24T02:38:09Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-24T00:38:09Z",
+      "lease": null,
+      "updated_at": "2026-12-24T01:00:55Z",
       "attempts": 1
     },
     {
       "id": "bydgoszcz-spichrze:LIGHT",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "LIGHT",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "bydgoszcz-spichrze:BASE",
         "bydgoszcz-spichrze:DEPTH"
@@ -31225,28 +31552,140 @@
         "assets/wallpapers/scenes/bydgoszcz-spichrze/light_glow.png",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/lighting.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/windows_mask.png",
+          "bytes": 24927,
+          "sha256": "43d1fb2eec02dca471661479302fed18625d1ad8f78ba6606ceab56a40f88251",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1541348,
+          "partial_alpha_pixels": 26375,
+          "opaque_pixels": 5629,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/windows_mask.png",
+          "git_blob_sha": "64af1c947c36614ff70260008df1328d0d753cfd",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/lamps_mask.png",
+          "bytes": 6322,
+          "sha256": "6a3ddb568d5a57084ff8daba80d4b678ac2b3cb0beae92682eae7964ab734bf6",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1573248,
+          "partial_alpha_pixels": 45,
+          "opaque_pixels": 59,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/lamps_mask.png",
+          "git_blob_sha": "90d377a7468f1c1cc2acc5f7dc5d2872dae88e5f",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/light_on_surfaces.png",
+          "bytes": 1291084,
+          "sha256": "6dbab74b31d53cac8fd12a1072cd9830332838566ae443154deae4544f4945b5",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 196,
+          "transparent_pixels": 825094,
+          "partial_alpha_pixels": 748258,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/light_on_surfaces.png",
+          "git_blob_sha": "3183ad6fb65dcdd84923a1fcae7139a0a279e305",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/light_glow.png",
+          "bytes": 77761,
+          "sha256": "195a679373082fc023c159adc852e8dd7ef5df85e38cf60cdb0cb26cc0e06a92",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 136,
+          "transparent_pixels": 1171282,
+          "partial_alpha_pixels": 402070,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/light_glow.png",
+          "git_blob_sha": "479fde6028f50b3fc7d7e8f5c6a831d1198f8c3d",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/lighting.json",
+          "bytes": 28154,
+          "sha256": "cd99f09ec73f30db69a496d2faa5a4d69558b70380aad3602aefd190421ebf85",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/lighting.json",
+          "git_blob_sha": "b31ab8a788db56576a6ec2b335c5d13b77316fa3",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-24T01:00:55Z",
+        "checks": [
+          {
+            "name": "Nocny kompozyt obejrzany w kadrze i zbliżeniach: szyby, szczyty, latarnia",
+            "result": "PASS"
+          },
+          {
+            "name": "Odbicie w Brdzie zaczyna się przy linii brzegu",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 163,
-      "lease": {
-        "run_id": "wallpapers-20261224T0038Z-bydgoszcz-scene",
-        "started_at": "2026-12-24T00:38:09Z",
-        "heartbeat_at": "2026-12-24T00:38:09Z",
-        "expires_at": "2026-12-24T02:38:09Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-24T00:38:09Z",
+      "lease": null,
+      "updated_at": "2026-12-24T01:00:55Z",
       "attempts": 1
     },
     {
       "id": "bydgoszcz-spichrze:SURFACE",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "SURFACE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "bydgoszcz-spichrze:BASE",
         "bydgoszcz-spichrze:DEPTH",
@@ -31263,28 +31702,140 @@
         "assets/wallpapers/scenes/bydgoszcz-spichrze/water_mask.png",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/surfaces.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/wetness_mask.png",
+          "bytes": 35448,
+          "sha256": "2c898ffb2b07c1a8c9e6bc6c2489e42e89159010eb8a478b83b4e804c26bb2db",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 217,
+          "transparent_pixels": 869840,
+          "partial_alpha_pixels": 703512,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/wetness_mask.png",
+          "git_blob_sha": "f238d7a652ced51b5693a62cfc1a209af7990122",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/snow_cover_back.png",
+          "bytes": 214305,
+          "sha256": "f715cd77bdf9f233637cb0043571369bc75c7f035e685670dc41e82c44f0238a",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 254,
+          "transparent_pixels": 1462123,
+          "partial_alpha_pixels": 111229,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/snow_cover_back.png",
+          "git_blob_sha": "7ddf2cc3d8d9ecc4a8356525e7c94c6a7504fd1f",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/snow_cover_front.png",
+          "bytes": 140221,
+          "sha256": "8a2a3c022e9da959669713a67b47237b74c90536911ce7311ce7dc778a171cf1",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1525222,
+          "partial_alpha_pixels": 47737,
+          "opaque_pixels": 393,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/snow_cover_front.png",
+          "git_blob_sha": "3cf007419c76f535b2bbf71e2712682e24c341ab",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/water_mask.png",
+          "bytes": 6538,
+          "sha256": "26ff2275b15ace4520f2989d26e75518ad97a3a06060f9968d25f3100663b258",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1325776,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 247576,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/water_mask.png",
+          "git_blob_sha": "4836f0bc1acf249d2bd064362ba63067200e001b",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/surfaces.json",
+          "bytes": 9993,
+          "sha256": "a0fa8821feea42c44ff068d1d68f23fd5e0563ab8bbc669ce3ca983a8bed8ce5",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/surfaces.json",
+          "git_blob_sha": "a010d47d92a0b06aab056595d4970aa68698204b",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-24T01:00:55Z",
+        "checks": [
+          {
+            "name": "Śnieg i mokra nawierzchnia obejrzane za dnia i nocą",
+            "result": "PASS"
+          },
+          {
+            "name": "Pomiar: brak śniegu na szybach i wodzie, brak wilgoci na szybach i wodzie",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 164,
-      "lease": {
-        "run_id": "wallpapers-20261224T0038Z-bydgoszcz-scene",
-        "started_at": "2026-12-24T00:38:09Z",
-        "heartbeat_at": "2026-12-24T00:38:09Z",
-        "expires_at": "2026-12-24T02:38:09Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-24T00:38:09Z",
+      "lease": null,
+      "updated_at": "2026-12-24T01:00:55Z",
       "attempts": 1
     },
     {
       "id": "bydgoszcz-spichrze:PREVIEW",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "PREVIEW",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "bydgoszcz-spichrze:BASE",
         "bydgoszcz-spichrze:DEPTH",
@@ -31307,28 +31858,157 @@
         "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/alpha_contact_sheet.png",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/compositions.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/spring_day.png",
+          "bytes": 1915229,
+          "sha256": "fe75700778ee88330365ce686fbf4ab5435332231871799e2e7bc18945340db3",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/previews/spring_day.png",
+          "git_blob_sha": "3ba6ce04f06453739f5095cf0ef4c66f3fe483c2",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/summer_day.png",
+          "bytes": 1869409,
+          "sha256": "414c24e43071fa27674d9f7d42f73f613290a5466448a1b09914d79e206da27b",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/previews/summer_day.png",
+          "git_blob_sha": "fd8000df89b621e0d74b9b1f16eeabb86a003908",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/autumn_clear_night.png",
+          "bytes": 1528801,
+          "sha256": "2719fdf7019621a6f1d45728788f8537e673d56563c02566de206b7dfb486673",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/previews/autumn_clear_night.png",
+          "git_blob_sha": "47d69c060730c92311663c71a8861abdad190bef",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/autumn_rain_wet.png",
+          "bytes": 2127020,
+          "sha256": "379130a4d80a20297446fd5854c64ccf4835e02bdfc8b85313b2832876a4d1c3",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/previews/autumn_rain_wet.png",
+          "git_blob_sha": "fae2c45f15a28edf14507b22dc84fc1f9dfa3075",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/winter_clear_snow.png",
+          "bytes": 1810071,
+          "sha256": "622552011a19ca5d0e15ca7b46093aed7d879f436b3c0a6c608e8a51841dac84",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/previews/winter_clear_snow.png",
+          "git_blob_sha": "f739142c286909d1de5d772db911e596a08884a5",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/fog_depth.png",
+          "bytes": 1831318,
+          "sha256": "365c4a2b5b0dbcce35693ac34de88172ead6dccb6a17f7876382f08db437a6a2",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/previews/fog_depth.png",
+          "git_blob_sha": "ee3f0b97558b476a80055fb709acc5a698d1ed78",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/alpha_contact_sheet.png",
+          "bytes": 985762,
+          "sha256": "0e5c5ee0d2ae6f53c26ba7ff374367a8e13807905c30e007f77c170dd13afec0",
+          "media_type": "image/png",
+          "width": 2010,
+          "height": 2666,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/previews/alpha_contact_sheet.png",
+          "git_blob_sha": "c6c06138ee1fedb69f408fef1cf5bf99d5774c09",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/previews/compositions.json",
+          "bytes": 28735,
+          "sha256": "997b68116c19d3cd887aea887cfe2f571ce73127457b2d2fabdfd061bf6ce6f9",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/previews/compositions.json",
+          "git_blob_sha": "d44ca9fa8c7eb2d0d99c340aa84e6f008b0adddf",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-24T01:00:55Z",
+        "checks": [
+          {
+            "name": "Sześć złożeń i arkusz alfy obejrzane",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+        "Brak implementacji animacji; podglądy służą kontroli materiałów.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 165,
-      "lease": {
-        "run_id": "wallpapers-20261224T0038Z-bydgoszcz-scene",
-        "started_at": "2026-12-24T00:38:09Z",
-        "heartbeat_at": "2026-12-24T00:38:09Z",
-        "expires_at": "2026-12-24T02:38:09Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-24T00:38:09Z",
+      "lease": null,
+      "updated_at": "2026-12-24T01:00:55Z",
       "attempts": 1
     },
     {
       "id": "bydgoszcz-spichrze:QA",
       "scene_id": "bydgoszcz-spichrze",
       "stage": "QA",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "bydgoszcz-spichrze:PREVIEW"
       ],
@@ -31337,21 +32017,69 @@
         "assets/wallpapers/scenes/bydgoszcz-spichrze/qa_report.json",
         "assets/wallpapers/scenes/bydgoszcz-spichrze/scene.zip"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/scene_manifest.json",
+          "bytes": 24217,
+          "sha256": "c307f09082c47a7b230ce6b7fc7a9e6d100d32ecc81eb6a6327b01895369de56",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/scene_manifest.json",
+          "git_blob_sha": "f52adc5c17c360d68ef1bcdda944554ca851c8be",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/qa_report.json",
+          "bytes": 4712,
+          "sha256": "b7ce962db656f9996c7605e5c6beccb9d7fa5710d385add502786c34d76430fd",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/qa_report.json",
+          "git_blob_sha": "99f41d848cc8d795ce30b8b3cabe0975b821d9cf",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/scene.zip",
+          "bytes": 6134328,
+          "sha256": "30c76779e884fd9f70315225d67f3fad0b0f01422503bd024617b8b34beb50ef",
+          "media_type": "application/zip",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6/assets/wallpapers/scenes/bydgoszcz-spichrze/scene.zip",
+          "git_blob_sha": "0464be5866eccefb8fe15ea3847db90810b5e04c",
+          "verified_at": "2026-12-24T01:00:55Z",
+          "verified_commit": "b3ce3b0e9afe4ea730411af0c8ea0a58041ed5a6",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json",
+        "reviewed_at": "2026-12-24T01:00:55Z",
+        "checks": [
+          {
+            "name": "Manifest, paczka i raport zgodne z plikami",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/bydgoszcz-trunks-seasons-light-surface-preview-v1-qa.json"
       ],
       "queue_order": 166,
-      "lease": {
-        "run_id": "wallpapers-20261224T0038Z-bydgoszcz-scene",
-        "started_at": "2026-12-24T00:38:09Z",
-        "heartbeat_at": "2026-12-24T00:38:09Z",
-        "expires_at": "2026-12-24T02:38:09Z",
-        "previous_status": "TODO"
-      },
-      "updated_at": "2026-12-24T00:38:09Z",
+      "lease": null,
+      "updated_at": "2026-12-24T01:00:55Z",
       "attempts": 1
     },
     {
