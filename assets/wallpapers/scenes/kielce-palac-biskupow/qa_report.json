@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "kielce-palac-biskupow:QA",
+  "run_id": "wallpapers-20261224T1137Z-claude-kielce",
+  "status": "PASS",
+  "reviewed_at": "2026-12-24T11:58:55Z",
+  "remote_readback": {
+    "commit": "1fcf54dbb3c648ef9302d381ad508f2b84857e47",
+    "matched": 35,
+    "total": 35,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-24T11:58:55Z"
+  },
+  "checks": [
+    {
+      "name": "16 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/kielce-palac-biskupow/lamps_mask.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_spring_back.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_spring_front.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_summer_back.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_summer_front.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_winter_back.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_winter_front.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/water_mask.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/trunks_back.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/trunks_front.png",
+        "assets/wallpapers/scenes/kielce-palac-biskupow/vegetation_anchors.json"
+      ],
+      "not_applicable_stages": [
+        "TRUNKS"
+      ]
+    },
+    {
+      "name": "Hashe 72 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "BASE V2 porównany ze zdjęciem dziedzińca Marcina Karpińskiego",
+      "result": "PASS",
+      "evidence": "reference.json (comparison_photo); base_manifest.json (reference_check)"
+    },
+    {
+      "name": "Wiosna, lato, jesienna noc, deszcz, śnieg i mgła obejrzane w pełnym kadrze",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/kielce-surface-v1-20261224"
+    },
+    {
+      "name": "Krawędzie na jasnym, ciemnym i kontrastowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Latarnie wież, loggia, okna, portal, trawniki i śnieg w powiększeniu 2–7×",
+      "result": "PASS",
+      "evidence": "base_reference.png; previews/*.png"
+    }
+  ],
+  "resolved_defects": [
+    "Dziewięć osi okien zamiast siedmiu, przerwane szczyty nad oknami.",
+    "Loggia z ciemnego marmuru z balustradami, kartuszami i obeliskami.",
+    "Sgraffito pod gzymsami pałacu i wież.",
+    "Smuklejsze latarnie wież, zapas u góry 36 px zamiast 14 px.",
+    "Zielony dach za murem usunięty, dodany portal i obelisk.",
+    "Prześwity latarń otwarte, usunięte przypadkowe kominy przy tylnej latarni.",
+    "Śnieg nie leży na szprosach ani na szybach lukarn; łaty bez śniegu na skrzydłach usunięte.",
+    "Nocą widać ramy i szprosy okien w loggii i podcieniach."
+  ],
+  "tolerated": [
+    "Brak kamiennych posągów na murach i drugiego portalu po prawej, który zasłania wieża.",
+    "Hełmy wież mają jeden rozłożysty dach pod latarnią, prawdziwe są dwustopniowe i wyższe.",
+    "Kadr jest lekko z lewej, więc prawa wieża jest większa; na zdjęciu obie są równe.",
+    "Lukarny mają łukowe okna i trójkątne szczyty zamiast prostokątnych okien i ażurowych zwieńczeń.",
+    "Miejsca kałuż i ścieżek są umowne.",
+    "Nawierzchnia dziedzińca i kształt trawników są umowne.",
+    "Oprawy reflektorów i lamp w podcieniach nie są widoczne w BASE.",
+    "Rysunek sgraffita, kartusze i obeliski są uproszczone.",
+    "Skrzydła boczne są w tym samym planie co korpus, choć ich końce są bliżej widza.",
+    "Skrzydła z arkadami są dłuższe i bliżej widza niż na zdjęciu.",
+    "Układ żywopłotów i róż jest umowny; zdjęcie pokazuje stożki i żywopłoty przed elewacją oraz różowe kwiaty przy skrzydłach.",
+    "Wnętrza loggii i podcieni należą do planu main; mgła nie wchodzi w głąb arkad.",
+    "Wybór świecących okien jest umowny."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9.",
+    "Zgodność nocnego podświetlenia z rzeczywistym."
+  ]
+}
