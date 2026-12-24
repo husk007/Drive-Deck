@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "id": "zabrze-base-v2-scene-v1-qa",
+  "date": "2026-12-24",
+  "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+  "task_ids": [
+    "zabrze-wieza-cisnien:BASE",
+    "zabrze-wieza-cisnien:DEPTH",
+    "zabrze-wieza-cisnien:TRUNKS",
+    "zabrze-wieza-cisnien:SPRING",
+    "zabrze-wieza-cisnien:SUMMER",
+    "zabrze-wieza-cisnien:AUTUMN",
+    "zabrze-wieza-cisnien:WINTER",
+    "zabrze-wieza-cisnien:LIGHT",
+    "zabrze-wieza-cisnien:SURFACE",
+    "zabrze-wieza-cisnien:PREVIEW",
+    "zabrze-wieza-cisnien:QA"
+  ],
+  "decision": "BASE, DEPTH, TRUNKS, SPRING, SUMMER, AUTUMN, WINTER, LIGHT, SURFACE, PREVIEW, QA: PASS_DONE",
+  "source_commit": "56a30136135fb6477ce61ac1916f00950eb0a35c",
+  "counts_after": {
+    "assets-v1": "312/610",
+    "assets-v1 N_A": 23,
+    "local": "48/48"
+  },
+  "new_generations": 0,
+  "corrections": [
+    "Bryłę z wygenerowanego mastera zastąpiono wieżą wyciętą ze zdjęcia na licencji CC BY-SA 4.0.",
+    "Trzy rzędy okien, stromy ośmioboczny dach, świetlik, pomost obwodowy, wykusz kawiarni i wysoki pion windy z łącznikami są zgodne z rzeczywistym obiektem.",
+    "Alfa jest liczona także w prześwitach pod zbiornikiem i między wieżą a windą; niebieskie zafarby usunięto.",
+    "Drzewko z palikami, latarnię, ludzi, tabliczki i trawy usunięto sprzed ścian, a zasłoniętą cegłę odtworzono z sąsiednich pól.",
+    "Odbicia błękitu w szkle stonowano, boczną ścianę windy przemalowano.",
+    "Grunt, kwatery, latarnie, żywopłot, domy i daleki las dodano w perspektywie zdjęcia; zapas u góry wynosi 55 px zamiast około 18 px."
+  ],
+  "tolerated": [
+    "Światło i cienie na cegle pochodzą ze słonecznego dnia i nie zmieniają się z porą dnia.",
+    "Dolne 40–50 px ścian za kwaterami, okna piwnic i dół szklanego pionu są odtworzone.",
+    "Boczna ściana pionu windy jest uproszczona i nie odbija otoczenia.",
+    "Domy, żywopłot i linia lasu są umowne; brak ogrodzenia, tablic, ławek i niskiego budynku po lewej.",
+    "Alejki i kwatery odtwarzają układ ze zdjęcia w uproszczeniu.",
+    "W oknach czteroosiowych widać słabe odbicie gałęzi.",
+    "Gatunki, liczba i dokładne miejsca drzew są umowne; ze zdjęcia wzięto drzewa po obu stronach działki i brak drzew pod zbiornikiem.",
+    "Drzewa stoją na jednej linii za żywopłotem, a ich odległość oddają wielkość i mgiełka."
+  ],
+  "measured": {
+    "snow_on_window_glass_px": 6,
+    "snow_on_lamp_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "licence": "Bryła wieży i kępy traw pochodzą ze zdjęcia Gabriela Wilka (CC BY-SA 4.0), sprawdzonego na stronie pliku 2026-12-24. Warstwy pochodne i złożenia: CC BY-SA 4.0 z podaniem autora i zmian. Zapis także w base_manifest.json i LICENSES.txt.",
+  "reference": {
+    "status": "Zdjęcie Gabriela Wilka jest źródłem bryły. Nocnego zdjęcia nie znaleziono.",
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Zabrze_Zamoyskiego_wie%C5%BCa_ci%C5%9Bnie%C5%84_02.jpg"
+    ]
+  },
+  "not_checked": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ],
+  "network": "8 wywołań: jedno wyszukiwanie i 7 pobrań, w tym odmowy 429 (pełny plik z Commons), 403 i 404. Do repozytorium wszedł jeden plik z sieci: zdjęcie Gabriela Wilka w szerokości 960 px.",
+  "tool_change": "compose_scene.py zna scenę zabrze-wieza-cisnien; build_scene_qa.py podaje w LICENSES.txt, że BASE jest wycięte ze zdjęcia, gdy base_manifest.json ma photo_pixels_copied. Ustawienia innych scen bez zmian.",
+  "readback": {
+    "commit": "56a30136135fb6477ce61ac1916f00950eb0a35c",
+    "files": 43,
+    "sha256_match": 43,
+    "method": "osobny klon rewizji z main"
+  },
+  "next_step": "sopot-molo:BASE i DEPTH",
+  "tests": "Dziewięć z dziesięciu plików testów w scripts/wallpapers przechodzi; test_fixture_contract_guard.py wymaga argumentów --root i --out i nie był uruchomiony. audit_assets.py: 12 błędów, wszystkie sprzed tego przebiegu (elblag-brama-targowa:REF, gorzow-katedra:REF, kalisz-ratusz:REF); Zabrze bez błędów.",
+  "files": [
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/reference.json",
+      "bytes": 3668,
+      "sha256": "720fbfb1f8ebebb06cc38fe053337e98a4233db4c9a3784b0e9f7918159c85e4"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/camera.json",
+      "bytes": 4941,
+      "sha256": "6b7d4651153154351bff9c0f41f4a6c3793b8cd0597a5ec62953d2cc401473dd"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/terrain_far.png",
+      "bytes": 88702,
+      "sha256": "f546e9b0b835c91d6e4d0d0a059129c392befcf09db641248614cb8647283457"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/terrain_near.png",
+      "bytes": 285546,
+      "sha256": "530b145044a5cb2827647589b80c40099b1e71ccdee0921ffdcefb066502b49d"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/architecture.png",
+      "bytes": 960823,
+      "sha256": "7dd93808885cd4e751854b9e9096bc01546dfa66a8c4ade4c6784d98bcdff243"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/base_manifest.json",
+      "bytes": 10949,
+      "sha256": "a2ec4650a3421bd3dbc02e978c30e00867220692edf25810f5201d74290ce027"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/occlusion_back.png",
+      "bytes": 10308,
+      "sha256": "655bae6f3331b267469c4ee403c57919e77437e01b9b03f5776f3edae84970a7"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/occlusion_main.png",
+      "bytes": 22991,
+      "sha256": "021e9d0e1230cf9e799f721d19b608901639a6380280923189416c653f2fa0ef"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/occlusion_front.png",
+      "bytes": 7320,
+      "sha256": "8251cc73285447502a5d9e25ca80b354310390915d61dcd50051e2e89e6f909b"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/depth.json",
+      "bytes": 4916,
+      "sha256": "06c0a7176326d3fbfc650ae5da95bfedde9f919c79123239fa6f561b40c0f274"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/trunks_back.png",
+      "bytes": 284529,
+      "sha256": "0ad3d50992b3f8de9fa2afd70e53b901f463fbba3822d23c9e277406e8b8973c"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/vegetation_anchors.json",
+      "bytes": 18216,
+      "sha256": "e786f98551d3aa1534ba5d35836e738e0c0f0d26e7f9a1567780499b6c5a0e4b"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/crowns_spring_back.png",
+      "bytes": 300899,
+      "sha256": "6b5b7b42af3f940c698646b7d94e82ddc34d57ae4c57a10a4ba51fae503822c7"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/ground_spring.png",
+      "bytes": 272641,
+      "sha256": "a9a803d36a0c3f9ee109d1e234f5c6237cb268f4da32a0b89fcfe328ac3a1d84"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/season_spring.json",
+      "bytes": 13180,
+      "sha256": "98980a38053f084cab6a7856aee8b9d535a9c049d1b883af6d06fded8bf32f5d"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/crowns_summer_back.png",
+      "bytes": 302865,
+      "sha256": "e00394f33998f2c5a6d5328896c875018f5324c7c8e72c74c2a754fcbc229c05"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/ground_summer.png",
+      "bytes": 299435,
+      "sha256": "498f5d80255bbe6dfbc173925ae4d7dd57cb85bcafd5b91d47a18a6987cce41b"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/season_summer.json",
+      "bytes": 13170,
+      "sha256": "1ed0246c48c21d47728284e44ba0bec9e17afc6ea8ae110a52fb105570485332"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/crowns_autumn_back.png",
+      "bytes": 333138,
+      "sha256": "a4fae20fcb0d3fdc6db4ac297fddfea92a62a97f824947839b48944b302b1240"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/ground_autumn.png",
+      "bytes": 308714,
+      "sha256": "519ec25e53bee880152219e3c4a5e36f978348d582f82ef6645027e47a6f1402"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/season_autumn.json",
+      "bytes": 14255,
+      "sha256": "7ca643c25011c0d6dd538d78ce157629e2b95986418d96ea1b8248f88bcc8dfc"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/ground_winter.png",
+      "bytes": 275400,
+      "sha256": "bf49abb602855469c6cc64146679229f5bdaece9b62dca15374f7a725cbb5624"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/season_winter.json",
+      "bytes": 11417,
+      "sha256": "fab7a9bdb2df9adb9a265e8ff7212623c0ee12fbb4c107c7467cbe2225971e15"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/windows_mask.png",
+      "bytes": 167072,
+      "sha256": "2d69f803ce2af7efe11bef673ad595c8e4c6aa994c4ec5daa34ef213b0efe431"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/lamps_mask.png",
+      "bytes": 6544,
+      "sha256": "ef426b9e9517d901ba87920ba3d41c506da8e2248f67735b0093594fc5354049"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/light_on_surfaces.png",
+      "bytes": 1082801,
+      "sha256": "4c5b6d22e5dba14a2eb3813647c3e33a2971fb6870062e27ea40eb7dc9114eee"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/light_glow.png",
+      "bytes": 81256,
+      "sha256": "1b4ffaf03065d58ae69d5b0858db5ae080fb1f27c51f2aaadcd1ac503369f48a"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/lighting.json",
+      "bytes": 12630,
+      "sha256": "3fd484472090e7cdfd76927740a616f273abfa60994b3978544c44649ab365fc"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/wetness_mask.png",
+      "bytes": 41763,
+      "sha256": "ad4b6ef1dc53719ff063a41f246d39b676ee7fb4436d164a54c833888f0e1c55"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/snow_cover_back.png",
+      "bytes": 327401,
+      "sha256": "38e22f9646666455e18e79202a1722ad00bdf1a158a085326cc63cfa86b4c9ea"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/snow_cover_front.png",
+      "bytes": 265378,
+      "sha256": "96e5a965fecc8b1f4e2a9b477338a95e6fcb6276f0e277642dbec6f8ceb50f69"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/surfaces.json",
+      "bytes": 8680,
+      "sha256": "80ba38352a9a866e9881cde6f56ba1232403e7722b46cc981c753f7facb4faf7"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/spring_day.png",
+      "bytes": 1885033,
+      "sha256": "bb551b60ee238e97976891d3281511d64850111f2828f9271ede745f5a999ba8"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/summer_day.png",
+      "bytes": 1710474,
+      "sha256": "37b4e04e2c00a4820220710cb3a21d4659ec3d0042788b7ff46d2f71ff92b19e"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/autumn_clear_night.png",
+      "bytes": 1385559,
+      "sha256": "489f4948ad48b5a6c65685ecca4f1be9c1610d5a653a0ca6cadda9d74d3ab3ed"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/autumn_rain_wet.png",
+      "bytes": 2105105,
+      "sha256": "f7b0abad8a342b441aac9cad891ef01131146339e8b1a89ad5ad69c6f6571eb3"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/winter_clear_snow.png",
+      "bytes": 1723159,
+      "sha256": "090ceb5a8426faf8963c5154c6f258481d27fbbd07eb672d4b66f131de6aab03"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/fog_depth.png",
+      "bytes": 1780131,
+      "sha256": "23ec4c49d82f6be080818c7260ffc5e9d7d8182cc13261455b97d09457f70aa4"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/alpha_contact_sheet.png",
+      "bytes": 1029674,
+      "sha256": "e9db2af276889d783c5d0beeda8aac1a17ac58a28f836db0c44b785f54830c88"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/compositions.json",
+      "bytes": 28815,
+      "sha256": "347aa981bb0b854108d6827fa8cdd024a94097a6a774c619969fa65a3001bb53"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/scene_manifest.json",
+      "bytes": 24146,
+      "sha256": "a3198d1beea2b2dc0ed95c958fe27b54f1576b4c7854628d9cdda82d78876d43"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/qa_report.json",
+      "bytes": 4767,
+      "sha256": "429e10218a265f6b6609719dfd6a2f8b07798e6114f4bcd79008e5b898b4e61c"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/scene.zip",
+      "bytes": 6937245,
+      "sha256": "f441d9623f9cc15349d176b5910f918a4e0bd45b23fad3c1d947e52f58dd25f3"
+    }
+  ]
+}
