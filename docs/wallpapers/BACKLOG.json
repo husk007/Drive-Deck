@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 193,
-    "REWORK": 36,
+    "REWORK": 35,
     "BLOCKED": 0,
-    "TODO": 360,
+    "TODO": 359,
     "N_A": 21
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-24",
   "status_counts": {
     "DONE": 193,
-    "REWORK": 36,
-    "TODO": 360,
+    "REWORK": 35,
+    "TODO": 359,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "N_A": 21
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -33571,7 +33571,7 @@
       "id": "lublin-brama-krakowska:BASE",
       "scene_id": "lublin-brama-krakowska",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "lublin-brama-krakowska:REF"
       ],
@@ -33600,9 +33600,15 @@
         "2026-11-29: independent Lublin pilot; two actual generated PNGs rejected against observed Commons alternative. Primary Onet page reachable but image fetch failed. Use an independent generation based on the inspected Szater alternative or re-observed pinned primary, full monument with safe top margin, broader square and correct oblique perspective, correct right facade/shop openings and fixed bollards; avoid using rejected output as edit input. Neutral matte architecture and pavement, separate sky; correct alpha; no invented seasonal canopy. No transfer or layer export from these rejected masters. docs/wallpapers/audit/2026-11-29/lublin-master-pilot.json"
       ],
       "queue_order": 180,
-      "lease": null,
-      "updated_at": "2026-12-12T14:03:28Z",
-      "attempts": 2,
+      "lease": {
+        "run_id": "wallpapers-20261224T0336Z-lublin-base-depth",
+        "started_at": "2026-12-24T03:36:56Z",
+        "heartbeat_at": "2026-12-24T03:36:56Z",
+        "expires_at": "2026-12-24T05:36:56Z",
+        "previous_status": "REWORK"
+      },
+      "updated_at": "2026-12-24T03:36:56Z",
+      "attempts": 3,
       "failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
       "resume_condition": "Targeted outpainting/reframing to restore complete finial and safe top margin; re-register camera and portal masks before export.",
       "iteration": {
@@ -33819,7 +33825,7 @@
       "id": "lublin-brama-krakowska:DEPTH",
       "scene_id": "lublin-brama-krakowska",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "lublin-brama-krakowska:BASE"
       ],
@@ -33832,7 +33838,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 181
+      "queue_order": 181,
+      "attempts": 1,
+      "updated_at": "2026-12-24T03:36:56Z",
+      "lease": {
+        "run_id": "wallpapers-20261224T0336Z-lublin-base-depth",
+        "started_at": "2026-12-24T03:36:56Z",
+        "heartbeat_at": "2026-12-24T03:36:56Z",
+        "expires_at": "2026-12-24T05:36:56Z",
+        "previous_status": "TODO"
+      }
     },
     {
       "id": "lublin-brama-krakowska:TRUNKS",
