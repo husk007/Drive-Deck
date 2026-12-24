@@ -2,14 +2,14 @@
   "schema_version": 2,
   "scene_id": "bialystok-palac-branickich",
   "stage": "BASE",
-  "version": "bialystok-base-v2",
-  "run_id": "wallpapers-20261224T0736Z-bialystok-base-depth",
-  "status": "REVIEW",
+  "version": "bialystok-base-v3",
+  "run_id": "wallpapers-20261224T0837Z-bialystok-scene",
+  "status": "DONE",
   "canvas": {
     "width": 1672,
     "height": 941,
     "native": true,
-    "frozen": false
+    "frozen": true
   },
   "source": {
     "path": "assets/wallpapers/candidates/bialystok-palac-branickich-local-intake-bb5c599a3584ba3d/master.png",
@@ -21,9 +21,9 @@
     "mode": "RGB"
   },
   "repaired_master": {
-    "path": "assets/wallpapers/candidates/bialystok-base-v2-20261224/master.png",
-    "bytes": 2019812,
-    "sha256": "d705e5d14a23497c6f0010a9dc0bfb3f1ded88d2df27b3d9ddb7845ae84d74ed",
+    "path": "assets/wallpapers/candidates/bialystok-base-v3-20261224/master.png",
+    "bytes": 2018604,
+    "sha256": "fdee6a6318ae531c0b822dff85f1a4a51a83bba123701a3941eb06adcce888fb",
     "media_type": "image/png",
     "width": 1672,
     "height": 941,
@@ -37,8 +37,8 @@
   },
   "master_reference": {
     "path": "assets/wallpapers/scenes/bialystok-palac-branickich/base_reference.png",
-    "bytes": 2019812,
-    "sha256": "d705e5d14a23497c6f0010a9dc0bfb3f1ded88d2df27b3d9ddb7845ae84d74ed",
+    "bytes": 2018604,
+    "sha256": "fdee6a6318ae531c0b822dff85f1a4a51a83bba123701a3941eb06adcce888fb",
     "media_type": "image/png",
     "width": 1672,
     "height": 941,
@@ -57,9 +57,14 @@
       "sha256": "65af07a8091fda9782cd2960c09255d724fa8d44f1905e92cb59bc1e5b328538"
     },
     {
+      "path": "scripts/wallpapers/repair_bialystok_base_v3.py",
+      "bytes": 2244,
+      "sha256": "e48d075c55bb33789472470e9d5f37316956a588d7f16aeaf13ae822e5022020"
+    },
+    {
       "path": "scripts/wallpapers/export_bialystok_base_depth.py",
-      "bytes": 1514,
-      "sha256": "9fd689f09ac0615e6699f75be4afbe27d5637114ad02cefe9fb6386b0b4f4f15"
+      "bytes": 1556,
+      "sha256": "fbde194b0289d993c24e6385f1ae0f8b1281b7c098ef2489a86041f67f879488"
     }
   ],
   "layers": [
@@ -80,8 +85,8 @@
     },
     {
       "path": "assets/wallpapers/scenes/bialystok-palac-branickich/architecture.png",
-      "bytes": 438519,
-      "sha256": "143d62ff9b28aada0ea8ed20587e44922b6dbd7b591368201bb239b4fd89e04c",
+      "bytes": 439179,
+      "sha256": "16c856e755024b7041b788966fd73ad0aa1e5501fa1b26323f9bd975c860ac88",
       "media_type": "image/png",
       "width": 1672,
       "height": 941,
@@ -180,7 +185,7 @@
   },
   "water": {
     "present": true,
-    "note": "Tafla basenu w terrain_near, neutralna; osobna water_mask.png powstanie w SURFACE."
+    "note": "Tafla basenu w terrain_near, neutralna; obrys w water_mask.png."
   },
   "materials": [
     {
@@ -190,9 +195,9 @@
   ],
   "composites": [
     {
-      "path": "assets/wallpapers/candidates/bialystok-base-v2-20261224/base-composite-day.png",
-      "bytes": 1785790,
-      "sha256": "9c3ec82111d5297254ed313763abcc7852ce87e926757a0c44e5d8aedde93bff",
+      "path": "assets/wallpapers/candidates/bialystok-base-v3-20261224/base-composite-day.png",
+      "bytes": 1785535,
+      "sha256": "6997fbb0dc2011cddd9f1ad1da3493b3728df182996c4ac51a7b5141fe984013",
       "media_type": "image/png",
       "width": 1672,
       "height": 941,
@@ -200,9 +205,9 @@
       "note": "shared sky_day; warstwy bez zmian barw"
     },
     {
-      "path": "assets/wallpapers/candidates/bialystok-base-v2-20261224/base-composite-night.png",
-      "bytes": 1446524,
-      "sha256": "2c07fe9ed531dff3414c767cc0ca511de68ddc673dc20f2c967cf2c16fb76cb5",
+      "path": "assets/wallpapers/candidates/bialystok-base-v3-20261224/base-composite-night.png",
+      "bytes": 1446201,
+      "sha256": "e6abcd3a43c895e1d6bd178af3372a3333cc957ae90d38f18f2fe6158cf9865b",
       "media_type": "image/png",
       "width": 1672,
       "height": 941,
@@ -216,15 +221,30 @@
     "Basen zmniejszony do x 53-91% kadru, symetryczny, na owalnym trawniku; woda neutralna, bez wmalowanych odbić elewacji.",
     "Nagie drzewa usunięte z BASE; wrócą jako TRUNKS i pory roku. Tło ogrodu zamyka strzyżona ściana żywopłotu.",
     "Alfa policzona od nowa z tła magenta; usunięto różowy i zielony nalot z rzeźb, wazonu, kominów i hełmów.",
-    "Fioletowa ziemia i wyblakły wierzch żywopłotu po prawej dostały barwę otoczenia."
+    "Fioletowa ziemia i wyblakły wierzch żywopłotu po prawej dostały barwę otoczenia.",
+    "V3: dachy z zielonej blachy przebarwione na grafitową, jak na zdjęciu; hełmy zostały zielone. Fioletowe piksele na krawędziach dachów i hełmów usunięte. Alfa i podział warstw bez zmian."
   ],
   "tolerated_differences": [
-    "Korpus pałacu zajmuje x 31-70% kadru, według opisu zdjęcia szlaku miejskiego powinien około 40-73%.",
-    "Ściana żywopłotu w tle jest umowna.",
-    "Trawnik wokół basenu jest owalny; kształtu panelu ze zdjęcia nie potwierdzono.",
-    "Trzy arkady środkowego wejścia zamiast wysuniętego portyku (ocena z 12.12.2026).",
-    "Układ parterów, rzeźb i stożków jest umowny."
+    "Korpus pałacu zajmuje x 31-70% kadru, na zdjęciu około 40-73%.",
+    "Skrzydła mają po dwie osie okien zamiast trzech, a pod oknami piętra są girlandy zamiast płycin.",
+    "Środkowe wejście ma trzy arkady zamiast portyku z czterema kolumnami; boczne portyki też mają arkady.",
+    "Na szczycie stoi wazon zamiast popiersia i złotej kuli.",
+    "Ściana żywopłotu w tle jest umowna; na zdjęciu są tam balustrada i drzewa.",
+    "Trawnik wokół basenu jest owalny, na zdjęciu to duży panel z dróżkami.",
+    "Układ parterów, rzeźb i stożków jest umowny.",
+    "Basen bez rzeźby i strumienia fontanny."
   ],
-  "reference_check": "W tym przebiegu nie obejrzano żadnej fotografii pałacu: pliki z upload.wikimedia.org zwróciły 429, a limit 20 połączeń się skończył. Proporcje portyków i basenu wzięto z zapisanego opisu zdjęcia szlaku miejskiego (docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json). Porównanie wyniku ze zdjęciem jest warunkiem DONE.",
-  "notes_for_next_stages": "Najpierw porównanie ze zdjęciem, potem zamrożenie kadru. Drzewa ze starego mastera można wykorzystać jako TRUNKS."
+  "reference_check": "2026-12-24 obejrzano zdjęcie szlaku miejskiego z tej samej strony ogrodu. Zgodne: kremowo-biała elewacja z wysuniętymi skrzydłami, szczyt z herbem, dwa zielone hełmy, niskie portyki po bokach, basen na trawniku po prawej, kręte bukszpany, rzeźby na cokołach i stożki. Poprawiono jedną widoczną różnicę: dachy są grafitowe, nie zielone.",
+  "notes_for_next_stages": "Kadr zamrożony. Drzewa są w trunks_back i crowns_<season>_back, rabaty w ground_<season>.",
+  "reference_photo": {
+    "url": "https://szlaki.bialystok.pl/wp-content/uploads/2021/10/Ogrody-Branickich-3-scaled.jpeg",
+    "author": "niepodany",
+    "license": "niepodana; tylko referencja wyglądu",
+    "dimensions": [
+      2560,
+      1874
+    ],
+    "viewed_on": "2026-12-24",
+    "pixels_copied": false
+  }
 }

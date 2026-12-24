@@ -4,17 +4,17 @@
   "stage": "DEPTH",
   "version": "bialystok-depth-v1",
   "run_id": "wallpapers-20261224T0736Z-bialystok-base-depth",
-  "status": "REVIEW",
+  "status": "DONE",
   "canvas": {
     "width": 1672,
     "height": 941,
     "native": true,
-    "frozen": false
+    "frozen": true
   },
   "base_reference": {
     "path": "assets/wallpapers/scenes/bialystok-palac-branickich/base_reference.png",
-    "bytes": 2019812,
-    "sha256": "d705e5d14a23497c6f0010a9dc0bfb3f1ded88d2df27b3d9ddb7845ae84d74ed",
+    "bytes": 2018604,
+    "sha256": "fdee6a6318ae531c0b822dff85f1a4a51a83bba123701a3941eb06adcce888fb",
     "media_type": "image/png",
     "width": 1672,
     "height": 941,
@@ -92,13 +92,13 @@
     "far_fog": "między back i main",
     "near_fog": "między main i front albo przed całością",
     "precipitation": "przebieg daleki między back i main, bliski przed front",
-    "trunks": "drzewa boczne za ścianą żywopłotu przed back albo między back i main; rozstrzygnie TRUNKS"
+    "trunks": "wysokie drzewa stoją za ścianą żywopłotu: trunks_back i crowns_<season>_back rysuj po BASE back, przed main; warstwy są już wycięte przez żywopłot"
   },
   "scripts": [
     {
       "path": "scripts/wallpapers/export_bialystok_base_depth.py",
-      "bytes": 1514,
-      "sha256": "9fd689f09ac0615e6699f75be4afbe27d5637114ad02cefe9fb6386b0b4f4f15"
+      "bytes": 1556,
+      "sha256": "fbde194b0289d993c24e6385f1ae0f8b1281b7c098ef2489a86041f67f879488"
     },
     {
       "path": "scripts/wallpapers/preview_depth_pass.py",
@@ -139,5 +139,6 @@
     "union_vs_base_alpha_max_error": 0,
     "planes_vs_base_pixels_diff_gt8": 0
   },
-  "output_waivers": []
+  "output_waivers": [],
+  "evidence_note": "Złożenia mgły powstały na BASE V2; maski są te same co do bajtu, zmienił się tylko kolor dachów."
 }
