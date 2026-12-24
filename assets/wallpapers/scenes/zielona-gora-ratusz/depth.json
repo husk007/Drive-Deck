@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "zielona-gora-ratusz",
+  "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "zielona-gora-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_back.png",
+      "bytes": 11081,
+      "sha256": "363fd457483fa84894fbe33bd8af42bac83a99174b6b9459885724a507cf405b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1380338,
+      "partial_alpha_pixels": 2269,
+      "opaque_pixels": 190745,
+      "role": "Kamienice po obu stronach rynku."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_main.png",
+      "bytes": 17929,
+      "sha256": "ca4e37784fc960257e7c6d5d3be457857a7d8fbbbeabec3a0e829141dd231b76",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1285891,
+      "partial_alpha_pixels": 2782,
+      "opaque_pixels": 284679,
+      "role": "Ratusz."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_front.png",
+      "bytes": 8322,
+      "sha256": "34ef83327285f66943753ce3eeae86d9bc4c46ded70aafb6b3c95ccac0e42255",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1405262,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 168090,
+      "role": "Posadzka, krawężniki, skrzynie i latarnie."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front po front: drzewa stoją na posadzce; latarnie i skrzynie są z nich wycięte"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_zielona_base_depth.py",
+      "bytes": 1578,
+      "sha256": "2d8cdcb14c6321c06c78cf106df8191d20a62f0c6cdd8890d6263246a07dcedb",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/zielona-gora-depth-v1-20261224/fog-before-town-hall.png",
+      "bytes": 1009277,
+      "sha256": "32698e559347f8b4d80736da914b3fa3b7967ecb163a1b8609e162d5a00cd7f6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zielona-gora-depth-v1-20261224/fog-behind-town-hall.png",
+      "bytes": 1024542,
+      "sha256": "f557c7ea9d1326ec6bff9906bb3f4963114fe2b444825c2795a1e6ead1ab19c6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zielona-gora-depth-v1-20261224/particles-behind-town-hall-night.png",
+      "bytes": 802630,
+      "sha256": "1fac0e523e81bf6357bbe23bcf46ebb59d0c3bd05a5f6a73d1c7e170261bbadb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Każdy plan ma jedną głębokość, więc mgła zakrywa cały długi rząd kamienic jednakowo."
+  ]
+}
