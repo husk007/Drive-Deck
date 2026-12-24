@@ -66,8 +66,8 @@
     "shared_tasks": 22,
     "tasks": 610,
     "total_tasks": 610,
-    "REVIEW": 0,
-    "IN_PROGRESS": 2,
+    "REVIEW": 2,
+    "IN_PROGRESS": 0,
     "DONE": 215,
     "REWORK": 33,
     "BLOCKED": 0,
@@ -133,8 +133,8 @@
     "DONE": 215,
     "REWORK": 33,
     "TODO": 339,
-    "REVIEW": 0,
-    "IN_PROGRESS": 2,
+    "REVIEW": 2,
+    "IN_PROGRESS": 0,
     "N_A": 21
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -36667,7 +36667,7 @@
       "id": "bialystok-palac-branickich:BASE",
       "scene_id": "bialystok-palac-branickich",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "bialystok-palac-branickich:REF"
       ],
@@ -36677,48 +36677,133 @@
         "assets/wallpapers/scenes/bialystok-palac-branickich/architecture.png",
         "assets/wallpapers/scenes/bialystok-palac-branickich/base_manifest.json"
       ],
-      "artifacts": [],
-      "qa": {
-        "status": "REWORK",
-        "production_approved": false,
-        "report_path": "docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json",
-        "reviewed_at": "2026-11-29T13:00:00Z",
-        "findings": [
-          "Recognizable pale garden facade, two green domes, roof statues, curved parterres and fountain basin; no jet or flowers. However source photo has palace body spanning approx x40–73%, small porticoes terminating near x35% and x80%, while candidate expands body to x31–71% and adds nearly full-width arcades. Basin in photo fully within grass panel x53–91%; candidate expands to frame edge and replaces grass surround with gravel. Statue/topiary and garden layout altered. Not reference-consistent. Opaque nearly uniform magenta is technically promising, but no actual key removal or composite performed.",
-          "Follow-up retains same incorrect enlarged architecture, extended arcades and oversized basin; opaque white/gray checkerboard in place of sky, no transparency, new baked architectural reflection on water. Width differs by one pixel from first candidate; no common transform established. Reject."
-        ],
-        "intake_review": {
-          "report": "docs/wallpapers/audit/2026-11-30/intake-reconciliation.json",
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "production_ready": false
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bialystok-palac-branickich/terrain_far.png",
+          "bytes": 75808,
+          "sha256": "13f9750731555fb44e1a2860578bc4101d9d404c5b0c3500ad46666b9a39f092",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1545025,
+          "partial_alpha_pixels": 706,
+          "opaque_pixels": 27621,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0d21f719d5f05a7c073b0ef67a3df4e693de9b4c/assets/wallpapers/scenes/bialystok-palac-branickich/terrain_far.png",
+          "git_blob_sha": "b2f053bccd43e809ff4a7f98a4290c75084accab",
+          "verified_at": "2026-12-24T07:50:58Z",
+          "verified_commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bialystok-palac-branickich/terrain_near.png",
+          "bytes": 1532728,
+          "sha256": "7e0a315bacf94f9997ef0fa4413fb7ef4c012b9f6fad887dd21a36d81f6decd5",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 959891,
+          "partial_alpha_pixels": 377,
+          "opaque_pixels": 613084,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0d21f719d5f05a7c073b0ef67a3df4e693de9b4c/assets/wallpapers/scenes/bialystok-palac-branickich/terrain_near.png",
+          "git_blob_sha": "a10ddfa867d5420c62fc037202b06a33c2fc836e",
+          "verified_at": "2026-12-24T07:50:58Z",
+          "verified_commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bialystok-palac-branickich/architecture.png",
+          "bytes": 438519,
+          "sha256": "143d62ff9b28aada0ea8ed20587e44922b6dbd7b591368201bb239b4fd89e04c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1377199,
+          "partial_alpha_pixels": 3894,
+          "opaque_pixels": 192259,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0d21f719d5f05a7c073b0ef67a3df4e693de9b4c/assets/wallpapers/scenes/bialystok-palac-branickich/architecture.png",
+          "git_blob_sha": "d0c81c59ee8478f8b7a2c5acffe3b7847afb3451",
+          "verified_at": "2026-12-24T07:50:58Z",
+          "verified_commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bialystok-palac-branickich/base_manifest.json",
+          "bytes": 7493,
+          "sha256": "20dee72732967c2fac53822c69cdbd939cd9bcc1c89be11a1876dfc08768e1e2",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0d21f719d5f05a7c073b0ef67a3df4e693de9b4c/assets/wallpapers/scenes/bialystok-palac-branickich/base_manifest.json",
+          "git_blob_sha": "040b80b19f17714717e45babd49a631f6b38b749",
+          "verified_at": "2026-12-24T07:50:58Z",
+          "verified_commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
         }
+      ],
+      "qa": {
+        "status": "REVIEW",
+        "production_approved": false,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bialystok-base-v2-depth-v1.json",
+        "reviewed_at": "2026-12-24T07:50:58Z",
+        "checks": [
+          {
+            "name": "Krawędzie na jasnym i ciemnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Złożenie warstw = base_reference, 0 różnych pikseli",
+            "result": "PASS"
+          },
+          {
+            "name": "Kompozyty dzień i noc ze wspólnym niebem",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          },
+          {
+            "name": "Porównanie ze zdjęciem elewacji ogrodowej",
+            "result": "PENDING"
+          }
+        ],
+        "output_waivers": []
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "2026-11-29: two actual Bialystok candidates rejected after source comparison and local PNG/hash verification. See docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json"
+        "2026-11-29: two actual Bialystok candidates rejected after source comparison and local PNG/hash verification. See docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json",
+        "2026-12-24: V2: krótkie portyki, mniejszy basen na trawniku, alfa od nowa; do DONE brakuje porównania ze zdjęciem. docs/wallpapers/audit/2026-12-24/bialystok-base-v2-depth-v1.json"
       ],
       "queue_order": 204,
-      "lease": {
-        "run_id": "wallpapers-20261224T0736Z-bialystok-base-depth",
-        "started_at": "2026-12-24T07:36:47Z",
-        "heartbeat_at": "2026-12-24T07:36:47Z",
-        "expires_at": "2026-12-24T09:36:47Z",
-        "previous_status": "REWORK"
-      },
+      "lease": null,
       "attempts": 3,
-      "updated_at": "2026-12-24T07:36:47Z",
-      "failure_key": "BRANICKI_REGISTERED_ART_DONOR_REQUIRED",
-      "resume_condition": "HOLD current domain-only method; keep the exact RGB original and historical matte and water pilot evidence. Resume on a new actual source-specific registered art donor or a documented alternate view: shorten lateral arcades and correct basin footprint separately, check central portico against garden-side photo, preserve palace core, statues and topiary. The masks are coarse edit envelopes, not final pixel ownership; isolate tree/foreground occlusion and feather local donor boundaries before any replacement. Compare full native before/after, then re-register sky/branch and water masks. Do not repeat this guide or prior branch keyers on the unchanged source. No camera freeze or BASE DONE.",
+      "updated_at": "2026-12-24T07:50:58Z",
+      "failure_key": "BRANICKI_PHOTO_COMPARISON_PENDING",
+      "resume_condition": "Obejrzeć zdjęcie https://szlaki.bialystok.pl/wp-content/uploads/2021/10/Ogrody-Branickich-3-scaled.jpeg (jedno połączenie, inna domena niż Wikimedia) i porównać z base-composite-day.png: środkowy portyk, portyki boczne, basen z trawnikiem, tło po bokach. Gdy zgodne: BASE i DEPTH DONE i zamrożenie kadru; gdy nie: miejscowa poprawka.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "QUEUED",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "BIALYSTOK_GARDEN_CAMERA_BASIN_AND_ARCADES",
         "original_resume_condition": "Use a genuinely independent reference-aware generation from the inspected official trail wide garden photo (not an edit of either rejected image). Match facade x~40–73% of frame, short lateral porticoes x~35–40% and 73–80%, fully visible basin x~53–91% within its grass panel, original curved parterres and visible statue positions, no fountain jet. Adapt framing vertically for 16:9 without horizontal stretching. Neutral opaque RGB flat chroma key; remove key deterministically after visual acceptance; no painted checkerboard. Do not invent full-width arcades or repeat unchanged automatic edit chain. No layer export or manual transfer from rejected candidates.",
-        "next_action": "HOLD current domain-only method; keep the exact RGB original and historical matte and water pilot evidence. Resume on a new actual source-specific registered art donor or a documented alternate view: shorten lateral arcades and correct basin footprint separately, check central portico against garden-side photo, preserve palace core, statues and topiary. The masks are coarse edit envelopes, not final pixel ownership; isolate tree/foreground occlusion and feather local donor boundaries before any replacement. Compare full native before/after, then re-register sky/branch and water masks. Do not repeat this guide or prior branch keyers on the unchanged source. No camera freeze or BASE DONE.",
+        "next_action": "Obejrzeć zdjęcie https://szlaki.bialystok.pl/wp-content/uploads/2021/10/Ogrody-Branickich-3-scaled.jpeg (jedno połączenie, inna domena niż Wikimedia) i porównać z base-composite-day.png: środkowy portyk, portyki boczne, basen z trawnikiem, tło po bokach. Gdy zgodne: BASE i DEPTH DONE i zamrożenie kadru; gdy nie: miejscowa poprawka.",
         "source_candidates": [
           "bialystok-palac-branickich-20261129T1300Z-v1",
           "bialystok-palac-branickich-20261129T1500Z-recovery-original"
@@ -36726,25 +36811,13 @@
         "prior_handoffs": [
           "bialystok-palac-branickich-20261129T1300Z"
         ],
-        "best_version": "bialystok-palac-branickich-20261129T1500Z-recovery-original",
+        "best_version": "bialystok-base-v2",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
-          "report": "docs/wallpapers/audit/2026-11-29/iterative-master-recovery-1500.json",
-          "source_sha256": "bb5c599a3584ba3d1de4e05bd4c8e1eb9f008c10a76c5d76de5c083c0ecaf3e8",
-          "local_repair_sha256": "779aff608e4d8edf79290b44da3290ae7b98a41b01c84c50303de3b435a7c5f3",
-          "alpha_before": {
-            "transparent": 0,
-            "partial": 0,
-            "opaque": 1573352
-          },
-          "alpha_after": {
-            "transparent": 598840,
-            "partial": 27465,
-            "opaque": 947047
-          },
-          "handoff": "bialystok-palac-branickich-20261129T1500Z-recovery",
-          "state": "WAITING_UPLOAD"
+          "report": "docs/wallpapers/audit/2026-12-24/bialystok-base-v2-depth-v1.json",
+          "commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+          "result": "READY_FOR_EXPORT"
         },
         "local_pilot": "Targeted branch matte: solve coverage from known magenta background and nearest clean foreground rather than repeated threshold-only despill. Existing WAITING_UPLOAD unchanged; no new generation or handoff.",
         "local_pilot_report": "docs/wallpapers/audit/2026-11-29/branicki-branch-matte.json",
@@ -36906,14 +36979,47 @@
           "new_full_qa": 0,
           "lease_released": true
         },
-        "quality_gate": "ACCEPT_FOR_REPAIR"
+        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "history_qa": {
+          "status": "REWORK",
+          "production_approved": false,
+          "report_path": "docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json",
+          "reviewed_at": "2026-11-29T13:00:00Z",
+          "findings": [
+            "Recognizable pale garden facade, two green domes, roof statues, curved parterres and fountain basin; no jet or flowers. However source photo has palace body spanning approx x40–73%, small porticoes terminating near x35% and x80%, while candidate expands body to x31–71% and adds nearly full-width arcades. Basin in photo fully within grass panel x53–91%; candidate expands to frame edge and replaces grass surround with gravel. Statue/topiary and garden layout altered. Not reference-consistent. Opaque nearly uniform magenta is technically promising, but no actual key removal or composite performed.",
+            "Follow-up retains same incorrect enlarged architecture, extended arcades and oversized basin; opaque white/gray checkerboard in place of sky, no transparency, new baked architectural reflection on water. Width differs by one pixel from first candidate; no common transform established. Reject."
+          ],
+          "intake_review": {
+            "report": "docs/wallpapers/audit/2026-11-30/intake-reconciliation.json",
+            "quality_gate": "ACCEPT_FOR_REPAIR",
+            "production_ready": false
+          }
+        },
+        "resolved_failure_key": "BRANICKI_REGISTERED_ART_DONOR_REQUIRED",
+        "previous_progress": {
+          "report": "docs/wallpapers/audit/2026-11-29/iterative-master-recovery-1500.json",
+          "source_sha256": "bb5c599a3584ba3d1de4e05bd4c8e1eb9f008c10a76c5d76de5c083c0ecaf3e8",
+          "local_repair_sha256": "779aff608e4d8edf79290b44da3290ae7b98a41b01c84c50303de3b435a7c5f3",
+          "alpha_before": {
+            "transparent": 0,
+            "partial": 0,
+            "opaque": 1573352
+          },
+          "alpha_after": {
+            "transparent": 598840,
+            "partial": 27465,
+            "opaque": 947047
+          },
+          "handoff": "bialystok-palac-branickich-20261129T1500Z-recovery",
+          "state": "WAITING_UPLOAD"
+        }
       }
     },
     {
       "id": "bialystok-palac-branickich:DEPTH",
       "scene_id": "bialystok-palac-branickich",
       "stage": "DEPTH",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW",
       "dependencies": [
         "bialystok-palac-branickich:BASE"
       ],
@@ -36923,19 +37029,117 @@
         "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_front.png",
         "assets/wallpapers/scenes/bialystok-palac-branickich/depth.json"
       ],
-      "artifacts": [],
-      "qa": {},
-      "notes": [],
-      "queue_order": 205,
-      "lease": {
-        "run_id": "wallpapers-20261224T0736Z-bialystok-base-depth",
-        "started_at": "2026-12-24T07:36:47Z",
-        "heartbeat_at": "2026-12-24T07:36:47Z",
-        "expires_at": "2026-12-24T09:36:47Z",
-        "previous_status": "TODO"
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_back.png",
+          "bytes": 8991,
+          "sha256": "b8aefbcc5ae10ccc53f7f87d713725cae14f6a06815a347f7dda1295b0f705bc",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1545025,
+          "partial_alpha_pixels": 706,
+          "opaque_pixels": 27621,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0d21f719d5f05a7c073b0ef67a3df4e693de9b4c/assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_back.png",
+          "git_blob_sha": "3b465688eeb6811b1ffd0b310df76e8f5854e0eb",
+          "verified_at": "2026-12-24T07:50:58Z",
+          "verified_commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_main.png",
+          "bytes": 18963,
+          "sha256": "ad8e8e0585b44d0ba2cdf35024125fd5a2835f7d96b6feffbe4b59f8450b1982",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1377199,
+          "partial_alpha_pixels": 3894,
+          "opaque_pixels": 192259,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0d21f719d5f05a7c073b0ef67a3df4e693de9b4c/assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_main.png",
+          "git_blob_sha": "2f5608cf826f373bfb7647d6b6b87c5c5b0500e3",
+          "verified_at": "2026-12-24T07:50:58Z",
+          "verified_commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_front.png",
+          "bytes": 9156,
+          "sha256": "de5fdc6faa741fbb4365bbcc7e8f2d9acb57ac7a36445c9c647888ccaea4af4d",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 959891,
+          "partial_alpha_pixels": 377,
+          "opaque_pixels": 613084,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0d21f719d5f05a7c073b0ef67a3df4e693de9b4c/assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_front.png",
+          "git_blob_sha": "6912bc4df6f23c56e8c8a003f044482a12df6b61",
+          "verified_at": "2026-12-24T07:50:58Z",
+          "verified_commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/bialystok-palac-branickich/depth.json",
+          "bytes": 4564,
+          "sha256": "ed205ce50e6308db7640decf9ff1b6083377e97435a14141204aa06a9e647e08",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/0d21f719d5f05a7c073b0ef67a3df4e693de9b4c/assets/wallpapers/scenes/bialystok-palac-branickich/depth.json",
+          "git_blob_sha": "54a0d4051ce3a1cd9d280c124ae720255eca232e",
+          "verified_at": "2026-12-24T07:50:58Z",
+          "verified_commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "REVIEW",
+        "production_approved": false,
+        "report_path": "docs/wallpapers/audit/2026-12-24/bialystok-base-v2-depth-v1.json",
+        "reviewed_at": "2026-12-24T07:50:58Z",
+        "checks": [
+          {
+            "name": "Mgła za pałacem i przed nim: właściwe zasłanianie",
+            "result": "PASS"
+          },
+          {
+            "name": "max(back, main, front) = alfa BASE",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          },
+          {
+            "name": "Porównanie ze zdjęciem elewacji ogrodowej",
+            "result": "PENDING"
+          }
+        ],
+        "output_waivers": []
       },
-      "updated_at": "2026-12-24T07:36:47Z",
-      "attempts": 1
+      "notes": [
+        "2026-12-24: V1: plany żywopłot / pałac / ogród; do DONE brakuje porównania ze zdjęciem. docs/wallpapers/audit/2026-12-24/bialystok-base-v2-depth-v1.json"
+      ],
+      "queue_order": 205,
+      "lease": null,
+      "updated_at": "2026-12-24T07:50:58Z",
+      "attempts": 1,
+      "resume_condition": "Obejrzeć zdjęcie https://szlaki.bialystok.pl/wp-content/uploads/2021/10/Ogrody-Branickich-3-scaled.jpeg (jedno połączenie, inna domena niż Wikimedia) i porównać z base-composite-day.png: środkowy portyk, portyki boczne, basen z trawnikiem, tło po bokach. Gdy zgodne: BASE i DEPTH DONE i zamrożenie kadru; gdy nie: miejscowa poprawka.",
+      "failure_key": "BRANICKI_PHOTO_COMPARISON_PENDING"
     },
     {
       "id": "bialystok-palac-branickich:TRUNKS",

@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "id": "bialystok-base-v2-depth-v1",
+  "date": "2026-12-24",
+  "run_id": "wallpapers-20261224T0736Z-bialystok-base-depth",
+  "task_ids": [
+    "bialystok-palac-branickich:BASE",
+    "bialystok-palac-branickich:DEPTH"
+  ],
+  "decision": "TECHNICAL_PASS_REVIEW_PENDING_PHOTO_COMPARISON",
+  "source_commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+  "reference_views": [],
+  "missing_inputs": [
+    "Zdjęcie elewacji ogrodowej: upload.wikimedia.org zwrócił 429 (Retry-After 600 s). Ponowienie wysłano przez pomyłkę przed upływem tego czasu i też dostało 429, więc dalszych prób nie było."
+  ],
+  "network_calls": 20,
+  "reference_check": "W tym przebiegu nie obejrzano żadnej fotografii pałacu: pliki z upload.wikimedia.org zwróciły 429, a limit 20 połączeń się skończył. Proporcje portyków i basenu wzięto z zapisanego opisu zdjęcia szlaku miejskiego (docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json). Porównanie wyniku ze zdjęciem jest warunkiem DONE.",
+  "rgb_repair": {
+    "script": "scripts/wallpapers/repair_bialystok_base_v2.py",
+    "method": "Piksele własnego mastera Białegostoku i faktura trawnika z własnej sceny PKiN. Bez nowej generacji i obcych pikseli.",
+    "repairs": [
+      "Boczne arkady skrócone z całej szerokości kadru do krótkich portyków przy pałacu (x 23-79% kadru).",
+      "Basen zmniejszony do x 53-91% kadru, symetryczny, na owalnym trawniku; woda neutralna, bez wmalowanych odbić elewacji.",
+      "Nagie drzewa usunięte z BASE; wrócą jako TRUNKS i pory roku. Tło ogrodu zamyka strzyżona ściana żywopłotu.",
+      "Alfa policzona od nowa z tła magenta; usunięto różowy i zielony nalot z rzeźb, wazonu, kominów i hełmów.",
+      "Fioletowa ziemia i wyblakły wierzch żywopłotu po prawej dostały barwę otoczenia."
+    ]
+  },
+  "tolerated_differences": [
+    "Korpus pałacu zajmuje x 31-70% kadru, według opisu zdjęcia szlaku miejskiego powinien około 40-73%.",
+    "Ściana żywopłotu w tle jest umowna.",
+    "Trawnik wokół basenu jest owalny; kształtu panelu ze zdjęcia nie potwierdzono.",
+    "Trzy arkady środkowego wejścia zamiast wysuniętego portyku (ocena z 12.12.2026).",
+    "Układ parterów, rzeźb i stożków jest umowny."
+  ],
+  "visual_review": "Obejrzano pełny kadr, powiększenia krawędzi na białym i ciemnym tle, kompozyty dzień/noc oraz mgłę za pałacem i przed nim.",
+  "layers": {
+    "script": "scripts/wallpapers/export_bialystok_base_depth.py",
+    "recompose_diff_pixels": 0
+  },
+  "depth": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "readback": {
+    "commit": "0d21f719d5f05a7c073b0ef67a3df4e693de9b4c",
+    "method": "osobny częściowy klon main",
+    "files": 18,
+    "sha256_match": 18
+  },
+  "not_checked": [
+    "Zgodność ze zdjęciem.",
+    "Animacje i aplikacja.",
+    "Kadrowanie na ekranach szerszych niż 16:9."
+  ],
+  "next_step": "Obejrzeć zdjęcie https://szlaki.bialystok.pl/wp-content/uploads/2021/10/Ogrody-Branickich-3-scaled.jpeg (jedno połączenie, inna domena niż Wikimedia) i porównać z base-composite-day.png: środkowy portyk, portyki boczne, basen z trawnikiem, tło po bokach. Gdy zgodne: BASE i DEPTH DONE i zamrożenie kadru; gdy nie: miejscowa poprawka.",
+  "files": [
+    {
+      "path": "assets/wallpapers/candidates/bialystok-base-v2-20261224/base-composite-day.png",
+      "bytes": 1785790,
+      "sha256": "9c3ec82111d5297254ed313763abcc7852ce87e926757a0c44e5d8aedde93bff",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialystok-base-v2-20261224/base-composite-night.png",
+      "bytes": 1446524,
+      "sha256": "2c07fe9ed531dff3414c767cc0ca511de68ddc673dc20f2c967cf2c16fb76cb5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialystok-base-v2-20261224/master.png",
+      "bytes": 2019812,
+      "sha256": "d705e5d14a23497c6f0010a9dc0bfb3f1ded88d2df27b3d9ddb7845ae84d74ed",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 735411,
+      "partial_alpha_pixels": 4977,
+      "opaque_pixels": 832964
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialystok-depth-v1-20261224/fog-before-palace.png",
+      "bytes": 1770627,
+      "sha256": "28ec34cf30c4b639a699a334fcd100ff1f8f0d66c6273b2ebaed3caf0a0f6f60",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialystok-depth-v1-20261224/fog-behind-palace.png",
+      "bytes": 1795026,
+      "sha256": "a4eb84f14866a90ab29e6564dfe959beef12baa471faa0c0e27a02f2c7c29bc0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialystok-depth-v1-20261224/particles-behind-palace-night.png",
+      "bytes": 1379883,
+      "sha256": "22da358c23ec025fac83ee898b8f2e727b92de684969b4cbe753c698471eccd8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/architecture.png",
+      "bytes": 438519,
+      "sha256": "143d62ff9b28aada0ea8ed20587e44922b6dbd7b591368201bb239b4fd89e04c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1377199,
+      "partial_alpha_pixels": 3894,
+      "opaque_pixels": 192259
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/base_manifest.json",
+      "bytes": 7493,
+      "sha256": "20dee72732967c2fac53822c69cdbd939cd9bcc1c89be11a1876dfc08768e1e2",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/base_reference.png",
+      "bytes": 2019812,
+      "sha256": "d705e5d14a23497c6f0010a9dc0bfb3f1ded88d2df27b3d9ddb7845ae84d74ed",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 735411,
+      "partial_alpha_pixels": 4977,
+      "opaque_pixels": 832964
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/camera.json",
+      "bytes": 4065,
+      "sha256": "91b42c4bfe7f83c4815571ae071534ba2d470e83615bb3dd1024556892104342",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/depth.json",
+      "bytes": 4564,
+      "sha256": "ed205ce50e6308db7640decf9ff1b6083377e97435a14141204aa06a9e647e08",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_back.png",
+      "bytes": 8991,
+      "sha256": "b8aefbcc5ae10ccc53f7f87d713725cae14f6a06815a347f7dda1295b0f705bc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1545025,
+      "partial_alpha_pixels": 706,
+      "opaque_pixels": 27621
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_front.png",
+      "bytes": 9156,
+      "sha256": "de5fdc6faa741fbb4365bbcc7e8f2d9acb57ac7a36445c9c647888ccaea4af4d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 959891,
+      "partial_alpha_pixels": 377,
+      "opaque_pixels": 613084
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_main.png",
+      "bytes": 18963,
+      "sha256": "ad8e8e0585b44d0ba2cdf35024125fd5a2835f7d96b6feffbe4b59f8450b1982",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1377199,
+      "partial_alpha_pixels": 3894,
+      "opaque_pixels": 192259
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/terrain_far.png",
+      "bytes": 75808,
+      "sha256": "13f9750731555fb44e1a2860578bc4101d9d404c5b0c3500ad46666b9a39f092",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1545025,
+      "partial_alpha_pixels": 706,
+      "opaque_pixels": 27621
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/terrain_near.png",
+      "bytes": 1532728,
+      "sha256": "7e0a315bacf94f9997ef0fa4413fb7ef4c012b9f6fad887dd21a36d81f6decd5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 959891,
+      "partial_alpha_pixels": 377,
+      "opaque_pixels": 613084
+    },
+    {
+      "path": "scripts/wallpapers/export_bialystok_base_depth.py",
+      "bytes": 1514,
+      "sha256": "9fd689f09ac0615e6699f75be4afbe27d5637114ad02cefe9fb6386b0b4f4f15"
+    },
+    {
+      "path": "scripts/wallpapers/repair_bialystok_base_v2.py",
+      "bytes": 16638,
+      "sha256": "65af07a8091fda9782cd2960c09255d724fa8d44f1905e92cb59bc1e5b328538"
+    }
+  ]
+}
