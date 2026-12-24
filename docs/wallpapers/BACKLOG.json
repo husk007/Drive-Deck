@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 301,
-    "REWORK": 26,
+    "REWORK": 25,
     "BLOCKED": 0,
     "TODO": 260,
     "N_A": 23
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-24",
   "status_counts": {
     "DONE": 301,
-    "REWORK": 26,
+    "REWORK": 25,
     "TODO": 260,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "N_A": 23
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -48425,7 +48425,7 @@
       "id": "zabrze-wieza-cisnien:BASE",
       "scene_id": "zabrze-wieza-cisnien",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zabrze-wieza-cisnien:REF"
       ],
@@ -48449,12 +48449,32 @@
       },
       "notes": "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.,W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.,Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.\n2026-12-04: Exact original intake #20 independently verified; ACCEPT_FOR_REPAIR only. Restore third plinth storey and correct lift/bridge and roof proportions; then separate open bays with soft matte while preserving glazing.",
       "queue_order": 300,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
       "updated_at": "2026-12-02T05:00:00Z",
       "attempts": 5,
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "active_method": null,
@@ -48830,7 +48850,8 @@
         }
       },
       "failure_key": "ZABRZE_REGISTERED_ART_EDIT_AND_NATIVE_EXPORT_REQUIRED",
-      "resume_condition": "Exact original and all three receipt-listed files independently verified on main at a94497afabcc968b38a2c21bf96e5a779bcee0b1. No duplicate handoff or regeneration. Restore third plinth storey and correct lift/bridge and roof proportions; then separate open bays with soft matte while preserving glazing. Resume physical repair only with the exact source available to an authorized compositor and a genuinely new registered art/donor method; final production layer export, day/night composite, audit and native full readback remain required."
+      "resume_condition": "Exact original and all three receipt-listed files independently verified on main at a94497afabcc968b38a2c21bf96e5a779bcee0b1. No duplicate handoff or regeneration. Restore third plinth storey and correct lift/bridge and roof proportions; then separate open bays with soft matte while preserving glazing. Resume physical repair only with the exact source available to an authorized compositor and a genuinely new registered art/donor method; final production layer export, day/night composite, audit and native full readback remain required.",
+      "claimed_from_status": "REWORK"
     },
     {
       "id": "zabrze-wieza-cisnien:DEPTH",
@@ -48849,7 +48870,29 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 301
+      "queue_order": 301,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "zabrze-wieza-cisnien:TRUNKS",
@@ -48870,7 +48913,29 @@
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
       ],
-      "queue_order": 302
+      "queue_order": 302,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "zabrze-wieza-cisnien:SPRING",
@@ -48895,7 +48960,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 303
+      "queue_order": 303,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "zabrze-wieza-cisnien:SUMMER",
@@ -48920,7 +49007,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 304
+      "queue_order": 304,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "zabrze-wieza-cisnien:AUTUMN",
@@ -48945,7 +49054,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 305
+      "queue_order": 305,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "zabrze-wieza-cisnien:WINTER",
@@ -48970,7 +49101,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 306
+      "queue_order": 306,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "zabrze-wieza-cisnien:LIGHT",
@@ -48994,7 +49147,29 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 307
+      "queue_order": 307,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "zabrze-wieza-cisnien:SURFACE",
@@ -49023,7 +49198,29 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 308
+      "queue_order": 308,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "zabrze-wieza-cisnien:PREVIEW",
@@ -49058,7 +49255,29 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 309
+      "queue_order": 309,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "zabrze-wieza-cisnien:QA",
@@ -49079,7 +49298,29 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 310
+      "queue_order": 310,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+        "acquired_at": "2026-12-24T16:37:04Z",
+        "heartbeat_at": "2026-12-24T16:37:04Z",
+        "expires_at": "2026-12-24T19:27:04Z",
+        "source_commit": "dc0ee6bbed6ba9f24c4f37a7f23462e2ddd4becc",
+        "task_ids": [
+          "zabrze-wieza-cisnien:BASE",
+          "zabrze-wieza-cisnien:DEPTH",
+          "zabrze-wieza-cisnien:TRUNKS",
+          "zabrze-wieza-cisnien:SPRING",
+          "zabrze-wieza-cisnien:SUMMER",
+          "zabrze-wieza-cisnien:AUTUMN",
+          "zabrze-wieza-cisnien:WINTER",
+          "zabrze-wieza-cisnien:LIGHT",
+          "zabrze-wieza-cisnien:SURFACE",
+          "zabrze-wieza-cisnien:PREVIEW",
+          "zabrze-wieza-cisnien:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "sopot-molo:REF",
