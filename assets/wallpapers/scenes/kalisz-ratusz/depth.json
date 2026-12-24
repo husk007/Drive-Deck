@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "kalisz-ratusz",
+  "run_id": "wallpapers-20261224T1936Z-claude-kalisz",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "kalisz-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/occlusion_back.png",
+      "bytes": 6890,
+      "sha256": "783f53bf16ae57b77163335f4a5ce9f216c40e3367fb34f21a96e637b967c2c0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1572706,
+      "partial_alpha_pixels": 172,
+      "opaque_pixels": 474,
+      "role": "Wieżyczka kościoła."
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/occlusion_main.png",
+      "bytes": 21468,
+      "sha256": "047008d84cb234790b09b6c72fd47614d8ab6f9460dd1ccdad133fac09d9db7e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1110918,
+      "partial_alpha_pixels": 4075,
+      "opaque_pixels": 458359,
+      "role": "Ratusz i obie pierzeje."
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/occlusion_front.png",
+      "bytes": 9942,
+      "sha256": "f4fdd46c127c0f7cbe46fa7f5d645340be081518087b6f0f49416429e2acbe2d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1417769,
+      "partial_alpha_pixels": 462,
+      "opaque_pixels": 155121,
+      "role": "Posadzka, rabaty, ławki, kosze i latarnie."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front po main, przed front: rabaty, latarnie i ławki zasłaniają pnie"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_kalisz_base_depth.py",
+      "bytes": 1605,
+      "sha256": "a276bfb49efd44af5e4d25ac92cd1c27322de24df90cf0a664b0c139107ffcfe",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/kalisz-depth-v1-20261224/fog-behind-town-hall.png",
+      "bytes": 1188763,
+      "sha256": "3ca2902e0004b51a82f5d9c31759158bed466614c2d894ca0261f2b5c4c81a03",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/kalisz-depth-v1-20261224/fog-before-town-hall.png",
+      "bytes": 1165950,
+      "sha256": "88dc59ee05c4815dc15fa8bc239e3b7e19a0a8d4c530c6bc0f8978a66c172239",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/kalisz-depth-v1-20261224/particles-behind-town-hall-night.png",
+      "bytes": 830421,
+      "sha256": "1450db5927fb5f6c15427ffeb40c7a10685b2c65b3035b96b2954ad9c8131ea5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Ratusz i pierzeje leżą w jednym planie, więc bliska mgła zakrywa je jednakowo mimo różnej odległości."
+  ]
+}
