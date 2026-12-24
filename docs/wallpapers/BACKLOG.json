@@ -67,8 +67,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 2,
-    "DONE": 204,
+    "IN_PROGRESS": 0,
+    "DONE": 206,
     "REWORK": 34,
     "BLOCKED": 0,
     "TODO": 349,
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-24",
   "status_counts": {
-    "DONE": 204,
+    "DONE": 206,
     "REWORK": 34,
     "TODO": 349,
     "REVIEW": 0,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "N_A": 21
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -35061,22 +35061,26 @@
       "artifacts": [
         {
           "path": "assets/wallpapers/scenes/rzeszow-ratusz/reference.json",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/rzeszow-ratusz/reference.json",
-          "bytes": 3500,
-          "sha256": "8b7d08572d8e15cea212a8fc073f1ddeec1ef5d0e58f971b400134fefaf12b32",
-          "git_blob_sha": "041cb9219f75d5f20d9dd0c49b57862573ceb7cf",
+          "bytes": 4827,
+          "sha256": "f5d757c7f7f83988825c7719e2a1638675dea66d762268ca7eac616f2136b2a2",
           "media_type": "application/json",
-          "verified_at": "2026-11-23T10:09:00Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/reference.json",
+          "git_blob_sha": "db8b1c1bcf5c7f1b0177542169d4cdd487638353",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
           "candidate": false
         },
         {
           "path": "assets/wallpapers/scenes/rzeszow-ratusz/camera.json",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/rzeszow-ratusz/camera.json",
-          "bytes": 2697,
-          "sha256": "dad04f2c899b21a65aad1d3109a9b7f7a55a19a7d43c52fa34a5005ecfc8eb7f",
-          "git_blob_sha": "087890f025ac893b7beade1b8aad5d75dd8cfc3d",
+          "bytes": 3739,
+          "sha256": "3fc2cf96e6365e4723349d8e64b3a0a2c1fe8f64d2de0b8c4f8abad31ddb2fd3",
           "media_type": "application/json",
-          "verified_at": "2026-11-23T10:09:00Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/camera.json",
+          "git_blob_sha": "50cb3eb8914632a9efac37dd8291e2bc72b787a3",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
           "candidate": false
         }
       ],
@@ -35108,17 +35112,18 @@
       },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-12-24: reference.json i camera.json uzupełnione o zamrożony kadr BASE V2. docs/wallpapers/audit/2026-12-24/rzeszow-base-v2-depth-v1.json"
       ],
       "queue_order": 191,
       "attempts": 1,
-      "updated_at": "2026-11-23T10:09:00Z"
+      "updated_at": "2026-12-24T05:43:53Z"
     },
     {
       "id": "rzeszow-ratusz:BASE",
       "scene_id": "rzeszow-ratusz",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "rzeszow-ratusz:REF"
       ],
@@ -35128,49 +35133,132 @@
         "assets/wallpapers/scenes/rzeszow-ratusz/architecture.png",
         "assets/wallpapers/scenes/rzeszow-ratusz/base_manifest.json"
       ],
-      "artifacts": [],
-      "qa": {
-        "status": "REWORK",
-        "production_approved": false,
-        "report_path": "docs/wallpapers/audit/2026-11-29/rzeszow-master-pilot.json",
-        "reviewed_at": "2026-11-29T11:59:00Z",
-        "findings": [
-          "Opaque RGB with approximately uniform magenta sky is an improvement over invalid generated alpha. However, the monument dominates the frame, much larger than the viewed wide market reference; foreground paving is compressed; actual flat-topped square lantern replaced by dome and side round windows missing; left facade geometry, lamp and planting footprint shifted. Not acceptable as reference-consistent master.",
-          "Correction retained same incorrect scale, camera and altered tower, and rendered an opaque white/gray checkerboard rather than real alpha or flat chroma key. Not a transparent PNG despite visual convention."
-        ],
-        "intake_review": {
-          "report": "docs/wallpapers/audit/2026-11-30/intake-reconciliation.json",
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "production_ready": false
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/terrain_far.png",
+          "bytes": 109795,
+          "sha256": "38f4865008aeb94e43895f3b03a821a4a1a3285ca30c28f8e898b2b3fae0c4ca",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1529391,
+          "partial_alpha_pixels": 864,
+          "opaque_pixels": 43097,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/terrain_far.png",
+          "git_blob_sha": "7560496b55fd4c1bd99d1cc0c91745afb070146e",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/terrain_near.png",
+          "bytes": 354343,
+          "sha256": "5848cde541e8a14209a6e3330f47bd4cf0475b1cfded0120ddbd10977789ac91",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1406237,
+          "partial_alpha_pixels": 2935,
+          "opaque_pixels": 164180,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/terrain_near.png",
+          "git_blob_sha": "b455975f82d77c64d6da959671b8ade1c3521777",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/architecture.png",
+          "bytes": 1258748,
+          "sha256": "b2aca84e63495f7f8ac7b74b4cf820d09573ffc9f51eaa3817cbdf6750d77f92",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 945378,
+          "partial_alpha_pixels": 6121,
+          "opaque_pixels": 621853,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/architecture.png",
+          "git_blob_sha": "39601dc50d07141ce6e379d7e0b38d004438c118",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/base_manifest.json",
+          "bytes": 7983,
+          "sha256": "002fa43532dfa436fa96b47692a963fb867a388894a8d5b5848a512a8f50fc3a",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/base_manifest.json",
+          "git_blob_sha": "d5ea80d955761dcce8f64a8e41ab8c0ea7c675c1",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
         }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/rzeszow-base-v2-depth-v1.json",
+        "reviewed_at": "2026-12-24T05:43:53Z",
+        "checks": [
+          {
+            "name": "Rozpoznawalność: ratusz z rynku porównany z fotografią z REF i trzema innymi",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie na jasnym i ciemnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Złożenie far + architecture + near = base_reference, 0 różnych pikseli",
+            "result": "PASS"
+          },
+          {
+            "name": "Kompozyty dzień i noc ze wspólnym niebem",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-11-29: two actual Rzeszow BASE masters reviewed against visually inspected Commons alternative Agawa288 (960x640). Opaque chroma-key RGB improved alpha representation, but wrong camera/scale/architecture. Second PNG has opaque checkerboard, not alpha. Both rejected, no handoff, no export. docs/wallpapers/audit/2026-11-29/rzeszow-master-pilot.json",
-        "2026-12-12: bounded lamp repair docs/wallpapers/audit/2026-12-12/rzeszow-lamp-local.json"
+        "2026-12-12: bounded lamp repair docs/wallpapers/audit/2026-12-12/rzeszow-lamp-local.json",
+        "2026-12-24: V2: kwadratowa dzwonnica z orłem, obeliski, balkonik i fryz, jaśniejsze ściany, alfa od nowa. docs/wallpapers/audit/2026-12-24/rzeszow-base-v2-depth-v1.json"
       ],
       "queue_order": 192,
-      "lease": {
-        "run_id": "wallpapers-20261224T0537Z-rzeszow-base-depth",
-        "started_at": "2026-12-24T05:37:03Z",
-        "heartbeat_at": "2026-12-24T05:37:03Z",
-        "expires_at": "2026-12-24T07:37:03Z",
-        "previous_status": "REWORK"
-      },
-      "updated_at": "2026-12-24T05:37:03Z",
+      "lease": null,
+      "updated_at": "2026-12-24T05:43:53Z",
       "attempts": 2,
-      "failure_key": "RZESZOW_DURABLE_MATTE_ART_GEOMETRY_PENDING",
-      "resume_condition": "Use durable RGBA matte as technical repair candidate, not identical historical local PNG. Preserve original RGB and prior metrics. Obtain bounded registered art edit for real square lantern/flat top and finial; retain hall and plaza, resolve documented tree/guard and residual lamp/roof chroma only where needed. Re-register changed domains, split paving/architecture/glazing, actual shared-sky compositions and production audit/optimization/readback. No camera freeze or BASE DONE; do not repeat matte on unchanged source.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "DONE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "RZESZOW_CAMERA_SCALE_AND_FALSE_TRANSPARENCY",
         "original_resume_condition": "Do not edit either rejected output again. Use genuinely independent reference-aware generation from the viewed Agawa288 wide market perspective: hall front much narrower, square occupies substantial bottom third, eagle and actual flat-topped square lantern with safe margins, side-wall round windows, real left frontage and original double lamp/tree placement. Keep an opaque RGB flat chroma-key source (first pilot technically improved the generated alpha issue), then deterministically remove key and verify actual mask/edge composites after visual acceptance; never treat painted checkerboard as alpha. No layer export or manual handoff of these rejected candidates.",
-        "next_action": "Keep lamp-local RGBA as best durable technical candidate; no repeat of same bounded chroma pass. Next registered art edit for square flat-topped lantern and eagle, tree/guard and plaza scale; split roles and complete QA. Retain all original and prior candidates.",
+        "next_action": "Brak: etap zamknięty.",
         "source_candidates": [
           "rzeszow-ratusz-20261129T1200Z-v1",
           "rzeszow-ratusz-20261129T1400Z-recovery-original",
@@ -35180,7 +35268,7 @@
         "prior_handoffs": [
           "rzeszow-ratusz-20261129T1200Z"
         ],
-        "best_version": "rzeszow-ratusz-20261129T1400Z-recovery-original",
+        "best_version": "rzeszow-base-v2",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
@@ -35362,14 +35450,33 @@
           "new_generations": 0,
           "new_handoffs": 0,
           "new_full_qa": 0
-        }
+        },
+        "history_qa": [
+          {
+            "status": "REWORK",
+            "production_approved": false,
+            "report_path": "docs/wallpapers/audit/2026-11-29/rzeszow-master-pilot.json",
+            "reviewed_at": "2026-11-29T11:59:00Z",
+            "findings": [
+              "Opaque RGB with approximately uniform magenta sky is an improvement over invalid generated alpha. However, the monument dominates the frame, much larger than the viewed wide market reference; foreground paving is compressed; actual flat-topped square lantern replaced by dome and side round windows missing; left facade geometry, lamp and planting footprint shifted. Not acceptable as reference-consistent master.",
+              "Correction retained same incorrect scale, camera and altered tower, and rendered an opaque white/gray checkerboard rather than real alpha or flat chroma key. Not a transparent PNG despite visual convention."
+            ],
+            "intake_review": {
+              "report": "docs/wallpapers/audit/2026-11-30/intake-reconciliation.json",
+              "quality_gate": "ACCEPT_FOR_REPAIR",
+              "production_ready": false
+            }
+          }
+        ],
+        "resolved_failure_key": "RZESZOW_DURABLE_MATTE_ART_GEOMETRY_PENDING",
+        "resolved_resume_condition": "Use durable RGBA matte as technical repair candidate, not identical historical local PNG. Preserve original RGB and prior metrics. Obtain bounded registered art edit for real square lantern/flat top and finial; retain hall and plaza, resolve documented tree/guard and residual lamp/roof chroma only where needed. Re-register changed domains, split paving/architecture/glazing, actual shared-sky compositions and production audit/optimization/readback. No camera freeze or BASE DONE; do not repeat matte on unchanged source."
       }
     },
     {
       "id": "rzeszow-ratusz:DEPTH",
       "scene_id": "rzeszow-ratusz",
       "stage": "DEPTH",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "rzeszow-ratusz:BASE"
       ],
@@ -35379,18 +35486,110 @@
         "assets/wallpapers/scenes/rzeszow-ratusz/occlusion_front.png",
         "assets/wallpapers/scenes/rzeszow-ratusz/depth.json"
       ],
-      "artifacts": [],
-      "qa": {},
-      "notes": [],
-      "queue_order": 193,
-      "lease": {
-        "run_id": "wallpapers-20261224T0537Z-rzeszow-base-depth",
-        "started_at": "2026-12-24T05:37:03Z",
-        "heartbeat_at": "2026-12-24T05:37:03Z",
-        "expires_at": "2026-12-24T07:37:03Z",
-        "previous_status": "TODO"
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/occlusion_back.png",
+          "bytes": 10012,
+          "sha256": "8a632e73be5c6edba698f6127dbf753c193847f9c33eb31a3aa2d94e450e3bdd",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1529391,
+          "partial_alpha_pixels": 864,
+          "opaque_pixels": 43097,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/occlusion_back.png",
+          "git_blob_sha": "bea1b176f1e30818611ec3ca3a2703c494f2bb54",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/occlusion_main.png",
+          "bytes": 30371,
+          "sha256": "7780adf7fd9a820e8b6984e7764da2cbb17e71065dc11d7d396da0e68b63f089",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 945378,
+          "partial_alpha_pixels": 6121,
+          "opaque_pixels": 621853,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/occlusion_main.png",
+          "git_blob_sha": "392f8c94af594d04df3981b2a93e6304a8fc0657",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/occlusion_front.png",
+          "bytes": 18314,
+          "sha256": "525bef06d5e7712000021d956a979d0da4efa7aee7a8acf10bbf4b8168918b06",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1406237,
+          "partial_alpha_pixels": 2935,
+          "opaque_pixels": 164180,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/occlusion_front.png",
+          "git_blob_sha": "249a30fc143f31743eb261ffba9eaa335ec5f733",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/rzeszow-ratusz/depth.json",
+          "bytes": 4528,
+          "sha256": "7a98a448eff3bc381560bea9fdddbebdb446b59c58a2ebd2e41cf85a3939b2fe",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5e830dcd11d0dac47a92dc66e467ce310ae54888/assets/wallpapers/scenes/rzeszow-ratusz/depth.json",
+          "git_blob_sha": "35775546896a90efc9cc2959940a14e12586f49c",
+          "verified_at": "2026-12-24T05:43:53Z",
+          "verified_commit": "5e830dcd11d0dac47a92dc66e467ce310ae54888",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/rzeszow-base-v2-depth-v1.json",
+        "reviewed_at": "2026-12-24T05:43:53Z",
+        "checks": [
+          {
+            "name": "Mgła i cząstki za ratuszem i przed nim: właściwe zasłanianie",
+            "result": "PASS"
+          },
+          {
+            "name": "max(back, main, front) = alfa BASE",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
       },
-      "updated_at": "2026-12-24T05:37:03Z",
+      "notes": [
+        "2026-12-24: V1: plany daleka ulica / ratusz z pierzeją / plac z latarnią. docs/wallpapers/audit/2026-12-24/rzeszow-base-v2-depth-v1.json"
+      ],
+      "queue_order": 193,
+      "lease": null,
+      "updated_at": "2026-12-24T05:43:53Z",
       "attempts": 1
     },
     {
