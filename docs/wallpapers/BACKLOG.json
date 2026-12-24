@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 268,
-    "REWORK": 29,
+    "REWORK": 28,
     "BLOCKED": 0,
     "TODO": 290,
     "N_A": 23
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-24",
   "status_counts": {
     "DONE": 268,
-    "REWORK": 29,
+    "REWORK": 28,
     "TODO": 290,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "N_A": 23
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -44030,7 +44030,7 @@
       "id": "czestochowa-jasna-gora:BASE",
       "scene_id": "czestochowa-jasna-gora",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "czestochowa-jasna-gora:REF"
       ],
@@ -44064,13 +44064,33 @@
         "2026-11-30: local v2 chroma pilot improved fence gaps and apertures; strong visible magenta v1 187 -> v2 23; preserved source. Art corrections and full production QA remain. docs/wallpapers/audit/2026-11-30/czestochowa-ironwork-matte.json"
       ],
       "queue_order": 264,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
       "updated_at": "2026-11-30",
       "failure_key": "CZESTOCHOWA_FIRST_MASTER_ART_AND_EXPORT_PENDING",
       "resume_condition": "Perform isolated local artistic correction of archangel sword pose, mosaic/relief and verified tree anchor; improve upper tower clearance with documented frame. Keep original RGB master and v2 matte as a preliminary fixture. After geometry changes rerun adapted matte; remove residual pink at left pillar/statue and green ironwork/column halos, verify each actual aperture and complete BASE separation/readback. Exact RGB original and all three receipt-listed files independently verified on main at 095896afb2eb15bed45e23cd90bf1089c3f16834; handoff REVIEWED, no duplicate transfer. Physical repair still requires exact source in authorized compositor and a new registered art/donor method.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Perform isolated local artistic correction of archangel sword pose, mosaic/relief and verified tree anchor; improve upper tower clearance with documented frame. Keep original RGB master and v2 matte as a preliminary fixture. After geometry changes rerun adapted matte; remove residual pink at left pillar/statue and green ironwork/column halos, verify each actual aperture and complete BASE separation/readback. Exact RGB original and all three receipt-listed files independently verified on main at 095896afb2eb15bed45e23cd90bf1089c3f16834; handoff REVIEWED, no duplicate transfer. Physical repair still requires exact source in authorized compositor and a new registered art/donor method.",
@@ -44176,7 +44196,8 @@
           "visual_review": "Receipt-matching JPEG viewed; previous ACCEPT_FOR_REPAIR retained, no fresh reference review.",
           "production_ready": false
         }
-      }
+      },
+      "claimed_from_status": "REWORK"
     },
     {
       "id": "czestochowa-jasna-gora:DEPTH",
@@ -44195,7 +44216,29 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 265
+      "queue_order": 265,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "czestochowa-jasna-gora:TRUNKS",
@@ -44216,7 +44259,29 @@
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
       ],
-      "queue_order": 266
+      "queue_order": 266,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "czestochowa-jasna-gora:SPRING",
@@ -44241,7 +44306,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 267
+      "queue_order": 267,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "czestochowa-jasna-gora:SUMMER",
@@ -44266,7 +44353,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 268
+      "queue_order": 268,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "czestochowa-jasna-gora:AUTUMN",
@@ -44291,7 +44400,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 269
+      "queue_order": 269,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "czestochowa-jasna-gora:WINTER",
@@ -44316,7 +44447,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 270
+      "queue_order": 270,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "czestochowa-jasna-gora:LIGHT",
@@ -44340,7 +44493,29 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 271
+      "queue_order": 271,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "czestochowa-jasna-gora:SURFACE",
@@ -44369,7 +44544,29 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 272
+      "queue_order": 272,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "czestochowa-jasna-gora:PREVIEW",
@@ -44404,7 +44601,29 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 273
+      "queue_order": 273,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "czestochowa-jasna-gora:QA",
@@ -44425,7 +44644,29 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 274
+      "queue_order": 274,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+        "acquired_at": "2026-12-24T13:37:23Z",
+        "heartbeat_at": "2026-12-24T13:37:23Z",
+        "expires_at": "2026-12-24T15:27:23Z",
+        "source_commit": "bca9b157ee5c574acff45fb033ffc235017ed33b",
+        "task_ids": [
+          "czestochowa-jasna-gora:BASE",
+          "czestochowa-jasna-gora:DEPTH",
+          "czestochowa-jasna-gora:TRUNKS",
+          "czestochowa-jasna-gora:SPRING",
+          "czestochowa-jasna-gora:SUMMER",
+          "czestochowa-jasna-gora:AUTUMN",
+          "czestochowa-jasna-gora:WINTER",
+          "czestochowa-jasna-gora:LIGHT",
+          "czestochowa-jasna-gora:SURFACE",
+          "czestochowa-jasna-gora:PREVIEW",
+          "czestochowa-jasna-gora:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:REF",
