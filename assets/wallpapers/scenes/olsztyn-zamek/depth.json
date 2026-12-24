@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "scene_id": "olsztyn-zamek",
+  "stage": "DEPTH",
+  "version": "olsztyn-depth-v1",
+  "run_id": "wallpapers-20261224T0936Z-claude-olsztyn",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/olsztyn-zamek/base_reference.png",
+    "bytes": 2198993,
+    "sha256": "298d546468da832bdbcf10660f41777caa363c608f889ee8867a7c0908be2670",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 627659,
+    "partial_alpha_pixels": 4406,
+    "opaque_pixels": 941287
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/olsztyn-zamek/occlusion_back.png",
+      "bytes": 6862,
+      "sha256": "7edb38e5819e29d62e17f821e25051e226cb8f6d2f75b1e6ba8aedd615246db3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1568312,
+      "partial_alpha_pixels": 192,
+      "opaque_pixels": 4848,
+      "role": "Teren za zamkiem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/olsztyn-zamek/occlusion_main.png",
+      "bytes": 26916,
+      "sha256": "ffcc3227b4b769f5436fbed59391b452c8843ced426aec831518171d27da4ea9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1060509,
+      "partial_alpha_pixels": 4214,
+      "opaque_pixels": 508629,
+      "role": "Zamek, wieża i mur nad rzeką."
+    },
+    {
+      "path": "assets/wallpapers/scenes/olsztyn-zamek/occlusion_front.png",
+      "bytes": 10662,
+      "sha256": "741152d7193fa4b508306527c197a5e5b98d77b6a269d0a286afa446816d7644",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1145542,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 427810,
+      "role": "Skarpy, most z balustradą, próg i rzeka."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_back i crowns_<season>_back po BASE back, przed main; trunks_front i crowns_<season>_front po main, przed front: grzbiet skarpy, trawa i pręty balustrady zasłaniają stopy drzew"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_olsztyn_base_depth.py",
+      "bytes": 1545,
+      "sha256": "78cc11259dd0f98290bf2bbc913e218e68450e58411f6c795178bbed0af4950c"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/olsztyn-depth-v1-20261224/fog-behind-castle.png",
+      "bytes": 1948000,
+      "sha256": "53c444e153be9167ac4fee6de1b3cea3f11f648a0b7b83b0fefecc9e7cb8241e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/olsztyn-depth-v1-20261224/fog-before-castle.png",
+      "bytes": 1929702,
+      "sha256": "49b0e01f9c174572e81488726416621eef966ec545aec0fb3c4c721287f83df0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/olsztyn-depth-v1-20261224/particles-behind-castle-night.png",
+      "bytes": 1519691,
+      "sha256": "08d09c59a38af09f831273aaf145f904132db3951b1a1505948575c77fb83931",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Maska prętów balustrady wzięta z ich barwy: między prętami zostają drobne ciemne piksele tylnej balustrady."
+  ]
+}
