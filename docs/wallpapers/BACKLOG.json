@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 279,
-    "REWORK": 28,
+    "REWORK": 27,
     "BLOCKED": 0,
     "TODO": 280,
     "N_A": 23
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-24",
   "status_counts": {
     "DONE": 279,
-    "REWORK": 28,
+    "REWORK": 27,
     "TODO": 280,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "N_A": 23
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -45453,7 +45453,7 @@
       "id": "bielsko-biala-ratusz:BASE",
       "scene_id": "bielsko-biala-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "bielsko-biala-ratusz:REF"
       ],
@@ -45475,7 +45475,27 @@
         "2026-12-14: Current main exact candidate and all three receipt-listed payloads independently verified; historic intake wait superseded, previous art decision unchanged. docs/wallpapers/audit/2026-12-14/bielsko-walbrzych-intake-main-reconciliation.json"
       ],
       "queue_order": 276,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
       "updated_at": "2026-12-01T05:02:00Z",
       "last_generation_preflight": {
         "run_id": "wallpapers-20261130T2000Z-bielsko-first-master",
@@ -45489,7 +45509,7 @@
       "resume_condition": "Preserve original RGB and v2 matte fixture; after original intake verify receipt and full main binary readback. Targeted art repair of central sculptural pediment and left wing, remove baked shrubs only after planting evidence, increase 25 px top clearance and plaza foreground. Recompute soft matte on edited geometry, improve green/blue tint of thin railings and gallery edges, separate terrain and architecture, then full BASE audit/composites/readback. Local extension queue has priority under merged PR #13; v4 phone installation not yet verified.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "next_action": "Preserve exact original RGB and v2 matte fixture. Original and all three receipt-listed files independently verified on main at f4e36fba6e4d3f3ff915506c0c592be981df98f8; no pending intake or duplicate transfer. Native image processing still requires authorized access to exact bytes. Targeted art repair of central sculptural pediment and left wing, remove baked shrubs only after planting evidence, increase 25 px top clearance and plaza foreground. Recompute soft matte on edited geometry, improve green/blue tint of thin railings and gallery edges, separate terrain and architecture, then full BASE audit/composites/readback. Local extension queue has priority under merged PR #13; Current phone process not verified; irrelevant to this already reviewed source.",
@@ -45577,7 +45597,8 @@
           "method": "All 3 receipt-listed complete Base64 payloads decoded and independently SHA-256 hashed in connector execution; SHA-256 abc self-test passed. PNG IHDR read, not native pixel decode.",
           "production_ready": false
         }
-      }
+      },
+      "claimed_from_status": "REWORK"
     },
     {
       "id": "bielsko-biala-ratusz:DEPTH",
@@ -45596,7 +45617,29 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 277
+      "queue_order": 277,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:TRUNKS",
@@ -45617,7 +45660,29 @@
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
       ],
-      "queue_order": 278
+      "queue_order": 278,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:SPRING",
@@ -45642,7 +45707,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 279
+      "queue_order": 279,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:SUMMER",
@@ -45667,7 +45754,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 280
+      "queue_order": 280,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:AUTUMN",
@@ -45692,7 +45801,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 281
+      "queue_order": 281,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:WINTER",
@@ -45717,7 +45848,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 282
+      "queue_order": 282,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:LIGHT",
@@ -45741,7 +45894,29 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 283
+      "queue_order": 283,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:SURFACE",
@@ -45770,7 +45945,29 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 284
+      "queue_order": 284,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:PREVIEW",
@@ -45805,7 +46002,29 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 285
+      "queue_order": 285,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "bielsko-biala-ratusz:QA",
@@ -45826,7 +46045,29 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 286
+      "queue_order": 286,
+      "claimed_from_status": "TODO",
+      "lease": {
+        "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+        "acquired_at": "2026-12-24T14:37:38Z",
+        "heartbeat_at": "2026-12-24T14:37:38Z",
+        "expires_at": "2026-12-24T16:27:38Z",
+        "source_commit": "a7e3cc5d1ba5eabd9f606c3aba1747f06e24e7f3",
+        "task_ids": [
+          "bielsko-biala-ratusz:BASE",
+          "bielsko-biala-ratusz:DEPTH",
+          "bielsko-biala-ratusz:TRUNKS",
+          "bielsko-biala-ratusz:SPRING",
+          "bielsko-biala-ratusz:SUMMER",
+          "bielsko-biala-ratusz:AUTUMN",
+          "bielsko-biala-ratusz:WINTER",
+          "bielsko-biala-ratusz:LIGHT",
+          "bielsko-biala-ratusz:SURFACE",
+          "bielsko-biala-ratusz:PREVIEW",
+          "bielsko-biala-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "gliwice-radiostacja:REF",
