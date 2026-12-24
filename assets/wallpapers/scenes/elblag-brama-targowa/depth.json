@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "scene_id": "elblag-brama-targowa",
+  "stage": "DEPTH",
+  "version": "elblag-depth-v1",
+  "run_id": "wallpapers-20261224T1837Z-claude-elblag",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/elblag-brama-targowa/occlusion_back.png",
+      "bytes": 12422,
+      "sha256": "075dcae56d7ca98ec09c03d665764aed65fafbb46655d8e3c1369ecefa955a70",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1556265,
+      "partial_alpha_pixels": 1585,
+      "opaque_pixels": 15502,
+      "role": "Zarośla i trawnik za bramą, widok za kratą."
+    },
+    {
+      "path": "assets/wallpapers/scenes/elblag-brama-targowa/occlusion_main.png",
+      "bytes": 31689,
+      "sha256": "9dd683284ebdde25870b44cc99ebf6e7ff36823243b1aedd63d956371bedb766",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 718160,
+      "partial_alpha_pixels": 6496,
+      "opaque_pixels": 848696,
+      "role": "Brama i obie pierzeje ze schodami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/elblag-brama-targowa/occlusion_front.png",
+      "bytes": 11759,
+      "sha256": "db0d675ad0902b68125d72cb7916f4abf73c5cb3f148c6a98875c50943a5bb7c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1429647,
+      "partial_alpha_pixels": 388,
+      "opaque_pixels": 143317,
+      "role": "Ulica, latarnie i słupki."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main: brama i domy; front: latarnie i słupki (piksele architecture.png pokryte przez occlusion_front)",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_back przed main; trunks_front po main, przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_elblag_base_depth.py",
+      "bytes": 1685,
+      "sha256": "3c6dc153872246312f92e16ba9afb516888c50bf6cf0ae33f557dd6283afce38",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/elblag-depth-v1-20261224/fog-behind-gate.png",
+      "bytes": 1997756,
+      "sha256": "01d1bdcb5ec0f3b723605b1c1efd82953af8c3073a9989dc5a0def35e0f3b0a3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/elblag-depth-v1-20261224/fog-before-gate.png",
+      "bytes": 1956018,
+      "sha256": "3ffbf565a5e8a417ad8b4f5166930a468c12e9e054e384cd3d0ad466b844e396",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/elblag-depth-v1-20261224/particles-behind-gate-night.png",
+      "bytes": 1506067,
+      "sha256": "17ad9f13d62e53c0c30e20c0c480ca4190ec7da87d3476a6d2085c2c5ba77ca7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Brama i domy leżą w jednym planie, więc bliska mgła zakrywa je jednakowo mimo różnej odległości."
+  ]
+}
