@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "id": "rzeszow-trunks-seasons-light-surface-preview-v1-qa",
+  "date": "2026-12-24",
+  "run_id": "wallpapers-20261224T0637Z-rzeszow-scene",
+  "task_ids": [
+    "rzeszow-ratusz:TRUNKS",
+    "rzeszow-ratusz:SPRING",
+    "rzeszow-ratusz:SUMMER",
+    "rzeszow-ratusz:AUTUMN",
+    "rzeszow-ratusz:WINTER",
+    "rzeszow-ratusz:LIGHT",
+    "rzeszow-ratusz:SURFACE",
+    "rzeszow-ratusz:PREVIEW",
+    "rzeszow-ratusz:QA"
+  ],
+  "decision": "TRUNKS, SPRING, SUMMER, AUTUMN, WINTER, LIGHT, SURFACE, PREVIEW, QA: PASS_DONE",
+  "source_commit": "bdcf8210297392a5b4bd12b94e0b2ef528c1a9e9",
+  "counts_after": {
+    "assets-v1": "215/610",
+    "assets-v1 N_A": 21,
+    "local": "48/48"
+  },
+  "new_generations": 0,
+  "corrections": [
+    "Okna w podcieniu świeciły plamą bez szprosów; szyby wydzielono osobno.",
+    "Cienie nadproży na bocznym skrzydle nie są już liczone jako szyby.",
+    "Drzewo obok zapalonej latarni było ciemne; bierze teraz jej ciepłe światło.",
+    "Szare obwódki bez śniegu wokół podstawy latarni zniknęły.",
+    "Poszarpane punkty śniegu na osłonie drzewka zastąpiono czapkami na prętach i obręczach.",
+    "Trójkąty gołego dachu przy kominach pokryto śniegiem.",
+    "Śnieg usunięto z gzymsów filarów, bo osłania je balkon."
+  ],
+  "tolerated": [
+    "Zegar pokazuje nieruchomą godzinę z mastera.",
+    "Balustrady mają tralki zamiast ażurowych czwórliści.",
+    "Bez parasoli, ogródków, flag, ludzi i kwiatów, które widać na zdjęciu.",
+    "Fryz arkadkowy jest tylko od frontu; na boku nie ma okrągłych okien ani balkonu nad wejściem.",
+    "Gatunek drzewa jest umowny: na zdjęciu to młody platan lub klon, tu pokrój i liście zrobiono ze zdjęć lip.",
+    "Kolory i detal pierzei po lewej oraz kamienicy po prawej są umowne.",
+    "Krople deszczu rysują się także na tle ratusza; to opad przed budowlą.",
+    "Latarni przy ratuszu, które są na zdjęciu, nie ma w BASE, więc ich światło na froncie nie ma w kadrze źródła.",
+    "Latarnia nie rzuca ostrych cieni.",
+    "Na dachach prześwitują zakłady blachy, dachówki i zarys okien dachowych.",
+    "Osłona drzewka jest okrągła i metalowa, na zdjęciu drewniana i kwadratowa.",
+    "Pory roku to zmiana gęstości i koloru letniego zdjęcia lipy; chwasty na ziemi są namalowane.",
+    "Posadzka podcienia jest sucha i bez śniegu, z wyraźną granicą.",
+    "Ratusz zajmuje większą część kadru niż na zdjęciu z REF, a plac jest płytszy.",
+    "Szczyt ma po cztery stopnie z małymi pinaklami zamiast rzeźbionych głów.",
+    "Tarcza zegara świeci słabo, na zdjęciu z 2008 roku jest nieoświetlona.",
+    "W mokrym bruku przy dalekiej ulicy odbija się kawałek nieba, w słoneczny dzień to wyraźna niebieska plama.",
+    "Wnętrza za szybami i wybór świecących okien są umowne.",
+    "Śnieg na wąskich krawędziach jest prostą linią z lekkim falowaniem.",
+    "Środkowe okno ma dwa skrzydła zamiast trzech kwater."
+  ],
+  "measured": {
+    "snow_on_window_glass_px": 12,
+    "snow_on_lamp_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_in_openings_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0,
+    "note": "Ostatnie piksele śniegu przy szybach to półprzezroczysty skraj parapetów. Śnieg na gałęziach przed oknami nie jest liczony."
+  },
+  "vegetation_decision": "Zdjęcie z rynku (Agawa288) pokazuje jedno młode drzewo w osłonie obok latarni; dodano jedno drzewo w osłonie, która jest już w BASE.",
+  "reference": {
+    "status": "Oba zdjęcia obejrzane, tylko referencja, pikseli nie skopiowano.",
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Ratusz_i_Rynek_w_Rzeszowie.jpg",
+      "https://commons.wikimedia.org/wiki/File:Rzesz%C3%B3w,_centrum_m%C4%9Bsta,_Rynek,_lampa_a_radnice.JPG"
+    ]
+  },
+  "not_checked": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ],
+  "network": "Dwie strony plików i dwa zdjęcia z Commons (jedna odpowiedź 429, ponowienie udane). Żaden plik z sieci nie wszedł do repozytorium.",
+  "tool_change": "compose_scene.py zna scenę rzeszow-ratusz i opcję tree_lamps (światło latarni na drzewie obok). Nocne złożenie Lublina wychodzi bajt w bajt jak przed zmianą.",
+  "metadata_updates": "reference.json i base_manifest.json uzupełniono o drzewo i latarnię.",
+  "readback": {
+    "commit": "bdcf8210297392a5b4bd12b94e0b2ef528c1a9e9",
+    "files": 35,
+    "sha256_match": 35,
+    "method": "osobny klon rewizji z main"
+  },
+  "next_step": "bialystok-palac-branickich:BASE",
+  "tests": "Dziewięć z dziesięciu plików testów w scripts/wallpapers przechodzi; test_fixture_contract_guard.py wymaga argumentów --root i --out i nie był uruchomiony.",
+  "files": [
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/reference.json",
+      "bytes": 4899,
+      "sha256": "3a2344e2d84f28d662d5ff635f83ce87e94fa4cd2e4d29fd12d144cf5c3cc1de",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/base_manifest.json",
+      "bytes": 7848,
+      "sha256": "839f3259b2e88dc60680c615715c2e8dc93858fd9a1866c9272e1a4935e737a1",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/trunks_front.png",
+      "bytes": 190995,
+      "sha256": "3c10d822ca8565297b7f5580be9e073fb9f24ee1f1e2af15f1df78f176203d4f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1515017,
+      "partial_alpha_pixels": 53441,
+      "opaque_pixels": 4894
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/vegetation_anchors.json",
+      "bytes": 5995,
+      "sha256": "4f91b7a79cb7467c3cdb5c2ff03c191accf192fd34b887e8b8ef17af1eefdddc",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/crowns_spring_front.png",
+      "bytes": 217206,
+      "sha256": "27641b2fbe9073798d0043a04ee0ddd046f6dddbac9c7f86ce06b02384dd7b86",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 235,
+      "transparent_pixels": 1526607,
+      "partial_alpha_pixels": 46745,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/ground_spring.png",
+      "bytes": 12315,
+      "sha256": "bf8908e3f7c94a3eac23e8cff23c74c14d0bd28777a7ca93e6d93ff392d5afc3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 252,
+      "transparent_pixels": 1571384,
+      "partial_alpha_pixels": 1968,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/season_spring.json",
+      "bytes": 6498,
+      "sha256": "b796762239dbb458371d672af2b0dcd10f516ab213e6cb0491be24af874ab069",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/crowns_summer_front.png",
+      "bytes": 236730,
+      "sha256": "3460df977c6eb9877469aa0912ba2050164b34276b38bdd3431c910c6a1d20c8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1508100,
+      "partial_alpha_pixels": 21348,
+      "opaque_pixels": 43904
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/ground_summer.png",
+      "bytes": 12458,
+      "sha256": "e0b9fed4b43771ed609daf6a08a8f02850447fdc1dbc225c37bddf4eba764143",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 252,
+      "transparent_pixels": 1571384,
+      "partial_alpha_pixels": 1968,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/season_summer.json",
+      "bytes": 6471,
+      "sha256": "8fc86a8a9b10010da16d0e42731026b22a308f68c805a746c309f099f6539f44",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/crowns_autumn_front.png",
+      "bytes": 235119,
+      "sha256": "1184b4f29b2adc1f0d7502f752ff7644857d7c6b26b29029d79a2b178f7e3f1e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1516210,
+      "partial_alpha_pixels": 31951,
+      "opaque_pixels": 25191
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/ground_autumn.png",
+      "bytes": 21848,
+      "sha256": "b9607535d94dbb84af9b1bd5a4ee8153f5fcb10a3c1bd23dc536899dbd450882",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1569899,
+      "partial_alpha_pixels": 3381,
+      "opaque_pixels": 72
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/season_autumn.json",
+      "bytes": 7577,
+      "sha256": "78d80c31ade1cbcc3b42a336b21eeb59f8f9742769923689a47fe734afb7e88a",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/ground_winter.png",
+      "bytes": 11405,
+      "sha256": "ef7df69b76bb91848364ca267005a90de21256355d80172fd5e65117017d6ab9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 235,
+      "transparent_pixels": 1571384,
+      "partial_alpha_pixels": 1968,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/season_winter.json",
+      "bytes": 5263,
+      "sha256": "45ed3214690fc95a80830cd9bef889a7dc4d677e27a184a461883542ab21927d",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/windows_mask.png",
+      "bytes": 23137,
+      "sha256": "3f9d96b737ed8b7f449a6869ad697dbdba726cedaf15affb065aa2f06127bbee",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1535075,
+      "partial_alpha_pixels": 19090,
+      "opaque_pixels": 19187
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/lamps_mask.png",
+      "bytes": 8941,
+      "sha256": "5f9f260c1d0113542fa5f207fcb85a4ef7640bba2fd3a143f070e89b93e3ef46",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1569496,
+      "partial_alpha_pixels": 666,
+      "opaque_pixels": 3190
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/light_on_surfaces.png",
+      "bytes": 1651603,
+      "sha256": "942e9bfca81ad4de92e2273147efb69c7bb3c35c33b91c64982f25de730f54a1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 210,
+      "transparent_pixels": 741517,
+      "partial_alpha_pixels": 831835,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/light_glow.png",
+      "bytes": 66848,
+      "sha256": "f4c9c47798fc4b171f02bedc579f368a94ead6429792d0d26507e88ef3ef251b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 150,
+      "transparent_pixels": 797939,
+      "partial_alpha_pixels": 775413,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/lighting.json",
+      "bytes": 23958,
+      "sha256": "5cb63b40dfea5ec3e795a8336ad2fb2da5be62ccd10a5b87f1e5857e32aa19af",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/wetness_mask.png",
+      "bytes": 85072,
+      "sha256": "1ce5f3d0ee4a3e7557ac9082ad17761066bc00e501b68fe05f8a341b6ceb23d7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 797249,
+      "partial_alpha_pixels": 776103,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/snow_cover_back.png",
+      "bytes": 199530,
+      "sha256": "109da39a6fddd72c37e4d2df3bc5231548ec0f559327e21a591ae91afbbe71a9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1485656,
+      "partial_alpha_pixels": 87696,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/snow_cover_front.png",
+      "bytes": 326953,
+      "sha256": "3bcfcc3169249f9f4f5bd4c7f5c5014c4d01dc204009dac5804ed84afad76c13",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1401432,
+      "partial_alpha_pixels": 171920,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/surfaces.json",
+      "bytes": 9488,
+      "sha256": "b461ef8dfa04bf5e6525d8a51434a88b0df6b41301b18f0585ffe489c53cda13",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/previews/spring_day.png",
+      "bytes": 1909099,
+      "sha256": "a214036bc9992f302340222c08637dea2680122bf0f03a325bd26da099fbdb02",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/previews/summer_day.png",
+      "bytes": 1859474,
+      "sha256": "14ad4f1ff86793c1b309c9e85393d23d25a27f36e14a2a77b2a88eb5206ca8a3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/previews/autumn_clear_night.png",
+      "bytes": 1499063,
+      "sha256": "b620ecffa9898b4c333a0a1531c56501e0792dc40fc18c1a3ff2203cf9a2b412",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/previews/autumn_rain_wet.png",
+      "bytes": 2114502,
+      "sha256": "bbd3391b6b9d7ac02c63fb75e42a3eb810d3565f71b94e0c49736b42ed70d4da",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/previews/winter_clear_snow.png",
+      "bytes": 1734922,
+      "sha256": "d40ca3e03caa93e7d2a9cdc0c103fa677d1979c417c61572dc59ba56668b2a24",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/previews/fog_depth.png",
+      "bytes": 1816928,
+      "sha256": "09579b7a454d8d0e864f5ae8072160132ad5ca9f70994b0add75478fad91c969",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/previews/alpha_contact_sheet.png",
+      "bytes": 1157270,
+      "sha256": "01f43e21eb7c52f907e20e6306b3e1315aaee864986f322bfbcfef93eb6867a7",
+      "media_type": "image/png",
+      "width": 2010,
+      "height": 2666,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/previews/compositions.json",
+      "bytes": 28499,
+      "sha256": "f6888702c12426e9319f71bec66d80306d994563dce63dff3d7998224477d330",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/scene_manifest.json",
+      "bytes": 23495,
+      "sha256": "93e35976d444d9f963b438fefd91ebfeaa9eae59b5e22047a85bb020f2734e17",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/qa_report.json",
+      "bytes": 4929,
+      "sha256": "9499e6018a238fffbd3abfb42e52b9761181bd25e75c5b8a1b7fe5713b30ac58",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/scene.zip",
+      "bytes": 6648298,
+      "sha256": "18b8f7d8181b9ff1cd943ac82fd94f45da8d79c97fa7bfb7cfa87bb786dc821b",
+      "media_type": "application/zip"
+    }
+  ]
+}
