@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "scene_id": "zabrze-wieza-cisnien",
+  "stage": "DEPTH",
+  "version": "zabrze-depth-v1",
+  "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/base_reference.png",
+    "bytes": 1315366,
+    "sha256": "6bf226b012837f2c7e5bd49bbd434029603076c5a5e429b51f6f699f12d15e1f",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 920423,
+    "partial_alpha_pixels": 8152,
+    "opaque_pixels": 644777
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/occlusion_back.png",
+      "bytes": 10308,
+      "sha256": "655bae6f3331b267469c4ee403c57919e77437e01b9b03f5776f3edae84970a7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1530715,
+      "partial_alpha_pixels": 880,
+      "opaque_pixels": 41757,
+      "role": "Las, domy i żywopłot."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/occlusion_main.png",
+      "bytes": 22991,
+      "sha256": "021e9d0e1230cf9e799f721d19b608901639a6380280923189416c653f2fa0ef",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1128288,
+      "partial_alpha_pixels": 6455,
+      "opaque_pixels": 438609,
+      "role": "Wieża z prześwitami, łącznik i pion windy."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/occlusion_front.png",
+      "bytes": 7320,
+      "sha256": "8251cc73285447502a5d9e25ca80b354310390915d61dcd50051e2e89e6f909b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1408124,
+      "partial_alpha_pixels": 817,
+      "opaque_pixels": 164411,
+      "role": "Trawniki, alejki, kwatery i latarnie."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: widać ją także w prześwitach pod zbiornikiem i między wieżą a windą",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_back i crowns_<season>_back po BASE back, przed main; warstwy są już wycięte przez żywopłot i wieżę"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_zabrze_base_depth.py",
+      "bytes": 1566,
+      "sha256": "d7812f5949cf13243a405117027f6b719414b4d813f60419d98a9d79f024a611",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/zabrze-depth-v1-20261224/fog-behind-tower.png",
+      "bytes": 1261996,
+      "sha256": "22b593b3c88d07447953b77c19e82e79a16a6602ef0b672330dd607620f7049d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zabrze-depth-v1-20261224/fog-before-tower.png",
+      "bytes": 1229546,
+      "sha256": "ea6b1c22662d4f65bcffca13e9095cc5286827295e0b7f9a0fb2ab4df3a86e0b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zabrze-depth-v1-20261224/particles-behind-tower-night.png",
+      "bytes": 928863,
+      "sha256": "6a691ee1d5e216d18223a278261c8df3978c134625e23db765bf960651b3cc42",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Szkło pionu windy i łącznika jest w masce nieprzezroczyste: mgła i opad nie prześwitują przez szyby.",
+    "Ściana wieży styka się z gruntem twardą granicą planów."
+  ]
+}

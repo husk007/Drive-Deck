@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "scene_id": "zabrze-wieza-cisnien",
+  "run_id": "wallpapers-20261224T1637Z-claude-zabrze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/base_reference.png",
+    "bytes": 1315366,
+    "sha256": "6bf226b012837f2c7e5bd49bbd434029603076c5a5e429b51f6f699f12d15e1f",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 920423,
+    "partial_alpha_pixels": 8152,
+    "opaque_pixels": 644777
+  },
+  "stage": "SURFACE",
+  "version": "zabrze-surface-v1",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/wetness_mask.png",
+      "bytes": 41763,
+      "sha256": "ad4b6ef1dc53719ff063a41f246d39b676ee7fb4436d164a54c833888f0e1c55",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 204,
+      "transparent_pixels": 935664,
+      "partial_alpha_pixels": 637688,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/snow_cover_back.png",
+      "bytes": 327401,
+      "sha256": "38e22f9646666455e18e79202a1722ad00bdf1a158a085326cc63cfa86b4c9ea",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1455588,
+      "partial_alpha_pixels": 117764,
+      "opaque_pixels": 0,
+      "role": "Śnieg na dachu zbiornika, okapach, niskich dachach, gzymsach, parapetach, pomoście, żywopłocie, dalekim lesie i gałęziach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/snow_cover_front.png",
+      "bytes": 265378,
+      "sha256": "96e5a965fecc8b1f4e2a9b477338a95e6fcb6276f0e277642dbec6f8ceb50f69",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 249,
+      "transparent_pixels": 1407648,
+      "partial_alpha_pixels": 165704,
+      "opaque_pixels": 0,
+      "role": "Śnieg na trawniku, alejkach, trawach i daszkach latarni."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "żwirowe alejki",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.8,
+      "pixels": 35324,
+      "gloss": "odbicie liczone w rendererze"
+    },
+    {
+      "id": "grass",
+      "name": "trawnik, kwatery, żywopłot i daleki las z domami",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.55,
+      "pixels": 168858,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "brick",
+      "name": "cegła wieży",
+      "rgb": [
+        190,
+        90,
+        50
+      ],
+      "wettability": 0.6,
+      "pixels": 141280,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "slate",
+      "name": "dach zbiornika i niskie dachy",
+      "rgb": [
+        70,
+        70,
+        90
+      ],
+      "wettability": 0.7,
+      "pixels": 57108,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "glass_wall",
+      "name": "szkło pionu windy i łączników",
+      "rgb": [
+        150,
+        200,
+        230
+      ],
+      "wettability": 0.3,
+      "pixels": 122962,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "metal",
+      "name": "stal, żaluzje, podniebienie dachu, latarnie",
+      "rgb": [
+        40,
+        40,
+        40
+      ],
+      "wettability": 0.55,
+      "pixels": 112156,
+      "gloss": "bez odbicia"
+    }
+  ],
+  "unwettable": "Szyby okien i klosze latarni mają alfę 0. Pod zbiornikiem podatność na zamoczenie jest mniejsza.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back",
+    "crowns_<season>_back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces (poza front)",
+    "windows_mask",
+    "BASE front",
+    "light_on_surfaces (front)",
+    "ground_<season>",
+    "snow_cover_front",
+    "lamps_mask",
+    "light_glow"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front, szyby i gałęzie drzew; snow_cover_front jest wycięty za latarniami.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany i szkło",
+      "szyby okien i klosze",
+      "podniebienie dachu"
+    ],
+    "path": "Przydeptane alejki do obu wejść i wzdłuż wieży."
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia liczy renderer tylko dla klasy paving.",
+  "water": {
+    "present": false
+  },
+  "sources": "Materiał śniegu jest własny (kod projektu). Śnieg na gałęziach ma zasięg gałązek ze zdjęć Horsta Bechtela i PanRedaktora, a na dachu i trawach idzie za fakturą zdjęcia Gabriela Wilka (CC BY-SA 4.0).",
+  "tolerated": [
+    "Na stromym dachu leży cienka, przerywana warstwa zamiast pełnej pokrywy.",
+    "Pod śniegiem granica alejki i trawnika jest słabo widoczna; ścieżki są umowne.",
+    "Daleki las i domy mają wspólną klasę materiału z zielenią.",
+    "Śnieg z parapetów zachodzi na 6 pikseli skrajnych szyb."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 6,
+    "snow_on_lamp_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_zabrze_surface.py",
+      "bytes": 9963,
+      "sha256": "d5d07cc633e2c34a581a8523be89b4e7f5d65d8c4129e9c959abdaac3a3ccfbd",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_olsztyn_surface.py",
+      "bytes": 11314,
+      "sha256": "ce2d1229f09bc4bccc7ca621b3631cef69a136b86f672bc641b49c864e95342d",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_zabrze_base_v2.py",
+      "bytes": 19312,
+      "sha256": "4dc1ff638a1b0d1a2b9eb7d787e1458fd5880938ac9fc5235ea5f51ad2940951",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 23582,
+      "sha256": "c61ab761d37dbbcc7d69de8745555831b2d31a130144076c57c68dfe7a81c7a0",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/winter_clear_snow.png",
+      "bytes": 1723159,
+      "sha256": "090ceb5a8426faf8963c5154c6f258481d27fbbd07eb672d4b66f131de6aab03",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/zabrze-surface-v1-20261224/winter_night_snow.png",
+      "bytes": 1376740,
+      "sha256": "dca2f6e8703c6c823eddd9a4e51d86af270c3337d3a1837cc502fa9aaea4945f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, noc."
+    },
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/previews/autumn_rain_wet.png",
+      "bytes": 2105105,
+      "sha256": "f7b0abad8a342b441aac9cad891ef01131146339e8b1a89ad5ad69c6f6571eb3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Deszcz i mokre alejki."
+    },
+    {
+      "path": "assets/wallpapers/candidates/zabrze-surface-v1-20261224/autumn_wet_night.png",
+      "bytes": 1327309,
+      "sha256": "8f421bf65aa76bef747baac0a4000943e4f72a28764280bccd4d85ea60e48e52",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Mokra noc."
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/zabrze-wieza-cisnien/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+    }
+  ]
+}
