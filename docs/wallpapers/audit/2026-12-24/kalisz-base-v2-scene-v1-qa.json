@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "id": "kalisz-base-v2-scene-v1-qa",
+  "date": "2026-12-24",
+  "run_id": "wallpapers-20261224T1936Z-claude-kalisz",
+  "task_ids": [
+    "kalisz-ratusz:BASE",
+    "kalisz-ratusz:DEPTH",
+    "kalisz-ratusz:TRUNKS",
+    "kalisz-ratusz:SPRING",
+    "kalisz-ratusz:SUMMER",
+    "kalisz-ratusz:AUTUMN",
+    "kalisz-ratusz:WINTER",
+    "kalisz-ratusz:LIGHT",
+    "kalisz-ratusz:SURFACE",
+    "kalisz-ratusz:PREVIEW",
+    "kalisz-ratusz:QA"
+  ],
+  "decision": "BASE, DEPTH, TRUNKS, SPRING, SUMMER, AUTUMN, WINTER, LIGHT, SURFACE, PREVIEW, QA: PASS_DONE",
+  "source_commit": "b2be67b8bc07a7e649efab9763b4fa3d02803d4e",
+  "counts_after": {
+    "assets-v1": "345/610",
+    "assets-v1 N_A": 23,
+    "local": "48/48"
+  },
+  "new_generations": 0,
+  "corrections": [
+    "Zmyśloną bryłę z wygenerowanego mastera zastąpiono ratuszem wyciętym ze zdjęcia na licencji CC BY-SA 4.0.",
+    "Wysoka attyka za frontonem, trzon wieży z dwoma zegarami, ciemna dzwonnica, smukły hełm, pary pilastrów, złoty herb i cztery arkady są zgodne z rzeczywistym obiektem.",
+    "Alfa liczona także w prześwitach latarni hełmu i między prętami galerii.",
+    "Ludzi, flagę, kwiaty, ławki, barierki, drzewo i parasole usunięto; zasłonięte ściany odtworzono w płaszczyźnie każdej elewacji.",
+    "Bezlistne drzewa mastera usunięto razem ze zniekształconymi kamienicami za nimi; w ich miejscu stoją kamienice ze zdjęcia.",
+    "Posadzkę mastera przedłużono w perspektywie do nowej linii ścian; zapas u góry wynosi 52 px zamiast 14 px."
+  ],
+  "tolerated": [
+    "Gatunki i dokładne miejsca drzew są umowne.",
+    "Stopy trzech małych drzew przy ratuszu stoją na linii ściany, bo posadzka leży w planie front.",
+    "Trzy donice z geraniami leżą w ground_summer.png, choć wiszą na fasadzie; daleka i bliska mgła ich nie zakrywa.",
+    "Dolne pasy filarów, wnętrza trzech arkad, parter i cokół bocznej ściany oraz jedna oś okien są odtworzone z sąsiednich pól.",
+    "Partery kamienic są dorysowane lub złożone z części mastera; przedłużona ściana szarego domu po prawej powtarza jedno piętro.",
+    "Pierzeje są umowne: część kamienic pochodzi z rynku, ale stoi w innym miejscu, a dwie skrajne powtarzają się po obu stronach w innych kolorach.",
+    "Posadzka, rabaty, latarnie i ławki pochodzą z mastera i nie odtwarzają stanu po rewitalizacji co do sztuki.",
+    "Ratusz i pierzeje leżą w jednym planie, więc bliska mgła zakrywa je jednakowo mimo różnej odległości.",
+    "Szprosy świecących okien są miejscami grubsze lub przerwane.",
+    "Układ iluminacji i wybór świecących okien są umowne.",
+    "Zegary są nieruchome.",
+    "Śnieg na dalekich parapetach jest uproszczony do cienkich linii.",
+    "Śnieg na mansardach kamienic ma miękkie łysiny, których układ jest umowny.",
+    "Światło i cienie na elewacjach pochodzą ze słonecznego południa i nie zmieniają się z porą dnia."
+  ],
+  "measured": {
+    "snow_on_window_glass_px": 0,
+    "snow_on_lamp_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "reference": {
+    "status": "2026-12-24 obejrzano oba zdjęcia Peżota z Wikimedia Commons w 1920 px. Zdjęcie z 2018 r. jest źródłem bryły, więc geometria ratusza pochodzi wprost z niego. Pełny oryginał zdjęcia z 2024 r. zwrócił 429. Nocnego zdjęcia tego kadru nie znaleziono.",
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Kalisz_ratusz_2018.jpg",
+      "https://commons.wikimedia.org/wiki/File:Kalisz_ratusz_2024.jpg"
+    ]
+  },
+  "not_checked": [
+    "Animacje i renderer aplikacji.",
+    "Ruch wskazówek zegarów.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ],
+  "network": "13 wywołań: jedno wyszukiwanie, jedna strona inyourpocket.com i jedenaście żądań do Wikimedia, w tym dwie odmowy 429 i jeden błąd 404. Do repozytorium weszły dwa zdjęcia Peżota (CC BY-SA 4.0): jedno w całości w 1920 px, drugie jako wycinek.",
+  "tool_change": "compose_scene.py zna scenę kalisz-ratusz; ustawienia innych scen bez zmian. build_scene_qa.py bierze opis własnych materiałów z pola own_material, gdy scena je podaje.",
+  "readback": {
+    "commit": "b2be67b8bc07a7e649efab9763b4fa3d02803d4e",
+    "files": 43,
+    "sha256_match": 43,
+    "method": "osobny klon rewizji z main"
+  },
+  "next_step": "gorzow-katedra:BASE",
+  "tests": "Dziewięć z dziesięciu plików testów w scripts/wallpapers przechodzi; test_fixture_contract_guard.py wymaga argumentów --root i --out i nie był uruchomiony. audit_assets.py: 4 błędy (), sprzed tego przebiegu; Kalisz bez błędów.",
+  "files": [
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/reference.json",
+      "bytes": 7654,
+      "sha256": "a61573266965a02eeb5608fc6f48509e4e24e8658c07e0604c195511e4fe0981",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/camera.json",
+      "bytes": 10301,
+      "sha256": "c00f0c01e62da704f24652d4f073ea6d7b9f8b9fc3bf78b0352f3846bcb5a36b",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/terrain_far.png",
+      "bytes": 8671,
+      "sha256": "a488384ae794fb3a379b9b1764361f89b6f6bad1dfc64aba977cd2e6b15dbab7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1572706,
+      "partial_alpha_pixels": 172,
+      "opaque_pixels": 474
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/terrain_near.png",
+      "bytes": 322632,
+      "sha256": "9a6eebdf7a2bd61e2ba4fbed10048902874126782356b8e3280615de6ce0acee",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1417769,
+      "partial_alpha_pixels": 462,
+      "opaque_pixels": 155121
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/architecture.png",
+      "bytes": 889672,
+      "sha256": "e2be1c3b3a908b34a1a0e1fc7be3eb9d3aa6134b59423e023c5f16c0bc5e9b07",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1110918,
+      "partial_alpha_pixels": 4075,
+      "opaque_pixels": 458359
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/base_manifest.json",
+      "bytes": 11939,
+      "sha256": "67f1bf949b07b0a8caa4dcd129668206a153b57b3142c043016f29d26d27b4eb",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/occlusion_back.png",
+      "bytes": 6890,
+      "sha256": "783f53bf16ae57b77163335f4a5ce9f216c40e3367fb34f21a96e637b967c2c0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1572706,
+      "partial_alpha_pixels": 172,
+      "opaque_pixels": 474
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/occlusion_main.png",
+      "bytes": 21468,
+      "sha256": "047008d84cb234790b09b6c72fd47614d8ab6f9460dd1ccdad133fac09d9db7e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1110918,
+      "partial_alpha_pixels": 4075,
+      "opaque_pixels": 458359
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/occlusion_front.png",
+      "bytes": 9942,
+      "sha256": "f4fdd46c127c0f7cbe46fa7f5d645340be081518087b6f0f49416429e2acbe2d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1417769,
+      "partial_alpha_pixels": 462,
+      "opaque_pixels": 155121
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/depth.json",
+      "bytes": 4209,
+      "sha256": "d2559c759cff3beb730ad48df9dc954a138af3dcb558c8e9ada112d1c1a3b94e",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/trunks_front.png",
+      "bytes": 159239,
+      "sha256": "ea58722b774ca20adb99b037d9c4b6fa60b8a13bca8347a9d184144f401621e3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1524074,
+      "partial_alpha_pixels": 46362,
+      "opaque_pixels": 2916
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/vegetation_anchors.json",
+      "bytes": 9263,
+      "sha256": "13e37340d91dea2d99906cde8eb6dda7a27eb75bede1c9333be0b5d7b6decea7",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/crowns_spring_front.png",
+      "bytes": 176678,
+      "sha256": "b3305af17ada7b193edec384a7e4f155f9d55c83e1a19b1a567c48d6b4e6771f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 253,
+      "transparent_pixels": 1535598,
+      "partial_alpha_pixels": 37754,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/ground_spring.png",
+      "bytes": 63128,
+      "sha256": "23981a44ea187815702727e4747a3d0fef9b183d292752f2300cfe58e1736c07",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1555234,
+      "partial_alpha_pixels": 2131,
+      "opaque_pixels": 15987
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/season_spring.json",
+      "bytes": 8118,
+      "sha256": "55a1507d575ae8f4b1dcc5ebc88d636608b765711493d571e72307131b73ad44",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/crowns_summer_front.png",
+      "bytes": 177374,
+      "sha256": "ce68e49df3f0a979ac91ecdd7788cf7fa487170fb2ba59613e083e9079f49af6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1517259,
+      "partial_alpha_pixels": 10048,
+      "opaque_pixels": 46045
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/ground_summer.png",
+      "bytes": 63371,
+      "sha256": "d3206d7af1727da672d60c7060bc2a9fe2600e8d883c7d9d28351f9478aee957",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1554586,
+      "partial_alpha_pixels": 2372,
+      "opaque_pixels": 16394
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/season_summer.json",
+      "bytes": 9650,
+      "sha256": "8a7d49becdbc1955d9f04ddbf12e20e6355d8235627dd0bb39ae876533ec7810",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/crowns_autumn_front.png",
+      "bytes": 194104,
+      "sha256": "e4ef990323c66c36fb38319d034ad027f6dd59b6835358a68ff66352c8b757b1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1526832,
+      "partial_alpha_pixels": 27571,
+      "opaque_pixels": 18949
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/ground_autumn.png",
+      "bytes": 81043,
+      "sha256": "7735150ab4882e59f57675aee7571c291abd00c39514e3eced9409f70e994fac",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1551896,
+      "partial_alpha_pixels": 5354,
+      "opaque_pixels": 16102
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/season_autumn.json",
+      "bytes": 9180,
+      "sha256": "5e002fb1fad7fe0bb58b9d70422b7483896a6ebf91be969af6372a2a6ea420fc",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/ground_winter.png",
+      "bytes": 61021,
+      "sha256": "5bd0177cad76d49c93bac6981d1f12e1c9406c41799bdcf57564a9c0a8a00267",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1555234,
+      "partial_alpha_pixels": 2131,
+      "opaque_pixels": 15987
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/season_winter.json",
+      "bytes": 6722,
+      "sha256": "8334b2e1b2a5fb00830fbda620ae282e6f8d2386827890de86c473245494239f",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/windows_mask.png",
+      "bytes": 42507,
+      "sha256": "226b6613b14880bff7216038c7f2eeb0e2b6f6b44fa10e2b50c7bed0d9f8ce9b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1541538,
+      "partial_alpha_pixels": 9196,
+      "opaque_pixels": 22618
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/lamps_mask.png",
+      "bytes": 8003,
+      "sha256": "6521931d239d3c928e0a7e35d92584093f5c4470aa50a0fe0ac726d0442e1b05",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1571948,
+      "partial_alpha_pixels": 415,
+      "opaque_pixels": 989
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/light_on_surfaces.png",
+      "bytes": 1416810,
+      "sha256": "296188cf331ba62860ec535c94955fd4a711b838d6bfe7157c4cbfcdcbc47936",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 214,
+      "transparent_pixels": 956973,
+      "partial_alpha_pixels": 616379,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/light_glow.png",
+      "bytes": 74019,
+      "sha256": "612863ac7d4d46298e802951e578141cc5d71eaf029c815eaf672f29b121bb23",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 138,
+      "transparent_pixels": 1102244,
+      "partial_alpha_pixels": 471108,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/lighting.json",
+      "bytes": 34149,
+      "sha256": "05be94f3f0d2c601dde81af5cde35da62fd849f3f0ddc3497489304920ba4ab7",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/wetness_mask.png",
+      "bytes": 68458,
+      "sha256": "e030c1a482b1dcb1bab6308a72369759b6d13995c64f8779a6bad1f6ad0528ce",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 985956,
+      "partial_alpha_pixels": 587396,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/snow_cover_back.png",
+      "bytes": 168988,
+      "sha256": "68ed62379f84b792b617aa47481bd2cd8acbdaebc9dea9858ac788e1388b8298",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1508115,
+      "partial_alpha_pixels": 65237,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/snow_cover_front.png",
+      "bytes": 283634,
+      "sha256": "6535e2ebad04d7fe26a545830c1f6bc86b841829a7e1dd77143d900c3ad3bf9c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1429962,
+      "partial_alpha_pixels": 143306,
+      "opaque_pixels": 84
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/surfaces.json",
+      "bytes": 8023,
+      "sha256": "159dfaf6d06917e2abc6bc230ca7f61448439774c494ad30a7ce8a89710df7bf",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/previews/spring_day.png",
+      "bytes": 1620335,
+      "sha256": "ae3fb228474b12d1ea8fc5b0cbc590bcf09d273b863258983fac76734f951176",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/previews/summer_day.png",
+      "bytes": 1424759,
+      "sha256": "bb9da312d5341a9788d7ccf8376423b0ab488dd814b46ce13f8bcb3bd5ab5bd6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/previews/autumn_clear_night.png",
+      "bytes": 1210128,
+      "sha256": "f75c498f45b73b3d220219bfd06f94173275f1d947424b2c3a2cf915d6742edd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/previews/autumn_rain_wet.png",
+      "bytes": 1794058,
+      "sha256": "36f8acf5069b6c888c0d3b013b15a49a125ddb4186b63ff59481ec835fa936f3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/previews/winter_clear_snow.png",
+      "bytes": 1404834,
+      "sha256": "49349fc97379c57a7725c59262d7af74a81ea21b498c8b0f90c696e35dc2e273",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/previews/fog_depth.png",
+      "bytes": 1475121,
+      "sha256": "dfcb79194706a14ab48cd38773e8631de0c9e4a437e80824527e4df9710d5423",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/previews/alpha_contact_sheet.png",
+      "bytes": 864673,
+      "sha256": "4f5a3a40747766a74ae9e12c4e253ddf87a3138d5832ec433dd9e0ccd391aa8e",
+      "media_type": "image/png",
+      "width": 2010,
+      "height": 2666,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/previews/compositions.json",
+      "bytes": 28385,
+      "sha256": "58a5073060a70f104cbdc9d9e9c546674815ba32a113b09c79958079264c8510",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/scene_manifest.json",
+      "bytes": 23998,
+      "sha256": "88f840bdebad25e51af2deae646a7e4cec095f9d34d255ddd2419c9aff082c73",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/qa_report.json",
+      "bytes": 4391,
+      "sha256": "11c433f57c58760575f594a05e31ba59fb0c46ede1ad7553c848d5978e2df0ed",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kalisz-ratusz/scene.zip",
+      "bytes": 5395203,
+      "sha256": "917f59b3e6c0f7f3ab6044020f3b5868a6de154a2be11475abbf6c5d70719d2f",
+      "media_type": "application/zip"
+    }
+  ]
+}
