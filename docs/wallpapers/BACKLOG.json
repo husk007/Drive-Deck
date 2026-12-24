@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 204,
-    "REWORK": 35,
+    "REWORK": 34,
     "BLOCKED": 0,
-    "TODO": 350,
+    "TODO": 349,
     "N_A": 21
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-24",
   "status_counts": {
     "DONE": 204,
-    "REWORK": 35,
-    "TODO": 350,
+    "REWORK": 34,
+    "TODO": 349,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "N_A": 21
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -35118,7 +35118,7 @@
       "id": "rzeszow-ratusz:BASE",
       "scene_id": "rzeszow-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "rzeszow-ratusz:REF"
       ],
@@ -35152,14 +35152,20 @@
         "2026-12-12: bounded lamp repair docs/wallpapers/audit/2026-12-12/rzeszow-lamp-local.json"
       ],
       "queue_order": 192,
-      "lease": null,
-      "updated_at": "2026-12-12",
-      "attempts": 1,
+      "lease": {
+        "run_id": "wallpapers-20261224T0537Z-rzeszow-base-depth",
+        "started_at": "2026-12-24T05:37:03Z",
+        "heartbeat_at": "2026-12-24T05:37:03Z",
+        "expires_at": "2026-12-24T07:37:03Z",
+        "previous_status": "REWORK"
+      },
+      "updated_at": "2026-12-24T05:37:03Z",
+      "attempts": 2,
       "failure_key": "RZESZOW_DURABLE_MATTE_ART_GEOMETRY_PENDING",
       "resume_condition": "Use durable RGBA matte as technical repair candidate, not identical historical local PNG. Preserve original RGB and prior metrics. Obtain bounded registered art edit for real square lantern/flat top and finial; retain hall and plaza, resolve documented tree/guard and residual lamp/roof chroma only where needed. Re-register changed domains, split paving/architecture/glazing, actual shared-sky compositions and production audit/optimization/readback. No camera freeze or BASE DONE; do not repeat matte on unchanged source.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "RZESZOW_CAMERA_SCALE_AND_FALSE_TRANSPARENCY",
@@ -35363,7 +35369,7 @@
       "id": "rzeszow-ratusz:DEPTH",
       "scene_id": "rzeszow-ratusz",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "rzeszow-ratusz:BASE"
       ],
@@ -35376,7 +35382,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 193
+      "queue_order": 193,
+      "lease": {
+        "run_id": "wallpapers-20261224T0537Z-rzeszow-base-depth",
+        "started_at": "2026-12-24T05:37:03Z",
+        "heartbeat_at": "2026-12-24T05:37:03Z",
+        "expires_at": "2026-12-24T07:37:03Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-24T05:37:03Z",
+      "attempts": 1
     },
     {
       "id": "rzeszow-ratusz:TRUNKS",
