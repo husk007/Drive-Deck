@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "scene_id": "sopot-molo",
+  "stage": "DEPTH",
+  "version": "sopot-depth-v1",
+  "run_id": "wallpapers-20261224T1736Z-claude-sopot",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/occlusion_back.png",
+      "bytes": 22279,
+      "sha256": "8f87262cb76a9bd200212d5c80e2018aa59432f662e675255e042d58bcdb90f7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1410448,
+      "partial_alpha_pixels": 4602,
+      "opaque_pixels": 158302,
+      "role": "Las, kościół, wille, Dom Zdrojowy."
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/occlusion_main.png",
+      "bytes": 11618,
+      "sha256": "c732c73b31b41494121da345924c58bac1b026ba2a0ac9d000d3cc9c93f15b5b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1488145,
+      "partial_alpha_pixels": 1025,
+      "opaque_pixels": 84182,
+      "role": "Latarnia morska i pawilon."
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/occlusion_front.png",
+      "bytes": 9556,
+      "sha256": "6fde0232b34934a512249b40a7f2f3729725673b18c80d31612d62c607ccccc4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 955144,
+      "partial_alpha_pixels": 444,
+      "opaque_pixels": 617764,
+      "role": "Płotek, krzewy, plaża, morze i molo z wysoką latarnią."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main: latarnia i pawilon; front: molo (piksele architecture.png pokryte przez occlusion_front)",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_back przed main; trunks_front po main, przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_sopot_base_depth.py",
+      "bytes": 1731,
+      "sha256": "e31a00aa003350b4ba550e128adec64d1b573dd37a32de66e142b629bf7700b7",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/sopot-depth-v1-20261224/fog-behind-lighthouse.png",
+      "bytes": 1563053,
+      "sha256": "3da924171adb619425ee23327e1e71d7981a4418342a18161b40eec8d18a96b5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/sopot-depth-v1-20261224/fog-before-lighthouse.png",
+      "bytes": 1547891,
+      "sha256": "e8f17b4d9f74a070f36c17461b21c332d0a1ce8756dd1be44662dd98c863521b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/sopot-depth-v1-20261224/particles-behind-lighthouse-night.png",
+      "bytes": 1167679,
+      "sha256": "a805e16d14f746547b038a08a62399949600a962ce7169df793ab59fa6bf719a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Prześwity balustrady mola należą do planu front, więc bliska mgła nie wchodzi między szczeble."
+  ]
+}
