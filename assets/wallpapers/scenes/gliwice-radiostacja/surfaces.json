@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "scene_id": "gliwice-radiostacja",
+  "run_id": "wallpapers-20261224T1537Z-claude-gliwice",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/gliwice-radiostacja/base_reference.png",
+    "bytes": 576815,
+    "sha256": "0f6a5ccdd4a1c633f10e988585c40a0b41856fd9dcc6779b193689b915cc978f",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 1315848,
+    "partial_alpha_pixels": 15752,
+    "opaque_pixels": 241752
+  },
+  "stage": "SURFACE",
+  "version": "gliwice-surface-v1",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/gliwice-radiostacja/wetness_mask.png",
+      "bytes": 67249,
+      "sha256": "6f41f4c134df3e9f5631b0faefd0cf7759a1726329c22e84312833a2a995f350",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 1318578,
+      "partial_alpha_pixels": 254774,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gliwice-radiostacja/snow_cover_back.png",
+      "bytes": 123309,
+      "sha256": "40944a66b9d74d6ee436e33b47b19d5e2e76690c125f20334c92a5d62509a247",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1533229,
+      "partial_alpha_pixels": 40123,
+      "opaque_pixels": 0,
+      "role": "Śnieg na poziomych belkach, stopach wieży, dachach, żywopłocie, dalekim lesie i gałęziach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gliwice-radiostacja/snow_cover_front.png",
+      "bytes": 212273,
+      "sha256": "5e3fc1a06644cb0856bc4644a70623b0a036bdc2e4fc612bf436556c5a048add",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 249,
+      "transparent_pixels": 1420681,
+      "partial_alpha_pixels": 152671,
+      "opaque_pixels": 0,
+      "role": "Śnieg na trawniku, bruku, bukszpanach i daszkach latarni."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "bruk i ścieżki",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.85,
+      "pixels": 30719,
+      "gloss": "odbicie liczone w rendererze"
+    },
+    {
+      "id": "grass",
+      "name": "trawnik, żywopłot, bukszpany i daleki las z domami",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.55,
+      "pixels": 158667,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "stone",
+      "name": "stopy wieży i cokół budynku",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.6,
+      "pixels": 6416,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "timber",
+      "name": "drewno wieży",
+      "rgb": [
+        150,
+        100,
+        50
+      ],
+      "wettability": 0.6,
+      "pixels": 48008,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "plaster",
+      "name": "tynk i cegła budynku",
+      "rgb": [
+        220,
+        205,
+        150
+      ],
+      "wettability": 0.55,
+      "pixels": 5602,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "metal",
+      "name": "dach budynku, szczyt wieży, latarnie",
+      "rgb": [
+        40,
+        40,
+        40
+      ],
+      "wettability": 0.55,
+      "pixels": 5362,
+      "gloss": "bez odbicia"
+    }
+  ],
+  "unwettable": "Szyby i klosze latarni mają alfę 0.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back",
+    "crowns_<season>_back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces (poza front)",
+    "windows_mask",
+    "BASE front",
+    "light_on_surfaces (front)",
+    "ground_<season>",
+    "snow_cover_front",
+    "lamps_mask",
+    "light_glow"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front, szyby i gałęzie drzew; snow_cover_front jest wycięty za latarniami.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe belki i ściany",
+      "szyby i klosze",
+      "lico żywopłotu i bukszpanów"
+    ],
+    "path": "Przydeptane ścieżki do budynku i wzdłuż bruku."
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia liczy renderer tylko dla klasy paving.",
+  "water": {
+    "present": false
+  },
+  "sources": "Materiał śniegu jest własny (kod projektu). Śnieg na gałęziach ma zasięg gałązek ze zdjęć Horsta Bechtela i PanRedaktora (CC BY-SA 4.0).",
+  "tolerated": [
+    "Śnieg na belkach wieży jest cienką linią, bez śniegu na krzyżulcach.",
+    "Pod pełną pokrywą nie widać granicy bruku i trawnika; ścieżki są umowne.",
+    "Daleki las i domy mają wspólną klasę materiału z zielenią."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 0,
+    "snow_on_lamp_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_gliwice_surface.py",
+      "bytes": 8431,
+      "sha256": "902dd20ad4565fe0b512d26c73cee3591f78aec9cdfddd394fbb62c00ab2d67a",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_olsztyn_surface.py",
+      "bytes": 11314,
+      "sha256": "ce2d1229f09bc4bccc7ca621b3631cef69a136b86f672bc641b49c864e95342d",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_gliwice_base_v2.py",
+      "bytes": 18956,
+      "sha256": "878e94369e7bccd2ce79eef698f79526af2b5d2116d05cb784483381c1e9664c",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 23331,
+      "sha256": "5b6fec6bd980a2cf6d8610328fe5f53db69ebe8adb1cf83cb6502342d80bb9c4",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/gliwice-radiostacja/previews/winter_clear_snow.png",
+      "bytes": 957163,
+      "sha256": "f3db55b51fdb185ee89b7bf4f281e6f192d75cbd322dd73f522e5f845de1cde6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/gliwice-surface-v1-20261224/winter_night_snow.png",
+      "bytes": 682044,
+      "sha256": "1e53f4e37ee0fefa3107edef2dcdb4c40f9012ebffe828204c247fa3d899c76c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, noc."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gliwice-radiostacja/previews/autumn_rain_wet.png",
+      "bytes": 1588865,
+      "sha256": "24e86fde7f14e01f7d3f1d25fedde84e5c4edf7d8d251ea0ca347131544df156",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Deszcz i mokry bruk."
+    },
+    {
+      "path": "assets/wallpapers/candidates/gliwice-surface-v1-20261224/autumn_wet_night.png",
+      "bytes": 710796,
+      "sha256": "640f7f019dc826d0830258cbf540ea0e81dac520590a4786a42d88e562496c6a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Mokra noc."
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/gliwice-radiostacja/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+    }
+  ]
+}
