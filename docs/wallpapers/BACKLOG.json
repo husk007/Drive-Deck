@@ -67,11 +67,11 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "DONE": 215,
-    "REWORK": 34,
+    "REWORK": 33,
     "BLOCKED": 0,
-    "TODO": 340,
+    "TODO": 339,
     "N_A": 21
   },
   "format": {
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-24",
   "status_counts": {
     "DONE": 215,
-    "REWORK": 34,
-    "TODO": 340,
+    "REWORK": 33,
+    "TODO": 339,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 2,
     "N_A": 21
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -36667,7 +36667,7 @@
       "id": "bialystok-palac-branickich:BASE",
       "scene_id": "bialystok-palac-branickich",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "bialystok-palac-branickich:REF"
       ],
@@ -36700,14 +36700,20 @@
         "2026-11-29: two actual Bialystok candidates rejected after source comparison and local PNG/hash verification. See docs/wallpapers/audit/2026-11-29/bialystok-master-pilot.json"
       ],
       "queue_order": 204,
-      "lease": null,
-      "attempts": 2,
-      "updated_at": "2026-12-12T16:57:20Z",
+      "lease": {
+        "run_id": "wallpapers-20261224T0736Z-bialystok-base-depth",
+        "started_at": "2026-12-24T07:36:47Z",
+        "heartbeat_at": "2026-12-24T07:36:47Z",
+        "expires_at": "2026-12-24T09:36:47Z",
+        "previous_status": "REWORK"
+      },
+      "attempts": 3,
+      "updated_at": "2026-12-24T07:36:47Z",
       "failure_key": "BRANICKI_REGISTERED_ART_DONOR_REQUIRED",
       "resume_condition": "HOLD current domain-only method; keep the exact RGB original and historical matte and water pilot evidence. Resume on a new actual source-specific registered art donor or a documented alternate view: shorten lateral arcades and correct basin footprint separately, check central portico against garden-side photo, preserve palace core, statues and topiary. The masks are coarse edit envelopes, not final pixel ownership; isolate tree/foreground occlusion and feather local donor boundaries before any replacement. Compare full native before/after, then re-register sky/branch and water masks. Do not repeat this guide or prior branch keyers on the unchanged source. No camera freeze or BASE DONE.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "HOLD",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "BIALYSTOK_GARDEN_CAMERA_BASIN_AND_ARCADES",
@@ -36907,7 +36913,7 @@
       "id": "bialystok-palac-branickich:DEPTH",
       "scene_id": "bialystok-palac-branickich",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "bialystok-palac-branickich:BASE"
       ],
@@ -36920,7 +36926,16 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 205
+      "queue_order": 205,
+      "lease": {
+        "run_id": "wallpapers-20261224T0736Z-bialystok-base-depth",
+        "started_at": "2026-12-24T07:36:47Z",
+        "heartbeat_at": "2026-12-24T07:36:47Z",
+        "expires_at": "2026-12-24T09:36:47Z",
+        "previous_status": "TODO"
+      },
+      "updated_at": "2026-12-24T07:36:47Z",
+      "attempts": 1
     },
     {
       "id": "bialystok-palac-branickich:TRUNKS",
