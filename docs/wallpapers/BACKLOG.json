@@ -67,8 +67,8 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 2,
-    "DONE": 193,
+    "IN_PROGRESS": 0,
+    "DONE": 195,
     "REWORK": 35,
     "BLOCKED": 0,
     "TODO": 359,
@@ -130,11 +130,11 @@
   "active_run": null,
   "updated_on": "2026-12-24",
   "status_counts": {
-    "DONE": 193,
+    "DONE": 195,
     "REWORK": 35,
     "TODO": 359,
     "REVIEW": 0,
-    "IN_PROGRESS": 2,
+    "IN_PROGRESS": 0,
     "N_A": 21
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -33514,22 +33514,26 @@
       "artifacts": [
         {
           "path": "assets/wallpapers/scenes/lublin-brama-krakowska/reference.json",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/lublin-brama-krakowska/reference.json",
-          "bytes": 3720,
-          "sha256": "eaa138e78748060615cf9897a71d468589f3f8c50ae145e63fa28100638374ad",
-          "git_blob_sha": "46f05d89099ecc39fcbaee586b6fbeef1622dc67",
+          "bytes": 4575,
+          "sha256": "dc7fec9a1181c3a153590b6cf59a9df5dcc130094c444b9f5b018c2e1611c552",
           "media_type": "application/json",
-          "verified_at": "2026-11-23T10:09:00Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/reference.json",
+          "git_blob_sha": "ae9a5eb64dedf3abe7d444a946d93a3582812739",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
           "candidate": false
         },
         {
           "path": "assets/wallpapers/scenes/lublin-brama-krakowska/camera.json",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/5dc88a9232068f06e1e64eb59d747bbe756f1b57/assets/wallpapers/scenes/lublin-brama-krakowska/camera.json",
-          "bytes": 2927,
-          "sha256": "b493d3a5f57e91d717336e2d1f7208698beecb888d3d1202fd56467ec62d0ace",
-          "git_blob_sha": "9418e2a498c4a72f8c2657ec67f311b853afe79f",
+          "bytes": 3792,
+          "sha256": "ba3ed1c474f868c1cc1f9590e5b948f4adf4c5278a3ca12fd8c32d550d7f702f",
           "media_type": "application/json",
-          "verified_at": "2026-11-23T10:09:00Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/camera.json",
+          "git_blob_sha": "6092d4f2acb65f9c0922665b4d8993e7039787ec",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
           "candidate": false
         }
       ],
@@ -33561,17 +33565,18 @@
       },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
-        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji."
+        "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
+        "2026-12-24: reference.json i camera.json uzupełnione o zamrożony kadr BASE V2. docs/wallpapers/audit/2026-12-24/lublin-base-v2-depth-v1.json"
       ],
       "queue_order": 179,
       "attempts": 1,
-      "updated_at": "2026-11-23T10:09:00Z"
+      "updated_at": "2026-12-24T03:46:21Z"
     },
     {
       "id": "lublin-brama-krakowska:BASE",
       "scene_id": "lublin-brama-krakowska",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lublin-brama-krakowska:REF"
       ],
@@ -33581,44 +33586,131 @@
         "assets/wallpapers/scenes/lublin-brama-krakowska/architecture.png",
         "assets/wallpapers/scenes/lublin-brama-krakowska/base_manifest.json"
       ],
-      "artifacts": [],
-      "qa": {
-        "status": "REWORK",
-        "production_ready": false,
-        "report": "docs/wallpapers/audit/2026-11-29/lublin-master-pilot.json",
-        "visual_decision": "Two rejected generated masters; native file decoding and SHA-256 verified locally only.",
-        "intake_review": {
-          "report": "docs/wallpapers/audit/2026-11-30/intake-reconciliation.json",
-          "quality_gate": "ACCEPT_FOR_REPAIR",
-          "production_ready": false
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/terrain_far.png",
+          "bytes": 44718,
+          "sha256": "d87ef32708ddc81731aa31c2c915661579e7b1d51600d3e57354b075eb4cf2b8",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1561265,
+          "partial_alpha_pixels": 883,
+          "opaque_pixels": 11204,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/terrain_far.png",
+          "git_blob_sha": "93361d700f18eb912e59642e41df012282652663",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/terrain_near.png",
+          "bytes": 238792,
+          "sha256": "f1e1dc160477558a1d49110d5559772365f3d333993523e06da2af7debc26f92",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1458891,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 114461,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/terrain_near.png",
+          "git_blob_sha": "67f300d0d227c9ac56d27b053dc9ce1701ab669d",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/architecture.png",
+          "bytes": 1353747,
+          "sha256": "adf015b05b10c4ecd1c3e6be41bf3b2037ae0fd732e86c2849fdce7e68609d47",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 960822,
+          "partial_alpha_pixels": 5290,
+          "opaque_pixels": 607240,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/architecture.png",
+          "git_blob_sha": "b5669a897c3a77f577b9494eb1361226c59ce2ff",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/base_manifest.json",
+          "bytes": 8759,
+          "sha256": "cd88c6ef9cf1b8e98c1c30e918f5a16ecd43553d103a9201b8caaf34eddd079d",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/base_manifest.json",
+          "git_blob_sha": "6eb9defb3fe00dda4b876c65f8fead4ab4564436",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
         }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/lublin-base-v2-depth-v1.json",
+        "reviewed_at": "2026-12-24T03:46:21Z",
+        "checks": [
+          {
+            "name": "Rozpoznawalność: brama z placu Łokietka porównana z fotografią z tego samego placu",
+            "result": "PASS"
+          },
+          {
+            "name": "Krawędzie na jasnym i ciemnym tle",
+            "result": "PASS"
+          },
+          {
+            "name": "Złożenie far + architecture + near = base_reference, 0 różnych pikseli",
+            "result": "PASS"
+          },
+          {
+            "name": "Kompozyty dzień i noc ze wspólnym niebem",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
       },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
-        "2026-11-29: independent Lublin pilot; two actual generated PNGs rejected against observed Commons alternative. Primary Onet page reachable but image fetch failed. Use an independent generation based on the inspected Szater alternative or re-observed pinned primary, full monument with safe top margin, broader square and correct oblique perspective, correct right facade/shop openings and fixed bollards; avoid using rejected output as edit input. Neutral matte architecture and pavement, separate sky; correct alpha; no invented seasonal canopy. No transfer or layer export from these rejected masters. docs/wallpapers/audit/2026-11-29/lublin-master-pilot.json"
+        "2026-11-29: independent Lublin pilot; two actual generated PNGs rejected against observed Commons alternative. Primary Onet page reachable but image fetch failed. Use an independent generation based on the inspected Szater alternative or re-observed pinned primary, full monument with safe top margin, broader square and correct oblique perspective, correct right facade/shop openings and fixed bollards; avoid using rejected output as edit input. Neutral matte architecture and pavement, separate sky; correct alpha; no invented seasonal canopy. No transfer or layer export from these rejected masters. docs/wallpapers/audit/2026-11-29/lublin-master-pilot.json",
+        "2026-12-24: V2: biała kondygnacja z balkonem, brązowy hełm, pełna iglica, zapas u góry. docs/wallpapers/audit/2026-12-24/lublin-base-v2-depth-v1.json"
       ],
       "queue_order": 180,
-      "lease": {
-        "run_id": "wallpapers-20261224T0336Z-lublin-base-depth",
-        "started_at": "2026-12-24T03:36:56Z",
-        "heartbeat_at": "2026-12-24T03:36:56Z",
-        "expires_at": "2026-12-24T05:36:56Z",
-        "previous_status": "REWORK"
-      },
-      "updated_at": "2026-12-24T03:36:56Z",
+      "lease": null,
+      "updated_at": "2026-12-24T03:46:21Z",
       "attempts": 3,
-      "failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
-      "resume_condition": "Targeted outpainting/reframing to restore complete finial and safe top margin; re-register camera and portal masks before export.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "DONE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "LUBLIN_CROPPED_FINIAL_CAMERA_AND_ALPHA",
         "original_resume_condition": "Use an independent generation based on the inspected Szater alternative or re-observed pinned primary, full monument with safe top margin, broader square and correct oblique perspective, correct right facade/shop openings and fixed bollards; avoid using rejected output as edit input. Neutral matte architecture and pavement, separate sky; correct alpha; no invented seasonal canopy. No transfer or layer export from these rejected masters.",
-        "next_action": "Preserve the exact V2 master and original. Qualify the 2009 west-square landscape as a documented alternate framing study (not a frozen camera); the new 2021 west view and NID architectural inventory corroborate the complete SAR finial, clock balcony, narrow half-turrets and continuous planar foregate. For a bounded original art correction, fit the gate with safe headroom and sufficient plaza, reconstruct the complete fine finial and small balcony, and reduce the exaggerated front half-turrets only where needed; retain the recognizable brick shaft, arch, adjoining roof context and neutral pavement. If the necessary surrounding canvas cannot be reconstructed locally, use an independently framed alternate art master rather than shrinking/padding the existing clipped image alone. Review lamps and portable planters against the chosen single frame; do not infer permanent tree roots or water. Do not copy photograph pixels or merge dated viewpoints. No repeat of prior alpha/RGB filter. Re-register layer ownership, actual day/night composites, audit/optimize and full readback before BASE DONE.",
+        "next_action": "Brak: etap zamknięty.",
         "source_candidates": [
           "lublin-brama-krakowska-20261129T1100Z-v1",
           "lublin-brama-krakowska-20261129T1500Z-recovery-original",
@@ -33627,7 +33719,7 @@
         "prior_handoffs": [
           "lublin-brama-krakowska-20261129T1100Z"
         ],
-        "best_version": "lublin-brama-krakowska-20261212T1403Z-alpha-repair-v2",
+        "best_version": "lublin-base-v2",
         "accepted_for_repair": true,
         "progress_evidence_required": true,
         "last_progress": {
@@ -33818,14 +33910,29 @@
           "new_generations": 0,
           "new_handoffs": 0,
           "next_action": "Preserve the exact V2 master and original. Qualify the 2009 west-square landscape as a documented alternate framing study (not a frozen camera); the new 2021 west view and NID architectural inventory corroborate the complete SAR finial, clock balcony, narrow half-turrets and continuous planar foregate. For a bounded original art correction, fit the gate with safe headroom and sufficient plaza, reconstruct the complete fine finial and small balcony, and reduce the exaggerated front half-turrets only where needed; retain the recognizable brick shaft, arch, adjoining roof context and neutral pavement. If the necessary surrounding canvas cannot be reconstructed locally, use an independently framed alternate art master rather than shrinking/padding the existing clipped image alone. Review lamps and portable planters against the chosen single frame; do not infer permanent tree roots or water. Do not copy photograph pixels or merge dated viewpoints. No repeat of prior alpha/RGB filter. Re-register layer ownership, actual day/night composites, audit/optimize and full readback before BASE DONE."
-        }
+        },
+        "history_qa": [
+          {
+            "status": "REWORK",
+            "production_ready": false,
+            "report": "docs/wallpapers/audit/2026-11-29/lublin-master-pilot.json",
+            "visual_decision": "Two rejected generated masters; native file decoding and SHA-256 verified locally only.",
+            "intake_review": {
+              "report": "docs/wallpapers/audit/2026-11-30/intake-reconciliation.json",
+              "quality_gate": "ACCEPT_FOR_REPAIR",
+              "production_ready": false
+            }
+          }
+        ],
+        "resolved_failure_key": "ACCEPTED_REPAIR_MASTER_INTAKE_REVIEWED",
+        "resolved_resume_condition": "Targeted outpainting/reframing to restore complete finial and safe top margin; re-register camera and portal masks before export."
       }
     },
     {
       "id": "lublin-brama-krakowska:DEPTH",
       "scene_id": "lublin-brama-krakowska",
       "stage": "DEPTH",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "lublin-brama-krakowska:BASE"
       ],
@@ -33835,19 +33942,111 @@
         "assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_front.png",
         "assets/wallpapers/scenes/lublin-brama-krakowska/depth.json"
       ],
-      "artifacts": [],
-      "qa": {},
-      "notes": [],
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_back.png",
+          "bytes": 10111,
+          "sha256": "59a22d697506c513d5da27ff601f347c83aa768a308320d87a856f5bc93c07e7",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1561265,
+          "partial_alpha_pixels": 883,
+          "opaque_pixels": 11204,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_back.png",
+          "git_blob_sha": "8dd7b177d93dd80284997102fe88c2cceacafd01",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_main.png",
+          "bytes": 26574,
+          "sha256": "fa0b945d960cb9f015d0bf417d58d595236770d5fe07387c8969facffe6d9bb3",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 960822,
+          "partial_alpha_pixels": 5290,
+          "opaque_pixels": 607240,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_main.png",
+          "git_blob_sha": "b2c2bbe9be7451847fbc53a8258a1b40fb8c5a51",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_front.png",
+          "bytes": 7632,
+          "sha256": "a81aaa72a49028e7a9e9588a27e22addc3798d679f6037a19ae3a2964102a56c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1458891,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 114461,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_front.png",
+          "git_blob_sha": "678df6bc3915bab35091935b457f2359ad50f25d",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/lublin-brama-krakowska/depth.json",
+          "bytes": 4412,
+          "sha256": "6e913595fed6c72a4c0e95d7f7ce00b3386a63b7f58b055fcdc56cc68a9530a3",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/8bb4990d88f8095b74532bb8e33504629d47e3ac/assets/wallpapers/scenes/lublin-brama-krakowska/depth.json",
+          "git_blob_sha": "46674a7ebf2df8b41572b4801d7dfb1c3b21744a",
+          "verified_at": "2026-12-24T03:46:21Z",
+          "verified_commit": "8bb4990d88f8095b74532bb8e33504629d47e3ac",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/lublin-base-v2-depth-v1.json",
+        "reviewed_at": "2026-12-24T03:46:21Z",
+        "checks": [
+          {
+            "name": "Mgła i cząstki za bramą i przed nią: właściwe zasłanianie",
+            "result": "PASS"
+          },
+          {
+            "name": "max(back, main, front) = alfa BASE",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny odczyt SHA-256 z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
+      "notes": [
+        "2026-12-24: V1: plany wieża trynitarska / brama z kamienicami / plac. docs/wallpapers/audit/2026-12-24/lublin-base-v2-depth-v1.json"
+      ],
       "queue_order": 181,
       "attempts": 1,
-      "updated_at": "2026-12-24T03:36:56Z",
-      "lease": {
-        "run_id": "wallpapers-20261224T0336Z-lublin-base-depth",
-        "started_at": "2026-12-24T03:36:56Z",
-        "heartbeat_at": "2026-12-24T03:36:56Z",
-        "expires_at": "2026-12-24T05:36:56Z",
-        "previous_status": "TODO"
-      }
+      "updated_at": "2026-12-24T03:46:21Z",
+      "lease": null
     },
     {
       "id": "lublin-brama-krakowska:TRUNKS",
