@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "scene_id": "legnica-kramy-sledziowe",
+  "stage": "SURFACE",
+  "version": "legnica-surface-v1",
+  "run_id": "wallpapers-20261224T2337Z-claude-legnica",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/base_reference.png",
+    "bytes": 1655757,
+    "sha256": "7847fab965961fefd425eda9c79576fa9013663b6ab4a80226a3c2a9c762e9d9",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 253772,
+    "partial_alpha_pixels": 3348,
+    "opaque_pixels": 1316232
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/wetness_mask.png",
+      "bytes": 35044,
+      "sha256": "5bcc37f41ca4b3b700c52c814155a4fdfa800e0f642fe8a9ddcfe326a31ae515",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 436267,
+      "partial_alpha_pixels": 1137085,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/snow_cover_back.png",
+      "bytes": 147531,
+      "sha256": "b36ad902d02437d15a8ba19cb511ce82bfdc6bfcdb117fc784f45c5666fe63ba",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1507821,
+      "partial_alpha_pixels": 65531,
+      "opaque_pixels": 0,
+      "role": "Śnieg na dachach, szczytach, gzymsach, parapetach i krawędziach teatru."
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/snow_cover_front.png",
+      "bytes": 332272,
+      "sha256": "47c1dbd78e1f294df005401495916bdf6ccd955ce52137e08cf04b6e234d79a0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1340891,
+      "partial_alpha_pixels": 232461,
+      "opaque_pixels": 0,
+      "role": "Śnieg na bruku z wydeptanymi przejściami oraz na latarni."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "bruk i płyty rynku",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.85,
+      "pixels": 231103,
+      "max_darkening": 0.31,
+      "gloss": "połysk i odbicie"
+    },
+    {
+      "id": "plaster",
+      "name": "tynk i gzymsy",
+      "rgb": [
+        220,
+        205,
+        150
+      ],
+      "wettability": 0.55,
+      "pixels": 810100,
+      "max_darkening": 0.2,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "roof_tile",
+      "name": "dachówka",
+      "rgb": [
+        190,
+        70,
+        50
+      ],
+      "wettability": 0.7,
+      "pixels": 24361,
+      "max_darkening": 0.25,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "metal",
+      "name": "blacha, rury, parapety, latarnia",
+      "rgb": [
+        90,
+        90,
+        110
+      ],
+      "wettability": 0.6,
+      "pixels": 71521,
+      "max_darkening": 0.22,
+      "gloss": "bez odbicia"
+    }
+  ],
+  "unwettable": "Szyby, klosze i wnętrza podcieni mają alfę 0.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces on walls",
+    "windows_mask",
+    "BASE front",
+    "light_on_surfaces on paving",
+    "snow_cover_front",
+    "lamps_mask",
+    "light_glow"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front, szyby i wnętrza podcieni.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany i okna",
+      "wnętrza podcieni"
+    ],
+    "path": "Wydeptane przejście wzdłuż arkad, ścieżka do piątego domu i skos przez rynek."
+  },
+  "ground_model": {
+    "horizon_y": 750,
+    "eye_height_m": 1.6,
+    "focal_px": 1185
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia w mokrym bruku liczy renderer tylko dla klasy paving, od stopy ściany w wierszu 801.",
+  "water": {
+    "present": false
+  },
+  "sources": "Materiał śniegu jest własny (kod projektu); żaden obcy piksel nie wszedł do warstw.",
+  "tolerated": [
+    "Na ośnieżonej dachówce widać regularne rzędy.",
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 0,
+    "snow_on_lamp_glass_px": 0,
+    "snow_inside_arcades_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_legnica_surface.py",
+      "bytes": 7798,
+      "sha256": "9410478856f80c2e90f8acb0a9140bb1452322a79fbceed3cdce45bc36804f01",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 25735,
+      "sha256": "5ba4d06a3e4421e2ac916cb371498c03b6140dd23cba90452e08e25cc75636c8",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/legnica-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 1525897,
+      "sha256": "8e579fe7ecb65b8a13dcd9b93528937d16bc914dc55d4d959b9311d1e5ae5342",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, noc."
+    },
+    {
+      "path": "assets/wallpapers/candidates/legnica-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1507746,
+      "sha256": "56a0d62b05aa05fadb6adc15d2e66f26d98526229a50783379f1b0aaa4e4b288",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Mokro, noc."
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/water_mask.png",
+      "reason": "W kadrze nie ma wody. Pusta maska byłaby plikiem wyłącznie dla licznika.",
+      "evidence": "reference.json (inventory.water=absent); obejrzany kompozyt assets/wallpapers/candidates/legnica-surface-v1-20261225/autumn_wet_night.png"
+    }
+  ]
+}

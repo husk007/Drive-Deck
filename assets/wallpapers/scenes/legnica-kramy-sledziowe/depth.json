@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "scene_id": "legnica-kramy-sledziowe",
+  "run_id": "wallpapers-20261224T2337Z-claude-legnica",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "legnica-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/occlusion_back.png",
+      "bytes": 14128,
+      "sha256": "fdd1f272fccfc39c6ff31d501f10b347225e6743543c43275edd155190b83dbb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1239904,
+      "partial_alpha_pixels": 3297,
+      "opaque_pixels": 330151,
+      "role": "Teatr za kamienicami, stary dach po lewej, różowa kamienica po prawej."
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/occlusion_main.png",
+      "bytes": 10826,
+      "sha256": "fc160c01652850ae2646ce8d8b09e4232c88b32debc3e26e2fa2aa677d86b159",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 828620,
+      "partial_alpha_pixels": 51,
+      "opaque_pixels": 744681,
+      "role": "Osiem Kramów Śledziowych i szary dom obok, z dachami i rurami spustowymi."
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/occlusion_front.png",
+      "bytes": 7968,
+      "sha256": "a11290dc41ca48c9eaf3f9b4b991fd4a1eebb2420c23cc2d9bb8f409b2405233",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1331952,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 241400,
+      "role": "Bruk rynku, pas płyt i latarnia z dwoma kloszami."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "effect behind houses",
+    "occlusion_main",
+    "effect in front of houses",
+    "occlusion_front",
+    "effect in front of everything"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_legnica_base_depth.py",
+      "bytes": 1585,
+      "sha256": "acfe498c0b4aa057cf668286bef579797da0566ca28d5dea377d08f4abf212cf",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/legnica-depth-v1-20261225/fog-before-houses.png",
+      "bytes": 1501922,
+      "sha256": "b780f02855421c07d95c42c64e9671b1c486ac8646974bf3648862447203474b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/legnica-depth-v1-20261225/fog-behind-houses.png",
+      "bytes": 1530298,
+      "sha256": "0c74665a665e9eff47025f5a2a306a0c3b9c68bce13ad0bc95bc0debe6cd3ebc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/legnica-depth-v1-20261225/particles-behind-houses-night.png",
+      "bytes": 1138063,
+      "sha256": "fb2b4cde1998903338f5041cd6b79420d4a4cce5aa958f6c6a9459cecbdff4e6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Wnętrza podcieni należą do planu kamienic, więc efekt nie wchodzi między filary a tylną ścianę.",
+    "Bruk i latarnia mają jedną głębokość."
+  ]
+}
