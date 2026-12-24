@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 367,
-    "REWORK": 20,
+    "REWORK": 19,
     "BLOCKED": 0,
     "TODO": 200,
     "N_A": 23
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-24",
   "status_counts": {
     "DONE": 367,
-    "REWORK": 20,
+    "REWORK": 19,
     "TODO": 200,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "N_A": 23
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -58495,7 +58495,7 @@
       "id": "plock-wzgorze-tumskie:BASE",
       "scene_id": "plock-wzgorze-tumskie",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "plock-wzgorze-tumskie:REF"
       ],
@@ -58518,10 +58518,30 @@
       "queue_order": 372,
       "updated_at": "2026-12-06T16:01:00Z",
       "attempts": 2,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "active_method": null,
@@ -58546,7 +58566,8 @@
           "full_readback": true,
           "production_ready": false
         }
-      }
+      },
+      "claimed_from_status": "REWORK"
     },
     {
       "id": "plock-wzgorze-tumskie:DEPTH",
@@ -58565,7 +58586,29 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 373
+      "queue_order": 373,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:TRUNKS",
@@ -58586,7 +58629,29 @@
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
       ],
-      "queue_order": 374
+      "queue_order": 374,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:SPRING",
@@ -58611,7 +58676,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 375
+      "queue_order": 375,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:SUMMER",
@@ -58636,7 +58723,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 376
+      "queue_order": 376,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:AUTUMN",
@@ -58661,7 +58770,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 377
+      "queue_order": 377,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:WINTER",
@@ -58686,7 +58817,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 378
+      "queue_order": 378,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:LIGHT",
@@ -58710,7 +58863,29 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 379
+      "queue_order": 379,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:SURFACE",
@@ -58739,7 +58914,29 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 380
+      "queue_order": 380,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:PREVIEW",
@@ -58774,7 +58971,29 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 381
+      "queue_order": 381,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:QA",
@@ -58795,7 +59014,29 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 382
+      "queue_order": 382,
+      "lease": {
+        "run_id": "wallpapers-20261224T2236Z-claude-plock",
+        "acquired_at": "2026-12-24T22:36:40Z",
+        "heartbeat_at": "2026-12-24T22:36:40Z",
+        "expires_at": "2026-12-25T01:26:40Z",
+        "source_commit": "e95ac0bf9a19bcab3263f70aac60b4b44e117632",
+        "task_ids": [
+          "plock-wzgorze-tumskie:BASE",
+          "plock-wzgorze-tumskie:DEPTH",
+          "plock-wzgorze-tumskie:TRUNKS",
+          "plock-wzgorze-tumskie:SPRING",
+          "plock-wzgorze-tumskie:SUMMER",
+          "plock-wzgorze-tumskie:AUTUMN",
+          "plock-wzgorze-tumskie:WINTER",
+          "plock-wzgorze-tumskie:LIGHT",
+          "plock-wzgorze-tumskie:SURFACE",
+          "plock-wzgorze-tumskie:PREVIEW",
+          "plock-wzgorze-tumskie:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "legnica-kramy-sledziowe:REF",
