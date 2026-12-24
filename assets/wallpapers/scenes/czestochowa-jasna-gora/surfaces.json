@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "scene_id": "czestochowa-jasna-gora",
+  "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/base_reference.png",
+    "bytes": 1589090,
+    "sha256": "8c3d2ea7afae3ebe5382b495fb943331ef5d43564803bdc467d4142cf26e9496",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 875267,
+    "partial_alpha_pixels": 12929,
+    "opaque_pixels": 685156
+  },
+  "stage": "SURFACE",
+  "version": "czestochowa-surface-v1",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/wetness_mask.png",
+      "bytes": 68059,
+      "sha256": "c989942f58b3c1f5b8ecee8f7e00eb27e88631580cab26b25e977bbd4a9e89b7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 880223,
+      "partial_alpha_pixels": 693129,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/snow_cover_back.png",
+      "bytes": 378062,
+      "sha256": "ee796d721cee0eda0539b072257839017f5aadd85fb511584485eea20e0ce5c3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1455521,
+      "partial_alpha_pixels": 117831,
+      "opaque_pixels": 0,
+      "role": "Śnieg na dachach, gzymsach, figurach, murach, dziedzińcu i gałęziach drzew."
+    },
+    {
+      "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/snow_cover_front.png",
+      "bytes": 308716,
+      "sha256": "4667f817cd6918fbb2f3827e6f8b4b029a2159d92ce4457f75627adcde172a12",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 249,
+      "transparent_pixels": 1411047,
+      "partial_alpha_pixels": 162305,
+      "opaque_pixels": 0,
+      "role": "Śnieg na placu, w kwaterze i na krzewach."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "bruk placu i dziedzińca",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.85,
+      "pixels": 134083,
+      "gloss": "odbicie liczone w rendererze"
+    },
+    {
+      "id": "grass",
+      "name": "ziemia w kwaterze",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.55,
+      "pixels": 13156,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "stone",
+      "name": "piaskowiec bramy, murów i obrzeża",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.6,
+      "pixels": 345191,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "plaster",
+      "name": "tynk klasztoru i kamień wieży",
+      "rgb": [
+        220,
+        205,
+        150
+      ],
+      "wettability": 0.55,
+      "pixels": 129339,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "metal",
+      "name": "dachy, hełm wieży, ogrodzenie",
+      "rgb": [
+        40,
+        40,
+        40
+      ],
+      "wettability": 0.55,
+      "pixels": 71360,
+      "gloss": "bez odbicia"
+    }
+  ],
+  "unwettable": "Szyby mają alfę 0.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back",
+    "crowns_<season>_back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces (poza front)",
+    "windows_mask",
+    "BASE front",
+    "light_on_surfaces (front)",
+    "ground_<season>",
+    "snow_cover_front",
+    "light_glow"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front, szyby i gałęzie drzew.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany",
+      "okna",
+      "lico obrzeża kwatery"
+    ],
+    "path": "Przydeptane ścieżki przez plac i do bramy."
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia liczy renderer tylko dla klasy paving.",
+  "water": {
+    "present": false
+  },
+  "sources": "Materiał śniegu jest własny (kod projektu). Śnieg na gałęziach ma zasięg gałązek ze zdjęć Horsta Bechtela i PanRedaktora (CC BY-SA 4.0), na krzewach zasięg liści ze zdjęcia ImreKiss (CC BY 3.0).",
+  "tolerated": [
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem.",
+    "Na stopniach miedzianego hełmu wieży śnieg jest cienki."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 6,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_czestochowa_surface.py",
+      "bytes": 11142,
+      "sha256": "ab310b5f1189a42df7df3a6ef612d75f75261d9bfa2b7972ea00a7239acb4c96",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_olsztyn_surface.py",
+      "bytes": 11314,
+      "sha256": "ce2d1229f09bc4bccc7ca621b3631cef69a136b86f672bc641b49c864e95342d",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_czestochowa_light.py",
+      "bytes": 6209,
+      "sha256": "525d74d87f4f9019f33e369c5d5701a8a18cfbfa1574b80703e9527fab8ed5b7",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_czestochowa_plants.py",
+      "bytes": 8131,
+      "sha256": "4932fa5aedb6d5dfd1a2e7cf3cbc07c903a63322a8933a6d25433a0052027755",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/previews/winter_clear_snow.png",
+      "bytes": 1967349,
+      "sha256": "a15c350f561d8238bb2748c5a4dfe55d97861af175b69bac625217a4af429ae6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/czestochowa-surface-v1-20261224/winter_night_snow.png",
+      "bytes": 1540277,
+      "sha256": "53bfa315075704d25baee30a163160f680ca08227f12ff822bab5d3d9d48972d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, noc."
+    },
+    {
+      "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/previews/autumn_rain_wet.png",
+      "bytes": 2286866,
+      "sha256": "2f9d53130465c64cf8d5883a0a593a67b4f5f4a433119d6805cc28830708a7a1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Jesień, deszcz, mokro."
+    },
+    {
+      "path": "assets/wallpapers/candidates/czestochowa-surface-v1-20261224/autumn_wet_night.png",
+      "bytes": 1503069,
+      "sha256": "116f5376c7861b5726c48eb109866223ba45e1132ccfeba40ff497531ebcc380",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Jesień, mokro, noc."
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+    }
+  ]
+}

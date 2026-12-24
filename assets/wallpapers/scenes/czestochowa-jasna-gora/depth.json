@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "scene_id": "czestochowa-jasna-gora",
+  "stage": "DEPTH",
+  "version": "czestochowa-depth-v1",
+  "run_id": "wallpapers-20261224T1337Z-claude-czestochowa",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/base_reference.png",
+    "bytes": 1589090,
+    "sha256": "8c3d2ea7afae3ebe5382b495fb943331ef5d43564803bdc467d4142cf26e9496",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 875267,
+    "partial_alpha_pixels": 12929,
+    "opaque_pixels": 685156
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/occlusion_back.png",
+      "bytes": 33797,
+      "sha256": "8f9c80684d092a5dfd7fcde50a4fe6f0c4151110c9e3ca33d99ba57ee85dbbe0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1381428,
+      "partial_alpha_pixels": 6052,
+      "opaque_pixels": 185872,
+      "role": "Wieża, klasztor i dziedziniec."
+    },
+    {
+      "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/occlusion_main.png",
+      "bytes": 37281,
+      "sha256": "917470d5bce0dd7c81ca4367e2470ff9f085556227d91bce1946df44f1c57f33",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1218481,
+      "partial_alpha_pixels": 6877,
+      "opaque_pixels": 347994,
+      "role": "Brama, mury, balustrada i ogrodzenie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/czestochowa-jasna-gora/occlusion_front.png",
+      "bytes": 6495,
+      "sha256": "d3a976542384b13b2797794b3b3fb9320eff1a7d3eb8307d3d58a10d38bb45f7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1422062,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 151290,
+      "role": "Plac i kwatera."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: widać ją także w prześwicie bramy",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_back i crowns_<season>_back po BASE back, przed main: mur i pręty ogrodzenia zasłaniają pnie"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_czestochowa_base_depth.py",
+      "bytes": 1558,
+      "sha256": "1cf7719103612a10b8ff2360f16a52360219e25d5f8fe067270b4e09b868a2ab",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/czestochowa-depth-v1-20261224/fog-behind-gate.png",
+      "bytes": 1402773,
+      "sha256": "e2763e9a48d7f8f244729ea9d5938441e5bddf291a24ab1b6b2880e6f1812940",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/czestochowa-depth-v1-20261224/fog-before-gate.png",
+      "bytes": 1362418,
+      "sha256": "77546cfb786cb92bf8ca9bf473402009c8274bb36abb7f5f7ea1a74c3c8dcaa8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/czestochowa-depth-v1-20261224/particles-behind-gate-night.png",
+      "bytes": 1100643,
+      "sha256": "a29074bc2f7e1746f20cdce55513f528a08e76bf03cac97a761555e1cfc4c860",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Maska prętów ogrodzenia wzięta z ich barwy; jasne obwódki prętów z mastera zostają w planie muru za nimi."
+  ]
+}
