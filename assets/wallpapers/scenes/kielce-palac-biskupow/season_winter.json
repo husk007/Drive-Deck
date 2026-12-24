@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "scene_id": "kielce-palac-biskupow",
+  "run_id": "wallpapers-20261224T1137Z-claude-kielce",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/kielce-palac-biskupow/base_reference.png",
+    "bytes": 1742254,
+    "sha256": "8507d1f784ba4fb4020d19f051f3287b64cb4bdb603152e3c419e75336c652d2",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 729581,
+    "partial_alpha_pixels": 9716,
+    "opaque_pixels": 834055
+  },
+  "stage": "WINTER",
+  "version": "kielce-winter-v1",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/ground_winter.png",
+      "bytes": 110494,
+      "sha256": "eff1d679d1b5683d44241c0acc4a578e36f9d25cd659527576409aa1ec476fc8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1532950,
+      "partial_alpha_pixels": 4235,
+      "opaque_pixels": 36167,
+      "role": "Trawniki, bukszpanowe stożki i żywopłoty przy pałacu, niskie żywopłoty z róż przy trawnikach.",
+      "license": "materiał projektu"
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "far_fog / far precipitation",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces (main)",
+    "windows_mask",
+    "near_fog",
+    "BASE front",
+    "light_on_surfaces (front)",
+    "ground_<season>",
+    "snow_cover_front",
+    "light_glow",
+    "near precipitation"
+  ],
+  "plants": [
+    {
+      "id": "box_left",
+      "kind": "bukszpanowy stożek i dwa niskie żywopłoty",
+      "planting_zone": "przed lewą częścią elewacji, x 477-611"
+    },
+    {
+      "id": "box_right",
+      "kind": "bukszpanowy stożek i dwa niskie żywopłoty",
+      "planting_zone": "przed prawą częścią elewacji, x 1022-1157"
+    },
+    {
+      "id": "roses_left",
+      "kind": "niski żywopłot z róż",
+      "planting_zone": "tylna krawędź lewego trawnika, x 0-232"
+    },
+    {
+      "id": "roses_right",
+      "kind": "niski żywopłot z róż",
+      "planting_zone": "tylna krawędź prawego trawnika, x 1170-1452"
+    },
+    {
+      "id": "lawns",
+      "kind": "trawa",
+      "planting_zone": "dwa trawniki w krawężnikach"
+    }
+  ],
+  "state": "Wyblakła trawa, zimozielone bukszpany, prawie bezlistne róże; śnieg należy do SURFACE.",
+  "ground_rule": "ground_winter.png rysuj po BASE front.",
+  "sources": [],
+  "materials": [
+    "Bukszpan: liście z własnego mastera Białegostoku. Trawa: własny BASE. Kwiaty: rysunek z kodu."
+  ],
+  "tolerated": [
+    "Układ żywopłotów i róż jest umowny; zdjęcie pokazuje stożki i żywopłoty przed elewacją oraz różowe kwiaty przy skrzydłach."
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_kielce_plants.py",
+      "bytes": 6966,
+      "sha256": "76e7ba881f836bf4e96b80c1a9f640688cb955c7c407ee8f3b667bf86d316882"
+    },
+    {
+      "path": "scripts/wallpapers/export_olsztyn_plants.py",
+      "bytes": 11244,
+      "sha256": "282ab815c67c7cba210b890d1a3d4fae69171f3d082fe5ce35322ea493c9bc83"
+    },
+    {
+      "path": "scripts/wallpapers/repair_bialystok_base_v2.py",
+      "bytes": 16638,
+      "sha256": "65af07a8091fda9782cd2960c09255d724fa8d44f1905e92cb59bc1e5b328538"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/winter_clear_snow.png",
+      "bytes": 1697845,
+      "sha256": "988bbbfe04fb2e06e285e56ca79075cad4afaaab32b07b95a863679c1ace121a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "pełne złożenie ze wspólnym niebem"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_winter_back.png",
+      "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+    },
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_winter_front.png",
+      "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+    }
+  ]
+}
