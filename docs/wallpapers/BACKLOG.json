@@ -68,11 +68,11 @@
     "total_tasks": 610,
     "REVIEW": 0,
     "IN_PROGRESS": 0,
-    "DONE": 247,
-    "REWORK": 31,
+    "DONE": 257,
+    "REWORK": 30,
     "BLOCKED": 0,
-    "TODO": 310,
-    "N_A": 22
+    "TODO": 300,
+    "N_A": 23
   },
   "format": {
     "preferred_scene_canvas": {
@@ -130,12 +130,12 @@
   "active_run": null,
   "updated_on": "2026-12-24",
   "status_counts": {
-    "DONE": 247,
+    "DONE": 257,
     "REWORK": 30,
-    "TODO": 310,
+    "TODO": 300,
     "REVIEW": 0,
-    "IN_PROGRESS": 1,
-    "N_A": 22
+    "IN_PROGRESS": 0,
+    "N_A": 23
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
   "execution_defaults": {
@@ -41232,62 +41232,63 @@
       "artifacts": [
         {
           "path": "assets/wallpapers/scenes/kielce-palac-biskupow/reference.json",
-          "sha256": "c9c04482606124f487410eb21d32734c6b3630063d1a714059ca1ef777ae17a8",
-          "bytes": 3881,
-          "git_blob_sha": "86196ea977b235f4267be734a97d26e2d170b511",
+          "bytes": 4387,
+          "sha256": "af8a7be389cf452b5d94673419a9e9221edfb585c1444a5ee792203a7cd5b89b",
           "media_type": "application/json",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/kielce-palac-biskupow/reference.json",
-          "verified_at": "2026-11-23T13:10:03.800Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/reference.json",
+          "git_blob_sha": "a23cafe7612921ada2c398f4bd0f49fb2c219c8f",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
           "candidate": false
         },
         {
           "path": "assets/wallpapers/scenes/kielce-palac-biskupow/camera.json",
-          "sha256": "ea884076a044231f7a8e45ab60c96ba296e25dca3302f31f759edd45f69a24c2",
-          "bytes": 3081,
-          "git_blob_sha": "815d911a1785878025dd0cf568618b374db48cdc",
+          "bytes": 4628,
+          "sha256": "9861d1af09de3d74069585975c6bf82a952291acb04eb7e012fc02a71b3b0a5c",
           "media_type": "application/json",
-          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/main/assets/wallpapers/scenes/kielce-palac-biskupow/camera.json",
-          "verified_at": "2026-11-23T13:10:03.805Z",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/camera.json",
+          "git_blob_sha": "1d9b990cde73ff1920e4234a23e7029b1051db77",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
           "candidate": false
         }
       ],
       "qa": {
         "status": "PASS",
-        "reviewed_at": "2026-11-23T13:10:04.216Z",
-        "reviewed_by": "Selected source photographs visually inspected, JSON records re-read from main",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
         "checks": [
           {
-            "name": "Actual place and visual inventory recorded",
+            "name": "Kadr i punkty kontrolne zamrożone po porównaniu ze zdjęciem",
             "result": "PASS"
           },
           {
-            "name": "Rights, crop, unresolved geometry recorded",
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
             "result": "PASS"
-          },
-          {
-            "name": "JSON parse, bytes and SHA-256 integrity",
-            "result": "PASS",
-            "method": "Portable JavaScript SHA-256 tested with Python hashlib known-answer digests; independent Python check of fetched remote bytes not performed"
           }
         ],
-        "notes": "REF only. No source photographs republished and no BASE or physical master generated."
+        "output_waivers": []
       },
       "notes": [
         "Źródła tekstowe nie zastępują obejrzenia fotografii wybranego kadru.",
         "Nie utrwalać niezweryfikowanej geometrii jako zatwierdzonej referencji.",
-        "2026-11-23: Verified photo/reference/camera pair committed; visual reference only, no production BASE or QA."
+        "2026-11-23: Verified photo/reference/camera pair committed; visual reference only, no production BASE or QA.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 239,
       "lease": null,
       "attempts": 1,
-      "updated_at": "2026-11-23T13:10:04.216Z",
+      "updated_at": "2026-12-24T12:00:18Z",
       "blocked_reason": null
     },
     {
       "id": "kielce-palac-biskupow:BASE",
       "scene_id": "kielce-palac-biskupow",
       "stage": "BASE",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:REF"
       ],
@@ -41297,46 +41298,119 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/architecture.png",
         "assets/wallpapers/scenes/kielce-palac-biskupow/base_manifest.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/terrain_far.png",
+          "bytes": 32197,
+          "sha256": "d2224f65828a31725a30711ee8fac5c6bdb52918f2ce0d81c5b3315aa40f8c4f",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1566680,
+          "partial_alpha_pixels": 1439,
+          "opaque_pixels": 5233,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/terrain_far.png",
+          "git_blob_sha": "394af17f3ba9567861af5ac7b6e1728e7d1fae16",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/terrain_near.png",
+          "bytes": 289885,
+          "sha256": "55bd63bf9c3d9111c5e4199b05bad6547c057252ad2996118860651c883f7fbe",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1430136,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 143216,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/terrain_near.png",
+          "git_blob_sha": "3c2bf2eb89e04c6b630d5c6eb44ccb0de0ac8a1f",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/architecture.png",
+          "bytes": 1441528,
+          "sha256": "a3a39768aecf07dc7e7bcc9700ec6826f6051fa6a996e66eb97878de80d8e0f6",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 879469,
+          "partial_alpha_pixels": 8277,
+          "opaque_pixels": 685606,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/architecture.png",
+          "git_blob_sha": "8c04640075f31f52f64533ffb8148f88574b4e30",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/base_manifest.json",
+          "bytes": 7735,
+          "sha256": "1a722c7da6571c2d2998e53aab33d23bcfc2c79616bd3697d6927debe38d75ee",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/base_manifest.json",
+          "git_blob_sha": "414ae7d68eda5fc36b6d500c18e4e9e396c36a6e",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Dziewięć osi okien, loggia, wieże i skrzydła zgodne ze zdjęciem w granicach zapisanych różnic",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Bez wmalowanego nieba, ciał niebieskich, emisji świateł, opadów i sezonowych liści.",
         "W regionach bez zabudowy architecture.png wyłączyć z uzasadnieniem w manifeście; cały BASE nadal jest wymagany.",
         "Woda: oddzielna neutralna powierzchnia lub maska, jeżeli kadr zawiera zbiornik; nie utrwalać odbić pogody.",
         "2026-11-30: first RGB master accepted for repair, not BASE DONE; docs/wallpapers/audit/2026-11-30/kielce-first-master.json",
         "2026-11-30: actual dual-key lantern aperture fixture; 379 to 5 white seed pixels alpha >20, 15 disconnected chroma components, 883275 protected pixels unchanged; local only. docs/wallpapers/audit/2026-11-30/kielce-lantern-matte.json",
-        "2026-11-30: original intake PR #10 verified against local ZIP, native full readback receipt and pinned reference/camera; candidate-only original. ACCEPT_FOR_REPAIR, not BASE DONE. docs/wallpapers/audit/2026-11-30/intake-opole-kielce.json"
+        "2026-11-30: original intake PR #10 verified against local ZIP, native full readback receipt and pinned reference/camera; candidate-only original. ACCEPT_FOR_REPAIR, not BASE DONE. docs/wallpapers/audit/2026-11-30/intake-opole-kielce.json",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 240,
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      },
-      "attempts": 2,
-      "updated_at": "2026-11-30",
+      "lease": null,
+      "attempts": 3,
+      "updated_at": "2026-12-24T12:00:18Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "ACTIVE",
+        "state": "COMPLETE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
-        "next_action": "Correct spire clearance, lantern proportions, nine window axes, loggia balustrades and screen walls; then re-register and validate sky/openings; preserve existing local aperture fixture.",
+        "next_action": "Brak: scena zamknięta.",
         "progress_evidence_required": true,
         "active_source": {
           "sha256": "04a0dad205b33eed9fd3032772d1230d1adfd971c53368e13e0ba9cfd7a41244",
@@ -41350,17 +41424,14 @@
           "source_commit": "6abe4853caed68d83e7c55d364765241521e9482",
           "path": "assets/wallpapers/candidates/kielce-palac-biskupow-local-intake-04a0dad205b33eed/master.png"
         },
-        "best_version": "kielce-palac-biskupow-20261130T0901Z-master-v1",
-        "quality_gate": "ACCEPT_FOR_REPAIR",
+        "best_version": "kielce-base-v2-20261224",
+        "quality_gate": "PASS",
         "accepted_for_repair": true,
         "last_result": {
-          "report": "docs/wallpapers/audit/2026-11-30/kielce-first-master.json",
-          "candidate_id": "kielce-palac-biskupow-20261130T0901Z-master-v1",
-          "handoff_id": "kielce-palac-biskupow-20261130T0901Z-master",
-          "sha256": "04a0dad205b33eed9fd3032772d1230d1adfd971c53368e13e0ba9cfd7a41244",
-          "visual_decision": "ACCEPT_FOR_REPAIR. Visually inspected actual PNG against Karpiński and Pierściński courtyard photos and regional culture portal. Recognizable early Baroque palace, pale main block with triple central loggia, green copper roof and three dormers, two front towers plus rear lanterns and side arcades. Dry courtyard, low grass beds, no water/people/vehicles/active lights, flat chroma background. No fatal identity flaw. Right tower finial too close to top edge; tower lanterns shorter/bulkier than reference; main facade window rhythm simplified (seven vs nine axes) and loggia lacks side balustrades and ornamental crests. Low screen walls, roof height and arcade details need local comparison/correction. Secondary paving and small windows tolerable. Useful unfrozen RGB master, not final BASE.",
-          "production_ready": false,
-          "progress": "First real catalog master accepted for repair; exact ZIP verified; transfer pending"
+          "id": "kielce-base-v2-20261224",
+          "decision": "DONE",
+          "report": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+          "production_ready": true
         },
         "last_technical_fixture": {
           "run_id": "wallpapers-20261130T1004Z-kielce-lantern-matte",
@@ -41417,7 +41488,7 @@
           "production_ready": false,
           "main_full_native_readback": "PENDING before production DONE"
         },
-        "best_master_path": "assets/wallpapers/candidates/kielce-palac-biskupow-local-intake-04a0dad205b33eed/master.png",
+        "best_master_path": "assets/wallpapers/candidates/kielce-base-v2-20261224/master.png",
         "active_method": null,
         "remote_candidate_readbacks": [
           {
@@ -41449,14 +41520,13 @@
           "visual": "Recognizable two front towers and arcaded wings; window rhythm, central loggia/balustrade and courtyard perspective differ from complementary reference. Tower openings partly cut in alpha.",
           "next": "Repair window rhythm and central loggia, widen framing (current top ~11 px), re-register and refine tower apertures."
         }
-      },
-      "claimed_from_status": "REWORK"
+      }
     },
     {
       "id": "kielce-palac-biskupow:DEPTH",
       "scene_id": "kielce-palac-biskupow",
       "stage": "DEPTH",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:BASE"
       ],
@@ -41466,38 +41536,113 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_front.png",
         "assets/wallpapers/scenes/kielce-palac-biskupow/depth.json"
       ],
-      "artifacts": [],
-      "qa": {},
-      "notes": [],
-      "queue_order": 241,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_back.png",
+          "bytes": 12024,
+          "sha256": "56346441685fd04d1bd6e124ca8e6101333804e7cd37b4675e695c3bfb2443dc",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1566680,
+          "partial_alpha_pixels": 1439,
+          "opaque_pixels": 5233,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_back.png",
+          "git_blob_sha": "1e0450b4c3824bd0709dd84c41adabe2e9eb7d3b",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_main.png",
+          "bytes": 36129,
+          "sha256": "cd6f649f1283589ef413fbd02f5b61ad8eaface7697ce81862ed65c70b088061",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 879469,
+          "partial_alpha_pixels": 8277,
+          "opaque_pixels": 685606,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_main.png",
+          "git_blob_sha": "216c542d05973a94a11718870950d74b7d4ce639",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_front.png",
+          "bytes": 6535,
+          "sha256": "3cb74768837fad219f15b7cd043ae49e7a145c4190b4fbbdcb29e773fe1ae80c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1430136,
+          "partial_alpha_pixels": 0,
+          "opaque_pixels": 143216,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_front.png",
+          "git_blob_sha": "d4edca4c838f53b1e94cecbd88ab88ec613ce899",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/depth.json",
+          "bytes": 4798,
+          "sha256": "3daa0d8465e6928201f28bee3c0e84ec71b80114380781b4cf67fee87cd9576d",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/depth.json",
+          "git_blob_sha": "d06323c246bebd4fababadcf56749d2e9066c323",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Mgła i cząstki przechodzą między tylnymi wieżami a pałacem, prześwity latarń otwarte",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
         ],
-        "mode": "native_repair_and_export"
-      }
+        "output_waivers": []
+      },
+      "notes": [
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
+      ],
+      "queue_order": 241,
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "kielce-palac-biskupow:TRUNKS",
       "scene_id": "kielce-palac-biskupow",
       "stage": "TRUNKS",
-      "status": "TODO",
+      "status": "N_A",
       "dependencies": [
         "kielce-palac-biskupow:BASE",
         "kielce-palac-biskupow:DEPTH"
@@ -41508,39 +41653,48 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/vegetation_anchors.json"
       ],
       "artifacts": [],
-      "qa": {},
+      "qa": {
+        "status": "N_A",
+        "reason": "W zamrożonym kadrze dziedzińca nie ma drzew. Zdjęcie Marcina Karpińskiego pokazuje przed pałacem tylko trawniki, strzyżone bukszpany i niskie kwiaty; reference.json zabrania dopisywać wysokie drzewa.",
+        "evidence": [
+          "assets/wallpapers/scenes/kielce-palac-biskupow/base_reference.png: cały kadr obejrzany 24.12.2026, bruk, trawniki i zabudowa, bez drzew",
+          "assets/wallpapers/scenes/kielce-palac-biskupow/reference.json: inventory.vegetation i do_not_add",
+          "zdjęcie Marcina Karpińskiego (marcinkarpinski.pl) obejrzane 24.12.2026"
+        ],
+        "impact_on_other_layers": "Pory roku mają tylko ground_<pora roku>.png. Opadające liście ze shared nie mają źródła w tej scenie.",
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/trunks_back.png",
+            "reason": "W zamrożonym kadrze dziedzińca nie ma drzew. Zdjęcie Marcina Karpińskiego pokazuje przed pałacem tylko trawniki, strzyżone bukszpany i niskie kwiaty; reference.json zabrania dopisywać wysokie drzewa.",
+            "evidence": "assets/wallpapers/scenes/kielce-palac-biskupow/base_reference.png: cały kadr obejrzany 24.12.2026, bruk, trawniki i zabudowa, bez drzew"
+          },
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/trunks_front.png",
+            "reason": "W zamrożonym kadrze dziedzińca nie ma drzew. Zdjęcie Marcina Karpińskiego pokazuje przed pałacem tylko trawniki, strzyżone bukszpany i niskie kwiaty; reference.json zabrania dopisywać wysokie drzewa.",
+            "evidence": "assets/wallpapers/scenes/kielce-palac-biskupow/base_reference.png: cały kadr obejrzany 24.12.2026, bruk, trawniki i zabudowa, bez drzew"
+          },
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/vegetation_anchors.json",
+            "reason": "W zamrożonym kadrze dziedzińca nie ma drzew. Zdjęcie Marcina Karpińskiego pokazuje przed pałacem tylko trawniki, strzyżone bukszpany i niskie kwiaty; reference.json zabrania dopisywać wysokie drzewa.",
+            "evidence": "assets/wallpapers/scenes/kielce-palac-biskupow/base_reference.png: cały kadr obejrzany 24.12.2026, bruk, trawniki i zabudowa, bez drzew"
+          }
+        ],
+        "reviewed_at": "2026-12-24T12:00:18Z"
+      },
       "notes": [
-        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
+        "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu.",
+        "2026-12-24: nie dotyczy. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 242,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      }
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "kielce-palac-biskupow:SPRING",
       "scene_id": "kielce-palac-biskupow",
       "stage": "SPRING",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:BASE",
         "kielce-palac-biskupow:DEPTH",
@@ -41552,42 +41706,85 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/ground_spring.png",
         "assets/wallpapers/scenes/kielce-palac-biskupow/season_spring.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/ground_spring.png",
+          "bytes": 118895,
+          "sha256": "0483be2d8382121248ceb8a4d4b0e59336b48d2dfcbd49444eedbc13a2cb23e2",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1531451,
+          "partial_alpha_pixels": 3936,
+          "opaque_pixels": 37965,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/ground_spring.png",
+          "git_blob_sha": "bc58df261c576a9ae3d723f35b1d064fc9564fb1",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/season_spring.json",
+          "bytes": 4435,
+          "sha256": "691d657092e8288b8358942e4fe0cdbe1f4c26a3482e684880062974b16e951c",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/season_spring.json",
+          "git_blob_sha": "5978a4d4c0ffd22c80fb8d3ca14256a7bfc5ecaf",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Stokrotki w trawie, bukszpany i pierwsze róże",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_spring_back.png",
+            "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_spring_front.png",
+            "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 243,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      }
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "kielce-palac-biskupow:SUMMER",
       "scene_id": "kielce-palac-biskupow",
       "stage": "SUMMER",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:BASE",
         "kielce-palac-biskupow:DEPTH",
@@ -41599,42 +41796,85 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/ground_summer.png",
         "assets/wallpapers/scenes/kielce-palac-biskupow/season_summer.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/ground_summer.png",
+          "bytes": 114943,
+          "sha256": "4ff6ee7a00783cae8b0658830368b81384ecc3133e916d742b6f717b09d2225c",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1530803,
+          "partial_alpha_pixels": 3265,
+          "opaque_pixels": 39284,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/ground_summer.png",
+          "git_blob_sha": "30de374811089a56083d9111ab173d1ba6528170",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/season_summer.json",
+          "bytes": 4424,
+          "sha256": "ba877c996b8cf80f518b687e43eefdba1d8327efea12cfa07a92d4fb8ac1d766",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/season_summer.json",
+          "git_blob_sha": "0bd59b2daa54e5e45cb40312e77e91747fb15ebf",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Kwitnące róże i strzyżone bukszpany",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_summer_back.png",
+            "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_summer_front.png",
+            "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 244,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      }
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "kielce-palac-biskupow:AUTUMN",
       "scene_id": "kielce-palac-biskupow",
       "stage": "AUTUMN",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:BASE",
         "kielce-palac-biskupow:DEPTH",
@@ -41646,42 +41886,85 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/ground_autumn.png",
         "assets/wallpapers/scenes/kielce-palac-biskupow/season_autumn.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/ground_autumn.png",
+          "bytes": 116301,
+          "sha256": "32c76b214d7464e9de7db49d8ea41b8ef2d6ec38c27061db5a19c25fd1d6f95e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1531452,
+          "partial_alpha_pixels": 4118,
+          "opaque_pixels": 37782,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/ground_autumn.png",
+          "git_blob_sha": "b1c80da848e8e2f502bc6d38da8d897d4989d63e",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/season_autumn.json",
+          "bytes": 4424,
+          "sha256": "195e2398c8d3a75f6e71e45bdd5ee00b2ec802f8d95339457c50703a833f1324",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/season_autumn.json",
+          "git_blob_sha": "662751b97d486c8e961a6999f757fbce1ab87c1e",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Przygaszona trawa i rdzawe liście róż",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_autumn_back.png",
+            "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_autumn_front.png",
+            "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 245,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      }
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "kielce-palac-biskupow:WINTER",
       "scene_id": "kielce-palac-biskupow",
       "stage": "WINTER",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:BASE",
         "kielce-palac-biskupow:DEPTH",
@@ -41693,42 +41976,85 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/ground_winter.png",
         "assets/wallpapers/scenes/kielce-palac-biskupow/season_winter.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/ground_winter.png",
+          "bytes": 110494,
+          "sha256": "eff1d679d1b5683d44241c0acc4a578e36f9d25cd659527576409aa1ec476fc8",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1532950,
+          "partial_alpha_pixels": 4235,
+          "opaque_pixels": 36167,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/ground_winter.png",
+          "git_blob_sha": "3924159d208241bea5eb2d26a70a3ee6cbbc7b1a",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/season_winter.json",
+          "bytes": 4459,
+          "sha256": "c16f85fb3c30a04678b82a6955516dcf3ade3554c93e17686bf7e2327228db39",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/season_winter.json",
+          "git_blob_sha": "59500e26560116374213f4577b094fc8cb212c7a",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Wyblakła trawa, zimozielone bukszpany, prawie bezlistne róże",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_winter_back.png",
+            "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+          },
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/crowns_winter_front.png",
+            "reason": "W kadrze nie ma drzew, więc nie ma koron.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.vegetation)"
+          }
+        ]
+      },
       "notes": [
         "Ten sam kadr i punkty kotwiczenia co BASE/TRUNKS; bez przesuwania geometrii.",
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
-        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
+        "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 246,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      }
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "kielce-palac-biskupow:LIGHT",
       "scene_id": "kielce-palac-biskupow",
       "stage": "LIGHT",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:BASE",
         "kielce-palac-biskupow:DEPTH"
@@ -41740,41 +42066,121 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/light_glow.png",
         "assets/wallpapers/scenes/kielce-palac-biskupow/lighting.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/windows_mask.png",
+          "bytes": 49190,
+          "sha256": "bb39d311a7262170ed2d6c6cec7b3e4669d4d4bfbc62b196c4b0a31d620ee93e",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 255,
+          "transparent_pixels": 1536770,
+          "partial_alpha_pixels": 17300,
+          "opaque_pixels": 19282,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/windows_mask.png",
+          "git_blob_sha": "9a759754a42866926f158ee70a49e1aa2c8a219d",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/light_on_surfaces.png",
+          "bytes": 1775604,
+          "sha256": "e81d2b785cdb33ebdf88039623c3404b373f93a7619ff8925a0b3067bd4826d2",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 221,
+          "transparent_pixels": 734832,
+          "partial_alpha_pixels": 838520,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/light_on_surfaces.png",
+          "git_blob_sha": "4ead4f0c3d081643ee835478009611c0d97885ab",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/light_glow.png",
+          "bytes": 84849,
+          "sha256": "13516c60206f341acf655ecddf133078b38466aeb6190e9c43650e82fc3c4d8f",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 55,
+          "transparent_pixels": 795000,
+          "partial_alpha_pixels": 778352,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/light_glow.png",
+          "git_blob_sha": "7380f177b803683bf511dba8972595fc7f56fdce",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/lighting.json",
+          "bytes": 11870,
+          "sha256": "3a619b463cece4b10d085319ae1c0832646dfb880e7bf024632db75377758fbe",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/lighting.json",
+          "git_blob_sha": "ee9f0452224e0c9399d9b0f4e7c3b05d7294fcac",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Oświetlona loggia, podcienia i wieże, czytelne szprosy",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/lamps_mask.png",
+            "reason": "W kadrze BASE nie ma żadnej latarni ani lampy z kloszem.",
+            "evidence": "powiększenia BASE 3–6×; na zdjęciu Marcina Karpińskiego widać tylko małe naświetlacze w trawniku, bez świecącego klosza"
+          }
+        ]
+      },
       "notes": [
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
-        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
+        "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 247,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      }
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "kielce-palac-biskupow:SURFACE",
       "scene_id": "kielce-palac-biskupow",
       "stage": "SURFACE",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:BASE",
         "kielce-palac-biskupow:DEPTH",
@@ -41791,41 +42197,121 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/water_mask.png",
         "assets/wallpapers/scenes/kielce-palac-biskupow/surfaces.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/wetness_mask.png",
+          "bytes": 189719,
+          "sha256": "ff433e325dd70810fe92bdd0e8b04237fe43e5c6b0b20ef806e40195231fc6fb",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 217,
+          "transparent_pixels": 836124,
+          "partial_alpha_pixels": 737228,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/wetness_mask.png",
+          "git_blob_sha": "e5b9363a05de95213df91b18050135cd344cbef2",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/snow_cover_back.png",
+          "bytes": 321423,
+          "sha256": "a9e2b9fb71958f99f81fd378a62d2b9560f0cbdcfc9021a19f43abc7a31361b0",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 254,
+          "transparent_pixels": 1437229,
+          "partial_alpha_pixels": 136123,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/snow_cover_back.png",
+          "git_blob_sha": "326497a3975ad1f9abc5422020923fc20bdc0838",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/snow_cover_front.png",
+          "bytes": 224173,
+          "sha256": "fa00a70789c491c56b239923ae0a7e36f0fbff4c346f55fcad92c19dc87936ec",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGBA",
+          "alpha_mode": "straight",
+          "alpha_min": 0,
+          "alpha_max": 249,
+          "transparent_pixels": 1428697,
+          "partial_alpha_pixels": 144655,
+          "opaque_pixels": 0,
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/snow_cover_front.png",
+          "git_blob_sha": "881ae6272b266a8da9e8f671f88e9597d3363aea",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/surfaces.json",
+          "bytes": 7376,
+          "sha256": "0590259f541f303d01de2ab47d59f32b9bd3bb5e3f2ee68257f766a6eb186f0e",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/surfaces.json",
+          "git_blob_sha": "128573afae8fb75e0d5476921a59809f667be7ae",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Śnieg na dachach, gzymsach i ziemi, mokry bruk z odbiciem",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": [
+          {
+            "path": "assets/wallpapers/scenes/kielce-palac-biskupow/water_mask.png",
+            "reason": "W kadrze nie ma wody.",
+            "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+          }
+        ]
+      },
       "notes": [
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
-        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
+        "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 248,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      }
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "kielce-palac-biskupow:PREVIEW",
       "scene_id": "kielce-palac-biskupow",
       "stage": "PREVIEW",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:BASE",
         "kielce-palac-biskupow:DEPTH",
@@ -41848,41 +42334,157 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/previews/alpha_contact_sheet.png",
         "assets/wallpapers/scenes/kielce-palac-biskupow/previews/compositions.json"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/spring_day.png",
+          "bytes": 1873399,
+          "sha256": "483f67483ab3ec527c28537e79b613ba94bf4e45cfd6fec5f3566ad44a7ac2ac",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/previews/spring_day.png",
+          "git_blob_sha": "9674e4849d31cd009e5ada3319a2df076da91310",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/summer_day.png",
+          "bytes": 1783131,
+          "sha256": "0360e14496173337366ccce68bb1ed5fa69fabf4e939852ceab170f9830be622",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/previews/summer_day.png",
+          "git_blob_sha": "da7b8b69728c831b69298089c21c14d8f336cb84",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/autumn_clear_night.png",
+          "bytes": 1428328,
+          "sha256": "40f4c4f9a2e7de9320010d77efc14f4b01e7af67b6935e13e04a9ff41b83b3a3",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/previews/autumn_clear_night.png",
+          "git_blob_sha": "2eb8e92b18a64c3775ffdc6e9dd320644dd60fa5",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/autumn_rain_wet.png",
+          "bytes": 2046254,
+          "sha256": "64dc17ac4225636707881c5a9fe118dbcae9ff4d257f0adf95c73e2bb5fb51a7",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/previews/autumn_rain_wet.png",
+          "git_blob_sha": "40e0d592aa1b6b655550f292576571567009ebf6",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/winter_clear_snow.png",
+          "bytes": 1697845,
+          "sha256": "988bbbfe04fb2e06e285e56ca79075cad4afaaab32b07b95a863679c1ace121a",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/previews/winter_clear_snow.png",
+          "git_blob_sha": "16d14e14585076a4a2b76c818ee683e1d8b29c03",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/fog_depth.png",
+          "bytes": 1733599,
+          "sha256": "1734fc6bff8043d96abc0466f60daa46faf3e80b26c58d91d2dfb35859f66193",
+          "media_type": "image/png",
+          "width": 1672,
+          "height": 941,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/previews/fog_depth.png",
+          "git_blob_sha": "801e7b0ac7901532611d7d2652ccb6f0830cad78",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/alpha_contact_sheet.png",
+          "bytes": 929949,
+          "sha256": "41382ad63e37d70ae108de9c3740955f808fce03da1ec7b4abc5d87d9d0f5929",
+          "media_type": "image/png",
+          "width": 2010,
+          "height": 2048,
+          "mode": "RGB",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/previews/alpha_contact_sheet.png",
+          "git_blob_sha": "2ac6a3e15c7216945d4dfbe22f8c08110d6f8116",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/compositions.json",
+          "bytes": 25291,
+          "sha256": "c2eaba098b8d41ae233e6ff2cd6a229272f0df7598dc7a81d60d74c87a871ec1",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/previews/compositions.json",
+          "git_blob_sha": "163ebe1369e6bd96a9da7f43710537937062bb00",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Sześć rzeczywistych złożeń i arkusz alfy obejrzane",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
-        "Brak implementacji animacji; podglądy służą kontroli materiałów."
+        "Brak implementacji animacji; podglądy służą kontroli materiałów.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 249,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      }
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "kielce-palac-biskupow:QA",
       "scene_id": "kielce-palac-biskupow",
       "stage": "QA",
-      "status": "TODO",
+      "status": "DONE",
       "dependencies": [
         "kielce-palac-biskupow:PREVIEW"
       ],
@@ -41891,35 +42493,69 @@
         "assets/wallpapers/scenes/kielce-palac-biskupow/qa_report.json",
         "assets/wallpapers/scenes/kielce-palac-biskupow/scene.zip"
       ],
-      "artifacts": [],
-      "qa": {},
+      "artifacts": [
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/scene_manifest.json",
+          "bytes": 22771,
+          "sha256": "6fcb46ac6c50055017f20f03c0050732399a75f9e5f6c1e67efefd85f3ae5191",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/scene_manifest.json",
+          "git_blob_sha": "7060d5b320af27c57535ee56b526d5eaea54d43d",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/qa_report.json",
+          "bytes": 4856,
+          "sha256": "1cfd46d83f891fafce95b03d6000a49b86973740072db3fc29cab191a2455396",
+          "media_type": "application/json",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/qa_report.json",
+          "git_blob_sha": "141cddda669e7668883c72dffd60d323ac14ad70",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        },
+        {
+          "path": "assets/wallpapers/scenes/kielce-palac-biskupow/scene.zip",
+          "bytes": 6603287,
+          "sha256": "f2de42fce6123cfeb08256ca8a9a1ae111ada49b25341fbd7172132596b10d8f",
+          "durable_uri": "https://github.com/husk007/AA-launcher-/blob/88901ae932ca377f966926b74ae054ec58bfff22/assets/wallpapers/scenes/kielce-palac-biskupow/scene.zip",
+          "git_blob_sha": "8a7479f0ee95ce48ce355ca328fe341edfdaf8e7",
+          "verified_at": "2026-12-24T12:00:18Z",
+          "verified_commit": "88901ae932ca377f966926b74ae054ec58bfff22",
+          "remote_bytes_sha256_verified": true,
+          "candidate": false
+        }
+      ],
+      "qa": {
+        "status": "PASS",
+        "production_approved": true,
+        "report_path": "docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json",
+        "reviewed_at": "2026-12-24T12:00:18Z",
+        "checks": [
+          {
+            "name": "Manifest, paczka i raport zgodne z plikami",
+            "result": "PASS"
+          },
+          {
+            "name": "Pełny SHA-256 i rozmiar z osobnego klonu rewizji z main",
+            "result": "PASS"
+          }
+        ],
+        "output_waivers": []
+      },
       "notes": [
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
-        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
+        "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw.",
+        "2026-12-24: przyjęte. docs/wallpapers/audit/2026-12-24/kielce-base-v2-scene-v1-qa.json"
       ],
       "queue_order": 250,
-      "claimed_from_status": "TODO",
-      "lease": {
-        "run_id": "wallpapers-20261224T1137Z-claude-kielce",
-        "acquired_at": "2026-12-24T11:37:35Z",
-        "heartbeat_at": "2026-12-24T11:37:35Z",
-        "expires_at": "2026-12-24T13:27:35Z",
-        "source_commit": "e7a9b6a20575b63b23a4751776e4149a4b68b99a",
-        "task_ids": [
-          "kielce-palac-biskupow:BASE",
-          "kielce-palac-biskupow:DEPTH",
-          "kielce-palac-biskupow:TRUNKS",
-          "kielce-palac-biskupow:SPRING",
-          "kielce-palac-biskupow:SUMMER",
-          "kielce-palac-biskupow:AUTUMN",
-          "kielce-palac-biskupow:WINTER",
-          "kielce-palac-biskupow:LIGHT",
-          "kielce-palac-biskupow:SURFACE",
-          "kielce-palac-biskupow:PREVIEW",
-          "kielce-palac-biskupow:QA"
-        ],
-        "mode": "native_repair_and_export"
-      }
+      "lease": null,
+      "updated_at": "2026-12-24T12:00:18Z",
+      "attempts": 1
     },
     {
       "id": "radom-ratusz:REF",
