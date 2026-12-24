@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 356,
-    "REWORK": 21,
+    "REWORK": 20,
     "BLOCKED": 0,
     "TODO": 210,
     "N_A": 23
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-24",
   "status_counts": {
     "DONE": 356,
-    "REWORK": 21,
+    "REWORK": 20,
     "TODO": 210,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "N_A": 23
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -57134,7 +57134,7 @@
       "id": "zielona-gora-ratusz:BASE",
       "scene_id": "zielona-gora-ratusz",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "zielona-gora-ratusz:REF"
       ],
@@ -57157,10 +57157,30 @@
       "queue_order": 360,
       "updated_at": "2026-12-06T16:01:00Z",
       "attempts": 2,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "TODO",
         "active_method": null,
@@ -57191,7 +57211,8 @@
           "decision": "PASS_CURRENT_BYTE_INTEGRITY_ONLY",
           "production_ready": false
         }
-      }
+      },
+      "claimed_from_status": "REWORK"
     },
     {
       "id": "zielona-gora-ratusz:DEPTH",
@@ -57210,7 +57231,29 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 361
+      "queue_order": 361,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "zielona-gora-ratusz:TRUNKS",
@@ -57231,7 +57274,29 @@
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
       ],
-      "queue_order": 362
+      "queue_order": 362,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "zielona-gora-ratusz:SPRING",
@@ -57256,7 +57321,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 363
+      "queue_order": 363,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "zielona-gora-ratusz:SUMMER",
@@ -57281,7 +57368,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 364
+      "queue_order": 364,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "zielona-gora-ratusz:AUTUMN",
@@ -57306,7 +57415,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 365
+      "queue_order": 365,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "zielona-gora-ratusz:WINTER",
@@ -57331,7 +57462,29 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 366
+      "queue_order": 366,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "zielona-gora-ratusz:LIGHT",
@@ -57355,7 +57508,29 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 367
+      "queue_order": 367,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "zielona-gora-ratusz:SURFACE",
@@ -57384,7 +57559,29 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 368
+      "queue_order": 368,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "zielona-gora-ratusz:PREVIEW",
@@ -57419,7 +57616,29 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 369
+      "queue_order": 369,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "zielona-gora-ratusz:QA",
@@ -57440,7 +57659,29 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 370
+      "queue_order": 370,
+      "lease": {
+        "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+        "acquired_at": "2026-12-24T21:37:43Z",
+        "heartbeat_at": "2026-12-24T21:37:43Z",
+        "expires_at": "2026-12-25T00:27:43Z",
+        "source_commit": "b74f74c81959d5b42b45644c640aa1920786563f",
+        "task_ids": [
+          "zielona-gora-ratusz:BASE",
+          "zielona-gora-ratusz:DEPTH",
+          "zielona-gora-ratusz:TRUNKS",
+          "zielona-gora-ratusz:SPRING",
+          "zielona-gora-ratusz:SUMMER",
+          "zielona-gora-ratusz:AUTUMN",
+          "zielona-gora-ratusz:WINTER",
+          "zielona-gora-ratusz:LIGHT",
+          "zielona-gora-ratusz:SURFACE",
+          "zielona-gora-ratusz:PREVIEW",
+          "zielona-gora-ratusz:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
+      "claimed_from_status": "TODO"
     },
     {
       "id": "plock-wzgorze-tumskie:REF",
