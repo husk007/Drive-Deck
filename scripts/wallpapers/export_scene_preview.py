@@ -19,6 +19,7 @@ def info(p, root):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--root', type=Path, default=Path('.')); ap.add_argument('--scene', required=True); ap.add_argument('--run-id', required=True); ap.add_argument('--crop', type=int, nargs=2, default=(500, 400)); a = ap.parse_args(); root = a.root.resolve(); d = root / 'assets/wallpapers/scenes' / a.scene; sh = root / 'assets/wallpapers/shared'; out = d / 'previews'; out.mkdir(exist_ok=True); comps = []
+    if a.scene.startswith('region-'): NAMES['fog_depth'] = 'mgła między planami krajobrazu'
     for n, title in NAMES.items():
         s = Scene(d, sh); s.frame(**PRESETS[n]).save(out / f'{n}.png', optimize=True); comps.append({'id': n, 'title': title, 'output': info(out / f'{n}.png', root), 'settings': PRESETS[n], 'scene_layers': [info(d / x, root) for x in sorted(s.used['scene']) if x != 'base_reference.png'], 'geometry_reference': info(d / 'base_reference.png', root), 'shared_materials': [info(sh / x, root) for x in sorted(s.used['shared'])]}); print(n, flush=True)
     f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 14); have = [n for n in LAYERS if (d / f'{n}.png').exists()]; w, h = 320, 180; rows = (len(have) + 1) // 2; sheet = Image.new('RGB', (2 * (3 * w + 30) + 30, rows * (h + 26) + 400), (92, 96, 102)); g = ImageDraw.Draw(sheet)

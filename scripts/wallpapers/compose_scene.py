@@ -45,7 +45,8 @@ SCENES = {'wiskitki-kosciol': dict(contact=846, moon=(1560, 150, 74), sun=(1560,
           'koszalin-katedra': dict(contact=((0, 268, 270, 440, 730, 940, 1060, 1163, 1420, 1671), (829, 829, 812, 807, 806, 801, 797, 784, 778, 764)), moon=(930, 170, 70), sun=(930, 150), own_wet=1, trees_front=1, lit_plants=1, tree_lamps=((512, 660), (1637, 680), 130), lit_reach=(7, 1), fog=((0, 1.7), (110, 2.3), (70, 1.2))),
           'slupsk-ratusz': dict(contact=812, moon=(1430, 190, 70), sun=(1430, 180), own_wet=1, trees_front=1, lit_plants=1, tree_lamps=((664, 742), (1064, 742), 150), lit_reach=(7, 1), fog=((0, 1.7), (110, 2.3), (70, 1.2))),
           'walbrzych-ksiaz': dict(contact=600, moon=(660, 150, 70), sun=(660, 140), own_wet=1, trees_front=1, lit_plants=1, tree_lamps=((470, 560), (740, 590), (1020, 570), (1240, 570), 95), lit_reach=(7, 1), fog=((-30, 1.7), (110, 2.3), (170, 1.5))),
-          'region-tatry': dict(contact=657, moon=(240, 120, 70), sun=(240, 110), own_wet=1, trees_front=1, lit_plants=1, fog=((14, 1.9), (70, 2.0), (190, 1.6)))}
+          'region-tatry': dict(contact=657, moon=(240, 120, 70), sun=(240, 110), own_wet=1, trees_front=1, lit_plants=1, fog=((14, 1.9), (70, 2.0), (190, 1.6))),
+          'region-beskidy': dict(contact=640, moon=(300, 170, 70), sun=(300, 150), own_wet=1, ridge=1, fog=((30, 2.0), (90, 1.9), (240, 1.6)))}
 # tree_lamps: centres of the lamps beside a front tree and the reach of their light on its trunk and crown; own_wet: plants of ground_<season> darken evenly instead of showing the material classes hidden behind them; glow_behind_plants: lighting.json order, plants cover light_glow; fog: drop of each fog layer below the nearest contact row and its scale; trees_front: trees rooted in the paving of BASE front, drawn after it; contact as two lists: foot row of the wall by column; contact 'paving': each paved row mirrors what stands on the nearest foot above it in its own column; lit_plants: ground_<season> takes lamp light the way snow does; yard: above this row ground_<season> inside occlusion_back lies behind the fence, so fog is drawn over it; lit_reach: how far lamp light spreads over snow beside a lit surface, rows and columns; back_plants: trunks_back and crowns_back cover the lit wall and windows behind them; splashes: number of impacts where the paving is only a strip; snow_over_windows: snow_cover_back on a balustrade stands in front of the lit windows; city: windows inside occlusion_back light up behind the trees of the back plane
 PRESETS = {  # name: season, night, sky, options
     'spring_day': dict(season='spring', sky=['sun', 'cumulus']), 'summer_day': dict(season='summer', sky=['sun', 'cirrus']), 'autumn_clear_night': dict(season='autumn', night=1, sky=['moon']),
@@ -141,6 +142,7 @@ class Scene:
         if fx == 'leaves': P(s.leaves(crowns, 90, 4, 8, 31, list(range(48)), 120) * k)
         if msz: P(s.base * k)
         else: P(plane('main'))
+        if s.cfg.get('ridge'): P(cut(gr, s.occ['main']) * k); gr = cut(gr, of)      # turf on two planes: the far part lies under its snow and the near fog
         if snow and not msz: P(s.lit(sb, k) if night else sb * k)
         bp = 1 - np.maximum(tb[..., 3:], cb[..., 3:]) / 255. if s.cfg.get('back_plants') else 1
         if night: P(s.ls if msz else cut(s.ls, (1 - of) * bp * (1 - (sb[..., 3:] / 255. if snow else 0)))); win(s.occ['back'] <= .5 if city else bp if 'back_plants' in s.cfg else 1 - sb[..., 3:] / 255. if snow and 'snow_over_windows' in s.cfg else None)

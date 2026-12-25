@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-beskidy",
+  "run_id": "wallpapers-20261225T0537Z-claude-beskidy",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-beskidy/base_reference.png",
+    "bytes": 1804004,
+    "sha256": "8db4dd3dfe05586d2a9a3150ffb4d020cb6598796cb0b1fe02111035435f5574",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 745901,
+    "partial_alpha_pixels": 1662,
+    "opaque_pixels": 825789
+  },
+  "stage": "SUMMER",
+  "version": "beskidy-summer-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-beskidy/crowns_summer_back.png",
+      "bytes": 358600,
+      "sha256": "d878c5bc49089543f9a7bace73ad5345dbfa3064a7859819883972a45953a63f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1470401,
+      "partial_alpha_pixels": 102843,
+      "opaque_pixels": 108,
+      "role": "Las mieszany, polany, kosodrzewina i murawy masywu."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-beskidy/ground_summer.png",
+      "bytes": 1312258,
+      "sha256": "813e651e659e3232b3b272ee205e9860868f5beeea85af53bb63627a447cc273",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1054913,
+      "partial_alpha_pixels": 406790,
+      "opaque_pixels": 111649,
+      "role": "Trawy, borówczysko i niska darń grzbietu."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "near fog",
+    "BASE front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "near precipitation"
+  ],
+  "planting_zones": {
+    "massif": "las mieszany z polanami, wyżej kosodrzewina, nad nią murawy i kamienie",
+    "ridge": "trawy i borówczyska na otwartym grzbiecie; bez drzew"
+  },
+  "plants": [
+    {
+      "id": "open",
+      "kind": "murawa i borówczyska ponad kosodrzewiną",
+      "plane": "back",
+      "bbox_xyxy": [
+        572,
+        345,
+        1171,
+        470
+      ],
+      "pixels": 15741
+    },
+    {
+      "id": "pine",
+      "kind": "kosodrzewina",
+      "plane": "back",
+      "bbox_xyxy": [
+        535,
+        368,
+        1188,
+        488
+      ],
+      "pixels": 11251
+    },
+    {
+      "id": "leafy",
+      "kind": "drzewa liściaste w lesie mieszanym",
+      "plane": "back",
+      "bbox_xyxy": [
+        0,
+        394,
+        1664,
+        752
+      ],
+      "pixels": 30159
+    },
+    {
+      "id": "spruce",
+      "kind": "świerki",
+      "plane": "back",
+      "bbox_xyxy": [
+        0,
+        406,
+        1672,
+        752
+      ],
+      "pixels": 236926
+    },
+    {
+      "id": "meadow",
+      "kind": "polany",
+      "plane": "back",
+      "bbox_xyxy": [
+        90,
+        409,
+        1186,
+        612
+      ],
+      "pixels": 3367
+    },
+    {
+      "id": "gold",
+      "kind": "kępy traw na grzbiecie",
+      "plane": "main+front",
+      "bbox_xyxy": [
+        0,
+        523,
+        1672,
+        941
+      ],
+      "pixels": 262246
+    },
+    {
+      "id": "red",
+      "kind": "borówczysko na grzbiecie",
+      "plane": "main+front",
+      "bbox_xyxy": [
+        0,
+        537,
+        1672,
+        941
+      ],
+      "pixels": 132492
+    },
+    {
+      "id": "moss",
+      "kind": "niska darń na grzbiecie",
+      "plane": "main+front",
+      "bbox_xyxy": [
+        0,
+        511,
+        1672,
+        941
+      ],
+      "pixels": 108425
+    }
+  ],
+  "state": "Pełna zieleń, jaśniejsze kłosy traw na grzbiecie.",
+  "ground_rule": "ground_summer.png rysuj na planie main, potem jeszcze raz po BASE front, przycięty maską front. crowns_summer_back.png rysuj przed daleką mgłą.",
+  "material": "Własny materiał projektu: barwa zmieniona, światłocień z BASE. Bez pikseli cudzych zdjęć i bez dodanych roślin.",
+  "tolerated": [
+    "Podział na drzewa liściaste i świerki wynika z jasności, barwy i szumu; gatunki są umowne.",
+    "Świerki i dalekie pasma nie zmieniają barwy."
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_beskidy_plants.py",
+      "bytes": 6946,
+      "sha256": "703c3c6c41937e9b3185e2c3cb1eac415ba036fdb9b2b2bfcd5e67e885073d6c",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_beskidy_base_v2.py",
+      "bytes": 7977,
+      "sha256": "b1ac454d5b111edb3f785fef4748fb2ac472306ea771fb86004e0d22b35bc66e",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-beskidy/previews/summer_day.png",
+      "bytes": 1819019,
+      "sha256": "919460c547ce2d9456e5b07f915ef6d07977aad0eda44c9226c1b940f97acbd4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/region-beskidy/crowns_summer_front.png",
+      "reason": "Na otwartym grzbiecie nie rośnie żadne drzewo ani krzew; trawy i borówczysko są w warstwie ground.",
+      "evidence": "base_reference.png; camera.json (exclusions: no forced individual trees)"
+    }
+  ]
+}
