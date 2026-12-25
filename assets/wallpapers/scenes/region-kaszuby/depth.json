@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-kaszuby",
+  "run_id": "wallpapers-20261225T1038Z-claude-kaszuby",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "kaszuby-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/occlusion_back.png",
+      "bytes": 11317,
+      "sha256": "634c54aaa80a6c363fba30f79cfa5d912994e4c9141f6f333281835ffdac23ad",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1330639,
+      "partial_alpha_pixels": 2141,
+      "opaque_pixels": 240572,
+      "role": "Wysoczyzna za jeziorem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/occlusion_main.png",
+      "bytes": 14293,
+      "sha256": "045e37c28afd099547b687c1693766f56484f7b77d501809d91d57836ee3fb06",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 737075,
+      "partial_alpha_pixels": 2223,
+      "opaque_pixels": 834054,
+      "role": "Jezioro i zalesione cyple, razem ze zboczem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/occlusion_front.png",
+      "bytes": 12954,
+      "sha256": "c4bb0d1e9d283f01cea8f05655a4bcaf7c69980b9801040a4825ff3165ccad58",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1266249,
+      "partial_alpha_pixels": 1637,
+      "opaque_pixels": 305466,
+      "role": "Zbocze łąki."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main + front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania wysoczyznę, nie jezioro",
+    "near_fog": "między main i front; las na cyplach (wiersze do 649) leży pod nią, łubiny nad nią",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_kaszuby_base_depth.py",
+      "bytes": 1570,
+      "sha256": "48459671ed91c0ba570f8437fabf3bf95d2da4778ce1c2b89689ae1461c7cbeb",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_kaszuby_base_v2.py",
+      "bytes": 13016,
+      "sha256": "2c2bd623c33159afab8d1b6f14194d2f7270b2a5ffc955f4e231903d795aa1f5",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/kaszuby-depth-v1-20261225/fog-before-upland.png",
+      "bytes": 1543535,
+      "sha256": "99f7dd14d192c92d5931e4c01fe187095e21f660a2960e76663a19130091af7e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/kaszuby-depth-v1-20261225/fog-behind-slope.png",
+      "bytes": 1605181,
+      "sha256": "eeecfd395fdbcb13885c442c6f2155f5f7253e22dfc056caa52c25fbbd4132dd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/kaszuby-depth-v1-20261225/particles-before-upland-night.png",
+      "bytes": 1231849,
+      "sha256": "d1b6d8fce3cbd997456859e844a98c2bf76e21dc4aa4717a2d77811b52fc57a3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Jezioro i oba cyple są jednym planem, więc bliska mgła zakrywa je jednakowo."
+  ],
+  "license_note": "Materiał projektu: własny master sceny region-kaszuby i modelowane łubiny, bez pikseli cudzych zdjęć. Zdjęcia referencyjne służą tylko do sprawdzenia wyglądu; autorów wymienia reference.json."
+}

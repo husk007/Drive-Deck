@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-kaszuby",
+  "run_id": "wallpapers-20261225T1038Z-claude-kaszuby",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-kaszuby/base_reference.png",
+    "bytes": 1473501,
+    "sha256": "50b2da7388eac2a6caac622c0795cb7b78dfe5b964f28377aa14a62b45f5b04f",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 553975,
+    "partial_alpha_pixels": 2141,
+    "opaque_pixels": 1017236
+  },
+  "stage": "SURFACE",
+  "version": "kaszuby-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/wetness_mask.png",
+      "bytes": 32931,
+      "sha256": "c88c97486d0820d3a9def771f492c9011bbd6c4e647afe383315daf2f698c8bc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "transparent_pixels": 881772,
+      "partial_alpha_pixels": 691580,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/snow_cover_back.png",
+      "bytes": 751471,
+      "sha256": "d08344df1089e930c548fb8cd6d7f8dc255a36534a82147ed93582de6ee099ac",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 227,
+      "transparent_pixels": 1187807,
+      "partial_alpha_pixels": 385545,
+      "opaque_pixels": 0,
+      "role": "Śnieg na wysoczyźnie, cyplach i półwyspie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/snow_cover_front.png",
+      "bytes": 476146,
+      "sha256": "57c8fe50ac2bd2fb18a1bf575aff7ed52c966b976e9b9b36420518ecbce974fc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 246,
+      "transparent_pixels": 1267166,
+      "partial_alpha_pixels": 306186,
+      "opaque_pixels": 0,
+      "role": "Śnieg na zboczu."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/water_mask.png",
+      "bytes": 9117,
+      "sha256": "991204a80b25a936513523db4e1a535de39abf743acd589b3d36a335fde29900",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1245954,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 327398,
+      "role": "Widoczna tafla jeziora; łubiny rysuj nad nią."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "grass",
+      "name": "darń zbocza, pola i szuwar",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 318813,
+      "max_darkening": 0.14,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "las",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.5,
+      "pixels": 372767,
+      "max_darkening": 0.18,
+      "gloss": "mat"
+    }
+  ],
+  "unwettable": "Jezioro ma alfę 0.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (wiersze 0–649)",
+    "snow_cover_back",
+    "near fog",
+    "BASE front",
+    "ground_<season> (wiersze 650–940)",
+    "snow_cover_front",
+    "near precipitation"
+  ],
+  "occlusion": "Śnieg na zboczu jest wycięty wokół suchych łodyg i nie leży na wodzie.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "jezioro",
+      "suche łodygi łubinu"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; lokalnych świateł nie ma.",
+  "wet_reflection": "Brak nawierzchni, która mogłaby odbijać.",
+  "water": {
+    "present": true,
+    "mask": "assets/wallpapers/scenes/region-kaszuby/water_mask.png",
+    "pixels": 327398,
+    "freezing": "poza zakresem assets-v1; jezioro zostaje otwarte"
+  },
+  "tolerated": [
+    "Deszcz nie rysuje kręgów na wodzie ani rozbryzgów na łące.",
+    "Śnieg na lesie jest uproszczony: jasność koron, bez osobnych czap."
+  ],
+  "checks": {
+    "snow_on_water_px": 0,
+    "wetness_on_water_px": 0,
+    "snow_outside_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_kaszuby_surface.py",
+      "bytes": 3777,
+      "sha256": "54c30612d35e399f29e167b26ebdb53056f93b415392b7ec29f8be439608e87b",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_kaszuby_plants.py",
+      "bytes": 13184,
+      "sha256": "b33a29dcada059ccd0a37cc3df78fb94f7cd16a8fbfe7e0e7d0fd9fc86d6d1da",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/kaszuby-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1180012,
+      "sha256": "2c67b11464db6adf8ad63e907d87da384f4f5c454e9a1fb0bdad105c58ef6d2a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/kaszuby-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 1191992,
+      "sha256": "1fdbd4686b471ebd41b97dc0e2641acff2cffb70b17dee26092074e8aec9ef49",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/previews/winter_clear_snow.png",
+      "bytes": 1614199,
+      "sha256": "1c77fd32c10455ef0139194c4f3c74eaae8cf4a5d82832514f58eef151839600",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-kaszuby/previews/autumn_rain_wet.png",
+      "bytes": 2032960,
+      "sha256": "821661a69baea3214cdcc241303c2bf16e08985d71a4a2bff86d2ce0450f18b8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [],
+  "license_note": "Materiał projektu: własny master sceny region-kaszuby i modelowane łubiny, bez pikseli cudzych zdjęć. Zdjęcia referencyjne służą tylko do sprawdzenia wyglądu; autorów wymienia reference.json."
+}
