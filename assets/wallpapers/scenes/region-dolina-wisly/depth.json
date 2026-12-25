@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-dolina-wisly",
+  "run_id": "wallpapers-20261225T1638Z-claude-dolina-wisly",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "wisla-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-dolina-wisly/occlusion_back.png",
+      "bytes": 11925,
+      "sha256": "94de32fa4b2329599af0113dd6a9fbacd26d3904d3e83f33e155593673bddc72",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1469016,
+      "partial_alpha_pixels": 4129,
+      "opaque_pixels": 100207,
+      "role": "Daleka równina."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-dolina-wisly/occlusion_main.png",
+      "bytes": 7537,
+      "sha256": "50c9f0ce27105510ac7554acf0619720ef5897fc5b9ffe7e0f3657eaeeeae736",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 342760,
+      "partial_alpha_pixels": 51832,
+      "opaque_pixels": 1178760,
+      "role": "Rzeka, wyspa i oba brzegi; u góry przechodzi łagodnie w daleki plan."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-dolina-wisly/occlusion_front.png",
+      "bytes": 14848,
+      "sha256": "849f42de79e23632ce85bd954756149082ab92af1e3ed50b5836b2676f88f65d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1464570,
+      "partial_alpha_pixels": 4219,
+      "opaque_pixels": 104563,
+      "role": "Najbliższa łacha i trawy za rowem w prawym dolnym rogu."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main, front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania daleką równinę; miękka górna krawędź main nie zostawia szwu",
+    "near_fog": "między main i front: nad rzeką i wyspą, za najbliższą łachą; granicę planów wyznacza rów; drzewa rysuj po tej mgle",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_wisla_base_depth.py",
+      "bytes": 1564,
+      "sha256": "4f5ce46c4b98262741408792d0f0b29e719b7da23a4fefb994a98c75bd08d148",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_wisla_base_v2.py",
+      "bytes": 17125,
+      "sha256": "80dc8653dfe4181b3b5aefa16f5a9c8e93efdf9dbf433c7592a2c36a85bf3f34",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/wisla-depth-v1-20261225/fog-behind-river.png",
+      "bytes": 1981090,
+      "sha256": "44e1e3896353cfdef6d9356ba899264a796aaf872fba646a9aebbd7ddbfe60a7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wisla-depth-v1-20261225/fog-behind-near-bank.png",
+      "bytes": 1537694,
+      "sha256": "214c08e23f04893ab972dc711d10c4d824d62dc5bb272b022c4ec6c003d5d47a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Rzeka, wyspa i oba brzegi są jednym planem, więc bliska mgła zakrywa je jednakowo."
+  ],
+  "license_note": "Krajobraz, liście, śnieg i maski: materiał projektu (własny master sceny region-dolina-wisly), bez pikseli cudzych zdjęć.\nWarstwa trunks_front.png i wszystkie złożenia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nBezlistne drzewa pochodzą ze zdjęć: Horst Bechtel, https://commons.wikimedia.org/wiki/File:2021_Elv.,neue_Kaiserlinde_am_28.01.21-3.jpg; PanRedaktor, https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg.\nPrzy użyciu podaj autorów, link do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: vegetation_anchors.json."
+}

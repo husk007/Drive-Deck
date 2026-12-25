@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-dolina-wisly",
+  "run_id": "wallpapers-20261225T1638Z-claude-dolina-wisly",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-dolina-wisly/base_reference.png",
+    "bytes": 2193194,
+    "sha256": "18942e870c40308a07e26cc95b06641024e2c5e167fe840fb18867247499a8d9",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 296944,
+    "partial_alpha_pixels": 4129,
+    "opaque_pixels": 1272279
+  },
+  "stage": "SURFACE",
+  "version": "wisla-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-dolina-wisly/wetness_mask.png",
+      "bytes": 141170,
+      "sha256": "f11c9c7761a2eda81dba9e3fdc0d88663a3aadd86b74cc59c4f15861abcfd3d8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 178,
+      "transparent_pixels": 799397,
+      "partial_alpha_pixels": 773955,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-dolina-wisly/snow_cover_back.png",
+      "bytes": 1142141,
+      "sha256": "de258ca5fc36c253b2e67edca96f5d1e0cb2324b34a08266ccb2ac8f88fb58ad",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 245,
+      "transparent_pixels": 843300,
+      "partial_alpha_pixels": 730052,
+      "opaque_pixels": 0,
+      "role": "Śnieg na równinie, wyspie, brzegach i suchym piasku."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-dolina-wisly/snow_cover_front.png",
+      "bytes": 157401,
+      "sha256": "225553ce142d8646ef081ba9cbf6a62841bc9766310d00eb35cf8aef9abe3ab0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 245,
+      "transparent_pixels": 1480537,
+      "partial_alpha_pixels": 92815,
+      "opaque_pixels": 0,
+      "role": "Śnieg na najbliższej łasze i trawach, z wystającymi źdźbłami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-dolina-wisly/water_mask.png",
+      "bytes": 13989,
+      "sha256": "d144857e1aeebcc80d938c1828f111d6e6c0e4350639095ce7ab7fa2ccbce9a0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1070977,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 502375,
+      "role": "Rzeka, zatoka wyspy, rów i mała laguna."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "sand",
+      "name": "piasek łach",
+      "rgb": [
+        230,
+        190,
+        90
+      ],
+      "wettability": 0.7,
+      "pixels": 180242,
+      "gloss": "mat"
+    },
+    {
+      "id": "grass",
+      "name": "łąki, szuwary i pola",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 508074,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "dalekie lasy i zadrzewienia",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.5,
+      "pixels": 85639,
+      "gloss": "mat"
+    }
+  ],
+  "unwettable": "Rzeka ma alfę 0. Drzewa ciemnieją w kompozytorze jak rośliny.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back (brak)",
+    "crowns_<season>_back",
+    "fog_far / rain far",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "fog_near",
+    "trunks_front",
+    "crowns_<season>_front",
+    "BASE front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "rain near"
+  ],
+  "occlusion": "Śnieg nie leży na wodzie. Drzewa są rysowane nad śniegiem łąki.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "rzeka",
+      "mokre krawędzie łach",
+      "gałęzie drzew"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; lokalnych świateł nie ma.",
+  "wet_reflection": "Brak bruku, więc kompozytor nie liczy odbić.",
+  "water": {
+    "present": true,
+    "mask": "assets/wallpapers/scenes/region-dolina-wisly/water_mask.png",
+    "pixels": 502375,
+    "freezing": "poza zakresem assets-v1; rzeka zostaje otwarta"
+  },
+  "tolerated": [
+    "Deszcz nie rysuje kręgów na wodzie.",
+    "Śnieg na dalekich lasach jest uproszczony: jasność koron, bez osobnych czap.",
+    "Gałęzie drzew nie mają zimą śniegu."
+  ],
+  "checks": {
+    "snow_on_water_px": 0,
+    "wetness_on_water_px": 0,
+    "snow_outside_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_wisla_surface.py",
+      "bytes": 3523,
+      "sha256": "8b2c98d2da799126c658478821ffe27fdd81235890feb266c6921a34269d5fbf",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_wisla_plants.py",
+      "bytes": 11123,
+      "sha256": "2656cad55b30b479021be1c664cc6a795c1aff43ffd4689cd71fa34565ac7850",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-dolina-wisly/previews/winter_clear_snow.png",
+      "bytes": 2094450,
+      "sha256": "e256e3dbccdb1ad572514bf80107eddc2aaf97d2db0ba1066135ef2fb6cf9626",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wisla-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 1577194,
+      "sha256": "fe2fdd2fca8fd673c46000db83ba02a1e3b12da98633d19bc62094197e346589",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wisla-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1481283,
+      "sha256": "6eb57a8f4851c1fe6c46e4b968e5904af99e7367e4259a818914dc0c1a5c7dbf",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [],
+  "license_note": "Krajobraz, liście, śnieg i maski: materiał projektu (własny master sceny region-dolina-wisly), bez pikseli cudzych zdjęć.\nWarstwa trunks_front.png i wszystkie złożenia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nBezlistne drzewa pochodzą ze zdjęć: Horst Bechtel, https://commons.wikimedia.org/wiki/File:2021_Elv.,neue_Kaiserlinde_am_28.01.21-3.jpg; PanRedaktor, https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg.\nPrzy użyciu podaj autorów, link do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: vegetation_anchors.json."
+}
