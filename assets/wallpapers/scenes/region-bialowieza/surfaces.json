@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-bialowieza",
+  "run_id": "wallpapers-20261225T1238Z-claude-bialowieza",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-bialowieza/base_reference.png",
+    "bytes": 3537906,
+    "sha256": "a3d0caea2068c89ee4ca685d7ce326a4659c032f11d96acec6cc198497be3c89",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 1,
+    "alpha_max": 255,
+    "transparent_pixels": 0,
+    "partial_alpha_pixels": 451109,
+    "opaque_pixels": 1122243
+  },
+  "stage": "SURFACE",
+  "version": "bialowieza-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/wetness_mask.png",
+      "bytes": 120133,
+      "sha256": "d5962fc3f98e1dcd78ec75013685b249eaa13d6d790128260958e0ca8da20715",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 153,
+      "transparent_pixels": 620278,
+      "partial_alpha_pixels": 953074,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/snow_cover_back.png",
+      "bytes": 1181457,
+      "sha256": "70ce1f67414d3e1b0c5577117224c71f9d1a2e47a34542b42e7528a53f633c74",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 905304,
+      "partial_alpha_pixels": 668021,
+      "opaque_pixels": 27,
+      "role": "Śnieg na polanie i kłodach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/snow_cover_front.png",
+      "bytes": 973198,
+      "sha256": "a874e8ff6d4755713427b1de291bc32517d3ff02d865deac22bf70fe3b37713c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1059085,
+      "partial_alpha_pixels": 514240,
+      "opaque_pixels": 27,
+      "role": "Śnieg na zwalonym olbrzymie, prawej kłodzie, bliskiej ściółce i u stóp drzew."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "litter",
+      "name": "ściółka",
+      "rgb": [
+        120,
+        70,
+        40
+      ],
+      "wettability": 0.6,
+      "pixels": 512226,
+      "max_darkening": 0.22,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "martwe drewno i kora",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.6,
+      "pixels": 394782,
+      "max_darkening": 0.22,
+      "gloss": "mat"
+    },
+    {
+      "id": "moss",
+      "name": "mech",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 46066,
+      "max_darkening": 0.14,
+      "gloss": "mat"
+    }
+  ],
+  "unwettable": "Daleki las i stojące pnie nie mają maski; ciemnieją razem z niebem.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "near fog",
+    "trunks_front",
+    "crowns_<season>_front",
+    "BASE front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "near precipitation"
+  ],
+  "occlusion": "Śnieg z planu front jest powtórzony w snow_cover_front, rysowanej po BASE front.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe pnie żywych drzew",
+      "boki i spód kłód"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; lokalnych świateł nie ma.",
+  "wet_reflection": "Brak nawierzchni, która mogłaby odbijać.",
+  "water": {
+    "present": false
+  },
+  "tolerated": [
+    "Deszcz nie rysuje rozbryzgów, bo w kadrze nie ma bruku.",
+    "Liście przebijające przez śnieg są dość równomierne.",
+    "Na gałęziach w oddali nie ma śniegu.",
+    "Dolne krawędzie kłód są na śniegu gładko wycięte."
+  ],
+  "checks": {
+    "snow_outside_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_bialowieza_surface.py",
+      "bytes": 5307,
+      "sha256": "3ae11fc2b41c1b7672ded2f4731bbfe73808e103e201736394756faed880c597",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_bialowieza_plants.py",
+      "bytes": 7383,
+      "sha256": "0fb313bcc898b0eeb775010e39b5075410aff971df27b3659f889b2a03547ce0",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/previews/winter_clear_snow.png",
+      "bytes": 2867549,
+      "sha256": "302c56381235aad277b34023e0257e8d0ccac62dbcd69c04eba97f4f4048015b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialowieza-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 2185020,
+      "sha256": "dc9c589f8b991a88999eb2d0fcfd805a579395477dc97f842291958f515cfcfa",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialowieza-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 2607355,
+      "sha256": "936a4a992d6840bda98030698493c6f198ba0e5767b3fbcbaa34a7ea37a7b209",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; camera.json (material_inventory.water)"
+    }
+  ],
+  "license_note": "Materiał projektu: własny master z 9.12.2026 i własne drzewo vegetation_tree_bare_01, bez pikseli cudzych zdjęć. Zdjęcia referencyjne służą tylko do sprawdzenia wyglądu; autorów wymienia reference.json."
+}

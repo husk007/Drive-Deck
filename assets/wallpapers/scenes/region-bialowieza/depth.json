@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-bialowieza",
+  "run_id": "wallpapers-20261225T1238Z-claude-bialowieza",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "bialowieza-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE z dokładnością do 1/255.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/occlusion_back.png",
+      "bytes": 338288,
+      "sha256": "91f5cd8a7bbc5259d0acd0d3e60e3dbf9b46853a4fe81a465dfabe42bf7d7779",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 1,
+      "alpha_max": 255,
+      "transparent_pixels": 0,
+      "partial_alpha_pixels": 1377585,
+      "opaque_pixels": 195767,
+      "role": "Bezlistny las za polaną."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/occlusion_main.png",
+      "bytes": 21258,
+      "sha256": "b0fb7108c7e71b626028fe1bf3fdaeec4936386ec7d860ed8718997424f81d96",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 636565,
+      "partial_alpha_pixels": 25906,
+      "opaque_pixels": 910881,
+      "role": "Polana ze ściółką i kłodami, także pod bliskim planem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-bialowieza/occlusion_front.png",
+      "bytes": 26669,
+      "sha256": "db1326068f57464d0d85dcc27f7129dcfc2842e3b2498ea259668e047d5ce0c3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 795453,
+      "partial_alpha_pixels": 12575,
+      "opaque_pixels": 765324,
+      "role": "Zwalony olbrzym, prawa kłoda i ściółka przed nimi."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main + front"
+  },
+  "effect_rules": {
+    "far_fog": "między crowns_<season>_back i main: zasłania las za polaną, nie polanę",
+    "near_fog": "między main i trunks_front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed całością"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_bialowieza_base_depth.py",
+      "bytes": 1561,
+      "sha256": "57337e7700df979a3884431c82bca7b5b605c430d4f5758f8f5204ba1d8eeca2",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_bialowieza_base_v2.py",
+      "bytes": 24291,
+      "sha256": "7441192eee9e82d2d4bea884551248f06a0ebcb04efa8b9186ba29895588074f",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/bialowieza-depth-v1-20261225/fog-behind-clearing.png",
+      "bytes": 3010318,
+      "sha256": "ca8c257de3de7a257f4b35db8ff273dd122a81bb0f60bda9d4ceb82dddd32cfc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialowieza-depth-v1-20261225/fog-behind-fallen-giant.png",
+      "bytes": 2979830,
+      "sha256": "c0c04b3a44205bf8c08341d44358a3a2116d96ff62f88f6246a90e00b435dbc7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialowieza-depth-v1-20261225/particles-behind-clearing-night.png",
+      "bytes": 2296147,
+      "sha256": "8d7b13b7b96a70e8c66694c4db0d79d145ed6148372535ea362c00b2be9d7584",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 1,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Granica polany i dalekiego lasu jest umowna.",
+    "Bliska mgła przechodzi za bliskimi pniami i zwalonym olbrzymem, więc te pnie zostają ciemne."
+  ],
+  "license_note": "Materiał projektu: własny master z 9.12.2026 i własne drzewo vegetation_tree_bare_01, bez pikseli cudzych zdjęć. Zdjęcia referencyjne służą tylko do sprawdzenia wyglądu; autorów wymienia reference.json."
+}
