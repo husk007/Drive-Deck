@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "walbrzych-ksiaz:QA",
+  "run_id": "wallpapers-20261225T0338Z-claude-walbrzych",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T04:10:22Z",
+  "remote_readback": {
+    "commit": "abba54ffc47ca45e2f0634821d58d24398773764",
+    "matched": 43,
+    "total": 43,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T04:10:22Z"
+  },
+  "checks": [
+    {
+      "name": "23 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/walbrzych-ksiaz/lamps_mask.png",
+        "assets/wallpapers/scenes/walbrzych-ksiaz/crowns_winter_back.png",
+        "assets/wallpapers/scenes/walbrzych-ksiaz/crowns_winter_front.png",
+        "assets/wallpapers/scenes/walbrzych-ksiaz/water_mask.png",
+        "assets/wallpapers/scenes/walbrzych-ksiaz/trunks_back.png"
+      ]
+    },
+    {
+      "name": "Hashe 87 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Bryła zamku obejrzana obok trzech miniatur tej samej panoramy",
+      "result": "PASS",
+      "evidence": "kolejność brył, wieże i arkady zgodne; różnice w tolerated"
+    },
+    {
+      "name": "Krawędzie wież, latarni i dachów na jasnym i ciemnym tle w powiększeniu 3x",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png i podgląd roboczy"
+    },
+    {
+      "name": "Sześć złożeń i dwa złożenia nocne obejrzane w pełnym kadrze",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/walbrzych-surface-v1-20261225"
+    },
+    {
+      "name": "Mgła i cząstki między planami",
+      "result": "PASS",
+      "evidence": "candidates/walbrzych-depth-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Zbyt duży i ciasno skadrowany zamek zmniejszony, las przedłużony po bokach i na dole.",
+    "Za niska główna wieża z ciemnym hełmem poprawiona.",
+    "Powtórzona balustrada przy prawej krawędzi usunięta.",
+    "Twarde krawędzie między dalekim a bliskim lasem, widoczne we mgle i na śniegu, usunięte.",
+    "Obce pnie, które zlewały się z lasem, zastąpione konarami z własnego mastera.",
+    "Fioletowe tło za balustradą dostało barwy pór roku."
+  ],
+  "tolerated": [
+    "Styl lasu z liśćmi jest bardziej malarski niż mury.",
+    "Dachy są ceglaste według zapisanej referencji; na starszych zdjęciach z Commons są zielone lub szare.",
+    "Gatunki drzew są umowne, a miejsca pojedynczych koron przybliżone.",
+    "Iluminacja i wybór świecących okien są umowne.",
+    "Las jest jednym planem, choć schodzi w dół doliny.",
+    "Las po bokach powtarza fragmenty tego samego mastera.",
+    "Lukarny środkowego skrzydła zachowały mur pruski z mastera.",
+    "Skrzydło barokowe jest pokazane prawie na wprost, a jego bok zaznacza tylko cień.",
+    "Taras z balustradą po prawej i skała są umowne.",
+    "Wygląd porównano tylko z trzema miniaturami 250 px, więc drobne detale elewacji są przybliżone.",
+    "Zamek jest jednym planem, więc bliska mgła zakrywa wieże i skrzydła jednakowo.",
+    "Zimozielone świerki tylko lekko zmieniają odcień.",
+    "trunks_front.png powtarza jasne konary z terrain_near.png w tym samym miejscu, bo pojedynczych drzew zwartego lasu nie da się rozdzielić.",
+    "Śnieg na lesie jest uproszczony: leży na jasnych krawędziach konarów, bez zasp na dnie lasu."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}
