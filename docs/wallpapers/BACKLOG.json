@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 556,
-    "REWORK": 1,
+    "REWORK": 0,
     "BLOCKED": 0,
     "TODO": 10,
     "N_A": 43
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-25",
   "status_counts": {
     "DONE": 556,
-    "REWORK": 1,
+    "REWORK": 0,
     "TODO": 10,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "N_A": 43
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -87600,7 +87600,7 @@
       "id": "region-mazowsze:BASE",
       "scene_id": "region-mazowsze",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-mazowsze:REF"
       ],
@@ -87628,13 +87628,33 @@
         "2026-12-11: native full SHA-256 and exact 806-pixel RGB crop verified against local foreground; 60 soil->grass, 44 mixed soil->unassigned, 1 soil retained; no outside changes or reconstruction/composite differences. Reversible V3 diagnostic only. docs/wallpapers/audit/2026-12-11/mazowsze-source-contact-v3.json"
       ],
       "queue_order": 600,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
       "updated_at": "2026-12-11T12:00:00Z",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
-        "previous_status": "TODO",
+        "previous_status": "REWORK",
         "progress_evidence_required": true,
         "active_method": null,
         "next_action": "Keep exact RGB master, V2 foreground and source-verified V3 material delta. Do not iterate further on these 105 pixels or repeat wetness/crop diagnostics; 44 mixed pixels intentionally unassigned until complete neutral ground/vegetation geometry and source-specific mixed-material method. Prioritize a new isolated Zulawy/Hiellego artistic donor or independent scene with real source. No camera freeze or BASE/SURFACE DONE.",
@@ -87983,7 +88003,8 @@
             "unchanged_at": "2519efd966ca0ff174ddf7ffc7383c6a77f1ff5c"
           },
           "decision": "USE_EXISTING_MASTER_NO_DUPLICATE_GENERATION"
-        }
+        },
+        "claimed_from_status": "REWORK"
       }
     },
     {
@@ -88003,7 +88024,28 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 601
+      "queue_order": 601,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-mazowsze:TRUNKS",
@@ -88024,7 +88066,28 @@
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
       ],
-      "queue_order": 602
+      "queue_order": 602,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-mazowsze:SPRING",
@@ -88049,7 +88112,28 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 603
+      "queue_order": 603,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-mazowsze:SUMMER",
@@ -88074,7 +88158,28 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 604
+      "queue_order": 604,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-mazowsze:AUTUMN",
@@ -88099,7 +88204,28 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 605
+      "queue_order": 605,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-mazowsze:WINTER",
@@ -88124,7 +88250,28 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 606
+      "queue_order": 606,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-mazowsze:LIGHT",
@@ -88148,7 +88295,28 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 607
+      "queue_order": 607,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-mazowsze:SURFACE",
@@ -88177,7 +88345,28 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 608
+      "queue_order": 608,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-mazowsze:PREVIEW",
@@ -88212,7 +88401,28 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 609
+      "queue_order": 609,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-mazowsze:QA",
@@ -88233,7 +88443,28 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 610
+      "queue_order": 610,
+      "lease": {
+        "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+        "acquired_at": "2026-12-25T17:38:42Z",
+        "heartbeat_at": "2026-12-25T17:38:42Z",
+        "expires_at": "2026-12-25T20:58:42Z",
+        "source_commit": "539880552acb107b23f77d0cfc2e76fd8b8c64cf",
+        "task_ids": [
+          "region-mazowsze:BASE",
+          "region-mazowsze:DEPTH",
+          "region-mazowsze:TRUNKS",
+          "region-mazowsze:SPRING",
+          "region-mazowsze:SUMMER",
+          "region-mazowsze:AUTUMN",
+          "region-mazowsze:WINTER",
+          "region-mazowsze:LIGHT",
+          "region-mazowsze:SURFACE",
+          "region-mazowsze:PREVIEW",
+          "region-mazowsze:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     }
   ],
   "last_quality_audit": {
