@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-mazury",
+  "run_id": "wallpapers-20261225T0937Z-claude-mazury",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "mazury-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-mazury/occlusion_back.png",
+      "bytes": 15806,
+      "sha256": "e3b8baa3b49c899bf11943cad05a827a4a9cd068193157667088fd39e7e5bfc2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1540814,
+      "partial_alpha_pixels": 5277,
+      "opaque_pixels": 27261,
+      "role": "Daleki brzeg i cyple."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-mazury/occlusion_main.png",
+      "bytes": 7129,
+      "sha256": "c3b6df7d60cf9913cda5a78febebeea730c7393e89c77b7aab684164ab1aa919",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 711083,
+      "partial_alpha_pixels": 176,
+      "opaque_pixels": 862093,
+      "role": "Jezioro razem z bliskimi brzegami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-mazury/occlusion_front.png",
+      "bytes": 16418,
+      "sha256": "931cb432c60b6fb457820e638e809345899c231fa32ea5b8a91137bf05a5e41c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1435417,
+      "partial_alpha_pixels": 4154,
+      "opaque_pixels": 133781,
+      "role": "Dwa bliskie brzegi."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main + front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania dalekie brzegi, nie jezioro",
+    "near_fog": "między main i front; trzcinowiska na wodzie (wiersze do 530) leżą pod nią, trzciny na brzegach nad nią",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_mazury_base_depth.py",
+      "bytes": 1541,
+      "sha256": "52de65d91265cf35d73a74e6c48cc053af861cee171e40a432c7589937d6da3e",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_mazury_base_v2.py",
+      "bytes": 15073,
+      "sha256": "b5d4ffcdcc8ed8c480ce56c302ee6728ab3a94f60be6a8d7185795688027735c",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/mazury-depth-v1-20261225/fog-before-far-shore.png",
+      "bytes": 1215429,
+      "sha256": "0d222ff249be08989e9b8583fbd32730104b792ebd0938685f14ff5f393a4ed2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/mazury-depth-v1-20261225/fog-behind-banks.png",
+      "bytes": 1235643,
+      "sha256": "5e97b466f348960bdaa78428718c4346eab4d4b04ea546edf35d145c46b4a700",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/mazury-depth-v1-20261225/particles-before-far-shore-night.png",
+      "bytes": 968958,
+      "sha256": "60fdadcbc023180995e04ef50e6fed76dfd59123d8b5703a755f8b7bd7c1ff1a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Całe jezioro jest jednym planem, więc bliska mgła zakrywa je jednakowo."
+  ],
+  "license_note": "Materiał projektu: własny master sceny region-mazury, bez pikseli cudzych zdjęć. Zdjęcia referencyjne służą tylko do sprawdzenia wyglądu; autorów wymienia reference.json."
+}
