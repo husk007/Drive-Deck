@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "region-roztocze:QA",
+  "run_id": "wallpapers-20261225T1339Z-claude-roztocze",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T13:56:03Z",
+  "remote_readback": {
+    "commit": "69c9b9b7ec3816830a4a132f60c71530e12181b3",
+    "matched": 41,
+    "total": 41,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T13:56:03Z"
+  },
+  "checks": [
+    {
+      "name": "22 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-roztocze/crowns_winter_front.png",
+        "assets/wallpapers/scenes/region-roztocze/trunks_back.png",
+        "assets/wallpapers/scenes/region-roztocze/windows_mask.png",
+        "assets/wallpapers/scenes/region-roztocze/lamps_mask.png",
+        "assets/wallpapers/scenes/region-roztocze/light_on_surfaces.png",
+        "assets/wallpapers/scenes/region-roztocze/light_glow.png",
+        "assets/wallpapers/scenes/region-roztocze/lighting.json"
+      ],
+      "not_applicable_stages": [
+        "LIGHT"
+      ]
+    },
+    {
+      "name": "Hashe 81 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Zgodność ze zdjęciem referencyjnym",
+      "result": "PASS",
+      "evidence": "Obejrzano zdjęcie 600 × 600: pomost schodzący do plaży, staw ze skośnym dalekim brzegiem, szeroka łąka trzcinowa z krzewami, las na horyzoncie i drzewo po lewej są w kadrze."
+    },
+    {
+      "name": "Pełny kadr BASE i sześć złożeń",
+      "result": "PASS",
+      "evidence": "obejrzane base-composite-day.png i wszystkie pliki previews/"
+    },
+    {
+      "name": "Krawędzie balustrad, lasu i liści na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "alpha_contact_sheet.png i powiększenia 2–3×; bez purpurowego zafarbu"
+    },
+    {
+      "name": "Przesłony",
+      "result": "PASS",
+      "evidence": "mgła i drobiny widoczne przez prześwity balustrad, zasłonięte przez łąkę i pomost"
+    },
+    {
+      "name": "Śnieg i mokre powierzchnie",
+      "result": "PASS",
+      "evidence": "dzień i noc; brak śniegu na wodzie i pionowych słupkach"
+    }
+  ],
+  "resolved_defects": [
+    "Czarny pas na pniu drzewa po błędnym pomiarze szerokości kory.",
+    "Fragmenty balustrady w łatach piasku.",
+    "Lustrzana symetria i pionowy szew w kępach trawy przy lewej krawędzi.",
+    "Jasna kreska wzdłuż dalekiego brzegu.",
+    "Ostra granica odbicia na mokrym pokładzie."
+  ],
+  "tolerated": [
+    "Deszcz nie rysuje kręgów na wodzie ani rozbryzgów na piasku.",
+    "Drobne fale są nieruchome i należą do wody w BASE.",
+    "Drzewa liściaste i krzewy w oddali zachowują zimą pełny kształt koron; zmienia się tylko barwa.",
+    "Gatunek drzewa jest umowny; kora pochodzi z pnia ze sceny białowieskiej i powyżej źródła jest odbita w pionie.",
+    "Gatunki są umowne: trzcina, sosna, brzoza i inne drzewa liściaste.",
+    "Gałązki i liście to obrócone końce koron innych drzew projektu; nie widać konarów łączących je z pniem.",
+    "Kępy trawy przy lewej krawędzi powtarzają kępy obok.",
+    "Mech u podstawy pnia zostaje przez cały rok, choć zdjęcie go nie pokazuje.",
+    "Pień i gałązki zimą nie mają śniegu.",
+    "Plaża jest gładsza niż na zdjęciu, bez śladów stóp.",
+    "Pomost pochodzi z mastera: dwie proste balustrady, bez zakrętu i drugiej barierki po lewej stronie zdjęcia.",
+    "Proporcje odczytano na oko z małego zdjęcia (600 × 600); kadr 16:9 jest szerszy, więc boki plaży i łąki są umowne.",
+    "Rzędy trzcin i fragmenty piasku powtarzają się w różnych układach.",
+    "Wiosną trzciny mają letni kształt i wiechy.",
+    "Łąka, staw i plaża są jednym planem, więc bliska mgła zakrywa je jednakowo.",
+    "Śnieg na lesie i trzcinach jest uproszczony: jasność koron i wiech, bez osobnych czap."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}
