@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "region-kaszuby:QA",
+  "run_id": "wallpapers-20261225T1038Z-claude-kaszuby",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T11:07:01Z",
+  "remote_readback": {
+    "commit": "b99668bcb3340c17ed07ad23b2b1323a855700f6",
+    "matched": 35,
+    "total": 35,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T11:07:01Z"
+  },
+  "checks": [
+    {
+      "name": "17 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-kaszuby/architecture.png",
+        "assets/wallpapers/scenes/region-kaszuby/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/region-kaszuby/crowns_spring_front.png",
+        "assets/wallpapers/scenes/region-kaszuby/crowns_summer_front.png",
+        "assets/wallpapers/scenes/region-kaszuby/crowns_winter_front.png",
+        "assets/wallpapers/scenes/region-kaszuby/trunks_back.png",
+        "assets/wallpapers/scenes/region-kaszuby/trunks_front.png",
+        "assets/wallpapers/scenes/region-kaszuby/vegetation_anchors.json",
+        "assets/wallpapers/scenes/region-kaszuby/windows_mask.png",
+        "assets/wallpapers/scenes/region-kaszuby/lamps_mask.png",
+        "assets/wallpapers/scenes/region-kaszuby/light_on_surfaces.png",
+        "assets/wallpapers/scenes/region-kaszuby/light_glow.png",
+        "assets/wallpapers/scenes/region-kaszuby/lighting.json"
+      ],
+      "not_applicable_stages": [
+        "TRUNKS",
+        "LIGHT"
+      ]
+    },
+    {
+      "name": "Hashe 69 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Pełny kadr BASE i krawędzie w powiększeniu",
+      "result": "PASS",
+      "evidence": "candidates/kaszuby-base-v2-20261225/base-composite-day.png, base-composite-night.png; previews/alpha_contact_sheet.png; krawędzie na jasnym i ciemnym tle"
+    },
+    {
+      "name": "Zgodność z Jeziorem Ostrzyckim widzianym z Jastrzębiej Góry",
+      "result": "PASS",
+      "evidence": "porównano z obejrzanym zdjęciem kanonicznym: łan łubinu, kręte jezioro, dwa zalesione cyple, niski półwysep, prawie płaski horyzont"
+    },
+    {
+      "name": "Kolejność planów",
+      "result": "PASS",
+      "evidence": "candidates/kaszuby-depth-v1-20261225"
+    },
+    {
+      "name": "Cztery pory roku, śnieg, deszcz, mgła i noc",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/kaszuby-surface-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Magentowe tło",
+    "Niski punkt widzenia zamiast wysokiego",
+    "Uproszczona zatoka i schodkowa linia brzegu",
+    "Zielony fragment brzegu w warstwie wody",
+    "Brak łubinów i osobnej roślinności sezonowej"
+  ],
+  "tolerated": [
+    "Deszcz nie rysuje kręgów na wodzie ani rozbryzgów na łące.",
+    "Drobne fale i ciemniejszy pas pod brzegiem są nieruchome i należą do wody w BASE.",
+    "Drzewa liściaste zimą zachowują pełny kształt koron; zmienia się tylko barwa.",
+    "Gatunki drzew są umowne.",
+    "Jezioro i oba cyple są jednym planem, więc bliska mgła zakrywa je jednakowo.",
+    "Kadr jest szerszy niż na zdjęciu i ma więcej nieba, żeby zostało miejsce na interfejs.",
+    "Las powtarza te same drzewa z mastera w różnej skali i w odbiciu lustrzanym.",
+    "Pola na wysoczyźnie są małymi, gładkimi plamami.",
+    "Pominięto młode drzewo z prawej strony zdjęcia, łódkę i pojedyncze odległe zabudowania.",
+    "Położenie cypli, pól i linii brzegu odczytano na oko ze zdjęcia o rozmiarze 640 × 427; proporcje są przybliżone.",
+    "Łubiny są modelowane, a nie malowane ani wycięte ze zdjęcia; powtarza się 18 wzorów kwiatostanów.",
+    "Śnieg na lesie jest uproszczony: jasność koron, bez osobnych czap."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9.",
+    "Zdjęcie użytkownika Gdaniec z Commons: oryginał dwa razy zwrócił 429, obejrzano tylko zdjęcie kanoniczne."
+  ]
+}
