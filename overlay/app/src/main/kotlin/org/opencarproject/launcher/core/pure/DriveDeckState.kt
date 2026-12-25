@@ -25,6 +25,10 @@ data class DriveDeckSettings(
     val useArtwork: Boolean = true,
     /** Launchable components ("package/class") shown on the car screen, in this order. */
     val carApps: List<String> = emptyList(),
+    /** Local news on the car screen (full articles, scrolling by length). */
+    val showNews: Boolean = true,
+    /** Christmas wallpaper in the festive period ([HolidayRules]), whatever the place. */
+    val showFestive: Boolean = true,
 ) {
     val isDemo: Boolean get() = demoDayPhase != null || demoSeason != null || demoSky != null
 
@@ -40,6 +44,8 @@ data class WallpaperState(
     val sky: SkyCondition,
     val weatherFreshness: WeatherFreshness,
     val isDemo: Boolean,
+    /** Draw the Christmas scene instead of the place's landscape (place, weather, news unchanged). */
+    val festive: Boolean = false,
 )
 
 object DriveDeckRules {
@@ -126,6 +132,7 @@ object DriveDeckRules {
         observedSky: SkyCondition,
         freshness: WeatherFreshness,
         remembered: RegionalScene? = null,
+        festivePeriod: Boolean = false,
     ): WallpaperState {
         val (scene, source) = scene(settings.manualSceneId, located, remembered)
         val usableSky = if (freshness == WeatherFreshness.UNAVAILABLE) SkyCondition.UNKNOWN else observedSky
@@ -137,6 +144,7 @@ object DriveDeckRules {
             sky = settings.demoSky ?: usableSky,
             weatherFreshness = if (settings.demoSky != null) WeatherFreshness.DEMO else freshness,
             isDemo = settings.isDemo,
+            festive = festivePeriod && settings.showFestive,
         )
     }
 

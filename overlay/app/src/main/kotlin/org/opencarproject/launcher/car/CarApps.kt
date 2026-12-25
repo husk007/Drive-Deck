@@ -22,6 +22,21 @@ object CarApps {
             .sortedBy { it.label.lowercase() }
     }
 
+    /** The launcher activity of [packageName] (e.g. the navigation app), if it has one. */
+    fun forPackage(context: Context, packageName: String): CarApp? {
+        val pm = context.packageManager
+        val component = pm.getLaunchIntentForPackage(packageName)?.component ?: return null
+        val label = runCatching { pm.getActivityInfo(component, 0).loadLabel(pm).toString() }.getOrDefault(packageName)
+        return CarApp(component, label)
+    }
+
+    /** Map apps tried for the "Maps" button when nothing is guiding, in this order. */
+    private val MAP_APPS = listOf("com.google.android.apps.maps", "com.waze", "com.here.app.maps", "cz.seznam.mapy", "net.osmand", "net.osmand.plus")
+
+    /** The app that is guiding ([activePackage]) or else the first installed map app. */
+    fun navigationApp(context: Context, activePackage: String?): CarApp? =
+        (listOfNotNull(activePackage) + MAP_APPS).firstNotNullOfOrNull { forPackage(context, it) }
+
     /** Picked components that are still installed, in the saved order. */
     fun resolve(context: Context, saved: List<String>): List<CarApp> {
         val pm = context.packageManager

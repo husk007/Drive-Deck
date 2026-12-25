@@ -31,14 +31,21 @@ import org.opencarproject.launcher.core.pure.WallpaperState
 import kotlin.random.Random
 
 /** Bitmaps converted once for Compose drawing. */
-class PreparedArt(sky: Bitmap?, foreground: Bitmap?, moon: Bitmap? = null, moonHalo: Bitmap? = null) {
-    val sky: ImageBitmap? = sky?.asImageBitmap()
-    val foreground: ImageBitmap? = foreground?.asImageBitmap()
-    val moon: ImageBitmap? = moon?.asImageBitmap()
-    val moonHalo: ImageBitmap? = moonHalo?.asImageBitmap()
-
+class PreparedArt private constructor(
+    val sky: ImageBitmap?,
+    val foreground: ImageBitmap?,
+    val moon: ImageBitmap?,
+    val moonHalo: ImageBitmap?,
     /** Per column (96 across), the first opaque row of the foreground as a fraction of its height. */
-    val skyline: FloatArray? = foreground?.let(::skylineOf)
+    val skyline: FloatArray?,
+) {
+    constructor(sky: Bitmap?, foreground: Bitmap?, moon: Bitmap? = null, moonHalo: Bitmap? = null) : this(
+        sky?.asImageBitmap(), foreground?.asImageBitmap(), moon?.asImageBitmap(), moonHalo?.asImageBitmap(),
+        foreground?.let(::skylineOf),
+    )
+
+    /** Same sky and Moon textures, no landscape (for the festive scene, drawn as vectors). */
+    fun withoutForeground(): PreparedArt = PreparedArt(sky, null, moon, moonHalo, null)
 }
 
 /** Where the painted foreground starts in each column: the open sky lies above it. */
@@ -137,6 +144,10 @@ internal fun DrawScope.drawWallpaper(
     art: PreparedArt? = null,
     veil: Boolean = true,
 ) {
+    if (state.festive && art?.foreground != null) {
+        drawWallpaper(state, env, horizonFraction, art.withoutForeground(), veil)
+        return
+    }
     val horizon = size.height * horizonFraction
     val base = seasonalColors(colors(state.dayPhase), state.season)
     val overcast = if (state.dayPhase == DayPhase.NIGHT) Color(0xFF1A2230) else Color(0xFF5E6872)
@@ -162,7 +173,9 @@ internal fun DrawScope.drawWallpaper(
     drawClouds(state.sky, state.dayPhase, horizon)
 
     val foreground = art?.foreground
-    if (foreground != null) {
+    if (state.festive) {
+        drawFestiveScene(horizon, state.dayPhase)
+    } else if (foreground != null) {
         val tint = SceneArt.tint(state.dayPhase, state.sky)
         drawCover(
             foreground,
@@ -188,6 +201,8 @@ internal fun DrawScope.drawWallpaper(
         SkyCondition.SNOW -> drawSnow()
         else -> Unit
     }
+    // Christmas: always a light snowfall (heavier when it really snows, drawn above).
+    if (state.festive && state.sky != SkyCondition.SNOW) drawFestiveSnow()
 
     // Readability veil: central icons/text must remain dominant over decoration.
     if (veil) {

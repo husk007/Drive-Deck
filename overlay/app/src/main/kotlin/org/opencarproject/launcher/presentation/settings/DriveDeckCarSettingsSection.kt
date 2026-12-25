@@ -17,6 +17,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,6 +43,7 @@ import org.opencarproject.launcher.car.CarApp
 import org.opencarproject.launcher.car.CarApps
 import org.opencarproject.launcher.core.pure.DriveDeckSettings
 import org.opencarproject.launcher.data.source.DriveDeckPreferences
+import org.opencarproject.launcher.shizuku.PlayInstaller
 import org.opencarproject.launcher.shizuku.ShizukuBridge
 import org.opencarproject.launcher.shizuku.ShizukuStatus
 import androidx.lifecycle.Lifecycle
@@ -63,6 +65,15 @@ fun DriveDeckCarSettingsSection() {
     var message by remember { mutableStateOf<String?>(null) }
     var picking by remember { mutableStateOf(false) }
     var confirmReinstall by remember { mutableStateOf(false) }
+    val fromPlay = remember(status, message) { PlayInstaller.isFromPlay(context) }
+
+    // A DriveDeck update from a file resets the installer and Android Auto hides the app again:
+    // restore it here too (the update receiver may have run before Shizuku was up).
+    LaunchedEffect(status) {
+        if (status == ShizukuStatus.READY && PlayInstaller.repairIfNeeded(context)) {
+            message = context.getString(R.string.drivedeck_shizuku_play_started)
+        }
+    }
 
     // Shizuku tells us when it starts, stops or answers the permission request.
     DisposableEffect(Unit) {
@@ -104,6 +115,14 @@ fun DriveDeckCarSettingsSection() {
             OutlinedButton(onClick = { picking = true }, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.drivedeck_aa_pick))
             }
+        }
+
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.drivedeck_news), style = MaterialTheme.typography.bodyLarge)
+                Hint(stringResource(R.string.drivedeck_news_desc))
+            }
+            Switch(checked = settings.showNews, onCheckedChange = { v -> scope.launch { prefs.update { it.copy(showNews = v) } } })
         }
 
         Text(stringResource(R.string.drivedeck_shizuku_title), style = MaterialTheme.typography.titleSmall)
@@ -157,7 +176,9 @@ fun DriveDeckCarSettingsSection() {
                 Text(stringResource(R.string.drivedeck_shizuku_play))
             }
             Hint(stringResource(R.string.drivedeck_shizuku_play_desc))
+            Hint(stringResource(if (fromPlay) R.string.drivedeck_install_play else R.string.drivedeck_install_file))
         }
+        if (status != ShizukuStatus.READY && !fromPlay) Hint(stringResource(R.string.drivedeck_install_file_no_shizuku))
         if (status != ShizukuStatus.READY) MirrorFallbackSettings()
         message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary) }
         Hint(stringResource(R.string.drivedeck_origin))
@@ -187,6 +208,7 @@ fun DriveDeckCarSettingsSection() {
                         val apk = context.applicationInfo.sourceDir
                         val result = ShizukuBridge.run(context, ShizukuBridge.markInstalledFromPlayCommand(apk))
                         message = if (result.ok) {
+                            PlayInstaller.remember(context)
                             context.getString(R.string.drivedeck_shizuku_play_started)
                         } else {
                             context.getString(R.string.drivedeck_shizuku_play_failed, result.output.trim().take(160))

@@ -78,7 +78,9 @@ def apply(upstream: Path) -> None:
         '    implementation("androidx.car.app:app:1.7.0")\n'
         '    implementation("dev.rikka.shizuku:api:13.1.5")\n'
         '    implementation("dev.rikka.shizuku:provider:13.1.5")\n'
-        '    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.1")\n',
+        '    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.1")\n'
+        '    // Lenient RSS/HTML parsing for the local news on the car screen.\n'
+        '    implementation("org.jsoup:jsoup:1.17.2")\n',
     )
     replace_once(gradle, "        compose = true\n", "        compose = true\n        aidl = true\n")
     # One stable DriveDeck signature for every build (local and CI), so updates install in place.
@@ -154,6 +156,14 @@ def apply(upstream: Path) -> None:
         '                android:name="android.accessibilityservice"\n'
         '                android:resource="@xml/drivedeck_touch_service" />\n'
         "        </service>\n"
+        "        <!-- DriveDeck: after an update, keep the Play Store as installer (Android Auto menu). -->\n"
+        "        <receiver\n"
+        '            android:name="org.opencarproject.launcher.shizuku.PackageReplacedReceiver"\n'
+        '            android:exported="false">\n'
+        "            <intent-filter>\n"
+        '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n'
+        "            </intent-filter>\n"
+        "        </receiver>\n"
         "        <!-- DriveDeck: Shizuku hands its binder to DriveDeck through this provider. -->\n"
         "        <provider\n"
         '            android:name="rikka.shizuku.ShizukuProvider"\n'
