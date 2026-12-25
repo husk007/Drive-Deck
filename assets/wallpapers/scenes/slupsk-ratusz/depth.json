@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "slupsk-ratusz",
+  "run_id": "wallpapers-20261225T0238Z-claude-slupsk",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "slupsk-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/slupsk-ratusz/occlusion_back.png",
+      "bytes": 11716,
+      "sha256": "25c89f55fa33e5ee0133fb7dfb3e6de77ab6bfbcca4f6f4e3543ad8f7ab556bb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1379069,
+      "partial_alpha_pixels": 4449,
+      "opaque_pixels": 189834,
+      "role": "Domy."
+    },
+    {
+      "path": "assets/wallpapers/scenes/slupsk-ratusz/occlusion_main.png",
+      "bytes": 14834,
+      "sha256": "8ab82651b4ae99417623d1ad5d8ac49fe8e5538636cf800d299c083c9eb11017",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1197791,
+      "partial_alpha_pixels": 3219,
+      "opaque_pixels": 372342,
+      "role": "Ratusz; rozety prawego szczytu są prawdziwymi prześwitami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/slupsk-ratusz/occlusion_front.png",
+      "bytes": 6975,
+      "sha256": "cf26c4630ecd77fa5facac50d2c6545c3908628ca06b4b638d6f097b80448ca9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1355356,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 217996,
+      "role": "Posadzka, murawa i kandelabry."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front po front: drzewa rosną w kwaterach murawy przed domami; kandelabry się z nimi nie stykają"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_slupsk_base_depth.py",
+      "bytes": 1536,
+      "sha256": "2cec770efd59324178c459dd39584ad541db95a28f045bf0de1ec7fc42fdfe5d",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_slupsk_base_v2.py",
+      "bytes": 36165,
+      "sha256": "5db7f4dfdd0f03801df0b7fc61708518af4346ee3d7332be6e1350f649113dec",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/slupsk-depth-v1-20261225/fog-behind-town-hall.png",
+      "bytes": 1232818,
+      "sha256": "e480d8c2434149d4c413dda16315f9761c7d9c2a1c956da76652b2aefccfc440",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/slupsk-depth-v1-20261225/fog-before-town-hall.png",
+      "bytes": 1209265,
+      "sha256": "5cb4fc4628e88d5f996f3c4921ff2ffd4e0177152d172195e0d1daca42672d36",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/slupsk-depth-v1-20261225/particles-behind-town-hall-night.png",
+      "bytes": 937168,
+      "sha256": "a55af5b2edf1e859a10e1ee2f0b550f1baf02566cee26a95ae949eb26533623f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Ratusz jest jednym planem, więc bliska mgła zakrywa wieżę i skrzydła jednakowo."
+  ]
+}
