@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-mazowsze",
+  "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-mazowsze/base_reference.png",
+    "bytes": 1293803,
+    "sha256": "03917c3cda6ee425a17b9751149d5335a6c114c6f24c967117f89339d4f37bba",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 997325,
+    "partial_alpha_pixels": 13382,
+    "opaque_pixels": 562645
+  },
+  "stage": "SURFACE",
+  "version": "mazowsze-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-mazowsze/wetness_mask.png",
+      "bytes": 82516,
+      "sha256": "50a41caae5b79b5f06d02e0365de947541e2ac0caf8f1fd36a2691fb656121ac",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 191,
+      "transparent_pixels": 887480,
+      "partial_alpha_pixels": 685872,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-mazowsze/snow_cover_back.png",
+      "bytes": 906732,
+      "sha256": "ac99994598522893c830f9da47d9098fc9052fb78cc5e28e46271b22921cdf25",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 244,
+      "transparent_pixels": 998174,
+      "partial_alpha_pixels": 575178,
+      "opaque_pixels": 0,
+      "role": "Śnieg na polach, poboczu i drodze."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-mazowsze/snow_cover_front.png",
+      "bytes": 359414,
+      "sha256": "8b96155cb84fc39c4a36e6b675ccc76340a2b2d5cec4daa5b7aee78fd7f4cb01",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 242,
+      "transparent_pixels": 1396044,
+      "partial_alpha_pixels": 177308,
+      "opaque_pixels": 0,
+      "role": "Śnieg na najbliższym pasie, głowach i korzeniach wierzb."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "soil",
+      "name": "polna droga",
+      "rgb": [
+        230,
+        190,
+        90
+      ],
+      "wettability": 0.75,
+      "pixels": 102300,
+      "gloss": "mat"
+    },
+    {
+      "id": "grass",
+      "name": "pola, trawa i zioła",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 363821,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "pnie i dalekie zadrzewienia",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.5,
+      "pixels": 219751,
+      "gloss": "mat"
+    }
+  ],
+  "unwettable": "Witki i liście ciemnieją w kompozytorze jak rośliny.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back",
+    "crowns_<season>_back",
+    "fog_far",
+    "rain (daleki przebieg)",
+    "BASE main",
+    "ground_<season> (plan main)",
+    "snow_cover_back",
+    "fog_near",
+    "trunks_front",
+    "crowns_<season>_front",
+    "BASE front",
+    "ground_<season> (plan front)",
+    "snow_cover_front",
+    "wetness (kompozytor)",
+    "fog_near i rain (bliski przebieg)"
+  ],
+  "occlusion": "Śnieg pola leży pod pniami; śnieg na głowach i u podstaw pni rysuje snow_cover_front.png po wierzbach.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "witki",
+      "pionowa kora",
+      "część kolein"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; lokalnych świateł nie ma.",
+  "wet_reflection": "Brak bruku, więc kompozytor nie liczy odbić.",
+  "water": {
+    "present": false,
+    "mask": null
+  },
+  "tolerated": [
+    "Mokre koleiny ciemnieją, ale nie mają kałuż ani odbić.",
+    "Śnieg na dalekich zadrzewieniach jest uproszczony.",
+    "Gęste zioła na pierwszym planie dają zimą drobny, poszarpany wzór na śniegu.",
+    "Kilka liści ziół przy pierwszej wierzbie ma zimą ostre białe plamy śniegu."
+  ],
+  "checks": {
+    "snow_outside_material_px": 0,
+    "wetness_outside_material_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_mazowsze_surface.py",
+      "bytes": 4534,
+      "sha256": "b4a15b3ee68c471665daf17473d4836108a8c9ac03c95ea495a7b78c57b00b03",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_mazowsze_plants.py",
+      "bytes": 7141,
+      "sha256": "4676f9f8b6d3a38e2c74d1dc030e311affe6f87bf829ad78d6dc80d3eaf6b1d6",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_mazowsze_base_v2.py",
+      "bytes": 23389,
+      "sha256": "cec2cc904e9bfb1e290ea12ad92fb81c6def56e26c4e4e081482a572904f72d1",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-mazowsze/previews/winter_clear_snow.png",
+      "bytes": 2260806,
+      "sha256": "4090dc5a902f72e98f3293d090ec39dc2bc6175848dc20078e78de5740d79a06",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/mazowsze-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 1594879,
+      "sha256": "03ccb6fbd00fc2df3428886a2033f972704bcad1d6e096f1ea146c9965b2e31e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-mazowsze/previews/autumn_rain_wet.png",
+      "bytes": 2871063,
+      "sha256": "1a6f63ebf61e2ef826ccfb7f06fe1069630bea5782f0dccd5dcd63bbed4910c1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/mazowsze-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1924401,
+      "sha256": "c0ee55a81b38458ec274858c24205b34de7c2c51571fd22c1e50d37b7b3fd63b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/region-mazowsze/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+    }
+  ],
+  "license_note": "Wszystkie warstwy sceny: materiał projektu (własny master sceny region-mazowsze i rysunek witek wykonany kodem projektu), bez pikseli cudzych zdjęć.\nZłożenia previews/ używają materiałów shared; ich autorów i licencje wymienia shared_manifest.json."
+}

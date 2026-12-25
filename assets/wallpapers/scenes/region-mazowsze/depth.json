@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-mazowsze",
+  "run_id": "wallpapers-20261225T1738Z-claude-mazowsze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "mazowsze-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-mazowsze/occlusion_back.png",
+      "bytes": 33807,
+      "sha256": "3090cd70f396b18e5570c3e5c977d4306387ed0fc0c24b9ba72da45187ab2303",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1473845,
+      "partial_alpha_pixels": 13382,
+      "opaque_pixels": 86125,
+      "role": "Dalekie zadrzewienia i pola."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-mazowsze/occlusion_main.png",
+      "bytes": 6796,
+      "sha256": "e6e299ee98f0720f08fd8027ec92334175bbde0ada8324fff126efe2f63e1e44",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1051688,
+      "partial_alpha_pixels": 38456,
+      "opaque_pixels": 483208,
+      "role": "Pole, pobocze i droga; u góry przechodzi łagodnie w daleki plan."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-mazowsze/occlusion_front.png",
+      "bytes": 13296,
+      "sha256": "ea67fba30abd3e53a594ce329d1f0fee553efef6f373e9653e197e482c747229",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1437198,
+      "partial_alpha_pixels": 1664,
+      "opaque_pixels": 134490,
+      "role": "Najbliższy pas pobocza i drogi."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "far_fog",
+    "occlusion_main",
+    "near_fog",
+    "trunks_front",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main, front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main; miękka górna krawędź main nie zostawia szwu",
+    "near_fog": "po main, przed trunks_front; ostatni słaby przebieg po całości",
+    "precipitation": "przebieg daleki między back i main, bliski na końcu"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_mazowsze_base_depth.py",
+      "bytes": 1545,
+      "sha256": "b4844163c7fe26d5832e33be1b53c97fec1cdc5d60d29fb1f751819f416714da",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_mazowsze_base_v2.py",
+      "bytes": 23389,
+      "sha256": "cec2cc904e9bfb1e290ea12ad92fb81c6def56e26c4e4e081482a572904f72d1",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/mazowsze-depth-v1-20261225/fog-behind-field.png",
+      "bytes": 1521117,
+      "sha256": "f51ed43719bca05d936c035843f16e1d14588af2b840167d24509349bece0bbb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/mazowsze-depth-v1-20261225/fog-behind-near-strip.png",
+      "bytes": 1528986,
+      "sha256": "b7fb057bde0069bb1ec05d6820eb6343b3f35d8a8be7fa5102c1d21824a0ebbe",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Pole i droga są jednym planem, a wszystkie sześć wierzb jedną warstwą, więc mgła nie rozróżnia ich odległości."
+  ],
+  "license_note": "Wszystkie warstwy sceny: materiał projektu (własny master sceny region-mazowsze i rysunek witek wykonany kodem projektu), bez pikseli cudzych zdjęć.\nZłożenia previews/ używają materiałów shared; ich autorów i licencje wymienia shared_manifest.json."
+}
