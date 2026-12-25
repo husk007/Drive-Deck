@@ -67,9 +67,9 @@
     "tasks": 610,
     "total_tasks": 610,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "DONE": 495,
-    "REWORK": 7,
+    "REWORK": 6,
     "BLOCKED": 0,
     "TODO": 70,
     "N_A": 38
@@ -131,10 +131,10 @@
   "updated_on": "2026-12-25",
   "status_counts": {
     "DONE": 495,
-    "REWORK": 7,
+    "REWORK": 6,
     "TODO": 70,
     "REVIEW": 0,
-    "IN_PROGRESS": 0,
+    "IN_PROGRESS": 1,
     "N_A": 38
   },
   "output_contract": "expected_outputs is an ordered array of required repository paths. Per-stage descriptions are stored in OUTPUT-CONTRACTS.json. Exempt only specific outputs in qa.output_waivers with evidence; absence is not N_A.",
@@ -78295,7 +78295,7 @@
       "id": "region-jura:BASE",
       "scene_id": "region-jura",
       "stage": "BASE",
-      "status": "REWORK",
+      "status": "IN_PROGRESS",
       "dependencies": [
         "region-jura:REF"
       ],
@@ -78456,12 +78456,32 @@
       "queue_order": 528,
       "updated_at": "2026-12-03T19:04:26Z",
       "attempts": 3,
-      "lease": null,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      },
       "failure_key": "JURA_CASTLE_FRAME_AND_ROCK_OWNERSHIP",
       "resume_condition": "Keep the exact recovered original RGB and the provisional repaired role pair plus original terrain_near. The transferred opaque masonry core is only a conservative subset, not the physical wall/limestone boundary. Trace the remaining actual masonry/rock boundary from the recovered source after correcting the tower crown, adjacent facade/arch topology and tight top clearance against one documented real camera. Preserve limestone texture and the meadow path; identify vegetation and ground continuity. Re-register on geometry change, inspect actual full composites, optimize and run native Python audit plus full main readback. Do not repeat this unchanged core patch. No geometry freeze or BASE DONE.",
       "iteration": {
         "policy_version": "2026-11-29-iterative-qa-v3",
-        "state": "QUEUED",
+        "state": "ACTIVE",
         "route": "REPAIR_EXISTING",
         "previous_status": "REWORK",
         "original_failure_key": "JURA_CASTLE_FRAME_AND_ROCK_OWNERSHIP",
@@ -78490,7 +78510,8 @@
           "after": "2333 opaque masonry pixels moved from terrain_far into architecture, zero composite differences; RGB original recovered and hash verified",
           "production_ready": false
         }
-      }
+      },
+      "claimed_from_status": "REWORK"
     },
     {
       "id": "region-jura:DEPTH",
@@ -78509,7 +78530,28 @@
       "artifacts": [],
       "qa": {},
       "notes": [],
-      "queue_order": 529
+      "queue_order": 529,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-jura:TRUNKS",
@@ -78530,7 +78572,28 @@
       "notes": [
         "N_A dopiero po weryfikacji, że wybrany kadr rzeczywiście nie zawiera drzew; nie sadzić drzew na molo lub pustym zabytkowym placu."
       ],
-      "queue_order": 530
+      "queue_order": 530,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-jura:SPRING",
@@ -78555,7 +78618,28 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 531
+      "queue_order": 531,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-jura:SUMMER",
@@ -78580,7 +78664,28 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 532
+      "queue_order": 532,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-jura:AUTUMN",
@@ -78605,7 +78710,28 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 533
+      "queue_order": 533,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-jura:WINTER",
@@ -78630,7 +78756,28 @@
         "Zalegający śnieg należy do SURFACE, a opad do shared; WINTER opisuje stan zimowej roślinności i gruntu.",
         "Puste korony liściaste zimą są świadomym stanem; iglaste zachowują właściwy charakter."
       ],
-      "queue_order": 534
+      "queue_order": 534,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-jura:LIGHT",
@@ -78654,7 +78801,28 @@
         "Nie dodawać sztucznych lamp, okien i budynków do naturalnych regionów.",
         "Jeżeli żadne lokalne światło nie występuje, LIGHT może otrzymać N_A dopiero z uzasadnieniem; Słońce i Księżyc pozostają shared."
       ],
-      "queue_order": 535
+      "queue_order": 535,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-jura:SURFACE",
@@ -78683,7 +78851,28 @@
         "Mokra powierzchnia i deszcz są niezależne; śnieg zalegający i opad również.",
         "Bez automatycznego śniegu na pionowych ścianach i całej tafli rzeki; zamarzanie nie wchodzi do assets-v1."
       ],
-      "queue_order": 536
+      "queue_order": 536,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-jura:PREVIEW",
@@ -78718,7 +78907,28 @@
         "Kontrolne płaskie złożenia nie zastępują plików warstwowych.",
         "Brak implementacji animacji; podglądy służą kontroli materiałów."
       ],
-      "queue_order": 537
+      "queue_order": 537,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-jura:QA",
@@ -78739,7 +78949,28 @@
         "DONE dopiero po odczytaniu wszystkich trwałych plików, sprawdzeniu ich hashy i zaliczeniu QA.",
         "Zatwierdzenie ilustracji koncepcyjnej nie jest zatwierdzeniem produkcyjnych warstw."
       ],
-      "queue_order": 538
+      "queue_order": 538,
+      "lease": {
+        "run_id": "wallpapers-20261225T1137Z-claude-jura",
+        "acquired_at": "2026-12-25T11:37:00Z",
+        "heartbeat_at": "2026-12-25T11:37:00Z",
+        "expires_at": "2026-12-25T14:27:00Z",
+        "source_commit": "c250fe4b9ee491aaa68ef9a43f1702e21b1b9288",
+        "task_ids": [
+          "region-jura:BASE",
+          "region-jura:DEPTH",
+          "region-jura:TRUNKS",
+          "region-jura:SPRING",
+          "region-jura:SUMMER",
+          "region-jura:AUTUMN",
+          "region-jura:WINTER",
+          "region-jura:LIGHT",
+          "region-jura:SURFACE",
+          "region-jura:PREVIEW",
+          "region-jura:QA"
+        ],
+        "mode": "native_repair_and_export"
+      }
     },
     {
       "id": "region-bialowieza:REF",
