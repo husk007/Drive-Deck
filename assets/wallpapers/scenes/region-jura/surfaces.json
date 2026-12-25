@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-jura",
+  "run_id": "wallpapers-20261225T1137Z-claude-jura",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-jura/base_reference.png",
+    "bytes": 2491721,
+    "sha256": "7b4e04e0be2416d5175b38da64cc619edb78b3fb1db33f439ca7bd41af49f7f7",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 469468,
+    "partial_alpha_pixels": 2927,
+    "opaque_pixels": 1100957
+  },
+  "stage": "SURFACE",
+  "version": "jura-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-jura/wetness_mask.png",
+      "bytes": 153168,
+      "sha256": "112d463990ffa6691bbcaf1a877a7ad20235b3ae4e3a02907d37f4442258a9a2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 140,
+      "transparent_pixels": 469468,
+      "partial_alpha_pixels": 1103884,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-jura/snow_cover_back.png",
+      "bytes": 1430244,
+      "sha256": "46d7656c36951da8ac66a321e3b7665a76a18f4ed6804bf0b0e279ea8fa6fbfa",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 615720,
+      "partial_alpha_pixels": 957609,
+      "opaque_pixels": 23,
+      "role": "Śnieg na lesie, koronach murów, półkach skał, rampie, ścieżkach i łące."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-jura/snow_cover_front.png",
+      "bytes": 530911,
+      "sha256": "c54f558c2f173e4afa9b8c52b763557cabc0e01c11d2d144b26f9671eb0bec49",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 247,
+      "transparent_pixels": 1182138,
+      "partial_alpha_pixels": 391214,
+      "opaque_pixels": 0,
+      "role": "Ten sam śnieg na łące poniżej ścieżki oraz śnieg na konarach drzewa."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "stone",
+      "name": "mur, wapień i ścieżki",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.55,
+      "pixels": 269438,
+      "max_darkening": 0.2,
+      "gloss": "mat"
+    },
+    {
+      "id": "grass",
+      "name": "murawa i roślinność naskalna",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 783841,
+      "max_darkening": 0.14,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "drzewa i krzewy",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.5,
+      "pixels": 50605,
+      "max_darkening": 0.18,
+      "gloss": "mat"
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "near fog",
+    "trunks_front",
+    "crowns_<season>_front",
+    "BASE front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "near precipitation"
+  ],
+  "occlusion": "snow_cover_back sięga pod plan front; snow_cover_front kładzie na nim ten sam śnieg.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany murów i skał",
+      "otwory okien i bramy",
+      "wysokie kępy traw"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; lokalnych świateł nie ma.",
+  "wet_reflection": "Brak gładkiej nawierzchni, która mogłaby odbijać.",
+  "water": {
+    "present": false
+  },
+  "material": "Śnieg jest własnym materiałem projektu; jego układ wynika z obrysu i światłocienia BASE.",
+  "sources": [
+    {
+      "title": "Ogrodzieniec zamek 2.jpg",
+      "author": "Łukasz Śmigasiewicz",
+      "date": "2012-09-27",
+      "url": "https://commons.wikimedia.org/wiki/File:Ogrodzieniec_zamek_2.jpg",
+      "license": "CC BY-SA 3.0 PL",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+      "retrieved_on": "2026-12-25",
+      "file": {
+        "path": "assets/wallpapers/candidates/jura-base-v2-20261225/source-ogrodzieniec-lukasz-smigasiewicz-cc-by-sa-3.0-pl-1920.jpg",
+        "bytes": 623616,
+        "sha256": "87fc449cd8611bda047ff48c1916033d17e9283ec92dbd355e3e5fcf924f5fc2",
+        "media_type": "image/jpeg",
+        "width": 1920,
+        "height": 1035,
+        "mode": "RGB"
+      },
+      "changes": "Kadr 1672×941 bez skalowania. Usunięto niebo, flagę z masztem, ławki, kosze, drogowskaz, drewnianą barierę i krzewy w prawym dolnym rogu; w ich miejsce przeniesiono murawę z tego samego zdjęcia. Cienie chmur i ciemne rogi wyrównano, murawę przygaszono. Drzewo na łące przeniesiono do warstw pór roku.",
+      "obligation": "Podać autora, link do licencji i informację o zmianach; udostępniać na CC BY-SA.",
+      "used_for": [
+        "cały kadr"
+      ]
+    },
+    {
+      "title": "Jesion wyniosły w Bobrownikach Śląskich.jpg",
+      "author": "PanRedaktor",
+      "date": "2019-03-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "retrieved_on": "2026-12-22",
+      "changes": "Korona bezlistnego jesionu z warstwy trunks_front sceny Wiskitki, bez dolnej części pnia, zmniejszona i dopasowana do obrysu drzewa ze zdjęcia zamku.",
+      "used_for": [
+        "trunks_front.png",
+        "śnieg na gałęziach"
+      ]
+    }
+  ],
+  "tolerated": [
+    "Śnieg na lesie jest uproszczony: jasność koron, bez osobnych czap.",
+    "Kępy traw wystające ze śniegu są dość równomierne.",
+    "Śnieg na półkach skał jest miękki i przybliżony.",
+    "Deszcz nie rysuje rozbryzgów, bo w kadrze nie ma bruku."
+  ],
+  "checks": {
+    "snow_outside_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_jura_surface.py",
+      "bytes": 5339,
+      "sha256": "7c528aa490bb1ddaa3859700e3ffc7a55be459e78c4ac9eecaac4ac1a3444398",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_jura_plants.py",
+      "bytes": 8461,
+      "sha256": "0fc8a1ad8a451d1454a264e0a57c747f2ee8ef1c1dbd1dba37d3a6f9f1a427ad",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-jura/previews/winter_clear_snow.png",
+      "bytes": 2137676,
+      "sha256": "59013bdb7e863192ead5264d0ef31abae5ffd308a8d3037b955c0e80f1bb3248",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/jura-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 1647041,
+      "sha256": "9841dcce41072e63cafdd2437f3275210de74d3d191a020c6f05755623bdfe14",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/jura-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1787264,
+      "sha256": "363953e3638eedd49732910649d38973e78a5ffa77440659290fea9806626b12",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/region-jura/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; camera.json (material_inventory.water)"
+    }
+  ],
+  "license_note": "Wszystkie warstwy i złożenia tej sceny: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nZdjęcie zamku: Łukasz Śmigasiewicz, „Ogrodzieniec zamek 2”, CC BY-SA 3.0 PL (https://creativecommons.org/licenses/by-sa/3.0/pl/deed.pl), https://commons.wikimedia.org/wiki/File:Ogrodzieniec_zamek_2.jpg. Opracowanie udostępniamy na nowszej wersji tej samej licencji.\nBezlistne gałęzie drzewa: PanRedaktor, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg.\nPrzy użyciu podaj autorów, linki do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: base_manifest.json, vegetation_anchors.json, season_*.json, surfaces.json."
+}

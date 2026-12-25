@@ -1,0 +1,133 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-jura",
+  "run_id": "wallpapers-20261225T1137Z-claude-jura",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "jura-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-jura/occlusion_back.png",
+      "bytes": 11158,
+      "sha256": "88819c5dd316b34d115d773faaf2588862e80548b742dad3e86352bd4337e9c1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1535617,
+      "partial_alpha_pixels": 757,
+      "opaque_pixels": 36978,
+      "role": "Las za murem i wieś po prawej."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-jura/occlusion_main.png",
+      "bytes": 21003,
+      "sha256": "4b4701589a19a40b0543045249891432f7a41a2b88dca0c1b89d518b5924f8eb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 500418,
+      "partial_alpha_pixels": 3031,
+      "opaque_pixels": 1069903,
+      "role": "Zamek, skały i całe wzgórze razem z łąką."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-jura/occlusion_front.png",
+      "bytes": 21041,
+      "sha256": "46cc72cba6ce916ebe98430a4f75a1024fd324a15b9be8c5625398117cd68d6e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1188784,
+      "partial_alpha_pixels": 6527,
+      "opaque_pixels": 378041,
+      "role": "Łąka poniżej ścieżki."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "main + front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania las i wieś, nie zamek",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_jura_base_depth.py",
+      "bytes": 1614,
+      "sha256": "e77fc66b99625799d154a114336696c2021c26ce779370f32a77bb13633fb6ea",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_jura_base_v2.py",
+      "bytes": 15482,
+      "sha256": "56b53439a3c336b6bd35293e80a7dd67ba7439bbf6e749b5aea3f48c6c71bc8a",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/jura-depth-v1-20261225/fog-behind-castle.png",
+      "bytes": 2382721,
+      "sha256": "2b575d8aa90d917ddb928588085196d437f4203f93b5ddbac78216584c904081",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/jura-depth-v1-20261225/fog-behind-near-meadow.png",
+      "bytes": 2303654,
+      "sha256": "b2f4ecb5dc92d64bd20c17f3e16fa7d6d207e0b3a3204bb01259ad883fe74319",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/jura-depth-v1-20261225/particles-behind-castle-night.png",
+      "bytes": 1729294,
+      "sha256": "d81d164d8c57ac70a0ab0285b60e66971da6ff1a6b693b109cf4e8c0c9466f9b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Zamek i wzgórze są jednym planem, więc bliska mgła zakrywa je jednakowo.",
+    "Granica main i front biegnie dolną krawędzią ścieżki i jest umowna."
+  ],
+  "license_note": "Wszystkie warstwy i złożenia tej sceny: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nZdjęcie zamku: Łukasz Śmigasiewicz, „Ogrodzieniec zamek 2”, CC BY-SA 3.0 PL (https://creativecommons.org/licenses/by-sa/3.0/pl/deed.pl), https://commons.wikimedia.org/wiki/File:Ogrodzieniec_zamek_2.jpg. Opracowanie udostępniamy na nowszej wersji tej samej licencji.\nBezlistne gałęzie drzewa: PanRedaktor, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg.\nPrzy użyciu podaj autorów, linki do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: base_manifest.json, vegetation_anchors.json, season_*.json, surfaces.json."
+}
