@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "region-beskidy:QA",
+  "run_id": "wallpapers-20261225T0537Z-claude-beskidy",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T05:49:53Z",
+  "remote_readback": {
+    "commit": "a550b4280b7a31e487a62a91ffb515b3e55aeef7",
+    "matched": 34,
+    "total": 34,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T05:49:53Z"
+  },
+  "checks": [
+    {
+      "name": "16 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-beskidy/architecture.png",
+        "assets/wallpapers/scenes/region-beskidy/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/region-beskidy/crowns_spring_front.png",
+        "assets/wallpapers/scenes/region-beskidy/crowns_summer_front.png",
+        "assets/wallpapers/scenes/region-beskidy/crowns_winter_front.png",
+        "assets/wallpapers/scenes/region-beskidy/water_mask.png",
+        "assets/wallpapers/scenes/region-beskidy/trunks_back.png",
+        "assets/wallpapers/scenes/region-beskidy/trunks_front.png",
+        "assets/wallpapers/scenes/region-beskidy/vegetation_anchors.json",
+        "assets/wallpapers/scenes/region-beskidy/windows_mask.png",
+        "assets/wallpapers/scenes/region-beskidy/lamps_mask.png",
+        "assets/wallpapers/scenes/region-beskidy/light_on_surfaces.png",
+        "assets/wallpapers/scenes/region-beskidy/light_glow.png",
+        "assets/wallpapers/scenes/region-beskidy/lighting.json"
+      ],
+      "not_applicable_stages": [
+        "TRUNKS",
+        "LIGHT"
+      ]
+    },
+    {
+      "name": "Hashe 69 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Pełny kadr BASE i krawędzie w powiększeniu",
+      "result": "PASS",
+      "evidence": "candidates/beskidy-base-v2-20261225/base-composite-day.png, base-composite-night.png; previews/alpha_contact_sheet.png; brak resztek klucza na jasnym, ciemnym i różowym tle"
+    },
+    {
+      "name": "Zgodność z Babią Górą",
+      "result": "PASS",
+      "evidence": "sylwetka z małym wierzchołkiem i piętra roślinności porównane z dwoma zdjęciami z reference.json"
+    },
+    {
+      "name": "Kolejność planów",
+      "result": "PASS",
+      "evidence": "candidates/beskidy-depth-v1-20261225: mgła przed masywem i za bliskim grzbietem, deszcz przed masywem nocą"
+    },
+    {
+      "name": "Cztery pory roku, śnieg, deszcz, mgła i noc",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/beskidy-surface-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Magentowe tło i jasna obwódka grani",
+    "Las sięgający szczytu",
+    "Śnieg rysujący obrys każdego źdźbła i ślad granicy planów na śniegu"
+  ],
+  "tolerated": [
+    "Deszcz nie rysuje rozbryzgów, bo w kadrze nie ma bruku.",
+    "Granica main i front biegnie po kępach traw i jest ostra.",
+    "Góry są jednym planem, więc mgła zakrywa kopułę i niższe stoki jednakowo.",
+    "Kadr jest umowny: sylwetka i piętra odpowiadają Babiej Górze, ale układ dolin, polan i bocznego wzgórza pochodzi z wygenerowanego mastera.",
+    "Kopuła jest bardziej symetryczna niż prawdziwy Diablak.",
+    "Mały schodek linii lasu przy prawym dalekim paśmie.",
+    "Podział na drzewa liściaste i świerki wynika z jasności, barwy i szumu; gatunki są umowne.",
+    "Zimowe drzewa liściaste zachowują kształt ulistnionych, tylko szarzeją.",
+    "Śnieg na lesie jest uproszczony: jasność koron, bez osobnych czap.",
+    "Świerki i dalekie pasma nie zmieniają barwy.",
+    "Źdźbła nad krawędzią grzbietu są obecne także w terrain_far.png; przy przesuwaniu warstw mogłyby się podwoić."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}
