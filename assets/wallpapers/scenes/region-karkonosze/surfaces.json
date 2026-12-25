@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-karkonosze",
+  "run_id": "wallpapers-20261225T0737Z-claude-karkonosze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-karkonosze/base_reference.png",
+    "bytes": 2770554,
+    "sha256": "585e0fbe54c7ab839c1bb2307e21470d4126d07facea138bfa32afd3946ba0cf",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 461311,
+    "partial_alpha_pixels": 4360,
+    "opaque_pixels": 1107681
+  },
+  "stage": "SURFACE",
+  "version": "karkonosze-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/wetness_mask.png",
+      "bytes": 213908,
+      "sha256": "24ecc622197038eef60cb3bc2a62dcc034a3393dbc46478bfe9f6a447ab528f3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 140,
+      "transparent_pixels": 461999,
+      "partial_alpha_pixels": 1111353,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/snow_cover_back.png",
+      "bytes": 1105217,
+      "sha256": "bfd0dfa9615576277dc24d6573ab48ceeff0c6d1b612ed896e60b959b9b67bf6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 247,
+      "transparent_pixels": 1063513,
+      "partial_alpha_pixels": 509839,
+      "opaque_pixels": 0,
+      "role": "Śnieg na półkach ścian, krawędzi kotła, piargach, dnie i dachu stacji."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/snow_cover_front.png",
+      "bytes": 998207,
+      "sha256": "dda41e0a0d37ffde28990fb03d2828842c29305e14ae92228761d0b9a0100d89",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1282887,
+      "partial_alpha_pixels": 290465,
+      "opaque_pixels": 0,
+      "role": "Śnieg na kosodrzewinie, świerkach, głazach i mchach."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "stone",
+      "name": "skały, piargi i głazy",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.55,
+      "pixels": 389469,
+      "max_darkening": 0.2,
+      "gloss": "mat"
+    },
+    {
+      "id": "grass",
+      "name": "murawy, mchy i kosodrzewina",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 719755,
+      "max_darkening": 0.14,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "elewacja stacji",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.5,
+      "pixels": 2129,
+      "max_darkening": 0.18,
+      "gloss": "mat"
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "light_on_surfaces, windows_mask",
+    "near fog",
+    "BASE front",
+    "trunks_front",
+    "crowns_<season>_front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "light_glow",
+    "near precipitation"
+  ],
+  "occlusion": "snow_cover_front leży na planie front i omija pień drzewa.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany skalne poza półkami",
+      "szyby stacji",
+      "boki głazów"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; przy oknach stacji bierze ciepłe światło.",
+  "wet_reflection": "Brak nawierzchni, która mogłaby odbijać.",
+  "water": {
+    "present": false
+  },
+  "material": "Śnieg jest własnym materiałem projektu; jego układ wynika ze światłocienia BASE.",
+  "tolerated": [
+    "Śnieg na skalnych półkach jest drobny i dość równomierny.",
+    "Śnieg na kosodrzewinie leży na jasnych krawędziach igieł, bez dużych czap.",
+    "Deszcz nie rysuje rozbryzgów, bo w kadrze nie ma bruku."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_karkonosze_surface.py",
+      "bytes": 7086,
+      "sha256": "200efc3d35726fe35cd172a09207dcd1a60af5724af153858aaf7d1275033f45",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_karkonosze_plants.py",
+      "bytes": 8739,
+      "sha256": "cc3b25cd51b682a08dbaf5b8b5c641cdda884bdccb8291f72a38f808dc126c55",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_karkonosze_base_v2.py",
+      "bytes": 15162,
+      "sha256": "b428cb45c625d6f0e2acf33bf0a50b75aae63088ca7faf9ed775eebda89fd00e",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/previews/winter_clear_snow.png",
+      "bytes": 2734653,
+      "sha256": "fecd6911dd6e7f451b66032d900de5f7710e96b44e452899ad12d897f0d5a3ce",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/karkonosze-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 2151059,
+      "sha256": "c6ba290d5bd93d443cf22a3c6e0c26fa756b0595363c9bcf3c41de703a1be091",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/karkonosze-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1890396,
+      "sha256": "3cc79048fbdb49bead3f60145a4d8ee716ff0b71da70c858162b98e1d953dea9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; camera.json (material_inventory.water)"
+    }
+  ]
+}

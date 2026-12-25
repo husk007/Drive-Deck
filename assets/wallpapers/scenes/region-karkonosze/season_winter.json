@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-karkonosze",
+  "run_id": "wallpapers-20261225T0737Z-claude-karkonosze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-karkonosze/base_reference.png",
+    "bytes": 2770554,
+    "sha256": "585e0fbe54c7ab839c1bb2307e21470d4126d07facea138bfa32afd3946ba0cf",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 461311,
+    "partial_alpha_pixels": 4360,
+    "opaque_pixels": 1107681
+  },
+  "stage": "WINTER",
+  "version": "karkonosze-winter-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/crowns_winter_back.png",
+      "bytes": 738260,
+      "sha256": "1b6d746b1a51ad95ffcf7c9e7632c4a31b97eaaaaa255551be08416b3ee121d0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 235,
+      "transparent_pixels": 1368253,
+      "partial_alpha_pixels": 205099,
+      "opaque_pixels": 0,
+      "role": "Murawy na ścianach i stokach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/ground_winter.png",
+      "bytes": 526720,
+      "sha256": "da96858843d6428e39da127a4a91e27a346e84a4c07f6f71b82fc63247744675",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 240,
+      "transparent_pixels": 1394059,
+      "partial_alpha_pixels": 179293,
+      "opaque_pixels": 0,
+      "role": "Murawy dna i mchy przy głazach."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "light_on_surfaces, windows_mask",
+    "near fog",
+    "BASE front",
+    "trunks_front",
+    "crowns_<season>_front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "light_glow",
+    "near precipitation"
+  ],
+  "planting_zones": {
+    "walls": "murawy na półkach i stokach pod ścianami, kosodrzewina w BASE",
+    "floor": "murawy dna kotła, trzy grupy jasnych siewek",
+    "near": "kosodrzewina i dwa świerki w BASE; mchy i paproć przy głazach; jedno młode drzewo liściaste z krzewem po prawej"
+  },
+  "plants": [
+    {
+      "id": "grass",
+      "kind": "murawy dna i stoków",
+      "bbox_xyxy": [
+        0,
+        139,
+        1672,
+        739
+      ],
+      "pixels": 219618
+    },
+    {
+      "id": "moss",
+      "kind": "mchy i trawy przy głazach",
+      "bbox_xyxy": [
+        0,
+        821,
+        637,
+        941
+      ],
+      "pixels": 49620
+    }
+  ],
+  "state": "Suche murawy i mchy, drzewo bez liści, bez paproci i siewek.",
+  "ground_rule": "ground_winter.png rysuj na planie main, potem jeszcze raz po BASE front, przycięty maską front.",
+  "material": "Piksele własnego mastera ze zmienioną barwą; żadnej rośliny nie dodano.",
+  "tolerated": [
+    "Gatunki drzewa, krzewu i siewek są umowne.",
+    "Kosodrzewina i świerki nie zmieniają barwy z porą roku."
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_karkonosze_plants.py",
+      "bytes": 8739,
+      "sha256": "cc3b25cd51b682a08dbaf5b8b5c641cdda884bdccb8291f72a38f808dc126c55",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_karkonosze_base_v2.py",
+      "bytes": 15162,
+      "sha256": "b428cb45c625d6f0e2acf33bf0a50b75aae63088ca7faf9ed775eebda89fd00e",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/previews/winter_clear_snow.png",
+      "bytes": 2734653,
+      "sha256": "fecd6911dd6e7f451b66032d900de5f7710e96b44e452899ad12d897f0d5a3ce",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/crowns_winter_front.png",
+      "reason": "Drzewo i krzew liściasty nie mają zimą liści.",
+      "evidence": "base_reference.png obejrzany w całości"
+    }
+  ]
+}

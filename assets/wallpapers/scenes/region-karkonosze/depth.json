@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-karkonosze",
+  "run_id": "wallpapers-20261225T0737Z-claude-karkonosze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "karkonosze-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/occlusion_back.png",
+      "bytes": 20378,
+      "sha256": "302462b03c953757990fb873528108ff2b0de78511d490edc745ed1f39f70189",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 864818,
+      "partial_alpha_pixels": 4360,
+      "opaque_pixels": 704174,
+      "role": "Ściany, piargi, stoki i stacja."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/occlusion_main.png",
+      "bytes": 34698,
+      "sha256": "44d4eb5656a6e7a93806f72c37028cb3ecce0fa54820d4dbef3803b31af57f73",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 961165,
+      "partial_alpha_pixels": 28939,
+      "opaque_pixels": 583248,
+      "role": "Dno kotła razem z bliskim planem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/occlusion_front.png",
+      "bytes": 20906,
+      "sha256": "2211ba706f7af87e0f35dec8c6f4ea5d68240536d7ca2beed8ed9639981aa28d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1101194,
+      "partial_alpha_pixels": 5158,
+      "opaque_pixels": 467000,
+      "role": "Kosodrzewina, świerki i głazy przy widzu."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back + main",
+    "architecture.png": "back",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania ściany, nie dno",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_karkonosze_base_depth.py",
+      "bytes": 1624,
+      "sha256": "a23a792cab8bb4465f2aa81b71ea8c4c8cdcc01dfcb7e13c5c7a7749405dec2e",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_karkonosze_base_v2.py",
+      "bytes": 15162,
+      "sha256": "b428cb45c625d6f0e2acf33bf0a50b75aae63088ca7faf9ed775eebda89fd00e",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/karkonosze-depth-v1-20261225/fog-before-walls.png",
+      "bytes": 2513832,
+      "sha256": "03148a23d82b0b2a8de6ea3d36d5acc5b934fcff74c055510a412c488dff7a9c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/karkonosze-depth-v1-20261225/fog-behind-near-pines.png",
+      "bytes": 2567081,
+      "sha256": "f76c79d701f949ce888e7617807501a8f46cd4758abfe705bd656f1e4ebaf6cb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/karkonosze-depth-v1-20261225/particles-before-walls-night.png",
+      "bytes": 2129610,
+      "sha256": "ac8fafc7a4d7983906b71c76292a4d132b99e539eff0c1f483d83acc5f736fef",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Granica back i main biegnie po murawie i jest umowna.",
+    "Ściany i stacja są jednym planem, więc mgła zakrywa je jednakowo."
+  ]
+}
