@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-zulawy",
+  "run_id": "wallpapers-20261225T1539Z-claude-zulawy",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "SURFACE",
+  "version": "zulawy-surface-v1",
+  "status": "DONE",
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-zulawy/base_reference.png",
+    "bytes": 1869269,
+    "sha256": "ed0644d414f457f350cf86e9553264aab3aa24fa4c06dfe071afea6b92bfefe2",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 741628,
+    "partial_alpha_pixels": 4182,
+    "opaque_pixels": 827542
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/wetness_mask.png",
+      "bytes": 65575,
+      "sha256": "97f5769eff7987cd1ea418394a78bcc213f547d223c5c2c138f706903e2e4165",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 153,
+      "transparent_pixels": 746660,
+      "partial_alpha_pixels": 826692,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/snow_cover_back.png",
+      "bytes": 1061622,
+      "sha256": "89748769bb889b9158d0c3117fff63f4d1999422c06f843d665252482274c877",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 928916,
+      "partial_alpha_pixels": 643812,
+      "opaque_pixels": 624,
+      "role": "Śnieg na polach, podwórzu, nasypie, dachach, hełmie i półkach wiatraka oraz na przejeździe."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/snow_cover_front.png",
+      "bytes": 287979,
+      "sha256": "6dc3ddaa6035f653a0e9f092035788eccaa613e20601eba847cd91deda25bded",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 245,
+      "transparent_pixels": 1383456,
+      "partial_alpha_pixels": 189896,
+      "opaque_pixels": 0,
+      "role": "Śnieg na bliskiej łące; źdźbła wystają."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "grass",
+      "name": "murawy, pola zielone",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 446115,
+      "max_darkening": 0.14,
+      "gloss": "mat"
+    },
+    {
+      "id": "soil",
+      "name": "ściernisko i rola",
+      "rgb": [
+        120,
+        80,
+        40
+      ],
+      "wettability": 0.6,
+      "pixels": 123684,
+      "max_darkening": 0.22,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "gonty, deski i zadrzewienia",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.5,
+      "pixels": 144130,
+      "max_darkening": 0.18,
+      "gloss": "mat"
+    },
+    {
+      "id": "brick",
+      "name": "ceglane ściany",
+      "rgb": [
+        200,
+        80,
+        50
+      ],
+      "wettability": 0.55,
+      "pixels": 73033,
+      "max_darkening": 0.2,
+      "gloss": "mat"
+    },
+    {
+      "id": "roof_tile",
+      "name": "dachy zabudowań",
+      "rgb": [
+        170,
+        60,
+        90
+      ],
+      "wettability": 0.6,
+      "pixels": 39730,
+      "max_darkening": 0.22,
+      "gloss": "mat"
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "light_on_surfaces, windows_mask",
+    "near fog",
+    "trunks_front",
+    "crowns_<season>_front",
+    "BASE front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "light_glow",
+    "near precipitation"
+  ],
+  "occlusion": "snow_cover_back omija pnie z trunks_back i części pól zasłonięte przez budynki.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "szyby",
+      "ściany pionowe poza krawędziami gontów",
+      "gałęzie drzew"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; pod oknami domu bierze ciepłe światło.",
+  "wet_reflection": "Brak bruku, więc kompozytor nie liczy odbić.",
+  "water": {
+    "present": false
+  },
+  "material": "Śnieg jest własnym materiałem projektu; jego układ wynika ze światłocienia BASE.",
+  "tolerated": [
+    "Śnieg na gontach wiatraka to drobne przetarcia, bez dużych czap.",
+    "Na krawędziach szyb leży 89 px śniegu z parapetów.",
+    "Deszcz nie rysuje rozbryzgów, bo w kadrze nie ma bruku."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 89,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_zulawy_surface.py",
+      "bytes": 6532,
+      "sha256": "11b301adf0b074306ed461cfb0d7befdb89c00151f14bf2fb12897481fba7454",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_zulawy_plants.py",
+      "bytes": 10034,
+      "sha256": "1acf43011704a3f8097b3e586c2faf5f75fc9a607d57b167cf0d0470300ea6f8",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_zulawy_light.py",
+      "bytes": 3192,
+      "sha256": "ff79bb25ca49eaa79d21005c8ca3f3fb1f1095751f81039609c474c8ed2806f0",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_zulawy_base_v2.py",
+      "bytes": 16943,
+      "sha256": "693736b68eea3ca5bd848280c9cfe2d848d0930d2c91b3ef9bd953d0ba1af8cc",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/previews/winter_clear_snow.png",
+      "bytes": 1861662,
+      "sha256": "39345239bbefb6e85ef1e74fca2fa9e5f1207022e6ef99d112933968309c1265",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zulawy-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 1356961,
+      "sha256": "96682e3664ac9aaa9e2d9fe43d0ac8490df6a4a91cdf3a3ade4adfe76ee346fc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zulawy-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1416784,
+      "sha256": "9e169b1f0d02d78323e63968caaaed3ba182837a052b8af13d5cc28b8ed468ab",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+    }
+  ],
+  "license_note": "Architektura, pola, murawa, liście, śnieg, światło i maski: materiał projektu (własny master sceny region-zulawy), bez pikseli cudzych zdjęć.\nWarstwy trunks_back.png i trunks_front.png oraz wszystkie złożenia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nBezlistne drzewa pochodzą z dwóch zdjęć: lipa (Horst Bechtel) i jesion (PanRedaktor). Przy użyciu podaj autorów, link do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: vegetation_anchors.json."
+}

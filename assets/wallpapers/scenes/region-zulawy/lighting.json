@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-zulawy",
+  "run_id": "wallpapers-20261225T1539Z-claude-zulawy",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "LIGHT",
+  "version": "zulawy-light-v1",
+  "status": "DONE",
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-zulawy/base_reference.png",
+    "bytes": 1869269,
+    "sha256": "ed0644d414f457f350cf86e9553264aab3aa24fa4c06dfe071afea6b92bfefe2",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 741628,
+    "partial_alpha_pixels": 4182,
+    "opaque_pixels": 827542
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/windows_mask.png",
+      "bytes": 10821,
+      "sha256": "68b0172a506caab04365dce41f77eac30f1f499a59fda0cadfc80b002ba141ab",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1567598,
+      "partial_alpha_pixels": 1503,
+      "opaque_pixels": 4251,
+      "role": "Szyby zabudowań i wiatraka."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/light_on_surfaces.png",
+      "bytes": 71181,
+      "sha256": "d9a23ea58ca76ffaff7d106642bc7406648da32f0410a5a5f517af88a3abe495",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "transparent_pixels": 1552305,
+      "partial_alpha_pixels": 21047,
+      "opaque_pixels": 0,
+      "role": "Słabe światło na ceglanej ścianie i murawie pod oknami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/light_glow.png",
+      "bytes": 10539,
+      "sha256": "05d2a26ed1ade2ec5e3fc4fda3dbae37d7cd611a03902a94572f035f82a3f0cd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 124,
+      "transparent_pixels": 1564301,
+      "partial_alpha_pixels": 9051,
+      "opaque_pixels": 0,
+      "role": "Mała poświata trzech okien."
+    }
+  ],
+  "composition_order": [
+    "darkened BASE",
+    "light_on_surfaces",
+    "windows_mask",
+    "light_glow"
+  ],
+  "blend": "Zwykłe source-over z prostą alfą. Maski mają biały RGB; kolor emisji nadaje renderer.",
+  "emission_colours": {
+    "windows": {
+      "dark_glass": [
+        214,
+        142,
+        66
+      ],
+      "light_glass": [
+        255,
+        216,
+        146
+      ],
+      "modulation": "jasność szyby z BASE, zakres 60–135"
+    }
+  },
+  "sources": {
+    "windows": [
+      {
+        "id": "farm_1",
+        "level": 0.95,
+        "bbox_xyxy": [
+          278,
+          691,
+          305,
+          722
+        ],
+        "mask_pixels": 640
+      },
+      {
+        "id": "farm_2",
+        "level": 0.85,
+        "bbox_xyxy": [
+          375,
+          681,
+          402,
+          712
+        ],
+        "mask_pixels": 640
+      },
+      {
+        "id": "farm_gable",
+        "level": 0.75,
+        "bbox_xyxy": [
+          142,
+          693,
+          164,
+          719
+        ],
+        "mask_pixels": 442
+      },
+      {
+        "id": "barn_1",
+        "level": 0,
+        "bbox_xyxy": [
+          530,
+          647,
+          552,
+          671
+        ],
+        "mask_pixels": 389
+      },
+      {
+        "id": "barn_2",
+        "level": 0,
+        "bbox_xyxy": [
+          602,
+          647,
+          625,
+          670
+        ],
+        "mask_pixels": 406
+      },
+      {
+        "id": "mill_low",
+        "level": 0,
+        "bbox_xyxy": [
+          1002,
+          642,
+          1032,
+          666
+        ],
+        "mask_pixels": 570
+      },
+      {
+        "id": "mill_1",
+        "level": 0,
+        "bbox_xyxy": [
+          1002,
+          532,
+          1028,
+          570
+        ],
+        "mask_pixels": 800
+      },
+      {
+        "id": "mill_2",
+        "level": 0,
+        "bbox_xyxy": [
+          912,
+          442,
+          934,
+          480
+        ],
+        "mask_pixels": 689
+      },
+      {
+        "id": "mill_3",
+        "level": 0,
+        "bbox_xyxy": [
+          1078,
+          360,
+          1097,
+          396
+        ],
+        "mask_pixels": 474
+      }
+    ],
+    "lamps": []
+  },
+  "window_levels": "level to sugerowany stan wieczorny (0 = ciemne).",
+  "depth_assignment": {
+    "main": "zabudowania, wiatrak i podwórze"
+  },
+  "exclusions": [
+    "Wiatrak i drewniana szopa pozostają ciemne (level 0).",
+    "Wrota przejazdu nie świecą."
+  ],
+  "tolerated": [
+    "Światło w trzech oknach ceglanego domu jest umowne; zdjęcie dzienne tego nie rozstrzyga.",
+    "Szczebliny świecących okien są słabo widoczne."
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_zulawy_light.py",
+      "bytes": 3192,
+      "sha256": "ff79bb25ca49eaa79d21005c8ca3f3fb1f1095751f81039609c474c8ed2806f0",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_zulawy_base_v2.py",
+      "bytes": 16943,
+      "sha256": "693736b68eea3ca5bd848280c9cfe2d848d0930d2c91b3ef9bd953d0ba1af8cc",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/previews/autumn_clear_night.png",
+      "bytes": 1482048,
+      "sha256": "d12a43de94001517cd02951e65313f100092446ca0e185cda2d67b3eb46a569c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zulawy-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 1356961,
+      "sha256": "96682e3664ac9aaa9e2d9fe43d0ac8490df6a4a91cdf3a3ade4adfe76ee346fc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/lamps_mask.png",
+      "reason": "W kadrze nie ma lamp.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.lights)"
+    }
+  ],
+  "license_note": "Architektura, pola, murawa, liście, śnieg, światło i maski: materiał projektu (własny master sceny region-zulawy), bez pikseli cudzych zdjęć.\nWarstwy trunks_back.png i trunks_front.png oraz wszystkie złożenia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nBezlistne drzewa pochodzą z dwóch zdjęć: lipa (Horst Bechtel) i jesion (PanRedaktor). Przy użyciu podaj autorów, link do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: vegetation_anchors.json."
+}

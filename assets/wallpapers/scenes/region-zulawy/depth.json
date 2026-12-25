@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-zulawy",
+  "run_id": "wallpapers-20261225T1539Z-claude-zulawy",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "zulawy-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/occlusion_back.png",
+      "bytes": 10496,
+      "sha256": "5edf5f58bd7cdbde553a72813921ce471945c9d9c58757bbe6f1eba295a082dc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 804316,
+      "partial_alpha_pixels": 1469,
+      "opaque_pixels": 767567,
+      "role": "Horyzont i pola."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/occlusion_main.png",
+      "bytes": 25690,
+      "sha256": "51f00174ee7494e84eb9328c8c1c24cc5393414c6cba826bcbfd325c68058724",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 942474,
+      "partial_alpha_pixels": 5504,
+      "opaque_pixels": 625374,
+      "role": "Podwórze, nasyp, zabudowania, wiatrak i przejazd."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-zulawy/occlusion_front.png",
+      "bytes": 12462,
+      "sha256": "f0062a5e4c5850d8201cc76cb29379a9ea0f3b7f54d95ab6fdbbe19a7b5e02d5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1387250,
+      "partial_alpha_pixels": 1665,
+      "opaque_pixels": 184437,
+      "role": "Bliska łąka."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main + front",
+    "architecture.png": "main"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania pola i drzewa za podwórzem",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_zulawy_base_depth.py",
+      "bytes": 1582,
+      "sha256": "f59a931292f0a77a6fc54cc184bf6d0814af4a55140ecffeb2fec4794ffce6d8",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_zulawy_base_v2.py",
+      "bytes": 16943,
+      "sha256": "693736b68eea3ca5bd848280c9cfe2d848d0930d2c91b3ef9bd953d0ba1af8cc",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/zulawy-depth-v1-20261225/fog-behind-farm-and-mill.png",
+      "bytes": 2088654,
+      "sha256": "86a57be8a843d2bb19d1aa3fda397906a9cfd025131b46865f2baf01306a2044",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/zulawy-depth-v1-20261225/fog-behind-near-meadow.png",
+      "bytes": 1874101,
+      "sha256": "a3102d07415cb5c28b52fb4839f899f16931484415979f29235f28b54a999c81",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Granica podwórza i bliskiej łąki jest umowna.",
+    "Zabudowania i wiatrak są jednym planem, więc bliska mgła zakrywa je jednakowo."
+  ],
+  "license_note": "Architektura, pola, murawa, liście, śnieg, światło i maski: materiał projektu (własny master sceny region-zulawy), bez pikseli cudzych zdjęć.\nWarstwy trunks_back.png i trunks_front.png oraz wszystkie złożenia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nBezlistne drzewa pochodzą z dwóch zdjęć: lipa (Horst Bechtel) i jesion (PanRedaktor). Przy użyciu podaj autorów, link do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: vegetation_anchors.json."
+}
