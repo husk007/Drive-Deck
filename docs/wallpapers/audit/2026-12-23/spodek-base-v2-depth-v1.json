@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "id": "spodek-base-v2-depth-v1",
+  "date": "2026-12-23",
+  "run_id": "wallpapers-20261223T1736Z-spodek-base-depth",
+  "task_ids": [
+    "katowice-spodek:BASE",
+    "katowice-spodek:DEPTH"
+  ],
+  "decision": "PASS_BASE_AND_DEPTH_DONE",
+  "source_commit": "b70032387ea16b6da65695c9f980cd0f37968d93",
+  "reference_views": [
+    {
+      "url": "https://www.spodekkatowice.pl/en/the-spodek-building-complex/149/",
+      "viewed": true,
+      "use": "Oficjalny schemat obiektu: kształt świetlika. Licencji nie ustalono; pikseli nie skopiowano."
+    }
+  ],
+  "missing_inputs": [
+    "Zdjęcie z REF (Commons) zwróciło 429 dwa razy; nie ponawiano. Archiweb też 429, a wskazany w REF adres zdjęcia na katowice.eu zwraca stronę zamiast obrazu.",
+    "Brak bliskiego zdjęcia frontu do porównania ramp, tarasów i podpór."
+  ],
+  "reference_check": "Obejrzano oficjalny schemat obiektu ze strony spodekkatowice.pl: szklany pas i ciemna kopuła świetlika o średnicy ok. 0,26 dachu, Centrum Kongresowe obok hali. W masterze walec miał tę samą proporcję (0,257), błędny był tylko kształt. Zdjęcie z REF (Marek Mróz) nie dało się pobrać (429); zgodność ogólnej bryły opiera się na jego wcześniejszych przeglądach z 23.11 i 3.12. Bez kopiowania pikseli.",
+  "rgb_repair": {
+    "script": "scripts/wallpapers/repair_spodek_base_v2.py",
+    "method": "Piksele własnego mastera; świetlik i balustrady z kodu. Bez nowej generacji i obcych pikseli.",
+    "repairs": [
+      "Płaski walec na dachu zastąpiono świetlikiem o właściwym kształcie: szklany, zwężający się ku górze pas i ciemna, zaokrąglona kopuła. Bryła obrotowa z kodu, ziarno z mastera.",
+      "Usunięto zielony i różowy nalot po kluczowaniu z okapu, misy i Centrum Kongresowego oraz ząbkowaną krawędź alfy; obróbka okapu jest ciągła.",
+      "Z lewego tarasu zdjęto poszarpane resztki kwiatów; obie balustrady na tle nieba odtworzono.",
+      "Nowy podział warstw: Centrum Kongresowe w głębi, hala z tarasami, rampami, schodami, latarniami i donicami, płyta placu."
+    ]
+  },
+  "tolerated_differences": [
+    "Układ ramp, tarasów, podpór i schodów jest umowny; nie porównano go w tym przebiegu ze zdjęciem frontu.",
+    "Kopuła świetlika jest widoczna wyżej, niż wynikałoby z bliskiego punktu patrzenia; liczbę pól szkła i żeber dobrano umownie.",
+    "Dach jest wypoziomowany i symetryczny, prawdziwa hala sprawia wrażenie przechylonej.",
+    "Trzy latarnie i trzy donice na placu są umowne.",
+    "Ciemne drobne elementy pod misą, wzdłuż tarasu, pozostawiono z mastera."
+  ],
+  "layers": {
+    "script": "scripts/wallpapers/export_spodek_base_depth.py",
+    "recompose_diff_pixels": 0
+  },
+  "depth": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "readback": {
+    "commit": "b70032387ea16b6da65695c9f980cd0f37968d93",
+    "method": "osobny klon main",
+    "files": 19,
+    "sha256_match": 19
+  },
+  "not_checked": [
+    "Animacje i aplikacja.",
+    "Kadrowanie na ekranach szerszych niż 16:9.",
+    "Zgodność ramp i podpór ze zdjęciem frontu."
+  ],
+  "next_step": "katowice-spodek:TRUNKS i pory roku: nasadzenia w trzech donicach, potem LIGHT i SURFACE",
+  "files": [
+    {
+      "path": "assets/wallpapers/candidates/spodek-base-v2-20261223/base-composite-day.png",
+      "bytes": 2030260,
+      "sha256": "e1528f9207b2c42b27b2a99082d22172694b5d5845b11cdca867d8b433f6efea",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-base-v2-20261223/base-composite-night.png",
+      "bytes": 1559047,
+      "sha256": "620454511727c6af5f269cb7eb1dfa5ffe01bd2289715b7e031a3c5a9bc684f2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-base-v2-20261223/master.png",
+      "bytes": 2234109,
+      "sha256": "5fd331f78e38022b615ea5f42fa3fce838d670aee05e86463747dcdacfac3944",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 522236,
+      "partial_alpha_pixels": 3535,
+      "opaque_pixels": 1047581
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-depth-v1-20261223/fog-before-arena.png",
+      "bytes": 1988662,
+      "sha256": "4cab2ce6aec47fc4dff9644110deef15f3e4ecd73c34ff9eac41fc1a42870130",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-depth-v1-20261223/fog-behind-arena.png",
+      "bytes": 2035245,
+      "sha256": "e3fcc9f4240f44da68379b806e33cc1b907345f87270d6aac3dfc2c7ee73aec7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/spodek-depth-v1-20261223/particles-behind-arena-night.png",
+      "bytes": 1478311,
+      "sha256": "90c41cf45262d54a5e368ea6f8de338a7b8e69d8b9fdb42f1efb35513a90db0a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/architecture.png",
+      "bytes": 1526682,
+      "sha256": "255c4d3c9ebe9714d76771fae115c263849e67795ecbdb59c372258b956405ea",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 898943,
+      "partial_alpha_pixels": 3155,
+      "opaque_pixels": 671254
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/base_manifest.json",
+      "bytes": 8637,
+      "sha256": "10db4fd95beebf0b6075823160dc4780c89b942a7cf6edfd77c95485d9b1332b",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/base_reference.png",
+      "bytes": 2234109,
+      "sha256": "5fd331f78e38022b615ea5f42fa3fce838d670aee05e86463747dcdacfac3944",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 522236,
+      "partial_alpha_pixels": 3535,
+      "opaque_pixels": 1047581
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/camera.json",
+      "bytes": 3357,
+      "sha256": "b2d07c8d12a5daa636fa4599c860f6a804f3c8f7fafc49a0d654a073e12d4450",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/depth.json",
+      "bytes": 4497,
+      "sha256": "5747f973ac60ebe6abe522d1eb8802ed9f31bca3b4335034661e7452d2b2a92c",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/occlusion_back.png",
+      "bytes": 7839,
+      "sha256": "7905e15815a31942f26f135153e6ea21bf23c51658abec2acc8f174b169f2715",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1547646,
+      "partial_alpha_pixels": 380,
+      "opaque_pixels": 25326
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/occlusion_front.png",
+      "bytes": 7663,
+      "sha256": "8f66c3550884f54c2d28305a6347c9025dcca590dca88a971af6f703a1dbedca",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1206660,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 366692
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/occlusion_main.png",
+      "bytes": 17987,
+      "sha256": "4bb549c884ec8339baafda2f2b033c9f6309be7727011c89fd6f651ee7965abb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 914634,
+      "partial_alpha_pixels": 3155,
+      "opaque_pixels": 655563
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/reference.json",
+      "bytes": 3577,
+      "sha256": "4a958c30f12f301af0239581c09ef23166418327ad7a5b301ce63d2cb1abc6b3",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/terrain_far.png",
+      "bytes": 53256,
+      "sha256": "367c775dc74d8827f27d0db71ec7d4c403ca1f6b92ac18f138e219ddf79015dd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1547646,
+      "partial_alpha_pixels": 380,
+      "opaque_pixels": 25326
+    },
+    {
+      "path": "assets/wallpapers/scenes/katowice-spodek/terrain_near.png",
+      "bytes": 684264,
+      "sha256": "5cce1bf289528fe981f3e19b024ba35dc0ec5e83a7d0d094f680b415f625ddc9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1222351,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 351001
+    }
+  ]
+}

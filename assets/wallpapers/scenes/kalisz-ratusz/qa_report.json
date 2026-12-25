@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "kalisz-ratusz:QA",
+  "run_id": "wallpapers-20261224T1936Z-claude-kalisz",
+  "status": "PASS",
+  "reviewed_at": "2026-12-24T20:08:32Z",
+  "remote_readback": {
+    "commit": "80b7073a2bb286384d39e18151267a31d837cf43",
+    "matched": 41,
+    "total": 41,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-24T20:08:32Z"
+  },
+  "checks": [
+    {
+      "name": "21 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/kalisz-ratusz/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/kalisz-ratusz/crowns_spring_back.png",
+        "assets/wallpapers/scenes/kalisz-ratusz/crowns_summer_back.png",
+        "assets/wallpapers/scenes/kalisz-ratusz/crowns_winter_back.png",
+        "assets/wallpapers/scenes/kalisz-ratusz/crowns_winter_front.png",
+        "assets/wallpapers/scenes/kalisz-ratusz/water_mask.png",
+        "assets/wallpapers/scenes/kalisz-ratusz/trunks_back.png"
+      ]
+    },
+    {
+      "name": "Hashe 84 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Bryła ratusza, wieża, hełm i attyka obejrzane obok zdjęć Peżota z 2018 i 2024 r.",
+      "result": "PASS",
+      "evidence": "candidates/kalisz-base-v2-20261224"
+    },
+    {
+      "name": "Sześć złożeń, noc ze śniegiem i mokra noc obejrzane w pełnym kadrze",
+      "result": "PASS",
+      "evidence": "previews/, candidates/kalisz-surface-v1-20261224"
+    },
+    {
+      "name": "Krawędzie alfy obejrzane na jasnym, ciemnym i czerwonym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Efekt za ratuszem zasłonięty bryłą, efekt przed ratuszem widoczny",
+      "result": "PASS",
+      "evidence": "candidates/kalisz-depth-v1-20261224"
+    }
+  ],
+  "resolved_defects": [
+    "Zmyślona bryła mastera zastąpiona ratuszem ze zdjęcia.",
+    "Zniekształcone kamienice za usuniętymi drzewami zastąpione kamienicami ze zdjęcia.",
+    "Ślady flagi, geranium, barierek i drzewa na fasadach usunięte.",
+    "Szczelina między ścianami a posadzką zamknięta.",
+    "Światło wieży i piętra kończy się na krawędziach bryły, a nie w poziomie kadru.",
+    "Kominy nie znikają już pod śniegiem, a posadzka przy krzewach nie jest zielona."
+  ],
+  "tolerated": [
+    "Dolne pasy filarów, wnętrza trzech arkad, parter i cokół bocznej ściany oraz jedna oś okien są odtworzone z sąsiednich pól.",
+    "Gatunki i dokładne miejsca drzew są umowne.",
+    "Partery kamienic są dorysowane lub złożone z części mastera; przedłużona ściana szarego domu po prawej powtarza jedno piętro.",
+    "Pierzeje są umowne: część kamienic pochodzi z rynku, ale stoi w innym miejscu, a dwie skrajne powtarzają się po obu stronach w innych kolorach.",
+    "Posadzka, rabaty, latarnie i ławki pochodzą z mastera i nie odtwarzają stanu po rewitalizacji co do sztuki.",
+    "Ratusz i pierzeje leżą w jednym planie, więc bliska mgła zakrywa je jednakowo mimo różnej odległości.",
+    "Stopy trzech małych drzew przy ratuszu stoją na linii ściany, bo posadzka leży w planie front.",
+    "Szprosy świecących okien są miejscami grubsze lub przerwane.",
+    "Trzy donice z geraniami leżą w ground_summer.png, choć wiszą na fasadzie; daleka i bliska mgła ich nie zakrywa.",
+    "Układ iluminacji i wybór świecących okien są umowne.",
+    "Zegary są nieruchome.",
+    "Śnieg na dalekich parapetach jest uproszczony do cienkich linii.",
+    "Śnieg na mansardach kamienic ma miękkie łysiny, których układ jest umowny.",
+    "Światło i cienie na elewacjach pochodzą ze słonecznego południa i nie zmieniają się z porą dnia."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Ruch wskazówek zegarów.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}

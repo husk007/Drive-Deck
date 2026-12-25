@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "scene_id": "torun-ratusz",
+  "stage": "DEPTH",
+  "version": "torun-depth-v1",
+  "run_id": "wallpapers-20261224T0137Z-torun-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/torun-ratusz/base_reference.png",
+    "bytes": 1643015,
+    "sha256": "7b6222c5190cddf889413e2d087f08f35efd4ce90cccdc06179909e8f6ec5e2f",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 800621,
+    "partial_alpha_pixels": 6789,
+    "opaque_pixels": 765942
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/torun-ratusz/occlusion_back.png",
+      "bytes": 12994,
+      "sha256": "149c3a69892b193dcc8ebf858be80a5a34c6b2a78c9a8fd18a2efd6a36eb2b79",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1450458,
+      "partial_alpha_pixels": 1627,
+      "opaque_pixels": 121267,
+      "role": "Kamienice i latarnie w głębi."
+    },
+    {
+      "path": "assets/wallpapers/scenes/torun-ratusz/occlusion_main.png",
+      "bytes": 24451,
+      "sha256": "6b0c248b5e81a7576134158433dbd6dd1aa2a8d672c1f60067a7f476d31d13d5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1062760,
+      "partial_alpha_pixels": 5162,
+      "opaque_pixels": 505430,
+      "role": "Ratusz z wieżą."
+    },
+    {
+      "path": "assets/wallpapers/scenes/torun-ratusz/occlusion_front.png",
+      "bytes": 6408,
+      "sha256": "fec89df4abc6ec168f70e38d2b36a45c8e3af1191cf1ed22328d3c58ac64f2be",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1434107,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 139245,
+      "role": "Płyta rynku."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front, crowns_<season>_front i ground_<season> po BASE front; drzewa stoją na bruku, przed ratuszem"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_torun_base_depth.py",
+      "bytes": 1490,
+      "sha256": "b492b150a739db21746bfa3d767e7538a84722cc6de7a31f6d1c5f7f1c88943c"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/torun-depth-v1-20261224/fog-behind-townhall.png",
+      "bytes": 1444872,
+      "sha256": "66bcb2063510d24bfdaa4d4961bdb2605c74a4ff47020df3a9b298490f0c4362",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/torun-depth-v1-20261224/fog-before-townhall.png",
+      "bytes": 1410039,
+      "sha256": "4a9f9bfa80f808a26ee33113c11ab9afb283ae7c158b72c9c048f086d74ea4b2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/torun-depth-v1-20261224/particles-behind-townhall-night.png",
+      "bytes": 1138728,
+      "sha256": "3f8cdc87528ec5a62664e1b325e163a41fbdf54f03dee94088be8e46bf6ad913",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "gorzow-katedra",
+  "run_id": "wallpapers-20261224T2036Z-claude-gorzow",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "gorzow-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/gorzow-katedra/occlusion_back.png",
+      "bytes": 10052,
+      "sha256": "137124bd2958b48ad373d0fb2e7e7609281e6387081495acda0d948ccef2e52b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1532130,
+      "partial_alpha_pixels": 829,
+      "opaque_pixels": 40393,
+      "role": "Kamienice ulicy w głębi."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gorzow-katedra/occlusion_main.png",
+      "bytes": 17696,
+      "sha256": "29705a8b684c62b7d45c9246c7323b4b7797a253d5b73a2657d0a12df70e1c9b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1238857,
+      "partial_alpha_pixels": 3638,
+      "opaque_pixels": 330857,
+      "role": "Katedra, narożna kamienica i pierzeja po prawej."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gorzow-katedra/occlusion_front.png",
+      "bytes": 17649,
+      "sha256": "b9581e4080e4984e863cb0a698097a0871d4675014f80b4d4204d8739f3738cd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1396360,
+      "partial_alpha_pixels": 4271,
+      "opaque_pixels": 172721,
+      "role": "Jezdnia, chodnik, krzewy, donice, słupy, latarnie, przewody i sygnalizacja."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front po front: drzewa stoją na chodniku; słupy, maszt, donice i krzewy są z nich wycięte"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_gorzow_base_depth.py",
+      "bytes": 1630,
+      "sha256": "852ac63a12345f2a9ee630846c15e57953e297378a92d2133554758caaba722f",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/gorzow-depth-v1-20261224/fog-behind-cathedral.png",
+      "bytes": 1096369,
+      "sha256": "be26e4cdece876c5d1610822e71fdaeada3352f683d11736974b0ab92afaf6d3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gorzow-depth-v1-20261224/fog-before-cathedral.png",
+      "bytes": 1062410,
+      "sha256": "e7939d0fb446c60a29b3bd750f7a2265ae96c8e36da657daff166ae07b36e715",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gorzow-depth-v1-20261224/particles-behind-cathedral-night.png",
+      "bytes": 878232,
+      "sha256": "2a091a30de28b91968a2568333a4a9b721e0063a6a42ff31fd679b85495a4313",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Katedra i pierzeja leżą w jednym planie, więc bliska mgła zakrywa je jednakowo mimo różnej odległości."
+  ]
+}

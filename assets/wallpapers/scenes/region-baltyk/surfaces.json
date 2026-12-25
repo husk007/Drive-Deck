@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-baltyk",
+  "run_id": "wallpapers-20261225T0837Z-claude-baltyk",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-baltyk/base_reference.png",
+    "bytes": 1141441,
+    "sha256": "7211356c591870110d1b920dbf0d44b449c34f089b2bfa5152d0198fc7ce3562",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 682743,
+    "partial_alpha_pixels": 2967,
+    "opaque_pixels": 887642
+  },
+  "stage": "SURFACE",
+  "version": "baltyk-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/wetness_mask.png",
+      "bytes": 84317,
+      "sha256": "8938eaa8597376c0a46fe86c9e6039f2e114f5bf7de39b7370751a43d3c0f51f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 178,
+      "transparent_pixels": 848399,
+      "partial_alpha_pixels": 724953,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/snow_cover_back.png",
+      "bytes": 982196,
+      "sha256": "cffa7bbc1692d4561b0c6f566fe12f8e92fc4555c277caaf63dc16764dc79125",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 242,
+      "transparent_pixels": 893987,
+      "partial_alpha_pixels": 679365,
+      "opaque_pixels": 0,
+      "role": "Śnieg na sosnach, wydmach i plaży."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/snow_cover_front.png",
+      "bytes": 285636,
+      "sha256": "7ff64ba9a375eb3e930b7015cf44ec9a38efdd08aba72cafefa7ba0d434295f4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 242,
+      "transparent_pixels": 1358432,
+      "partial_alpha_pixels": 214920,
+      "opaque_pixels": 0,
+      "role": "Śnieg na bliskiej wydmie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/water_mask.png",
+      "bytes": 7442,
+      "sha256": "d87779e41704d5c5a605559d6703c1342fca8007f46414ac47fbd3ff9cd1dfa2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1408073,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 165279,
+      "role": "Morze razem z pianą i cienką warstwą wody na brzegu."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "sand",
+      "name": "piasek plaży i wydm",
+      "rgb": [
+        230,
+        190,
+        90
+      ],
+      "wettability": 0.7,
+      "pixels": 651225,
+      "max_darkening": 0.25,
+      "gloss": "mat"
+    },
+    {
+      "id": "grass",
+      "name": "trawa wydmowa",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 27146,
+      "max_darkening": 0.14,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "las sosnowy",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.5,
+      "pixels": 46582,
+      "max_darkening": 0.18,
+      "gloss": "mat"
+    }
+  ],
+  "unwettable": "Morze ma alfę 0.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "near fog",
+    "BASE front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "near precipitation"
+  ],
+  "occlusion": "Oba śniegi są wycięte wokół kęp trawy i nad morzem.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "morze",
+      "pas brzegu obmywany przez fale"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; lokalnych świateł nie ma.",
+  "wet_reflection": "Brak nawierzchni, która mogłaby odbijać.",
+  "water": {
+    "present": true,
+    "mask": "assets/wallpapers/scenes/region-baltyk/water_mask.png",
+    "pixels": 165279,
+    "freezing": "poza zakresem assets-v1; morze zostaje otwarte"
+  },
+  "tolerated": [
+    "Deszcz nie rysuje kręgów na wodzie ani rozbryzgów na piasku.",
+    "Śnieg na lesie jest uproszczony: jasność koron, bez osobnych czap.",
+    "Przetarcia śniegu na zmarszczkach piasku są umowne."
+  ],
+  "checks": {
+    "snow_on_water_px": 0,
+    "wetness_on_water_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_baltyk_surface.py",
+      "bytes": 4225,
+      "sha256": "0854ffc93d59ab0ab5f3a52b8bcbba8eff73d7a2f5cddb24365bd5e3eff13a15",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_baltyk_plants.py",
+      "bytes": 5399,
+      "sha256": "ef926ac9c680ae1c165e554158e86ece038ca1c7246f8a09f6ede4828ac74bd8",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/previews/winter_clear_snow.png",
+      "bytes": 1376497,
+      "sha256": "5faf1e3e183c3193ec477598535589911ad0e49412d80fcb498aabb4241de0cf",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/baltyk-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 946478,
+      "sha256": "fea9723685888823966b423677e4bdb131344e0547daf5a95335dc673d0fdd0c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/baltyk-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 835390,
+      "sha256": "1d9dce608661c332e8fb50ace291f8decf5c43041b3fa9ab3ed3653ebbf5b2c3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [],
+  "license_note": "Materiał projektu: własny master z 24.11.2026, bez pikseli cudzych zdjęć. Zdjęcia referencyjne służą tylko do sprawdzenia wyglądu; autorów wymienia reference.json."
+}

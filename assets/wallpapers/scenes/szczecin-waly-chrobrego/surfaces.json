@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "scene_id": "szczecin-waly-chrobrego",
+  "stage": "SURFACE",
+  "version": "szczecin-surface-v1",
+  "run_id": "wallpapers-20261223T2236Z-szczecin-scene",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/base_reference.png",
+    "bytes": 2039968,
+    "sha256": "9c9c3cb7f2f4567daa042530e99c65fce5c7c87a8eccc2cc01e3d92c486e50b3",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 607776,
+    "partial_alpha_pixels": 7199,
+    "opaque_pixels": 958377
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/wetness_mask.png",
+      "bytes": 60329,
+      "sha256": "420dddf90d9b12022125b50fbb1a83855d38677c4c85faac9b6a9649e8552e33",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 638846,
+      "partial_alpha_pixels": 934506,
+      "opaque_pixels": 0,
+      "role": "Klasy powierzchni w kolorze, podatność w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/snow_cover_back.png",
+      "bytes": 265610,
+      "sha256": "522572bf4b3e47a581a756cacea9f7bb1e0a2c43963ff72bef6e95621c85c245",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1431486,
+      "partial_alpha_pixels": 141663,
+      "opaque_pixels": 203,
+      "role": "Śnieg na dachach, gzymsach, balustradach, poręczach, stopniach, cokołach i rancie fontanny."
+    },
+    {
+      "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/snow_cover_front.png",
+      "bytes": 207912,
+      "sha256": "d0123c795a4e5bce9ca837081351397df6dd2593bf914d0bedf025ca9460d62a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 249,
+      "transparent_pixels": 1434722,
+      "partial_alpha_pixels": 138630,
+      "opaque_pixels": 0,
+      "role": "Śnieg na płycie placu z wydeptanymi przejściami i nawianym brzegiem przy ścianach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/szczecin-waly-chrobrego/water_mask.png",
+      "bytes": 6373,
+      "sha256": "9a5742c7e546cb34acf9ca9a5e6756775eadaf575b44fece284723221948faf2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1569906,
+      "partial_alpha_pixels": 786,
+      "opaque_pixels": 2660,
+      "role": "Lustro wody w basenie fontanny nad rantem."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "kamienna płyta placu",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.85,
+      "pixels": 134661,
+      "max_darkening": 0.31,
+      "gloss": "połysk i odbicie"
+    },
+    {
+      "id": "stone",
+      "name": "kamień muzeum, tarasów i wież",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.6,
+      "pixels": 641067,
+      "max_darkening": 0.22,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "steps",
+      "name": "stopnie i poręcze schodów",
+      "rgb": [
+        60,
+        200,
+        190
+      ],
+      "wettability": 0.78,
+      "pixels": 110599,
+      "max_darkening": 0.28,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "roof_sheet",
+      "name": "miedź i łupkowa blacha dachów",
+      "rgb": [
+        90,
+        90,
+        110
+      ],
+      "wettability": 0.85,
+      "pixels": 45342,
+      "max_darkening": 0.31,
+      "gloss": "bez odbicia"
+    }
+  ],
+  "unwettable": "Szyby, klosze, wnętrza pawilonów, nisze figur i woda mają alfę 0; tylna ściana fontanny pod łukiem ma alfę obniżoną.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces",
+    "windows_mask",
+    "BASE front",
+    "snow_cover_front",
+    "lamps_mask",
+    "light_glow"
+  ],
+  "occlusion": "Śnieg na balustradzie środkowego tarasu stoi przed oknami parteru: nocą emisję okien trzeba mnożyć przez (1 − alfa snow_cover_back). snow_cover_front wchodzi do 3 px na stopę ścian, jak nawiany śnieg.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany i okna",
+      "wnętrza pawilonów",
+      "nisza fontanny i nisze figur",
+      "lustro wody"
+    ],
+    "path": "Przetarty środek schodów i ścieżki od schodów przez plac."
+  },
+  "ground_model": {
+    "horizon_y": 800,
+    "eye_height_m": 3.2,
+    "focal_px": 1100
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia w mokrym placu liczy renderer tylko dla klasy paving, od stopy ścian w wierszach 836–868.",
+  "water": {
+    "present": true,
+    "mask": "water_mask.png",
+    "water_mask_semantics": "complete_footprint",
+    "water_layer": "architecture.png",
+    "waterline_rows": [
+      823.5,
+      831.6
+    ],
+    "pixels": 3432,
+    "occlusion": "Przedni brzeg zasłania rant basenu.",
+    "ice": "Bez lodu i śniegu na wodzie."
+  },
+  "sources": "Materiał śniegu jest własny (kod projektu); żaden obcy piksel nie wszedł do warstw.",
+  "tolerated": [
+    "Śnieg na wąskich krawędziach jest prostą linią z lekkim falowaniem.",
+    "W górnym biegu schodów śnieg leży na części gęsto rysowanych stopni.",
+    "Wieniec i kartusz nad fontanną mają śnieg tylko na szczycie.",
+    "Woda w basenie nie zamarza także zimą; w rzeczywistości fontannę zwykle się wtedy opróżnia."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 553,
+    "wetness_on_glass_px": 0,
+    "snow_in_halls_px": 0,
+    "snow_on_water_px": 0,
+    "wetness_on_water_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "snow_on_window_glass_note": "Prawie wszystkie te piksele to śnieg na balustradzie i cokołach wież stojących przed oknami parteru, a nie śnieg na szybie."
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_szczecin_surface.py",
+      "bytes": 16375,
+      "sha256": "22752a13d9f47112256c5c03ca1a23ab275e45a196bc0ae8c1f92715efc3277d"
+    },
+    {
+      "path": "scripts/wallpapers/export_szczecin_light.py",
+      "bytes": 11919,
+      "sha256": "f0d4bed6364b06da967549b182548b1db07ba62a7a6d92e6cf48f10171be9a1d"
+    },
+    {
+      "path": "scripts/wallpapers/repair_szczecin_base_v2.py",
+      "bytes": 22431,
+      "sha256": "4cea4c61aabd56d507c9ed770c6a8a13e03cda926b14e88d028deb5ca61b3bfe"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 18471,
+      "sha256": "c3a38f7bd395cd275c2ab49ef6b3408086c77c166967db84122f45bd1d5a151e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/szczecin-surface-v1-20261223/day-snow.png",
+      "bytes": 1951941,
+      "sha256": "687947a94de251124d6c9dbc6adb05dfa524369a54dff8fbb5db0cf5be63b09a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/szczecin-surface-v1-20261223/night-snow.png",
+      "bytes": 1651672,
+      "sha256": "de24ce7523da240ebe5cb09c62c27e0de5bbd388b2b3584e71cc6aac052b08bb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, noc."
+    },
+    {
+      "path": "assets/wallpapers/candidates/szczecin-surface-v1-20261223/day-wet.png",
+      "bytes": 1867199,
+      "sha256": "ca647864f72b83221561ef0b5f3785aa5c90a42ea63c5f0b5c81a551f2676682",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Mokro, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/szczecin-surface-v1-20261223/night-wet.png",
+      "bytes": 1565227,
+      "sha256": "8838cbc0f7c6a8f25eb9bf9ee43d78b65c7c2b3df604f09c579796f07b6bd52b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Mokro, noc."
+    }
+  ],
+  "output_waivers": []
+}

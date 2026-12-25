@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "id": "zielona-gora-base-v2-scene-v1-qa",
+  "date": "2026-12-24",
+  "run_id": "wallpapers-20261224T2137Z-claude-zielona-gora",
+  "task_ids": [
+    "zielona-gora-ratusz:BASE",
+    "zielona-gora-ratusz:DEPTH",
+    "zielona-gora-ratusz:TRUNKS",
+    "zielona-gora-ratusz:SPRING",
+    "zielona-gora-ratusz:SUMMER",
+    "zielona-gora-ratusz:AUTUMN",
+    "zielona-gora-ratusz:WINTER",
+    "zielona-gora-ratusz:LIGHT",
+    "zielona-gora-ratusz:SURFACE",
+    "zielona-gora-ratusz:PREVIEW",
+    "zielona-gora-ratusz:QA"
+  ],
+  "decision": "BASE, DEPTH, TRUNKS, SPRING, SUMMER, AUTUMN, WINTER, LIGHT, SURFACE, PREVIEW, QA: PASS_DONE",
+  "source_commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+  "counts_after": {
+    "assets-v1": "367/610",
+    "assets-v1 N_A": 23,
+    "local": "48/48"
+  },
+  "new_generations": 0,
+  "corrections": [
+    "Zmyślony ratusz z wygenerowanego mastera (dwie kondygnacje, inny narożnik i hełm) zastąpiono budynkiem ze zdjęcia SuperGlob na licencji CC BY 4.0.",
+    "Trzykondygnacyjny pawilon z dachem pulpitowym nad pierwszym piętrem, wole oko, balustrada, ośmioboczna wieża z trzema galeriami i skrzydło z falistym okapem są zgodne z rzeczywistym obiektem.",
+    "Alfę policzono od nowa; brzegi mają barwę budynku, bez obwódki nieba.",
+    "Usunięto stragany, ludzi, parasole, flagi, drzewa, pnącza, kwiaty, przewody i anteny; zasłonięte części odtworzono w płaszczyźnie każdej ściany z sąsiednich czystych pól.",
+    "Bezlistne drzewa mastera usunięto z BASE; domy za nimi zbudowano od nowa.",
+    "Zapas nad zwieńczeniem wzrósł z 8 do 55 px."
+  ],
+  "tolerated": [
+    "Na dachu skrzydła przy lukarnie widać słabe zagięcie rzędów dachówki.",
+    "Chorągiewka na szczycie jest dorysowana, bo zdjęcie ją ucina.",
+    "Dalsze pola dłuższego boku są powtórzeniem pierwszego pola.",
+    "Dwa drzewa przy brzegach kadru stoją w kwaterach mastera.",
+    "Gatunki drzew są umowne; na rynku rosną duże klony.",
+    "Kamienice po obu stronach są umowne i pochodzą z własnych masterów; na rynku stoją inne domy.",
+    "Każdy plan ma jedną głębokość, więc mgła zakrywa cały długi rząd kamienic jednakowo.",
+    "Latarnie mają dwa klosze; na rynku są też jednokloszowe.",
+    "Parter pawilonu, portal, drzwi i tablice bez napisów są odtworzone; układ pochodzi ze zdjęcia z 2023 r., oglądanego tylko jako referencja.",
+    "Posadzka z dużych płyt pochodzi z mastera; w rzeczywistości jest drobna kostka.",
+    "Prawa połowa skrzydła z drugą połową szczytu i lukarną jest lustrzanym odbiciem lewej, a jego koniec powtórzeniem okien; parter skrzydła jest umowny.",
+    "Szprosy świecących okien są miejscami przerwane.",
+    "Usunięto ogródek restauracji, maszty z flagami i pnącza na skrzydle.",
+    "Wybór świecących okien i natężenie iluminacji są umowne.",
+    "Zegar pokazuje stałą godzinę ze zdjęcia.",
+    "Śnieg na dalekich domach jest uproszczony do dachu i kilku linii gzymsów."
+  ],
+  "measured": {
+    "snow_on_window_glass_px": 0,
+    "snow_on_lamp_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "reference": {
+    "status": "2026-12-24 obejrzano zdjęcie SuperGlob w 1920 px, referencję Dariusza Trubiłowicza w 960 px i trzy inne widoki; autora i licencję źródła sprawdzono na stronie pliku. Nocne zdjęcie „Ratusz nocą, widok z Rynku” posłużyło jako wzór iluminacji.",
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Zielona_G%C3%B3ra_0002_-_ratusz.jpg",
+      "https://commons.wikimedia.org/wiki/File:Zielona_G%C3%B3ra_-_Ratusz_(cropped)2.jpg"
+    ]
+  },
+  "not_checked": [
+    "Animacje i renderer aplikacji.",
+    "Ruch wskazówek zegara.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ],
+  "network": "12 żądań do Wikimedia: dwie odmowy 429 i jedna strona 404. Do repozytorium weszło jedno zdjęcie SuperGlob (CC BY 4.0) w 1920 px.",
+  "tool_change": "compose_scene.py zna scenę zielona-gora-ratusz; ustawienia innych scen bez zmian.",
+  "readback": {
+    "commit": "baf36891152d967d0ec5c1264c1dc0cd3afb0f0c",
+    "files": 43,
+    "sha256_match": 43,
+    "method": "osobny klon rewizji z main"
+  },
+  "next_step": "plock-wzgorze-tumskie:BASE",
+  "tests": "Dziewięć z dziesięciu plików testów w scripts/wallpapers przechodzi; test_fixture_contract_guard.py wymaga argumentów --root i --out i nie był uruchomiony. audit_assets.py: 415 zadań, 1651 plików, 0 błędów.",
+  "files": [
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/reference.json",
+      "bytes": 4392,
+      "sha256": "a3996f97ed2642356a244caf6d966ba6cf9026c7194468cbc7142c82c6073f1d",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/camera.json",
+      "bytes": 4895,
+      "sha256": "5d345b1129ae51e6612bb747eaf827958a178ce78e245c2b383bba38a80db121",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/terrain_far.png",
+      "bytes": 357945,
+      "sha256": "882b3697c2e2574cb959b5e4a8b17f45c6375aab7c2d8263dc2471d91f287d33",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1380338,
+      "partial_alpha_pixels": 2269,
+      "opaque_pixels": 190745
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/terrain_near.png",
+      "bytes": 270286,
+      "sha256": "5b64c3b00c2625e6e27fac477ff3e9fb46dbe6590bfe11f848f42f79a27f7c61",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1405262,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 168090
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/architecture.png",
+      "bytes": 576735,
+      "sha256": "0205084a69de6b2823889a81db43f41eb3329b4e927d3c561dd55231a34b393b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1285891,
+      "partial_alpha_pixels": 2782,
+      "opaque_pixels": 284679
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/base_manifest.json",
+      "bytes": 12177,
+      "sha256": "73bb683562c7bbe249756fad1ac71407d6359157442dad613bce4b31580d97b8",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_back.png",
+      "bytes": 11081,
+      "sha256": "363fd457483fa84894fbe33bd8af42bac83a99174b6b9459885724a507cf405b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1380338,
+      "partial_alpha_pixels": 2269,
+      "opaque_pixels": 190745
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_main.png",
+      "bytes": 17929,
+      "sha256": "ca4e37784fc960257e7c6d5d3be457857a7d8fbbbeabec3a0e829141dd231b76",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1285891,
+      "partial_alpha_pixels": 2782,
+      "opaque_pixels": 284679
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/occlusion_front.png",
+      "bytes": 8322,
+      "sha256": "34ef83327285f66943753ce3eeae86d9bc4c46ded70aafb6b3c95ccac0e42255",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1405262,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 168090
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/depth.json",
+      "bytes": 4259,
+      "sha256": "f253b67b11a59ca0897b9f614bfef4159a35492c3250a6797ad1d8b6ead97a8e",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/trunks_front.png",
+      "bytes": 561605,
+      "sha256": "35200a4dc7fd57e216175664f1de080da3c89603c6c897f5dd23677b2e685f6b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1382168,
+      "partial_alpha_pixels": 161601,
+      "opaque_pixels": 29583
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/vegetation_anchors.json",
+      "bytes": 9372,
+      "sha256": "f0fc7104a7c3b4cf4911573085986cb51971296c3a83454613f90ff89a2e8e0b",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_spring_front.png",
+      "bytes": 678942,
+      "sha256": "14dd55362d1ab41d306987c4ee6d7fe1b03681bf517fc89b4151044bb9bc4029",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 253,
+      "transparent_pixels": 1420220,
+      "partial_alpha_pixels": 153132,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/ground_spring.png",
+      "bytes": 27036,
+      "sha256": "ecfaf48d88d615dc3b0dc1ae350130ee10f55b31094b0b9623f9ef09b0da411b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1567915,
+      "partial_alpha_pixels": 5089,
+      "opaque_pixels": 348
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/season_spring.json",
+      "bytes": 8238,
+      "sha256": "1cdff7fddc6f203844f3b4fc5854571323a233050eded8767a2bb2a087bad0be",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_summer_front.png",
+      "bytes": 699125,
+      "sha256": "f4d17dfa7e19b088c7cdb7bbe74c0e6bcc6338478734e905d39f51a29c36b8e0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1334664,
+      "partial_alpha_pixels": 36564,
+      "opaque_pixels": 202124
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/ground_summer.png",
+      "bytes": 39332,
+      "sha256": "d4d6eab78f78a42c51fd3673cf99bb9af6344311f73bbeee1d9b7abbb1409d7e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1565294,
+      "partial_alpha_pixels": 7464,
+      "opaque_pixels": 594
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/season_summer.json",
+      "bytes": 9325,
+      "sha256": "e6409a3f17d6fb08fb36f7ab359ee6d3867e6c024526ee2fb9ae2799cc19a13a",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/crowns_autumn_front.png",
+      "bytes": 764037,
+      "sha256": "c5b51b92efda5dbfa2e80159c83388dfbf7429b4f40f2dd02aeea10f2f9a8c3c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1382614,
+      "partial_alpha_pixels": 112230,
+      "opaque_pixels": 78508
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/ground_autumn.png",
+      "bytes": 50120,
+      "sha256": "55df1ace107e89abf62d5fd10b22ff0be8cf103aa503d89c25c4a3c3b8803edd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1564121,
+      "partial_alpha_pixels": 8806,
+      "opaque_pixels": 425
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/season_autumn.json",
+      "bytes": 9302,
+      "sha256": "0ae843340b5ee0e5376e9a36f264075c21c3f28bbaf4b2593b4f398314189c90",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/ground_winter.png",
+      "bytes": 25482,
+      "sha256": "8e15621e3a1f9b0a53b01510accb966a9bd7b1d41dbff2d863ceab22910bea7a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1568265,
+      "partial_alpha_pixels": 4916,
+      "opaque_pixels": 171
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/season_winter.json",
+      "bytes": 6824,
+      "sha256": "36827f17145ee62e62d3e8ca728d2769e76d043af5408fa49ad15a2db3abeb2e",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/windows_mask.png",
+      "bytes": 41550,
+      "sha256": "511e94c5a5c9f6fcbe919ce2c951e374e9ee07ceb6e35de33d63d4618071652e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1531288,
+      "partial_alpha_pixels": 11772,
+      "opaque_pixels": 30292
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/lamps_mask.png",
+      "bytes": 7470,
+      "sha256": "3f6274a42ea52ae827b17fcd8c5dfbdb447c1b753edec5933559489204cd224c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1572363,
+      "partial_alpha_pixels": 231,
+      "opaque_pixels": 758
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/light_on_surfaces.png",
+      "bytes": 1380473,
+      "sha256": "a60cdf98d001c5a7e7f25cfe45790ee3890cfeb425e19601b0200a28d12183e6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 229,
+      "transparent_pixels": 930798,
+      "partial_alpha_pixels": 642554,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/light_glow.png",
+      "bytes": 95573,
+      "sha256": "2a300f5a046b4ecfeb6a9e6baaf4ee8a5aef7f59b2083be6d9567460c1ba1acd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 136,
+      "transparent_pixels": 1200250,
+      "partial_alpha_pixels": 373102,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/lighting.json",
+      "bytes": 25094,
+      "sha256": "f4027188e6e0541c29866df51243819a68f7a7e46cfb7b41ce70e811b7fc0849",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/wetness_mask.png",
+      "bytes": 67770,
+      "sha256": "cd86aaec404806c469dd7115e8240972e6c659dc9ca756d0c40369e93ab7eb6f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 965437,
+      "partial_alpha_pixels": 607915,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/snow_cover_back.png",
+      "bytes": 211094,
+      "sha256": "6324797d848f3b8f7459d471b2ec7d826cc8a68ee8c02356266ad62adc81a7ce",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1482824,
+      "partial_alpha_pixels": 90383,
+      "opaque_pixels": 145
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/snow_cover_front.png",
+      "bytes": 447691,
+      "sha256": "97b2be2f8e3bcc2e43c443e1e65d96332782343c840faa747c816a69508d0369",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1360160,
+      "partial_alpha_pixels": 212977,
+      "opaque_pixels": 215
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/surfaces.json",
+      "bytes": 8775,
+      "sha256": "601d0d355594eb4cd432391b93d1eaf3a834a8a4e770daf193ae6dd623c16794",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/spring_day.png",
+      "bytes": 1880318,
+      "sha256": "2b448067e5fa274ba26bfcc331fb62ad763bf9f6ed88d0a84a532fc0976be5eb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/summer_day.png",
+      "bytes": 1757824,
+      "sha256": "7b0d858a31c8d10cedd1496eb6b54452521e6aa3df53046446af2820aa60fc51",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/autumn_clear_night.png",
+      "bytes": 1498889,
+      "sha256": "ae5c6141d6449b8b8b818d66ff260e9318c93369d6527a902acfa1ba003606e6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/autumn_rain_wet.png",
+      "bytes": 2134055,
+      "sha256": "ff5e38aea3bb418cf2d79914f9831d7f1ee8b5c56390b0a67429385ac69995fe",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/winter_clear_snow.png",
+      "bytes": 1628095,
+      "sha256": "e392c84d9fcc22b11b9d64e71f78cfd51ab914ea0e1dee33ae2996b5a81d068a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/fog_depth.png",
+      "bytes": 1823077,
+      "sha256": "71a63273111e926149dabef281d6044d77f24454c479079b25a5080d641cde12",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/alpha_contact_sheet.png",
+      "bytes": 1134636,
+      "sha256": "b920715dc1b217f2433b25d37d719fd2f3a8baab25ad3d67f259be30442da26c",
+      "media_type": "image/png",
+      "width": 2010,
+      "height": 2666,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/previews/compositions.json",
+      "bytes": 28806,
+      "sha256": "0a23a0d3b9caf55bd15c3882b04ccd369ff09fcc576dfcb03b1f0d37fcb9dff8",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/scene_manifest.json",
+      "bytes": 24124,
+      "sha256": "4478282e103afa8519af33347d00c241450bd9bc132fced55f8e0aeedef42dfb",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/qa_report.json",
+      "bytes": 4684,
+      "sha256": "fd176f4a33ffb4352365ca3c2b7c813573b2f8b8414ad1f8c1b27a9836169967",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/zielona-gora-ratusz/scene.zip",
+      "bytes": 7382935,
+      "sha256": "4f693ccb337e6c075cdd91e23496c0e443988d36d15592d08c5eab811fab81e9",
+      "media_type": "application/zip"
+    }
+  ]
+}

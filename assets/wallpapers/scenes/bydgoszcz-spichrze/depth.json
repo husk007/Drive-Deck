@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "scene_id": "bydgoszcz-spichrze",
+  "stage": "DEPTH",
+  "version": "bydgoszcz-depth-v1",
+  "run_id": "wallpapers-20261223T2337Z-bydgoszcz-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/base_reference.png",
+    "bytes": 1741426,
+    "sha256": "859d0e708d91ac8dc26b0cda3159c2f52f69455d484ca60e24b66e225c120e3a",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 589790,
+    "partial_alpha_pixels": 3627,
+    "opaque_pixels": 979935
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/occlusion_back.png",
+      "bytes": 9897,
+      "sha256": "d61a1fe72dd177f52c5ab706ac1bbd1df0b4f0ea0f9778cb8e73fdd28350c611",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1435272,
+      "partial_alpha_pixels": 1555,
+      "opaque_pixels": 136525,
+      "role": "Kamienice w głębi."
+    },
+    {
+      "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/occlusion_main.png",
+      "bytes": 12288,
+      "sha256": "4ef9f25343dd756e320dc949f9a316265b421fdb9f2b1563f9b6cd183cf77798",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1101533,
+      "partial_alpha_pixels": 2072,
+      "opaque_pixels": 469747,
+      "role": "Trzy spichrze."
+    },
+    {
+      "path": "assets/wallpapers/scenes/bydgoszcz-spichrze/occlusion_front.png",
+      "bytes": 7584,
+      "sha256": "8009da6e0bf09e664908e646405533f3ca11ffb65b5837bb191587cbbf4e00b9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1199689,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 373663,
+      "role": "Promenada, balustrada, latarnia, nabrzeże i woda."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "rośliny po lewej: za balustradą (front), przed kamienicami; prawy skraj: przed ścianą boczną spichrza"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_bydgoszcz_base_depth.py",
+      "bytes": 2149,
+      "sha256": "5941efcf393c3c9731b8da23e5cbb31d20ba5428189a882cb968b46b8ffb98c7"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/bydgoszcz-depth-v1-20261224/fog-behind-granaries.png",
+      "bytes": 1572296,
+      "sha256": "2f26cf1f5565c745e4752fe2728ab285a8bcb1084e6b1b9f6c7da469fa05c0a0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bydgoszcz-depth-v1-20261224/fog-before-granaries.png",
+      "bytes": 1556659,
+      "sha256": "8c4416716e6fdbde123548a5a2bfea9935d53083e1dffaf72a656776e95e0510",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bydgoszcz-depth-v1-20261224/particles-behind-granaries-night.png",
+      "bytes": 1181571,
+      "sha256": "511c6b3b8534a64ae6da02c564bbac1232a6fb8cfc02b5fbdda747ec9f338d1e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}

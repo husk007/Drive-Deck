@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "koszalin-katedra",
+  "run_id": "wallpapers-20261225T0137Z-claude-koszalin",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "koszalin-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/koszalin-katedra/occlusion_back.png",
+      "bytes": 26855,
+      "sha256": "653cec045faa8ce28bc42dbf1e5b8a26240ddd2b2c22f69d56c4dca938b9186a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1500245,
+      "partial_alpha_pixels": 5972,
+      "opaque_pixels": 67135,
+      "role": "Domy i świerki."
+    },
+    {
+      "path": "assets/wallpapers/scenes/koszalin-katedra/occlusion_main.png",
+      "bytes": 25822,
+      "sha256": "5ab2ff4f255ff34923516f7f5ad3510bdfc9bfa3f214653f382126936409088d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 975683,
+      "partial_alpha_pixels": 4033,
+      "opaque_pixels": 593636,
+      "role": "Katedra z kaplicami i wieżą."
+    },
+    {
+      "path": "assets/wallpapers/scenes/koszalin-katedra/occlusion_front.png",
+      "bytes": 9416,
+      "sha256": "97444c40308c65330cf2c64213e5f85992c748491fa8880988e94bbc45ed685f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1262149,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 311203,
+      "role": "Posadzka, trawnik, murek, żywopłoty, pomnik i latarnie."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front po front: drzewa stoją przed katedrą; latarnie są z nich wycięte, pomnik się z nimi nie styka"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_koszalin_base_depth.py",
+      "bytes": 1560,
+      "sha256": "93fa57c36bb3cef1d176256dadfa046e09969958283a03312a4b4ccbcc7830fa",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_koszalin_base_v2.py",
+      "bytes": 28182,
+      "sha256": "15597e008400dbea875bbcf50c5d226e7b222226a65855889486b7dbae55d320",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/koszalin-depth-v1-20261225/fog-behind-cathedral.png",
+      "bytes": 2345897,
+      "sha256": "c005545670502b7a78e59ecc19d1263af11d2626c8adbb3e341724370682a5c3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/koszalin-depth-v1-20261225/fog-before-cathedral.png",
+      "bytes": 2243607,
+      "sha256": "3e549b338b4620445e4c1e9e8b339395621dc632065c34bdb52cf109e38da9d8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/koszalin-depth-v1-20261225/particles-behind-cathedral-night.png",
+      "bytes": 1849368,
+      "sha256": "629d7e1056d6758eb14483ba1c2c672a72f517ac47eefbae470403cd60bcd6f5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Katedra jest jednym planem, więc bliska mgła zakrywa prezbiterium i wieżę jednakowo mimo różnej odległości."
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "scene_id": "bielsko-biala-ratusz",
+  "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/base_reference.png",
+    "bytes": 1554698,
+    "sha256": "1ebff96694fd9e6086fa75701d0208f5a1178e5cbc74abfc08eaa469d4f5abc9",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 800614,
+    "partial_alpha_pixels": 10157,
+    "opaque_pixels": 762581
+  },
+  "stage": "SURFACE",
+  "version": "bielsko-surface-v1",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/wetness_mask.png",
+      "bytes": 90821,
+      "sha256": "2f891a69d7a1b34e300604182986f03bdd3d843ee3add2dd1bed9e3ad51bbf95",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 835420,
+      "partial_alpha_pixels": 737932,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/snow_cover_back.png",
+      "bytes": 351699,
+      "sha256": "34e7bcd8b1b188139a01e5cb30ce383898daf4cebb3130389dbe125b661c9bfa",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1446955,
+      "partial_alpha_pixels": 126397,
+      "opaque_pixels": 0,
+      "role": "Śnieg na dachach, gzymsach, frontonach, parapetach, schodach, żywopłocie i gałęziach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/snow_cover_front.png",
+      "bytes": 192800,
+      "sha256": "29466312707b1a84d8ae52a842a520e58ceb487fbf301ff1c6beb108971b4f64",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 249,
+      "transparent_pixels": 1455463,
+      "partial_alpha_pixels": 117889,
+      "opaque_pixels": 0,
+      "role": "Śnieg na placu, murkach, krzewach i latarniach."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "bruk placu",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.85,
+      "pixels": 93871,
+      "gloss": "odbicie liczone w rendererze"
+    },
+    {
+      "id": "grass",
+      "name": "żywopłot i ziemia w kwaterach",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.55,
+      "pixels": 7586,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "stone",
+      "name": "boniowany parter, cokół, schody i murki",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.6,
+      "pixels": 225071,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "plaster",
+      "name": "tynk i detal pięter, kamienica",
+      "rgb": [
+        220,
+        205,
+        150
+      ],
+      "wettability": 0.55,
+      "pixels": 328546,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "metal",
+      "name": "dachy, hełm wieży, latarnie",
+      "rgb": [
+        40,
+        40,
+        40
+      ],
+      "wettability": 0.55,
+      "pixels": 82858,
+      "gloss": "bez odbicia"
+    }
+  ],
+  "unwettable": "Szyby i klosze latarni mają alfę 0.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back",
+    "crowns_<season>_back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces (poza front)",
+    "windows_mask",
+    "BASE front",
+    "light_on_surfaces (front)",
+    "ground_<season>",
+    "snow_cover_front",
+    "lamps_mask",
+    "light_glow"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front, szyby i gałęzie drzew; snow_cover_front jest wycięty za latarniami.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany",
+      "szyby i klosze",
+      "drzwi",
+      "lico murków"
+    ],
+    "path": "Przydeptane ścieżki do schodów i przez plac."
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia liczy renderer tylko dla klasy paving.",
+  "water": {
+    "present": false
+  },
+  "sources": "Materiał śniegu jest własny (kod projektu). Śnieg na gałęziach ma zasięg gałązek ze zdjęć Horsta Bechtela i PanRedaktora (CC BY-SA 4.0).",
+  "tolerated": [
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem.",
+    "Na stromych mansardach śnieg jest cienki i przebija wzór łupka.",
+    "Miejsca ścieżek są umowne."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 24,
+    "snow_on_lamp_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_bielsko_surface.py",
+      "bytes": 11401,
+      "sha256": "70076cdd788ed686c687178479808c62e84b72546b55c0c854551dbf588b8fc8",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_olsztyn_surface.py",
+      "bytes": 11314,
+      "sha256": "ce2d1229f09bc4bccc7ca621b3631cef69a136b86f672bc641b49c864e95342d",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_bielsko_base_v2.py",
+      "bytes": 32228,
+      "sha256": "b3ad17495ca5da45a9a0f5701f3792d7b039916c08e09c5c9e80d54dfe74f8ee",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 23075,
+      "sha256": "767f8db22b7645bcd93c5c7bfbf5daf7aa47348854e9e31fd7a959eda0bfa484",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/previews/winter_clear_snow.png",
+      "bytes": 1771579,
+      "sha256": "3370c6fd8ecefc4917c6138ce2d9b410d84a3b40cb33b3093e3911e2ef40031b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/bielsko-surface-v1-20261224/winter_night_snow.png",
+      "bytes": 1494887,
+      "sha256": "6bcef7d5f5153ce44f8a8a095e9e8df72a2c16983394892eac4cfe824c0108c7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, noc."
+    },
+    {
+      "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/previews/autumn_rain_wet.png",
+      "bytes": 2101503,
+      "sha256": "2be468699da6e3a229824230a7ef1b0b1f41aa9ae6cc95bc0bd4e7141e3f7827",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Jesień, deszcz, mokro."
+    },
+    {
+      "path": "assets/wallpapers/candidates/bielsko-surface-v1-20261224/autumn_wet_night.png",
+      "bytes": 1411136,
+      "sha256": "5fd113e210cacec892e210fbf1ac1ee8fc82aa0ddc516ef408554c6292945223",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Jesień, mokro, noc."
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "opole-ratusz:QA",
+  "run_id": "wallpapers-20261224T1037Z-claude-opole",
+  "status": "PASS",
+  "reviewed_at": "2026-12-24T10:54:10Z",
+  "remote_readback": {
+    "commit": "078ec0838ff56055a89b3f194e5cef3e63721397",
+    "matched": 35,
+    "total": 35,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-24T10:54:10Z"
+  },
+  "checks": [
+    {
+      "name": "16 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/opole-ratusz/lamps_mask.png",
+        "assets/wallpapers/scenes/opole-ratusz/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/opole-ratusz/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/opole-ratusz/crowns_spring_back.png",
+        "assets/wallpapers/scenes/opole-ratusz/crowns_spring_front.png",
+        "assets/wallpapers/scenes/opole-ratusz/crowns_summer_back.png",
+        "assets/wallpapers/scenes/opole-ratusz/crowns_summer_front.png",
+        "assets/wallpapers/scenes/opole-ratusz/crowns_winter_back.png",
+        "assets/wallpapers/scenes/opole-ratusz/crowns_winter_front.png",
+        "assets/wallpapers/scenes/opole-ratusz/water_mask.png",
+        "assets/wallpapers/scenes/opole-ratusz/trunks_back.png",
+        "assets/wallpapers/scenes/opole-ratusz/trunks_front.png",
+        "assets/wallpapers/scenes/opole-ratusz/vegetation_anchors.json"
+      ],
+      "not_applicable_stages": [
+        "TRUNKS"
+      ]
+    },
+    {
+      "name": "Hashe 72 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "BASE V2 porównany ze zdjęciami ratusza ze strony miasta",
+      "result": "PASS",
+      "evidence": "reference.json (comparison_photo); base_manifest.json (reference_check)"
+    },
+    {
+      "name": "Cztery pory roku, noc, deszcz, śnieg i mgła obejrzane w pełnym kadrze",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/opole-surface-v1-20261224"
+    },
+    {
+      "name": "Krawędzie na jasnym, ciemnym i kontrastowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Galeria wieży, zegary i okap w powiększeniu 3–5×",
+      "result": "PASS",
+      "evidence": "base_reference.png"
+    }
+  ],
+  "resolved_defects": [
+    "Blanki i fryz arkadkowy skrzydeł zastąpił gładki okap; dołożono brakujące rzędy okien.",
+    "Dwa zegary na ośmiobocznej kondygnacji wieży.",
+    "Zielony hełm z krzyżem zmieniony na szarą iglicę.",
+    "Galeria wieży odzyskała ucięte brzegi po obu stronach.",
+    "Resztki konia i płaszcza powielone na ścianie usunięto.",
+    "Śnieg nie leży na tarczach zegarów i nie obrysowuje pomnika.",
+    "Okna nocą zachowują szprosy, także na bocznej ścianie."
+  ],
+  "tolerated": [
+    "Brak schodów przed podcieniami i latarni, które widać na zdjęciach z rynku.",
+    "Gatunki i układ kwiatów są umowne; zdjęcie potwierdza tylko kwiaty w pojemnikach przy pomniku.",
+    "Kamienice po bokach są umowne.",
+    "Koń na pomniku stoi spokojnie i patrzy w lewo; prawdziwy wspina się, a jeździec trzyma włócznię.",
+    "Miejsca kałuż i ścieżek są umowne.",
+    "Na dole wieży został pas ślepych arkadek.",
+    "Okna powtarzają się między kondygnacjami, razem z odbiciami w szybach.",
+    "Oprawy reflektorów i lamp w podcieniach nie są widoczne w BASE.",
+    "Płaskiego dachu ratusza nie widać z rynku, więc śnieg jest tylko na okapie.",
+    "Wnętrza podcieni należą do planu main; mgła nie wchodzi w głąb arkad.",
+    "Wybór świecących okien jest umowny.",
+    "Wysoki blok jest dłuższy niż w rzeczywistości i ma jednakowe okna; prawdziwy ma w środku wysokie okna z falistymi nadprożami."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9.",
+    "Zgodność nocnego podświetlenia z rzeczywistym."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "bialystok-palac-branickich:QA",
+  "run_id": "wallpapers-20261224T0837Z-bialystok-scene",
+  "status": "PASS",
+  "reviewed_at": "2026-12-24T08:58:59Z",
+  "remote_readback": {
+    "commit": "96678e7e2775f5b2d311ffcafd9c8d92e6c0095c",
+    "matched": 41,
+    "total": 41,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-24T08:58:59Z"
+  },
+  "checks": [
+    {
+      "name": "21 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/bialystok-palac-branickich/lamps_mask.png",
+        "assets/wallpapers/scenes/bialystok-palac-branickich/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/bialystok-palac-branickich/crowns_spring_front.png",
+        "assets/wallpapers/scenes/bialystok-palac-branickich/crowns_summer_front.png",
+        "assets/wallpapers/scenes/bialystok-palac-branickich/crowns_winter_back.png",
+        "assets/wallpapers/scenes/bialystok-palac-branickich/crowns_winter_front.png",
+        "assets/wallpapers/scenes/bialystok-palac-branickich/trunks_front.png"
+      ]
+    },
+    {
+      "name": "Hashe 83 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "BASE V3 porównany ze zdjęciem ogrodu",
+      "result": "PASS",
+      "evidence": "reference.json (comparison_photo); base_manifest.json (reference_check)"
+    },
+    {
+      "name": "Cztery pory roku, noc, deszcz, śnieg i mgła obejrzane w pełnym kadrze",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/bialystok-surface-v1-20261224"
+    },
+    {
+      "name": "Krawędzie na jasnym, ciemnym i kontrastowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Odbicie świateł w basenie i brak śniegu na wodzie",
+      "result": "PASS",
+      "evidence": "previews/autumn_clear_night.png; surfaces.json (checks)"
+    }
+  ],
+  "resolved_defects": [
+    "Zielone dachy przebarwiono na grafitowe, jak na zdjęciu.",
+    "Fioletowe piksele na krawędziach dachów i hełmów usunięto.",
+    "Kwiaty zniknęły z cokołu basenu, z wierzchu bukszpanu i ze ścieżki.",
+    "Prześwity nieba między pniami tuż nad żywopłotem zamknięto dalszym rzędem drzew.",
+    "Ciemny tympanon i prostokątne ucięcia światła przy cokołach i stożkach poprawiono.",
+    "Schodkowany śnieg na bukszpanach zastąpiono podziałem na zmierzone ściany i wierzchy."
+  ],
+  "tolerated": [
+    "Krople deszczu rysują się także na tle pałacu; to opad przed budowlą.",
+    "Miejscami wyblakły wierzch bukszpanu pochodzi z mastera.",
+    "Basen bez rzeźby i strumienia fontanny.",
+    "Gatunki drzew, ich liczba i miejsca są umowne; ze zdjęcia wzięto masy: niższe ku pałacowi po lewej, wysokie po prawej.",
+    "Korpus pałacu zajmuje x 31-70% kadru, na zdjęciu około 40-73%.",
+    "Miejsca kałuż są umowne.",
+    "Na gałęziach drzew w tle nie ma śniegu.",
+    "Na szczycie stoi wazon zamiast popiersia i złotej kuli.",
+    "Oprawy reflektorów nie są widoczne w BASE.",
+    "Po odśnieżeniu trawnik ma widoczny owalny obrys.",
+    "Rabaty: kwiaty są małymi namalowanymi kwiatkami na sfotografowanych liściach; gatunku nie określono. Na zdjęciu są to tulipany i narcyzy, wyższe i rzadsze.",
+    "Skrzydła mają po dwie osie okien zamiast trzech, a pod oknami piętra są girlandy zamiast płycin.",
+    "Trawnik wokół basenu jest owalny, na zdjęciu to duży panel z dróżkami.",
+    "Układ parterów, rzeźb i stożków jest umowny.",
+    "W prawej części basenu odbija się ciemny park, nie pałac.",
+    "Wybór świecących okien jest umowny.",
+    "Zimą w basenie zostaje woda; naprawdę może być wtedy opróżniony.",
+    "Ściana żywopłotu w tle jest umowna; na zdjęciu są tam balustrada i drzewa.",
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem.",
+    "Środkowe wejście ma trzy arkady zamiast portyku z czterema kolumnami; boczne portyki też mają arkady."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9.",
+    "Zgodność nocnego podświetlenia z rzeczywistym."
+  ]
+}

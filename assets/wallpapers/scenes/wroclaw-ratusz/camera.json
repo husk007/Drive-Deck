@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "scene_id": "wroclaw-ratusz",
-  "projection": "Single realistic street-level wide view facing selected landmark; exact focal length and pixel positions to be determined from approved BASE master",
-  "camera_frozen": false,
+  "projection": "Widok narożny od południowego wschodu z płyty Rynku: elewacja wschodnia po prawej, długie skrzydło południowe po lewej; horyzont ok. y 800.",
+  "camera_frozen": true,
   "canvas": {
-    "width": null,
-    "height": null,
-    "frozen": false,
+    "width": 1672,
+    "height": 941,
     "native": true,
-    "source": "Use generated native output; no artificial 2048x1152 enlargement"
+    "frozen": true,
+    "source": "wroclaw-base-v2"
   },
   "photo_reference": {
     "primary_url": "https://commons.wikimedia.org/wiki/File:Wroc%C5%82aw_-_Stary_Ratusz.jpg",
@@ -49,18 +49,17 @@
     "architecture": "present",
     "paving": "present",
     "water": "absent",
-    "near_trees": "unverified",
+    "near_trees": "absent_in_frame",
     "grass": "absent",
     "windows": "present",
-    "lamps": "unverified",
+    "lamps": "cztery stojące latarnie",
     "emission": "not_in_base"
   },
   "layer_plan": [
-    "shared sky",
-    "building mass with true alpha",
-    "neutral dry paving/terrain",
-    "separate appropriate vegetation only if real",
-    "independent lamps/windows emission masks and atmospherics"
+    "shared sky, never baked",
+    "terrain_far: kamienice po bokach",
+    "architecture: ratusz i cztery latarnie",
+    "terrain_near: suchy bruk"
   ],
   "constraints": [
     "Nowy Ratusz scalony w jeden obiekt",
@@ -72,7 +71,76 @@
   ],
   "qa": {
     "source_links_checked": true,
-    "master_geometry_approved": false,
-    "base_generated": false
-  }
+    "master_geometry_approved": true,
+    "base_generated": true,
+    "reviewed_on": "2026-12-23"
+  },
+  "native_control_points_px": {
+    "vane_top": [
+      655,
+      27
+    ],
+    "spire_ball": [
+      655,
+      50
+    ],
+    "gable_finial": [
+      1179,
+      28
+    ],
+    "clock_centre": [
+      1199,
+      427
+    ],
+    "oriel_finial": [
+      908,
+      243
+    ],
+    "tower_clock": [
+      616,
+      332
+    ],
+    "gable_foot_left": [
+      1031,
+      463
+    ],
+    "gable_foot_right": [
+      1355,
+      505
+    ],
+    "portal_door_top": [
+      1201,
+      706
+    ],
+    "hall_corner_foot": [
+      918,
+      853
+    ],
+    "hall_foot_left": [
+      232,
+      838
+    ],
+    "hall_foot_right": [
+      1415,
+      846
+    ],
+    "lamp_x251": [
+      251,
+      842
+    ],
+    "lamp_x421": [
+      421,
+      848
+    ],
+    "lamp_x812": [
+      812,
+      860
+    ],
+    "lamp_x1399": [
+      1399,
+      852
+    ]
+  },
+  "planting_zones": {},
+  "note": "photo_reference i reference_anchors dotyczą zdjęcia z REF; obowiązują native_control_points_px zmierzone na BASE V2."
 }

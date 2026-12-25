@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "scene_id": "rzeszow-ratusz",
+  "stage": "DEPTH",
+  "version": "rzeszow-depth-v1",
+  "run_id": "wallpapers-20261224T0537Z-rzeszow-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/rzeszow-ratusz/base_reference.png",
+    "bytes": 1669719,
+    "sha256": "b022f9e1725ced20f0cf47af7f02e68309e5926115e11db32df9639ed4a97fe3",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 734302,
+    "partial_alpha_pixels": 9920,
+    "opaque_pixels": 829130
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/occlusion_back.png",
+      "bytes": 10012,
+      "sha256": "8a632e73be5c6edba698f6127dbf753c193847f9c33eb31a3aa2d94e450e3bdd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1529391,
+      "partial_alpha_pixels": 864,
+      "opaque_pixels": 43097,
+      "role": "Daleka ulica i narożna kamienica."
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/occlusion_main.png",
+      "bytes": 30371,
+      "sha256": "7780adf7fd9a820e8b6984e7764da2cbb17e71065dc11d7d396da0e68b63f089",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 945378,
+      "partial_alpha_pixels": 6121,
+      "opaque_pixels": 621853,
+      "role": "Ratusz i północna pierzeja."
+    },
+    {
+      "path": "assets/wallpapers/scenes/rzeszow-ratusz/occlusion_front.png",
+      "bytes": 18314,
+      "sha256": "525bef06d5e7712000021d956a979d0da4efa7aee7a8acf10bbf4b8168918b06",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1406237,
+      "partial_alpha_pixels": 2935,
+      "opaque_pixels": 164180,
+      "role": "Plac, latarnia, osłona drzewka."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front, crowns_<season>_front i ground_<season> po BASE front; drzewko stoi na placu przed pierzeją, latarnia jest obok niego"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_rzeszow_base_depth.py",
+      "bytes": 1522,
+      "sha256": "7f49c29cd162d426cfa46d3cb6e4a7dca822f9f86e709e28292db75e88386c7a"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/rzeszow-depth-v1-20261224/fog-behind-hall.png",
+      "bytes": 1482446,
+      "sha256": "5c253764b13ec1230fdb20e5373b6bd363939e772e1ed2be7ff9b2edcd3d82a0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/rzeszow-depth-v1-20261224/fog-before-hall.png",
+      "bytes": 1438116,
+      "sha256": "a464a952d672ec226144d69b3c1753bdf9422810cb62aa64d2a9e7d8c4e3d76a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/rzeszow-depth-v1-20261224/particles-behind-hall-night.png",
+      "bytes": 1114769,
+      "sha256": "f36701651100bdba50125620e3d8afb003e23830cd3e67044b1c47f7564db517",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}

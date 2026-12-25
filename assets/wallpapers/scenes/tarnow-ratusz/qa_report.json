@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "tarnow-ratusz:QA",
+  "run_id": "wallpapers-20261225T0038Z-claude-tarnow",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T01:11:01Z",
+  "remote_readback": {
+    "commit": "b3323a944360fa35aaffaa35d1cad0311c23c6af",
+    "matched": 41,
+    "total": 41,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T01:11:01Z"
+  },
+  "checks": [
+    {
+      "name": "21 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/tarnow-ratusz/crowns_autumn_back.png",
+        "assets/wallpapers/scenes/tarnow-ratusz/crowns_spring_back.png",
+        "assets/wallpapers/scenes/tarnow-ratusz/crowns_summer_back.png",
+        "assets/wallpapers/scenes/tarnow-ratusz/crowns_winter_back.png",
+        "assets/wallpapers/scenes/tarnow-ratusz/crowns_winter_front.png",
+        "assets/wallpapers/scenes/tarnow-ratusz/water_mask.png",
+        "assets/wallpapers/scenes/tarnow-ratusz/trunks_back.png"
+      ]
+    },
+    {
+      "name": "Hashe 84 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Ratusz, kamienice i posadzka obejrzane obok zdjęcia źródłowego",
+      "result": "PASS",
+      "evidence": "base_reference.png i zdjęcie MOs810 w 1920 px; powiększenia wieży, attyki, narożnika, obu pierzei i posadzki"
+    },
+    {
+      "name": "Krawędzie na jasnym, ciemnym i różowym tle bez obwódki nieba",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png i powiększenia wieży ×3,2"
+    },
+    {
+      "name": "Mgła i cząstki próbne między planami; suma masek równa alfie BASE",
+      "result": "PASS",
+      "evidence": "candidates/tarnow-depth-v1-20261225"
+    },
+    {
+      "name": "Trzy drzewa stoją w donicach; barwa liści i skala zgodne ze zdjęciem",
+      "result": "PASS",
+      "evidence": "previews/spring_day.png, summer_day.png, autumn_rain_wet.png"
+    },
+    {
+      "name": "Okna, kinkiety i iluminacja nocą",
+      "result": "PASS",
+      "evidence": "previews/autumn_clear_night.png"
+    },
+    {
+      "name": "Śnieg na dachach, gzymsach, ławkach i posadzce; mokra posadzka z odbiciem",
+      "result": "PASS",
+      "evidence": "previews/winter_clear_snow.png, previews/autumn_rain_wet.png, candidates/tarnow-surface-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Cienka obwódka ratusza w planie back: krawędzie przypisano do planu main.",
+    "Pionowe granice poświaty na posadzce przy narożach ratusza: przejście zmiękczono.",
+    "Prostokątne ubytki śniegu na dachach: kominy wydzielono obrysem zamiast jasnością."
+  ],
+  "tolerated": [
+    "Szyby w świecących oknach mają uproszczony rysunek.",
+    "Cegła ratusza ma klasę tynku, bo tak samo moknie.",
+    "Domy przy obu brzegach kadru (dwa z arkadami po lewej, różowy po prawej) są umowne i pochodzą z własnego mastera; leżą poza zdjęciem.",
+    "Doły pomarańczowej i jasnej kamienicy, drzwi i witryny są uproszczone; szyldy i napisy usunięto.",
+    "Drzewa są umowne: przebarwiona mała lipa zamiast klonu o czerwonych liściach; korony są bardziej kuliste niż na zdjęciu.",
+    "Każdy plan ma jedną głębokość, więc mgła zakrywa cały długi rząd kamienic jednakowo.",
+    "Lewa część galerii wieży, zasłonięta flagą, jest lustrzanym odbiciem prawej.",
+    "Na wieży zostało łagodne boczne światło i ślad cienia sterczyn; na tynku po prawej widać cienką linię po dawnej granicy cienia.",
+    "Posadzka przy brzegach kadru jest dobudowana na zmierzonej siatce płyt; układ barwnych pasów jest tam umowny.",
+    "Rysunek szprosów w świecących oknach jest nieregularny.",
+    "Trzy donice to jedna sfotografowana donica w trzech skalach.",
+    "Usunięto flagę, plakat, tablice, odgromniki, kosz i pachołek przy ratuszu.",
+    "Wybór świecących okien i iluminacja są umowne.",
+    "Zegar pokazuje stałą godzinę ze zdjęcia.",
+    "Śnieg na domach jest uproszczony do dachu i linii gzymsów."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Ruch wskazówek zegara.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}

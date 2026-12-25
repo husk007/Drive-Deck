@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "scene_id": "gdynia-dar-pomorza",
+  "stage": "DEPTH",
+  "version": "gdynia-depth-v1",
+  "run_id": "wallpapers-20261223T1936Z-gdynia-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/base_reference.png",
+    "bytes": 1300432,
+    "sha256": "45cfe2d86e2e785555919c9b25c15aab8a91296d21ebc03f792a4277250481d6",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 918185,
+    "partial_alpha_pixels": 68668,
+    "opaque_pixels": 586499
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/occlusion_back.png",
+      "bytes": 19148,
+      "sha256": "320af04826fa7a55a9b52b2f6a216b75787d8367cfb5da7664ff5e9e52687a8c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1401521,
+      "partial_alpha_pixels": 1998,
+      "opaque_pixels": 169833,
+      "role": "Budynki portowe i nabrzeże."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/occlusion_main.png",
+      "bytes": 167662,
+      "sha256": "9c555c3809bfe9f73bf17ce06a1cac3a07e30bc8a78a46263dd928effc2d5307",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1280624,
+      "partial_alpha_pixels": 66670,
+      "opaque_pixels": 226058,
+      "role": "Statek z masztami i olinowaniem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/occlusion_front.png",
+      "bytes": 6388,
+      "sha256": "07052dc8ccdb2e85cc8e151d60f2c2b8383defa62e91dff73a4403be73277878",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1382744,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 190608,
+      "role": "Woda."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "krzewy donic w planie back, przed ścianą budynku i za statkiem"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_gdynia_base_depth.py",
+      "bytes": 5676,
+      "sha256": "e9f4a4387e1506bcdcbdfcd21898fddf849d8cfeeb2778c11e496d9c40796072"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/gdynia-depth-v1-20261223/fog-behind-ship.png",
+      "bytes": 1215808,
+      "sha256": "639dae36dc8da39a99a4dce3750d72b81ab24c7e021b5e40deee64894da99281",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gdynia-depth-v1-20261223/fog-before-ship.png",
+      "bytes": 1155417,
+      "sha256": "f47808ca704ef48455c3662a6423f2a1e72bba59d88582d678245e0cb6bd809d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gdynia-depth-v1-20261223/particles-behind-ship-night.png",
+      "bytes": 914343,
+      "sha256": "b50ca899ba1b3977f67868cfdb7883efb567e01336afbdaf41b6d8ba9d1e1a27",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}

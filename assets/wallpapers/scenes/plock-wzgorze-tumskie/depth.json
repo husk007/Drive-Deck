@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "scene_id": "plock-wzgorze-tumskie",
+  "run_id": "wallpapers-20261224T2236Z-claude-plock",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "plock-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/plock-wzgorze-tumskie/occlusion_back.png",
+      "bytes": 11368,
+      "sha256": "4bf4dbb55b483537904af6c97ef462d198049b9e90da7437730217c5ff5b6275",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1235366,
+      "partial_alpha_pixels": 1413,
+      "opaque_pixels": 336573,
+      "role": "Daleki brzeg, most kratowy i Wisła."
+    },
+    {
+      "path": "assets/wallpapers/scenes/plock-wzgorze-tumskie/occlusion_main.png",
+      "bytes": 16959,
+      "sha256": "c7108be20c171334dc841f859976f1ea92f598ce038d76231e22e4db3e902b1e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1411696,
+      "partial_alpha_pixels": 3400,
+      "opaque_pixels": 158256,
+      "role": "Wieża Zegarowa, kopuła i wieże katedry, zamek, wieża Szlachecka."
+    },
+    {
+      "path": "assets/wallpapers/scenes/plock-wzgorze-tumskie/occlusion_front.png",
+      "bytes": 10792,
+      "sha256": "76388a710a7e8436790fc67e19d379570fe11205ae8b7b69e57b03020a9157a6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1124820,
+      "partial_alpha_pixels": 358,
+      "opaque_pixels": 448174,
+      "role": "Zbocze ze ścieżką, ulica z latarniami, umocniony brzeg i molo."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "effect behind",
+    "occlusion_main",
+    "effect before",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_back po back, trunks_front po front; latarnie są z drzew wycięte"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_plock_base_depth.py",
+      "bytes": 1616,
+      "sha256": "d64999b3449ac2401963bec9857db725aca871809396e727dbc21a56fa9e796d",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/plock-depth-v1-20261225/fog-before-hill-buildings.png",
+      "bytes": 1487483,
+      "sha256": "ee6cb42524f41bc5fb96a3d0b68da8c7ef84a8d996a025fe9cf1c54d6ae31959",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/plock-depth-v1-20261225/fog-behind-hill-buildings.png",
+      "bytes": 1488315,
+      "sha256": "31ea052b028d3ff06c20514fbdb480747d1c0588b56c51a847e10d74f7b5d227",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/plock-depth-v1-20261225/particles-behind-hill-buildings-night.png",
+      "bytes": 1149306,
+      "sha256": "4295e62d54e94832a43aed5569ac6d8b2bb498a2c5dde96211f53440857cf768",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Każdy plan ma jedną głębokość: mgła nie rozróżnia góry i dołu zbocza ani bliskiej i dalekiej wody."
+  ]
+}

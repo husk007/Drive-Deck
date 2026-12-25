@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "olsztyn-zamek:QA",
+  "run_id": "wallpapers-20261224T0936Z-claude-olsztyn",
+  "status": "PASS",
+  "reviewed_at": "2026-12-24T10:00:24Z",
+  "remote_readback": {
+    "commit": "3fffd2d9a17a35d3c455366be13b68abfb4af904",
+    "matched": 45,
+    "total": 45,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-24T10:00:24Z"
+  },
+  "checks": [
+    {
+      "name": "25 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/olsztyn-zamek/lamps_mask.png",
+        "assets/wallpapers/scenes/olsztyn-zamek/crowns_winter_back.png",
+        "assets/wallpapers/scenes/olsztyn-zamek/crowns_winter_front.png"
+      ]
+    },
+    {
+      "name": "Hashe 94 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "BASE V2 porównany ze zdjęciem z parku Podzamcze",
+      "result": "PASS",
+      "evidence": "reference.json (comparison_photo); base_manifest.json (reference_check)"
+    },
+    {
+      "name": "Cztery pory roku, noc, deszcz, śnieg i mgła obejrzane w pełnym kadrze",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/olsztyn-surface-v1-20261224"
+    },
+    {
+      "name": "Krawędzie na jasnym, ciemnym i kontrastowym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Odbicie świateł w Łynie i brak śniegu na wodzie",
+      "result": "PASS",
+      "evidence": "previews/autumn_clear_night.png; surfaces.json (checks)"
+    }
+  ],
+  "resolved_defects": [
+    "Wymyślone pinakle szczytu usunięto, zapas u góry kadru wzrósł z 13 do 36 px.",
+    "Wieża ma dwie białe opaski, jak na zdjęciu.",
+    "Niebieska balustrada jest grafitowa.",
+    "Sadzonki z palikami i kopczyki usunięto; pierwsza próba zostawiła rozmyte plamy, druga (wąskie paski własnej faktury) jest czysta.",
+    "Śnieg nie zostawia już twardej łaty na lewej skarpie ani nie zakrywa prętów balustrady.",
+    "Maska wody obejmuje całą krawędź progu i prawy koniec wody za nim.",
+    "Okna nocą zachowują szprosy i maswerk.",
+    "Wiosenna zieleń nie wchodzi na otoczaki i pomost."
+  ],
+  "tolerated": [
+    "Most szerszy i lżejszy niż prawdziwy, próg niski i pod mostem.",
+    "Ostrołukowe blendy szczytu i inny układ okien niż na zdjęciu.",
+    "Brak schodkowych szczytów z tyłu skrzydeł i tarasu na pierwszym planie.",
+    "Gatunki, liczba i miejsca drzew umowne; brak płaczącej wierzby.",
+    "Oprawy reflektorów nie są widoczne; wybór świecących okien umowny.",
+    "Odbicie w rzece jest pionowo ściśnięte i nie pokazuje drzew ani mostu.",
+    "Drobne ciemne piksele tylnej balustrady między prętami.",
+    "Krople deszczu rysują się także na tle zamku; to opad przed budowlą.",
+    "Brak schodkowych szczytów z tyłu skrzydeł, niskiego budynku na prawo od wieży i tarasu z balustradą na pierwszym planie.",
+    "Dach głównego skrzydła kończy mała sterczyna z mastera.",
+    "Gatunki, liczba i dokładne miejsca drzew są umowne; ze zdjęcia wzięto układ: drzewa po lewej, smukłe przed murem, wysokie po prawej.",
+    "Maska prętów balustrady wzięta z ich barwy: między prętami zostają drobne ciemne piksele tylnej balustrady.",
+    "Miejsca kałuż są umowne.",
+    "Most jest szerszy i lżejszy niż prawdziwy; na zdjęciu ma pełną betonową belkę i niski murek.",
+    "Odbicie w rzece jest pionowo ściśnięte, żeby zmieściło się w wąskim pasie wody, i nie pokazuje drzew ani mostu.",
+    "Okna i ich liczba na ścianach różnią się od zdjęcia; okno kaplicy jest większe i bez białej opaski.",
+    "Opaski wieży mają ząbkowany dolny brzeg, na zdjęciu są gładkie.",
+    "Oprawy reflektorów nie są widoczne w BASE.",
+    "Przy prętach balustrady światło muru ma drobne nierówne krawędzie.",
+    "Próg wodny leży pod mostem i jest niski; na zdjęciu opada wyżej, przed mostem.",
+    "Płaczącej wierzby z oficjalnego zdjęcia nie ma: w projekcie brak materiału wierzby.",
+    "Szczyt ma ostrołukowe blendy; na zdjęciu blendy są ścięte prosto pod dachem i jest w nich więcej okien.",
+    "Wybór świecących okien jest umowny.",
+    "Z daleka widać w śniegu na skarpach drobne, ziarniste źdźbła.",
+    "Zimą w wodzie zostaje jej letni, zielonkawy ton.",
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9.",
+    "Zgodność nocnego podświetlenia z rzeczywistym."
+  ]
+}

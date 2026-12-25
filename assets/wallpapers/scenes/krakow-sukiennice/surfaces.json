@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "scene_id": "krakow-sukiennice",
+  "stage": "SURFACE",
+  "version": "sukiennice-surface-v1",
+  "run_id": "wallpapers-20261223T0740Z-sukiennice-light-surface",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/krakow-sukiennice/wetness_mask.png",
+      "bytes": 65140,
+      "sha256": "84d197c0e76868f14c80544e9902a779b38d4a2e734b722095fe80efdfebed1e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 832799,
+      "partial_alpha_pixels": 740553,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/krakow-sukiennice/snow_cover_back.png",
+      "bytes": 165814,
+      "sha256": "42edd7669f61b2dd3ad1b41b2717a0cc44d487fd2e054f0e8e7c314f63bc7d03",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1512567,
+      "partial_alpha_pixels": 60699,
+      "opaque_pixels": 86,
+      "role": "Śnieg na attyce, sterczynach, gzymsach, balustradach, dachach wieżyczek i kamienicach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/krakow-sukiennice/snow_cover_front.png",
+      "bytes": 355840,
+      "sha256": "abc9970417a19220a0d28fa75b87d4d34c025cbf28aa9f2d3be8193afa59fe37",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 249,
+      "transparent_pixels": 1334015,
+      "partial_alpha_pixels": 239337,
+      "opaque_pixels": 0,
+      "role": "Śnieg na bruku z wydeptanymi przejściami i przewianymi miejscami."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "bruk Rynku",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.85,
+      "pixels": 239354,
+      "max_darkening": 0.31,
+      "gloss": "połysk i odbicie; siła według jasności kostki"
+    },
+    {
+      "id": "stone",
+      "name": "kamień i tynk Sukiennic oraz kamienice",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.6,
+      "pixels": 439221,
+      "max_darkening": 0.22,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "brick",
+      "name": "ceglany pas piętra",
+      "rgb": [
+        200,
+        80,
+        50
+      ],
+      "wettability": 0.7,
+      "pixels": 53532,
+      "max_darkening": 0.25,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "roof_sheet",
+      "name": "miedziane dachy wieżyczek",
+      "rgb": [
+        90,
+        90,
+        110
+      ],
+      "wettability": 0.85,
+      "pixels": 5219,
+      "max_darkening": 0.31,
+      "gloss": "słaby połysk"
+    },
+    {
+      "id": "roof_tile",
+      "name": "dachówka dalekiej kamienicy",
+      "rgb": [
+        170,
+        60,
+        90
+      ],
+      "wettability": 0.7,
+      "pixels": 116,
+      "max_darkening": 0.25,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "gilding",
+      "name": "kule wieżyczek",
+      "rgb": [
+        230,
+        180,
+        40
+      ],
+      "wettability": 0.35,
+      "pixels": 460,
+      "max_darkening": 0.13,
+      "gloss": "słaby połysk"
+    }
+  ],
+  "unwettable": "Szyby oraz wnętrze podcieni mają alfę 0: podcienia są zadaszone.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces poza front i windows_mask w nocy",
+    "BASE front",
+    "light_on_surfaces w front",
+    "snow_cover_front"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front i przez otwory podcieni.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany i okna",
+      "wnętrze podcieni",
+      "bęben i kula wieżyczek"
+    ],
+    "path": "Pas przed podcieniami, dojście do środkowej bramy i ukośne przejście przez plac."
+  },
+  "ground_model": {
+    "note": "Przybliżony model gruntu: ściana wypada ok. 70 m od widza, a elewacja ma ok. 100 m. Wiersz 770 jest parametrem modelu; camera.json podaje horyzont ok. 785 odczytany z obrazu.",
+    "horizon_row": 770.0,
+    "eye_height_m": 1.7,
+    "focal_px": 1100.0
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia liczy renderer tylko dla klasy paving: pionowe lustro względem stopy ściany, od wiersza 798 po lewej do 790,5 po prawej.",
+  "water": "Brak wody w kadrze.",
+  "sources": "Materiał śniegu jest własny (kod projektu); żaden obcy piksel nie wszedł do warstw.",
+  "tolerated": [
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem, bez nawisów.",
+    "Kilka czerwonych plam klasy brick w balustradzie obejmuje tylko część prześwitów."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_inside_arcade_px": 0,
+    "square_covered_percent": 97.1,
+    "snow_back_over_solid_front_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_sukiennice_surface.py",
+      "bytes": 8704,
+      "sha256": "f4620cd27f33fc4a78ba0aaf59b8e87da7e25a54fd4a04de18dbeec9ad70c80a"
+    },
+    {
+      "path": "scripts/wallpapers/export_sukiennice_light.py",
+      "bytes": 13385,
+      "sha256": "3c2e2b43f5ca3a4ac032b6dcc2e2df25a91564f792e629b3d7e6790d1d183a98"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 15540,
+      "sha256": "b282330e3791d5089dc5787d4ffe4b67fbaa4ed19d0a4d02443c7e79c00269b7"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/sukiennice-surface-v1-20261223/day-snow.png",
+      "bytes": 1857746,
+      "sha256": "f6ad302f84e3c28ee9936194bc346d0ce60e43d43e86f979a813f3501148f4c6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/sukiennice-surface-v1-20261223/night-snow.png",
+      "bytes": 1538180,
+      "sha256": "16fd900bb7ab4bb711505dc09a130a3d904e63d86e038e3a5a34dc25141fe0e5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, noc."
+    },
+    {
+      "path": "assets/wallpapers/candidates/sukiennice-surface-v1-20261223/day-wet.png",
+      "bytes": 1838302,
+      "sha256": "ffb4779bde5b0375f132092768c1129de61fc7350fc1986e3c1280ac886b12c7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Mokro bez deszczu, dzień."
+    },
+    {
+      "path": "assets/wallpapers/candidates/sukiennice-surface-v1-20261223/night-wet.png",
+      "bytes": 1518595,
+      "sha256": "6e2a61fb215072262ac1aa593502898f78e04220996114b15ac10e6ec5c1010b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Mokro bez deszczu, noc."
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/krakow-sukiennice/water_mask.png",
+      "reason": "W kadrze nie ma wody. Pusta maska byłaby plikiem wyłącznie dla licznika.",
+      "evidence": "reference.json (inventory.water=false); obejrzany kompozyt assets/wallpapers/candidates/sukiennice-surface-v1-20261223/day-wet.png"
+    }
+  ]
+}

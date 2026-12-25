@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-karkonosze",
+  "run_id": "wallpapers-20261225T0737Z-claude-karkonosze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-karkonosze/base_reference.png",
+    "bytes": 2770554,
+    "sha256": "585e0fbe54c7ab839c1bb2307e21470d4126d07facea138bfa32afd3946ba0cf",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 461311,
+    "partial_alpha_pixels": 4360,
+    "opaque_pixels": 1107681
+  },
+  "stage": "TRUNKS",
+  "version": "karkonosze-trunks-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/trunks_front.png",
+      "bytes": 33581,
+      "sha256": "8632975e735b42c3e11a1c01fddad56bed62ff7a3a58e0f66f245a9333b1013e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1568161,
+      "partial_alpha_pixels": 3800,
+      "opaque_pixels": 1391,
+      "role": "Pień i gałęzie młodego drzewa liściastego przed kosodrzewiną."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "light_on_surfaces, windows_mask",
+    "near fog",
+    "BASE front",
+    "trunks_front",
+    "crowns_<season>_front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "light_glow",
+    "near precipitation"
+  ],
+  "planting_zones": {
+    "walls": "murawy na półkach i stokach pod ścianami, kosodrzewina w BASE",
+    "floor": "murawy dna kotła, trzy grupy jasnych siewek",
+    "near": "kosodrzewina i dwa świerki w BASE; mchy i paproć przy głazach; jedno młode drzewo liściaste z krzewem po prawej"
+  },
+  "plants": [
+    {
+      "id": "sapling_1",
+      "kind": "młode drzewo liściaste, gatunek umowny",
+      "planting_zone": "near",
+      "layer": "trunks_front.png, crowns_<season>_front.png",
+      "root_xy": [
+        1487,
+        741
+      ],
+      "crown_center_xy": [
+        1500,
+        575
+      ],
+      "bbox_xyxy": [
+        1381,
+        395,
+        1626,
+        742
+      ]
+    }
+  ],
+  "evidence_of_planting": {
+    "text": "Młode drzewo stoi po prawej na zdjęciu referencyjnym i w masterze.",
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Sniezne_Kotly_Karkonosze_1.jpg"
+    ]
+  },
+  "crown_rule": "Liście zaczepiaj w crown_center_xy.",
+  "occlusion_rule": "Rysuj po BASE front.",
+  "light_rule": "Lokalne światło stacji nie sięga drzewa.",
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_karkonosze_plants.py",
+      "bytes": 8739,
+      "sha256": "cc3b25cd51b682a08dbaf5b8b5c641cdda884bdccb8291f72a38f808dc126c55",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_karkonosze_base_v2.py",
+      "bytes": 15162,
+      "sha256": "b428cb45c625d6f0e2acf33bf0a50b75aae63088ca7faf9ed775eebda89fd00e",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/previews/winter_clear_snow.png",
+      "bytes": 2734653,
+      "sha256": "fecd6911dd6e7f451b66032d900de5f7710e96b44e452899ad12d897f0d5a3ce",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/previews/summer_day.png",
+      "bytes": 2645529,
+      "sha256": "bc78f94e5f63293870b72c254434b4ff0a8693f715f6058d6d088d7d3414ab31",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "tolerated": [
+    "Cienkie gałązki są dorysowane, bo w masterze zasłaniają je liście."
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/trunks_back.png",
+      "reason": "Za bliskim planem nie ma drzewa liściastego; świerki i kosodrzewina są zimozielone i leżą w BASE.",
+      "evidence": "base_reference.png obejrzany w całości"
+    }
+  ]
+}

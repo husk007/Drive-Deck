@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-tatry",
+  "run_id": "wallpapers-20261225T0437Z-claude-tatry",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-tatry/base_reference.png",
+    "bytes": 2341783,
+    "sha256": "ebedf9fb244fcf14f244b9e15ded9e532fb6cdda366313571100b1449d169943",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 325193,
+    "partial_alpha_pixels": 1520,
+    "opaque_pixels": 1246639
+  },
+  "stage": "SURFACE",
+  "version": "tatry-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-tatry/wetness_mask.png",
+      "bytes": 195619,
+      "sha256": "fb570b193d93616b5b571994598f18e61e5fc5675e90dbe505057e6a7bbe3e87",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 140,
+      "transparent_pixels": 688139,
+      "partial_alpha_pixels": 885213,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-tatry/snow_cover_back.png",
+      "bytes": 1527575,
+      "sha256": "8a2bdcb93c5b7b69c78df303d2beefe536a872cf4ed49c2264f4907e2c09fd52",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 247,
+      "transparent_pixels": 908285,
+      "partial_alpha_pixels": 665067,
+      "opaque_pixels": 0,
+      "role": "Śnieg na szczytach, półkach, w żlebach, na piargach i świerkach prawego stoku."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-tatry/snow_cover_front.png",
+      "bytes": 441276,
+      "sha256": "31c01f46ab1265c28cd05c0a83422837660847ba74eecc8213661de852181a71",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 245,
+      "transparent_pixels": 1409402,
+      "partial_alpha_pixels": 163950,
+      "opaque_pixels": 0,
+      "role": "Śnieg na kosodrzewinie, krzewach i głazach brzegu."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-tatry/water_mask.png",
+      "bytes": 7269,
+      "sha256": "4f899942d1540100cab49a569d4d821071e713492075d237cfc1691eebdbd209",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1210459,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 362893,
+      "role": "Tafla Morskiego Oka z kamienistą płycizną."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "stone",
+      "name": "skała i głazy",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.55,
+      "pixels": 565865,
+      "max_darkening": 0.2,
+      "gloss": "mat"
+    },
+    {
+      "id": "grass",
+      "name": "murawa, kosodrzewina i krzewy",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 191433,
+      "max_darkening": 0.14,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "las świerkowy i suche drzewo",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.55,
+      "pixels": 127915,
+      "max_darkening": 0.2,
+      "gloss": "mat"
+    }
+  ],
+  "unwettable": "Tafla jeziora ma alfę 0.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "snow_cover_back",
+    "near fog",
+    "BASE front",
+    "trunks_front",
+    "crowns_<season>_front",
+    "ground_<season>",
+    "snow_cover_front",
+    "near precipitation"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez plan front i wodę.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "przewieszone ściany",
+      "tafla jeziora"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; lokalnych świateł nie ma.",
+  "wet_reflection": "Brak nawierzchni, która mogłaby odbijać.",
+  "water": {
+    "present": true,
+    "mask": "assets/wallpapers/scenes/region-tatry/water_mask.png",
+    "pixels": 362893,
+    "freezing": "poza zakresem assets-v1; jezioro zostaje otwarte"
+  },
+  "sources": [
+    {
+      "title": "Morskie Oko lake, Poland.jpg",
+      "author": "Erik Cross (Amerikaan314)",
+      "date": "2006-09",
+      "url": "https://commons.wikimedia.org/wiki/File:Morskie_Oko_lake,_Poland.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "retrieved_on": "2026-12-25",
+      "file": {
+        "path": "assets/wallpapers/candidates/tatry-base-v2-20261225/source-morskie-oko-erik-cross-cc-by-3.0-3840.jpg",
+        "bytes": 938031,
+        "sha256": "eb27323c60ecd2073073358ffb938c58da628079e3824551e0f3d1fd4608d27c",
+        "media_type": "image/jpeg",
+        "width": 3840,
+        "height": 1128,
+        "mode": "RGB"
+      },
+      "changes": "Prawa część panoramy zmniejszona do kadru 1672×941. Usunięto niebo, chmurę na ścianach, ludzi z odbiciami i płaty starego śniegu, ściszono jasne odbicia w wodzie; w warstwach pór roku zmieniono barwy roślin.",
+      "obligation": "BASE, warstwy pochodne i złożenia: podać autora, link do licencji i informację o zmianach; całość udostępniać na CC BY-SA 4.0.",
+      "used_for": [
+        "jezioro",
+        "las",
+        "brzeg z głazami",
+        "Mnich",
+        "ściany poniżej chmury"
+      ]
+    },
+    {
+      "title": "Morskie Oko od schroniska.JPG",
+      "author": "Małgorzata Gajecka",
+      "date": "2014-05-01",
+      "url": "https://commons.wikimedia.org/wiki/File:Morskie_Oko_od_schroniska.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "retrieved_on": "2026-12-25",
+      "file": {
+        "path": "assets/wallpapers/candidates/tatry-base-v2-20261225/source-morskie-oko-gajecka-cc-by-sa-3.0-1920.jpg",
+        "bytes": 691764,
+        "sha256": "adc274e27b3707f155131eece12b5299c0e5b1f77c9c5c304a959160b6afcad9",
+        "media_type": "image/jpeg",
+        "width": 1920,
+        "height": 1262,
+        "mode": "RGB"
+      },
+      "changes": "Górna część grani dopasowana geometrycznie do zdjęcia Erika Crossa; majowy śnieg zamieniony na piarg i murawę, barwa i kontrast skały wyrównane, dodana faktura skały z tamtego zdjęcia. Układ majowego śniegu posłużył do warstwy śniegu.",
+      "obligation": "BASE, warstwy pochodne i złożenia: podać autora, link do licencji i informację o zmianach; całość udostępniać na CC BY-SA 4.0.",
+      "used_for": [
+        "szczyty ponad chmurą",
+        "układ śniegu na ścianach"
+      ]
+    }
+  ],
+  "tolerated": [
+    "Jezioro nie zamarza, choć zimą na prawdziwym Morskim Oku leży lód.",
+    "Zielonkawe odbicia w wodzie nie zmieniają się zimą.",
+    "Śnieg poza drugim zdjęciem (Mnich, prawa grań) jest oszacowany z jasności skały.",
+    "Deszcz nie rysuje kręgów na wodzie."
+  ],
+  "checks": {
+    "snow_on_water_px": 0,
+    "wetness_on_water_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_tatry_surface.py",
+      "bytes": 4762,
+      "sha256": "9568276ff8a24786f889fd29337ff6d064b26c4d368c40412163acfb6b7e520d",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_tatry_plants.py",
+      "bytes": 6276,
+      "sha256": "d016223e9fbb22e2d7737f1e81da8b9e9cde8ca3371535b953fc4da90d44da02",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-tatry/previews/winter_clear_snow.png",
+      "bytes": 2707098,
+      "sha256": "fac6dc7806199232579c413fb86b181c2fc8b30cca32d9d8e2dad32a30bc8125",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/tatry-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 2102967,
+      "sha256": "91c9551b86266ee1044d805ca1df61a72842d317fb3e14b555ab5c8fa22b591a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/tatry-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1619670,
+      "sha256": "9079ce84c2cba512454889683f4bace8b1ed9dd0ed4c8d20776562b3e8a99adc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": []
+}

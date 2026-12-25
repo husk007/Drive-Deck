@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "id": "legnica-base-v2-scene-v1-qa",
+  "date": "2026-12-25",
+  "run_id": "wallpapers-20261224T2337Z-claude-legnica",
+  "task_ids": [
+    "legnica-kramy-sledziowe:BASE",
+    "legnica-kramy-sledziowe:DEPTH",
+    "legnica-kramy-sledziowe:TRUNKS",
+    "legnica-kramy-sledziowe:SPRING",
+    "legnica-kramy-sledziowe:SUMMER",
+    "legnica-kramy-sledziowe:AUTUMN",
+    "legnica-kramy-sledziowe:WINTER",
+    "legnica-kramy-sledziowe:LIGHT",
+    "legnica-kramy-sledziowe:SURFACE",
+    "legnica-kramy-sledziowe:PREVIEW",
+    "legnica-kramy-sledziowe:QA"
+  ],
+  "decision": "BASE, DEPTH, LIGHT, SURFACE, PREVIEW, QA: PASS_DONE; TRUNKS, SPRING, SUMMER, AUTUMN, WINTER: N_A (brak roślinności w kadrze)",
+  "source_commit": "22a63aa98bb34323ffe22a8dc9753219e5c367bc",
+  "counts_after": {
+    "assets-v1": "384/610",
+    "assets-v1 N_A": 28,
+    "local": "48/48"
+  },
+  "new_generations": 0,
+  "corrections": [
+    "Kadr skośny zamieniono na frontalny, zgodny z REF; widać wszystkie osiem domów, teatr i zapas nieba.",
+    "Zbyt szerokie domy, masywne kamienne obramowania, zwieńczenia z wolutami i okrągłe okna poddaszy zastąpiono rzeczywistymi szczytami, białymi opaskami i półkolistymi oknami.",
+    "Sgraffito jest tylko na dwóch środkowych domach, nad gładkim białym parterem, i jest jaśniejsze.",
+    "Bryłę teatru zbudowano od nowa: dwie wieże sceniczne, niższy blok z czterema oknami termalnymi, okapy i kominy.",
+    "Alfa jest liczona z geometrii, bez klucza chroma i bez różowych obwódek.",
+    "Zapas u góry: teatr zaczyna się w wierszu 44, a komin po lewej w 25.",
+    "Po pierwszym podglądzie usunięto ciemne prostokąty wokół szczytów, szczeliny przy rurach i ościeża po złej stronie; dodano zużycie tynku i cień kamienic na teatrze."
+  ],
+  "tolerated": [
+    "Bruk i latarnia mają jedną głębokość.",
+    "Bruk ma układ rzędowy zamiast łukowego.",
+    "Elewacje, okna, szczyty i arkady są narysowane według proporcji ze zdjęcia 500 px; najdrobniejszych profili nie widać na nim wyraźnie.",
+    "Iluminacja jest umowna; nie porównano jej z nocnym zdjęciem.",
+    "Lampy w podcieniach nie są widoczne w BASE.",
+    "Na ośnieżonej dachówce widać regularne rzędy.",
+    "Podział okien świecących i ciemnych jest umowny.",
+    "Pominięto rzeźbę-makietę i kosz przed pierwszym domem, bo zasłaniały arkadę.",
+    "Sgraffito pochodzi z własnego mastera: postacie i wić roślinna zamiast rzeczywistych medalionów z drugiego piętra.",
+    "Styl jest gładszy i bardziej rysunkowy niż w scenach wyciętych ze zdjęć.",
+    "Teatr i sąsiednie domy są uproszczone.",
+    "Wnętrza podcieni należą do planu kamienic, więc efekt nie wchodzi między filary a tylną ścianę.",
+    "Wnętrza podcieni są umowne, bez szyldów, automatów i plakatów.",
+    "Śnieg na wąskich gzymsach jest prostą linią z lekkim falowaniem."
+  ],
+  "measured": {
+    "snow_on_window_glass_px": 0,
+    "snow_on_lamp_glass_px": 0,
+    "snow_inside_arcades_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "reference": {
+    "status": "2026-12-25 obejrzano frontalne zdjęcie Kasa Fue (CC BY-SA 4.0) w wersji 500 px i odczytano z niego proporcje: https://commons.wikimedia.org/wiki/File:Herringsbuden_Legnica_April_2025.jpg. Wersja 3840 px i oryginał zwróciły 429 (Retry-After 600 s), więc zdjęcie jest tylko referencją i żaden jego piksel nie wszedł do grafiki.",
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:Herringsbuden_Legnica_April_2025.jpg"
+    ]
+  },
+  "not_checked": [
+    "Animacje i renderer aplikacji.",
+    "Zgodność iluminacji z nocnym zdjęciem.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ],
+  "network": "14 wywołań (limit 20): dwa wyszukiwania i dwanaście zapytań do Wikimedia Commons; sześć odmów 429 i jedna odpowiedź 404. Ostatnia odmowa podała Retry-After 600 s, a dozwolone ponowienie było już zużyte, więc pełnego zdjęcia nie pobrano. Do repozytorium nie weszło żadne zdjęcie.",
+  "tool_change": "compose_scene.py zna scenę legnica-kramy-sledziowe; ustawienia innych scen bez zmian.",
+  "readback": {
+    "commit": "22a63aa98bb34323ffe22a8dc9753219e5c367bc",
+    "files": 31,
+    "sha256_match": 31,
+    "method": "osobny klon rewizji z main"
+  },
+  "next_step": "tarnow-ratusz:BASE",
+  "tests": "Dziewięć z dziesięciu plików testów w scripts/wallpapers przechodzi; test_fixture_contract_guard.py wymaga argumentów --root i --out i nie był uruchomiony. audit_assets.py: 432 zadania, 1728 plików, 0 błędów.",
+  "files": [
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/reference.json",
+      "bytes": 3995,
+      "sha256": "a80b050d28f76419deee563c249a904fe35b61d0e1fb06080ac52fbc5b2b577c",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/camera.json",
+      "bytes": 3757,
+      "sha256": "08676f4af840252fb24c00bfff435690e82e7abbd25cec25ddaaaf1d985a22d0",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/terrain_far.png",
+      "bytes": 418226,
+      "sha256": "df4c0c9097b24eb063e858e13daf268431c6b0982cd6f331da0a85b14995cdeb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1239904,
+      "partial_alpha_pixels": 3297,
+      "opaque_pixels": 330151
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/terrain_near.png",
+      "bytes": 384835,
+      "sha256": "875da87f0b2bcf70b2366752f6f3335c1908fe225c9cbee8635cb1714e82b3ae",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1331952,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 241400
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/architecture.png",
+      "bytes": 918877,
+      "sha256": "42a50d782296b15db7d573f87763822c05d09654084aabf5fcc7bff89d090096",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 828620,
+      "partial_alpha_pixels": 51,
+      "opaque_pixels": 744681
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/base_manifest.json",
+      "bytes": 9168,
+      "sha256": "507fe87e14e02f4e09acbe24ee5c7e67a89d3c844222842bbe7cce4790b05127",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/occlusion_back.png",
+      "bytes": 14128,
+      "sha256": "fdd1f272fccfc39c6ff31d501f10b347225e6743543c43275edd155190b83dbb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1239904,
+      "partial_alpha_pixels": 3297,
+      "opaque_pixels": 330151
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/occlusion_main.png",
+      "bytes": 10826,
+      "sha256": "fc160c01652850ae2646ce8d8b09e4232c88b32debc3e26e2fa2aa677d86b159",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 828620,
+      "partial_alpha_pixels": 51,
+      "opaque_pixels": 744681
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/occlusion_front.png",
+      "bytes": 7968,
+      "sha256": "a11290dc41ca48c9eaf3f9b4b991fd4a1eebb2420c23cc2d9bb8f409b2405233",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1331952,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 241400
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/depth.json",
+      "bytes": 4403,
+      "sha256": "802eb52e0d10439e5e9d73b710aa37069d0a5d7b3646d5016b429757dd9ed031",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/windows_mask.png",
+      "bytes": 23609,
+      "sha256": "7590d08ab60a79f1df0b08b3f7eaafc5c118418c9404584f9e4769576a6c9db1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1499075,
+      "partial_alpha_pixels": 15028,
+      "opaque_pixels": 59249
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/lamps_mask.png",
+      "bytes": 6467,
+      "sha256": "7ba3fcbf9fcd349cd3a6aeaf0f1a145b2bd37a9d4aa0d48b3c516bb3eb6a77db",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1572711,
+      "partial_alpha_pixels": 51,
+      "opaque_pixels": 590
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/light_on_surfaces.png",
+      "bytes": 2111587,
+      "sha256": "2134dec1e26b5d8e8183f93e7a7ed8f3cc8d170ab7ab0bbdc844e296073fea1c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 235,
+      "transparent_pixels": 265263,
+      "partial_alpha_pixels": 1308089,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/light_glow.png",
+      "bytes": 121448,
+      "sha256": "4826364f80f946c6a27d16e55f9f09d78c12eba210147a3656653cf60579a6d6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 147,
+      "transparent_pixels": 855124,
+      "partial_alpha_pixels": 718228,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/lighting.json",
+      "bytes": 19492,
+      "sha256": "cedabe81610270630c335ea67370e4e5df598e4c6507fe85329f764323f411e2",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/wetness_mask.png",
+      "bytes": 35044,
+      "sha256": "5bcc37f41ca4b3b700c52c814155a4fdfa800e0f642fe8a9ddcfe326a31ae515",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 436267,
+      "partial_alpha_pixels": 1137085,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/snow_cover_back.png",
+      "bytes": 147531,
+      "sha256": "b36ad902d02437d15a8ba19cb511ce82bfdc6bfcdb117fc784f45c5666fe63ba",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1507821,
+      "partial_alpha_pixels": 65531,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/snow_cover_front.png",
+      "bytes": 332272,
+      "sha256": "47c1dbd78e1f294df005401495916bdf6ccd955ce52137e08cf04b6e234d79a0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1340891,
+      "partial_alpha_pixels": 232461,
+      "opaque_pixels": 0
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/surfaces.json",
+      "bytes": 6977,
+      "sha256": "7c89ab692781479d20e3b85e498425bf352cd78e57b7601f62869d24e104a265",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/previews/spring_day.png",
+      "bytes": 1596985,
+      "sha256": "76dec835a9ba8c477ecce6e03a346b04ab9ac9ca9e091e323cec8291ae6df9c6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/previews/summer_day.png",
+      "bytes": 1595122,
+      "sha256": "3b6709003ae3217a2e60718d840c2416f29ab4a4c9f005334aa21491362d8b50",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/previews/autumn_clear_night.png",
+      "bytes": 1608453,
+      "sha256": "a922c81a30306fb4324375436d331fedc193db024c34b4e3aa164efa41a25bdc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/previews/autumn_rain_wet.png",
+      "bytes": 1926721,
+      "sha256": "d63f4b24fac9a3d16887f5352440249e75aff7296cedc0b8d807571b331b38ae",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/previews/winter_clear_snow.png",
+      "bytes": 1555715,
+      "sha256": "696c4b8196d33b9b75575bc2a77cbc8d587aa299732e2ed328972f9cdbad3a4c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/previews/fog_depth.png",
+      "bytes": 1626090,
+      "sha256": "bf7bad8c38fb8ad32b5b18ffb1a929fe81318dfdcd9d83442f6f0b9f97e5dcd6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/previews/alpha_contact_sheet.png",
+      "bytes": 838145,
+      "sha256": "b65f5039eac105b245b6745a1605c30948d9f00c533f2125cc69bf88c493e28a",
+      "media_type": "image/png",
+      "width": 2010,
+      "height": 1842,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/previews/compositions.json",
+      "bytes": 23887,
+      "sha256": "d8f2bb08547d54263b79ed5487376b9c92aab71d5bdfdcd1d4bbd2a47103a4bd",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/scene_manifest.json",
+      "bytes": 27516,
+      "sha256": "4378b7a417a12707ea4389791458994f4812f6ecd493db977fde63664d81029b",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/qa_report.json",
+      "bytes": 5261,
+      "sha256": "f5a695a87d26e81b1a8cf55f9f86970ecf018ab8ffd3169cda3f84d180ecb30f",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/scene.zip",
+      "bytes": 6138749,
+      "sha256": "c25d7f29de308b5f4e08afcf6456b95965b904e692e5c1bae4c48287f99c4046",
+      "media_type": "application/zip"
+    },
+    {
+      "path": "assets/wallpapers/scenes/legnica-kramy-sledziowe/base_reference.png",
+      "bytes": 1655757,
+      "sha256": "7847fab965961fefd425eda9c79576fa9013663b6ab4a80226a3c2a9c762e9d9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 253772,
+      "partial_alpha_pixels": 3348,
+      "opaque_pixels": 1316232
+    }
+  ]
+}

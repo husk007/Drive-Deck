@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "scene_id": "gliwice-radiostacja",
+  "stage": "DEPTH",
+  "version": "gliwice-depth-v1",
+  "run_id": "wallpapers-20261224T1537Z-claude-gliwice",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/gliwice-radiostacja/base_reference.png",
+    "bytes": 576815,
+    "sha256": "0f6a5ccdd4a1c633f10e988585c40a0b41856fd9dcc6779b193689b915cc978f",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 1315848,
+    "partial_alpha_pixels": 15752,
+    "opaque_pixels": 241752
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/gliwice-radiostacja/occlusion_back.png",
+      "bytes": 11136,
+      "sha256": "6d13a0a26ffcf71cfa2832887294cf99759ede684ea324e792f09f1dbcb98f84",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1538135,
+      "partial_alpha_pixels": 1213,
+      "opaque_pixels": 34004,
+      "role": "Las, domy i żywopłot."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gliwice-radiostacja/occlusion_main.png",
+      "bytes": 54372,
+      "sha256": "2d7b264fb0bb4d17c29c7e2d456928289f1fff5ed3cb827b03134ada2f05ce97",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1508995,
+      "partial_alpha_pixels": 13661,
+      "opaque_pixels": 50696,
+      "role": "Wieża z prześwitami i budynek."
+    },
+    {
+      "path": "assets/wallpapers/scenes/gliwice-radiostacja/occlusion_front.png",
+      "bytes": 7941,
+      "sha256": "a7a8ab376380da570a8d5d5bd0ec0f8ca262743abf4296f9ca125477123c14db",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1415422,
+      "partial_alpha_pixels": 878,
+      "opaque_pixels": 157052,
+      "role": "Trawniki, bruk, bukszpany i latarnie."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: widać ją także między belkami wieży",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_back i crowns_<season>_back po BASE back, przed main; warstwy są już wycięte przez żywopłot, wieżę i budynek"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_gliwice_base_depth.py",
+      "bytes": 1547,
+      "sha256": "2baab2bd3b93fae9aa5e9572548dc09e90c7bc9a13fecd85296a3afdb776312a",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/gliwice-depth-v1-20261224/fog-behind-tower.png",
+      "bytes": 620650,
+      "sha256": "508b4aae78eb7da8a9e8a3880b340c756f016e24a0605f9774ce4f4d8389aa1d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gliwice-depth-v1-20261224/fog-before-tower.png",
+      "bytes": 612111,
+      "sha256": "4014cb6f040f82e3284e324f52815f161806c3867a85d08f9a20a580217eb861",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gliwice-depth-v1-20261224/particles-behind-tower-night.png",
+      "bytes": 447433,
+      "sha256": "0ef625e785ec9b6d40b75d44a19957077ddd3aa4018e0a5a83a7657cae1c22bc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Stopy wieży i ściana budynku stykają się z gruntem twardą granicą planów."
+  ]
+}

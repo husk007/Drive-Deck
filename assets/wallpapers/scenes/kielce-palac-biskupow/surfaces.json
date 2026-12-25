@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "scene_id": "kielce-palac-biskupow",
+  "run_id": "wallpapers-20261224T1137Z-claude-kielce",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/kielce-palac-biskupow/base_reference.png",
+    "bytes": 1742254,
+    "sha256": "8507d1f784ba4fb4020d19f051f3287b64cb4bdb603152e3c419e75336c652d2",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 729581,
+    "partial_alpha_pixels": 9716,
+    "opaque_pixels": 834055
+  },
+  "stage": "SURFACE",
+  "version": "kielce-surface-v1",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/wetness_mask.png",
+      "bytes": 189719,
+      "sha256": "ff433e325dd70810fe92bdd0e8b04237fe43e5c6b0b20ef806e40195231fc6fb",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 836124,
+      "partial_alpha_pixels": 737228,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/snow_cover_back.png",
+      "bytes": 321423,
+      "sha256": "a9e2b9fb71958f99f81fd378a62d2b9560f0cbdcfc9021a19f43abc7a31361b0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1437229,
+      "partial_alpha_pixels": 136123,
+      "opaque_pixels": 0,
+      "role": "Śnieg na dachach, gzymsach, szczytach okien i parapetach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/snow_cover_front.png",
+      "bytes": 224173,
+      "sha256": "fa00a70789c491c56b239923ae0a7e36f0fbff4c346f55fcad92c19dc87936ec",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 249,
+      "transparent_pixels": 1428697,
+      "partial_alpha_pixels": 144655,
+      "opaque_pixels": 0,
+      "role": "Śnieg na bruku, trawnikach, bukszpanach i różach."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "bruk",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.85,
+      "pixels": 96987,
+      "gloss": "odbicie w kałużach"
+    },
+    {
+      "id": "grass",
+      "name": "trawnik",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.55,
+      "pixels": 30816,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "stone",
+      "name": "kamień, marmur loggii i cokoły",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.6,
+      "pixels": 190784,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "plaster",
+      "name": "tynk",
+      "rgb": [
+        220,
+        205,
+        150
+      ],
+      "wettability": 0.55,
+      "pixels": 286194,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "roof_sheet",
+      "name": "blacha miedziana",
+      "rgb": [
+        90,
+        90,
+        110
+      ],
+      "wettability": 0.8,
+      "pixels": 132447,
+      "gloss": "bez odbicia"
+    }
+  ],
+  "unwettable": "Szyby oraz wnętrza loggii i podcieni mają alfę 0.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "far_fog / far precipitation",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces (main)",
+    "windows_mask",
+    "near_fog",
+    "BASE front",
+    "light_on_surfaces (front)",
+    "ground_<season>",
+    "snow_cover_front",
+    "light_glow",
+    "near precipitation"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front i szyby.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany",
+      "szyby",
+      "wnętrza loggii i podcieni",
+      "strome latarnie wież poza gzymsami"
+    ],
+    "path": "Trzy wydeptane ścieżki: do loggii, do portalu i do prawego skrzydła."
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia liczy renderer tylko dla klasy paving.",
+  "sources": "Materiał śniegu jest własny (kod projektu).",
+  "tolerated": [
+    "Miejsca kałuż i ścieżek są umowne."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 18,
+    "wetness_on_glass_px": 0,
+    "snow_in_arcades_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_kielce_surface.py",
+      "bytes": 10752,
+      "sha256": "f45e97ac5c0ef49165da7a593067c1b86154a43b18c21d59d083b8d7fc11271e"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff"
+    },
+    {
+      "path": "scripts/wallpapers/export_kielce_light.py",
+      "bytes": 7299,
+      "sha256": "87bb6d0ca6136bf0a848798a7db790c799b164ef1805a03376419f7e6559f43a"
+    },
+    {
+      "path": "scripts/wallpapers/repair_kielce_base_v2.py",
+      "bytes": 20290,
+      "sha256": "27ae9eb6df91c6c56e3d58e2caaf6a1dbf85e6604c633c796ddf8955817b69c7"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/winter_clear_snow.png",
+      "bytes": 1697845,
+      "sha256": "988bbbfe04fb2e06e285e56ca79075cad4afaaab32b07b95a863679c1ace121a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zima, śnieg, dzień."
+    },
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/previews/autumn_rain_wet.png",
+      "bytes": 2046254,
+      "sha256": "64dc17ac4225636707881c5a9fe118dbcae9ff4d257f0adf95c73e2bb5fb51a7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Deszcz i mokry bruk."
+    },
+    {
+      "path": "assets/wallpapers/candidates/kielce-surface-v1-20261224/winter_night_snow.png",
+      "bytes": 1369950,
+      "sha256": "1a7d96b07a5a046e2fdf7e0677720d15b446eca3065d9793bd5fcfb91e47263d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Zimowa noc."
+    },
+    {
+      "path": "assets/wallpapers/candidates/kielce-surface-v1-20261224/autumn_wet_night.png",
+      "bytes": 1338780,
+      "sha256": "bcd9effbc84f9989582c3fe3c4e9ef7fa0f8caba015fc812e46216eceb08071e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "Mokry bruk nocą."
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+    }
+  ]
+}

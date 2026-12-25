@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "id": "gdynia-base-v2-depth-v1",
+  "date": "2026-12-23",
+  "run_id": "wallpapers-20261223T1936Z-gdynia-base-depth",
+  "task_ids": [
+    "gdynia-dar-pomorza:BASE",
+    "gdynia-dar-pomorza:DEPTH"
+  ],
+  "decision": "PASS_BASE_AND_DEPTH_DONE",
+  "source_commit": "970d101218b7f82f01b6decfa18d666d1be794b4",
+  "reference_views": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Dar_pomorza,gdynia_-_panoramio.jpg",
+      "viewed": true,
+      "use": "Miniatura 250 px. Licencji nie sprawdzono; pikseli nie skopiowano."
+    }
+  ],
+  "missing_inputs": [
+    "Zdjęcie z REF (POL.Gdynia.DarPomorza.jpg) i cztery inne zdjęcia z Commons zwróciły 429; jedno ponowiono raz, bez skutku."
+  ],
+  "reference_check": "Obejrzano jedną małą miniaturę z Commons (Dar pomorza,gdynia - panoramio.jpg, 250 px): biały kadłub, trzy maszty z żółtymi kolumnami i zwiniętymi żaglami, gafel, statek przy nabrzeżu rufą do miasta. Kierunek dziobu zgadza się z ustaleniami z 19.12 (dziób w stronę wyjścia w morze). Zdjęcia z REF nie dało się pobrać (429), więc szczegółów takielunku nie porównano. Bez kopiowania pikseli.",
+  "mirror_decision": "Wcześniejsze przeglądy odradzały odbicie całego kadru. Tu je wykonano: burty statku są symetryczne, po usunięciu znaków z rufy nie ma napisów, a budynki w tle są umowne. Oglądany z wody na północ od nabrzeża statek ma dziób po lewej.",
+  "rgb_repair": {
+    "script": "scripts/wallpapers/repair_gdynia_base_v2.py",
+    "method": "Piksele własnego mastera; liny, gafel, nawiewniki, antena i pasy krawędzi dachów z kodu. Bez nowej generacji i obcych pikseli.",
+    "repairs": [
+      "Olinowanie poszarpane przez kluczowanie narysowano od nowa na tle nieba: sztagi, wanty z wyblinkami, baksztagi, topenanty, brasy i perty są ciągłe i łączą się z linami zachowanymi przed budynkami. Dodano gafel bezanmasztu.",
+      "Usunięto fioletowy i zielony nalot z masztów, rei, bukszprytu, siatki i dachów; obrysy są gładkie, z ułamkową alfą.",
+      "Kadr odbito w poziomie: od strony wody na północ od nabrzeża dziób jest po lewej, w stronę morza.",
+      "Opróżniono dwie donice (krzewy wrócą jako TRUNKS i pory roku) i usunięto nieczytelne znaki z rufy.",
+      "Nowy podział warstw: budynki i nabrzeże w głębi, statek z takielunkiem, woda."
+    ]
+  },
+  "tolerated_differences": [
+    "Budynki za statkiem, wieża i rotunda są umowne; nie odtwarzają zabudowy Mola Południowego.",
+    "Liczba i prowadzenie lin są uproszczone; ustawienie rei i nawiewników umowne.",
+    "Przęsło okien za prawą donicą mastera powtórzono z sąsiedniego przęsła.",
+    "Między linami przed budynkami zostały drobne jasne obwódki z mastera.",
+    "Na rufie nie ma nazwy statku.",
+    "Nocą cienkie liny są słabo widoczne na ciemnym niebie."
+  ],
+  "layers": {
+    "script": "scripts/wallpapers/export_gdynia_base_depth.py",
+    "recompose_diff_pixels": 0
+  },
+  "depth": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "readback": {
+    "commit": "970d101218b7f82f01b6decfa18d666d1be794b4",
+    "method": "osobny klon main",
+    "files": 17,
+    "sha256_match": 17
+  },
+  "not_checked": [
+    "Animacje i aplikacja.",
+    "Kadrowanie na ekranach szerszych niż 16:9.",
+    "Szczegóły takielunku i zabudowy względem zdjęcia z bliska."
+  ],
+  "next_step": "gdynia-dar-pomorza:TRUNKS i pory roku: krzewy w dwóch donicach na nabrzeżu, potem LIGHT i SURFACE",
+  "files": [
+    {
+      "path": "assets/wallpapers/candidates/gdynia-base-v2-20261223/base-composite-day.png",
+      "bytes": 1225180,
+      "sha256": "8af4f43e6e9352f6ff6c6d9517e13e20ad2d5c86ef475ac49a077ddab7bd90ee",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gdynia-base-v2-20261223/base-composite-night.png",
+      "bytes": 970232,
+      "sha256": "197dc11ad69fa38dd3ab9b23e884a928f04b9b119724df98c14a975c2ae685a6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gdynia-base-v2-20261223/master.png",
+      "bytes": 1300432,
+      "sha256": "45cfe2d86e2e785555919c9b25c15aab8a91296d21ebc03f792a4277250481d6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 918185,
+      "partial_alpha_pixels": 68668,
+      "opaque_pixels": 586499
+    },
+    {
+      "path": "assets/wallpapers/candidates/gdynia-depth-v1-20261223/fog-before-ship.png",
+      "bytes": 1155417,
+      "sha256": "f47808ca704ef48455c3662a6423f2a1e72bba59d88582d678245e0cb6bd809d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gdynia-depth-v1-20261223/fog-behind-ship.png",
+      "bytes": 1215808,
+      "sha256": "639dae36dc8da39a99a4dce3750d72b81ab24c7e021b5e40deee64894da99281",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/gdynia-depth-v1-20261223/particles-behind-ship-night.png",
+      "bytes": 914343,
+      "sha256": "b50ca899ba1b3977f67868cfdb7883efb567e01336afbdaf41b6d8ba9d1e1a27",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/architecture.png",
+      "bytes": 710482,
+      "sha256": "2600de0c95c792e29c2db616dcb0a144f90e89680d1cc3a4f9d3dae9727a7e8b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1280624,
+      "partial_alpha_pixels": 66670,
+      "opaque_pixels": 226058
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/base_manifest.json",
+      "bytes": 8545,
+      "sha256": "7773c6c580919a1ada89ba26abde56e9d94356673c1f935f9228fb6b891659c8",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/base_reference.png",
+      "bytes": 1300432,
+      "sha256": "45cfe2d86e2e785555919c9b25c15aab8a91296d21ebc03f792a4277250481d6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 918185,
+      "partial_alpha_pixels": 68668,
+      "opaque_pixels": 586499
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/camera.json",
+      "bytes": 2410,
+      "sha256": "6a1110106aa9dcd8bc02ae69b507219e418f7a0efa3732bab635359092dcfa40",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/depth.json",
+      "bytes": 4445,
+      "sha256": "ad6f1799c35ad950f47d89201a57274bf8e96c330c273bfe750c118cf8973539",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/occlusion_back.png",
+      "bytes": 19148,
+      "sha256": "320af04826fa7a55a9b52b2f6a216b75787d8367cfb5da7664ff5e9e52687a8c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1401521,
+      "partial_alpha_pixels": 1998,
+      "opaque_pixels": 169833
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/occlusion_front.png",
+      "bytes": 6388,
+      "sha256": "07052dc8ccdb2e85cc8e151d60f2c2b8383defa62e91dff73a4403be73277878",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1382744,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 190608
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/occlusion_main.png",
+      "bytes": 167662,
+      "sha256": "9c555c3809bfe9f73bf17ce06a1cac3a07e30bc8a78a46263dd928effc2d5307",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1280624,
+      "partial_alpha_pixels": 66670,
+      "opaque_pixels": 226058
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/reference.json",
+      "bytes": 3278,
+      "sha256": "60d56e94b02c1d4e9d408b37a8678aad4e38237d351cb7823578cb2386689b7e",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/terrain_far.png",
+      "bytes": 359379,
+      "sha256": "8c2e2d87edbd8858d99ac261c97f3cf99589b2f766b17f739d88ea212104d210",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1401521,
+      "partial_alpha_pixels": 1998,
+      "opaque_pixels": 169833
+    },
+    {
+      "path": "assets/wallpapers/scenes/gdynia-dar-pomorza/terrain_near.png",
+      "bytes": 319853,
+      "sha256": "3014076ad25eca7c36914ac7c8b4b36837956417b412970c7d45c1138a141585",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1382744,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 190608
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "region-mazury:QA",
+  "run_id": "wallpapers-20261225T0937Z-claude-mazury",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T09:59:27Z",
+  "remote_readback": {
+    "commit": "f45381569d4790d67ca7f64757bab9e8ebb0c520",
+    "matched": 35,
+    "total": 35,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T09:59:27Z"
+  },
+  "checks": [
+    {
+      "name": "17 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-mazury/architecture.png",
+        "assets/wallpapers/scenes/region-mazury/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/region-mazury/crowns_spring_front.png",
+        "assets/wallpapers/scenes/region-mazury/crowns_summer_front.png",
+        "assets/wallpapers/scenes/region-mazury/crowns_winter_front.png",
+        "assets/wallpapers/scenes/region-mazury/trunks_back.png",
+        "assets/wallpapers/scenes/region-mazury/trunks_front.png",
+        "assets/wallpapers/scenes/region-mazury/vegetation_anchors.json",
+        "assets/wallpapers/scenes/region-mazury/windows_mask.png",
+        "assets/wallpapers/scenes/region-mazury/lamps_mask.png",
+        "assets/wallpapers/scenes/region-mazury/light_on_surfaces.png",
+        "assets/wallpapers/scenes/region-mazury/light_glow.png",
+        "assets/wallpapers/scenes/region-mazury/lighting.json"
+      ],
+      "not_applicable_stages": [
+        "TRUNKS",
+        "LIGHT"
+      ]
+    },
+    {
+      "name": "Hashe 69 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "BASE: pełny kadr, krawędzie, brzegi i daleki brzeg",
+      "result": "PASS",
+      "evidence": "base_reference.png i powiększenia obejrzane; lita alfa poniżej linii horyzontu"
+    },
+    {
+      "name": "DEPTH: mgła i deszcz między planami",
+      "result": "PASS",
+      "evidence": "candidates/mazury-depth-v1-20261225"
+    },
+    {
+      "name": "Trzciny i las w czterech porach roku",
+      "result": "PASS",
+      "evidence": "previews i alpha_contact_sheet.png"
+    },
+    {
+      "name": "Śnieg i mokre powierzchnie, w tym noc",
+      "result": "PASS",
+      "evidence": "previews/winter_clear_snow.png, candidates/mazury-surface-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Purpurowe tło i obwódki",
+    "Bliski prosty las z pasem plaży zamiast dalekiego brzegu",
+    "Prosta linia plaży przez cały kadr",
+    "Trzciny wmalowane w wodę i piasek",
+    "Ślady korzeni w piasku pod trzcinami",
+    "Resztki dawnej prostej linii wody między trzcinami"
+  ],
+  "tolerated": [
+    "Całe jezioro jest jednym planem, więc bliska mgła zakrywa je jednakowo.",
+    "Deszcz nie rysuje kręgów na wodzie ani rozbryzgów na piasku.",
+    "Drobne fale są nieruchome i należą do wody w BASE.",
+    "Drzewa liściaste zimą zachowują pełny kształt koron; zmienia się tylko barwa.",
+    "Fragmenty wody i piasku powtarzają się w odbiciu lustrzanym.",
+    "Gatunki są umowne: trzcina, sosna i drzewa liściaste.",
+    "Kadr jest ułożony według opisu zdjęć znad Folwarku Łuknajno; położenie cypli i trzcinowisk jest umowne.",
+    "Młode trzciny przy brzegu i trzcinowiska powtarzają te same rośliny z mastera.",
+    "Na zdjęciach brzeg jest podmokły; w kadrze zostały dwa niewielkie piaszczyste skrawki.",
+    "Trzciny zimą nie mają śniegu na wiechach.",
+    "Wiosną trzciny mają letni kształt i wiechy.",
+    "Śnieg na lesie jest uproszczony: jasność koron, bez osobnych czap."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9.",
+    "Bezpośrednie porównanie ze zdjęciami w tym przebiegu: pobranie zwróciło 429; układ według oględzin z 5.12.2026."
+  ]
+}

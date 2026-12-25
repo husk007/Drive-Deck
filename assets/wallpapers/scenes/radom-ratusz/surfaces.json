@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "scene_id": "radom-ratusz",
+  "stage": "SURFACE",
+  "version": "radom-surface-v1",
+  "run_id": "wallpapers-20261224T1240Z-claude-radom",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/radom-ratusz/base_reference.png",
+    "bytes": 1746348,
+    "sha256": "d63e73f617ea0216d03803442f4ca1a750e77c5501acb79c554fb5222a186686",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 572492,
+    "partial_alpha_pixels": 1854,
+    "opaque_pixels": 999006
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/wetness_mask.png",
+      "bytes": 56479,
+      "sha256": "b1a1049e8d0184f7eac85e7a54ce6036e705236930431ab27d56a2b75f13fa51",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 217,
+      "transparent_pixels": 616492,
+      "partial_alpha_pixels": 956860,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/snow_cover_back.png",
+      "bytes": 53759,
+      "sha256": "ddfa6f56256efb4c46fa332bfc5d347257acee3704c6b02b15dbd9a52c216ec9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 1548732,
+      "partial_alpha_pixels": 24620,
+      "opaque_pixels": 0,
+      "role": "Śnieg na blankach, gzymsach, parapetach, łukach okien, balkonie i schodach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/snow_cover_front.png",
+      "bytes": 365310,
+      "sha256": "ffab27b20b2db76233fbb369dfcb9c1ef28edb63ac33d92d4f103c9bf147c325",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 249,
+      "transparent_pixels": 1340588,
+      "partial_alpha_pixels": 232764,
+      "opaque_pixels": 0,
+      "role": "Śnieg na placu, trawnikach, latarniach i gałęziach."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "bruk",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.85,
+      "pixels": 191138,
+      "gloss": "odbicie w kałużach"
+    },
+    {
+      "id": "grass",
+      "name": "trawnik i żywopłot",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.55,
+      "pixels": 21621,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "stone",
+      "name": "cokół, schody, balkon, krawężniki",
+      "rgb": [
+        90,
+        160,
+        220
+      ],
+      "wettability": 0.6,
+      "pixels": 65560,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "plaster",
+      "name": "tynk i boniowanie",
+      "rgb": [
+        220,
+        205,
+        150
+      ],
+      "wettability": 0.55,
+      "pixels": 675607,
+      "gloss": "bez odbicia"
+    },
+    {
+      "id": "metal",
+      "name": "latarnie",
+      "rgb": [
+        40,
+        40,
+        40
+      ],
+      "wettability": 0.55,
+      "pixels": 2934,
+      "gloss": "bez odbicia"
+    }
+  ],
+  "unwettable": "Szyby i klosze latarni mają alfę 0.",
+  "plants_note": "ground_<season>, koronę i pień renderer przyciemnia równo i nie liczy na nich odbicia.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces (poza front)",
+    "windows_mask",
+    "BASE front",
+    "light_on_surfaces (front)",
+    "trunks_front",
+    "crowns_<season>_front",
+    "ground_<season>",
+    "snow_cover_front",
+    "lamps_mask",
+    "light_glow"
+  ],
+  "occlusion": "snow_cover_back jest przycięty przez BASE front i szyby; snow_cover_front jest wycięty za latarniami i pniami.",
+  "snow": {
+    "full_depth_cm": 6,
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "pionowe ściany",
+      "szyby i klosze",
+      "drzwi",
+      "czoła krawężników"
+    ],
+    "path": "Wydeptane dojście do schodów i pas w poprzek placu."
+  },
+  "night": "Śnieg przyciemnia się jak BASE. Światło bierz z alfy light_on_surfaces, z kolorem śniegu.",
+  "wet_reflection": "Odbicia liczy renderer tylko dla klasy paving, od stopy ścian.",
+  "water": {
+    "present": false
+  },
+  "sources": "Materiał śniegu jest własny (kod projektu).",
+  "tolerated": [
+    "Miejsca kałuż i ścieżek są umowne.",
+    "Śnieg na wąskich krawędziach jest prostą linią z lekkim falowaniem."
+  ],
+  "checks": {
+    "snow_on_window_glass_px": 6,
+    "snow_on_lamp_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_radom_surface.py",
+      "bytes": 9064,
+      "sha256": "47ee7411f7c870906167c89502356de719285e747e89f34bb5a023f350311d5e"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_surface.py",
+      "bytes": 14317,
+      "sha256": "bb43e746b772a1825b901dbe2dcbd2564886a2a80a042ec483f3851f8bc029ff"
+    },
+    {
+      "path": "scripts/wallpapers/repair_radom_base_v2.py",
+      "bytes": 20389,
+      "sha256": "7e7e3ee7ec237b3917d43b891c776937969401ab02d56b2b9e741097d573b442"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 22119,
+      "sha256": "0567875a0430f3b5f70fd538976da2f359501f676884ae6ef6a632cd7fe8b041"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/previews/winter_clear_snow.png",
+      "bytes": 1653833,
+      "sha256": "d94ccbbec006d7c85c54cc1457f6fcbaa08be2da2caeac2004588ede97f102a4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "śnieg, dzień"
+    },
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/previews/autumn_rain_wet.png",
+      "bytes": 2086572,
+      "sha256": "c1414a7bd625223b8a0081d93bf2161f93f758b68edc5357ce39f15a701f58c3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "deszcz"
+    },
+    {
+      "path": "assets/wallpapers/candidates/radom-surface-v1-20261224/winter_night_snow.png",
+      "bytes": 1373156,
+      "sha256": "1cd04a66249ee813b8dd6dca25bf47b68e0b8ab0627e88fd7bc60adcfa2a5a1a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "śnieg, noc"
+    },
+    {
+      "path": "assets/wallpapers/candidates/radom-surface-v1-20261224/autumn_wet_night.png",
+      "bytes": 1424416,
+      "sha256": "86fdbd895cd9781148e8061c8256e7f1bba8f0352b38b65840c50ff6b17a0836",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "note": "mokra noc"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/water_mask.png",
+      "reason": "W kadrze nie ma wody.",
+      "evidence": "base_reference.png obejrzany w całości; reference.json (inventory.water)"
+    }
+  ]
+}

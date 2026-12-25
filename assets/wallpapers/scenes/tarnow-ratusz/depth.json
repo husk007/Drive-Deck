@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "tarnow-ratusz",
+  "run_id": "wallpapers-20261225T0038Z-claude-tarnow",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "tarnow-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/tarnow-ratusz/occlusion_back.png",
+      "bytes": 17053,
+      "sha256": "7fed31f67d1c636636eba60b1121e337bc996976abadb48d1bc89d195939bf8d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1321062,
+      "partial_alpha_pixels": 2819,
+      "opaque_pixels": 249471,
+      "role": "Kamienice po obu stronach rynku."
+    },
+    {
+      "path": "assets/wallpapers/scenes/tarnow-ratusz/occlusion_main.png",
+      "bytes": 24382,
+      "sha256": "33fff08012775caf6db72ae4400aafc132c873ef337c4085f8fccf868758face",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1274336,
+      "partial_alpha_pixels": 3761,
+      "opaque_pixels": 295255,
+      "role": "Ratusz z kinkietami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/tarnow-ratusz/occlusion_front.png",
+      "bytes": 6620,
+      "sha256": "baa9b7b189c3e54641dd4d8774b14a7a87b72605689ca101c010e0261dd4b9ed",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1396141,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 177211,
+      "role": "Posadzka, bruk, cokół wieży, ławki i donice."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front po front: drzewa rosną w donicach"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_tarnow_base_depth.py",
+      "bytes": 1592,
+      "sha256": "4ed4366fc2237b83bf123a9205e18679df0923582224e4fd56631089a96ac745",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/tarnow-depth-v1-20261225/fog-before-town-hall.png",
+      "bytes": 1316549,
+      "sha256": "152ff27b4dc83162717d5cea01a04d00a5bf4a0de37746fed07a3a854600c427",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/tarnow-depth-v1-20261225/fog-behind-town-hall.png",
+      "bytes": 1340925,
+      "sha256": "abfa83bba72e77cfd752628d841240e90f9de92c391b0d69e62f45b0ac501545",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/tarnow-depth-v1-20261225/particles-behind-town-hall-night.png",
+      "bytes": 1085799,
+      "sha256": "7c16c0a3c76c0b96da38176150027625da648fade3a0eede93029ddec65be009",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Każdy plan ma jedną głębokość, więc mgła zakrywa cały długi rząd kamienic jednakowo."
+  ]
+}

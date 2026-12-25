@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "id": "wroclaw-base-v2-depth-v1",
+  "date": "2026-12-23",
+  "run_id": "wallpapers-20261223T1337Z-wroclaw-base-depth",
+  "task_ids": [
+    "wroclaw-ratusz:BASE",
+    "wroclaw-ratusz:DEPTH"
+  ],
+  "decision": "PASS_BASE_AND_DEPTH_DONE",
+  "source_commit": "2f1d78d429172f6071471bda533d58cfde944a13",
+  "frame_change": "Ten sam narożnik co na zdjęciu z REF, lecz szerszy udział skrzydła południowego; przyjęto przed zamrożeniem kadru.",
+  "reference_views": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Wroc%C5%82aw_-_Stary_Ratusz.jpg",
+      "author": "Fred Romero",
+      "license": "CC BY 2.0",
+      "viewed": true,
+      "preview_px": [
+        960,
+        640
+      ],
+      "use": "Referencja bryły i kolorów; pikseli nie skopiowano."
+    }
+  ],
+  "missing_inputs": [
+    "Oryginał 5184 px z upload.wikimedia.org zwrócił 429; po odczekaniu użyto oficjalnego podglądu 960 px ze strony pliku."
+  ],
+  "rgb_repair": {
+    "script": "scripts/wallpapers/repair_wroclaw_base_v2.py",
+    "method": "Piksele własnego mastera; wzór barw dachu i chorągiewka z kodu. Bez nowej generacji i obcych pikseli.",
+    "repairs": [
+      "Wschodnia elewacja z masteru była cała z piaskowca; prawdziwa jest ceglana. Ścianę złożono z cegły południowego skrzydła tego samego mastera, w perspektywie elewacji. Okna, portal, figury i wykusz zostały na miejscu.",
+      "Trójkątny szczyt ma ceglane skosy, ciemne terakotowe maswerki i kremowe tynki, a sterczyny szarobrązowy odcień, jak na zdjęciu.",
+      "Główny dach ma szkliwione dachówki w ukośnych pasach zieleni, ochry i brązu zamiast jednolitej czerwieni; rzeźba dachówek pochodzi z mastera.",
+      "Usunięto zielony i różowy nalot po kluczowaniu z hełmu wieży, sterczyn, kalenic i kamienic, otwarto prześwity latarni wieży.",
+      "Zieloną, uszkodzoną chorągiewkę zastąpiła złocona (rysunek własny); margines u góry ma 26 px zamiast 18.",
+      "Zniknęły jasne plamy na wieży i facjacie oraz ciemna dziura w dachu; kamień wykusza i obramień jest mniej żółty.",
+      "Nowy podział warstw: kamienice, ratusz z latarniami, bruk."
+    ]
+  },
+  "tolerated_differences": [
+    "Brak dwóch schodkowych szczytów po bokach trójkątnego szczytu.",
+    "Portal na osi elewacji i cztery figury są umowne; w rzeczywistości portal jest z boku, a na osi wisi mały wykusz.",
+    "Południowe skrzydło ma jeden narożny wykusz i prostsze szczyty; prawdziwe jest bogatsze.",
+    "Wieża ma kwadratowy trzon do hełmu; prawdziwa przechodzi wyżej w ośmiobok.",
+    "Tarcza zegara jest niebieska ze złotym słońcem, prawdziwa ma jasny środek i ciemny otok.",
+    "Kamienice po bokach są umowne; brak pręgierza i wysokich latarni pastorałowych."
+  ],
+  "layers": {
+    "script": "scripts/wallpapers/export_wroclaw_base_depth.py",
+    "recompose_diff_pixels": 0
+  },
+  "depth": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "readback": {
+    "commit": "2f1d78d429172f6071471bda533d58cfde944a13",
+    "method": "osobny klon main",
+    "files": 19,
+    "sha256_match": 19
+  },
+  "not_checked": [
+    "Animacje i aplikacja.",
+    "Kadrowanie na ekranach szerszych niż 16:9."
+  ],
+  "next_step": "wroclaw-ratusz:TRUNKS i pory roku: w kadrze nie ma roślinności, więc najpierw rozstrzygnąć wyłączenia, potem LIGHT i SURFACE",
+  "files": [
+    {
+      "path": "assets/wallpapers/candidates/wroclaw-base-v2-20261223/base-composite-day.png",
+      "bytes": 2017941,
+      "sha256": "eddc0c93827e7765cd9ecd139baa1928d96ad29cb7a09792bea4e8e51cfc7a11",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wroclaw-base-v2-20261223/base-composite-night.png",
+      "bytes": 1611257,
+      "sha256": "da9bdf35e36d220d5291a27108899ee91cea472da70ae89c0f4e4c9169ddd699",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wroclaw-base-v2-20261223/master.png",
+      "bytes": 2280007,
+      "sha256": "ff4c214f814465ecc9e87f2610e7da10fb4d8748b1be80f4c5745fb24c3f563f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 645687,
+      "partial_alpha_pixels": 6060,
+      "opaque_pixels": 921605
+    },
+    {
+      "path": "assets/wallpapers/candidates/wroclaw-depth-v1-20261223/fog-before-hall.png",
+      "bytes": 1947993,
+      "sha256": "d43a04e36c5781b1d5ac4bf3c62be87f4baf91ea2399b920e14481a2c4951a39",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wroclaw-depth-v1-20261223/fog-behind-hall.png",
+      "bytes": 2002584,
+      "sha256": "f74062816f6d170ce861175be7ee3f5c285f5eaff409b0c3e2468b0b32200c0a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/wroclaw-depth-v1-20261223/particles-behind-hall-night.png",
+      "bytes": 1561695,
+      "sha256": "01b505d96fafdae8327ff6c79be7a1371d904b06da806c9e3740c32b57d130e7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/architecture.png",
+      "bytes": 1613999,
+      "sha256": "cc265b04e9770f36c3d613557ad4ae05c63d7022df7fda79547c2e01882699d1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 956443,
+      "partial_alpha_pixels": 5032,
+      "opaque_pixels": 611877
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/base_manifest.json",
+      "bytes": 8846,
+      "sha256": "4e0249e5a3f05b46800d42b48547c7210b73d7fca26ac18301942355f032503a",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/base_reference.png",
+      "bytes": 2280007,
+      "sha256": "ff4c214f814465ecc9e87f2610e7da10fb4d8748b1be80f4c5745fb24c3f563f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 645687,
+      "partial_alpha_pixels": 6060,
+      "opaque_pixels": 921605
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/camera.json",
+      "bytes": 3431,
+      "sha256": "0b63e850c294969fbf0fdaeaf5bc86b7a8df01b3a1aa322c36bb7c71d2a062bc",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/depth.json",
+      "bytes": 4459,
+      "sha256": "304b8a4aaf056082f1ef23888a6fb45ae512a550dad0d5a3c6a857e0d16f896d",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/occlusion_back.png",
+      "bytes": 11852,
+      "sha256": "1997766a6569e5b89d9dceae70c5cfbd93a194063d625c83dd29bf0756740a35",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1424054,
+      "partial_alpha_pixels": 1028,
+      "opaque_pixels": 148270
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/occlusion_front.png",
+      "bytes": 8144,
+      "sha256": "11f9b7879bafdfd04edb07465e680f68c0a2bf598b608d2e4cb743a657c71916",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1405466,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 167886
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/occlusion_main.png",
+      "bytes": 32138,
+      "sha256": "328463f89eaf535c087d990a599c11a1c33fbf4c090f46d29babeec663eba726",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 962871,
+      "partial_alpha_pixels": 5032,
+      "opaque_pixels": 605449
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/reference.json",
+      "bytes": 3583,
+      "sha256": "b4881053f8bbf8691795aaa9057c3462f6758fab1052262baee761466d5fdc27",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/terrain_far.png",
+      "bytes": 347227,
+      "sha256": "2f739f023aae5a48129b3851bd0446341808a1022cb9df7dca65f480bbb08d4e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1424054,
+      "partial_alpha_pixels": 1028,
+      "opaque_pixels": 148270
+    },
+    {
+      "path": "assets/wallpapers/scenes/wroclaw-ratusz/terrain_near.png",
+      "bytes": 359762,
+      "sha256": "1f9e59d3c3200dbdac597b58b4052a274fed89c9c26f2fccecfd5bd1fc34ed11",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1411894,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 161458
+    },
+    {
+      "path": "scripts/wallpapers/export_wroclaw_base_depth.py",
+      "bytes": 4234,
+      "sha256": "116b0ed4c70fe70f90e19c926fada2a10aba4934b41bb721ad343dbbbad9f8e7"
+    },
+    {
+      "path": "scripts/wallpapers/repair_wroclaw_base_v2.py",
+      "bytes": 18134,
+      "sha256": "d5284804d9181a749321ce4b8329e876c69ab07a9b2777decf7c96787410d282"
+    }
+  ],
+  "audit_assets": {
+    "wroclaw-ratusz": "0 błędów (REF, BASE, DEPTH; 10 plików)",
+    "całość DONE": "12 błędów: elblag-brama-targowa:REF, gorzow-katedra:REF, kalisz-ratusz:REF; znane z wcześniejszych przebiegów, nie poprawiano."
+  },
+  "lease_note": "Przejęto wygasły lease wallpapers-20261223T1036Z-wroclaw-base-depth; nie zostawił opublikowanych wyników."
+}

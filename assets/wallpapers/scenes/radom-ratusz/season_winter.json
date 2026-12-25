@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "scene_id": "radom-ratusz",
+  "stage": "WINTER",
+  "version": "radom-winter-v1",
+  "run_id": "wallpapers-20261224T1240Z-claude-radom",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/radom-ratusz/base_reference.png",
+    "bytes": 1746348,
+    "sha256": "d63e73f617ea0216d03803442f4ca1a750e77c5501acb79c554fb5222a186686",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 572492,
+    "partial_alpha_pixels": 1854,
+    "opaque_pixels": 999006
+  },
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/ground_winter.png",
+      "bytes": 56725,
+      "sha256": "f6eccf6f119602d14e166850796a96cd2115f9a6dca126eefbed96f3a0d65010",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1551912,
+      "partial_alpha_pixels": 2662,
+      "opaque_pixels": 18778,
+      "role": "Trawa obu kwater.",
+      "license": "materiał projektu"
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "BASE main",
+    "snow_cover_back",
+    "light_on_surfaces (poza front)",
+    "windows_mask",
+    "BASE front",
+    "light_on_surfaces (front)",
+    "trunks_front",
+    "crowns_<season>_front",
+    "ground_<season>",
+    "snow_cover_front",
+    "lamps_mask",
+    "light_glow"
+  ],
+  "plants": [
+    {
+      "id": "tree_left",
+      "kind": "drzewo liściaste o kuliście strzyżonej koronie",
+      "trunk_layer": "trunks_front.png"
+    },
+    {
+      "id": "tree_right",
+      "kind": "drzewo liściaste o kuliście strzyżonej koronie",
+      "trunk_layer": "trunks_front.png"
+    },
+    {
+      "id": "lawns",
+      "kind": "trawnik",
+      "ground_layer": "ground_winter.png"
+    }
+  ],
+  "state": "Bezlistne gałęzie z trunks_front.png, wyblakła trawa; śnieg należy do SURFACE.",
+  "ground_rule": "ground_winter.png rysuj po koronach; jest już wycięty za pniami i latarnią.",
+  "sources": [],
+  "materials": [
+    {
+      "path": "assets/wallpapers/candidates/vegetation_tree_bare_01.png",
+      "bytes": 1031589,
+      "sha256": "dbdb1dc9637edce67f30d148f24878042b44affeb04782c8f6243abe383719a2",
+      "media_type": "image/png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1269947,
+      "partial_alpha_pixels": 302496,
+      "opaque_pixels": 73,
+      "used_for": "pnie i gałęzie, materiał projektu"
+    }
+  ],
+  "tolerated": [
+    "Gatunek drzew jest umowny."
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_radom_plants.py",
+      "bytes": 5873,
+      "sha256": "04c951f2f3632227b21df76065ca64736c212d52fcbe6bb48fce368a8b08204c"
+    },
+    {
+      "path": "scripts/wallpapers/export_hiellego_seasons.py",
+      "bytes": 9266,
+      "sha256": "21b091c042113b7447ee95b8d12f4347e169206f1af9575dd08f3f175cdcaab4"
+    },
+    {
+      "path": "scripts/wallpapers/export_olsztyn_plants.py",
+      "bytes": 11244,
+      "sha256": "282ab815c67c7cba210b890d1a3d4fae69171f3d082fe5ce35322ea493c9bc83"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_seasons.py",
+      "bytes": 11004,
+      "sha256": "cf0e54df7fdfc4b879e0f1de04558b541ef24e25879b077309d0d3dfebb73a0c"
+    },
+    {
+      "path": "scripts/wallpapers/export_skierniewice_seasons.py",
+      "bytes": 14465,
+      "sha256": "595d8edbf704fa77799597d40d79be5ae2ba53a6826968066e961dc5bf174533"
+    },
+    {
+      "path": "scripts/wallpapers/compose_scene.py",
+      "bytes": 22119,
+      "sha256": "0567875a0430f3b5f70fd538976da2f359501f676884ae6ef6a632cd7fe8b041"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/previews/winter_clear_snow.png",
+      "bytes": 1653833,
+      "sha256": "d94ccbbec006d7c85c54cc1457f6fcbaa08be2da2caeac2004588ede97f102a4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/crowns_winter_back.png",
+      "reason": "W planie back nie ma drzew: oba stoją w trawniku przed ratuszem.",
+      "evidence": "camera.json (planting_zones); depth.json (effect_rules.trunks)"
+    },
+    {
+      "path": "assets/wallpapers/scenes/radom-ratusz/crowns_winter_front.png",
+      "reason": "Drzewa są zimą bezlistne; gałęzie są w trunks_front.png.",
+      "evidence": "vegetation_anchors.json; assets/wallpapers/scenes/radom-ratusz/previews/winter_clear_snow.png"
+    }
+  ]
+}

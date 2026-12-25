@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "region-tatry:QA",
+  "run_id": "wallpapers-20261225T0437Z-claude-tatry",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T04:57:41Z",
+  "remote_readback": {
+    "commit": "fee57feb302a577c3a7b10ac19147e8ccab0c6cc",
+    "matched": 41,
+    "total": 41,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T04:57:41Z"
+  },
+  "checks": [
+    {
+      "name": "22 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-tatry/architecture.png",
+        "assets/wallpapers/scenes/region-tatry/trunks_back.png",
+        "assets/wallpapers/scenes/region-tatry/windows_mask.png",
+        "assets/wallpapers/scenes/region-tatry/lamps_mask.png",
+        "assets/wallpapers/scenes/region-tatry/light_on_surfaces.png",
+        "assets/wallpapers/scenes/region-tatry/light_glow.png",
+        "assets/wallpapers/scenes/region-tatry/lighting.json"
+      ],
+      "not_applicable_stages": [
+        "LIGHT"
+      ]
+    },
+    {
+      "name": "Hashe 81 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Układ szczytów, Mnicha, piargów i brzegu obejrzany obok obu zdjęć źródłowych",
+      "result": "PASS",
+      "evidence": "candidates/tatry-base-v2-20261225/source-*.jpg"
+    },
+    {
+      "name": "Krawędź grani i Mnicha na jasnym, ciemnym i czerwonym tle",
+      "result": "PASS",
+      "evidence": "previews/alpha_contact_sheet.png"
+    },
+    {
+      "name": "Sześć złożeń i dwa złożenia nocne obejrzane",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/tatry-surface-v1-20261225"
+    },
+    {
+      "name": "Mgła i cząstki między planami",
+      "result": "PASS",
+      "evidence": "candidates/tatry-depth-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Obca grań i prosty brzeg wygenerowanego mastera zastąpione prawdziwym widokiem.",
+    "Szczyty zasłonięte chmurą odsłonięte.",
+    "Ludzie, ich odbicia i płaty starego śniegu usunięte.",
+    "Szron na wodzie przy końcu brzegu usunięty.",
+    "Pas grani przypisany do złego planu we mgle poprawiony."
+  ],
+  "tolerated": [
+    "Deszcz nie rysuje kręgów na wodzie.",
+    "Granica kosodrzewiny i lasu na stoku jest widoczna we mgle.",
+    "Jezioro nie zamarza, choć zimą na prawdziwym Morskim Oku leży lód.",
+    "Masyw jest jednym planem, więc mgła zakrywa niskie piargi i ściany jednakowo.",
+    "Panorama Autostitch może nieco odbiegać od rzeczywistej perspektywy.",
+    "Podział na krzewy liściaste i kosodrzewinę wynika z jasności i barwy na zdjęciu; gatunki są umowne.",
+    "Prawy koniec Cubryny nad przełęczą ma umowny przebieg, bo leży poza drugim zdjęciem.",
+    "Skała ponad dawną chmurą jest gładsza i jaśniejsza niż ściany poniżej.",
+    "W wodzie zostają ciche odbicia ścian i piargów w każdej pogodzie.",
+    "Wierzchołek Mnicha jest lekko miękki przez mgłę na zdjęciu.",
+    "Zielonkawe odbicia w wodzie nie zmieniają się zimą.",
+    "Zimowe krzewy zachowują kształt ulistnionych, tylko brązowieją; zakrywa je śnieg.",
+    "Śnieg poza drugim zdjęciem (Mnich, prawa grań) jest oszacowany z jasności skały.",
+    "Świerki prawego stoku i dalekiego brzegu nie zmieniają barwy."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}

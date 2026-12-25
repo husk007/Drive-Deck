@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-beskidy",
+  "run_id": "wallpapers-20261225T0537Z-claude-beskidy",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "beskidy-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-beskidy/occlusion_back.png",
+      "bytes": 12908,
+      "sha256": "33122770d962c5dc6b0fd311e4b4c9a06096e84122cb5a2c23583cf267cc4df6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1192600,
+      "partial_alpha_pixels": 1662,
+      "opaque_pixels": 379090,
+      "role": "Masyw, boczne wzgórza i dalekie pasma."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-beskidy/occlusion_main.png",
+      "bytes": 30093,
+      "sha256": "e85bd96a5363a2d9fdbdc4d8a1cf9d7278605b21d5e697176a7fd1d24a6a3bd8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1051268,
+      "partial_alpha_pixels": 5969,
+      "opaque_pixels": 516115,
+      "role": "Cały trawiasty grzbiet ze źdźbłami na krawędzi."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-beskidy/occlusion_front.png",
+      "bytes": 10000,
+      "sha256": "570ef28695da9df686aa6454247d6903bece92f9249e09c7e50b0f9c79e35b6b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1229129,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 344223,
+      "role": "Bliska część grzbietu z dużymi kępami i kamieniami."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main + front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania góry, nie grzbiet",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_beskidy_base_depth.py",
+      "bytes": 1545,
+      "sha256": "af4acae19d36719e916203b7d34e33afc008f69202d2d7c515a165f6ee4aad52",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_beskidy_base_v2.py",
+      "bytes": 7977,
+      "sha256": "b1ac454d5b111edb3f785fef4748fb2ac472306ea771fb86004e0d22b35bc66e",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/beskidy-depth-v1-20261225/fog-before-massif.png",
+      "bytes": 1863666,
+      "sha256": "bb76aabe288268c19bbf28cf4a7c43ec6135b0ea9fb0fac044b4aa634451bf46",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/beskidy-depth-v1-20261225/fog-behind-near-ridge.png",
+      "bytes": 1906069,
+      "sha256": "e11acc96f4661aa9a72d6a6b77d038dd6ef94d58ebccb3cd1ecc4de60ce216d8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/beskidy-depth-v1-20261225/particles-before-massif-night.png",
+      "bytes": 1633958,
+      "sha256": "5121948615bfcef5cb768a7d67f23a160f8aade8e411afc35ec3b0551c1afd1d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Góry są jednym planem, więc mgła zakrywa kopułę i niższe stoki jednakowo.",
+    "Granica main i front biegnie po kępach traw i jest ostra."
+  ]
+}

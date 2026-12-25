@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "scene_id": "kielce-palac-biskupow",
+  "stage": "DEPTH",
+  "version": "kielce-depth-v1",
+  "run_id": "wallpapers-20261224T1137Z-claude-kielce",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/kielce-palac-biskupow/base_reference.png",
+    "bytes": 1742254,
+    "sha256": "8507d1f784ba4fb4020d19f051f3287b64cb4bdb603152e3c419e75336c652d2",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 729581,
+    "partial_alpha_pixels": 9716,
+    "opaque_pixels": 834055
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_back.png",
+      "bytes": 12024,
+      "sha256": "56346441685fd04d1bd6e124ca8e6101333804e7cd37b4675e695c3bfb2443dc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1566680,
+      "partial_alpha_pixels": 1439,
+      "opaque_pixels": 5233,
+      "role": "Latarnie tylnych wież."
+    },
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_main.png",
+      "bytes": 36129,
+      "sha256": "cd6f649f1283589ef413fbd02f5b61ad8eaface7697ce81862ed65c70b088061",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 879469,
+      "partial_alpha_pixels": 8277,
+      "opaque_pixels": 685606,
+      "role": "Pałac, wieże, mury i skrzydła; prześwity latarń są otwarte."
+    },
+    {
+      "path": "assets/wallpapers/scenes/kielce-palac-biskupow/occlusion_front.png",
+      "bytes": 6535,
+      "sha256": "3cb74768837fad219f15b7cd043ae49e7a145c4190b4fbbdcb29e773fe1ae80c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1430136,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 143216,
+      "role": "Bruk i trawniki z krawężnikami."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "back",
+    "main",
+    "front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_kielce_base_depth.py",
+      "bytes": 1558,
+      "sha256": "ea3ff10b5219e226bf413cb07727a52d89e7965bfb3666f65eae35b84b517b81"
+    },
+    {
+      "path": "scripts/wallpapers/repair_kielce_base_v2.py",
+      "bytes": 20290,
+      "sha256": "27ae9eb6df91c6c56e3d58e2caaf6a1dbf85e6604c633c796ddf8955817b69c7"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/kielce-depth-v1-20261224/fog-behind-palace.png",
+      "bytes": 1549101,
+      "sha256": "2dd1b2302fdee0816b8149d35354ef4264880fcd27b423a221b8b20961ec8480",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/kielce-depth-v1-20261224/fog-before-palace.png",
+      "bytes": 1462266,
+      "sha256": "b465027d402750bdd85fcdab976a29f62cdb97f796f717c599cbad6b948ea1d2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/kielce-depth-v1-20261224/particles-behind-palace-night.png",
+      "bytes": 1170574,
+      "sha256": "60e9079ef9390310bc607d6d1d0b79cdff5f90f191fa834fffe32de0413e45b2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "recompose_diff_pixels": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Wnętrza loggii i podcieni należą do planu main; mgła nie wchodzi w głąb arkad.",
+    "Skrzydła boczne są w tym samym planie co korpus, choć ich końce są bliżej widza."
+  ]
+}

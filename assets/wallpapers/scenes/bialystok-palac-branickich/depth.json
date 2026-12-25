@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "scene_id": "bialystok-palac-branickich",
+  "stage": "DEPTH",
+  "version": "bialystok-depth-v1",
+  "run_id": "wallpapers-20261224T0736Z-bialystok-base-depth",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/bialystok-palac-branickich/base_reference.png",
+    "bytes": 2018604,
+    "sha256": "fdee6a6318ae531c0b822dff85f1a4a51a83bba123701a3941eb06adcce888fb",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 735411,
+    "partial_alpha_pixels": 4977,
+    "opaque_pixels": 832964
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_back.png",
+      "bytes": 8991,
+      "sha256": "b8aefbcc5ae10ccc53f7f87d713725cae14f6a06815a347f7dda1295b0f705bc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1545025,
+      "partial_alpha_pixels": 706,
+      "opaque_pixels": 27621,
+      "role": "Ściana żywopłotu."
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_main.png",
+      "bytes": 18963,
+      "sha256": "ad8e8e0585b44d0ba2cdf35024125fd5a2835f7d96b6feffbe4b59f8450b1982",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1377199,
+      "partial_alpha_pixels": 3894,
+      "opaque_pixels": 192259,
+      "role": "Pałac z portykami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/bialystok-palac-branickich/occlusion_front.png",
+      "bytes": 9156,
+      "sha256": "de5fdc6faa741fbb4365bbcc7e8f2d9acb57ac7a36445c9c647888ccaea4af4d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 959891,
+      "partial_alpha_pixels": 377,
+      "opaque_pixels": 613084,
+      "role": "Ogród, basen, rzeźby, stożki."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "wysokie drzewa stoją za ścianą żywopłotu: trunks_back i crowns_<season>_back rysuj po BASE back, przed main; warstwy są już wycięte przez żywopłot"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_bialystok_base_depth.py",
+      "bytes": 1556,
+      "sha256": "fbde194b0289d993c24e6385f1ae0f8b1281b7c098ef2489a86041f67f879488"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/bialystok-depth-v1-20261224/fog-behind-palace.png",
+      "bytes": 1795026,
+      "sha256": "a4eb84f14866a90ab29e6564dfe959beef12baa471faa0c0e27a02f2c7c29bc0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialystok-depth-v1-20261224/fog-before-palace.png",
+      "bytes": 1770627,
+      "sha256": "28ec34cf30c4b639a699a334fcd100ff1f8f0d66c6273b2ebaed3caf0a0f6f60",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bialystok-depth-v1-20261224/particles-behind-palace-night.png",
+      "bytes": 1379883,
+      "sha256": "22da358c23ec025fac83ee898b8f2e727b92de684969b4cbe753c698471eccd8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": [],
+  "evidence_note": "Złożenia mgły powstały na BASE V2; maski są te same co do bajtu, zmienił się tylko kolor dachów."
+}

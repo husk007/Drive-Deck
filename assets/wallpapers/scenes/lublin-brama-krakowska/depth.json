@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "scene_id": "lublin-brama-krakowska",
+  "stage": "DEPTH",
+  "version": "lublin-depth-v1",
+  "run_id": "wallpapers-20261224T0336Z-lublin-base-depth",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/lublin-brama-krakowska/base_reference.png",
+    "bytes": 1605419,
+    "sha256": "96278ac8389b4d8ea302556822c48355ddd0522d65e0aefd6c420cc777867ee1",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 834274,
+    "partial_alpha_pixels": 6173,
+    "opaque_pixels": 732905
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_back.png",
+      "bytes": 10111,
+      "sha256": "59a22d697506c513d5da27ff601f347c83aa768a308320d87a856f5bc93c07e7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1561265,
+      "partial_alpha_pixels": 883,
+      "opaque_pixels": 11204,
+      "role": "Wieża trynitarska, daleka ulica, widok w przejeździe."
+    },
+    {
+      "path": "assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_main.png",
+      "bytes": 26574,
+      "sha256": "fa0b945d960cb9f015d0bf417d58d595236770d5fe07387c8969facffe6d9bb3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 960822,
+      "partial_alpha_pixels": 5290,
+      "opaque_pixels": 607240,
+      "role": "Brama i kamienice."
+    },
+    {
+      "path": "assets/wallpapers/scenes/lublin-brama-krakowska/occlusion_front.png",
+      "bytes": 7632,
+      "sha256": "a81aaa72a49028e7a9e9588a27e22addc3798d679f6037a19ae3a2964102a56c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1458891,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 114461,
+      "role": "Plac, słupki, łańcuchy."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front, crowns_<season>_front i ground_<season> po BASE front; donice stoją na placu, przed bramą i kamienicami"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_lublin_base_depth.py",
+      "bytes": 1513,
+      "sha256": "23887198a8a5cbd0cc5ef32f5cda4259c0be4b498587d1b0db639f08c9960909"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/lublin-depth-v1-20261224/fog-behind-gate.png",
+      "bytes": 1428720,
+      "sha256": "44ecb93e3267d3d60db1f10eb2155dd6dcb3031dcf89a8584c91ad5b326493b7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lublin-depth-v1-20261224/fog-before-gate.png",
+      "bytes": 1362200,
+      "sha256": "1ef51548125009f65bb7bc1f37c4a4f24a6854f1d10d764af4d27784bba89b38",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/lublin-depth-v1-20261224/particles-behind-gate-night.png",
+      "bytes": 1088063,
+      "sha256": "81c0e00c3695a03cc7a691bdc159562ba85433027bcbccf34761a0f811022a65",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": []
+}

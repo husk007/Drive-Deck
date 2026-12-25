@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-bieszczady",
+  "run_id": "wallpapers-20261225T0639Z-claude-bieszczady",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "bieszczady-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-bieszczady/occlusion_back.png",
+      "bytes": 12345,
+      "sha256": "5afd8004f43ff3e19f4bfb79cbf9385f85af66ccc3e79a690e3dc28dd33f1f48",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 893062,
+      "partial_alpha_pixels": 1669,
+      "opaque_pixels": 678621,
+      "role": "Stoki za doliną i dalekie pasma."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-bieszczady/occlusion_main.png",
+      "bytes": 14133,
+      "sha256": "f573bb27489d55807ae69c11c493c29dd85582a979d4b1b75d94833d1066593c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 882326,
+      "partial_alpha_pixels": 2279,
+      "opaque_pixels": 688747,
+      "role": "Środkowy grzbiet i bliski grzbiet razem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-bieszczady/occlusion_front.png",
+      "bytes": 22739,
+      "sha256": "a80c05703ae558fe9b3502dd1ac7914cb03cc740a79b2a0f21df892105ebabd3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1177440,
+      "partial_alpha_pixels": 5194,
+      "opaque_pixels": 390718,
+      "role": "Bliski grzbiet z trawami na krawędzi."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main + front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania góry, nie środkowy grzbiet",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_bieszczady_base_depth.py",
+      "bytes": 1563,
+      "sha256": "e51850867dba2b404bd62b2fa27d89bfe0b715d6be1851d70ad63172a770474f",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_bieszczady_base_v2.py",
+      "bytes": 13294,
+      "sha256": "ef554d2f7813b3b3de470065383f5107f4a9de6f28a3d4f532860e3a3e0f2dc4",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/bieszczady-depth-v1-20261225/fog-behind-spur.png",
+      "bytes": 2006732,
+      "sha256": "9fac64f43f11424d4b81fde480850c53d39e3c77215e3559ea6145b0ad4752ac",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bieszczady-depth-v1-20261225/fog-behind-near-ridge.png",
+      "bytes": 1963726,
+      "sha256": "6d4aae0772c99cf528294e17e472979f54f310fb94ad907c13171a704df11340",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bieszczady-depth-v1-20261225/particles-behind-spur-night.png",
+      "bytes": 1849417,
+      "sha256": "b40f60c65c707c3c3716e75bd42cedb3ebc6b8b63bb98d6ef04ce56cbed75055",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Góry za doliną są jednym planem, więc mgła zakrywa je jednakowo.",
+    "Po lewej granica main i front biegnie po trawie i jest umowna."
+  ],
+  "license_note": "Wszystkie warstwy i złożenia tej sceny: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nZdjęcie: Pudelek, „Bieszczady, Połonina Caryńska in the evening 02”, https://commons.wikimedia.org/wiki/File:Bieszczady,_Po%C5%82onina_Cary%C5%84ska_in_the_evening_02.jpg. Przy użyciu podaj autora, link do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: base_manifest.json, season_*.json, surfaces.json."
+}

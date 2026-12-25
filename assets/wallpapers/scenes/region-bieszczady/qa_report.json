@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "region-bieszczady:QA",
+  "run_id": "wallpapers-20261225T0639Z-claude-bieszczady",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T06:52:50Z",
+  "remote_readback": {
+    "commit": "1391d79a6ec42b47d32491489dd0c5e0607774ac",
+    "matched": 34,
+    "total": 34,
+    "method": "osobny płytki klon rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T06:52:50Z"
+  },
+  "checks": [
+    {
+      "name": "16 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-bieszczady/architecture.png",
+        "assets/wallpapers/scenes/region-bieszczady/trunks_back.png",
+        "assets/wallpapers/scenes/region-bieszczady/trunks_front.png",
+        "assets/wallpapers/scenes/region-bieszczady/vegetation_anchors.json",
+        "assets/wallpapers/scenes/region-bieszczady/crowns_spring_front.png",
+        "assets/wallpapers/scenes/region-bieszczady/crowns_summer_front.png",
+        "assets/wallpapers/scenes/region-bieszczady/crowns_autumn_front.png",
+        "assets/wallpapers/scenes/region-bieszczady/crowns_winter_front.png",
+        "assets/wallpapers/scenes/region-bieszczady/windows_mask.png",
+        "assets/wallpapers/scenes/region-bieszczady/lamps_mask.png",
+        "assets/wallpapers/scenes/region-bieszczady/light_on_surfaces.png",
+        "assets/wallpapers/scenes/region-bieszczady/light_glow.png",
+        "assets/wallpapers/scenes/region-bieszczady/lighting.json",
+        "assets/wallpapers/scenes/region-bieszczady/water_mask.png"
+      ],
+      "not_applicable_stages": [
+        "TRUNKS",
+        "LIGHT"
+      ]
+    },
+    {
+      "name": "Hashe 69 wejść i wyjść w compositions.json zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autor i licencja w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Pełny kadr BASE i krawędzie w powiększeniu",
+      "result": "PASS",
+      "evidence": "candidates/bieszczady-base-v2-20261225/base-composite-day.png, base-composite-night.png; previews/alpha_contact_sheet.png; krawędzie na jasnym i ciemnym tle"
+    },
+    {
+      "name": "Zgodność z Połoniną Caryńską",
+      "result": "PASS",
+      "evidence": "kadr jest wycinkiem zdjęcia referencyjnego"
+    },
+    {
+      "name": "Kolejność planów",
+      "result": "PASS",
+      "evidence": "candidates/bieszczady-depth-v1-20261225"
+    },
+    {
+      "name": "Cztery pory roku, śnieg, deszcz, mgła i noc",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/bieszczady-surface-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Prosty stok zamiast wypukłego grzbietu w dawnym masterze",
+    "Byliny wmalowane w BASE",
+    "Magentowe tło",
+    "Turyści na zdjęciu",
+    "Śnieg z gór przebijający przez środkowy grzbiet"
+  ],
+  "tolerated": [
+    "Darń pod bylinami pochodzi ze sceny Beskidów, więc zimą oba pierwsze plany są podobne.",
+    "Deszcz nie rysuje rozbryzgów, bo w kadrze nie ma bruku.",
+    "Faktura lasu na zamglonym stoku jest umowna.",
+    "Góry za doliną są jednym planem, więc mgła zakrywa je jednakowo.",
+    "Najdalszą, ledwie widoczną linię pasm po bokach wygładzono; jej przebieg jest przybliżony.",
+    "Po lewej granica main i front biegnie po trawie i jest umowna.",
+    "Podział na darń, borówczysko i trawy wynika z barwy; gatunki są umowne.",
+    "Pojedyncze zielone liście i zaschnięte kwiatostany na krawędzi łanu zostają w BASE.",
+    "Przetarcia na środkowym grzbiecie są drobne i dość równomierne.",
+    "Wiosenne byliny mają letni kształt, tylko jaśniejszą zieleń.",
+    "Zacieniony bok środkowego grzbietu zostaje ciemniejszy, jak na zdjęciu.",
+    "Zimowy las zachowuje kształt ulistnionego, tylko szarzeje.",
+    "Śnieg na lesie jest uproszczony: jasność koron, bez osobnych czap."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}

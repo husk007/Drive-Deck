@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-karkonosze",
+  "run_id": "wallpapers-20261225T0737Z-claude-karkonosze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-karkonosze/base_reference.png",
+    "bytes": 2770554,
+    "sha256": "585e0fbe54c7ab839c1bb2307e21470d4126d07facea138bfa32afd3946ba0cf",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 461311,
+    "partial_alpha_pixels": 4360,
+    "opaque_pixels": 1107681
+  },
+  "stage": "AUTUMN",
+  "version": "karkonosze-autumn-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/crowns_autumn_back.png",
+      "bytes": 748224,
+      "sha256": "9c8e27ef96a51c8602fbcd43bfc2a3d395fd6168ab1b54a2e7f28e7604ebbd62",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1366687,
+      "partial_alpha_pixels": 206305,
+      "opaque_pixels": 360,
+      "role": "Murawy na ścianach i stokach."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/crowns_autumn_front.png",
+      "bytes": 191229,
+      "sha256": "2bbe7651249140d10722e1a52f8513df0976e6531aa5f57702f7096c7757e47f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1528929,
+      "partial_alpha_pixels": 32886,
+      "opaque_pixels": 11537,
+      "role": "Liście młodego drzewa i krzewu u jego podstawy."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/ground_autumn.png",
+      "bytes": 572898,
+      "sha256": "1b334f250a16e5846b9905e29757bf8baaa1be55d268bcb387cdfc5484853ab4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1385535,
+      "partial_alpha_pixels": 174412,
+      "opaque_pixels": 13405,
+      "role": "Murawy dna i mchy przy głazach, paproć i siewki."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "light_on_surfaces, windows_mask",
+    "near fog",
+    "BASE front",
+    "trunks_front",
+    "crowns_<season>_front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "light_glow",
+    "near precipitation"
+  ],
+  "planting_zones": {
+    "walls": "murawy na półkach i stokach pod ścianami, kosodrzewina w BASE",
+    "floor": "murawy dna kotła, trzy grupy jasnych siewek",
+    "near": "kosodrzewina i dwa świerki w BASE; mchy i paproć przy głazach; jedno młode drzewo liściaste z krzewem po prawej"
+  },
+  "plants": [
+    {
+      "id": "grass",
+      "kind": "murawy dna i stoków",
+      "bbox_xyxy": [
+        0,
+        139,
+        1672,
+        739
+      ],
+      "pixels": 219618
+    },
+    {
+      "id": "moss",
+      "kind": "mchy i trawy przy głazach",
+      "bbox_xyxy": [
+        0,
+        821,
+        637,
+        941
+      ],
+      "pixels": 49620
+    },
+    {
+      "id": "fern",
+      "kind": "paproć (bez zimy)",
+      "bbox_xyxy": [
+        29,
+        762,
+        219,
+        901
+      ],
+      "pixels": 15070
+    },
+    {
+      "id": "seedlings",
+      "kind": "jasne siewki (bez zimy)",
+      "bbox_xyxy": [
+        170,
+        430,
+        1337,
+        701
+      ],
+      "pixels": 8514
+    },
+    {
+      "id": "sapling",
+      "kind": "młode drzewo liściaste i krzew u jego podstawy (liście bez zimy)",
+      "bbox_xyxy": [
+        1381,
+        403,
+        1619,
+        853
+      ],
+      "pixels": 35146
+    }
+  ],
+  "state": "Płowe murawy z rudymi plamami borówczysk, żółte liście, ruda paproć.",
+  "ground_rule": "ground_autumn.png rysuj na planie main, potem jeszcze raz po BASE front, przycięty maską front.",
+  "material": "Piksele własnego mastera ze zmienioną barwą; żadnej rośliny nie dodano.",
+  "tolerated": [
+    "Gatunki drzewa, krzewu i siewek są umowne.",
+    "Kosodrzewina i świerki nie zmieniają barwy z porą roku."
+  ],
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_karkonosze_plants.py",
+      "bytes": 8739,
+      "sha256": "cc3b25cd51b682a08dbaf5b8b5c641cdda884bdccb8291f72a38f808dc126c55",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_karkonosze_base_v2.py",
+      "bytes": 15162,
+      "sha256": "b428cb45c625d6f0e2acf33bf0a50b75aae63088ca7faf9ed775eebda89fd00e",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-karkonosze/previews/autumn_rain_wet.png",
+      "bytes": 2737845,
+      "sha256": "b249a19f9b0876f66a8063e69e43a82140c2d62ee86d5e2edb80d94e0dc2ada8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": []
+}

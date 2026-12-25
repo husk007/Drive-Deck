@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "id": "sopot-base-v2-scene-v1-qa",
+  "date": "2026-12-24",
+  "run_id": "wallpapers-20261224T1736Z-claude-sopot",
+  "task_ids": [
+    "sopot-molo:BASE",
+    "sopot-molo:DEPTH",
+    "sopot-molo:TRUNKS",
+    "sopot-molo:SPRING",
+    "sopot-molo:SUMMER",
+    "sopot-molo:AUTUMN",
+    "sopot-molo:WINTER",
+    "sopot-molo:LIGHT",
+    "sopot-molo:SURFACE",
+    "sopot-molo:PREVIEW",
+    "sopot-molo:QA"
+  ],
+  "decision": "BASE, DEPTH, TRUNKS, SPRING, SUMMER, AUTUMN, WINTER, LIGHT, SURFACE, PREVIEW, QA: PASS_DONE",
+  "source_commit": "3140ee12e93663fd233c25114e8ea2fd9aa2bf0e",
+  "counts_after": {
+    "assets-v1": "323/610",
+    "assets-v1 N_A": 23,
+    "local": "48/48"
+  },
+  "new_generations": 0,
+  "corrections": [
+    "Kościół św. Jerzego: zmyśloną wysoką gotycką iglicę zastąpiła ceglana wieża ze szczytami i małą zieloną sygnaturką.",
+    "Dom Zdrojowy: kopułę zastąpił ostrosłupowy czerwony dach na przeszklonym pasie, jak na zdjęciu.",
+    "Osiem dużych bezlistnych drzew usunięto z BASE; elewacje, wille i las za nimi odtworzono z czystych części tego samego mastera. Drzewa wróciły w TRUNKS i porach roku.",
+    "Dodano latarnie z kulistymi kloszami: jedną wysoką na molo i siedem podwójnych na promenadzie.",
+    "Alfa policzona od nowa z tła magenta; usunięto różowe i zielone zafarby.",
+    "Morze ma własną maskę z wycięciem pali i schodów; molo jest osobno w architecture.png."
+  ],
+  "tolerated": [
+    "Kadr z mola jest alternatywny wobec osiowego; schody schodzą w lewo zamiast stromo przy prawej krawędzi.",
+    "Dom Zdrojowy jest umowny: zgadza się biel, czerwone dachy i ostrosłupowy dach, a środkowy ryzalit i skrzydła są bogatsze niż w rzeczywistości.",
+    "Biały pawilon przed latarnią i wille po lewej są umowne; brak Zakładu Balneologicznego w tle.",
+    "Szczyt wieży kościoła jest uproszczony.",
+    "Na morzu i brzegu zostaje stała, neutralna fala z wąskim pasem piany z mastera.",
+    "Brak ludzi, łodzi, koszy plażowych i ogródków.",
+    "Krawędź maski wody przy palach jest twarda i miejscami schodkowa (do 2 px).",
+    "Śnieg na białych balustradach jest słabo widoczny.",
+    "Na drobnych szczelinach drewna mola śnieg leży równo, bez śladów."
+  ],
+  "measured": {
+    "snow_on_window_glass_px": 0,
+    "snow_on_lamp_glass_px": 0,
+    "snow_on_water_px": 0,
+    "wetness_on_glass_px": 0,
+    "wetness_on_water_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0,
+    "water_px": 357443
+  },
+  "reference": {
+    "status": "2026-12-24 obejrzano pięć zdjęć: latarnia morska i skwer (Reinhard Prinzmeier, locationscout.net; gwcoin.com), Dom Zdrojowy z latarni (worldtravelimages.net), molo z latarniami (pomorskie.travel), plaża bałtycka (pomorskie.travel). Wszystkie tylko jako referencja. Zgodne: zielony wklęsły hełm latarni z ciemną banią, galeria z łukowym oknem, jasny trzon, czerwone dachy, kuliste klosze, białe balustrady. Wybrane zdjęcie Sopot_pier_2.jpg (CC0) w tym przebiegu zwróciło 429; kadr porównano z zapisanym opisem i wcześniejszym przeglądem z 5.12.2026. Nocnego zdjęcia tego kadru nie znaleziono.",
+    "sources": [
+      "https://locationscout.net/poland/33760-sopot-lighthouse",
+      "https://www.gwcoin.com/lighthouse-in-sopot/",
+      "https://worldtravelimages.net/Sopot_skylines.html",
+      "https://pomorskie.travel/en/punkty-poi/the-lighthouse-in-sopot/",
+      "https://commons.wikimedia.org/wiki/File:Sopot_pier_2.jpg"
+    ]
+  },
+  "not_checked": [
+    "Animacje i renderer aplikacji.",
+    "Ruch fal, błysk latarni morskiej i odbicie Księżyca.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ],
+  "network": "19 wywołań: cztery wyszukiwania i 15 pobrań, w tym trzy odmowy 429 z Wikimedia i dwie 404 na stronach pomorskie.travel oraz jedna 404 na download.osmand.net. Żaden plik z sieci nie wszedł do repozytorium.",
+  "tool_change": "compose_scene.py zna scenę sopot-molo; ustawienia innych scen bez zmian.",
+  "readback": {
+    "commit": "3140ee12e93663fd233c25114e8ea2fd9aa2bf0e",
+    "files": 49,
+    "sha256_match": 49,
+    "method": "osobny klon rewizji z main"
+  },
+  "next_step": "elblag-brama-targowa:BASE i DEPTH",
+  "tests": "Dziewięć z dziesięciu plików testów w scripts/wallpapers przechodzi; test_fixture_contract_guard.py wymaga argumentów --root i --out i nie był uruchomiony. audit_assets.py: 12 błędów, wszystkie sprzed tego przebiegu (elblag-brama-targowa:REF, kalisz-ratusz:REF, gorzow-katedra:REF); Sopot bez błędów.",
+  "files": [
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/reference.json",
+      "bytes": 8266,
+      "sha256": "85a7a529c8878e0ad745a4e607ee891b271a14de1a393e533e3248faf0bbe653"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/camera.json",
+      "bytes": 9081,
+      "sha256": "896c80e69252e4625c988b7076baf5cecbfcd111ee157dc4faa8cf6aff114721"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/terrain_far.png",
+      "bytes": 381843,
+      "sha256": "e61f3f82d80d098f50b1eef7d62c0569eefc7ffaf4e418f167d3c78bcb22a518"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/terrain_near.png",
+      "bytes": 882230,
+      "sha256": "7bb2856ac161213c153b948b4dd457d72dd18b12f374b2207c2044ccaaa34060"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/architecture.png",
+      "bytes": 524514,
+      "sha256": "2c452a92c06cae3103fd36ee26e61e60593908310f395b2fd500318b4949feb1"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/base_manifest.json",
+      "bytes": 8836,
+      "sha256": "68a6f0392bf85700e1af7252219f61e902aed7c5d28f51888fba8a9103fb9862"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/occlusion_back.png",
+      "bytes": 22279,
+      "sha256": "8f87262cb76a9bd200212d5c80e2018aa59432f662e675255e042d58bcdb90f7"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/occlusion_main.png",
+      "bytes": 11618,
+      "sha256": "c732c73b31b41494121da345924c58bac1b026ba2a0ac9d000d3cc9c93f15b5b"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/occlusion_front.png",
+      "bytes": 9556,
+      "sha256": "6fde0232b34934a512249b40a7f2f3729725673b18c80d31612d62c607ccccc4"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/depth.json",
+      "bytes": 4311,
+      "sha256": "8e68ff44cef837f1755935a19d1e8a511d219e0e10ee5e498b6679a0e9ea1992"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/trunks_back.png",
+      "bytes": 250227,
+      "sha256": "5d1c70f22c7ce6b0121207822213b6afc4f79d8fcfabd09a03240ffa77eea05e"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/trunks_front.png",
+      "bytes": 43564,
+      "sha256": "263613bfe728b18a79d181e2b724c5470d9182cbcd73b4b417cce76e20f7954a"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/vegetation_anchors.json",
+      "bytes": 16090,
+      "sha256": "f0dec5b83fbb420acd82450f709196f46db9398ee854b13e437250cf95aa16a8"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/crowns_spring_back.png",
+      "bytes": 279824,
+      "sha256": "9d03d953251665ae87c3b4e81c33881994545c7a0a312321f0ff2ef6f50b836f"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/crowns_spring_front.png",
+      "bytes": 46102,
+      "sha256": "f06dfd5e608167f1fe905ab5a9ea34c6a4066bdf8fd8d2ae17fdeebdc38ec103"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/ground_spring.png",
+      "bytes": 59425,
+      "sha256": "ff40ad8b54f0943ba7115431054af8d8723ccdc1a3d3fcb2dcb673d6d88244c0"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/season_spring.json",
+      "bytes": 11382,
+      "sha256": "6173fca78082be2931b5adeef6affd14876ec08fd895f70ab8503c11b01cf231"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/crowns_summer_back.png",
+      "bytes": 266083,
+      "sha256": "d25dc25c82e5775658a260de26972b5144ca2a6ac6d3a61152a6993a80cd7a31"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/crowns_summer_front.png",
+      "bytes": 46582,
+      "sha256": "666fb64305acf5f1fc535f2a92f9514116c14b3b8f71261dde482d803028bc21"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/ground_summer.png",
+      "bytes": 56822,
+      "sha256": "81fd2df3e24a5f58c005bedbaf05653d59b3e0095efae6f0fe20fc1fdafd2e12"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/season_summer.json",
+      "bytes": 11363,
+      "sha256": "f332c48d3ad28d1f95852600c5d5ddd48217eee2da6be3a96ce309319f514e0b"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/crowns_autumn_back.png",
+      "bytes": 298215,
+      "sha256": "6d05d33d9a0d82ab151abc9f545c14e58711ccdba97d31ae4bd54df32fa2027c"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/crowns_autumn_front.png",
+      "bytes": 50497,
+      "sha256": "e85410d1aa2e886d392fdd6356242d88c934d1d1ddca8b892861a5425dbf0028"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/ground_autumn.png",
+      "bytes": 70871,
+      "sha256": "279eaa81e078051870abd09e66422f17aed0e300b385aff4d29134c5411b610f"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/season_autumn.json",
+      "bytes": 12452,
+      "sha256": "33a9daeac6b233d92b5c44a7b8a0b6e79d1ae61f90ea0f81e63b5be8413cd9d7"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/ground_winter.png",
+      "bytes": 58142,
+      "sha256": "b4051d1beb4ec116ad63f8997df95e0cb9054d01896d51c6d71b51fb30eee9c8"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/season_winter.json",
+      "bytes": 8789,
+      "sha256": "1744472e69fb5e77eba80c89e6400f9791f4af3efc07e61e8ec1b9727c4a90c8"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/windows_mask.png",
+      "bytes": 32271,
+      "sha256": "a92372ba9d6e55c06912f3b7c0f61734a53c8ec436edb77d3cfb39dc287a174d"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/lamps_mask.png",
+      "bytes": 6908,
+      "sha256": "de7540819eaca47bedd7f8dc7987b2124b17494129fd43b3df6de264cba67e11"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/light_on_surfaces.png",
+      "bytes": 900428,
+      "sha256": "da7f896a2726905a76e7ea196ade67b07e8b58dee66f1f66f979916ac88f3d6b"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/light_glow.png",
+      "bytes": 89078,
+      "sha256": "2effbe4c2efa3ca40c512528926901a3b63a5e163a815ee4c0d76c6dc5a63516"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/lighting.json",
+      "bytes": 28654,
+      "sha256": "1359372db5a0ecff9df2a835ef6c9a2c331c3b722046d9c11b3c922d996c8e08"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/wetness_mask.png",
+      "bytes": 80969,
+      "sha256": "09e1bab21d2f5055756bf84f83e2b65d2b607a08b2de1581ad0ed43bfb82db4c"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/snow_cover_back.png",
+      "bytes": 286596,
+      "sha256": "ca3276267f711072699f4ae7d0d6c5cdc6680368a04833293410f0ed6404385d"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/snow_cover_front.png",
+      "bytes": 242774,
+      "sha256": "1e736079907eb80644cda82d893ec87a1570b3e67dd534c7a632b53341924237"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/water_mask.png",
+      "bytes": 7724,
+      "sha256": "4187efdc674786da75c3e8d9cb4e74ef4527df886719c6046346bd3cdacca2e2"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/surfaces.json",
+      "bytes": 8927,
+      "sha256": "d819fcc33aceead8826ed4d9e692f3eb1e953869111908f8d67ab65ac0ff1a20"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/previews/spring_day.png",
+      "bytes": 1956724,
+      "sha256": "5ac3490493e6b3cd7ec1c2cf382247dc9f7888c732e555c707d3b303ea973248"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/previews/summer_day.png",
+      "bytes": 1909170,
+      "sha256": "6ed3e63f3ce1b66ec974df4fce225ea30981234e600b189cfa9424412530d9e0"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/previews/autumn_clear_night.png",
+      "bytes": 1461030,
+      "sha256": "e5c8db20e5a5ed6f8c15e49745b6d7abe42e0dec07b2b001a96fda81ebfbad8e"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/previews/autumn_rain_wet.png",
+      "bytes": 2166184,
+      "sha256": "4749246185e2da4b88bea762062c7facb308ad8e439b423282a67f34ea0a21dd"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/previews/winter_clear_snow.png",
+      "bytes": 1903509,
+      "sha256": "347e2ce38f1d5127836d40932ed848917afabea8ce6f677e696c660f7dc9e5bb"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/previews/fog_depth.png",
+      "bytes": 1856903,
+      "sha256": "8b2f8028c342301c0aef79d6ea176aac3ee9c9d3b961477a0d16aa64459748c0"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/previews/alpha_contact_sheet.png",
+      "bytes": 978620,
+      "sha256": "dc86d6284250111502dbe60e5a1d9cfa583d2ed4e915eb117993128a10758851"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/previews/compositions.json",
+      "bytes": 31397,
+      "sha256": "305a9d1facdd6baf5365dc491b880ef13695d1be3f4fbf5fd5efcfe5516d4812"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/scene_manifest.json",
+      "bytes": 24673,
+      "sha256": "c4b8c43a420e675637f1adde5105646339f7b824f839806bdd524ae9eba04ee5"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/qa_report.json",
+      "bytes": 4260,
+      "sha256": "be2f6e5383377a4e99e29e29037b574e0d6e502892c14fe669534f9bd1a9f3d5"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/scene.zip",
+      "bytes": 6621941,
+      "sha256": "d8ceeff9dfa3d3ed844b609cc87be5ba7971c9d62e4590319ecf0ae58d11f62e"
+    },
+    {
+      "path": "assets/wallpapers/scenes/sopot-molo/base_reference.png",
+      "bytes": 1746123,
+      "sha256": "5018e6179d87611f66bae8d68153e661cf112610e6aaef7921d2321e9969b7e9"
+    }
+  ]
+}

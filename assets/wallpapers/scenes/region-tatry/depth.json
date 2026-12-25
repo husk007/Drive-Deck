@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-tatry",
+  "run_id": "wallpapers-20261225T0437Z-claude-tatry",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "tatry-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-tatry/occlusion_back.png",
+      "bytes": 13528,
+      "sha256": "c2c0c85ceab9f034ef6a730461e6ae2d2dd51cb7a7879497f02dc2ef7357496a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1000822,
+      "partial_alpha_pixels": 1425,
+      "opaque_pixels": 571105,
+      "role": "Masyw za jeziorem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-tatry/occlusion_main.png",
+      "bytes": 10383,
+      "sha256": "0b167cdbfb1b1f00a2f62594bb413a4103aafc1905b67d3a3edf9c3dccea01d6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1084274,
+      "partial_alpha_pixels": 95,
+      "opaque_pixels": 488983,
+      "role": "Jezioro i zalesiony prawy stok."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-tatry/occlusion_front.png",
+      "bytes": 8529,
+      "sha256": "9f4ec4ea5f802ef9f2a76041e0863affa629fe1322d1eaecbc9398d73d33ddfc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1386801,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 186551,
+      "role": "Bliski brzeg z kosodrzewiną i głazami."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front",
+    "trunks_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main + front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania masyw, nie jezioro",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_tatry_base_depth.py",
+      "bytes": 1577,
+      "sha256": "331893e7c423dea55bfc91836ec9c68559660538a929c8c3b36073294618b324",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_tatry_base_v2.py",
+      "bytes": 11518,
+      "sha256": "2397383147c31b8b0f74ebea1a7e64c0311be7dbb2e2733e59b03c72797a7786",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/tatry-depth-v1-20261225/fog-before-massif.png",
+      "bytes": 2125554,
+      "sha256": "58216b6a08b3b2fada1a13f04a3dca02ba5ddf3dfb1147d993c0bd0bf717880f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/tatry-depth-v1-20261225/fog-behind-bank.png",
+      "bytes": 2118842,
+      "sha256": "ec1e91edb1299c4f63a9b7a4fd155198d6cfeaa65799d14d0c4c1ad31c6b4dce",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/tatry-depth-v1-20261225/particles-before-massif-night.png",
+      "bytes": 1598266,
+      "sha256": "3e307b2f023d2262809d9e07b3ea5d43fecc7ce0095dee2df1eb3b4b15988995",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Masyw jest jednym planem, więc mgła zakrywa niskie piargi i ściany jednakowo.",
+    "Granica kosodrzewiny i lasu na stoku jest widoczna we mgle."
+  ]
+}

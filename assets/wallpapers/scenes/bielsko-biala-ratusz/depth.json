@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "scene_id": "bielsko-biala-ratusz",
+  "stage": "DEPTH",
+  "version": "bielsko-depth-v1",
+  "run_id": "wallpapers-20261224T1437Z-claude-bielsko",
+  "status": "DONE",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "native": true,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/base_reference.png",
+    "bytes": 1554698,
+    "sha256": "1ebff96694fd9e6086fa75701d0208f5a1178e5cbc74abfc08eaa469d4f5abc9",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 800614,
+    "partial_alpha_pixels": 10157,
+    "opaque_pixels": 762581
+  },
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/occlusion_back.png",
+      "bytes": 7877,
+      "sha256": "fb25665f97dcb7c08d400efcf443165ff41a78facb50762f284f32214264b7f2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1559739,
+      "partial_alpha_pixels": 337,
+      "opaque_pixels": 13276,
+      "role": "Daleki żywopłot i kamienica."
+    },
+    {
+      "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/occlusion_main.png",
+      "bytes": 42161,
+      "sha256": "9fc4876d3fb43e080579f48a612b2de3ad70cd0ef2872535456d624a623d96f0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 928902,
+      "partial_alpha_pixels": 9612,
+      "opaque_pixels": 634838,
+      "role": "Ratusz, wieża i schody."
+    },
+    {
+      "path": "assets/wallpapers/scenes/bielsko-biala-ratusz/occlusion_front.png",
+      "bytes": 8556,
+      "sha256": "fd41b7b9721be8deabcccd1287c603852a93e69aee39b33d6283a6cc083d880a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1458677,
+      "partial_alpha_pixels": 208,
+      "opaque_pixels": 114467,
+      "role": "Plac, kwatery z murkiem i latarnie."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: widać ją także w prześwitach galerii i hełmu wieży",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_back i crowns_<season>_back po BASE back, przed main: ratusz zasłania drzewa"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_bielsko_base_depth.py",
+      "bytes": 1608,
+      "sha256": "bfe611d4fbcd33ec11ba0166d4909afe9bdfb328d6d42d333d026f16b6839a48",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/preview_depth_pass.py",
+      "bytes": 3005,
+      "sha256": "ff2147768640ecdf296a01e9aac56b0bbe8cef10d43138087c2c8df0178930b9",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/bielsko-depth-v1-20261224/fog-behind-hall.png",
+      "bytes": 1429356,
+      "sha256": "783157d8487b543d064fe13dcc9c35e8cf4d8cfb9ad1717b2fb4e59cef5606cf",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bielsko-depth-v1-20261224/fog-before-hall.png",
+      "bytes": 1389452,
+      "sha256": "51951fd3b5c48b7e8bb382fd888c0e167eb58f3b9611a19cb972ec0f552f59d7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/bielsko-depth-v1-20261224/particles-behind-hall-night.png",
+      "bytes": 1087701,
+      "sha256": "6af7fd5d6caede7dc71d748863588a8f5a394719344d6a252acc01cffbe4966b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "planes_vs_base_pixels_diff_gt8": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Dolna krawędź kwater leży w planie przednim razem z placem."
+  ]
+}
