@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "region-karkonosze:QA",
+  "run_id": "wallpapers-20261225T0737Z-claude-karkonosze",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T07:54:50Z",
+  "remote_readback": {
+    "commit": "1cefdfa7d08d06a7b1779cd030ca29114529f1f0",
+    "matched": 44,
+    "total": 44,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T07:54:50Z"
+  },
+  "checks": [
+    {
+      "name": "24 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-karkonosze/lamps_mask.png",
+        "assets/wallpapers/scenes/region-karkonosze/crowns_winter_front.png",
+        "assets/wallpapers/scenes/region-karkonosze/water_mask.png",
+        "assets/wallpapers/scenes/region-karkonosze/trunks_back.png"
+      ]
+    },
+    {
+      "name": "Hashe 88 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Pełny kadr BASE i krawędzie w powiększeniu",
+      "result": "PASS",
+      "evidence": "candidates/karkonosze-base-v2-20261225/base-composite-day.png, base-composite-night.png; previews/alpha_contact_sheet.png; brak resztek klucza na jasnym, ciemnym i różowym tle"
+    },
+    {
+      "name": "Zgodność ze Śnieżnymi Kotłami",
+      "result": "PASS",
+      "evidence": "granitowy kocioł, piargi, kosodrzewina i stacja z wieżą po lewej porównane z kopią 1280×720 zdjęcia referencyjnego"
+    },
+    {
+      "name": "Kolejność planów",
+      "result": "PASS",
+      "evidence": "candidates/karkonosze-depth-v1-20261225: mgła przed ścianami i za kosodrzewiną, deszcz przed ścianami nocą"
+    },
+    {
+      "name": "Cztery pory roku, śnieg, deszcz, mgła i noc",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/karkonosze-surface-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Różowe tło zamiast alfy",
+    "Stacja z wieżą po złej stronie i za wysokim masztem",
+    "Drzewo, paproć i siewki wmalowane w BASE",
+    "Drobny wzór co 2 px na skałach"
+  ],
+  "tolerated": [
+    "Budynek stacji jest narysowany schematycznie według powiększenia zdjęcia o wielkości około 80 px; podział okien jest przybliżony.",
+    "Cienkie gałązki są dorysowane, bo w masterze zasłaniają je liście.",
+    "Deszcz nie rysuje rozbryzgów, bo w kadrze nie ma bruku.",
+    "Gatunki drzewa, krzewu i siewek są umowne.",
+    "Granica back i main biegnie po murawie i jest umowna.",
+    "Grunt za usuniętym drzewkiem i paprocią powtarza sąsiednie fragmenty mastera.",
+    "Kadr jest szerszy niż na zdjęciu, a układ skał i piargów pochodzi z wygenerowanego mastera.",
+    "Kosodrzewina i świerki nie zmieniają barwy z porą roku.",
+    "Krawędź kosodrzewiny jest wycięta gładko, bez pojedynczych igieł.",
+    "Widać jeden kocioł, tak jak na zdjęciu referencyjnym; drugi kocioł i dzieląca je grzęda są poza kadrem.",
+    "Wiosenne liście mają letni kształt.",
+    "Wybór świecących okien jest umowny.",
+    "Ściany i stacja są jednym planem, więc mgła zakrywa je jednakowo.",
+    "Śnieg na kosodrzewinie leży na jasnych krawędziach igieł, bez dużych czap.",
+    "Śnieg na skalnych półkach jest drobny i dość równomierny."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}
