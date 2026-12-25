@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-baltyk",
+  "run_id": "wallpapers-20261225T0837Z-claude-baltyk",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "baltyk-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/occlusion_back.png",
+      "bytes": 12774,
+      "sha256": "1729ef65ccb5a37e5899460868ecd5683481dca0968cea8398db611458f9acb6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1499627,
+      "partial_alpha_pixels": 2279,
+      "opaque_pixels": 71446,
+      "role": "Las sosnowy i daleki brzeg."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/occlusion_main.png",
+      "bytes": 14634,
+      "sha256": "17ed4e98319b893e3c39e64223edf6ba0941b9a0e4a6fed12a35f8645dbd256f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 727121,
+      "partial_alpha_pixels": 3369,
+      "opaque_pixels": 842862,
+      "role": "Morze, plaża i wydmy razem z bliską wydmą."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-baltyk/occlusion_front.png",
+      "bytes": 15812,
+      "sha256": "2eb5f9df43dcb5dad50dde40ea5d8741fb3a5da9bcb2d9e48a7b904e28bcc201",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1357117,
+      "partial_alpha_pixels": 6017,
+      "opaque_pixels": 210218,
+      "role": "Bliska wydma ze zmarszczkami."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main + front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania las, nie morze ani wydmy",
+    "near_fog": "między main i front albo przed całością; mgłę nad morzem rysuj tu",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_baltyk_base_depth.py",
+      "bytes": 1553,
+      "sha256": "eaf969c23363df78e18d81fb378633ea0765cf7a1616a53617b7298fd3f13dbf",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_baltyk_base_v2.py",
+      "bytes": 10336,
+      "sha256": "3dd0a92544e7f888a2bc76fb133210d52a9948efd3050b2f43bdf2cf118d6c6a",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/baltyk-depth-v1-20261225/fog-before-forest.png",
+      "bytes": 1283439,
+      "sha256": "84677730136a4d8bc21251c7a62fda6910e7f232b291c491f0793e5b04100510",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/baltyk-depth-v1-20261225/fog-behind-near-dune.png",
+      "bytes": 1253217,
+      "sha256": "37483c8f9a1ffff1ed5d305e448798bafb0b4104b51bcefd3a044135f80a2d52",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/baltyk-depth-v1-20261225/particles-before-forest-night.png",
+      "bytes": 1017201,
+      "sha256": "01ce43ca5e134371b5cca49b4778f5b2d961de0bec82af05f8b6121a703991f4",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Morze, plaża i środkowe wydmy są jednym planem, więc bliska mgła zakrywa je jednakowo.",
+    "Granica bliskiej wydmy na gładkim piasku jest umowna."
+  ],
+  "license_note": "Materiał projektu: własny master z 24.11.2026, bez pikseli cudzych zdjęć. Zdjęcia referencyjne służą tylko do sprawdzenia wyglądu; autorów wymienia reference.json."
+}
