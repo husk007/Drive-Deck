@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "region-pojezierze-pomorskie:QA",
+  "run_id": "wallpapers-20261225T1438Z-claude-pomorskie",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T14:55:21Z",
+  "remote_readback": {
+    "commit": "1fa20ffe1eb930aec6305ade7ae6ba1146e97635",
+    "matched": 40,
+    "total": 40,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T14:55:21Z"
+  },
+  "checks": [
+    {
+      "name": "21 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-pojezierze-pomorskie/architecture.png",
+        "assets/wallpapers/scenes/region-pojezierze-pomorskie/crowns_winter_front.png",
+        "assets/wallpapers/scenes/region-pojezierze-pomorskie/trunks_back.png",
+        "assets/wallpapers/scenes/region-pojezierze-pomorskie/windows_mask.png",
+        "assets/wallpapers/scenes/region-pojezierze-pomorskie/lamps_mask.png",
+        "assets/wallpapers/scenes/region-pojezierze-pomorskie/light_on_surfaces.png",
+        "assets/wallpapers/scenes/region-pojezierze-pomorskie/light_glow.png",
+        "assets/wallpapers/scenes/region-pojezierze-pomorskie/lighting.json"
+      ],
+      "not_applicable_stages": [
+        "LIGHT"
+      ]
+    },
+    {
+      "name": "Hashe 80 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Zgodność z referencją",
+      "result": "PASS",
+      "evidence": "Układ porównano z opisem zdjęcia obejrzanego 23.11.2026: trawy na wzniesieniu, korony drzew, jezioro z cyplem po lewej, niskie wzgórza. Zdjęcia nie pobrano ponownie. Wodę i las porównano z dwiema miniaturami Commons."
+    },
+    {
+      "name": "Pełny kadr BASE i sześć złożeń",
+      "result": "PASS",
+      "evidence": "obejrzane base-composite-day.png i wszystkie pliki previews/"
+    },
+    {
+      "name": "Krawędzie lasu, liści, gałęzi i traw na jasnym, ciemnym i kolorowym tle",
+      "result": "PASS",
+      "evidence": "alpha_contact_sheet.png i powiększenia 2–4×"
+    },
+    {
+      "name": "Przesłony",
+      "result": "PASS",
+      "evidence": "fog-behind-lake.png i fog-behind-slope.png; krawędź wzniesienia zasłania podstawy pni"
+    },
+    {
+      "name": "Śnieg i mokre powierzchnie",
+      "result": "PASS",
+      "evidence": "dzień i noc; brak śniegu na wodzie"
+    }
+  ],
+  "resolved_defects": [
+    "Ciemna obwódka z gałązek wokół letnich koron.",
+    "Dalekie wzgórza przy prawym cyplu zaliczone do cypla.",
+    "Jasna kreska pod brzegami cypli.",
+    "Pola na wzgórzach wycięte razem z niebem.",
+    "Zbyt gęsty wzór źdźbeł na śniegu."
+  ],
+  "tolerated": [
+    "Fragment dalekich wzgórz ukryty za cyplami jest rozmyty; w tym kadrze nigdy go nie widać.",
+    "Deszcz nie rysuje kręgów na wodzie.",
+    "Drobne fale są nieruchome i należą do wody w BASE.",
+    "Dwie brzozy to przemalowane lipy.",
+    "Gatunki drzew są umowne.",
+    "Gałęzie bliskich drzew nie mają zimą śniegu.",
+    "Jezioro i cyple są jednym planem, więc bliska mgła zakrywa je jednakowo.",
+    "Kolory drzew na cyplach przechodzą łagodnymi plamami, nie zawsze wzdłuż koron.",
+    "Lasy na cyplach i wzgórzach zachowują zimą pełny kształt koron; zmienia się tylko barwa.",
+    "Lasy na cyplach mają wiosną letni kształt koron.",
+    "Najwyższe gałązki kończą się na obrysie letnich koron, więc czubki są lekko przystrzyżone.",
+    "Szuwar na bliskim brzegu pochodzi ze sceny mazurskiej i powtarza kępy.",
+    "Układ konarów pochodzi z dwóch innych drzew, wygiętych i odbitych; gatunki są umowne.",
+    "Woda i stok pod drzewami są dopowiedziane, bo w masterze zasłaniały je korony.",
+    "Własny kadr odtwarza układ zdjęcia, nie jego piksele; dokładny kształt cypli jest umowny.",
+    "Śnieg na lasach jest uproszczony: jasność koron, bez osobnych czap."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}
