@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-roztocze",
+  "run_id": "wallpapers-20261225T1339Z-claude-roztocze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "roztocze-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/occlusion_back.png",
+      "bytes": 26451,
+      "sha256": "22d5417638420c0b19d99cf4020ce23be6ca8e22ba3804d7dd4a75054065c9c0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1494021,
+      "partial_alpha_pixels": 9005,
+      "opaque_pixels": 70326,
+      "role": "Las za łąką."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/occlusion_main.png",
+      "bytes": 18163,
+      "sha256": "98d39c866270dd3f1a73175fdca5a6ff682668814e89d4aba1966c784348a030",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 428375,
+      "partial_alpha_pixels": 5277,
+      "opaque_pixels": 1139700,
+      "role": "Łąka, staw i plaża."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/occlusion_front.png",
+      "bytes": 22478,
+      "sha256": "630e9e70140fb108521dd2c66711d52e7959ef42a0355e806e57cadfe62c9296",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1302586,
+      "partial_alpha_pixels": 5152,
+      "opaque_pixels": 265614,
+      "role": "Pomost z prześwitami balustrad."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main",
+    "architecture.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania las, nie łąkę",
+    "near_fog": "między main i front: nad łąką, stawem i plażą, za pomostem i drzewem",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_roztocze_base_depth.py",
+      "bytes": 1587,
+      "sha256": "b8972a9e4a46ef81a32ff199f9bd9fa6182151f600ea016be3023c1e2724b024",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_roztocze_base_v2.py",
+      "bytes": 17466,
+      "sha256": "6ee81e8a21d50fdbd7f9105ee5c10640364d129f1eac294464c1a0f41b30f026",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/roztocze-depth-v1-20261225/fog-behind-meadow.png",
+      "bytes": 1965723,
+      "sha256": "86ed80227e12dd76e34b219bc6a66847442f20871d6a3e074653a1b221873ec9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/roztocze-depth-v1-20261225/fog-behind-boardwalk.png",
+      "bytes": 1916952,
+      "sha256": "cdf0f1507bae7a6fc386c419ab7f8f172a454a10565266e59bfef1954b0b92cd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/roztocze-depth-v1-20261225/particles-behind-meadow-night.png",
+      "bytes": 1395100,
+      "sha256": "ea46476b245cf890d5d796e03077da4457949e85e9ce35dad8ff0d87ab326486",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Łąka, staw i plaża są jednym planem, więc bliska mgła zakrywa je jednakowo."
+  ],
+  "license_note": "Materiał projektu: własne mastery scen region-roztocze, region-mazury, region-zulawy i region-bialowieza oraz własne drzewo vegetation_tree_bare_01, bez pikseli cudzych zdjęć. Zdjęcie referencyjne służy tylko do sprawdzenia wyglądu; źródło wymienia reference.json."
+}

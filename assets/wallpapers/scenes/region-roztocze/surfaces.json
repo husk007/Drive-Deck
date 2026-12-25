@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-roztocze",
+  "run_id": "wallpapers-20261225T1339Z-claude-roztocze",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-roztocze/base_reference.png",
+    "bytes": 2195203,
+    "sha256": "dea24604de5a886b756c4887a9fab860fc04947265bc56b4fb6f84c9e8f2e5e7",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 361570,
+    "partial_alpha_pixels": 8767,
+    "opaque_pixels": 1203015
+  },
+  "stage": "SURFACE",
+  "version": "roztocze-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/wetness_mask.png",
+      "bytes": 129580,
+      "sha256": "0d6b8d2003d8a7ad68764da8beadcf19f42a134655c212bb10fc0f82e8e2b8a5",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 204,
+      "transparent_pixels": 670969,
+      "partial_alpha_pixels": 902383,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/snow_cover_back.png",
+      "bytes": 1487244,
+      "sha256": "093d0f60ed45e058c7eb925be1fb82c3f7355d2deda20a4481488250a4452ee6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 247,
+      "transparent_pixels": 691471,
+      "partial_alpha_pixels": 881881,
+      "opaque_pixels": 0,
+      "role": "Śnieg na lesie, trzcinach, krzewach i plaży."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/snow_cover_front.png",
+      "bytes": 244846,
+      "sha256": "2c838c15e23a61dd195f856b8000259b6de73c9af896e6b073caab232daa0dd2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 245,
+      "transparent_pixels": 1390677,
+      "partial_alpha_pixels": 182675,
+      "opaque_pixels": 0,
+      "role": "Śnieg na pokładzie pomostu i górnych powierzchniach balustrad."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/water_mask.png",
+      "bytes": 7440,
+      "sha256": "07cd431d259cb0d281921b93bfa0b4791c75728454652ff9a82f76cdd9a65d6c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1265859,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 307493,
+      "role": "Staw."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "paving",
+      "name": "deski pokładu pomostu",
+      "rgb": [
+        0,
+        120,
+        255
+      ],
+      "wettability": 0.8,
+      "pixels": 137123,
+      "max_darkening": 0.29,
+      "gloss": "słabe odbicie nieba"
+    },
+    {
+      "id": "sand",
+      "name": "piasek plaży",
+      "rgb": [
+        230,
+        190,
+        90
+      ],
+      "wettability": 0.7,
+      "pixels": 377016,
+      "max_darkening": 0.25,
+      "gloss": "mat"
+    },
+    {
+      "id": "reeds",
+      "name": "łąka trzcinowa i kępy trawy",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 189167,
+      "max_darkening": 0.14,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "las, balustrady i słupki",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.55,
+      "pixels": 199077,
+      "max_darkening": 0.2,
+      "gloss": "mat"
+    }
+  ],
+  "unwettable": "Staw ma alfę 0. Drzewo na plaży ciemnieje w kompozytorze jak rośliny.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "crowns_<season>_back",
+    "far fog / far precipitation",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "near fog",
+    "trunks_front",
+    "crowns_<season>_front",
+    "BASE front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "near precipitation"
+  ],
+  "occlusion": "Śnieg na plaży jest wycięty wokół kęp trawy i nie leży na wodzie. Drzewo i pomost są rysowane nad nim.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "staw",
+      "wąski pas przy linii wody",
+      "pionowe słupki i boki balustrad",
+      "pień drzewa"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; lokalnych świateł nie ma.",
+  "wet_reflection": "Tylko pokład pomostu; odbicie liczy kompozytor.",
+  "water": {
+    "present": true,
+    "mask": "assets/wallpapers/scenes/region-roztocze/water_mask.png",
+    "pixels": 307493,
+    "freezing": "poza zakresem assets-v1; staw zostaje otwarty"
+  },
+  "tolerated": [
+    "Deszcz nie rysuje kręgów na wodzie ani rozbryzgów na piasku.",
+    "Śnieg na lesie i trzcinach jest uproszczony: jasność koron i wiech, bez osobnych czap.",
+    "Pień i gałązki zimą nie mają śniegu."
+  ],
+  "checks": {
+    "back_snow_on_water_px": 0,
+    "front_snow_off_boardwalk_over_6px": 2,
+    "wetness_on_water_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_roztocze_surface.py",
+      "bytes": 6364,
+      "sha256": "38c593c73ca2fd6fb7346e5888daf44acc11cd04215a94b525ff71a794e298de",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_roztocze_plants.py",
+      "bytes": 9220,
+      "sha256": "ebf8af8679667387f9487160be6d6fdbb37a2a83e6806f26498fafa869caa26e",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-roztocze/previews/winter_clear_snow.png",
+      "bytes": 2103693,
+      "sha256": "7719891f2ed8064d6a89ac7ae2cb1cc5e101b43c0dc236d5e7099ef3dd70270f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/roztocze-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 1580087,
+      "sha256": "0e8e268101dcf85f231fbcb8001f541403f926275a5b0b6d384c285ca6a03ecd",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/roztocze-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1570848,
+      "sha256": "3f0ac7ef386eecb2bd05a8c3d92b086e2b4df6de90e97055ef0ae6f0397d79d2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [],
+  "license_note": "Materiał projektu: własne mastery scen region-roztocze, region-mazury, region-zulawy i region-bialowieza oraz własne drzewo vegetation_tree_bare_01, bez pikseli cudzych zdjęć. Zdjęcie referencyjne służy tylko do sprawdzenia wyglądu; źródło wymienia reference.json."
+}
