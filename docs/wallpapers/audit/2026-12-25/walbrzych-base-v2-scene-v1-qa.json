@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "id": "walbrzych-base-v2-scene-v1-qa",
+  "date": "2026-12-25",
+  "run_id": "wallpapers-20261225T0338Z-claude-walbrzych",
+  "task_ids": [
+    "walbrzych-ksiaz:BASE",
+    "walbrzych-ksiaz:DEPTH",
+    "walbrzych-ksiaz:TRUNKS",
+    "walbrzych-ksiaz:SPRING",
+    "walbrzych-ksiaz:SUMMER",
+    "walbrzych-ksiaz:AUTUMN",
+    "walbrzych-ksiaz:WINTER",
+    "walbrzych-ksiaz:LIGHT",
+    "walbrzych-ksiaz:SURFACE",
+    "walbrzych-ksiaz:PREVIEW",
+    "walbrzych-ksiaz:QA"
+  ],
+  "decision": "BASE, DEPTH, TRUNKS, SPRING, SUMMER, AUTUMN, WINTER, LIGHT, SURFACE, PREVIEW, QA: PASS_DONE",
+  "source_commit": "ee7e3c1425df62a9b6ad45ed31a3237f0b529ba2",
+  "counts_after": {
+    "assets-v1": "428/610",
+    "assets-v1 N_A": 28,
+    "local": "48/48"
+  },
+  "new_generations": 0,
+  "corrections": [
+    "Kadr zmniejszono do 88%, więc zamek zajmuje połowę szerokości zamiast 61%, a zapas nad krzyżem to 44 px. Las po bokach i na dole przedłużono innymi częściami tego samego mastera wzdłuż szwów o najmniejszej różnicy.",
+    "Górna kondygnacja głównej wieży jest kamienna i dwa razy wyższa; hełm, latarnia i nakrycia obu wieżyczek mają zieloną patynę zamiast ciemnego metalu i cegły.",
+    "Mur pruski pod dachem środkowego skrzydła zastąpiono kamiennym fryzem arkadkowym z naszej okrągłej wieży.",
+    "Okrągła wieża jest węższa o 12%; tynk skrzydła barokowego jest głębszy, a skrajna oś zacieniona jak odwrócony bok budynku.",
+    "Alfę policzono od nowa, z prześwitami latarni i bez różowej obwódki."
+  ],
+  "tolerated": [
+    "Dachy są ceglaste według zapisanej referencji; na starszych zdjęciach z Commons są zielone lub szare.",
+    "Gatunki drzew są umowne, a miejsca pojedynczych koron przybliżone.",
+    "Iluminacja i wybór świecących okien są umowne.",
+    "Las jest jednym planem, choć schodzi w dół doliny.",
+    "Las po bokach powtarza fragmenty tego samego mastera.",
+    "Lukarny środkowego skrzydła zachowały mur pruski z mastera.",
+    "Skrzydło barokowe jest pokazane prawie na wprost, a jego bok zaznacza tylko cień.",
+    "Taras z balustradą po prawej i skała są umowne.",
+    "Wygląd porównano tylko z trzema miniaturami 250 px, więc drobne detale elewacji są przybliżone.",
+    "Zamek jest jednym planem, więc bliska mgła zakrywa wieże i skrzydła jednakowo.",
+    "Zimozielone świerki tylko lekko zmieniają odcień.",
+    "trunks_front.png powtarza jasne konary z terrain_near.png w tym samym miejscu, bo pojedynczych drzew zwartego lasu nie da się rozdzielić.",
+    "Śnieg na lesie jest uproszczony: leży na jasnych krawędziach konarów, bez zasp na dnie lasu."
+  ],
+  "measured": {
+    "snow_on_window_glass_px": 0,
+    "wetness_on_glass_px": 0,
+    "snow_over_5px_above_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "reference": {
+    "status": "Układ porównano z trzema miniaturami 250 px z Wikimedia Commons (kategoria Exterior of the Książ Castle), tylko do oglądania. Pełny plik ARS (CC BY-SA 3.0 PL) dwa razy zwrócił 429.",
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:A_panoramic_view_-_the_castle-fixed.JPG",
+      "https://commons.wikimedia.org/wiki/File:A_panoramic_view_-_Ksi%C4%85%C5%BC_Castle.JPG",
+      "https://commons.wikimedia.org/wiki/File:Poland_-_Ksiaz_castle.jpg"
+    ]
+  },
+  "not_checked": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ],
+  "network": "13 wywołań: jedno wyszukiwanie, 4 strony Wikimedia Commons i 8 prób pobrania obrazów, w tym 5 odmów 429. Do repozytorium nie weszło żadne nowe zdjęcie.",
+  "tool_change": "compose_scene.py zna scenę walbrzych-ksiaz i pomija rozbryzgi, gdy w kadrze nie ma bruku; ustawienia innych scen bez zmian.",
+  "readback": {
+    "commit": "ee7e3c1425df62a9b6ad45ed31a3237f0b529ba2",
+    "files": 45,
+    "sha256_match": 45,
+    "method": "osobne pobranie rewizji z main"
+  },
+  "next_step": "region-tatry:BASE",
+  "tests": "Dziewięć z dziesięciu plików testów w scripts/wallpapers przechodzi; test_fixture_contract_guard.py wymaga argumentów --root i --out i nie był uruchomiony. audit_assets.py: 476 zadań, 1920 plików, 0 błędów.",
+  "files": [
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/reference.json",
+      "bytes": 5625,
+      "sha256": "52bde443881067f8fdb2b55031bd232e2343661564834ebda6b814ec46e97509",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/camera.json",
+      "bytes": 4092,
+      "sha256": "2997922a3f6e2283aa29e177a6734cbb6fe33574f45398fa262ffdce48bac685",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/terrain_far.png",
+      "bytes": 179650,
+      "sha256": "8eeb02fa42bdfca0db4a3ecea8a8b435f5c11ecfdc2b5ff8ee61bc45ee09b5d1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/terrain_near.png",
+      "bytes": 1482433,
+      "sha256": "a077aafc9da9c8c8bdfa39e1d00fd5d53c464a4ee8fbc2b4bd3d2e8ecadc19c8",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/architecture.png",
+      "bytes": 589702,
+      "sha256": "71b6ff409dbe8a9ea2077b4de4bff08106e395b7681cbbce8be4febef8b4da85",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/base_manifest.json",
+      "bytes": 7826,
+      "sha256": "c63a143450f74fa27de67c432b7a46381ac14c355c90e5c2773438e5ae6585ac",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/occlusion_back.png",
+      "bytes": 16422,
+      "sha256": "83ecdea676974caed4d11e11044b065643866e5cfec37c36eb07ecbdba6bfbee",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/occlusion_main.png",
+      "bytes": 22599,
+      "sha256": "6203451b3d9714592b2f7c1e1fb2bc00bbec6bad31b0a7bbf08c59362f6d9d0c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/occlusion_front.png",
+      "bytes": 8112,
+      "sha256": "6ccb36c9c3ac43b1bf63b77de9e4045bfdec21b660916cc7a843b00a9ca6b5c7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/depth.json",
+      "bytes": 4269,
+      "sha256": "a4092991f6628797e7b4fe3c4afb5f14a5754731e4dbec3d4d93adef4f1ccecb",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/trunks_front.png",
+      "bytes": 1829987,
+      "sha256": "b245faa53eceadcd0f1f6960b1b83bd068def29d179a339211a55ab16c8463c3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/vegetation_anchors.json",
+      "bytes": 97993,
+      "sha256": "bef8d4f425517ee88b9c6350385fc286b560ff4dcef21c1bcecaa705ba485a7d",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/crowns_spring_back.png",
+      "bytes": 199245,
+      "sha256": "c367d7a856a35513b9150817f6fedd1085e9734d3e9e1f788535116e79b93251",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/crowns_spring_front.png",
+      "bytes": 1502137,
+      "sha256": "870743dd364ba13b7d2dbfe38be834fd8c93c9a6e4a52bb6d2ab4146b2ab2d01",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/ground_spring.png",
+      "bytes": 298599,
+      "sha256": "9b583857016bea44489343147435f08ca80a93ae2e331f6944d5f9a19455a701",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/season_spring.json",
+      "bytes": 50358,
+      "sha256": "8ec2877768135bf13960e09b9869b7ab466f17c31155853c12648f00ea98edfc",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/crowns_summer_back.png",
+      "bytes": 186823,
+      "sha256": "ecf9a34c74a76f1e6f3b29c9c2ae1fc1458721c7eec5e6749fd2995e1ad89c7d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/crowns_summer_front.png",
+      "bytes": 1325720,
+      "sha256": "151c97649c6aa87319da5238c73554912cf6aa194ed8c7add9a8609618aa228c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/ground_summer.png",
+      "bytes": 276253,
+      "sha256": "3063c1c89bcc16b62a62dad69203620f10c5a0fc2f368ec17f081868af27ff2b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/season_summer.json",
+      "bytes": 50306,
+      "sha256": "29551dcb7f286b106c82fdffc3cfeb8ae80c232bb4108ce6e149e648a82828a0",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/crowns_autumn_back.png",
+      "bytes": 203765,
+      "sha256": "8a2ec2f7169ac050ea5fc66c741c1944220aa6f54e13184a01e7ab7e99511568",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/crowns_autumn_front.png",
+      "bytes": 1420210,
+      "sha256": "41d0de8c8430b43959679eebcd2ca5222a185a6ff527697811e2f54531c374d1",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/ground_autumn.png",
+      "bytes": 289437,
+      "sha256": "36445ac5e34f13e46ac262507a05425b0413214a049a7be831edf49e6c3cd9b7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/season_autumn.json",
+      "bytes": 50342,
+      "sha256": "65bff78d8d4fa26ccf91e11589670961cbad028b815286cacbf8d95fc8477c77",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/ground_winter.png",
+      "bytes": 312573,
+      "sha256": "a8b1d1b7f03c608074519ca1bebca1d1e65b4d5e11c9266119724750fd1aef5b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/season_winter.json",
+      "bytes": 24213,
+      "sha256": "32820881a6ffbad0e559ab61e659f1e83a63c1e1ceca7427b7ddeaefa0d133e8",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/windows_mask.png",
+      "bytes": 18675,
+      "sha256": "698445815b26d20474ccce70f90fa729cef3c05546432cce6ee7f40c2caea015",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/light_on_surfaces.png",
+      "bytes": 1076735,
+      "sha256": "41985cbd0e644b542ed01b0841cef53b55ad7d304f4b1e1db0fb7d76a515a1f7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/light_glow.png",
+      "bytes": 37192,
+      "sha256": "5f9dfbd191bd90d669bf1959d340d8630907979e5e935b571522130ca636874f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/lighting.json",
+      "bytes": 16926,
+      "sha256": "57e47bf28ee06ad54efa72ab96ba95ac493005d086a70a76e88cee0ba32537b2",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/wetness_mask.png",
+      "bytes": 99712,
+      "sha256": "6cd0f9374e26d2e95a75c248ba534b28e58ba662c378e00df670bc1f4e10b312",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/snow_cover_back.png",
+      "bytes": 345576,
+      "sha256": "20ca067f15e61d1da681c0ad0dae22fc0727cd4726759eadfee8fa09968db353",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/snow_cover_front.png",
+      "bytes": 1390851,
+      "sha256": "725f9dc3660186475d1901a02a45fa23549e17c2814599bc5ed5ae530df7dd9b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/surfaces.json",
+      "bytes": 8001,
+      "sha256": "36bfa6e991e32b4dd33a65cbcc0698e4a02c8b3c54497e82c657511b368f3e45",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/previews/spring_day.png",
+      "bytes": 2113068,
+      "sha256": "4a486949290fd22cca0eb4ba25aaf324214125d57ebeb5772c79d007117cb39e",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/previews/summer_day.png",
+      "bytes": 2095858,
+      "sha256": "a74c65944d3bc992d2c210933691fe1e11bbe00744842d481ae6fa740fe04a03",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/previews/autumn_clear_night.png",
+      "bytes": 1636834,
+      "sha256": "98cbbc8b24ee348a11448223558c0f320e8e924042602a4a8166b2941e82d812",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/previews/autumn_rain_wet.png",
+      "bytes": 2305364,
+      "sha256": "8c2530d290ff870f029c16ea4114d5a0417c2d46000d446bef2081c2ae3ffe07",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/previews/winter_clear_snow.png",
+      "bytes": 2659736,
+      "sha256": "33d757767568ee44a08eab9c0cc40a93d65cbc26dc5768bb2076ecef5b11db89",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/previews/fog_depth.png",
+      "bytes": 2056744,
+      "sha256": "295cb399b4605efe26347522e04fa726f48566bad18a4be59ce142dbe0f2573d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/previews/alpha_contact_sheet.png",
+      "bytes": 1621695,
+      "sha256": "a3c058d63c9890f443904321da7ffb7ca747558385c77c904539cbfd5dc86394",
+      "media_type": "image/png",
+      "width": 2010,
+      "height": 2872,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/previews/compositions.json",
+      "bytes": 29455,
+      "sha256": "86ffff0430977287e5ba5b582c2f7507b9c5e873570d96b17ebddd7bd8c7547f",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/scene_manifest.json",
+      "bytes": 23768,
+      "sha256": "05bde20990522755f69bf2fb590a1d9b053ed6c007c81cbc1c6793e7ece9afd4",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/qa_report.json",
+      "bytes": 3991,
+      "sha256": "e2f6490e4e8bf716f57e868e11ea940d0d03c6496e6ccc752653fa4be2d26228",
+      "media_type": "application/json"
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/scene.zip",
+      "bytes": 15228498,
+      "sha256": "3bd34dac5cb16124d18f7172cca1a930b996bf8e692dab9ca53ab0a1ad3d6803",
+      "media_type": "application/zip"
+    }
+  ]
+}
