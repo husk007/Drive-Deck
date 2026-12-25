@@ -8,6 +8,7 @@ import android.location.LocationManager
 import org.opencarproject.launcher.core.pure.Astronomy
 import org.opencarproject.launcher.core.pure.DriveDeckRules
 import org.opencarproject.launcher.core.pure.DriveDeckSettings
+import org.opencarproject.launcher.core.pure.HolidayRules
 import org.opencarproject.launcher.core.pure.LastPlace
 import org.opencarproject.launcher.core.pure.RegionResolver
 import org.opencarproject.launcher.core.pure.RegionalScene
@@ -82,6 +83,7 @@ class WallpaperEngine(context: Context) {
             automaticSeason = environment.season,
             observedSky = DriveDeckRules.sky(w?.condition),
             freshness = DriveDeckRules.freshness(weather?.receivedAtMs, nowMs),
+            festivePeriod = HolidayRules.isChristmas(Instant.ofEpochMilli(nowMs).atZone(ZoneId.systemDefault()).toLocalDate()),
         )
         return WallpaperFrame(state, environment)
     }

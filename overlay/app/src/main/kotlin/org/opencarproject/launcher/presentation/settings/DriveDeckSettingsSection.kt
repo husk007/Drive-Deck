@@ -70,6 +70,11 @@ fun DriveDeckSettingsSection() {
             stringResource(R.string.drivedeck_artwork_desc),
             settings.useArtwork,
         ) { v -> update { it.copy(useArtwork = v) } }
+        SwitchLine(
+            stringResource(R.string.drivedeck_festive),
+            stringResource(R.string.drivedeck_festive_desc),
+            settings.showFestive,
+        ) { v -> update { it.copy(showFestive = v) } }
 
         Text(stringResource(R.string.drivedeck_demo_title), style = MaterialTheme.typography.titleSmall)
         Hint(stringResource(R.string.drivedeck_demo_desc))
