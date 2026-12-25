@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "region-jura:QA",
+  "run_id": "wallpapers-20261225T1137Z-claude-jura",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T12:12:06Z",
+  "remote_readback": {
+    "commit": "f0c88ecb09467b178651cf71e9748d311e031416",
+    "matched": 40,
+    "total": 40,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T12:12:06Z"
+  },
+  "checks": [
+    {
+      "name": "21 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-jura/crowns_winter_front.png",
+        "assets/wallpapers/scenes/region-jura/water_mask.png",
+        "assets/wallpapers/scenes/region-jura/trunks_back.png",
+        "assets/wallpapers/scenes/region-jura/windows_mask.png",
+        "assets/wallpapers/scenes/region-jura/lamps_mask.png",
+        "assets/wallpapers/scenes/region-jura/light_on_surfaces.png",
+        "assets/wallpapers/scenes/region-jura/light_glow.png",
+        "assets/wallpapers/scenes/region-jura/lighting.json"
+      ],
+      "not_applicable_stages": [
+        "LIGHT"
+      ]
+    },
+    {
+      "name": "Hashe 80 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Pełny kadr BASE i krawędzie w powiększeniu",
+      "result": "PASS",
+      "evidence": "candidates/jura-base-v2-20261225/base-composite-day.png, base-composite-night.png; previews/alpha_contact_sheet.png; krawędzie na jasnym, ciemnym i purpurowym tle"
+    },
+    {
+      "name": "Zgodność z zamkiem Ogrodzieniec",
+      "result": "PASS",
+      "evidence": "kadr jest wycinkiem zdjęcia Łukasza Śmigasiewicza; bryłę porównano z miniaturą drugiego zdjęcia z Commons"
+    },
+    {
+      "name": "Granica muru i wapienia",
+      "result": "PASS",
+      "evidence": "architecture.png i terrain_near.png obejrzane osobno; granicę odczytano ze zdjęcia w powiększeniu ×4"
+    },
+    {
+      "name": "Kolejność planów",
+      "result": "PASS",
+      "evidence": "candidates/jura-depth-v1-20261225"
+    },
+    {
+      "name": "Cztery pory roku, śnieg, deszcz, mgła i noc",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/jura-surface-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Magentowe tło",
+    "Zbliżenie innego zamku zamiast szerokiej panoramy Ogrodzieńca",
+    "Fragmenty ostańców w warstwie murów i wielokątna granica muru i skały",
+    "Mały zapas nad wieżą"
+  ],
+  "tolerated": [
+    "Deszcz nie rysuje rozbryzgów, bo w kadrze nie ma bruku.",
+    "Drzewa za murem i przy lewej skale zachowują zimą pełny kształt koron; zmienia się tylko barwa.",
+    "Gatunki drzew są umowne.",
+    "Granica main i front biegnie dolną krawędzią ścieżki i jest umowna.",
+    "Jedno drzewo w lesie za murem ma jesienną barwę także w BASE; pory roku ją zmieniają.",
+    "Kępy traw wystające ze śniegu są dość równomierne.",
+    "Murawa pod usuniętymi przedmiotami i drzewem jest powieloną lub odbitą częścią tej samej łąki.",
+    "Prawy skraj kadru pokazuje fragment współczesnej wsi, jak na zdjęciu.",
+    "Przy lewym czubku korony drzewa na łące została mała ciemna plama po drzewie w tle; najlepiej widać ją we mgle.",
+    "Układ konarów pochodzi z innego drzewa, bo na zdjęciu zasłaniają go liście.",
+    "Wiosenne liście mają kształt letnich, tylko są rzadsze.",
+    "Zamek i wzgórze są jednym planem, więc bliska mgła zakrywa je jednakowo.",
+    "Zimą i w samym BASE widać słabe lustrzane powtórzenie zbocza za drzewem.",
+    "Śnieg na lesie jest uproszczony: jasność koron, bez osobnych czap.",
+    "Śnieg na półkach skał jest miękki i przybliżony.",
+    "Światłocień zamku pochodzi ze słonecznego dnia i nie zmienia się z porą dnia."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}
