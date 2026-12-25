@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "scene_id": "region-pojezierze-pomorskie",
+  "run_id": "wallpapers-20261225T1438Z-claude-pomorskie",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "base_reference": {
+    "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/base_reference.png",
+    "bytes": 2277406,
+    "sha256": "b9762b363ca4d83f0a072a580115370fefa57f537f2f1fcc976767b794a90f93",
+    "media_type": "image/png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGBA",
+    "alpha_mode": "straight",
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "transparent_pixels": 419895,
+    "partial_alpha_pixels": 2521,
+    "opaque_pixels": 1150936
+  },
+  "stage": "SURFACE",
+  "version": "pomorskie-surface-v1",
+  "status": "DONE",
+  "layers": [
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/wetness_mask.png",
+      "bytes": 104035,
+      "sha256": "10d4c13a0f65e206071ebd201775de2a9f5be8a051c45a9f1abc857dd1aaf8f6",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 128,
+      "transparent_pixels": 836683,
+      "partial_alpha_pixels": 736669,
+      "opaque_pixels": 0,
+      "role": "Klasa materiału w RGB, podatność na zamoczenie w alfie."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/snow_cover_back.png",
+      "bytes": 889010,
+      "sha256": "ea2c3afc351d0ca2944b9f6698592b14e327e06d92685eb8cbdd47de896a9be2",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 240,
+      "transparent_pixels": 1166029,
+      "partial_alpha_pixels": 407323,
+      "opaque_pixels": 0,
+      "role": "Śnieg na wzgórzach, cyplach, szuwarze i stoku pod drzewami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/snow_cover_front.png",
+      "bytes": 575749,
+      "sha256": "af65fb1dc49893a4ed94807923280b7279828da2f24a235690f52c0d4d2f8a44",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 246,
+      "transparent_pixels": 1235898,
+      "partial_alpha_pixels": 337454,
+      "opaque_pixels": 0,
+      "role": "Śnieg na wzniesieniu, z wystającymi źdźbłami."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/water_mask.png",
+      "bytes": 14105,
+      "sha256": "ce5a8085e392610243ac1cd749426647dfdc482b2dd6d7c9f10da51ccab8f077",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1156870,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 416482,
+      "role": "Jezioro."
+    }
+  ],
+  "surface_types": [
+    {
+      "id": "grass",
+      "name": "trawy, pola i szuwar",
+      "rgb": [
+        60,
+        170,
+        60
+      ],
+      "wettability": 0.4,
+      "pixels": 561652,
+      "gloss": "mat"
+    },
+    {
+      "id": "wood",
+      "name": "lasy",
+      "rgb": [
+        140,
+        100,
+        60
+      ],
+      "wettability": 0.5,
+      "pixels": 175017,
+      "gloss": "mat"
+    }
+  ],
+  "unwettable": "Jezioro ma alfę 0. Bliskie drzewa ciemnieją w kompozytorze jak rośliny.",
+  "depth_order_back_to_front": [
+    "sky",
+    "BASE back",
+    "trunks_back (brak)",
+    "crowns_<season>_back",
+    "fog_far / rain far",
+    "BASE main",
+    "ground_<season> (main)",
+    "snow_cover_back",
+    "fog_near",
+    "trunks_front",
+    "crowns_<season>_front",
+    "BASE front",
+    "ground_<season> (front)",
+    "snow_cover_front",
+    "rain near"
+  ],
+  "occlusion": "Śnieg nie leży na wodzie. Bliskie drzewa są rysowane nad śniegiem stoku, a wzniesienie zasłania ich podstawy.",
+  "snow": {
+    "accumulation": "Mniejszą pokrywę uzyskaj, mnożąc alfę warstwy przez 0–1.",
+    "excluded": [
+      "jezioro",
+      "gałęzie bliskich drzew",
+      "suche źdźbła na krawędzi wzniesienia"
+    ]
+  },
+  "night": "Śnieg przyciemnia się jak BASE; lokalnych świateł nie ma.",
+  "wet_reflection": "Brak bruku, więc kompozytor nie liczy odbić.",
+  "water": {
+    "present": true,
+    "mask": "assets/wallpapers/scenes/region-pojezierze-pomorskie/water_mask.png",
+    "pixels": 416482,
+    "freezing": "poza zakresem assets-v1; jezioro zostaje otwarte"
+  },
+  "tolerated": [
+    "Deszcz nie rysuje kręgów na wodzie.",
+    "Śnieg na lasach jest uproszczony: jasność koron, bez osobnych czap.",
+    "Gałęzie bliskich drzew nie mają zimą śniegu."
+  ],
+  "checks": {
+    "snow_on_water_px": 0,
+    "wetness_on_water_px": 0,
+    "snow_outside_base_px": 0,
+    "wetness_outside_base_px": 0
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_pomorskie_surface.py",
+      "bytes": 3878,
+      "sha256": "5e7043c85e51b3b526c527dbbb878f4221f6a7087ab60b0b6ea10ee61dd8a33f",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_pomorskie_plants.py",
+      "bytes": 12094,
+      "sha256": "91ca4b7f0754c0d9c18476d0583c052bf9590a8eccfb27f1090614951c693a78",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/export_town_surface.py",
+      "bytes": 5192,
+      "sha256": "a26d9e1e4728748ff8879ec58492459db62807111eede466591178af9337f035",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/previews/winter_clear_snow.png",
+      "bytes": 2264556,
+      "sha256": "5076a69858cfb5fe655873239dd2c0a26c8e731bf129520bb43d98150c53fc9f",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/pomorskie-surface-v1-20261225/winter_night_snow.png",
+      "bytes": 1720956,
+      "sha256": "4696959df72547ed06f6cfb2890cabbcd2e57fd90ea57800998666268d525025",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/pomorskie-surface-v1-20261225/autumn_wet_night.png",
+      "bytes": 1717104,
+      "sha256": "6fb2af471f648eb914fde590c028c6219c28cc64750a38ea2188db2b71935906",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "output_waivers": [],
+  "license_note": "Krajobraz, liście, śnieg i maski: materiał projektu (własne mastery scen region-pojezierze-pomorskie i region-mazury), bez pikseli cudzych zdjęć.\nWarstwa trunks_front.png i wszystkie złożenia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nBezlistne drzewa pochodzą ze zdjęć: Horst Bechtel, https://commons.wikimedia.org/wiki/File:2021_Elv.,neue_Kaiserlinde_am_28.01.21-3.jpg; PanRedaktor, https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg.\nPrzy użyciu podaj autorów, link do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: vegetation_anchors.json."
+}

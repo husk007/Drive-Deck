@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "scene_id": "region-pojezierze-pomorskie",
+  "run_id": "wallpapers-20261225T1438Z-claude-pomorskie",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "pomorskie-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): pokrycie planu fizycznego. Bliższy plan zakrywa dalszy; złożone pokrycie back, main, front = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/occlusion_back.png",
+      "bytes": 13312,
+      "sha256": "a342650e20b69c257645c4517987033dc19f2d98a37d244910f5bfefbe0bc5b0",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1463223,
+      "partial_alpha_pixels": 2522,
+      "opaque_pixels": 107607,
+      "role": "Wzgórza za jeziorem."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/occlusion_main.png",
+      "bytes": 11032,
+      "sha256": "c893b1deb6b3f530eef46b19c6ab1646d8a26bed78d9a34e8ee935ae8f3fa9b9",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 491663,
+      "partial_alpha_pixels": 2171,
+      "opaque_pixels": 1079518,
+      "role": "Jezioro, cyple i bliski brzeg."
+    },
+    {
+      "path": "assets/wallpapers/scenes/region-pojezierze-pomorskie/occlusion_front.png",
+      "bytes": 45387,
+      "sha256": "36be0b57a0a16fded519668072e1ae7bed61023d9fee8bb08760a6460b5c2e3d",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1235138,
+      "partial_alpha_pixels": 9050,
+      "opaque_pixels": 329164,
+      "role": "Trawiaste wzniesienie."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "terrain_near.png": "main, front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main: zasłania wzgórza, nie cyple",
+    "near_fog": "między main i front: nad jeziorem i cyplami, za bliskimi drzewami i wzniesieniem",
+    "precipitation": "przebieg daleki między back i main, bliski przed front"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_pomorskie_base_depth.py",
+      "bytes": 1597,
+      "sha256": "b726cc915869e32f4b91b431cbf10bd7af2513275ae89249805424a08d66a7a5",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_pomorskie_base_v2.py",
+      "bytes": 12548,
+      "sha256": "74a8159c462a2a248ac216536182c85955c9399234e243632599abe4e8da6023",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/pomorskie-depth-v1-20261225/fog-behind-lake.png",
+      "bytes": 1991250,
+      "sha256": "2a692f8071c20e7b20be0a96a30a746a268f3608e8987af6b906f6229a598f8b",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/pomorskie-depth-v1-20261225/fog-behind-slope.png",
+      "bytes": 1643174,
+      "sha256": "d3004b1eadd80d89d0fcc9ca26c2a76f71d81d1fa72e744709cfcdc4554da2cc",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Jezioro i cyple są jednym planem, więc bliska mgła zakrywa je jednakowo."
+  ],
+  "license_note": "Krajobraz, liście, śnieg i maski: materiał projektu (własne mastery scen region-pojezierze-pomorskie i region-mazury), bez pikseli cudzych zdjęć.\nWarstwa trunks_front.png i wszystkie złożenia: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nBezlistne drzewa pochodzą ze zdjęć: Horst Bechtel, https://commons.wikimedia.org/wiki/File:2021_Elv.,neue_Kaiserlinde_am_28.01.21-3.jpg; PanRedaktor, https://commons.wikimedia.org/wiki/File:Jesion_wynios%C5%82y_w_Bobrownikach_%C5%9Al%C4%85skich.jpg.\nPrzy użyciu podaj autorów, link do licencji i informację o zmianach; przeróbki udostępniaj na tej samej licencji. Zakres zmian: vegetation_anchors.json."
+}
