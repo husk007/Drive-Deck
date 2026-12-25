@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "scene_id": "walbrzych-ksiaz",
+  "run_id": "wallpapers-20261225T0338Z-claude-walbrzych",
+  "canvas": {
+    "width": 1672,
+    "height": 941,
+    "frozen": true
+  },
+  "stage": "DEPTH",
+  "version": "walbrzych-depth-v1",
+  "status": "DONE",
+  "mask_semantics": "Maska w kanale alfa (biel RGB): widoczne pokrycie planu fizycznego, nie klasa materiału. max(back, main, front) = alfa BASE co do wartości.",
+  "masks": [
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/occlusion_back.png",
+      "bytes": 16422,
+      "sha256": "83ecdea676974caed4d11e11044b065643866e5cfec37c36eb07ecbdba6bfbee",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1495221,
+      "partial_alpha_pixels": 3388,
+      "opaque_pixels": 74743,
+      "role": "Dalekie wzgórza."
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/occlusion_main.png",
+      "bytes": 22599,
+      "sha256": "6203451b3d9714592b2f7c1e1fb2bc00bbec6bad31b0a7bbf08c59362f6d9d0c",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1329262,
+      "partial_alpha_pixels": 4269,
+      "opaque_pixels": 239821,
+      "role": "Zamek i tarasy z prześwitami latarni wież."
+    },
+    {
+      "path": "assets/wallpapers/scenes/walbrzych-ksiaz/occlusion_front.png",
+      "bytes": 8112,
+      "sha256": "6ccb36c9c3ac43b1bf63b77de9e4045bfdec21b660916cc7a843b00a9ca6b5c7",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGBA",
+      "alpha_mode": "straight",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 920079,
+      "partial_alpha_pixels": 0,
+      "opaque_pixels": 653273,
+      "role": "Las, świerki i skała."
+    }
+  ],
+  "depth_order_back_to_front": [
+    "sky",
+    "occlusion_back",
+    "occlusion_main",
+    "occlusion_front",
+    "trunks_front"
+  ],
+  "base_layer_mapping": {
+    "terrain_far.png": "back",
+    "architecture.png": "main",
+    "terrain_near.png": "front"
+  },
+  "effect_rules": {
+    "far_fog": "między back i main",
+    "near_fog": "między main i front albo przed całością",
+    "precipitation": "przebieg daleki między back i main, bliski przed front",
+    "trunks": "trunks_front po front: jasne konary lasu z tego samego mastera"
+  },
+  "scripts": [
+    {
+      "path": "scripts/wallpapers/export_walbrzych_base_depth.py",
+      "bytes": 1515,
+      "sha256": "770644b7c7f11483c3ec88571779b63efed2f680e8801310716144278842d42b",
+      "media_type": "text/x-python"
+    },
+    {
+      "path": "scripts/wallpapers/repair_walbrzych_base_v2.py",
+      "bytes": 11669,
+      "sha256": "7b8c17dd8a413ee76a815e895968d6d011038894a8576ab97dc578ea89d479a1",
+      "media_type": "text/x-python"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "assets/wallpapers/candidates/walbrzych-depth-v1-20261225/fog-behind-castle.png",
+      "bytes": 1973870,
+      "sha256": "fc4ef1d43fbdc3b99eec5533c41fbfdb71d4e5261d893b1bc9b115099c77ad9a",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/walbrzych-depth-v1-20261225/fog-before-castle.png",
+      "bytes": 1967889,
+      "sha256": "5a89ae0446463e5f39baba8b024bdc75616e0d34fb600b6c7bfe93968e8b8750",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "assets/wallpapers/candidates/walbrzych-depth-v1-20261225/particles-behind-castle-night.png",
+      "bytes": 1454292,
+      "sha256": "203fa6e559cd1002eb09fc992d5e7ef8106927a0885b7c35dfb68664ce7e25c3",
+      "media_type": "image/png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    }
+  ],
+  "checks": {
+    "union_vs_base_alpha_max_error": 0,
+    "layers_vs_base_pixels_diff": 0
+  },
+  "output_waivers": [],
+  "tolerated": [
+    "Zamek jest jednym planem, więc bliska mgła zakrywa wieże i skrzydła jednakowo.",
+    "Las jest jednym planem, choć schodzi w dół doliny."
+  ]
+}
