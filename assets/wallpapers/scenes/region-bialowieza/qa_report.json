@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "region-bialowieza:QA",
+  "run_id": "wallpapers-20261225T1238Z-claude-bialowieza",
+  "status": "PASS",
+  "reviewed_at": "2026-12-25T13:07:24Z",
+  "remote_readback": {
+    "commit": "94f3b63a6eaafebdc4c7fe7e51bd8f434434c717",
+    "matched": 40,
+    "total": 40,
+    "method": "osobne pobranie rewizji z GitHub, SHA-256 pełnych bajtów",
+    "at": "2026-12-25T13:07:24Z"
+  },
+  "checks": [
+    {
+      "name": "21 warstw PNG: dekodowanie, wspólne płótno 1672x941, niepusta alfa",
+      "result": "PASS"
+    },
+    {
+      "name": "Komplet wyjść etapów REF–PREVIEW; braki tylko z udokumentowanym wyłączeniem",
+      "result": "PASS",
+      "waived": [
+        "assets/wallpapers/scenes/region-bialowieza/architecture.png",
+        "assets/wallpapers/scenes/region-bialowieza/crowns_winter_front.png",
+        "assets/wallpapers/scenes/region-bialowieza/water_mask.png",
+        "assets/wallpapers/scenes/region-bialowieza/windows_mask.png",
+        "assets/wallpapers/scenes/region-bialowieza/lamps_mask.png",
+        "assets/wallpapers/scenes/region-bialowieza/light_on_surfaces.png",
+        "assets/wallpapers/scenes/region-bialowieza/light_glow.png",
+        "assets/wallpapers/scenes/region-bialowieza/lighting.json"
+      ],
+      "not_applicable_stages": [
+        "LIGHT"
+      ]
+    },
+    {
+      "name": "Hashe 86 wejść i wyjść w compositions.json oraz hashe w metadanych etapów zgodne z plikami",
+      "result": "PASS"
+    },
+    {
+      "name": "ZIP otwarty ponownie, hashe wpisów zgodne",
+      "result": "PASS"
+    },
+    {
+      "name": "Autorzy i licencje w paczce",
+      "result": "PASS",
+      "evidence": "LICENSES.txt w scene.zip"
+    },
+    {
+      "name": "Pełny kadr BASE i krawędzie w powiększeniu",
+      "result": "PASS",
+      "evidence": "candidates/bialowieza-base-v2-20261225/base-composite-day.png; previews/alpha_contact_sheet.png; krawędzie na jasnym, ciemnym i purpurowym tle"
+    },
+    {
+      "name": "Zgodność z Puszczą Białowieską",
+      "result": "PASS",
+      "evidence": "zdjęcie Jacka Karczmarza obejrzane 25.12.2026 w kopii 1280 × 850: zwalony pień, rozszczepione drewno, żywe pnie i runo"
+    },
+    {
+      "name": "Kolejność planów",
+      "result": "PASS",
+      "evidence": "candidates/bialowieza-depth-v1-20261225"
+    },
+    {
+      "name": "Cztery pory roku, śnieg, deszcz, mgła i noc",
+      "result": "PASS",
+      "evidence": "previews/*.png; candidates/bialowieza-surface-v1-20261225"
+    }
+  ],
+  "resolved_defects": [
+    "Zielone liście i runo wtopione w grunt, pnie i drewno",
+    "Brak gruntu pod runem i kory pod liśćmi",
+    "Zamknięta ściana liści bez prześwitu na niebo",
+    "Niebieskie plamy nieba nisko między drzewami w pierwszej próbie"
+  ],
+  "tolerated": [
+    "Bliska mgła przechodzi za bliskimi pniami i zwalonym olbrzymem, więc te pnie zostają ciemne.",
+    "Deszcz nie rysuje rozbryzgów, bo w kadrze nie ma bruku.",
+    "Dolne krawędzie kłód są na śniegu gładko wycięte.",
+    "Drobny wzór druku z mastera jest widoczny w dużym powiększeniu.",
+    "Drzewa sięgają górnej krawędzi kadru, bo to wnętrze lasu.",
+    "Gatunki są umowne: dąb i grab, typowe dla puszczańskiego grądu.",
+    "Granica polany i dalekiego lasu jest umowna.",
+    "Jedenaście dalekich pni, zasłoniętych w masterze liśćmi, ma korę sąsiednich drzew.",
+    "Kadr jest własną kompozycją, nie kopią zdjęcia: pień jest bardziej cały i omszony, a runo rzadsze.",
+    "Kłodę przy prawej krawędzi, w masterze prawie całą zasłoniętą liśćmi, zastępuje ściółka.",
+    "Liście przebijające przez śnieg są dość równomierne.",
+    "Na gałęziach w oddali nie ma śniegu.",
+    "Rozkład żółtych i rudych liści jest umowny.",
+    "Suche liście zimą wiszą na gałęziach zbyt cienkich, żeby je było widać.",
+    "Układ pni w oddali i gałęzi nad polaną jest umowny.",
+    "W prześwicie na Słońce widać latem trochę gołych gałęzi.",
+    "W samym BASE, bez warstwy pni, widać cienie u stóp drzew.",
+    "Wiosenne liście i runo mają kształt letnich, tylko są rzadsze i jaśniejsze."
+  ],
+  "not_tested": [
+    "Animacje i renderer aplikacji.",
+    "Wygląd na ekranie samochodu i kadry szersze niż 16:9."
+  ]
+}
