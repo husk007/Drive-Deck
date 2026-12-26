@@ -100,15 +100,19 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
     private fun reservedRight(c: SurfaceContainer): Int = carReservedRight(c.width, c.dpi, hostActions)
 
     /** Where a phone app is drawn: between DriveDeck's rail (left) and the host's buttons (right). */
-    private fun mirrorArea(c: SurfaceContainer): Rect =
-        Rect(if (surfaceTaps) railPainter.width(c.dpi).toInt() else 0, 0, c.width - reservedRight(c), c.height)
+    private fun mirrorArea(c: SurfaceContainer): Rect {
+        val view = carViewport(c.width, c.height, visibleArea)
+        val reserve = carReservedRight(view.width(), c.dpi, hostActions)
+        return Rect(view.left + if (surfaceTaps) railPainter.width(c.dpi).toInt() else 0, 0, view.right - reserve, view.bottom)
+    }
 
     /** MirrorPipe that also paints the Back/Close rail on every frame. */
     private fun pipeFor(c: SurfaceContainer, dest: Rect, surface: android.view.Surface): MirrorPipe {
-        mirrorRail = if (surfaceTaps) railPainter.layout(c.height, c.dpi, listOf(RailAction.BACK, RailAction.CLOSE)) else emptyList()
+        val view = carViewport(c.width, c.height, visibleArea)
+        mirrorRail = if (surfaceTaps) railPainter.layout(view.bottom, c.dpi, listOf(RailAction.BACK, RailAction.CLOSE), view.left.toFloat()) else emptyList()
         val rail = mirrorRail
         val painter = CarRailPainter(carContext)
-        return MirrorPipe(dest, surface) { canvas -> painter.draw(canvas, c.height, c.dpi, rail) }
+        return MirrorPipe(dest, surface) { canvas -> painter.draw(canvas, view.bottom, c.dpi, rail, view.left.toFloat()) }
     }
 
     private fun railHit(buttons: List<Pair<RailAction, RectF>>, x: Float, y: Float): RailAction? {
@@ -266,11 +270,13 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
 
     override fun onVisibleAreaChanged(visibleArea: Rect) {
         this.visibleArea = visibleArea
+        Log.i("DriveDeck/CarViewport", "visible area " + visibleArea.toShortString())
         render()
     }
 
     override fun onStableAreaChanged(stableArea: Rect) {
         this.stableArea = stableArea
+        Log.i("DriveDeck/CarViewport", "stable area " + stableArea.toShortString())
         render()
     }
 
@@ -652,41 +658,55 @@ class CarDashboardPainter(private val context: android.content.Context) {
         visibleArea: Rect? = null,
     ): CarHitTargets {
         val density = (dpi / 160f).coerceAtLeast(0.5f)
-        val spec = ViewportRules.fromPixels(width, height, dpi)
+        // When Android Auto splits the screen it may keep the full-size surface and show only a
+        // part of it (the visible area, e.g. the left card). Everything is laid out inside that
+        // part. Its top inset is ignored as before (the band beside the host's button is shown).
+        val view = carViewport(width, height, visibleArea)
+        canvas.drawColor(0xFF000000.toInt())
+        val viewWidth = view.width()
+        val viewHeight = view.height()
+        val spec = ViewportRules.fromPixels(viewWidth, viewHeight, dpi)
+        canvas.save()
+        canvas.clipRect(view)
+        canvas.translate(view.left.toFloat(), view.top.toFloat())
         drawScope.draw(
             Density(density),
             LayoutDirection.Ltr,
             androidx.compose.ui.graphics.Canvas(canvas),
-            Size(width.toFloat(), height.toFloat()),
+            Size(viewWidth.toFloat(), viewHeight.toFloat()),
         ) {
             drawWallpaper(frame.state, frame.environment, spec.horizonFraction, art)
         }
+        canvas.restore()
         // Soft shade behind the text column so it stays readable on bright scenes.
+        val shadeRight = view.left + viewWidth * 0.55f
         val shade = android.graphics.Paint().apply {
             shader = android.graphics.LinearGradient(
-                0f, 0f, width * 0.55f, 0f, 0x73000000, 0x00000000, android.graphics.Shader.TileMode.CLAMP,
+                view.left.toFloat(), 0f, shadeRight, 0f, 0x73000000, 0x00000000, android.graphics.Shader.TileMode.CLAMP,
             )
         }
-        canvas.drawRect(0f, 0f, width * 0.55f, height.toFloat(), shade)
+        canvas.drawRect(view.left.toFloat(), view.top.toFloat(), shadeRight, view.bottom.toFloat(), shade)
 
         // DriveDeck's own buttons on the left, next to the driver; content starts right of them.
-        val railButtons = railPainter.layout(height, dpi, rail)
-        railPainter.draw(canvas, height, dpi, railButtons)
-        val full = stableArea ?: Rect(0, 0, width, height)
-        val contentLeft = if (railButtons.isEmpty()) full.left else maxOf(full.left, railPainter.width(dpi).toInt())
-        // Text sizes follow the stable area as before (clock, date, weather were found right).
-        val unit = minOf(full.right - contentLeft, full.height()).toFloat()
+        val railButtons = railPainter.layout(view.bottom, dpi, rail, view.left.toFloat())
+        railPainter.draw(canvas, view.bottom, dpi, railButtons, view.left.toFloat())
+        val stable = stableArea ?: Rect(0, 0, width, height)
+        val full = Rect(maxOf(stable.left, view.left), stable.top, minOf(stable.right, view.right), minOf(stable.bottom, view.bottom))
+        val contentLeft = if (railButtons.isEmpty()) full.left else maxOf(full.left, view.left + railPainter.width(dpi).toInt())
+        // Split-screen card (narrower than ~7:4 of the stable area): one column instead of two.
+        val compact = (full.right - contentLeft).toFloat() / full.height() < 1.75f
+        // Text sizes follow the stable area as before (clock, date, weather were found right);
+        // a half-screen card uses smaller ones, so the notifications and the news fit under them.
+        val unit = minOf(full.right - contentLeft, full.height()).toFloat() * (if (compact) 0.88f else 1f)
         lastUnit = unit
         val margin = unit * 0.035f
         // The host reports a stable (and visible) area that starts below its action button across
         // the whole width, but only the top-right corner is ever covered: the band left of it is
         // used. [notch] is that corner; nothing that must stay readable goes under it.
-        val reserveRight = carReservedRight(width, dpi, hostActions).toFloat()
-        val notch = RectF(width - reserveRight, 0f, width.toFloat(), 80f * density)
+        val reserveRight = carReservedRight(viewWidth, dpi, hostActions).toFloat()
+        val notch = RectF(view.right - reserveRight, 0f, view.right.toFloat(), 80f * density)
         val area = RectF(contentLeft.toFloat(), 0f, full.right.toFloat(), full.bottom.toFloat())
         newsPainter.notch = notch
-        // Split-screen card (narrower than ~7:4 of the stable area): one column instead of two.
-        val compact = area.width() / full.height() < 1.75f
         val split = if (compact) area.right else area.left + area.width() * 0.47f
         val infoMax = (if (compact) area.right else split) - area.left - unit * 0.06f - margin
         val infoBottom = drawInfo(canvas, frame, area.left + unit * 0.06f, area.top + margin * 0.3f, unit, infoMax, density, celsius)
@@ -818,3 +838,19 @@ class CarDashboardPainter(private val context: android.content.Context) {
 internal fun carReservedRight(width: Int, dpi: Int, hostActions: Int = 1): Int =
     ((hostActions * 64f + 32f) * dpi.coerceAtLeast(120) / 160f).toInt().coerceAtMost(width / 4)
 
+/**
+ * The part of the surface the driver sees. A visible area narrower or shorter than 80% of the
+ * surface is a split-screen card and is used; otherwise the whole surface (the host's top
+ * inset and its button column do not count: that band is shown and used).
+ */
+internal fun carViewport(width: Int, height: Int, visible: Rect?): Rect {
+    val v = visible?.takeIf { !it.isEmpty } ?: return Rect(0, 0, width, height)
+    val narrow = v.width() < width * 0.8f
+    val short = v.bottom < height * 0.8f
+    return Rect(
+        if (narrow) v.left.coerceIn(0, width - 1) else 0,
+        0,
+        if (narrow) v.right.coerceIn(1, width) else width,
+        if (short) v.bottom.coerceIn(1, height) else height,
+    )
+}

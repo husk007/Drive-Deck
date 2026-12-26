@@ -74,9 +74,15 @@ internal fun DrawScope.drawFestiveScene(horizon: Float, phase: DayPhase) {
     val u = minOf(w, h)
     val landscape = w >= h
 
+    // A narrow landscape card (car split screen): smaller sleigh on the right, clear of the clock.
+    val narrow = landscape && w < h * 1.5f
     drawSleighFlight(
-        center = if (landscape) Offset(w * 0.48f, h * 0.2f) else Offset(w * 0.5f, h * 0.17f),
-        k = u * (if (landscape) 0.5f else 0.62f) / 300f,
+        center = when {
+            narrow -> Offset(w * 0.7f, h * 0.13f)
+            landscape -> Offset(w * 0.48f, h * 0.2f)
+            else -> Offset(w * 0.5f, h * 0.17f)
+        },
+        k = u * (if (narrow) 0.36f else if (landscape) 0.5f else 0.62f) / 300f,
         glow = c.glow,
     )
 

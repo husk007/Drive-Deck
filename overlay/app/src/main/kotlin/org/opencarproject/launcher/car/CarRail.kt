@@ -31,13 +31,13 @@ class CarRailPainter(private val context: Context) {
     private fun density(dpi: Int) = dpi.coerceAtLeast(120) / 160f
 
     /** Tap areas of [actions], top to bottom, centred vertically in a surface of [height]. */
-    fun layout(height: Int, dpi: Int, actions: List<RailAction>): List<Pair<RailAction, RectF>> {
+    fun layout(height: Int, dpi: Int, actions: List<RailAction>, left: Float = 0f): List<Pair<RailAction, RectF>> {
         if (actions.isEmpty()) return emptyList()
         val d = density(dpi)
         val size = 64f * d
         val gap = 20f * d
         val total = actions.size * size + (actions.size - 1) * gap
-        val x = (width(dpi) - size) / 2f
+        val x = left + (width(dpi) - size) / 2f
         var y = (height - total) / 2f
         return actions.map { action ->
             val rect = RectF(x, y, x + size, y + size)
@@ -46,9 +46,9 @@ class CarRailPainter(private val context: Context) {
         }
     }
 
-    fun draw(canvas: Canvas, height: Int, dpi: Int, buttons: List<Pair<RailAction, RectF>>) {
+    fun draw(canvas: Canvas, height: Int, dpi: Int, buttons: List<Pair<RailAction, RectF>>, left: Float = 0f) {
         if (buttons.isEmpty()) return
-        canvas.drawRect(0f, 0f, width(dpi), height.toFloat(), background)
+        canvas.drawRect(left, 0f, left + width(dpi), height.toFloat(), background)
         // Gently tinted with the launcher's accent color, with a thin accent ring.
         button.color = CarAccent.button
         ring.color = CarAccent.ring
