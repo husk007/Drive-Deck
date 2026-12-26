@@ -744,9 +744,9 @@ class CarDashboardPainter(private val context: android.content.Context) {
             val right = area.right - margin
             val newsMin = unit * 0.3f
             val bottom = area.bottom - margin
-            val withNews = showNews && bottom - top >= newsMin + unit * 0.25f
+            val withNews = showNews && bottom - top >= newsMin + unit * 0.29f
             // Notifications take what they need, at most ~45% of the space when news is shown.
-            val noticeBottom = if (withNews) maxOf(top + unit * 0.25f, minOf(bottom - newsMin - margin * 0.6f, top + (bottom - top) * 0.45f)) else bottom
+            val noticeBottom = if (withNews) maxOf(top + unit * 0.29f, minOf(bottom - newsMin - margin * 0.6f, top + (bottom - top) * 0.45f)) else bottom
             noticeCard = panelPainter.drawNotices(canvas, RectF(area.left + margin, top, right, noticeBottom), unit, panels, now)
             if (withNews) {
                 val newsTop = (noticeCard?.bottom ?: top) + margin * 0.6f

@@ -78,7 +78,7 @@ internal fun DrawScope.drawFestiveScene(horizon: Float, phase: DayPhase) {
     val narrow = landscape && w < h * 1.5f
     drawSleighFlight(
         center = when {
-            narrow -> Offset(w * 0.7f, h * 0.13f)
+            narrow -> Offset(w * 0.7f, h * 0.1f)
             landscape -> Offset(w * 0.48f, h * 0.2f)
             else -> Offset(w * 0.5f, h * 0.17f)
         },

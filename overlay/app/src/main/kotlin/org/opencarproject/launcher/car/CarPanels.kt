@@ -120,7 +120,13 @@ internal class CarPanelPainter(private val context: Context) {
         val notices = panels.notices
         val fit = ((box.height() - header - pad * 0.6f) / row).toInt().coerceAtLeast(0)
         val shown = if (!panels.noticeAccess) emptyList() else notices.take(fit)
-        val height = if (shown.isEmpty()) header + row * 0.7f else header + row * shown.size + pad * 0.4f
+        // Notifications that do not fit (a very short card) leave only the header with its count.
+        val hidden = panels.noticeAccess && shown.isEmpty() && notices.isNotEmpty()
+        val height = when {
+            hidden -> header
+            shown.isEmpty() -> header + row * 0.7f
+            else -> header + row * shown.size + pad * 0.4f
+        }
         val cardBox = RectF(box.left, box.top, box.right, box.top + minOf(height, box.height()))
         canvas.drawRoundRect(cardBox, radius(unit), radius(unit), card)
 
@@ -142,6 +148,7 @@ internal class CarPanelPainter(private val context: Context) {
         }
 
         var top = cardBox.top + header
+        if (hidden) return cardBox
         if (shown.isEmpty()) {
             val message = context.getString(if (!panels.noticeAccess) R.string.notifications_access_prompt else R.string.notifications_empty)
             line(canvas, message, dim, cardBox.left + pad, top + row * 0.35f, cardBox.right - pad)
