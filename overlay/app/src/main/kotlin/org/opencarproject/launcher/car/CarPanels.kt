@@ -81,7 +81,7 @@ data class CarHitTargets(
  */
 internal class CarPanelPainter(private val context: Context) {
     private val card = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xA6000000.toInt() }
-    private val accent = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ACCENT }
+    private val accent = Paint(Paint.ANTI_ALIAS_FLAG)
     private val glyph = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt() }
     private val divider = Paint().apply { color = 0x33FFFFFF }
     private val title = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -89,11 +89,16 @@ internal class CarPanelPainter(private val context: Context) {
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
     private val appName = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ACCENT
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
     private val body = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFE6E6E6.toInt() }
     private val dim = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFB8C4D0.toInt() }
+
+    /** Accent from the launcher setting, read on every draw. */
+    private fun applyAccent() {
+        accent.color = CarAccent.color
+        appName.color = CarAccent.color
+    }
 
     private fun radius(unit: Float) = unit * 0.035f
     private fun pad(unit: Float) = unit * 0.035f
@@ -104,6 +109,7 @@ internal class CarPanelPainter(private val context: Context) {
      */
     fun drawNotices(canvas: Canvas, box: RectF, unit: Float, panels: CarPanels, now: Long = System.currentTimeMillis()): RectF? {
         val pad = pad(unit)
+        applyAccent()
         appName.textSize = unit * 0.05f
         title.textSize = unit * 0.058f
         body.textSize = unit * 0.054f
@@ -161,6 +167,7 @@ internal class CarPanelPainter(private val context: Context) {
     /** "Now playing": cover, title, artist and a playing/paused mark. Returns the card drawn. */
     fun drawNowPlaying(canvas: Canvas, left: Float, top: Float, right: Float, unit: Float, media: CarMedia): RectF {
         val pad = pad(unit)
+        applyAccent()
         val height = unit * 0.19f
         val box = RectF(left, top, right, top + height)
         canvas.drawRoundRect(box, radius(unit), radius(unit), card)
@@ -202,6 +209,7 @@ internal class CarPanelPainter(private val context: Context) {
     /** Navigation card: accent stripe, the next manoeuvre (large) and distance/arrival. */
     fun drawNavigation(canvas: Canvas, left: Float, top: Float, right: Float, unit: Float, nav: CarNotice): RectF {
         val pad = pad(unit)
+        applyAccent()
         val height = unit * 0.2f
         val box = RectF(left, top, right, top + height)
         canvas.drawRoundRect(box, radius(unit), radius(unit), card)
@@ -265,9 +273,5 @@ internal class CarPanelPainter(private val context: Context) {
         if (right <= x) return
         val fitted = TextUtils.ellipsize(text, paint, right - x, TextUtils.TruncateAt.END)
         canvas.drawText(fitted, 0, fitted.length, x, baseline, paint)
-    }
-
-    companion object {
-        const val ACCENT = 0xFFFFC857.toInt()
     }
 }

@@ -32,6 +32,7 @@ import org.opencarproject.launcher.core.pure.SceneNames
 import org.opencarproject.launcher.core.pure.ViewportRules
 import org.opencarproject.launcher.core.pure.WeatherFreshness
 import org.opencarproject.launcher.data.source.DriveDeckPreferences
+import org.opencarproject.launcher.data.source.SettingsDataSource
 import org.opencarproject.launcher.presentation.background.DriveDeckLabels
 import org.opencarproject.launcher.presentation.background.DriveDeckWeather
 import org.opencarproject.launcher.presentation.background.PreparedArt
@@ -43,7 +44,9 @@ import org.opencarproject.launcher.data.source.LauncherNotificationListener
 import org.opencarproject.launcher.data.source.MediaSessionSource
 import android.content.Intent
 import androidx.car.app.CarToast
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.opencarproject.launcher.core.pure.MirrorMapping
@@ -189,6 +192,12 @@ class CarSurfaceRenderer(private val carContext: CarContext, private val scope: 
             }
         }
         jobs += scope.launch { DriveDeckWeather.state.collect { refresh() } }
+        // Accent color from the launcher settings (same as on the phone).
+        jobs += scope.launch {
+            SettingsDataSource(carContext.applicationContext).settingsFlow.map { it.accentColor }.distinctUntilChanged().collect {
+                if (CarAccent.update(carContext, it)) refresh()
+            }
+        }
         jobs += scope.launch { NewsRepository.articles.collect { onNews(it) } }
         jobs += scope.launch { NewsRepository.status.collect { render() } }
         tickerJob = scope.launch { runTicker() }
@@ -709,17 +718,20 @@ class CarDashboardPainter(private val context: android.content.Context) {
                 newsBox = RectF(colLeft, top, colRight, area.bottom - margin)
             }
         } else {
-            var top = infoBottom + margin * 0.2f
+            // Half screen (split with another app, which usually plays the music): no "now playing"
+            // and no navigation card; clock block, notifications, then the news below them.
+            val top = infoBottom + margin * 0.2f
             val right = area.right - margin
-            panels.media?.let { media ->
-                playCard = panelPainter.drawNowPlaying(canvas, area.left + margin, top, right, unit, media)
-                top = playCard!!.bottom + margin * 0.6f
+            val newsMin = unit * 0.3f
+            val bottom = area.bottom - margin
+            val withNews = showNews && bottom - top >= newsMin + unit * 0.25f
+            // Notifications take what they need, at most ~45% of the space when news is shown.
+            val noticeBottom = if (withNews) maxOf(top + unit * 0.25f, minOf(bottom - newsMin - margin * 0.6f, top + (bottom - top) * 0.45f)) else bottom
+            noticeCard = panelPainter.drawNotices(canvas, RectF(area.left + margin, top, right, noticeBottom), unit, panels, now)
+            if (withNews) {
+                val newsTop = (noticeCard?.bottom ?: top) + margin * 0.6f
+                if (bottom - newsTop >= newsMin) newsBox = RectF(area.left + margin, newsTop, right, bottom)
             }
-            panels.navigation?.let { nav ->
-                navCard = panelPainter.drawNavigation(canvas, area.left + margin, top, right, unit, nav)
-                top = navCard!!.bottom + margin * 0.6f
-            }
-            noticeCard = panelPainter.drawNotices(canvas, RectF(area.left + margin, top, right, area.bottom - margin), unit, panels, now)
         }
         newsBox?.let { newsPainter.drawCard(canvas, it, unit) }
         return CarHitTargets(playPause = playCard, notices = noticeCard, rail = railButtons, news = newsBox, navigation = navCard)
@@ -747,7 +759,6 @@ class CarDashboardPainter(private val context: android.content.Context) {
     }
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFF2F2F2.toInt() }
     private val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFFFC857.toInt()
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
 
@@ -766,6 +777,7 @@ class CarDashboardPainter(private val context: android.content.Context) {
         clockPaint.textSize = unit * 0.2f
         textPaint.textSize = unit * 0.06f
         badgePaint.textSize = unit * 0.05f
+        badgePaint.color = CarAccent.color
         listOf(clockPaint, textPaint, badgePaint).forEach { it.setShadowLayer(4f * density, 0f, 1f * density, shadow) }
         fun fit(text: String, paint: Paint) =
             android.text.TextUtils.ellipsize(text, android.text.TextPaint(paint), maxWidth, android.text.TextUtils.TruncateAt.END).toString()
