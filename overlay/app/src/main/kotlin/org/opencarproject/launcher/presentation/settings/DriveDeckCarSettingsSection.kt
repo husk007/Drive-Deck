@@ -67,14 +67,6 @@ fun DriveDeckCarSettingsSection() {
     var confirmReinstall by remember { mutableStateOf(false) }
     val fromPlay = remember(status, message) { PlayInstaller.isFromPlay(context) }
 
-    // A DriveDeck update from a file resets the installer and Android Auto hides the app again:
-    // restore it here too (the update receiver may have run before Shizuku was up).
-    LaunchedEffect(status) {
-        if (status == ShizukuStatus.READY && PlayInstaller.repairIfNeeded(context)) {
-            message = context.getString(R.string.drivedeck_shizuku_play_started)
-        }
-    }
-
     // Shizuku tells us when it starts, stops or answers the permission request.
     DisposableEffect(Unit) {
         val update = { status = ShizukuBridge.status() }

@@ -110,7 +110,8 @@ Jak to działa: Shizuku tworzy w procesie z prawami `adb shell` zaufany wirtualn
 | DD-HOL-02 | W dniu święta (np. 14 lutego, tłusty czwartek, Wielkanoc) otwórz DriveDeck | Właściwa tapeta świąteczna sama się pokazuje; następnego dnia wraca scena miejsca; wyłączenie „Tapety świąteczne” wyłącza wszystkie |
 | DD-LANG-01 | Telefon po polsku albo Ustawienia → Język → Polski | Wszystkie ekrany i ustawienia po polsku |
 | DD-UPD-01 | Zainstaluj kolejny build tej samej gałęzi | Instaluje się na poprzedni (ten sam podpis), ustawienia zostają |
-| DD-UPD-02 | Raz użyty przycisk „Pokaż w Android Auto bez Nieznanych źródeł”, potem instalacja nowszego APK z pliku (Shizuku działa) | Po kilku sekundach DriveDeck sam instaluje się ponownie ze Sklepem Play jako źródłem (log `DriveDeck/Install`) i nadal jest w menu Android Auto. Bez Shizuku: w ustawieniach ostrzeżenie „Zainstalowany z pliku…”; po uruchomieniu Shizuku wystarczy otworzyć ustawienia |
+| DD-UPD-02 | Raz użyty przycisk „Pokaż w Android Auto bez Nieznanych źródeł”, potem instalacja nowszego APK z pliku (Shizuku działa) | Po kilku sekundach DriveDeck sam instaluje się ponownie ze Sklepem Play jako źródłem (log `DriveDeck/Install`) i nadal jest w menu Android Auto. Najwyżej raz na build: gdy system nie zachowa źródła, nie ma pętli ponownych instalacji. Bez Shizuku: w ustawieniach ostrzeżenie „Zainstalowany z pliku…” i przycisk do ręcznego użycia |
+| DD-UPD-03 | Otwórz ustawienia launchera kilka razy (Shizuku działa, DriveDeck zainstalowany z pliku) | Ustawienia zostają otwarte; DriveDeck nie zamyka się i nie instaluje ponownie sam z ekranu ustawień |
 
 ## 5. Logi (ADB)
 
