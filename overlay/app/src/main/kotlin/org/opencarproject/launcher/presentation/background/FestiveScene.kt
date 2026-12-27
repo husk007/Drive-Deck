@@ -25,7 +25,7 @@ import kotlin.random.Random
  * on top of the usual sky, Sun/Moon, stars and clouds.
  */
 
-private class FestivePalette(
+internal class FestivePalette(
     val farSnow: Color,
     val farTree: Color,
     val midSnow: Color,
@@ -40,7 +40,7 @@ private class FestivePalette(
     val glow: Float,
 )
 
-private fun festivePalette(phase: DayPhase): FestivePalette = when (phase) {
+internal fun festivePalette(phase: DayPhase): FestivePalette = when (phase) {
     DayPhase.DAY -> FestivePalette(
         Color(0xFFC8D7E6), Color(0xFF4E6E78), Color(0xFFE3ECF5), Color(0xFFB7C9DC),
         Color(0xFFF7FAFD), Color(0xFFCBDAEA), Color(0xFF1E5B3E), Color(0xFF14402C),
@@ -74,9 +74,15 @@ internal fun DrawScope.drawFestiveScene(horizon: Float, phase: DayPhase) {
     val u = minOf(w, h)
     val landscape = w >= h
 
+    // A narrow landscape card (car split screen): smaller sleigh on the right, clear of the clock.
+    val narrow = landscape && w < h * 1.5f
     drawSleighFlight(
-        center = if (landscape) Offset(w * 0.48f, h * 0.2f) else Offset(w * 0.5f, h * 0.17f),
-        k = u * (if (landscape) 0.5f else 0.62f) / 300f,
+        center = when {
+            narrow -> Offset(w * 0.7f, h * 0.1f)
+            landscape -> Offset(w * 0.48f, h * 0.2f)
+            else -> Offset(w * 0.5f, h * 0.17f)
+        },
+        k = u * (if (narrow) 0.36f else if (landscape) 0.5f else 0.62f) / 300f,
         glow = c.glow,
     )
 
@@ -132,12 +138,12 @@ internal fun DrawScope.drawFestiveSnow() {
 
 // --- landscape ---------------------------------------------------------------------------------
 
-private fun DrawScope.ridgeY(x: Float, top: Float, amplitude: Float, frequency: Float, phase: Float): Float {
+internal fun DrawScope.ridgeY(x: Float, top: Float, amplitude: Float, frequency: Float, phase: Float): Float {
     val t = x / size.width * 2f * PI.toFloat()
     return top + amplitude * (sin(t * frequency + phase) * 0.6f + sin(t * frequency * 2.7f + phase * 1.7f) * 0.4f)
 }
 
-private fun DrawScope.ridge(top: Float, amplitude: Float, frequency: Float, phase: Float): Path = Path().apply {
+internal fun DrawScope.ridge(top: Float, amplitude: Float, frequency: Float, phase: Float): Path = Path().apply {
     moveTo(0f, size.height)
     val steps = 64
     for (i in 0..steps) {
@@ -159,7 +165,7 @@ private fun DrawScope.drawSnowSparkle(top: Float, c: FestivePalette) {
 }
 
 /** Spruce of [height] standing at ([x], [baseY]), tiers with snowy tips. */
-private fun DrawScope.drawSpruce(x: Float, baseY: Float, height: Float, color: Color, snow: Color, tiers: Int, trunk: Boolean = true) {
+internal fun DrawScope.drawSpruce(x: Float, baseY: Float, height: Float, color: Color, snow: Color, tiers: Int, trunk: Boolean = true) {
     if (trunk) drawRect(Color(0xFF3B2A20), Offset(x - height * 0.04f, baseY - height * 0.12f), Size(height * 0.08f, height * 0.12f))
     val body = height * (if (trunk) 0.9f else 1f)
     val top = baseY - height
@@ -186,7 +192,7 @@ private fun DrawScope.drawSpruce(x: Float, baseY: Float, height: Float, color: C
     }
 }
 
-private fun DrawScope.glowDot(center: Offset, radius: Float, color: Color, glow: Float) {
+internal fun DrawScope.glowDot(center: Offset, radius: Float, color: Color, glow: Float) {
     if (glow > 0.05f) {
         drawCircle(Brush.radialGradient(listOf(color.copy(alpha = 0.55f * glow), Color.Transparent), center, radius * 4.5f), radius * 4.5f, center)
     }
@@ -347,7 +353,7 @@ private fun DrawScope.drawSnowman(x: Float, baseY: Float, height: Float, c: Fest
     drawRect(Color(0xFFC62828), Offset(x - r3 * 0.65f, c3.y - r3 * 1.1f), Size(r3 * 1.3f, r3 * 0.16f))
 }
 
-private fun starPath(center: Offset, outer: Float, inner: Float): Path = Path().apply {
+internal fun starPath(center: Offset, outer: Float, inner: Float): Path = Path().apply {
     for (i in 0 until 10) {
         val r = if (i % 2 == 0) outer else inner
         val a = -PI / 2 + i * PI / 5
@@ -357,7 +363,7 @@ private fun starPath(center: Offset, outer: Float, inner: Float): Path = Path().
     close()
 }
 
-private fun lerpColor(a: Color, b: Color, t: Float) = androidx.compose.ui.graphics.lerp(a, b, t.coerceIn(0f, 1f))
+internal fun lerpColor(a: Color, b: Color, t: Float) = androidx.compose.ui.graphics.lerp(a, b, t.coerceIn(0f, 1f))
 
 // --- Santa's sleigh ---------------------------------------------------------------------------
 // Drawn in its own units: the group (sleigh and four reindeer) spans about x -150..150, y -60..30,
@@ -401,7 +407,7 @@ private fun DrawScope.drawTrail() {
     }
 }
 
-private fun sparkle(c: Offset, r: Float) = Path().apply {
+internal fun sparkle(c: Offset, r: Float) = Path().apply {
     moveTo(c.x, c.y - r)
     cubicTo(c.x + r * 0.12f, c.y - r * 0.12f, c.x + r * 0.12f, c.y - r * 0.12f, c.x + r, c.y)
     cubicTo(c.x + r * 0.12f, c.y + r * 0.12f, c.x + r * 0.12f, c.y + r * 0.12f, c.x, c.y + r)

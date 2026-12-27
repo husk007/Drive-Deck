@@ -3,6 +3,7 @@ package org.opencarproject.launcher.presentation.background
 import androidx.annotation.StringRes
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.pure.DayPhase
+import org.opencarproject.launcher.core.pure.Holiday
 import org.opencarproject.launcher.core.pure.SceneSource
 import org.opencarproject.launcher.core.pure.Season
 import org.opencarproject.launcher.core.pure.SkyCondition
@@ -48,5 +49,18 @@ object DriveDeckLabels {
         WeatherFreshness.STALE -> R.string.drivedeck_fresh_stale
         WeatherFreshness.UNAVAILABLE -> R.string.drivedeck_fresh_unavailable
         WeatherFreshness.DEMO -> R.string.drivedeck_fresh_demo
+    }
+
+    @StringRes fun of(holiday: Holiday): Int = when (holiday) {
+        Holiday.CHRISTMAS -> R.string.drivedeck_holiday_christmas
+        Holiday.NEW_YEAR -> R.string.drivedeck_holiday_new_year
+        Holiday.VALENTINES -> R.string.drivedeck_holiday_valentines
+        Holiday.FAT_THURSDAY -> R.string.drivedeck_holiday_fat_thursday
+        Holiday.WOMENS_DAY -> R.string.drivedeck_holiday_womens_day
+        Holiday.EASTER -> R.string.drivedeck_holiday_easter
+        Holiday.FLAGS -> R.string.drivedeck_holiday_flags
+        Holiday.MOTHERS_DAY -> R.string.drivedeck_holiday_mothers_day
+        Holiday.CHILDRENS_DAY -> R.string.drivedeck_holiday_childrens_day
+        Holiday.HALLOWEEN -> R.string.drivedeck_holiday_halloween
     }
 }

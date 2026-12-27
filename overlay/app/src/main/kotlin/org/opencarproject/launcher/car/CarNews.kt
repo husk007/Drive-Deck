@@ -30,7 +30,6 @@ import java.time.format.DateTimeFormatter
 internal class CarNewsPainter(private val context: Context) {
     private val card = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xA6000000.toInt() }
     private val label = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFFFC857.toInt()
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
     }
     private val meta = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFB8C4D0.toInt() }
@@ -40,13 +39,15 @@ internal class CarNewsPainter(private val context: Context) {
     private var cacheKey: String? = null
     private var cached: StaticLayout? = null
 
-    private val progressPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFC857.toInt() }
+    private val progressPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x33FFFFFF }
 
     /** Corner Android Auto may cover with its button: no header text there, the article starts below. */
     var notch: RectF? = null
 
     private fun sizes(unit: Float) {
+        label.color = CarAccent.color
+        progressPaint.color = CarAccent.color
         label.textSize = unit * 0.05f
         meta.textSize = unit * 0.046f
         body.textSize = unit * 0.06f

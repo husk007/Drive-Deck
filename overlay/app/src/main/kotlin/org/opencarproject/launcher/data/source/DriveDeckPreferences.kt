@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.map
 import org.opencarproject.launcher.core.pure.DayPhase
 import org.opencarproject.launcher.core.pure.DriveDeckRules
 import org.opencarproject.launcher.core.pure.DriveDeckSettings
+import org.opencarproject.launcher.core.pure.Holiday
 import org.opencarproject.launcher.core.pure.Season
 import org.opencarproject.launcher.core.pure.SkyCondition
 
@@ -39,6 +40,7 @@ class DriveDeckPreferences(context: Context) {
             prefs[artworkKey] = next.useArtwork
             prefs[newsKey] = next.showNews
             prefs[festiveKey] = next.showFestive
+            prefs[holidayKey] = next.demoHoliday?.name.orEmpty()
             // Newline-separated keeps the user's order (a string set would not).
             prefs[carAppsKey] = next.carApps.joinToString("\n")
         }
@@ -53,6 +55,7 @@ class DriveDeckPreferences(context: Context) {
         useArtwork = this[artworkKey] ?: true,
         showNews = this[newsKey] ?: true,
         showFestive = this[festiveKey] ?: true,
+        demoHoliday = DriveDeckRules.parse<Holiday>(this[holidayKey]),
         carApps = this[carAppsKey].orEmpty().split('\n').map { it.trim() }.filter { it.contains('/') }.distinct(),
     )
 
@@ -65,6 +68,7 @@ class DriveDeckPreferences(context: Context) {
         val artworkKey = booleanPreferencesKey("use_artwork")
         val newsKey = booleanPreferencesKey("show_news")
         val festiveKey = booleanPreferencesKey("show_festive")
+        val holidayKey = stringPreferencesKey("demo_holiday")
         val carAppsKey = stringPreferencesKey("car_apps")
     }
 }

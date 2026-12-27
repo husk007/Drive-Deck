@@ -38,6 +38,7 @@ import kotlinx.coroutines.launch
 import org.opencarproject.launcher.R
 import org.opencarproject.launcher.core.pure.DayPhase
 import org.opencarproject.launcher.core.pure.DriveDeckSettings
+import org.opencarproject.launcher.core.pure.Holiday
 import org.opencarproject.launcher.core.pure.RegionResolver
 import org.opencarproject.launcher.core.pure.SceneNames
 import org.opencarproject.launcher.core.pure.Season
@@ -94,6 +95,11 @@ fun DriveDeckSettingsSection() {
                 SkyCondition.entries.filter { it != SkyCondition.UNKNOWN }.map { it to stringResource(DriveDeckLabels.of(it)) },
             settings.demoSky,
         ) { v -> update { it.copy(demoSky = v) } }
+        DropdownRow(
+            stringResource(R.string.drivedeck_holiday),
+            listOf<Pair<Holiday?, String>>(null to auto) + Holiday.entries.map { it to stringResource(DriveDeckLabels.of(it)) },
+            settings.demoHoliday,
+        ) { v -> update { it.copy(demoHoliday = v) } }
         if (settings.isDemo) {
             TextButton(onClick = { update { it.withoutDemo() } }, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.drivedeck_demo_reset))
