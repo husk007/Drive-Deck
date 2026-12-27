@@ -27,12 +27,14 @@ data class DriveDeckSettings(
     val carApps: List<String> = emptyList(),
     /** Local news on the car screen (full articles, scrolling by length). */
     val showNews: Boolean = true,
-    /** Christmas wallpaper in the festive period ([HolidayRules]), whatever the place. */
+    /** Festive wallpapers on their days ([HolidayRules]), whatever the place. */
     val showFestive: Boolean = true,
+    /** Demo: show this occasion's wallpaper today. */
+    val demoHoliday: Holiday? = null,
 ) {
-    val isDemo: Boolean get() = demoDayPhase != null || demoSeason != null || demoSky != null
+    val isDemo: Boolean get() = demoDayPhase != null || demoSeason != null || demoSky != null || demoHoliday != null
 
-    fun withoutDemo(): DriveDeckSettings = copy(demoDayPhase = null, demoSeason = null, demoSky = null)
+    fun withoutDemo(): DriveDeckSettings = copy(demoDayPhase = null, demoSeason = null, demoSky = null, demoHoliday = null)
 }
 
 /** Final, explicit input of one wallpaper frame; same input = same static picture. */
@@ -44,9 +46,11 @@ data class WallpaperState(
     val sky: SkyCondition,
     val weatherFreshness: WeatherFreshness,
     val isDemo: Boolean,
-    /** Draw the Christmas scene instead of the place's landscape (place, weather, news unchanged). */
-    val festive: Boolean = false,
-)
+    /** Occasion whose scene replaces the place's landscape (place, weather, news unchanged). */
+    val holiday: Holiday? = null,
+) {
+    val festive: Boolean get() = holiday != null
+}
 
 object DriveDeckRules {
     /** Weather younger than this is "live". */
@@ -132,7 +136,7 @@ object DriveDeckRules {
         observedSky: SkyCondition,
         freshness: WeatherFreshness,
         remembered: RegionalScene? = null,
-        festivePeriod: Boolean = false,
+        today: Holiday? = null,
     ): WallpaperState {
         val (scene, source) = scene(settings.manualSceneId, located, remembered)
         val usableSky = if (freshness == WeatherFreshness.UNAVAILABLE) SkyCondition.UNKNOWN else observedSky
@@ -144,7 +148,7 @@ object DriveDeckRules {
             sky = settings.demoSky ?: usableSky,
             weatherFreshness = if (settings.demoSky != null) WeatherFreshness.DEMO else freshness,
             isDemo = settings.isDemo,
-            festive = festivePeriod && settings.showFestive,
+            holiday = settings.demoHoliday ?: today?.takeIf { settings.showFestive },
         )
     }
 

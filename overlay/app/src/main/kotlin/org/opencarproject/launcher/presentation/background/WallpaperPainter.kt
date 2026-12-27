@@ -173,8 +173,9 @@ internal fun DrawScope.drawWallpaper(
     drawClouds(state.sky, state.dayPhase, horizon)
 
     val foreground = art?.foreground
-    if (state.festive) {
-        drawFestiveScene(horizon, state.dayPhase)
+    val holiday = state.holiday
+    if (holiday != null) {
+        drawHolidayScene(holiday, horizon, state.dayPhase, state.season)
     } else if (foreground != null) {
         val tint = SceneArt.tint(state.dayPhase, state.sky)
         drawCover(
@@ -201,8 +202,8 @@ internal fun DrawScope.drawWallpaper(
         SkyCondition.SNOW -> drawSnow()
         else -> Unit
     }
-    // Christmas: always a light snowfall (heavier when it really snows, drawn above).
-    if (state.festive && state.sky != SkyCondition.SNOW) drawFestiveSnow()
+    // Festive decoration falling over the picture (Christmas: light snow unless it really snows).
+    if (holiday != null) drawHolidayParticles(holiday, state.sky)
 
     // Readability veil: central icons/text must remain dominant over decoration.
     if (veil) {

@@ -83,7 +83,7 @@ class WallpaperEngine(context: Context) {
             automaticSeason = environment.season,
             observedSky = DriveDeckRules.sky(w?.condition),
             freshness = DriveDeckRules.freshness(weather?.receivedAtMs, nowMs),
-            festivePeriod = HolidayRules.isChristmas(Instant.ofEpochMilli(nowMs).atZone(ZoneId.systemDefault()).toLocalDate()),
+            today = HolidayRules.holiday(Instant.ofEpochMilli(nowMs).atZone(ZoneId.systemDefault()).toLocalDate()),
         )
         return WallpaperFrame(state, environment)
     }
