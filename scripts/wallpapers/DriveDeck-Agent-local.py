@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
-REPO = 'husk007/AA-launcher-'
+REPO = 'husk007/Drive-Deck'
 API = 'repos/' + REPO
 IMPORTER_SHA = '322e78141e0b7f2deba349e39edad08eddaff54faada9087b27bf27d18530c43'
 IMPORTER_BLOB = 'bd7706f74913f4b106d9bd4453f3f72cc0803550'
@@ -38,7 +38,7 @@ HID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,120}')
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,180}\.(?:png|jpe?g|webp)', re.I)
 SHA = re.compile(r'[0-9a-f]{64}')
 COMMIT = re.compile(r'[0-9a-f]{40}')
-PR = re.compile(r'(?:DRAFT PR:|Existing PR:)\s+(https://github\.com/husk007/AA-launcher-/pull/\d+)')
+PR = re.compile(r'(?:DRAFT PR:|Existing PR:)\s+(https://github\.com/husk007/(?:AA-launcher-|Drive-Deck)/pull/\d+)')
 EXT = {'.png', '.jpg', '.jpeg', '.webp'}
 
 
@@ -465,7 +465,7 @@ def uploaded_identity(member, entries):
         if receipt.is_symlink() or receipt.resolve() != receipt:
             raise ValueError('Unsafe local receipt: ' + hid)
         r = strict_json(regular_read(receipt, MAX_JSON))
-        pr = re.fullmatch(r'https://github\.com/husk007/AA-launcher-/pull/([1-9][0-9]*)', r.get('pr', ''))
+        pr = re.fullmatch(r'https://github\.com/husk007/(?:AA-launcher-|Drive-Deck)/pull/([1-9][0-9]*)', r.get('pr', ''))
         if (r.get('status') != 'CANDIDATE_UPLOADED' or r.get('handoff_id') != hid
                 or r.get('scene_id') != scene or r.get('master_sha256') != sha
                 or r.get('bytes') != len(data) or r.get('receipt_path') != prefix + 'readback.json'

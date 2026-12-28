@@ -109,7 +109,7 @@ def main():
             rel=p.relative_to(ROOT)
             task["artifacts"].append({
                 "path":str(rel),
-                "durable_uri":"https://github.com/husk007/AA-launcher-/blob/main/"+str(rel),
+                "durable_uri":"https://github.com/husk007/Drive-Deck/blob/main/"+str(rel),
                 "sha256":sha(p),"bytes":p.stat().st_size,
                 "media_type":"image/png" if p.suffix==".png" else "application/json",
                 "verified_at":NOW,

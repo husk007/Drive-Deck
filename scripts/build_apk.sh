@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the DriveDeck debug APK locally: pinned Open Car Project + overlay, unit tests, APK.
+# Builds the Drive Deck APK locally: pinned Open Car Project + overlay, unit tests, APK.
 # Requirements: git, Python 3, JDK 21, Android SDK with platforms;android-37.0 and
 # build-tools;37.0.0 (ANDROID_HOME set or sdk.dir in build/upstream/local.properties).
 # Usage: scripts/build_apk.sh [work-dir]   (default: build/upstream inside this repo)
@@ -25,8 +25,10 @@ fi
 python3 "$ROOT/scripts/apply_overlay.py" "$WORK"
 (cd "$WORK" && chmod +x ./gradlew && ./gradlew testDebugUnitTest assembleDebug --console=plain)
 
+VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
+APK="$ROOT/build/drive-deck-$VERSION.apk"
 mkdir -p "$ROOT/build"
-cp "$WORK/app/build/outputs/apk/debug/app-debug.apk" "$ROOT/build/drivedeck-debug.apk"
+cp "$WORK/app/build/outputs/apk/debug/app-debug.apk" "$APK"
 echo
-echo "APK: $ROOT/build/drivedeck-debug.apk"
-sha256sum "$ROOT/build/drivedeck-debug.apk"
+echo "APK: $APK"
+sha256sum "$APK"

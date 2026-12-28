@@ -1,4 +1,4 @@
-# DriveDeck — dynamic wallpaper implementation status
+# Drive Deck — dynamic wallpaper implementation status
 
 ## Implemented in overlay
 - Offline city/region selection including Zyrardow (approximate geofences; not administrative boundaries).

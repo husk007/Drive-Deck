@@ -1,4 +1,4 @@
-# DriveDeck — pełny katalog assets-v1
+# Drive Deck — pełny katalog assets-v1
 
 Wykaz wygenerowany z kanonicznego BACKLOG, stan 28.11.2026 przy 8a1a67a0e1e42debce61812a1071e943dbac1ce0. **34 miasta, 35 scen miejskich (dwa kadry Żyrardowa), 14 regionów, 49 scen, 12 etapów na scenę i 22 shared, 610 rekordów.** Statusy są migawką, aktualny stan odczytuj z [BACKLOG](BACKLOG.json). Ten dokument nie ustanawia nowych etapów, nie potwierdza akceptacji ilustracji ani kompletności APK. Kolumna „APK” mówi, czy scena jest w aplikacji jako malowana tapeta (z kandydatów REVIEW/REWORK, decyzja właściciela 28.11.2026, `scripts/build_runtime_wallpapers.py`) czy jako krajobraz wektorowy; nie zmienia statusów BACKLOG.
 

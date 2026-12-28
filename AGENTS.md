@@ -1,4 +1,4 @@
-# Zasady pracy w repozytorium AA-launcher-
+# Zasady pracy w repozytorium Drive Deck
 
 ## Marka huSk
 

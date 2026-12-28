@@ -13,33 +13,31 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import rikka.shizuku.Shizuku
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.zip.ZipFile
 import kotlin.coroutines.resume
 
 /**
  * Android Auto lists apps from outside the Play Store only when the Play Store is recorded as
- * their installer (or with its "Unknown sources" developer option). Installing a new DriveDeck
- * APK from a file resets the installer, so DriveDeck disappears from the car menu after every
- * update. Once the user has used "Show in Android Auto without Unknown sources", this repeats it
- * right after each update (through Shizuku), at most once per build.
+ * their installer (or with its "Unknown sources" developer option). Installing a new Drive Deck
+ * APK from a file resets the installer, so Drive Deck disappears from the car menu.
  *
- * Never from the UI: the reinstall restarts DriveDeck, which looks like a crash. The build is
- * identified by its code (not the update time, which the reinstall itself changes), so a system
- * that does not keep the Play Store installer cannot loop into endless reinstalls.
+ * - [installUpdate]: the in-app update installs the new release through Shizuku with the Play
+ *   Store as installer, in one step.
+ * - [repairIfNeeded]: after an update from a file, the package-replaced receiver reinstalls the
+ *   same APK that way (Shizuku running), at most once per build.
+ *
+ * Never from the settings screen by itself: the reinstall restarts Drive Deck, which looks like a
+ * crash. The build is identified by its code (not the update time, which the reinstall itself
+ * changes), so a system that does not keep the Play Store installer cannot loop.
  */
 object PlayInstaller {
     private const val TAG = "DriveDeck/Install"
     private const val PLAY = "com.android.vending"
     private const val PREFS = "drivedeck_install"
-    private const val WANTED = "play_installer_wanted"
     private const val LAST_ATTEMPT = "last_attempt_build"
-
-    /** The user asked for the Play Store installer once: keep it after updates. */
-    fun remember(context: Context) {
-        prefs(context).edit().putBoolean(WANTED, true).apply()
-    }
-
-    fun isWanted(context: Context): Boolean = prefs(context).getBoolean(WANTED, false)
 
     fun installer(context: Context): String? = runCatching {
         val pm = context.packageManager
@@ -53,9 +51,9 @@ object PlayInstaller {
 
     fun isFromPlay(context: Context): Boolean = installer(context) == PLAY
 
-    /** Reinstalls with the Play Store as installer if wanted, needed, Shizuku is ready and not yet tried. */
+    /** Reinstalls with the Play Store as installer if needed, Shizuku is ready and not yet tried for this build. */
     suspend fun repairIfNeeded(context: Context): Boolean {
-        if (!isWanted(context) || isFromPlay(context)) return false
+        if (isFromPlay(context)) return false
         val build = withContext(Dispatchers.IO) { buildId(context) } ?: return false
         val prefs = prefs(context)
         if (prefs.getString(LAST_ATTEMPT, null) == build) return false
@@ -80,6 +78,35 @@ object PlayInstaller {
             "$version:$dex"
         }
     }.onFailure { Log.w(TAG, "buildId", it) }.getOrNull()
+
+    /**
+     * Update from a release APK in one step: downloaded by Drive Deck, installed by Shizuku with
+     * the Play Store recorded as installer, so Android Auto keeps listing it (no "Unknown
+     * sources", no extra app). Drive Deck restarts when the package is replaced.
+     * Returns null when Shizuku is not ready or this path failed: the caller then uses Android's
+     * own installer (Android Auto may hide Drive Deck afterwards).
+     */
+    suspend fun installUpdate(context: Context, apkUrl: String): Boolean? {
+        if (ShizukuBridge.status() != ShizukuStatus.READY) return null
+        val app = context.applicationContext
+        val apk = withContext(Dispatchers.IO) {
+            runCatching {
+                // App-specific external storage: the Shizuku shell can read it, unlike the private cache.
+                val dir = app.getExternalFilesDir("update") ?: error("no external files dir")
+                dir.listFiles()?.forEach { it.delete() }
+                val target = File(dir, "drive-deck-update.apk")
+                val connection = (URL(apkUrl).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 10_000
+                    readTimeout = 60_000
+                }
+                connection.inputStream.use { input -> target.outputStream().use { input.copyTo(it) } }
+                target
+            }.onFailure { Log.w(TAG, "update download", it) }.getOrNull()
+        } ?: return null
+        val result = ShizukuBridge.run(app, ShizukuBridge.markInstalledFromPlayCommand(apk.absolutePath))
+        Log.i(TAG, "update with Play Store as installer: " + (if (result.ok) "scheduled" else "failed " + result.output.take(160)))
+        return if (result.ok) true else null
+    }
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -106,7 +133,7 @@ class PackageReplacedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         val app = context.applicationContext
-        if (!PlayInstaller.isWanted(app) || PlayInstaller.isFromPlay(app)) return
+        if (PlayInstaller.isFromPlay(app)) return
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
             try {

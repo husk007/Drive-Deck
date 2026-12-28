@@ -21,7 +21,7 @@ import subprocess
 import sys
 from urllib.parse import quote
 
-REPO = 'husk007/AA-launcher-'
+REPO = 'husk007/Drive-Deck'
 API = 'repos/' + REPO
 CANDIDATE_ROOT = 'assets/wallpapers/candidates/'
 BACKLOG = 'docs/wallpapers/BACKLOG.json'

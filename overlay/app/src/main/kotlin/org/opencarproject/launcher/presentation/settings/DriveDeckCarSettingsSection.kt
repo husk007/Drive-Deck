@@ -200,7 +200,6 @@ fun DriveDeckCarSettingsSection() {
                         val apk = context.applicationInfo.sourceDir
                         val result = ShizukuBridge.run(context, ShizukuBridge.markInstalledFromPlayCommand(apk))
                         message = if (result.ok) {
-                            PlayInstaller.remember(context)
                             context.getString(R.string.drivedeck_shizuku_play_started)
                         } else {
                             context.getString(R.string.drivedeck_shizuku_play_failed, result.output.trim().take(160))
