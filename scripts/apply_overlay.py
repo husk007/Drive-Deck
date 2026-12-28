@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply DriveDeck additions to a pinned checkout of Open Car Project.
+"""Apply Drive Deck additions to a pinned checkout of Open Car Project.
 
 Run from this repository's root: python3 scripts/apply_overlay.py upstream
 This fails loudly if upstream changes invalidate any integration marker.
@@ -49,18 +49,20 @@ def apply(upstream: Path) -> None:
         "            }\n"
         "            // Only applies to the gradient.\n",
     )
-    # Upstream releases are another app (different package and signature): never offer them.
+    # In-app updates come from Drive Deck's own releases (upstream APKs are another app).
     replace_once(
         prefix / "data/source/UpdateSource.kt",
-        "    suspend fun latest(): AppRelease? = withContext(Dispatchers.IO) {\n",
-        "    suspend fun latest(): AppRelease? = if (DRIVEDECK_NO_UPSTREAM_UPDATES) null else withContext(Dispatchers.IO) {\n",
+        '"https://api.github.com/repos/maldos23/open-car-project/releases/latest"',
+        '"https://api.github.com/repos/husk007/Drive-Deck/releases/latest"',
     )
+    # With Shizuku the update installs with the Play Store as installer, so Android Auto keeps
+    # listing Drive Deck; otherwise Android's own installer as upstream does.
     replace_once(
         prefix / "data/source/UpdateSource.kt",
-        "    const val ACTION_STATUS = ",
-        "    /** DriveDeck has no release channel yet; upstream APKs cannot update this package. */\n"
-        "    private const val DRIVEDECK_NO_UPSTREAM_UPDATES = true\n"
-        "    const val ACTION_STATUS = ",
+        "    suspend fun install(context: Context, release: AppRelease): Boolean = withContext(Dispatchers.IO) {\n",
+        "    suspend fun install(context: Context, release: AppRelease): Boolean =\n"
+        "        org.opencarproject.launcher.shizuku.PlayInstaller.installUpdate(context, release.apkUrl)\n"
+        "            ?: withContext(Dispatchers.IO) {\n",
     )
     # Android Auto + Shizuku settings, always visible (not tied to the background choice).
     replace_once(
@@ -224,17 +226,23 @@ def apply(upstream: Path) -> None:
         'applicationId = "org.opencarproject.launcher"',
         'applicationId = "pl.drivedeck.launcher"',
     )
+    # Drive Deck's own version (VERSION file): name for releases and the in-app update check,
+    # code always above upstream's so it installs over every earlier Drive Deck build.
+    version = (repo / "VERSION").read_text(encoding="utf-8").strip()
+    major, minor, patch = (int(part) for part in version.split("."))
+    replace_once(upstream / "app/build.gradle.kts", "versionCode = 34\n", f"versionCode = {major * 10000 + minor * 100 + patch}\n")
+    replace_once(upstream / "app/build.gradle.kts", 'versionName = "0.18.0"\n', f'versionName = "{version}"\n')
     replace_once(
         upstream / "app/src/main/res/values/strings.xml",
         '<string name="app_name" translatable="false">Open Car Project</string>',
-        '<string name="app_name" translatable="false">AA Launcher (DriveDeck)</string>',
+        '<string name="app_name" translatable="false">Drive Deck</string>',
     )
     replace_once(
         upstream / "settings.gradle.kts",
         'rootProject.name = "open-car-project"',
         'rootProject.name = "drivedeck"',
     )
-    print("Applied DriveDeck overlay to", upstream)
+    print("Applied Drive Deck overlay to", upstream)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

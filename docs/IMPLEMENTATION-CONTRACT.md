@@ -1,4 +1,4 @@
-# DriveDeck — kontrakty wykonawcze, integracje i plan testów
+# Drive Deck — kontrakty wykonawcze, integracje i plan testów
 
 **Aktualizacja 29.11.2026:** istniejący schema 1 WebP (SceneArtRepository, WallpaperEngine/Painter) nie jest docelowym render_manifest. Packer wymaga 1672×941; zachowujemy natywny master i udokumentowany wspólny transform, bez niezależnego rozciągania warstw. [TERMUX-HANDOFF](wallpapers/TERMUX-HANDOFF.md): import BASE przez gh REST bez lokalnego Git na telefonie. Koordynator autonomicznie przyjmuje/odrzuca i nadaje DONE po pełnym QA, bez akceptacji użytkownika. Receipt nie zastępuje kontroli wizualnej, kompozytu ani animacji.
 
@@ -6,7 +6,7 @@ Wersja 1.0, 28.11.2026. Uzupełnienie [PRODUCT-SPEC](PRODUCT-SPEC.md), stan odni
 
 ## 1. Architektura i odpowiedzialności
 
-Kod źródłowy pochodzi z przypiętego [Open Car Project](https://github.com/maldos23/open-car-project/tree/8551c3406f597ed87b4b93517a564bfa59bb7aad), licencja [Apache 2.0](https://github.com/maldos23/open-car-project/blob/8551c3406f597ed87b4b93517a564bfa59bb7aad/LICENSE). Upstream README potwierdza Kotlin, Compose Material 3, Clean Architecture, AppWidgetHost, MediaSession, NotificationListenerService, DataStore, nawigację powiadomieniową, Open-Meteo, drag-and-drop, dock i moduły. W DriveDeck źródło nakładane jest przez scripts/apply_overlay.py; nie kopiujemy niezweryfikowanych zależności. Upstream ma też funkcje wymagające uprawnień systemowych/CAN, kamery i hotspotu, które nie są automatycznie zakresem DriveDeck.
+Kod źródłowy pochodzi z przypiętego [Open Car Project](https://github.com/maldos23/open-car-project/tree/8551c3406f597ed87b4b93517a564bfa59bb7aad), licencja [Apache 2.0](https://github.com/maldos23/open-car-project/blob/8551c3406f597ed87b4b93517a564bfa59bb7aad/LICENSE). Upstream README potwierdza Kotlin, Compose Material 3, Clean Architecture, AppWidgetHost, MediaSession, NotificationListenerService, DataStore, nawigację powiadomieniową, Open-Meteo, drag-and-drop, dock i moduły. W Drive Deck źródło nakładane jest przez scripts/apply_overlay.py; nie kopiujemy niezweryfikowanych zależności. Upstream ma też funkcje wymagające uprawnień systemowych/CAN, kamery i hotspotu, które nie są automatycznie zakresem Drive Deck.
 
 ~~~text
 Android: clock / location / media / notifications / widgets

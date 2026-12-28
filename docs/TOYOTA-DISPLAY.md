@@ -1,4 +1,4 @@
-# Ekran Toyoty Corolla E210 (2019) — wymagania DriveDeck
+# Ekran Toyoty Corolla E210 (2019) — wymagania Drive Deck
 
 Toyota reklamowała fabryczną jednostkę Touch 2 z ekranem o przekątnej 8 cali.
 Przekątna **nie określa rozdzielczości pikselowej**. Dokładnej rozdzielczości
@@ -10,7 +10,7 @@ konkretnego egzemplarza nie potwierdzono.
 - Dla natywnego Androida: Compose Canvas wypełnia **rzeczywisty obszar widoku**,
   także wtedy, gdy interfejs Android Auto zajmuje część ekranu.
 - W Android Auto: SurfaceContainer dostarcza szerokość, wysokość i DPI;
-  ekran auta DriveDeck używa tych wartości, a nie rozmiaru telefonu.
+  ekran auta Drive Deck używa tych wartości, a nie rozmiaru telefonu.
 - Widżety o minimalnym celu dotykowym 48 dp; priorytet ma czytelność.
 - Tapeta bez płynnych efektów rozpraszających; regionalna scena obliczana w locie
   w proporcjach do rozmiaru Canvas (rysunek wektorowy, nie bitmapa).
@@ -31,9 +31,9 @@ Dodatkowo po połączeniu z autem warto sprawdzić: rzeczywiste wymiary okna,
 obecność systemowego paska Android Auto, możliwość obsługi dotykiem,
 odległość przycisków od krawędzi, widoczność w dzień/noc i orientację.
 
-**Od 28.11.2026:** DriveDeck jest aplikacją Android Auto (Car App Library). Rzeczywisty
+**Od 28.11.2026:** Drive Deck jest aplikacją Android Auto (Car App Library). Rzeczywisty
 rozmiar i DPI ekranu Corolli zapisze się w logcat jako **DriveDeck/CarViewport** po otwarciu
-DriveDeck w Android Auto (`adb logcat -s DriveDeck/CarViewport`). Pulpit w aucie rysowany jest
+Drive Deck w Android Auto (`adb logcat -s DriveDeck/CarViewport`). Pulpit w aucie rysowany jest
 w tym rozmiarze, a tekst mieści się w obszarze stabilnym podanym przez hosta.
 
 **Ważne:** przechodzące testy jednostkowe nie potwierdzają zgodności z fabryczną

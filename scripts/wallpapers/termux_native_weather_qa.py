@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import tempfile
 
-REPO = 'husk007/AA-launcher-'
+REPO = 'husk007/Drive-Deck'
 OUT = 'assets/wallpapers/candidates/recovered-weather-hiellego-qa/previews'
 RUNNER = 'scripts/wallpapers/build_recovered_weather_qa.py'
 KINDS = ('baseline', 'fog_far', 'fog_near', 'rain_fine', 'rain_heavy')

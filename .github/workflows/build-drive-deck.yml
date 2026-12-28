@@ -1,11 +1,12 @@
-name: Build DriveDeck APK
+name: Build Drive Deck APK
 
 on:
   workflow_dispatch:
   push:
     # Every branch: a pushed overlay change always gets a tested APK to install.
     paths:
-      - ".github/workflows/build-drivedeck.yml"
+      - ".github/workflows/build-drive-deck.yml"
+      - "VERSION"
       - "overlay/**"
       - "scripts/apply_overlay.py"
       - "scripts/build_apk.sh"
@@ -19,7 +20,7 @@ jobs:
     timeout-minutes: 40
 
     steps:
-      - name: Checkout DriveDeck overlays
+      - name: Checkout Drive Deck overlays
         uses: actions/checkout@v4
 
       - name: Checkout Open Car Project (pinned source)
@@ -53,7 +54,7 @@ jobs:
         run: |
           sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
 
-      - name: Apply DriveDeck integration
+      - name: Apply Drive Deck integration
         run: python3 scripts/apply_overlay.py upstream
 
       - name: Compile and run JVM unit tests
@@ -64,14 +65,16 @@ jobs:
 
       - name: Name the APK and record its SHA-256
         run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          APK="drive-deck-$VERSION.apk"
           mkdir -p dist
-          cp upstream/app/build/outputs/apk/debug/app-debug.apk dist/drivedeck-debug.apk
-          (cd dist && sha256sum drivedeck-debug.apk | tee drivedeck-debug.apk.sha256)
+          cp upstream/app/build/outputs/apk/debug/app-debug.apk "dist/$APK"
+          (cd dist && sha256sum "$APK" | tee "$APK.sha256")
           {
-            echo "### DriveDeck debug APK"
+            echo "### Drive Deck $VERSION APK"
             echo "Upstream: maldos23/open-car-project@8551c3406f597ed87b4b93517a564bfa59bb7aad"
             echo '```'
-            cat dist/drivedeck-debug.apk.sha256
+            cat "dist/$APK.sha256"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -79,15 +82,15 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: drivedeck-unit-test-reports
+          name: drive-deck-unit-test-reports
           path: upstream/app/build/reports/tests/testDebugUnitTest
           if-no-files-found: ignore
           retention-days: 14
 
-      - name: Upload experimental debug APK
+      - name: Upload the APK
         uses: actions/upload-artifact@v4
         with:
-          name: drivedeck-debug-apk
+          name: drive-deck-apk
           path: dist/
           if-no-files-found: error
           retention-days: 21

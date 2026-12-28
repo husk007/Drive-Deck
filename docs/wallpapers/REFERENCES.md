@@ -5,7 +5,7 @@
 
 ---
 
-# AA Launcher — kadry miast: północ i zachód
+# Drive Deck — kadry miast: północ i zachód
 
 Kwerenda opisów i położenia obiektów w oficjalnych źródłach. Nie stanowi fotograficznej weryfikacji każdego detalu. Każda pozycja to propozycja pojedynczego, geograficznie spójnego kadru.
 
@@ -79,7 +79,7 @@ Powyższa lista służy wyborowi obiektów, nie jest dokumentacją konserwatorsk
 
 ---
 
-# Kadry do warstwowej biblioteki AA Launcher — centrum i regiony
+# Kadry do warstwowej biblioteki Drive Deck — centrum i regiony
 
 Research do projektu; 22 listopada 2026. To katalog kadrów i wskazówek do generowania, a nie gotowe obrazy. Wybrane źródła to miasta, regionalne organizacje turystyczne, parki narodowe i NID. Szczegóły kompozycji są propozycją projektową, nie pomiarem geodezyjnym.
 

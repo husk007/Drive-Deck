@@ -1,4 +1,4 @@
-# DriveDeck — ręczne pobranie, automatyczny lokalny import
+# Drive Deck — ręczne pobranie, automatyczny lokalny import
 
 ## 4.12.2026 — agent v5: usuwanie zweryfikowanych pobrań
 

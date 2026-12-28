@@ -1,4 +1,4 @@
-# DriveDeck — autonomiczna produkcja i przekazanie masterów przez Termux
+# Drive Deck — autonomiczna produkcja i przekazanie masterów przez Termux
 
 ## 29.11.2026 — podstawowy transport: ręczne pobranie + lokalny agent
 
@@ -26,7 +26,7 @@ B. Bezpośredni DNS/transport nie działa, ale generator pozwala dostarczyć uż
 
 ## Standard lokalny
 
-$HOME/repos/DriveDeck/ (scripts/, apk/, _lokalne/inbox/<scene_id>/, _lokalne/staging/, _lokalne/logs/). Globalny Python/Pillow/gh; bez lokalnego Git, venv lub npm install. Bezwzględne ścieżki. Skrypt pobrany do /storage/emulated/0/Download/py/. Potem istniejące dev porzadek DriveDeck; nie zmieniać dev, kluczy, sekretów, Shizuku, workflow ani innych projektów. Nie przekazuj tokenów.
+$HOME/repos/DriveDeck/ (scripts/, apk/, _lokalne/inbox/<scene_id>/, _lokalne/staging/, _lokalne/logs/). Globalny Python/Pillow/gh; bez lokalnego Git, venv lub npm install. Bezwzględne ścieżki. Skrypt pobrany do /storage/emulated/0/Download/py/. Potem istniejące dev porzadek Drive Deck; nie zmieniać dev, kluczy, sekretów, Shizuku, workflow ani innych projektów. Nie przekazuj tokenów.
 
 [Importer](../../scripts/wallpapers/DriveDeck-Termux-intake.py), 19219 bajtów, SHA-256 b9a76e0aef14310be3307f94a0a6263f2e91ac82e34c08549d419b750cc53258; odpowiada poprawionej wersji przekazanej właścicielowi. W bieżącej sesji sprawdzono jego lokalny SHA-256 i kompilację Python; nie testowano zdalnej wysyłki telefonu. Jeżeli plik jest już pobrany, użyj go. Jeśli nie, można pobrać z autoryzowanego gh, sprawdzić sha256sum i dopiero zapisać pod właściwą nazwą.
 

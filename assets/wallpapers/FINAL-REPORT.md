@@ -1,4 +1,4 @@
-# Raport końcowy biblioteki tapet DriveDeck
+# Raport końcowy biblioteki tapet Drive Deck
 
 Autor: huSk. Data: 25.12.2026.
 
