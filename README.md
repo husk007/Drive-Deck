@@ -41,7 +41,7 @@ export ANDROID_HOME=~/Android/Sdk
 scripts/build_apk.sh            # build/drive-deck-<wersja>.apk + SHA-256
 ```
 
-Wersja aplikacji jest w pliku [VERSION](VERSION). Wydanie: podnieś wersję, zbuduj APK i dodaj go do nowego wydania `v<wersja>` w repozytorium; aplikacja sama znajdzie je w „Sprawdź aktualizacje”.
+Wersja aplikacji jest w pliku [VERSION](VERSION). Nowe wydanie: podnieś wersję, dopisz opis zmian w `docs/releases/<wersja>.md`, scal na `main` i uruchom **Actions → Release Drive Deck → Run workflow**. Workflow zbuduje APK, uruchomi testy i opublikuje wydanie `v<wersja>` z plikiem APK i sumą SHA-256; aplikacja znajdzie je w „Sprawdź aktualizacje”.
 
 ## Licencja
 

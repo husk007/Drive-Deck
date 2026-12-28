@@ -1,0 +1,88 @@
+name: Release Drive Deck
+
+# Run by hand from Actions → Release Drive Deck → Run workflow (on main).
+# Builds the APK for the version in VERSION, runs the unit tests and publishes the
+# GitHub release v<version> with the APK, its SHA-256 and the notes from
+# docs/releases/<version>.md. The app's "Check for updates" reads the latest release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout Drive Deck
+        uses: actions/checkout@v4
+
+      - name: Read the version
+        id: version
+        run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          test -f "docs/releases/$VERSION.md" || { echo "::error::Missing docs/releases/$VERSION.md"; exit 1; }
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            echo "::error::Release v$VERSION already exists. Raise VERSION first."
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Checkout Open Car Project (pinned source)
+        uses: actions/checkout@v4
+        with:
+          repository: maldos23/open-car-project
+          ref: 8551c3406f597ed87b4b93517a564bfa59bb7aad
+          path: upstream
+          persist-credentials: false
+
+      - name: Configure JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Configure Android SDK
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(ls -d "$SDK"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n 1)"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
+
+      - name: Build and test
+        run: |
+          python3 scripts/apply_overlay.py upstream
+          cd upstream
+          chmod +x ./gradlew
+          ./gradlew testDebugUnitTest assembleDebug --no-daemon --stacktrace
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          APK="drive-deck-$VERSION.apk"
+          mkdir -p dist
+          cp upstream/app/build/outputs/apk/debug/app-debug.apk "dist/$APK"
+          (cd dist && sha256sum "$APK" > "$APK.sha256")
+          gh release create "v$VERSION" "dist/$APK" "dist/$APK.sha256" \
+            --target "$GITHUB_SHA" \
+            --title "Drive Deck $VERSION" \
+            --notes-file "docs/releases/$VERSION.md" \
+            --latest
+          {
+            echo "### Drive Deck $VERSION released"
+            echo '```'
+            cat "dist/$APK.sha256"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
